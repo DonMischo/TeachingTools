@@ -248,7 +248,9 @@ export function ladeTeile(): Promise<Teile> {
 
 // Farben, die das Spiel den hellen Teilen gibt
 const DACH: Record<string, number> = { rot: 0xc9523c, orange: 0xe58f3e, blau: 0x4d77bd, gruen: 0x41936c, schiefer: 0x5d6480, violett: 0x8d5aa9, kupfer: 0x4daa92, braun: 0x9c6b45, stroh: 0xd9b45a };
-const KRONE: Record<string, number> = { eiche: 0x4fae4a, linde: 0x72c452, birke: 0xb9dc52, tanne: 0x2f8d5c, dunkeltanne: 0x1f6450, dunkel: 0x2c7453, kirsche: 0xf5a0c8, herbst: 0xf2a434, weide: 0xa2d05c, silber: 0xaee4d4, busch: 0x5ab44a, buschdunkel: 0x2a6a4c };
+const KRONE: Record<string, number> = { eiche: 0x4fae4a, linde: 0x72c452, birke: 0xb9dc52, tanne: 0x2f8d5c, dunkeltanne: 0x1f6450, dunkel: 0x2c7453, kirsche: 0xf5a0c8, herbst: 0xf2a434, weide: 0xa2d05c, silber: 0xaee4d4, palme: 0x7ccf4a, dschungel: 0x2fb35c, wolke: 0xf0f0ff, busch: 0x5ab44a, buschdunkel: 0x2a6a4c };
+/** Buschfarbe der kahlen Landschaften (statt Grün) */
+const BUSCH_REGION: Record<string, number> = { desert: 0xb09a58, ice: 0xdcecf6, sky: 0xf2f2ff, sea: 0x7ccf4a };
 /** Baumarten je Region (hell, dunkel) wie in karte_malen.py */
 const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = {
   village: [{ eiche: 4, linde: 4, birke: 2, tanne: 1, herbst: 0.4 }, {}],
@@ -264,8 +266,13 @@ const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = 
   moor: [{ birke: 4, eiche: 1, herbst: 1, tanne: 1 }, { tot: 4, weide: 3, birke: 2, dunkel: 2 }],
   caves: [{ tanne: 3, birke: 1 }, {}],
   mountains: [{ tanne: 5, dunkeltanne: 2, birke: 1 }, {}],
+  desert: [{ tot: 4, herbst: 2, weide: 2 }, {}],
+  sea: [{ palme: 6, linde: 1, weide: 1 }, {}],
+  ice: [{ tanne: 6, dunkeltanne: 1, birke: 1 }, {}],
+  sky: [{ wolke: 5, silber: 3 }, {}],
+  rainforest: [{}, { dschungel: 6, linde: 3, dunkel: 2, weide: 1 }],
 };
-const DUNKEL_AB: Record<string, number> = { forest: 30, dark_forest: 0, graveyard: 0, moor: 26 };
+const DUNKEL_AB: Record<string, number> = { forest: 30, dark_forest: 0, graveyard: 0, moor: 26, rainforest: 0 };
 
 interface Stimmung {
   himmel: number; boden: number; hemi: number; sonne: number; staerke: number; nebel?: [number, number, number]; grund: number;
@@ -286,6 +293,13 @@ const STIMMUNG: Record<string, Stimmung> = {
   // Wald wie der Pilzwald im TaskCrawler: blaugrüne Luft, warmes Licht
   forest: { himmel: 0xa8d8d0, boden: 0xb09a68, hemi: 1.15, sonne: 0xffdc96, staerke: 3.0, nebel: [0x8cbcc0, 24, 62], grund: 0x4a6a30 },
   mountains: { himmel: 0xdcecff, boden: 0xb4aca4, hemi: 1.3, sonne: 0xfff2dc, staerke: 2.8, grund: 0x6c8c60 },
+  // Wüste: heller, flimmernder Himmel, warmes hartes Licht, Hitzedunst am Horizont
+  desert: { himmel: 0xf6e8c4, boden: 0xd8b888, hemi: 1.3, sonne: 0xfff0cc, staerke: 3.2, nebel: [0xf0dcb0, 30, 76], grund: 0xcfae78 },
+  // Meer: klarer Himmel, Salzluft; Regenwald: dampfende grüne Luft; Eis: gleißend hell und kalt; Himmel: weiches Licht über den Wolken
+  sea: { himmel: 0xbfe4ff, boden: 0xe8d6a0, hemi: 1.25, sonne: 0xfff4d8, staerke: 3.0, nebel: [0xcfe8f8, 34, 90], grund: 0x2a86c8 },
+  rainforest: { himmel: 0x9cd8b8, boden: 0x3a6a38, hemi: 0.95, sonne: 0xf0f0b0, staerke: 1.8, nebel: [0x5c9c78, 14, 40], grund: 0x1c4a30 },
+  ice: { himmel: 0xe4f0ff, boden: 0xe4ecf6, hemi: 1.4, sonne: 0xf4f8ff, staerke: 2.6, nebel: [0xdce8f6, 26, 66], grund: 0xdce6f2 },
+  sky: { himmel: 0xc8dcff, boden: 0xf0eefc, hemi: 1.5, sonne: 0xfffaf0, staerke: 2.4, nebel: [0xe8ecff, 24, 64], grund: 0xe4e6fa },
   caves: { himmel: 0x8a7a9a, boden: 0x3a2c30, hemi: 0.85, sonne: 0xffc890, staerke: 1.3, nebel: [0x1a1420, 14, 38], grund: 0x120e16 },
   underworld: { himmel: 0x7a4a5a, boden: 0x3a1c1c, hemi: 0.8, sonne: 0xff9a60, staerke: 1.2, nebel: [0x240e12, 12, 34], grund: 0x160a0c },
   dark_forest: { himmel: 0xa8c0b0, boden: 0x34503c, hemi: 0.85, sonne: 0xd4e4cc, staerke: 1.2, nebel: [0x55756a, 13, 36], grund: 0x21382c },
@@ -394,7 +408,7 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
     if (art === "tanne" || art === "dunkeltanne") {
       // am Weg junge Tannen (die Äste der großen reichen bis auf Kopfhöhe), dahinter hohe
       const h = gross === 0 ? 2.8 + rnd() * 1.8 : 6 + rnd() * 4;
-      tcSetze("tanne", x, zz, h, h * 0.58 * (0.9 + rnd() * 0.2), { stamm: ton(aus(STAMM)), krone, schnee: region === "mountains" ? 0xf4f8fc : ton(krone, 1.05, 0.1) });
+      tcSetze("tanne", x, zz, h, h * 0.58 * (0.9 + rnd() * 0.2), { stamm: ton(aus(STAMM)), krone, schnee: region === "mountains" || region === "ice" ? 0xf4f8fc : ton(krone, 1.05, 0.1) });
       return;
     }
     if (naturDa && art === "tot") {
@@ -442,7 +456,7 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
         const schlank = ["tanne", "dunkeltanne", "birke", "tot"].includes(a0);
         if (!schlank && w0 > 0.55) continue;   // dort wächst nur das Unterholz des Pilzwalds (Farne, Moossteine)
         if (w0 < 0.28) {
-          out.push({ modell: rnd() < 0.5 ? "busch1" : "busch2", x: cx + (rnd() - 0.5) * 0.4, z: cz + (rnd() - 0.5) * 0.3, s: 1.3 + rnd() * 0.6, r: rnd() * 6.28, farbe: ab !== undefined && x >= ab ? KRONE.buschdunkel : KRONE.busch });
+          out.push({ modell: rnd() < 0.5 ? "busch1" : "busch2", x: cx + (rnd() - 0.5) * 0.4, z: cz + (rnd() - 0.5) * 0.3, s: 1.3 + rnd() * 0.6, r: rnd() * 6.28, farbe: ab !== undefined && x >= ab ? KRONE.buschdunkel : (BUSCH_REGION[region] ?? KRONE.busch) });
           continue;
         }
         baum(a0, cx + (rnd() - 0.5) * 0.4, cz + (rnd() - 0.5) * 0.3, schlank && rundum >= 6 ? 1 : 0);
@@ -452,14 +466,14 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
       if (art === "weide" && !nahWasser(x, y)) art = "linde";
       const jx = (rnd() - 0.5) * 0.45, jz = (rnd() - 0.5) * 0.35;
       const gross = rundum >= 8 ? (rnd() < 0.5 ? 2 : 1) : rundum >= 5 ? (rnd() < 0.4 ? 1 : 0) : 0;
-      if (rundum < 5 && rnd() < 0.4) out.push({ modell: rnd() < 0.5 ? "busch1" : "busch2", x: cx + jx, z: cz + jz, s: 1 + rnd() * 0.5, r: rnd() * 6.28, farbe: ab !== undefined && x >= ab ? KRONE.buschdunkel : KRONE.busch });
+      if (rundum < 5 && rnd() < 0.4) out.push({ modell: rnd() < 0.5 ? "busch1" : "busch2", x: cx + jx, z: cz + jz, s: 1 + rnd() * 0.5, r: rnd() * 6.28, farbe: ab !== undefined && x >= ab ? KRONE.buschdunkel : (BUSCH_REGION[region] ?? KRONE.busch) });
       else baum(art, cx + jx, cz + jz, gross);
     } else if (c === "D") {
       out.push({ modell: "busch1", x: cx, z: cz + 0.2, s: 1.3, r: rnd() * 6.28, farbe: KRONE.buschdunkel });
       baum(rnd() < 0.7 ? "dunkeltanne" : "dunkel", cx + (rnd() - 0.5) * 0.4, cz - 0.1, rnd() < 0.5 ? 1 : 0);
     } else if (c === "g") {
       const w = rnd();
-      if (w < 0.09) out.push({ modell: rnd() < 0.5 ? "busch1" : "busch2", x: cx, z: cz, s: 0.9 + rnd() * 0.5, r: rnd() * 6.28, farbe: KRONE.busch });
+      if (w < 0.09) out.push({ modell: rnd() < 0.5 ? "busch1" : "busch2", x: cx, z: cz, s: 0.9 + rnd() * 0.5, r: rnd() * 6.28, farbe: (BUSCH_REGION[region] ?? KRONE.busch) });
       else if (wald && w < 0.2) out.push({ modell: aus(region === "mythic_forest" ? ["pwfarn1", "pwfarn2", "pwpilzchen1", "pwpilzchen2", "pwpilzchen3", "pwmoosstein1", "pwfarnschnecke1"] : ["pwfarn1", "pwfarn2", "pwmoosstein1", "pwfarnschnecke1"]), x: cx + (rnd() - 0.5) * 0.6, z: cz + (rnd() - 0.5) * 0.6, s: 0.5 + rnd() * 0.3, r: rnd() * 6.28 });
       else if (w < 0.13 && detail === 1) baum(baumart(x, y), cx, cz, 0);
     } else if (c === "#" && !k.innen) {

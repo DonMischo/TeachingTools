@@ -51,7 +51,12 @@
     "bes_hueter_moor",
     "bes_hueter_caves",
     "bes_hueter_mountains",
-    "bes_hueter_underworld"
+    "bes_hueter_underworld",
+    "bes_hueter_desert",
+    "bes_hueter_rainforest",
+    "bes_hueter_sea",
+    "bes_hueter_ice",
+    "bes_hueter_sky"
   ],
   "frames": [
     "idle_1",

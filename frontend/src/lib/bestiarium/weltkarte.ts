@@ -13,7 +13,7 @@ import { gebietStufe, stufeNr } from "./stufen";
 import { imUmland, stellen, truhen, wesenPlan, type Welt } from "./weltbau";
 import { TARNUNGEN, type Tarnung } from "./mimik";
 import { versteckt, type Stand } from "./stand";
-import { EREIGNISSE, freieWesen } from "./ereignisse";
+import { EREIGNISSE, freieWesen, type Wann } from "./ereignisse";
 import { dingName, zugangFehlt } from "./zugang";
 
 const T = (de: string, en: string): Text => ({ de, en });
@@ -24,7 +24,15 @@ export const BLOCK = 4;
 /** so weit sieht man (in Feldern) */
 export const SICHT = 7;
 
-export type MarkeArt = "haendler" | "truhe" | "mimik" | "wesen" | "stein" | "kaempfer" | "koeder" | "nachtgast" | "sarg" | "wache" | "portal" | "ausgang";
+/** Wann sich ein Wesen zeigt (Hinweis auf der Weltkarte) */
+const ZEIT_HINWEIS: Record<Wann, Text> = {
+  daemmerung: T("Nur in der Dämmerung, am Morgen und am Abend.", "Only at dusk and dawn."),
+  nacht: T("Nur nachts.", "Only at night."),
+  vollmond: T("Nur in Vollmondnächten (jede siebte Nacht).", "Only on full-moon nights (every seventh night)."),
+  dezember: T("Nur im Dezember.", "Only in December."),
+  rauhnaechte: T("Nur in den Rauhnächten (25. Dezember bis 6. Januar).", "Only in the Twelve Nights (25 December to 6 January)."),
+};
+export type MarkeArt = "haendler" | "truhe" | "mimik" | "wesen" | "stein" | "kaempfer" | "koeder" | "nachtgast" | "sarg" | "wache" | "auftauchen" | "portal" | "ausgang";
 export interface Marke {
   art: MarkeArt; p: Punkt; text: Text; /** zum Beispiel Kartenklasse oder Laden */ id?: string;
   /** Bild statt des Standardbildes der Art (zum Beispiel Hammer für die Schmiede) */ icon?: string;
@@ -97,7 +105,7 @@ export function mimikEntlarvt(s: Stand, schl: string): Stand {
  * möglichst nebeneinander. Regionen, die hier fehlen, kommen ans Ende ihrer Zeile.
  */
 const REIHE: string[] = [
-  "mountains", "castle", "underworld", "graveyard", "caves", STADT, "village", "waters", "dark_forest", "mythic_forest", "forest", "moor",
+  "mountains", "sky", "ice", "castle", "underworld", "desert", "rainforest", "sea", "graveyard", "caves", STADT, "village", "waters", "dark_forest", "mythic_forest", "forest", "moor",
   "village_japan", "village_china", "village_africa", "village_oceania",
   "village_southeast_asia", "village_steppe", "village_india", "village_middle_east", "village_americas",
 ];
@@ -202,6 +210,10 @@ export function markierungen(welt: Welt, s: Stand, ort: string): Marke[] {
     if (e.ort !== ort || !e.p || e.art === "nachtbesuch") continue;
     const p = imUmland(welt, ort, e.p);
     if (!sichtbar(p)) continue;
+    if (e.art === "auftauchen") {
+      aus.push({ art: "auftauchen", p, id: e.id, text: e.name, info: [T("Zeigt sich zu seiner Zeit", "Shows itself in its own time"), e.beschreibung, ZEIT_HINWEIS[e.wann ?? "nacht"]] });
+      continue;
+    }
     if (e.art === "sarg" || e.art === "wache") {
       aus.push({ art: e.art, p, id: e.id, text: e.name, info: [e.art === "wache" ? T("Wächter", "Guardian") : T("Sarg", "Coffin"), e.beschreibung, e.nurNachts ? T("Nur nachts tut sich hier etwas.", "Only at night does anything happen here.") : T("Hier schläft etwas, das sich wecken lässt.", "Something sleeps here that can be woken.")] });
       continue;
@@ -210,7 +222,7 @@ export function markierungen(welt: Welt, s: Stand, ort: string): Marke[] {
     aus.push({
       art: koeder ? "koeder" : "nachtgast", p, id: e.id, text: e.name,
       info: [koeder ? T("Lockplatz", "Lure spot") : T("Nachtgast", "Night guest"), e.beschreibung,
-        koeder ? T("Köder auslegen: nur nachts. Köder baut der Fallensteller.", "Lay a lure here: at night only. The trapper makes lures.") : T("Nachts wacht hier etwas auf.", "Something wakes up here at night.")],
+        koeder ? (e.nurNachts ? T("Köder auslegen: nur nachts. Köder baut der Fallensteller.", "Lay a lure here: at night only. The trapper makes lures.") : T("Köder auslegen: jederzeit, dann ist eine Weile Pause. Köder baut der Fallensteller.", "Lay a lure here: at any time, then it rests for a while. The trapper makes lures.")) : T("Nachts wacht hier etwas auf.", "Something wakes up here at night.")],
     });
   }
   // Teleportstein: eingetragen, sobald man das Feld gesehen hat; berührt man ihn, bringt er einen von überall hierher und zurück

@@ -265,6 +265,10 @@ function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, s
  * Die Regeln eines Duells hängen an den Stufen, nicht an der Deckgröße: Es gilt für beide die kleinere Stufe (Plätze je Ort,
  * Handgröße). Fehlt eine Stufe, wird sie aus der Kartenzahl geschätzt.
  */
+/** Nach einer Jagd: Die Spielerin hält zwei Karten weniger auf der Hand (mindestens vier), und der Gegner beginnt */
+export const NACHTEIL_HAND = 2;
+export const handicap = (hand: number, nachteil?: boolean): { handZiel: [number, number]; beginnt?: 0 | 1 } =>
+  nachteil ? { handZiel: [Math.max(4, hand - NACHTEIL_HAND), hand], beginnt: 1 } : { handZiel: [hand, hand] };
 export function duellRegeln(deck: string[], gegnerDeck: string[], meineStufe?: number, gegnerRang?: number, hoeher = false): { proOrt: number; hand: number } {
   const s0 = meineStufe ? stufeNr(meineStufe) : stufeFuerKarten(deck.length), s1 = gegnerRang ? stufeNr(gegnerRang) : meineStufe ? stufeNr(meineStufe) : stufeFuerKarten(gegnerDeck.length);
   // Tritt ein Mensch eine Stufe über dir an, gelten die Regeln seiner Stufe (du kämpfst wie auf der nächsten Stufe)
@@ -313,7 +317,7 @@ function DuellGegenComputer(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlB
     const cw = computerWahl(p.gegnerDeck, anteil.gegner, p.fokus);
     const o = { orte: orteAus(w, cw, Math.random, anteil.vor), heim: [w[0], cw[0]] as [OrtArt | undefined, OrtArt | undefined] };
     const { proOrt: pr, hand } = duellRegeln(p.deck, p.gegnerDeck, p.meineStufe, p.gegnerRang, hoeher);
-    const neu = neuesDuell(p.deck, p.gegnerDeck, Math.random, { legende: p.legende, bonus: p.bonus, studiert: p.studiert, studiertGegner: p.gegnerStudiert, orte: o.orte, heimOrte: o.heim, proOrt: [pr, pr], handZiel: [hand, hand] });
+    const neu = neuesDuell(p.deck, p.gegnerDeck, Math.random, { legende: p.legende, bonus: p.bonus, studiert: p.studiert, studiertGegner: p.gegnerStudiert, orte: o.orte, heimOrte: o.heim, proOrt: [pr, pr], ...handicap(hand, p.nachteil) });
     setAutoErg(spieleAutomatisch({ ...neu, regeln: wuerfleRegeln(neu.orte) }, p.stufe ?? "mittel"));
   };
   if (autoErg) return <AutoAnsicht erg={autoErg} gegnerName={p.gegnerName} sprache={p.sprache} onEnde={p.onEnde} />;
@@ -341,7 +345,8 @@ function DuellGegenComputer(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlB
   return <Brett {...p} orte={orte.orte} heimOrte={orte.heim} />;
 }
 
-function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mittel", sprache, bonus, studiert, gegnerStudiert, orte, heimOrte, gegnerRang, meineStufe, hoeher, fokus, fern, onEnde }: {
+function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mittel", sprache, bonus, studiert, gegnerStudiert, orte, heimOrte, gegnerRang, meineStufe, hoeher, fokus, fern, nachteil, onEnde }: {
+  /** eine Jagd hat die Spielerin eingeholt (jagd.ts): Sie spielt mit weniger Handkarten, der Gegner beginnt */ nachteil?: boolean;
   /** gegen einen Menschen statt gegen den Computer */ fern?: FernSpiel;
   /** ein Mensch eine Stufe über dir: Regeln seiner Stufe */ hoeher?: boolean;
   /** ein Mensch (Trainer, Hüter, Meister): Er behält mindestens eine der drei Ortswahlen */ menschen?: boolean;
@@ -369,7 +374,7 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
     // Größere Decks dürfen mehr Karten an einen Ort legen und halten mehr Karten auf der Hand
     // Gleiche Regeln für beide Seiten: Es gilt die kleinere Stufe (Plätze je Ort, Handgröße). Die Stufe zeigt sich in der Reserve.
     const { proOrt: pr, hand } = duellRegeln(deck, gegnerDeck, meineStufe, gegnerRang, hoeher);
-    const neu = neuesDuell(deck, gegnerDeck, Math.random, { legende, bonus, studiert, studiertGegner: gegnerStudiert, orte, heimOrte, proOrt: [pr, pr], handZiel: [hand, hand] });
+    const neu = neuesDuell(deck, gegnerDeck, Math.random, { legende, bonus, studiert, studiertGegner: gegnerStudiert, orte, heimOrte, proOrt: [pr, pr], ...handicap(hand, nachteil) });
     return { ...neu, regeln: wuerfleRegeln(neu.orte) };
   });
   const [wahl, setWahl] = useState<string | null>(null);

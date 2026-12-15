@@ -23,7 +23,8 @@ import { hausVon, imUmland } from "@/lib/bestiarium/weltbau";
 import { fokusText, HUETER_FOKUS, HUETER_RANG, PRUEFUNG_FOKUS, PRUEFUNG_PLUS, pruefungKey, REGION_TIEFE, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBeute, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { ersetzeAlteKarten, fangJeRegion, zuHaben } from "@/lib/bestiarium/stand";
 import { HART_STUDIERT, lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } from "@/lib/bestiarium/schwierigkeit";
-import { fackelAn, leuchtet } from "@/lib/bestiarium/licht";
+import { fackelAn, istFinster, leuchtet } from "@/lib/bestiarium/licht";
+import { abstand as jagdAbstand, jagdSchritt, neuerJaeger, SICHTWEITE, startFeld, type Jaeger } from "@/lib/bestiarium/jagd";
 import { getragenSichtbar } from "@/lib/bestiarium/hilfsmittel";
 import { dunkelheit, nachtAm, ZEIT_SCHRITT_MS, phase, tageszeit, uhrzeit, zeitAbgleich } from "@/lib/bestiarium/zeit";
 import { abstandZu, aufstieg, gebieteDerStufe, naechsterHueter, kartenLimit, pruefungNachtragen, pruefungOffen, stufeNr, stufeVon, trainerStufe, type StufeNr } from "@/lib/bestiarium/stufen";
@@ -58,7 +59,7 @@ import { Vorlesen } from "./Vorlesen";
 import { klang, musik, stueckFuer } from "@/lib/bestiarium/klang";
 import { ARENA_MEISTER, ARENA_PAUSE_MS, arenaPreis, arenaRuhtBis, DINGE, duellBonus, duellLohn, fundstuecke, holzDa, holzHolen, holzStellen, SELTENHEIT, verliesMaterial, wahlBonus, type ArenaRang, type Laden } from "@/lib/bestiarium/gegenstaende";
 import { Schmiede } from "./Schmiede";
-import { auslegen, EREIGNISSE, ereignisMit, istTat, freieWesen, fensterIstAuf, fensterUmschalten, gastDa, gastVermerken, istDunkel, istNacht, istSchlafraum, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken, type Ereignis } from "@/lib/bestiarium/ereignisse";
+import { auftauchenGeht, auslegen, EREIGNISSE, ereignisMit, istTat, freieWesen, fensterIstAuf, fensterUmschalten, gastDa, gastVermerken, istDunkel, istNacht, istSchlafraum, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken, wegGehen, type Ereignis } from "@/lib/bestiarium/ereignisse";
 import { KOEDER_REZEPTE } from "@/lib/bestiarium/gegenstaende";
 import { dingName, kundeErhalten, kundeVon, rufusHinweise, stoffAusQuelle, stoffErhalten, zugangFehlt } from "@/lib/bestiarium/zugang";
 import { Speicher } from "./Speicher";
@@ -90,7 +91,7 @@ type Popup = "karte" | "tasche";
 /** Darstellung der Welt: 3D im Bilderbuch-Stil oder die ruhige Kachelkarte (weniger Reize, alles auf einen Blick) */
 type Stil = "3d" | "kachel";
 /** Wer einem gegenübersteht: Wesen, Hüter, Trainer, Mimik oder das Wesen im Innersten eines Verlieses */
-type Gegner = { gegner: string; legende?: string; stufe: Stufe; wesen?: Karte; hueter?: boolean; /** Stufenprüfung (Stufe, die man besteht): der vierte Hüter */ pruefung?: number; /** Truhe, in der die Mimik sitzt */ truhe?: string;
+type Gegner = { gegner: string; /** eine Jagd hat dich eingeholt: Duell mit Nachteil (jagd.ts) */ nachteil?: boolean; legende?: string; stufe: Stufe; wesen?: Karte; hueter?: boolean; /** Stufenprüfung (Stufe, die man besteht): der vierte Hüter */ pruefung?: number; /** Truhe, in der die Mimik sitzt */ truhe?: string;
   /** Stufe des Gegners (1 Lehrling … 5 Erzmeister) und sein Schwerpunkt */ rang?: StufeNr; fokus?: Wert; /** Kennung des Trainers (Meister in der Welt): "<ort>:<id>" */ trainer?: string;
   /** Duell im Innersten dieses Verlieses: Dort verbrauchte Karten stehen nicht zur Wahl */ verlies?: Verlies;
   /** Duell in der Arena: Rang und Eintritt (bei Remis zurück) */ arena?: { rang: ArenaRang; meister: string } };
@@ -518,6 +519,74 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     setMeldung(sprache === "de" ? "💨 Etwas ist davongehuscht! Scheue Wesen erreichst du nur schleichend (Umschalt halten)." : "💨 Something darted away! You only reach shy creatures by sneaking (hold Shift).");
   }, [pos]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ── Jagd (jagd.ts): Ein Wesen pirscht sich an, Fackellicht hält es auf Abstand, wer eingeholt wird, kämpft mit Nachteil ──
+  const [jagd, setJagd] = useState<{ e: Ereignis; j: Jaeger; gesehen: boolean } | null>(null);
+  const [nachteilFuer, setNachteilFuer] = useState<string | null>(null);
+  const jagdRef = useRef(jagd);
+  jagdRef.current = jagd;
+  const jagdWelt = useRef({ pos, stand, karte, dunkel });
+  jagdWelt.current = { pos, stand, karte, dunkel };
+  const betreten = useRef({ ort: ortId, seit: Date.now() });
+  /** Die Jagd ist vorbei (gleich wie): Das Wesen ruht für die Pause des Ereignisses */
+  const jagdEnde = (e: Ereignis) => { setStand(s => ({ ...s, ereignisse: { ...s.ereignisse, [e.id]: Date.now() } })); setJagd(null); jagdRef.current = null; };
+  /** Eingeholt: Ein Duell beginnt mit Nachteil; bei Rätseln und Gesprächen fallen Taler aus dem Beutel */
+  const jagdGefangen = (e: Ereignis) => {
+    jagdEnde(e);
+    const k = karteMit(e.wesen);
+    if (!k) return;
+    const art = begegnungBeimErscheinen(k, stand, welt.saat);
+    const duell = art === "duel" || art === "legendary_duel";
+    if (duell) setNachteilFuer(k.id); else setStand(s => ({ ...s, taler: Math.max(0, (s.taler ?? 0) - 15) }));
+    ereignisFenster(t(e.name, sprache), [t(e.hinweis!.gefangen, sprache), ...(duell ? [] : [de ? "Du verlierst 15 Taler." : "You lose 15 thalers."])],
+      [{ label: de ? "Hinsehen" : "Look", haupt: true, tu: () => { ereignisZu(); zeigeStadtWesen(e.wesen); } }]);
+  };
+  /** Ansprechen: Wer sich ihm stellt, bevor er einen einholt, spielt normal */
+  const jagdStellen = () => {
+    const cur = jagdRef.current;
+    if (!cur) return;
+    jagdEnde(cur.e);
+    ereignisFenster(t(cur.e.name, sprache), [t(cur.e.hinweis!.gestellt, sprache)], [{ label: de ? "Hinsehen" : "Look", haupt: true, tu: () => { ereignisZu(); zeigeStadtWesen(cur.e.wesen); } }]);
+  };
+  // Wer die Karte verlässt, beendet die Jagd; die Zeit in der neuen Region zählt ab dem Betreten
+  useEffect(() => {
+    betreten.current = { ort: ortId, seit: Date.now() };
+    if (jagdRef.current) { const e = jagdRef.current.e; jagdEnde(e); }
+  }, [ortId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Beginn: nach einer Weile in der Region, zur rechten Zeit, außerhalb der Sicht
+  useEffect(() => {
+    if (jagdRef.current || fensterRef.current || !pos || !karte || karte.innen || ortId !== region || nachteilFuer) return;
+    for (const e of EREIGNISSE) {
+      if (e.art !== "jagd" || e.ort !== region || !e.hinweis) continue;
+      if (Date.now() - betreten.current.seit < (e.anlauf ?? 25_000) || !auftauchenGeht(stand, e, uhr).ok) continue;
+      const p = startFeld(karte, pos);
+      if (!p) continue;
+      const neu = { e, j: neuerJaeger(p, Date.now()), gesehen: false };
+      jagdRef.current = neu;
+      setJagd(neu);
+      setMeldung(t(e.hinweis.beginn, sprache));
+      break;
+    }
+  }, [uhr]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Der Jäger rückt vor, solange nichts offen ist
+  useEffect(() => {
+    if (!jagd) return;
+    const i = window.setInterval(() => {
+      const cur = jagdRef.current, w = jagdWelt.current;
+      if (!cur || fensterRef.current || !w.pos || !w.karte) return;
+      const nacht = !!w.stand.nacht || istFinster(region);
+      const fackel = fackelAn(w.stand) && (nacht || w.dunkel > 0.2);
+      const r = jagdSchritt(cur.j, w.pos, w.karte, { jetzt: Date.now(), schritt: cur.e.schritt ?? 800, nacht, fackel });
+      if (r.ausgang === "verloren") { jagdEnde(cur.e); setMeldung(t(cur.e.hinweis!.verloren, sprache)); return; }
+      if (r.ausgang === "gefangen") { jagdGefangen(cur.e); return; }
+      const gesehen = cur.gesehen || jagdAbstand(r.jaeger.p, w.pos) <= SICHTWEITE;
+      const neu = { e: cur.e, j: r.jaeger, gesehen };
+      jagdRef.current = neu;
+      setJagd(neu);
+      if (gesehen && !cur.gesehen) setMeldung(t(cur.e.hinweis!.gesehen, sprache));
+    }, 300);
+    return () => window.clearInterval(i);
+  }, [!!jagd]); // eslint-disable-line react-hooks/exhaustive-deps
+
   /** 3D: Wirbel in den Ruinenbögen, die in ein Verlies führen. Mitte des Bogens wie in der Szene: Ecke des Verstecks + halber Grundriss */
   const wirbel3d = useMemo(() => {
     if (stil !== "3d") return undefined;
@@ -595,11 +664,19 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         render: nah => <span aria-hidden style={{ display: "block", width: 84, height: 60, borderRadius: "50%", transition: "box-shadow .2s",
           boxShadow: nah || bereit ? `0 0 ${nah ? 18 : 10}px ${nah ? 6 : 3}px ${bereit ? "rgba(255,120,60,.6)" : "rgba(200,190,180,.35)"}` : "none" }} /> });
     }
+    // Jagd: Der Jäger ist erst in Sichtweite zu sehen; Ansprechen stellt ihn
+    if (jagd && pos && jagdAbstand(jagd.j.p, pos) <= SICHTWEITE) {
+      os.push({ id: `j:${jagd.e.id}`, p: jagd.j.p, art: "person", label: de ? "Verfolger" : "Stalker",
+        render: nah => <span aria-hidden style={{ fontSize: 26, opacity: nah ? 1 : 0.85, filter: "drop-shadow(0 0 7px #b91c1c)" }}>{jagd.e.icon}</span> });
+    }
     // Hauptstadt: Lockplätze, der Wasserspeier und Betten zum Schlafen (Ereignisse, ereignisse.ts)
     for (const e of EREIGNISSE) {
       if (e.ort !== ortId || !e.p || e.art === "nachtbesuch") continue;
+      // Auftauchen: Das Zeichen steht nur da, solange sich das Wesen zeigt; bei einmaligen bleibt die Sichtung
+      const geht = e.art === "auftauchen" ? auftauchenGeht(stand, e, uhr) : null;
+      if (geht && !geht.ok && geht.grund !== "da") continue;
       // Särge leuchten, wenn sich gerade etwas wecken ließe
-      const wach = e.art === "nachtgast" ? gastDa(stand, e) : istTat(e) ? lockenGeht(stand, e).ok : false;
+      const wach = e.art === "nachtgast" ? gastDa(stand, e) : istTat(e) ? lockenGeht(stand, e).ok : geht ? geht.ok : false;
       const icon = e.icon ?? (e.art === "nachtgast" ? (wach ? "👹" : "🗿") : e.nurNachts ? "🌙" : "🪤");
       os.push({ id: `e:${e.id}`, p: imUmland(welt, ortId, e.p), art: "person", label: t(e.name, sprache),
         render: nah => <span aria-hidden style={{ fontSize: 17, opacity: nah ? 1 : 0.75, filter: wach ? "drop-shadow(0 0 6px #f59e0b)" : "drop-shadow(0 1px 1px rgba(0,0,0,.6))" }}>{icon}</span> });
@@ -637,7 +714,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         render: () => istLexi ? <LexiSprite animation="idle" groesse={40} /> : <Sprite src={npcBild(n.figur, n.look)} frame={{ x: 0, y: 0, w: 32, h: 32 }} scale={1.5} /> });
     }
     return os;
-  }, [hier, dinge, funde, holz, truhen, leuteHier, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht, stellenHier, jetzt, stil, dunkel > 0.2]);
+  }, [hier, dinge, funde, holz, truhen, leuteHier, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht, stellenHier, jetzt, stil, dunkel > 0.2, jagd]);
 
   /**
    * Die Spielfigur drückt gegen ein Wesen oder eine Person, die im Weg steht: Sie tritt ein Feld zur Seite (quer zur Laufrichtung,
@@ -685,6 +762,38 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       if (!istNacht(stand)) { ereignisFenster(name, [t(e.beschreibung, sprache)], [{ label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]); return; }
       if (!gastDa(stand, e)) { ereignisFenster(name, [de ? "Der Wasserspeier hat sich für diese Nacht wieder zu Stein gelegt." : "The gargoyle has turned back to stone for tonight."], [{ label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]); return; }
       ereignisFenster(name, [t(e.ausgelegt, sprache)], [{ label: de ? "Ansprechen" : "Speak to it", haupt: true, tu: () => { setStand(s => gastVermerken(s, e.id)); ereignisZu(); zeigeStadtWesen(e.wesen); } }, { label: de ? "Lieber nicht" : "Better not", tu: ereignisZu }]);
+      return;
+    }
+    // Auftauchen: Das Wesen zeigt sich nur zu seiner Zeit; wie man sich verhält, entscheidet (Wege, ereignisse.ts)
+    if (e.art === "auftauchen") {
+      const da = auftauchenGeht(stand, e, uhr);
+      if (!da.ok) {
+        const SPRUCH = {
+          zeit: { de: "Im Moment ist hier nichts zu sehen. Es zeigt sich nur zu einer bestimmten Zeit; frag Leute nach Gerüchten oder schau auf die Weltkarte.", en: "There is nothing to see here right now. It shows itself only at a certain time; ask people for rumours or look at the world map." },
+          pause: { de: "Es hat sich gerade erst zurückgezogen. Warte eine Weile.", en: "It has just withdrawn. Wait for a while." },
+          da: { de: "Hier hast du es gesehen. Seine Karte liegt in deinem Buch; nur die Erinnerung bleibt am Ufer.", en: "You saw it here. Its card is in your book; only the memory remains on the shore." },
+        } satisfies Record<string, { de: string; en: string }>;
+        ereignisFenster(name, [t(e.beschreibung, sprache), t(SPRUCH[da.grund], sprache)], [{ label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]);
+        return;
+      }
+      const wegButtons = (e.wege ?? []).map(w => {
+        const ding = w.braucht ? DINGE[w.braucht] : undefined, fehlt = !!w.braucht && !stand.tasche.includes(w.braucht);
+        return {
+          label: `${ding?.icon ? ding.icon + " " : ""}${t(w.label, sprache)}${fehlt ? (de ? ` (fehlt: ${t(ding?.name, "de")})` : ` (missing: ${t(ding?.name, "en")})`) : ""}`,
+          haupt: !fehlt && w.folge === "kommt",
+          tu: () => {
+            if (fehlt) { ereignisFenster(name, [t(e.beschreibung, sprache), de ? `Dafür brauchst du ${ding?.icon ?? ""} ${t(ding?.name, "de")}. Der Fallensteller Rufus in der Hauptstadt macht es aus Fundstücken.` : `For this you need ${ding?.icon ?? ""} ${t(ding?.name, "en")}. Rufus the trapper in the capital makes it from finds.`], [{ label: de ? "Zurück" : "Back", tu: () => ereignisAnsprechen(e) }, { label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]); return; }
+            const f = wegGehen(stand, e, w);
+            if (!f) return;
+            setStand(f.stand);
+            const folgeZeile = f.verlust ? [de ? `Du verlierst ${f.verlust} Taler.` : `You lose ${f.verlust} thalers.`] : [];
+            ereignisFenster(name, [t(w.text, sprache), ...folgeZeile], f.folge === "kommt"
+              ? [{ label: de ? "Hinsehen" : "Look", haupt: true, tu: () => { ereignisZu(); zeigeStadtWesen(e.wesen); } }]
+              : [{ label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]);
+          },
+        };
+      });
+      ereignisFenster(name, [t(e.beschreibung, sprache), t(e.ausgelegt, sprache)], [...wegButtons, { label: de ? "Lieber zurücktreten" : "Better step back", tu: ereignisZu }]);
       return;
     }
     const geht = lockenGeht(stand, e);
@@ -792,6 +901,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     if (art === "b") { bettMenue(); return; }
     if (art === "l") { lagerMenue(); return; }
     if (art === "u") { ritualkreis(); return; }
+    if (art === "j") { jagdStellen(); return; }
     if (art === "r") {
       if (!inStadt && !stand.steine?.includes(region)) {
         setStand(s => ({ ...s, steine: [...new Set([...(s.steine ?? []), region])] }));
@@ -1126,7 +1236,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           onStart={deck => { setKampf(kp => (kp ? { ...kp, deck } : kp)); if (stand.schwer) setStand(s => ({ ...s, erschoepft: deck.filter(id => karteMit(id)?.sterne === 3) })); }} onZurueck={() => setKampf(null)} />
       ) : kampf ? (
         <DuellBrett key={kampf.gegner + (kampf.wesen?.id ?? "")} deck={kampf.deck ?? KEINE_KARTEN} gegnerDeck={kampf.gegnerDeck} meineStufe={meine.nr}
-          gegnerRang={kampf.rang} hoeher={!!(kampf.trainer || kampf.hueter) && abstandZu(meine.nr, kampf.rang ?? 0) === "eins"} menschen={!!(kampf.trainer || kampf.hueter || kampf.arena)} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={{ ...wahlBonus(stand), prozentGegner: kampf.gegnerProzent }} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
+          nachteil={kampf.nachteil} gegnerRang={kampf.rang} hoeher={!!(kampf.trainer || kampf.hueter) && abstandZu(meine.nr, kampf.rang ?? 0) === "eins"} menschen={!!(kampf.trainer || kampf.hueter || kampf.arena)} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={{ ...wahlBonus(stand), prozentGegner: kampf.gegnerProzent }} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
           onEnde={ende => {
             const k = kampf.wesen;
             setStand(s => merkeDuell(s, ende));   // Siegesserie: davon hängt ab, wie stark die nächsten Gegner werden
@@ -1536,9 +1646,9 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       {begegnung && texte[begegnung.karte.id] && (
         <Begegnung karte={begegnung.karte} text={texte[begegnung.karte.id]} art={begegnung.art} tasche={stand.tasche} sprache={sprache}
           stufe={stand.karten[begegnung.karte.id]} kopien={stand.kopien?.[begegnung.karte.id]}
-          onSchliessen={() => setBegegnung(null)}
+          onSchliessen={() => { setBegegnung(null); setNachteilFuer(null); }}
           staerke={begegnung.art === "duel" || begegnung.art === "legendary_duel" ? staerkeVon(wesenGegner(begegnung.karte, begegnung.art)) ?? undefined : undefined}
-          onDuell={aktuellesDeck(stand) ? () => { fordere(wesenGegner(begegnung.karte, begegnung.art)); setBegegnung(null); } : null}
+          onDuell={aktuellesDeck(stand) ? () => { fordere({ ...wesenGegner(begegnung.karte, begegnung.art), nachteil: nachteilFuer === begegnung.karte.id }); setNachteilFuer(null); setBegegnung(null); } : null}
           onGewonnen={abgegeben => {
             const k = begegnung.karte;
             if ((stand.begegnet?.[k.id] ?? 0) > Date.now() - 5000) return;   // schon gewertet

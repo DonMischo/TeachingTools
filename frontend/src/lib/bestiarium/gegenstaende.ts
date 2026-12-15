@@ -75,6 +75,20 @@ const KOEDER_DINGE: Record<string, Ding> = {
   fackel: { ...ware("🔥", "Fackel", "Torch", "ungewoehnlich", 30, "Eine Fackel aus Holz, Wolle und Harz. Nachts leuchtet sie rund um dich: Du siehst weiter und Wesen, die das Dunkel lieben, sehen dich zuerst nicht mehr. Man baut sie nur einmal.", "A torch of wood, wool and resin. At night it lights the area around you. You only make it once."), einmalig: true },
   koeder_zucker: ware("🍬", "Zuckerköder", "Sugar lure", "ungewoehnlich", 25, "Klebrig, süß und unwiderstehlich für alles Kleine mit Hörnern.", "Sticky, sweet and irresistible to anything small with horns."),
   koeder_klapper: ware("🔔", "Klapperköder", "Rattle lure", "ungewoehnlich", 30, "Scheppert und klappert. Geister hassen Lärm so sehr, dass sie kommen, um ihn abzustellen.", "Clatters and jingles. Ghosts hate noise so much that they come to stop it."),
+  // Köder für die Lockplätze der Regionen (Abschnitt 6)
+  koeder_sack: ware("🎒", "Sack und Laterne", "Sack and lantern", "ungewoehnlich", 30, "Ein Wollsack und eine Laterne: So geht in der Pfalz die Elwetritsche-Jagd. Nur etwas für die Nacht.", "A woollen sack and a lantern: that is how the Elwetritsche hunt goes in the Palatinate. Strictly for the night."),
+  koeder_rahm: ware("🥛", "Schale Rahm", "Bowl of cream", "ungewoehnlich", 20, "Eine Schale frischer Rahm für die Hausgeister Schottlands: Wer sie pflegt, dem hilft der Brownie nachts im Haus.", "A bowl of fresh cream for Scotland's house spirits: whoever looks after them gets the brownie's help at night."),
+  koeder_gruetze: ware("🥣", "Grütze mit Butter", "Porridge with butter", "ungewoehnlich", 20, "Ein Napf Grütze mit einem Klecks Butter obenauf: Das stellt man in Skandinavien dem Tomte hin.", "A bowl of porridge with a pat of butter on top: that is what people in Scandinavia leave out for the tomte."),
+  koeder_brotsalz: ware("🍞", "Brot und Salz", "Bread and salt", "ungewoehnlich", 20, "Brot und Salz gehören in slawischen Ländern zur Gastfreundschaft, auch für den Hausgeist Domovoi.", "Bread and salt are part of hospitality in Slavic lands, also for the house spirit Domovoi."),
+  koeder_rueben: ware("🥕", "Korb Rüben", "Basket of turnips", "ungewoehnlich", 20, "Ein Korb voller Rüben: Der Berggeist Rübezahl soll Rüben gezählt haben, bis er sich verzählte.", "A basket full of turnips: the mountain spirit Rübezahl is said to have counted turnips until he lost count."),
+  koeder_hangsack: ware("🧺", "Sack am Hang", "Sack on the slope", "ungewoehnlich", 30, "Ein Sack mit Seil: So lauern Neulinge dem Dahu am Berghang auf, während die anderen ihn treiben.", "A sack with a rope: that is how newcomers lie in wait for the dahu on the mountain slope while the others drive it."),
+  koeder_gurke: ware("🥒", "Gurke", "Cucumber", "ungewoehnlich", 20, "In Japan gelten Gurken als Lieblingsspeise des Kappa. Er ist höflich und verbeugt sich, wenn man sich vor ihm verbeugt.", "In Japan cucumbers are said to be the kappa's favourite food. He is polite and bows back if you bow to him."),
+  koeder_schuh: ware("👞", "Alter Schuh", "Old shoe", "ungewoehnlich", 25, "Ein abgetragener Schuh, genau richtig für den irischen Leprechaun: Er ist Schuhmacher.", "A worn shoe, just right for the Irish leprechaun: he is a cobbler."),
+  koeder_ziege: ware("🐐", "Ziegenköder am Strick", "Goat lure on a rope", "magisch", 40, "Wolle, Milch und ein Strick duften wie eine Ziege. Seit 1995 erzählt man in Amerika vom Chupacabra, dem »Ziegensauger«.", "Wool, milk and a rope smell like a goat. Since 1995 people in the Americas have told of the chupacabra, the “goat sucker”."),
+  koeder_alraune: ware("🐕", "Strick und Hundekuchen", "Rope and dog biscuit", "ungewoehnlich", 25, "Der Hund zieht die Alraune am Strick aus dem Boden, ohne dass man ihren Schrei hört, sagt der alte Brauch.", "The dog pulls the mandrake out of the ground on the rope without anyone hearing its scream, says the old custom."),
+  koeder_spiegel: ware("🪞", "Spiegelschild", "Mirror shield", "magisch", 60, "Ein blank polierter Schild: Perseus sah Medusa nur im Spiegelbild an und blieb so aus Fleisch und Blut.", "A highly polished shield: Perseus looked at Medusa only in its reflection and so stayed flesh and blood."),
+  zaumzeug: ware("🐴", "Zaumzeug", "Bridle", "ungewoehnlich", 30, "Mit Eisen am Gebiss und Leder am Kopf. Wer ein Wasserpferd zäumt, hat es in der Hand, solange er festhält.", "Iron at the bit and leather at the head. Whoever bridles a water horse holds it for as long as he keeps hold."),
+  ohrenwachs: ware("🕯️", "Ohrenwachs", "Ear wax", "ungewoehnlich", 15, "Weiches Wachs für die Ohren. Odysseus verstopfte damit seinen Ruderern die Ohren, als sie an den Sirenen vorbeifuhren.", "Soft wax for the ears. Odysseus stopped his rowers' ears with it when they sailed past the sirens."),
 };
 for (const d of Object.values(KOEDER_DINGE)) d.art = "koeder";
 
@@ -93,6 +107,11 @@ const REISE_DINGE: Record<string, Ding> = {
   faehrtenzeichen: { ...ware("🐾", "Fährtenzeichen", "Trail signs", "magisch", 20, "Jäger Konrad hat dir gezeigt, wie die Fährtenleser ihre Zeichen setzen: geritzte Steine und geknickte Halme. Damit findest du durch das Gras der Weiten Länder.", "Konrad the hunter showed you how the trackers leave their signs: scratched stones and bent grass. With them you find your way through the grass of the Wide Lands."), einmalig: true },
   empfehlungsschreiben: { ...ware("📨", "Empfehlungsschreiben", "Letter of introduction", "magisch", 20, "Ein paar Zeilen von Schreinwächter Daichi mit dem Siegel des Schreins. Der Fährmann am Gelben Fluss setzt dich damit über.", "A few lines from Daichi the shrine guardian, sealed by the shrine. With it the ferryman on the Yellow River takes you across."), einmalig: true },
   totenkerzen: { ...ware("🕯️", "Totenkerzen", "Candles of the dead", "magisch", 60, "Sieben schwarze Kerzen aus Grabwachs. Im Ritualkreis auf dem Friedhof entzündet, öffnen sie den Weg in die Unterwelt und wieder hinaus.", "Seven black candles of grave wax. Lit in the ritual circle on the graveyard, they open the way into the underworld and back out."), einmalig: true },
+  wuestenschleier: { ...ware("🧕", "Wüstenschleier", "Desert veil", "ungewoehnlich", 40, "Ein langer Schleier aus Kamelhaar und Wolle, um Kopf und Gesicht gewickelt. Die Tuareg tragen so einen (Tagelmust), der Sand und Sonne abhält.", "A long veil of camel hair and wool wound round head and face. The Tuareg wear one (tagelmust) to keep out sand and sun."), einmalig: true },
+  boot: { ...ware("⛵", "Boot", "Boat", "ungewoehnlich", 60, "Ein kleines Boot aus Planken, mit Teer gedichtet und mit einem Segel aus Wolle. Ohne so ein Boot kommst du nicht über das offene Wasser zu den Inseln.", "A small boat of planks, caulked with tar and fitted with a woollen sail. Without a boat like this you cannot cross the open water to the islands."), einmalig: true },
+  machete: { ...ware("🔪", "Machete", "Machete", "ungewoehnlich", 45, "Eine breite Klinge mit kurzem Holzgriff. Im Dschungel kappt man damit Ranken und Gestrüpp, anders gibt es dort keinen Weg.", "A broad blade with a short wooden handle. In the jungle you cut vines and undergrowth with it, since there is no path otherwise."), einmalig: true },
+  pelzmantel: { ...ware("🧥", "Pelzmantel", "Fur coat", "ungewoehnlich", 70, "Ein langer Mantel aus Wolfspelz, innen mit Wolle gefüttert. Die Jäger des Nordens tragen ihn, wenn der Atem am Kragen gefriert.", "A long coat of wolf fur, lined with wool. The hunters of the north wear it when their breath freezes on the collar."), einmalig: true },
+  federschwingen: { ...ware("🪽", "Federschwingen", "Feathered wings", "magisch", 80, "Zwei Schwingen aus Leder und Greifenfedern, die man sich auf den Rücken bindet. Sie tragen niemanden hoch, aber sie lassen dich auf den Wolken stehen.", "Two wings of leather and griffin feathers that you strap to your back. They do not lift anyone up, but they let you stand on the clouds."), einmalig: true },
   pilgerkarte: { ...ware("🛕", "Pilgerkarte", "Pilgrim's map", "magisch", 20, "Höhlenforscherin Runa hat dir die Abzweigungen des alten Pilgerwegs aufgezeichnet. Damit findest du durch die Gänge hinauf zum Tempeldorf.", "Runa the cave explorer drew the turnings of the old pilgrim path for you. With it you find your way through the tunnels up to the temple village."), einmalig: true },
 };
 /**
@@ -107,6 +126,11 @@ const REISE_STOFFE_DINGE: Record<string, Ding> = {
   binsen: { ...ware("🎋", "Binsenbündel", "Bundle of rushes", "ungewoehnlich", 15, "Binsen wachsen, wo es immer feucht ist. Seit der Steinzeit flicht man aus ihnen Matten, Körbe und Hüte.", "Rushes grow where it is always damp. Since the Stone Age people have woven mats, baskets and hats from them."), einmalig: true },
   birkenpech: { ...ware("🫕", "Birkenpech", "Birch tar", "ungewoehnlich", 25, "Aus Birkenrinde gekocht: der älteste Klebstoff der Menschen. Schon Ötzi befestigte damit seine Pfeilspitzen. Es macht auch Nähte wasserdicht.", "Boiled from birch bark: the oldest glue people ever made. Ötzi fixed his arrowheads with it. It also makes seams watertight."), einmalig: true },
   grabwachs: { ...ware("🫙", "Grabwachs", "Grave wax", "magisch", 30, "Leichenwachs (Adipocire) bildet sich, wo Körper lange im Nassen und ohne Luft liegen. Hier ist es nur das gelbliche Wachs aus der tiefsten Kammer der Bergverliese: In alten Sagen zog man daraus Kerzen, die Tote sehen.", "Grave wax (adipocere) forms where bodies lie long in damp, airless places. This is only the yellowish wax from the deepest chamber of the mountain dungeons: old tales say candles drawn from it are seen by the dead."), einmalig: true },
+  kamelhaar: { ...ware("🐪", "Kamelhaar", "Camel hair", "ungewoehnlich", 20, "Das Winterfell der Kamele fällt büschelweise aus und lässt sich zu festem, leichtem Garn spinnen. Nomaden weben daraus Zelte, Decken und Kleider.", "Camels shed their winter coat in tufts, and it can be spun into strong, light yarn. Nomads weave tents, blankets and clothes from it."), einmalig: true },
+  teer: { ...ware("🛢️", "Teer", "Tar", "ungewoehnlich", 25, "Aus Kiefernholz und Torf gebrannt: schwarz, zäh und wasserdicht. Seit Jahrtausenden dichtet man damit Schiffsplanken ab.", "Burnt from pine wood and peat: black, sticky and waterproof. For thousands of years it has sealed ship planks."), einmalig: true },
+  klingenstahl: { ...ware("🔩", "Klingenstahl", "Blade steel", "ungewoehnlich", 30, "Ein Stab aus gehärtetem Stahl, genau richtig für eine Klinge. Gewöhnliches Eisen wird im feuchten Dschungel in wenigen Wochen mürbe.", "A bar of hardened steel, just right for a blade. Ordinary iron turns brittle in the damp jungle within weeks."), einmalig: true },
+  wolfspelz: { ...ware("🐺", "Wolfspelz", "Wolf pelt", "ungewoehnlich", 30, "Dicht, doppelt und fast wasserdicht: Das Fell des Wolfes hält die Kälte besser ab als jedes Schaf. Die Haare gefrieren nicht zusammen.", "Dense, double-layered and almost waterproof: a wolf's fur keeps the cold out better than any sheep's. The hairs do not freeze together."), einmalig: true },
+  greifenfeder: { ...ware("🪶", "Greifenfeder", "Griffin feather", "magisch", 40, "Eine lange, goldbraune Feder, so leicht, dass sie in der Luft stehen bleibt. Der Sage nach fällt sie nur dort, wo ein Greif über den Mythischen Wald fliegt.", "A long golden-brown feather, so light it hangs in the air. Legend says it falls only where a griffin flies over the mythic forest."), einmalig: true },
   maulbeerbast: { ...ware("🍃", "Maulbeerbast", "Mulberry bark", "ungewoehnlich", 20, "Die innere Rinde des Papiermaulbeerbaums (Kōzo). In Japan schöpft man daraus Washi, ein zähes Papier, das geölt sogar Regen abhält.", "The inner bark of the paper mulberry (kōzo). In Japan it is made into washi, a tough paper that keeps out even rain once oiled."), einmalig: true },
 };
 for (const d of Object.values(REISE_STOFFE_DINGE)) d.art = "material";
@@ -207,9 +231,27 @@ export const KOEDER_REZEPTE: Rezept[] = [
   { ...rezept("sonnenhut", 20, { binsen: 1, korn: 2, wolle: 1 }), einmalig: true },
   { ...rezept("wasserschlauch", 35, { lederstreifen: 3, birkenpech: 1, wolle: 1 }), einmalig: true },
   { ...rezept("oelpapierschirm", 25, { holz: 2, maulbeerbast: 1, kerze: 1 }), einmalig: true },
+  { ...rezept("wuestenschleier", 40, { kamelhaar: 1, wolle: 2 }), einmalig: true },
+  { ...rezept("boot", 60, { teer: 1, holz: 3, wolle: 1 }), einmalig: true },
+  { ...rezept("machete", 40, { klingenstahl: 1, holz: 1, lederstreifen: 1 }), einmalig: true },
+  { ...rezept("pelzmantel", 70, { wolfspelz: 1, lederstreifen: 2, wolle: 2 }), einmalig: true },
+  { ...rezept("federschwingen", 80, { greifenfeder: 1, lederstreifen: 2, wolle: 1 }), einmalig: true },
   { ...rezept("totenkerzen", 60, { grabwachs: 1, kerze: 2, wolle: 1 }), einmalig: true },
   rezept("koeder_zucker", 15, { honig: 2 }),
   rezept("koeder_klapper", 20, { glocke: 1, kerze: 1 }),
+  rezept("zaumzeug", 25, { lederstreifen: 2, eisenbarren: 1 }),
+  rezept("koeder_sack", 20, { wolle: 2, laterne: 1 }),
+  rezept("koeder_rahm", 10, { milch: 2 }),
+  rezept("koeder_gruetze", 10, { brei: 1, milch: 1 }),
+  rezept("koeder_brotsalz", 10, { brot: 2, kraeuter: 1 }),
+  rezept("koeder_rueben", 12, { kraeuter: 2, holz: 1 }),
+  rezept("koeder_hangsack", 20, { wolle: 2, hanfseil: 1 }),
+  rezept("koeder_gurke", 10, { apfel: 1, kraeuter: 1 }),
+  rezept("koeder_schuh", 15, { lederstreifen: 2, holz: 1 }),
+  rezept("koeder_ziege", 25, { hanfseil: 1, wolle: 1, milch: 1 }),
+  rezept("koeder_alraune", 15, { hanfseil: 1, brot: 1 }),
+  rezept("koeder_spiegel", 50, { silbererz: 1, lederstreifen: 2 }),
+  rezept("ohrenwachs", 10, { kerze: 2 }),
 ];
 export const rezeptFuer = (id: string): Rezept | undefined => [...REZEPTE, ...KOEDER_REZEPTE].find(r => r.id === id);
 /** Fehlt noch etwas? (leer = alles da) */

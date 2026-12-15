@@ -2,7 +2,7 @@
  "breite": 52,
  "hoehe": 36,
  "raster": [
-  "TT,TTTTTTTTTTTTTTTTTTTTTTTVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "TT,TTTTTTTTTTTTTTTTTTTTTTTVVV,VVVVVVVVVVVVVVVVVVVVVV",
   "TT.TTTTTT.TTT.TT.TVVTTTTTTuVVuVVVVVVVuVVVVVVVVVuVVVV",
   "TT**..VV.*........VV......uuuuuuuVuuuuuuuuuuuuuuuuVV",
   "TT....VV......T...VV......uuuuVVVVVVVuuuuuuuuuVuuuVV",
@@ -34,7 +34,7 @@
   "T...........VV..........V.uuuuuVVVVVVVVVVVuuuVVVVVVV",
   "T..T..T.....VV..*......VV*uuuuRRVVVVVVVVVuuuuVVVVVVV",
   "TT..TO.*RR*.VVO....RR..VVXuuuuRRuVVVVVVVuXuuuuVVVVVV",
-  "T.......RR..VVO....RR.T...uuuuuuuuuuuuuuuuuuuuuVVVVV",
+  "T.......RR..VVO....RR.T...uuuuuuuuuuuuuuuuuuuuu,,,,,",
   "TT.T.*......VVT........VV.uuuuuuuuuuuVuuuuuVuuuVVVVV",
   "TT.T.TTTTT.TVVT.T..TTT.VVTVuVVVVVVVuuVVuVVVVVVVVVVVV",
   "TTTTTTTTTT,TTTTTTTTTTTTTTTVVVVVVVVVVVVVVVVVVVVVVVVVV"
@@ -227,6 +227,28 @@
    "an": [
     1,
     26
+   ]
+  },
+  {
+   "p": [
+    29,
+    0
+   ],
+   "ziel": "sky",
+   "an": [
+    18,
+    42
+   ]
+  },
+  {
+   "p": [
+    51,
+    32
+   ],
+   "ziel": "ice",
+   "an": [
+    1,
+    22
    ]
   }
  ],

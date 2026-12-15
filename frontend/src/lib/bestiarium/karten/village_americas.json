@@ -2,7 +2,7 @@
  "breite": 56,
  "hoehe": 44,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT",
   "TTTTTT.TT.TTTTTTTTT.TTTTTT.TTTTTTTT~~.T.TTTTTTTTTTT.TTTT",
   "TT.TT..T.T.TTTT.TTT...T...TTTT.TTT.~~..TTT.T...TT.T...TT",
   "TTT...T..T.........................~~.ffffffffffffffffTT",
@@ -13,11 +13,11 @@
   "TTTTT.TT....HHHHHHHH.......HHHH....~~.ffffffffffffffffTT",
   "TT.TT..T.T.................HHHH....~~,,,,,,,,,,,,,,,,,TT",
   "TTT...T....................HHHH....~~.ffffff,fffffffffTT",
-  "TT.........................,.......~~.ffffff,fffffffffTT",
-  "TTT........................,.......~~|||||||,|||||||||TT",
-  "TTT.....T......,,,,,,,,,,,,,.......~~.ffffff,fff.....TTT",
-  "TT...........,.............,.......~~.ffffff,fff.......T",
-  "TTT..........,..........,..,.......~~.......,..........T",
+  "T..........................,.......~~.ffffff,fffffffffTT",
+  "T..........................,.......~~|||||||,|||||||||TT",
+  "T.......T......,,,,,,,,,,,,,.......~~.ffffff,fff.....TTT",
+  "T............,.............,.......~~.ffffff,fff.......T",
+  "T............,..........,..,.......~~.......,..........T",
   "TTT..,TT.....,..........,..,.......~~.......,.........TT",
   "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.~~.......,.........TT",
   "TT...,.....................,........~~......,..........T",
@@ -271,6 +271,10 @@
    11
   ]
  },
+ "stein": [
+  3,
+  14
+ ],
  "ausgaenge": [
   {
    "p": [
@@ -282,11 +286,18 @@
     1,
     20
    ]
+  },
+  {
+   "p": [
+    19,
+    0
+   ],
+   "ziel": "rainforest",
+   "an": [
+    41,
+    42
+   ]
   }
- ],
- "stein": [
-  5,
-  14
  ],
  "tueren": []
 }

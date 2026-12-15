@@ -19,6 +19,12 @@ FARBEN = {
     "herbst": ["#2a1a14", "#a8501e", "#d8802a", "#f0a838", "#ffd060"],
     "weide": ["#1c2218", "#4a7a34", "#6aa040", "#8cc050", "#b4e070"],
     "silber": ["#1c2430", "#4a8a8a", "#6ab8b0", "#90dcc8", "#c8f8e8"],
+    "dschungel": ["#0f2a1c", "#146a3a", "#1fa04a", "#38d060", "#7cf08a"],   # Regenwald: satt und leuchtend
+    "palme": ["#1c2a1c", "#3a7a3a", "#58a840", "#86d058", "#c0f080"],       # Küste
+    "frost": ["#2a3a52", "#7aa0c0", "#a8c8e0", "#d0e4f4", "#f8fcff"],       # Eis: bereifte Büsche
+    "schneetanne": ["#10202e", "#1d4a4a", "#2a7a6a", "#8cc0b8", "#f4fbff"],  # Eis: Tanne unter Schnee
+    "wolke": ["#6a6a9a", "#b4b4dc", "#d4d4f0", "#eeeefc", "#ffffff"],       # Himmel: Wolkenbäume
+    "dorn": ["#2a2218", "#6a5a30", "#8c7a3c", "#b0a050", "#d4c870"],   # Dornbusch der Trockengebiete
 }
 STAMM = ["#1c1d26", "#484744", "#6b5a4a"]
 BIRKENSTAMM = ["#3a3a40", "#c8c8c0", "#f0f0e8"]
@@ -171,8 +177,8 @@ def _toter_baum(groesse, rnd):
 
 def baum(art, groesse, rnd):
     """Baum einer Art (eiche, linde, birke, tanne, dunkel, kirsche, herbst, weide, silber, tot) in s/m/l/xl."""
-    if art in ("tanne", "dunkeltanne"):
-        return _tanne("tanne" if art == "tanne" else "dunkel", groesse, rnd)
+    if art in ("tanne", "dunkeltanne", "schneetanne"):
+        return _tanne({"tanne": "tanne", "dunkeltanne": "dunkel", "schneetanne": "schneetanne"}[art], groesse, rnd)
     if art == "weide":
         return _weide(groesse, rnd)
     if art == "tot":

@@ -495,6 +495,11 @@ def kachelbilder():
     aus = {name: [kachel(nr) for nr in nummern] for name, nummern in BODEN.items()}
     erde = km.erdkacheln()
     aus["erde"] = [erde["kahl"][0], erde["kahl"][1], erde["kiesel"][0], erde["gras"][0]]
+    sand = km.erdkacheln(km.SANDE)   # Wüste: dieselbe Auswahl in Sand
+    aus["sand"] = [sand["kahl"][0], sand["kahl"][1], sand["kiesel"][0], sand["gras"][0]]
+    for name, pal in (("strand", km.STRAND), ("schnee", km.SCHNEE), ("wolke", km.WOLKE)):   # Meer, Eis, Himmel
+        k = km.erdkacheln(pal)
+        aus[name] = [k["kahl"][0], k["kahl"][1], k["kiesel"][0], k["gras"][0]]
     return aus, kachel, bogen[""]
 
 

@@ -2,7 +2,7 @@
  "breite": 52,
  "hoehe": 36,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTT.TTTTTTTTT.T~~~TTTT.TTTTTTTTTTTTTT..TTTTTTTTTTTTT",
   "TT........*T...~~~......TT*.T..*............SSSSSTTT",
   "TT...........*..~~~.....TO........TT.....RR.SSSSSTTT",
@@ -162,6 +162,17 @@
    "an": [
     17,
     1
+   ]
+  },
+  {
+   "p": [
+    22,
+    0
+   ],
+   "ziel": "sea",
+   "an": [
+    2,
+    42
    ]
   }
  ],

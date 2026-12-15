@@ -29,7 +29,7 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 GFX = os.path.join(WURZEL, "frontend", "public", "challenge", "pixel", "gfx")
 ZIEL = os.path.join(WURZEL, "frontend", "public", "bestiarium", "karten")
 KARTEN = os.path.join(WURZEL, "frontend", "src", "lib", "bestiarium", "karten")
-REGIONEN = ["underworld", "village", "village_japan", "village_africa", "village_oceania", "village_southeast_asia", "village_steppe", "village_americas", "village_china", "village_india", "village_middle_east", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "mountains", "city"]
+REGIONEN = ["rainforest", "sea", "ice", "sky", "desert", "underworld", "village", "village_japan", "village_africa", "village_oceania", "village_southeast_asia", "village_steppe", "village_americas", "village_china", "village_india", "village_middle_east", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "mountains", "city"]
 # Kachelnummern ab HB liegen im Höhlenbogen (cave.png), ab IB im Innenraumbogen (Inner.png), je 40 Spalten
 HB, IB = 10000, 20000
 T, F, SPALTEN = 16, 2, 40
@@ -47,7 +47,7 @@ MAUER_FRONT, MAUER_KRONE = 183, [181, 221]
 MAUER_FLACH = [183, 182]
 MAUER_RAND, MAUER_LICHT, MAUER_FUSS = (40, 42, 56, 255), (206, 210, 220, 255), (92, 94, 110, 255)
 # Ab dieser Spalte dunkler Boden und Abdunklung (Alter Wald); Dickicht »D« noch dunkler
-DUNKEL_AB = {"forest": 30, "dark_forest": 0, "graveyard": 0, "moor": 26}
+DUNKEL_AB = {"forest": 30, "dark_forest": 0, "graveyard": 0, "moor": 26, "rainforest": 0}
 # Matschiger Boden im dunklen Teil (Marsch): Farbfaktoren je Kanal, kommt zur Abdunklung dazu. Der Verlauf ist weich über rund 9 Felder
 # (ab − 3 … ab + 6), nicht in Kachelstufen. umlandBild.ts (MATSCH) macht es im Umland genauso.
 MATSCH = {"moor": (0.74, 0.70, 0.50)}
@@ -61,12 +61,54 @@ NACHT = {"graveyard": (0.66, 0.71, 0.85), "caves": (0.86, 0.82, 0.94), "mythic_f
 ABDUNKELN, DICKICHT = 0.8, 0.62
 RAND = 160   # Randstreifen um das Obenbild (px): so weit dürfen Kronen über die Karte hinausragen
 # Ab dieser Spalte nackte Erde statt Gras (Friedhof): graubraun, dürre Grasflecken, feuchte Erde um die Gräber
-ERDBODEN = {"graveyard": 0}
+ERDBODEN = {"graveyard": 0, "desert": 0, "sea": 0, "ice": 0, "sky": 0}
+# Trockene Landschaften: keine Blumen und kein grünes Gras, Dornbüsche statt Laubbüschen, kein grüner Waldsaum
+TROCKEN = {"desert", "sea", "ice", "sky"}
+TROCKENGRAS = {"desert": [(170, 150, 84), (150, 128, 70), (196, 176, 104)], "sea": [(120, 160, 80), (96, 140, 72), (150, 180, 96)],
+               "ice": [(150, 170, 150), (176, 196, 184), (130, 150, 140)], "sky": [(196, 204, 240), (172, 180, 226), (220, 224, 250)]}
+# Büsche und Ersatzbaum (statt Weide abseits vom Wasser) der kahlen Landschaften
+BUSCH = {"desert": "dorn", "sea": "palme", "ice": "frost", "sky": "wolke"}
+BAUM_ERSATZ = {"desert": "herbst", "sea": "palme", "ice": "schneetanne", "sky": "wolke"}
 ERDE = {"grund": (128, 112, 100), "dunkel": (104, 90, 82), "hell": (152, 136, 118), "kiesel": (196, 190, 178), "glanz": (232, 228, 216),
         "halm": (176, 170, 96), "halm_hell": (214, 204, 124), "halm_dunkel": (112, 118, 70)}
 # Tönung auf Erdboden: feuchte Erde, ihr Rand, Weg (festgetreten, heller), Wegrand außen; Saum und Kiesel des Wegs als Farben
 ERDTON = {"feucht": (0.70, 0.68, 0.76), "feucht_rand": (0.56, 0.54, 0.64), "duerr": (0.98, 1.06, 0.88), "weg": (1.17, 1.19, 1.27), "weg_rand": (1.10, 1.09, 1.06),
           "saum": (88, 74, 70), "wegkiesel": (190, 180, 162)}
+# Wüste: derselbe Mechanismus mit Sand statt Erde. Kachelfarben (erdkacheln), Tönungen (wie ERDTON) und die Farben des gemalten Bodens
+SANDE = {"grund": (222, 196, 140), "dunkel": (194, 160, 108), "hell": (240, 220, 166), "kiesel": (170, 140, 104), "glanz": (250, 238, 204),
+         "halm": (170, 150, 84), "halm_hell": (206, 186, 110), "halm_dunkel": (126, 112, 64)}
+SANDTON = {"feucht": (0.90, 0.86, 0.80), "feucht_rand": (0.80, 0.74, 0.66), "duerr": (1.02, 1.0, 0.88), "weg": (0.94, 0.92, 0.88), "weg_rand": (0.97, 0.94, 0.90),
+           "saum": (150, 120, 80), "wegkiesel": (196, 170, 128)}
+# Strand (Meer), Schnee (Eis) und Wolken (Himmel): wieder derselbe Mechanismus
+STRAND = {"grund": (232, 214, 166), "dunkel": (208, 188, 140), "hell": (246, 236, 194), "kiesel": (176, 170, 150), "glanz": (255, 250, 228),
+          "halm": (150, 160, 90), "halm_hell": (190, 190, 110), "halm_dunkel": (110, 124, 66)}
+STRANDTON = {"feucht": (0.86, 0.86, 0.84), "feucht_rand": (0.74, 0.76, 0.76), "duerr": (1.02, 1.02, 0.92), "weg": (0.92, 0.90, 0.86), "weg_rand": (0.96, 0.94, 0.90),
+             "saum": (150, 126, 90), "wegkiesel": (192, 176, 140)}
+SCHNEE = {"grund": (234, 242, 250), "dunkel": (198, 214, 232), "hell": (250, 253, 255), "kiesel": (150, 172, 200), "glanz": (255, 255, 255),
+          "halm": (150, 170, 150), "halm_hell": (190, 206, 196), "halm_dunkel": (110, 132, 126)}
+SCHNEETON = {"feucht": (0.90, 0.94, 1.0), "feucht_rand": (0.78, 0.84, 0.96), "duerr": (1.0, 1.0, 0.98), "weg": (0.86, 0.90, 0.96), "weg_rand": (0.93, 0.95, 0.98),
+             "saum": (150, 166, 194), "wegkiesel": (172, 188, 212)}
+WOLKE = {"grund": (240, 238, 252), "dunkel": (206, 204, 234), "hell": (255, 254, 255), "kiesel": (188, 192, 228), "glanz": (255, 255, 255),
+         "halm": (196, 204, 240), "halm_hell": (226, 230, 252), "halm_dunkel": (160, 168, 214)}
+WOLKENTON = {"feucht": (0.92, 0.92, 1.0), "feucht_rand": (0.82, 0.82, 0.96), "duerr": (1.0, 1.0, 1.0), "weg": (0.90, 0.90, 0.99), "weg_rand": (0.95, 0.95, 1.0),
+             "saum": (170, 170, 214), "wegkiesel": (200, 204, 236)}
+PALETTEN = {"desert": (SANDE, SANDTON), "sea": (STRAND, STRANDTON), "ice": (SCHNEE, SCHNEETON), "sky": (WOLKE, WOLKENTON)}
+BODEN3_REGION = {"desert": {"erde": (226, 198, 138), "erde_hell": (244, 224, 168), "erde_dunkel": (198, 164, 110), "erde_feucht": (176, 142, 92),
+                            "trockengras": (186, 164, 94), "kiesel": (150, 128, 100), "erdweg": (206, 176, 122), "erdweg_rand": (170, 140, 96),
+                            "erdwald": (190, 160, 100)}}
+BODEN3_REGION.update({
+    "sea": {"erde": (232, 214, 166), "erde_hell": (246, 236, 194), "erde_dunkel": (208, 188, 140), "erde_feucht": (186, 168, 124), "trockengras": (150, 168, 96),
+            "kiesel": (176, 170, 150), "erdweg": (214, 192, 140), "erdweg_rand": (176, 154, 110), "erdwald": (110, 150, 84), "sand": (244, 232, 184),
+            "wasser": (36, 142, 210), "tief": (16, 76, 160), "schaum": (232, 248, 252), "ufer": (200, 196, 150)},
+    "ice": {"erde": (236, 243, 251), "erde_hell": (252, 254, 255), "erde_dunkel": (200, 216, 234), "erde_feucht": (170, 196, 226), "trockengras": (170, 190, 176),
+            "kiesel": (150, 172, 200), "erdweg": (214, 226, 242), "erdweg_rand": (176, 196, 224), "erdwald": (196, 214, 230), "sand": (240, 246, 252),
+            "wasser": (150, 214, 232), "tief": (96, 170, 206), "schaum": (250, 254, 255), "ufer": (214, 232, 244)},
+    "sky": {"erde": (242, 240, 252), "erde_hell": (255, 255, 255), "erde_dunkel": (208, 206, 236), "erde_feucht": (186, 190, 228), "trockengras": (214, 220, 248),
+            "kiesel": (190, 194, 230), "erdweg": (224, 224, 246), "erdweg_rand": (190, 192, 232), "erdwald": (214, 214, 242), "sand": (246, 246, 254),
+            "wasser": (170, 208, 246), "tief": (120, 170, 232), "schaum": (255, 255, 255), "ufer": (228, 232, 250)},
+    "rainforest": {"gras": (62, 150, 70), "gras_hell": (94, 184, 84), "gras_dunkel": (34, 112, 60), "nacht": (22, 86, 56), "wald": (26, 96, 52), "weg": (176, 140, 92),
+                   "weg_rand": (120, 94, 60), "sand": (150, 130, 82), "ufer": (60, 110, 60), "wasser": (46, 150, 130), "tief": (22, 96, 96), "schaum": (196, 232, 214)},
+})
 # Um diese Objekte liegt feuchte Erde: Rand in px links/rechts, oben, unten um das Bild des Objekts
 # Gebirge (felsrelief): ab welchem Abstand zum Felsrand (Felder) Stufe 1 … 4 beginnt (wie die Stufen von felsHoehe in drei/szene.ts),
 # wie hoch ihre Felswand im Bild ist (Pixel), die Farbe ihrer Hochfläche und die Töne der Wände von oben nach unten
@@ -100,6 +142,11 @@ ARTEN = {
     "moor": ({"birke": 4, "eiche": 1, "herbst": 1, "tanne": 1}, {"tot": 4, "weide": 3, "birke": 2, "dunkel": 2}),
     "caves": ({"tanne": 3, "birke": 1}, {}),
     "mountains": ({"tanne": 5, "dunkeltanne": 2, "birke": 1}, {}),
+    "desert": ({"tot": 4, "herbst": 2, "weide": 2}, {}),
+    "sea": ({"palme": 6, "linde": 1, "weide": 1}, {}),
+    "ice": ({"schneetanne": 6, "tanne": 1, "birke": 1}, {}),
+    "sky": ({"wolke": 5, "silber": 3}, {}),
+    "rainforest": ({}, {"dschungel": 6, "linde": 3, "dunkel": 2, "weide": 1}),
 }
 # Objekte: Ausschnitt im Bogen (x, y, w, h in px) und Überstand in Feldern nach oben
 OBJEKTE = {
@@ -129,20 +176,21 @@ ERSATZBILD = {"berghuette": ("hof", 3, 2), "berghoehle": ("gruft", 3, 2), "stoll
               "kristall": ("fels", 2, 2), "tropfstein": ("fels", 2, 2)}
 
 
-def erdkacheln():
+def erdkacheln(E=None):
     """Friedhofserde als nahtlose 16×16-Kacheln im Stil des Tilesets (das selbst keine graubraune Erde hat):
     »kahl« (3), »kiesel« (1, mit hellem Stein), »gras« (2, mit dürren Büscheln). Immer dieselben Bilder."""
+    E = E or ERDE
     def krume(px, rnd, n_dunkel, n_hell):
         for _ in range(n_dunkel):       # kleine Erdkrumen: dunkel unten rechts, Licht oben links
             x, y = rnd.randrange(T), rnd.randrange(T)
-            px[x, y] = px[(x + 1) % T, y] = ERDE["dunkel"] + (255,)
+            px[x, y] = px[(x + 1) % T, y] = E["dunkel"] + (255,)
             if rnd.random() < 0.5:
-                px[x, (y - 1) % T] = ERDE["hell"] + (255,)
+                px[x, (y - 1) % T] = E["hell"] + (255,)
         for _ in range(n_hell):
-            px[rnd.randrange(T), rnd.randrange(T)] = ERDE["hell"] + (255,)
+            px[rnd.randrange(T), rnd.randrange(T)] = E["hell"] + (255,)
 
     def neu(saat, n_dunkel=5, n_hell=4):
-        bild = Image.new("RGBA", (T, T), ERDE["grund"] + (255,))
+        bild = Image.new("RGBA", (T, T), E["grund"] + (255,))
         rnd = random.Random(f"erde{saat}")
         krume(bild.load(), rnd, n_dunkel, n_hell)
         return bild, bild.load(), rnd
@@ -150,19 +198,19 @@ def erdkacheln():
     aus = {"kahl": [neu(i)[0] for i in range(3)], "kiesel": [], "gras": []}
     bild, px, rnd = neu(7, 3, 3)
     for x, y in ((4, 9), (11, 4)):      # zwei Kiesel: heller Stein, Glanzpunkt, Schatten
-        px[x, y] = px[x + 1, y] = px[x, y + 1] = px[x + 1, y + 1] = ERDE["kiesel"] + (255,)
-        px[x, y] = ERDE["glanz"] + (255,)
-        px[x + 2, y + 1] = px[x + 1, y + 2] = px[x + 2, y + 2] = ERDE["dunkel"] + (255,)
+        px[x, y] = px[x + 1, y] = px[x, y + 1] = px[x + 1, y + 1] = E["kiesel"] + (255,)
+        px[x, y] = E["glanz"] + (255,)
+        px[x + 2, y + 1] = px[x + 1, y + 2] = px[x + 2, y + 2] = E["dunkel"] + (255,)
         if x == 4:
-            px[x + 2, y] = ERDE["kiesel"] + (255,)
+            px[x + 2, y] = E["kiesel"] + (255,)
     aus["kiesel"].append(bild)
     for i, bueschel in enumerate([((3, 6), (10, 12), (12, 4)), ((5, 12), (11, 7))]):
         bild, px, rnd = neu(20 + i, 3, 2)
         for x, y in bueschel:           # dürres Büschel: drei Halme, die auseinanderfallen
-            px[x, y] = px[x - 1, y] = px[x + 1, y] = ERDE["halm_dunkel"] + (255,)
-            px[x, y - 1] = px[x, y - 2] = px[x - 2, y - 1] = px[x + 2, y - 1] = ERDE["halm"] + (255,)
-            px[x - 3, y - 2] = px[x, y - 3] = ERDE["halm_hell"] + (255,)
-            px[x + 3, y - 2] = ERDE["halm"] + (255,)
+            px[x, y] = px[x - 1, y] = px[x + 1, y] = E["halm_dunkel"] + (255,)
+            px[x, y - 1] = px[x, y - 2] = px[x - 2, y - 1] = px[x + 2, y - 1] = E["halm"] + (255,)
+            px[x - 3, y - 2] = px[x, y - 3] = E["halm_hell"] + (255,)
+            px[x + 3, y - 2] = E["halm"] + (255,)
         aus["gras"].append(bild)
     return aus
 
@@ -207,6 +255,7 @@ class _Schatten:
 class Maler:
     def __init__(self, region, karte=None):
         self.region = region
+        self.dorn = BUSCH.get(region, "dorn")   # Buschart der kahlen Landschaften
         self.K = karte or json.load(open(os.path.join(KARTEN, f"{region}.json"), encoding="utf-8"))
         self.R, self.B, self.H = self.K["raster"], self.K["breite"], self.K["hoehe"]
         self.PW, self.PH = self.B * S, self.H * S
@@ -439,6 +488,7 @@ class Maler:
                 bild = self.matsch(bild, ab, fleck)
         self.ufer = SCHLAMM if ab == 0 else SAND
 
+        self.ep, self.et = PALETTEN.get(self.region, (ERDE, ERDTON))
         erd = ERDBODEN.get(self.region)
         self.erde = erde = np.zeros((self.PH, self.PW), dtype=bool)
         if erd is not None:
@@ -479,16 +529,16 @@ class Maler:
         # Auf Erdboden: festgetretene, etwas hellere Erde mit kühlerem Saum
         wegrand = self.aussen(weg, 3) & ~pflaster & ~hoehle & ~fels
         bild = self.lege(bild, self.toene(bild, (1.08, 1.02, 0.72)), wegrand & ~erde)
-        bild = self.lege(bild, self.toene(bild, ERDTON["weg_rand"]), wegrand & erde)
+        bild = self.lege(bild, self.toene(bild, self.et["weg_rand"]), wegrand & erde)
         wb = self.fuelle(KACHELN["weg"])
         wb = self.lege(wb, self.toene(wb, (0.93, 0.93, 0.93)), self.rauschen(40) > 0.12)
-        wb = self.lege(wb, self.toene(wb, ERDTON["weg"]), erde)
+        wb = self.lege(wb, self.toene(wb, self.et["weg"]), erde)
         bild = self.lege(bild, wb, weg)
         saum, kies = self.innen(weg, 2), self.innen(weg, 4) & ~self.innen(weg, 2) & (self.rauschen(4) > 0.18)
         bild = self.lege(bild, self.farbe((108, 78, 52)), saum & ~erde)
-        bild = self.lege(bild, self.farbe(ERDTON["saum"]), saum & erde)
+        bild = self.lege(bild, self.farbe(self.et["saum"]), saum & erde)
         bild = self.lege(bild, self.farbe((176, 138, 96)), kies & ~erde)
-        bild = self.lege(bild, self.farbe(ERDTON["wegkiesel"]), kies & erde)
+        bild = self.lege(bild, self.farbe(self.et["wegkiesel"]), kies & erde)
 
         # Ufer: Sandstreifen, Graskante, Wasser, tiefes Wasser, Schaumlinie
         if wasser.any():
@@ -534,7 +584,7 @@ class Maler:
         Mit eigenem Zufall, damit alles Übrige der Karte (Wege, Bäume) bleibt, wie es ohne Erdboden wäre."""
         nr, self.nr = self.nr, np.random.default_rng(sum(map(ord, self.region)) + 7)
         rnd = random.Random(self.region + "/erde")
-        kacheln = {art: [k.resize((S, S), Image.NEAREST) for k in ks] for art, ks in erdkacheln().items()}
+        kacheln = {art: [k.resize((S, S), Image.NEAREST) for k in ks] for art, ks in erdkacheln(self.ep).items()}
         duerr = self.rauschen(64) + self.rauschen(26, 0.5)
         bild = Image.new("RGBA", (self.PW, self.PH))
         for y in range(self.H):
@@ -543,20 +593,20 @@ class Maler:
                 p = 0.85 if n > 0.16 else 0.35 if n > 0.04 else 0.03
                 art = "gras" if rnd.random() < p else "kiesel" if rnd.random() < 0.07 else "kahl"
                 bild.paste(rnd.choice(kacheln[art]), (x * S, y * S))
-        bild = self.lege(bild, self.toene(bild, ERDTON["duerr"]), duerr + self.rauschen(6, 0.12) > 0.14)
+        bild = self.lege(bild, self.toene(bild, self.et["duerr"]), duerr + self.rauschen(6, 0.12) > 0.14)
         bild = self.lege(bild, self.toene(bild, (0.90, 0.90, 0.94)), fleck < -0.22)
         bild = self.lege(bild, self.toene(bild, (1.07, 1.06, 1.02)), fleck > 0.25)
         feucht = (self.feuchtfeld() + self.rauschen(12, 0.3)) > 0.5
         roh = bild
-        bild = self.lege(bild, self.toene(roh, ERDTON["feucht"]), feucht)
-        bild = self.lege(bild, self.toene(roh, ERDTON["feucht_rand"]), self.innen(feucht, 2))
+        bild = self.lege(bild, self.toene(roh, self.et["feucht"]), feucht)
+        bild = self.lege(bild, self.toene(roh, self.et["feucht_rand"]), self.innen(feucht, 2))
         # lose Kiesel, nicht im Kachelraster
         d = ImageDraw.Draw(bild)
         for _ in range(self.B * self.H // 16):
             px, py = rnd.randrange(0, self.PW - 8, 2), rnd.randrange(0, self.PH - 8, 2)
-            d.rectangle((px + 2, py + 2, px + 5, py + 5), fill=ERDE["dunkel"] + (255,))
-            d.rectangle((px, py, px + 3, py + 3), fill=ERDE["kiesel"] + (255,))
-            d.rectangle((px, py, px + 1, py + 1), fill=ERDE["glanz"] + (255,))
+            d.rectangle((px + 2, py + 2, px + 5, py + 5), fill=self.ep["dunkel"] + (255,))
+            d.rectangle((px, py, px + 3, py + 3), fill=self.ep["kiesel"] + (255,))
+            d.rectangle((px, py, px + 1, py + 1), fill=self.ep["glanz"] + (255,))
         self.nr = nr
         return bild
 
@@ -618,6 +668,7 @@ class Maler:
         blumen = self.rauschen(55) + self.rauschen(20, 0.4)
         grasig = self.rauschen(45)
         magisch = self.region == "mythic_forest"
+        trocken = self.region in TROCKEN
         for _ in range(self.B * self.H * 3):
             px, py = rnd.randrange(PW - S), rnd.randrange(PH - S)
             if not wiese[py + 16, px + 16]:
@@ -630,13 +681,13 @@ class Maler:
                 elif blumen[py, px] > 0.3 and rnd.random() < 0.25:
                     p = pflanzen.pilz(rnd)
                     bild.alpha_composite(p.resize((p.width * F, p.height * F), Image.NEAREST), (px + 10, py + 14))
-            elif blumen[py, px] > 0.24 and rnd.random() < 0.55:
+            elif blumen[py, px] > 0.24 and rnd.random() < 0.55 and not trocken:
                 bild.alpha_composite(self.kachel(rnd.choice([320, 321, 482, 483, 443])), (px, py))
             elif magisch and blumen[py, px] < -0.3 and rnd.random() < 0.2:
                 p = pflanzen.pilz(rnd, True)
                 bild.alpha_composite(p.resize((p.width * F, p.height * F), Image.NEAREST), (px + 10, py + 14))
             elif grasig[py, px] > 0.2 and rnd.random() < 0.5:
-                g = rnd.choice([(40, 150, 48), (30, 128, 44), (70, 176, 60)])
+                g = rnd.choice(TROCKENGRAS[self.region] if trocken else [(40, 150, 48), (30, 128, 44), (70, 176, 60)])
                 for i in range(3):
                     d.line((px + 10 + i * 5, py + 22, px + 8 + i * 6, py + 22 - rnd.randint(5, 10)), fill=g + (255,), width=2)
             elif rnd.random() < 0.012:
@@ -645,7 +696,7 @@ class Maler:
         for y in range(self.H):
             for x in range(self.B):
                 z = R[y][x]
-                if z == "*":
+                if z == "*" and not trocken:
                     bild.alpha_composite(self.kachel(rnd.choice([482, 483])), (x * S, y * S))
                 elif z in "xy":
                     bild.alpha_composite(self.kachel(rnd.choice(KNOCHEN)), (x * S, y * S))
@@ -739,10 +790,11 @@ class Maler:
         # Übergang zur Wiese: drei gestufte Bänder vom Kern nach außen, jedes weich ausgeblendet (Alpha-Verlauf statt einer Linie).
         # Der äußerste Rand bekommt Grasbüschel, die die Kante verdecken.
         felder = self.feldmaske(dicht)
-        for radius, ton in ((S * 2.4, (0.84, 0.94, 0.86)), (S * 1.2, (0.74, 0.90, 0.78)), (S * 0.5, (0.62, 0.80, 0.66))):
-            band = self.weiche_maske(felder, radius) * (~self.wasser)
-            bild = self.lege(bild, self.toene(bild, ton), band)
-        self.grasbueschel(bild, self.weiche_maske(felder, S * 2.4) * (~self.wasser))
+        if self.region not in TROCKEN:
+            for radius, ton in ((S * 2.4, (0.84, 0.94, 0.86)), (S * 1.2, (0.74, 0.90, 0.78)), (S * 0.5, (0.62, 0.80, 0.66))):
+                band = self.weiche_maske(felder, radius) * (~self.wasser)
+                bild = self.lege(bild, self.toene(bild, ton), band)
+            self.grasbueschel(bild, self.weiche_maske(felder, S * 2.4) * (~self.wasser))
         self.bild = bild
         self.d = ImageDraw.Draw(bild)
         for y in range(self.H):
@@ -764,7 +816,7 @@ class Maler:
                     rundum = sum(self.z(x + dx, y + dy) in "TD" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
                     art = self.baumart(x, y, dunkel)
                     if art in ("weide",) and not nah_wasser(x, y):
-                        art = "linde"
+                        art = BAUM_ERSATZ.get(self.region, "herbst") if self.region in TROCKEN else "linde"
                     oben1, oben2 = zu(x, y - 1), zu(x, y - 1) and zu(x, y - 2)
                     jx, jy = rnd.randint(-7, 7), rnd.randint(-5, 3)
                     if rundum >= 8:
@@ -774,16 +826,16 @@ class Maler:
                     else:
                         g = rnd.choice(["s", "m"] if oben1 else ["s", "s", "busch", "busch"])
                     if g == "busch":
-                        farbton = "dunkel" if dunkel else rnd.choice(["linde", "eiche"])
+                        farbton = self.dorn if self.region in TROCKEN else "dunkel" if dunkel else rnd.choice(["linde", "eiche"])
                         self.pflanze(pflanzen.busch(farbton, rnd, rnd.choice([None, None, "#e83838", "#f8f8f8", "#f0c040"])), cx + jx, fy + jy)
                     else:
                         self.pflanze(pflanzen.baum(art, g, rnd), cx + jx, fy + jy)
                         if rundum < 8 and rnd.random() < 0.3:
-                            self.pflanze(pflanzen.busch("dunkel" if dunkel else "linde", rnd), cx + jx + rnd.choice((-17, 17)), fy + jy + 3)
+                            self.pflanze(pflanzen.busch(self.dorn if self.region in TROCKEN else "dunkel" if dunkel else "linde", rnd), cx + jx + rnd.choice((-17, 17)), fy + jy + 3)
                 elif z == "g":
                     w = rnd.random()
                     if w < 0.10:
-                        self.pflanze(pflanzen.busch(rnd.choice(["linde", "eiche"]), rnd, rnd.choice([None, "#e83838", "#f8f8f8", "#f0c040"])), cx + rnd.randint(-6, 6), fy + rnd.randint(-6, 2))
+                        self.pflanze(pflanzen.busch(self.dorn if self.region in TROCKEN else rnd.choice(["linde", "eiche"]), rnd, rnd.choice([None, "#e83838", "#f8f8f8", "#f0c040"])), cx + rnd.randint(-6, 6), fy + rnd.randint(-6, 2))
                     elif w < 0.14:
                         self.pflanze(pflanzen.baum(self.baumart(x, y, False), rnd.choice(["s", "m"]), rnd), cx, fy)
                     elif w < 0.24:
@@ -1412,6 +1464,7 @@ def _muster(m, schritt, versatz=True, breit=2):
 
 def male_boden(ort, karte=None):
     """Bodenbild und Wassermaske für Welt3D. Gleiche Masken wie im Kachelbild, aber als weiche Farbflächen."""
+    b3 = {**B3, **BODEN3_REGION.get(ort, {})}
     m = Maler(ort, karte)
     R, K = m.R, m.K
     ist = lambda zeichen: m.feldmaske(lambda x, y: R[y][x] in zeichen)
@@ -1424,9 +1477,9 @@ def male_boden(ort, karte=None):
         raum = np.zeros((m.PH, m.PW), dtype="float32")
         raum[(oy - 2) * S:(oy + h + 1) * S, (ox - 1) * S:(ox + b + 1) * S] = 1
         art = I["boden"]
-        bild = _mische(bild, B3[art], raum)
+        bild = _mische(bild, b3[art], raum)
         fuge = _muster(m, {"holz": (160, 20), "stein": (48, 48), "ziegel": (32, 16)}[art], versatz=art != "stein")
-        bild = _mische(bild, B3[art + "_fuge"], fuge * raum * 0.7)
+        bild = _mische(bild, b3[art + "_fuge"], fuge * raum * 0.7)
         bild *= (1 + m.rauschen(60, 0.10) + m.rauschen(9, 0.05))[..., None]
         for a, x, y in I["boden_deko"]:
             if a == "teppich":
@@ -1451,9 +1504,9 @@ def male_boden(ort, karte=None):
                                 break
         von = lambda zeichen: m.feldmaske(lambda x, y: art[y][x] in zeichen)
         fleck = m.rauschen(90, 1.0) + m.rauschen(36, 0.5)
-        bild = np.zeros((m.PH, m.PW, 3), dtype="float32") + np.asarray(B3["gras"], dtype="float32")
-        bild = _mische(bild, B3["gras_hell"], np.clip(fleck * 2.2, 0, 1) * 0.8)
-        bild = _mische(bild, B3["gras_dunkel"], np.clip(-fleck * 2.2, 0, 1) * 0.8)
+        bild = np.zeros((m.PH, m.PW, 3), dtype="float32") + np.asarray(b3["gras"], dtype="float32")
+        bild = _mische(bild, b3["gras_hell"], np.clip(fleck * 2.2, 0, 1) * 0.8)
+        bild = _mische(bild, b3["gras_dunkel"], np.clip(-fleck * 2.2, 0, 1) * 0.8)
         ab = DUNKEL_AB.get(ort)
         if ab is not None:
             dunkel = weich(m.feldmaske(lambda x, y: x >= ab), rund=14, wackel=0.5) if ab else np.ones((m.PH, m.PW), dtype="float32")
@@ -1461,28 +1514,28 @@ def male_boden(ort, karte=None):
                 fx = np.arange(m.PW, dtype="float32")[None, :] / S
                 t = np.clip((fx - (ab - 3)) / 9 + (fleck - fleck.mean()) * 0.07, 0, 1)
                 t = (t * t * (3 - 2 * t)).astype("float32")
-                bild = _mische(bild, B3["nacht"], t * 0.85)
+                bild = _mische(bild, b3["nacht"], t * 0.85)
                 schlamm = np.clip((-(fleck - fleck.mean()) - 0.02) * 1.6, 0, 0.7) * t
                 bild = _mische(bild, MATSCH_BRAUN, np.clip(t * 0.30 + schlamm, 0, 0.85))
             else:
-                bild = _mische(bild, B3["nacht"], dunkel * 0.85)
+                bild = _mische(bild, b3["nacht"], dunkel * 0.85)
         erd = ERDBODEN.get(ort)
         erde = np.zeros((m.PH, m.PW), dtype="float32")
         if erd is not None:   # Friedhofserde statt Gras: Flecken, dürres Gras, feuchte Erde um die Gräber, Kiesel
             erde = weich(m.feldmaske(lambda x, y: x >= erd), rund=14, wackel=0.5) if erd else np.ones((m.PH, m.PW), dtype="float32")
             nr, m.nr = m.nr, np.random.default_rng(sum(map(ord, ort)) + 7)   # eigener Zufall, der Rest bleibt wie ohne Erdboden
-            e = np.zeros((m.PH, m.PW, 3), dtype="float32") + np.asarray(B3["erde"], dtype="float32")
-            e = _mische(e, B3["erde_hell"], np.clip(fleck * 2.2, 0, 1) * 0.75)
-            e = _mische(e, B3["erde_dunkel"], np.clip(-fleck * 2.2, 0, 1) * 0.75)
+            e = np.zeros((m.PH, m.PW, 3), dtype="float32") + np.asarray(b3["erde"], dtype="float32")
+            e = _mische(e, b3["erde_hell"], np.clip(fleck * 2.2, 0, 1) * 0.75)
+            e = _mische(e, b3["erde_dunkel"], np.clip(-fleck * 2.2, 0, 1) * 0.75)
             duerr = m.rauschen(64) + m.rauschen(26, 0.5)
             halme = np.clip((duerr - 0.04) * 5, 0, 1) * (0.35 + 0.65 * np.clip(m.rauschen(3, 3.0) + 0.3, 0, 1))
-            e = _mische(e, B3["trockengras"], halme * 0.55)
-            e = _mische(e, B3["erde_feucht"], np.clip(m.feuchtfeld(8) * 1.7 + m.rauschen(14, 0.25), 0, 1) * 0.85)
+            e = _mische(e, b3["trockengras"], halme * 0.55)
+            e = _mische(e, b3["erde_feucht"], np.clip(m.feuchtfeld(8) * 1.7 + m.rauschen(14, 0.25), 0, 1) * 0.85)
             steine = Image.fromarray(((m.nr.random((m.PH, m.PW)) > 0.99982) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(0.9))
-            e = _mische(e, B3["kiesel"], np.asarray(steine).astype("float32") / 255 * 0.75)
+            e = _mische(e, b3["kiesel"], np.asarray(steine).astype("float32") / 255 * 0.75)
             m.nr = nr
             bild = bild * (1 - erde[..., None]) + e * erde[..., None]
-        bodenfarbe = lambda gras, erdig: np.asarray(B3[gras], dtype="float32") * (1 - erde[..., None]) + np.asarray(B3[erdig], dtype="float32") * erde[..., None]
+        bodenfarbe = lambda gras, erdig: np.asarray(b3[gras], dtype="float32") * (1 - erde[..., None]) + np.asarray(b3[erdig], dtype="float32") * erde[..., None]
         dicht = lambda x, y: R[y][x] in "TD" and sum(m.z(x + dx, y + dy) in "TD" for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 6
         bild = _mische(bild, bodenfarbe("wald", "erdwald"), weich(m.feldmaske(dicht), rund=10, wackel=0.2) * 0.8)
         # Blumen auf den Wiesen
@@ -1495,8 +1548,8 @@ def male_boden(ort, karte=None):
         feld = weich(von("f"), rund=3)
         if feld.max() > 0:
             yy = np.indices((m.PH, m.PW))[0]
-            bild = _mische(bild, B3["feld"], feld)
-            bild = _mische(bild, B3["feld_streifen"], feld * ((yy % 10) < 3) * 0.7)
+            bild = _mische(bild, b3["feld"], feld)
+            bild = _mische(bild, b3["feld_streifen"], feld * ((yy % 10) < 3) * 0.7)
         fels, hoehle = weich(von("V"), rund=8, wackel=0.3), weich(von("u"), rund=8, wackel=0.3, verzug=5)
         if ort == "mountains":   # Gebirge unter freiem Himmel: heller Fels, Geröllboden, Schneefelder
             bild = _mische(bild, (126, 122, 130), np.maximum(fels, hoehle))
@@ -1504,12 +1557,12 @@ def male_boden(ort, karte=None):
             schnee = np.clip((m.rauschen(44) + m.rauschen(15, 0.5) - 0.04) * 4, 0, 1) * np.maximum(fels, hoehle)
             bild = _mische(bild, (240, 244, 252), schnee * 0.85)
         else:
-            bild = _mische(bild, B3["fels"], np.maximum(fels, hoehle))
-            bild = _mische(bild, B3["hoehle"], hoehle)
+            bild = _mische(bild, b3["fels"], np.maximum(fels, hoehle))
+            bild = _mische(bild, b3["hoehle"], hoehle)
         pfl = weich(von("s"), rund=3)
         if pfl.max() > 0:
-            bild = _mische(bild, B3["pflaster"], pfl)
-            bild = _mische(bild, B3["fuge"], pfl * _muster(m, (22, 14), breit=2) * 0.55)
+            bild = _mische(bild, b3["pflaster"], pfl)
+            bild = _mische(bild, b3["fuge"], pfl * _muster(m, (22, 14), breit=2) * 0.55)
             bild = _mische(bild, (226, 220, 206), pfl * np.clip(m.rauschen(26, 1.6), 0, 1) * 0.35)
         wasserfelder = ist("~l") | m.feldmaske(lambda x, y: R[y][x] == "b" and any(m.z(x + dx, y + dy, ".") in "~l" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
         hart = m.weich(wasserfelder, rund=12, wackel=0.30, verzug=4, erweitern=0.06) & ~(m.trocken() > 0.45)
@@ -1520,12 +1573,12 @@ def male_boden(ort, karte=None):
         bild = _mische(bild, bodenfarbe("weg", "erdweg"), np.clip((wegm - 0.35) * 2.2, 0, 1))
         if hart.any():
             ufer = np.asarray(Image.fromarray((hart * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(9))).astype("float32") / 255
-            bild = _mische(bild, B3["ufer"], np.clip(ufer * 2.4, 0, 1) * 0.6)
-            bild = _mische(bild, SCHLAMM[1] if ab == 0 else B3["sand"], np.clip((ufer - 0.22) * 4, 0, 1))
+            bild = _mische(bild, b3["ufer"], np.clip(ufer * 2.4, 0, 1) * 0.6)
+            bild = _mische(bild, SCHLAMM[1] if ab == 0 else b3["sand"], np.clip((ufer - 0.22) * 4, 0, 1))
             tief = np.asarray(Image.fromarray((hart * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(24))).astype("float32") / 255
-            w = np.zeros_like(bild) + np.asarray(B3["wasser"], dtype="float32")
-            w = _mische(w, B3["tief"], np.clip((tief - 0.72) * 3.4, 0, 1))
-            w = _mische(w, B3["schaum"], np.clip(1 - np.abs(ufer - 0.62) * 14, 0, 1) * 0.8)
+            w = np.zeros_like(bild) + np.asarray(b3["wasser"], dtype="float32")
+            w = _mische(w, b3["tief"], np.clip((tief - 0.72) * 3.4, 0, 1))
+            w = _mische(w, b3["schaum"], np.clip(1 - np.abs(ufer - 0.62) * 14, 0, 1) * 0.8)
             bild = bild * (1 - wasser[..., None]) + w * wasser[..., None]
         bild *= (1 + m.rauschen(48, 0.12) + m.rauschen(7, 0.07))[..., None]
     aus = Image.fromarray(np.clip(bild, 0, 255).astype("uint8"), "RGB").filter(ImageFilter.GaussianBlur(0.7))

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aktivZaehlung, aktivZeit, dunkelheit, NACHT_AB, nachtAm, phase, TAG_AB, TAG_MS, uhrzeit, zeitAbgleich, zeitPasst } from "@/lib/bestiarium/zeit";
-import { schlafen } from "@/lib/bestiarium/ereignisse";
+import { freieWesen, schlafen } from "@/lib/bestiarium/ereignisse";
 import { leererStand } from "@/lib/bestiarium/stand";
 import { karteMit } from "@/lib/bestiarium/daten";
 import { markierungen } from "@/lib/bestiarium/weltkarte";
@@ -73,13 +73,12 @@ describe("Bettrolle und Lockplätze auf der Karte", () => {
   });
 });
 
-import { KARTEN as ALLE_KARTEN } from "@/lib/bestiarium/daten";
 import { STANDARD_SAAT, weltFuer, wesenPlan } from "@/lib/bestiarium/weltbau";
 
 describe("Gerüchte stehen auf der Karte", () => {
   it("jedes Wesen, von dem man gehört hat, bekommt eine Markierung an seinem Fundort (auch im ungesehenen Gebiet)", () => {
     const welt = weltFuer(STANDARD_SAAT);
-    const wesen = ALLE_KARTEN.filter(k => k.region === "village");
+    const wesen = freieWesen("village");
     const plan = wesenPlan(welt, "village", wesen);
     const draussen = wesen.filter(k => plan.heim.get(k.id)?.ort === "village").slice(0, 3);
     expect(draussen.length).toBe(3);

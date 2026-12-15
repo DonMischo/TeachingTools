@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { KARTEN } from "@/lib/bestiarium/daten";
-import { auslegen, EREIGNISSE, freieWesen, istTat, NUR_EREIGNIS, fensterUmschalten, gastDa, gastVermerken, istNacht, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken } from "@/lib/bestiarium/ereignisse";
+import { KARTEN, karteMit } from "@/lib/bestiarium/daten";
+import { auftauchenGeht, auslegen, EREIGNISSE, freieWesen, wannPasst, wegGehen, istTat, NUR_EREIGNIS, fensterUmschalten, gastDa, gastVermerken, istNacht, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken } from "@/lib/bestiarium/ereignisse";
 import { DINGE, KOEDER_REZEPTE, rezeptFehlt, schmieden } from "@/lib/bestiarium/gegenstaende";
 import { leererStand } from "@/lib/bestiarium/stand";
+import { versatzBis } from "@/lib/bestiarium/zeit";
 import { begehbar, DORFLEUTE } from "@/lib/bestiarium/welt";
 import { ORTE } from "@/lib/bestiarium/welt";
 
@@ -43,7 +44,7 @@ describe("Ereignisse der Hauptstadt", () => {
       expect(KARTEN.some(k => k.id === e.wesen), e.id).toBe(true);
       if (e.koeder) expect(istTat(e) ? DINGE[e.koeder] : DINGE[e.koeder]?.art, e.id).toEqual(istTat(e) ? expect.anything() : "koeder");
       if (e.ort && e.p) {
-        const k = ORTE[e.ort];
+        const k = ORTE[e.ort!];
         expect(k, e.id).toBeDefined();
         expect(begehbar(k, e.p), `${e.id} bei ${e.p}`).toBe(true);
       }
@@ -119,5 +120,106 @@ describe("Ereignisse der Hauptstadt", () => {
     const nacht = schlafen(leererStand());
     expect(gastDa(nacht, e)).toBe(true);
     expect(gastDa(gastVermerken(nacht, e.id), e)).toBe(false);
+  });
+});
+
+describe("Auftauchen: Wesen, die sich nur zu ihrer Zeit zeigen", () => {
+  const auf = EREIGNISSE.filter(e => e.art === "auftauchen");
+  const TAGE = (m: number, d: number) => new Date(2026, m, d, 12).getTime();
+  it("acht Wesen, nur über ihr Ereignis, an begehbaren und erreichbaren Orten ihrer Region", () => {
+    expect(auf.map(e => e.wesen).sort()).toEqual(["kelpie", "krampus", "lorelei", "nessie", "perchta", "unicorn", "werewolf", "will-o-the-wisp"]);
+    for (const e of auf) {
+      const k = KARTEN.find(x => x.id === e.wesen)!;
+      expect(k.region, e.id).toBe(e.ort);
+      expect(NUR_EREIGNIS.has(e.wesen), e.id).toBe(true);
+      expect(freieWesen(e.ort!).map(x => x.id), e.id).not.toContain(e.wesen);
+      expect(e.wege?.length, e.id).toBeGreaterThan(0);
+      expect(e.wege!.some(w => w.folge === "kommt"), e.id).toBe(true);
+      const karte = ORTE[e.ort!], p = e.p!;
+      expect(begehbar(karte, p), `${e.id} bei ${p}`).toBe(true);
+      // erreichbar vom Start aus (Breitensuche über begehbare Felder)
+      const gesehen = new Set([karte.start!.join(",")]), q = [karte.start!];
+      while (q.length) { const [x, y] = q.shift()!; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n: [number, number] = [x + dx, y + dy]; if (!begehbar(karte, n) || gesehen.has(n.join(","))) continue; gesehen.add(n.join(",")); q.push(n); } }
+      expect(gesehen.has(p.join(",")), `${e.id} unerreichbar`).toBe(true);
+      expect((karte.objekte as { x: number; y: number }[]).some(o => o.x === p[0] && o.y === p[1]), `${e.id} steht auf einem Objekt`).toBe(false);
+      expect((DORFLEUTE[e.ort!] ?? []).some(l => l.p[0] === p[0] && l.p[1] === p[1]), `${e.id} steht auf einer Person`).toBe(false);
+      for (const w of e.wege!) if (w.braucht) expect(DINGE[w.braucht], `${e.id}: ${w.braucht}`).toBeDefined();
+    }
+  });
+  it("Zeiten: Dämmerung, Nacht, Vollmond (jede siebte Nacht), Dezember, Rauhnächte", () => {
+    const s = leererStand();
+    expect(wannPasst("daemmerung", { ...s, zeitVersatz: versatzBis(s, 0.7, 0) }, 0)).toBe(true);
+    expect(wannPasst("daemmerung", { ...s, zeitVersatz: versatzBis(s, 0.45, 0) }, 0)).toBe(false);
+    expect(wannPasst("daemmerung", { ...s, zeitVersatz: versatzBis(s, 0.12, 0) }, 0)).toBe(true);
+    expect(wannPasst("nacht", { ...s, nacht: false }, 0)).toBe(false);
+    expect(wannPasst("nacht", { ...s, nacht: true, nachtNr: 3 }, 0)).toBe(true);
+    expect(wannPasst("vollmond", { ...s, nacht: true, nachtNr: 3 }, 0)).toBe(false);
+    expect(wannPasst("vollmond", { ...s, nacht: true, nachtNr: 7 }, 0)).toBe(true);
+    expect(wannPasst("vollmond", { ...s, nacht: false, nachtNr: 7 }, 0)).toBe(false);
+    expect(wannPasst("dezember", s, TAGE(11, 15))).toBe(true);
+    expect(wannPasst("dezember", s, TAGE(5, 15))).toBe(false);
+    expect(wannPasst("rauhnaechte", s, TAGE(11, 15))).toBe(false);
+    expect(wannPasst("rauhnaechte", s, TAGE(11, 28))).toBe(true);
+    expect(wannPasst("rauhnaechte", s, TAGE(0, 5))).toBe(true);
+    expect(wannPasst("rauhnaechte", s, TAGE(0, 8))).toBe(false);
+  });
+  it("Pause nach dem Auftreten, und Nessie bleibt nur als Sichtung, wenn man sie hat", () => {
+    const nessie = auf.find(e => e.id === "nessie")!;
+    let s = { ...leererStand(), nacht: true, nachtNr: 1 };
+    expect(auftauchenGeht(s, nessie, 1000)).toEqual({ ok: true });
+    s = { ...s, ereignisse: { nessie: 1000 } };
+    expect(auftauchenGeht(s, nessie, 2000)).toEqual({ ok: false, grund: "pause" });
+    expect(auftauchenGeht(s, nessie, 1000 + 16 * 60_000)).toEqual({ ok: true });
+    expect(auftauchenGeht({ ...s, nacht: false }, nessie, 1000 + 16 * 60_000)).toEqual({ ok: false, grund: "zeit" });
+    expect(auftauchenGeht({ ...s, karten: { nessie: "getroffen" } }, nessie, 1000 + 16 * 60_000)).toEqual({ ok: false, grund: "da" });
+  });
+  it("Wege: Zaumzeug und Ohrenwachs werden verbraucht; ohne sie bleibt nur der Verlust von Talern", () => {
+    const kelpie = auf.find(e => e.id === "kelpie")!, lorelei = auf.find(e => e.id === "lorelei")!;
+    const zaum = kelpie.wege!.find(w => w.braucht === "zaumzeug")!, reiten = kelpie.wege!.find(w => w.folge === "verlust")!;
+    const s = { ...leererStand(), taler: 100, tasche: ["zaumzeug", "kerze"] };
+    expect(wegGehen({ ...s, tasche: [] }, kelpie, zaum)).toBeNull();
+    const mit = wegGehen(s, kelpie, zaum, 5000)!;
+    expect(mit.folge).toBe("kommt");
+    expect(mit.stand.tasche).toEqual(["kerze"]);
+    expect(mit.stand.taler).toBe(100);
+    expect(mit.stand.ereignisse?.kelpie).toBe(5000);
+    const weg = wegGehen(s, kelpie, reiten, 5000)!;
+    expect(weg.folge).toBe("verlust");
+    expect(weg.verlust).toBe(25);
+    expect(weg.stand.taler).toBe(75);
+    expect(weg.stand.tasche).toEqual(["zaumzeug", "kerze"]);
+    expect(wegGehen({ ...s, taler: 10 }, lorelei, lorelei.wege!.find(w => w.folge === "verlust")!)!.stand.taler).toBe(0);
+    for (const id of ["zaumzeug", "ohrenwachs"]) {
+      const r = KOEDER_REZEPTE.find(x => x.id === id)!;
+      expect(r, id).toBeDefined();
+      expect(DINGE[id].art).toBe("koeder");
+    }
+  });
+});
+
+describe("Köderstellen der Regionen", () => {
+  const stellen = EREIGNISSE.filter(e => e.art === "koeder");
+  it("jeder Köder ist ein Ding mit Rezept des Fallenstellers, dessen Zutaten es gibt", () => {
+    for (const e of stellen) {
+      expect(DINGE[e.koeder!], e.id).toBeDefined();
+      expect(DINGE[e.koeder!].art, e.id).toBe("koeder");
+      const r = KOEDER_REZEPTE.find(x => x.id === e.koeder);
+      expect(r, `${e.id}: Rezept`).toBeDefined();
+      for (const z of Object.keys(r!.zutaten)) expect(DINGE[z], `${e.id}: ${z}`).toBeDefined();
+    }
+  });
+  it("jedes Wesen existiert und der Platz ist auf der Karte begehbar", () => {
+    for (const e of stellen) {
+      expect(karteMit(e.wesen), e.id).toBeDefined();
+      const k = ORTE[e.ort!];
+      expect(k, `${e.id}: ${e.ort}`).toBeDefined();
+      expect(begehbar(k, e.p!), `${e.id}: ${e.p}`).toBe(true);
+    }
+  });
+  it("auch außerhalb der Hauptstadt gibt es Lockplätze, Tag- wie Nachtköder", () => {
+    const aussen = stellen.filter(e => !e.ort!.startsWith("city"));
+    expect(aussen.length).toBeGreaterThanOrEqual(10);
+    expect(aussen.some(e => e.nurNachts)).toBe(true);
+    expect(aussen.some(e => !e.nurNachts && e.pause)).toBe(true);
   });
 });

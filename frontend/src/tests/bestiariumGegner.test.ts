@@ -5,7 +5,7 @@ import { deckGueltig } from "@/lib/bestiarium/duell";
 import { besteDeck, gegnerDeck, HUETER_VORSPRUNG, hueterAusruestung, kraftVergleich, STERN_PROZENT, studiertVon, trainerAusruestung, trainerDrei, trainerGegnerAusruestung, trainerSchwere, trainerSterne, TRAINER_STERNE } from "@/lib/bestiarium/deck";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, TRAINER, trainerBeute, trainerLohnSterne, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { DORFLEUTE, KARTEN_DER_REGIONEN } from "@/lib/bestiarium/welt";
-import { KARTEN_MAX, STUFEN } from "@/lib/bestiarium/stufen";
+import { GEBIET_STUFE, KARTEN_MAX, STUFEN } from "@/lib/bestiarium/stufen";
 
 describe("Gegner mit Stufe und Schwerpunkt", () => {
   it("jede Stufe hat ein Deck in ihrer Größe, gültig mit 2 Sternen je Karte", () => {
@@ -147,7 +147,7 @@ describe("Trainer spielen so stark wie eine Spielerin ihrer Stufe", () => {
   const sterne = (d: string[]) => d.reduce((n, id) => n + (karteMit(id)?.sterne ?? 0), 0) / d.length;
   // Gebiete, die eine Spielerin der Stufe erreicht hat: je Stufe drei, Lehrlinge die ersten drei
   const basis = SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_"));
-  const erreicht = (nr: number) => new Set<string>(basis.slice(0, 3 * nr));
+  const erreicht = (nr: number) => new Set<string>(basis.filter(r => (GEBIET_STUFE[r] ?? 5) <= nr));
   it("innerhalb einer Stufe sind die Leute im dritten Gebiet schwerer als im ersten: mehr Sterne und Dreisterne-Karten", () => {
     expect(trainerSchwere("village", 1)).toBe(0);
     expect(trainerSchwere("waters", 1)).toBe(1);
@@ -210,7 +210,7 @@ describe("Hüter sind stärker als eine Spielerin ihrer Stufe", () => {
     for (const [region, rang] of Object.entries(HUETER_RANG)) {
       const st = STUFEN[rang - 1], n = st.karten;
       const gd = gegnerDeck(region, null, true, rang, undefined, n, undefined, st.nr, 0);
-      const gebiete = new Set<string>(basis.slice(0, 3 * st.nr));
+      const gebiete = new Set<string>(basis.filter(r => (GEBIET_STUFE[r] ?? 5) <= st.nr));
       const mein = besteDeck(KARTEN.filter(k => gebiete.has(k.herkunft ?? k.region)).map(k => k.id), undefined, Math.floor(n * st.sterneSchnitt), n, st.dreiMax);
       const opt = { studiertGegner: studiertVon(gd, { hueter: true, rang, schluessel: region }), prozentGegner: hueterAusruestung(gd, rang) };
       const gut = kraftVergleich(gd, mein, { ...opt, studiert: mein, prozent: trainerAusruestung(rang, 1) }).verhaeltnis;

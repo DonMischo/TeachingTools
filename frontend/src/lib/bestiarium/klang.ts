@@ -13,7 +13,7 @@ export type Stueck = string;
 /** Gegend je Region: Tag- und Nacht-Stück heißen <gegend>_tag und <gegend>_nacht */
 const GEGEND: Record<string, string> = {
   [STADT]: "aldermark", village: "village", village_japan: "village", village_africa: "village", village_oceania: "village", village_southeast_asia: "village", village_steppe: "village", village_americas: "village", village_china: "village", village_india: "village", village_middle_east: "village", forest: "forest", mythic_forest: "mythic_forest",
-  dark_forest: "dark_forest", castle: "castle", graveyard: "graveyard", waters: "waters", moor: "moor", mountains: "mountains",
+  dark_forest: "dark_forest", castle: "castle", graveyard: "graveyard", waters: "waters", moor: "moor", mountains: "mountains", desert: "mountains", sea: "waters", rainforest: "forest", ice: "mountains", sky: "mythic_forest",
 };
 
 /** Welches Stück gehört zu einem Ort? Höhlen sind Verliese (keine Tageszeit); draußen Tag oder Nacht. */

@@ -2,7 +2,7 @@
  "breite": 56,
  "hoehe": 44,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,~~TTTTTTTTTTTTTTTTTTT",
   "TTT.TT...TTTTTTTT..TTTTTTTTT.TTT.T.~~TTTTTTTTTTTTTTT.TTT",
   "TTT.T.TT.TTTT.TTTTT.TTTTT..TT.TTTT.~~...T.T.T.T.T...T.TT",
   "T..T..TT...........................~~.ffffffffffffffff.T",
@@ -248,6 +248,10 @@
    8
   ]
  },
+ "stein": [
+  5,
+  14
+ ],
  "ausgaenge": [
   {
    "p": [
@@ -259,11 +263,18 @@
     50,
     18
    ]
+  },
+  {
+   "p": [
+    34,
+    0
+   ],
+   "ziel": "rainforest",
+   "an": [
+    3,
+    42
+   ]
   }
- ],
- "stein": [
-  5,
-  14
  ],
  "tueren": []
 }

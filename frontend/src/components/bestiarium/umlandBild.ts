@@ -26,10 +26,12 @@ const UEBERLAPP = 2;
 type RGB = [number, number, number];
 /** Klassen des Bodens */
 const GRAS = 0, WEG = 1, FELD = 2, WASSER = 3, FELS = 4, HOEHLE = 5, PFLASTER = 6;
+/** Regionen mit Boden aus eigenen Kacheln statt Gras */
+const ERDKACHEL: Record<string, string> = { graveyard: "erde", desert: "sand", sea: "strand", ice: "schnee", sky: "wolke" };
 const NACHT: Record<string, RGB> = { graveyard: [0.66, 0.71, 0.85], caves: [0.86, 0.82, 0.94], mythic_forest: [0.42, 0.48, 0.94] };
 /** Matschiger Boden im dunklen Teil (Marsch), wie MATSCH in karte_malen.py: Farbfaktoren, weicher Verlauf über 9 Felder */
 const MATSCH: Record<string, RGB> = { moor: [0.74, 0.70, 0.50] };
-const DUNKEL_AB: Record<string, number> = { forest: 30, dark_forest: 0, graveyard: 0, moor: 26 };
+const DUNKEL_AB: Record<string, number> = { forest: 30, dark_forest: 0, graveyard: 0, moor: 26, rainforest: 0 };
 /** Baumarten je Region (hell, dunkel) wie in karte_malen.py */
 const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = {
   village: [{ eiche: 4, linde: 4, birke: 2, tanne: 1, herbst: 0.4 }, {}],
@@ -44,6 +46,11 @@ const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = 
   moor: [{ birke: 4, eiche: 1, herbst: 1, tanne: 1 }, { tot: 4, weide: 3, birke: 2, dunkel: 2 }],
   caves: [{ tanne: 3, birke: 1 }, {}],
   mountains: [{ tanne: 5, dunkeltanne: 2, birke: 1 }, {}],
+  desert: [{ tot: 4, herbst: 2, weide: 2 }, {}],
+  sea: [{ palme: 6, linde: 1, weide: 1 }, {}],
+  ice: [{ schneetanne: 6, tanne: 1, birke: 1 }, {}],
+  sky: [{ wolke: 5, silber: 3 }, {}],
+  rainforest: [{}, { dschungel: 6, linde: 3, dunkel: 2, weide: 1 }],
 };
 
 function saatZahl(text: string): number {
@@ -341,7 +348,8 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     stand = s.getImageData(0, 0, SB, kh * P + 2 * SR).data;
   }
   const standBei = (x: number, y: number) => (stand ? stand[((y + SR) * SB + x + SR) * 4] : 0);
-  const boden = waldboden(k), ton = [1, 1, 1];
+  // Trockene Landschaften (Wüste) haben keinen Waldboden: kein grüner Saum um die Bäume (wie TROCKEN in karte_malen.py)
+  const boden = KAHL[region] ? (_x: number, _y: number, aus: number[]) => { aus[0] = aus[1] = aus[2] = 1; } : waldboden(k), ton = [1, 1, 1];
   const { C, B, H } = klassen(k, region, S);
   const [unten, u] = leinwand(B, H);
   const [oben, o] = leinwand(B, H);
@@ -356,7 +364,8 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
   const nacht = NACHT[region];
   const ab = DUNKEL_AB[region];
   const matsch = MATSCH[region];
-  const erde =region === "graveyard" && KACHELN.erde?.length;
+  const erdName = ERDKACHEL[region];   // Friedhof: Erde, Wüste: Sand (atlas_bauen.py)
+  const erde = !!erdName && !!KACHELN[erdName]?.length;
   const NAME = ["gras", "weg", "feld", "wasser", "fels", "hoehle", "pflaster"];
   const FLACH: RGB[] = [[86, 160, 62], [172, 132, 88], [150, 110, 60], [60, 140, 200], [52, 40, 56], [110, 86, 92], [150, 150, 156]];
   const ufer: [RGB, RGB] = ab === 0 ? [[104, 92, 66], [60, 84, 58]] : [[214, 226, 132], [120, 150, 70]];
@@ -404,7 +413,7 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     // Hell oder dunkel: Ecken des 16-px-Rasters entscheiden, gemischte Felder bekommen eine Übergangskachel (Stufen + Saum)
     const dunkel = dunkelPixel(x, y);
     let name = NAME[c];
-    if (c === GRAS) name = erde ? "erde" : dunkel && !matsch && KACHELN.dunkelgras?.length ? "dunkelgras" : "gras";
+    if (c === GRAS) name = erde ? erdName! : dunkel && !matsch && KACHELN.dunkelgras?.length ? "dunkelgras" : "gras";
     const liste = KACHELN[name];
     let r: number, g: number, b: number;
     if (liste?.length && atlasPx) {
@@ -761,6 +770,19 @@ const B3: Record<string, RGB> = {
   feld: [234, 188, 64], feldstreif: [208, 156, 44], hoehle: [142, 110, 98], fels: [30, 24, 36], sand: [240, 224, 164], schlamm: [128, 112, 78], ufer: [120, 150, 84],
   wasser: [70, 198, 208], tief: [28, 134, 176], schaum: [220, 248, 242], pflaster: [206, 200, 188], erde: [112, 104, 100], erdhell: [138, 130, 118],
 };
+/** Kahle Landschaften ohne Gras und Waldboden (wie TROCKEN in karte_malen.py): Grundfarbe, hell, dunkel, Weg und unter Bäumen; Wasser und Ufer wie BODEN3_REGION */
+const KAHL: Record<string, { grund: RGB; hell: RGB; dunkel: RGB; weg: RGB; wald: RGB }> = {
+  desert: { grund: [226, 198, 138], hell: [244, 224, 168], dunkel: [198, 164, 110], weg: [196, 162, 112], wald: [198, 164, 110] },
+  sea: { grund: [232, 214, 166], hell: [246, 236, 194], dunkel: [208, 188, 140], weg: [214, 192, 140], wald: [150, 172, 100] },
+  ice: { grund: [236, 243, 251], hell: [252, 254, 255], dunkel: [200, 216, 234], weg: [214, 226, 242], wald: [196, 214, 230] },
+  sky: { grund: [242, 240, 252], hell: [255, 255, 255], dunkel: [208, 206, 236], weg: [224, 224, 246], wald: [214, 214, 242] },
+};
+const B3_REGION: Record<string, Partial<Record<string, RGB>>> = {
+  sea: { sand: [244, 232, 184], ufer: [200, 196, 150], wasser: [36, 142, 210], tief: [16, 76, 160], schaum: [232, 248, 252] },
+  ice: { sand: [240, 246, 252], ufer: [214, 232, 244], wasser: [150, 214, 232], tief: [96, 170, 206], schaum: [250, 254, 255] },
+  sky: { sand: [246, 246, 254], ufer: [228, 232, 250], wasser: [170, 208, 246], tief: [120, 170, 232], schaum: [255, 255, 255] },
+  rainforest: { gras: [62, 150, 70], hell: [94, 184, 84], dunkel: [34, 112, 60], nacht: [22, 86, 56], wald: [26, 96, 52], weg: [176, 140, 92], wegrand: [120, 94, 60], sand: [150, 130, 82], schlamm: [120, 104, 70], ufer: [60, 110, 60], wasser: [46, 150, 130], tief: [22, 96, 96], schaum: [196, 232, 214] },
+};
 
 /**
  * 3D-Boden der ganzen Karte mit Umland (8 Pixel je Feld; die Bühne glättet und legt Struktur darüber) und Wassermaske.
@@ -772,7 +794,7 @@ export function maleBoden3D(k: RegionKarte, region: string, saat: string): { bod
   const B = k.breite * Q, H = k.hoehe * Q;
   const [kx] = k.kern ?? [0];
   const ab = DUNKEL_AB[region];
-  const friedhof = region === "graveyard";
+  const friedhof = region === "graveyard", kahl = KAHL[region], B3r: Record<string, RGB> = { ...B3, ...(B3_REGION[region] ?? {}) } as Record<string, RGB>;
   const [boden, bx] = leinwand(B, H);
   const [wasser, wx] = leinwand(B, H);
   const bild = bx.createImageData(B, H), maske = wx.createImageData(B, H);
@@ -797,32 +819,33 @@ export function maleBoden3D(k: RegionKarte, region: string, saat: string): { bod
     const zx = Math.floor(x / Q);
     vx = (rausch(x, y, 12, S + 140) - 0.5) * 6; vy = (rausch(x, y, 12, S + 141) - 0.5) * 6;
     const fleck = rausch(x, y, 26, S + 142) * 0.67 + rausch(x, y, 11, S + 143) * 0.33;
-    const c: number[] = friedhof ? [...B3.erde] : [...B3.gras];
-    if (friedhof) mische(c, B3.erdhell, Math.max(0, fleck - 0.5) * 1.6);
-    else { mische(c, B3.hell, Math.max(0, fleck - 0.5) * 1.8); mische(c, B3.dunkel, Math.max(0, 0.5 - fleck) * 1.8); }
+    const c: number[] = friedhof ? [...B3r.erde] : kahl ? [...kahl.grund] : [...B3r.gras];
+    if (friedhof) mische(c, B3r.erdhell, Math.max(0, fleck - 0.5) * 1.6);
+    else if (kahl) { mische(c, kahl.hell, Math.max(0, fleck - 0.5) * 1.6); mische(c, kahl.dunkel, Math.max(0, 0.5 - fleck) * 1.4); }
+    else { mische(c, B3r.hell, Math.max(0, fleck - 0.5) * 1.8); mische(c, B3r.dunkel, Math.max(0, 0.5 - fleck) * 1.8); }
     if (ab !== undefined && MATSCH[region] && !friedhof) {
       // Marsch: weicher Verlauf über 9 Felder, dunkel und matschig (wie MATSCH im Kachelbild)
       const lauf = Math.max(0, Math.min(1, (x / Q - kx - (ab - 3)) / 9 + (fleck - 0.5) * 0.14));
       const t = lauf * lauf * (3 - 2 * lauf);
-      mische(c, B3.nacht, 0.85 * t);
+      mische(c, B3r.nacht, 0.85 * t);
       mische(c, [92, 76, 48], Math.min(0.85, t * 0.3 + Math.max(0, Math.min(0.7, (0.5 - fleck) * 1.6)) * t));
-    } else if (ab !== undefined && zx - kx >= ab && !friedhof) mische(c, B3.nacht, 0.85);
-    mische(c, B3.wald, anteil(x, y, "TD", 5) * (friedhof ? 0.35 : 0.75));
+    } else if (ab !== undefined && zx - kx >= ab && !friedhof) mische(c, B3r.nacht, 0.85);
+    mische(c, kahl ? kahl.wald : B3r.wald, anteil(x, y, "TD", 5) * (friedhof ? 0.35 : kahl ? 0.4 : 0.75));
     const feld = anteil(x, y, "f", 2);
-    if (feld > 0) { mische(c, B3.feld, feld); if (y % 5 < 2) mische(c, B3.feldstreif, feld * 0.7); }
+    if (feld > 0) { mische(c, B3r.feld, feld); if (y % 5 < 2) mische(c, B3r.feldstreif, feld * 0.7); }
     const hoehle = anteil(x, y, "uxy", 2), fels = anteil(x, y, "V", 2);
-    if (fels > 0 || hoehle > 0) { mische(c, B3.fels, Math.max(fels, hoehle)); mische(c, B3.hoehle, hoehle); }
-    mische(c, B3.pflaster, anteil(x, y, "s", 2));
+    if (fels > 0 || hoehle > 0) { mische(c, B3r.fels, Math.max(fels, hoehle)); mische(c, B3r.hoehle, hoehle); }
+    mische(c, B3r.pflaster, anteil(x, y, "s", 2));
     const weg = anteil(x, y, ",b", 2);
-    if (weg > 0) { mische(c, B3.wegrand, Math.min(1, weg * 1.6) * 0.55); mische(c, B3.weg, Math.max(0, Math.min(1, (weg - 0.35) * 2.2))); }
+    if (weg > 0) { mische(c, B3r.wegrand, Math.min(1, weg * 1.6) * 0.55); mische(c, kahl ? kahl.weg : B3r.weg, Math.max(0, Math.min(1, (weg - 0.35) * 2.2))); }
     const nass = anteil(x, y, "~l", 2), feucht = anteil(x, y, "~l", 5);
     if (feucht > 0) {
-      mische(c, B3.ufer, Math.min(1, feucht * 1.4) * 0.6);
-      mische(c, ab === 0 ? B3.schlamm : B3.sand, Math.max(0, Math.min(1, (feucht - 0.3) * 3)));
-      const w: number[] = [...B3.wasser];
-      mische(w, B3.tief, anteil(x, y, "~l", 9) > 0.99 ? 0.7 : 0);
+      mische(c, B3r.ufer, Math.min(1, feucht * 1.4) * 0.6);
+      mische(c, ab === 0 ? B3r.schlamm : B3r.sand, Math.max(0, Math.min(1, (feucht - 0.3) * 3)));
+      const w: number[] = [...B3r.wasser];
+      mische(w, B3r.tief, anteil(x, y, "~l", 9) > 0.99 ? 0.7 : 0);
       mische(c, w as RGB, Math.min(1, nass * 1.5));
-      if (nass > 0.3 && nass < 0.7) mische(c, B3.schaum, 0.5);
+      if (nass > 0.3 && nass < 0.7) mische(c, B3r.schaum, 0.5);
       if (nass > 0) hatWasser = true;
     }
     const korn = 1 + (rausch(x, y, 14, S + 144) - 0.5) * 0.22 + (streu(x, y, S + 145) - 0.5) * 0.06;

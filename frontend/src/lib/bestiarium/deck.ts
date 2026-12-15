@@ -4,7 +4,7 @@
  */
 import { KARTEN, karteMit, SPIELBARE_REGIONEN, type Karte, type Wert } from "./daten";
 import { DECK_KARTEN, DECK_STERNE, deckGueltig } from "./duell";
-import { dreiMax, kartenLimit, sterneMax, stufeFuerKarten, stufeNr, stufeVon } from "./stufen";
+import { dreiMax, GEBIET_STUFE, kartenLimit, sterneMax, stufeFuerKarten, stufeNr, stufeVon } from "./stufen";
 import type { Stand } from "./stand";
 import { NACHBARN, zufallAus } from "./welt";
 
@@ -170,15 +170,21 @@ export const trainerAusruestung = (rang: number, schwere = 0, zuschlag = 0): num
   TRAINER_AUSRUESTUNG[stufeNr(rang).nr - 1] + Math.round((TRAINER_PLUS[stufeNr(rang).nr - 1] * schwere + zuschlag) * STERN_PROZENT);
 const BASIS = SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_"));
 /**
- * Wie schwer ein Trainer innerhalb seiner Stufe ist (0 … 1): Je Stufe gibt es drei Gebiete, im ersten sind die Leute am leichtesten,
- * im dritten am schwersten. Wer eine Stufe über seinem Gebiet steht, ist der schwerste, wer darunter steht, der leichteste.
+ * Wie schwer ein Trainer innerhalb seiner Stufe ist (0 … 1): Je Stufe gibt es drei oder vier Gebiete, im ersten sind die Leute am leichtesten,
+ * im letzten am schwersten. Wer eine Stufe über seinem Gebiet steht, ist der schwerste, wer darunter steht, der leichteste.
  * Hauptstadt und Kulturdörfer liegen in der Mitte.
  */
 export function trainerSchwere(regionRoh: string, rang: number): number {
   const i = BASIS.indexOf(regionRoh as (typeof BASIS)[number]);
   if (i < 0) return 0.5;
-  const gebiet = Math.floor(i / 3) + 1;
-  return stufeNr(rang).nr > gebiet ? 1 : stufeNr(rang).nr < gebiet ? 0 : (i % 3) / 2;
+  const gebiet = GEBIET_STUFE[regionRoh] ?? 5;
+  const nr = stufeNr(rang).nr;
+  if (nr !== gebiet) return nr > gebiet ? 1 : 0;
+  // innerhalb der Stufe in der Reihenfolge der Gebiete von leicht nach schwer; die Unterwelt (nur durch den Ritualkreis) ist immer die schwerste
+  const gleich = BASIS.filter(r => (GEBIET_STUFE[r] ?? 5) === gebiet).sort((a, b) => Number(a === "underworld") - Number(b === "underworld"));
+  const platz = gleich.length > 1 ? gleich.indexOf(regionRoh as (typeof BASIS)[number]) / (gleich.length - 1) : 1;
+  // Auf Stufe 5 gibt es keine leichten Gegner mehr: Dreisterne-Karten sind dort unbegrenzt, ein Deck ohne sie bliebe zu weit hinter der Spielerin
+  return nr === 5 ? 0.5 + platz / 2 : platz;
 }
 /** So viele Sterne je Karte liegt der leichteste Trainer einer Stufe unter der Obergrenze der Stufe */
 export const TRAINER_ABZUG = 0.1;
@@ -351,7 +357,7 @@ export function referenzKraft(rang: number): number {
   const st = stufeNr(rang);
   let k = referenzJeKarte.get(st.nr);
   if (k === undefined) {
-    const gebiete = new Set<string>(SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_")).slice(0, 3 * st.nr));
+    const gebiete = new Set<string>(SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_") && (GEBIET_STUFE[r] ?? 5) <= st.nr));
     const pool = KARTEN.filter(x => gebiete.has(x.herkunft ?? x.region)).map(x => x.id);
     const mein = besteDeck(pool, undefined, Math.floor(st.karten * st.sterneSchnitt), st.karten, st.dreiMax);
     k = deckKraft(mein, undefined, mein) * (1 + trainerAusruestung(st.nr, 1) / 100) / mein.length;

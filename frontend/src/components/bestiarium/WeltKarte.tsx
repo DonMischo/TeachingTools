@@ -34,6 +34,7 @@ const ZEICHEN: Record<MarkeArt, { icon: string; name: { de: string; en: string }
   nachtgast: { icon: "🗿", name: { de: "Nachtgast", en: "Night guest" } },
   sarg: { icon: "⚰️", name: { de: "Sarg", en: "Coffin" } },
   wache: { icon: "🐕", name: { de: "Wächter", en: "Guardian" } },
+  auftauchen: { icon: "✨", name: { de: "Erscheinung", en: "Apparition" } },
   portal: { icon: "🌀", name: { de: "Portal ins Verlies", en: "Dungeon portal" } },
   ausgang: { icon: "🚪", name: { de: "Übergang ins Nachbargebiet", en: "Area exit" } },
 };

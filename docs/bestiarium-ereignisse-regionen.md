@@ -88,6 +88,19 @@ Die Gruft (`graveyard-gruft0`) hat zwei Sarkophage. Drei Wesen kommen nur noch a
 | Irrlicht | Moor | Lichter locken nachts vom Weg. Wer folgt, findet es (und eine Moorfalle). |
 | Krampus | Gebirge | Nur im Dezember; Perchta in den Rauhnächten. |
 
+**Umgesetzt** (Stand 2026-12-15): Ereignisart `auftauchen` in `ereignisse.ts` (`wann`, `wege`, `wannPasst`, `auftauchenGeht`, `wegGehen`).
+
+- Das Zeichen steht nur auf der Karte, solange sich das Wesen zeigt; auf der Weltkarte steht es immer, mit dem Hinweis auf die Zeit.
+- Zeiten: Dämmerung (Morgen und Abend, gut eine Spielstunde), Nacht, Vollmond (Nacht, jede siebte `nachtNr`), Dezember und Rauhnächte
+  (nach dem echten Datum: Krampus 1. bis 24. Dezember, Perchta 25. Dezember bis 6. Januar).
+- Wege: Jedes Ereignis hat Wege (`kommt`, `scheu`, `verlust`). Zaumzeug (Kelpie) und Ohrenwachs (Lorelei) macht Rufus aus Leder und Eisen
+  bzw. zwei Kerzen; ohne sie bleibt nur der Verlust von 25 Talern. Einhorn und Irrlicht scheuen bei der falschen Antwort, Nessie, Werwolf,
+  Krampus und Perchta kommen, wenn man standhält.
+- Nessie ist einmalig: Hat man die Karte, bleibt nur die Sichtung. Alle anderen kommen nach einer Pause wieder.
+- Orte: Nessie (Gewässer, Seeufer 29,16), Kelpie (Flussufer vor der Brücke 10,17), Lorelei (Felsen im Fluss 20,6), Einhorn (Lichtung im
+  Wald 14,9), Werwolf (Lichtung im Altwald 45,12), Irrlicht (Moor 34,8), Krampus (Gebirge 23,9), Perchta (Gebirge 13,9).
+- Offen: Krampus und Perchta sind nur im Winter zu bekommen (echtes Datum); die Zeichen sind Emoji-Marker, noch ohne eigene 3D-Modelle.
+
 ## 5. Jagden (Ereignis `jagd`)
 
 | Wesen | Region |
@@ -96,6 +109,25 @@ Die Gruft (`graveyard-gruft0`) hat zwei Sarkophage. Drei Wesen kommen nur noch a
 | Wendigo | Finsterwald |
 | Minotaurus | Höhlen, Labyrinth |
 | Mädchen in Rot | Gebirge |
+
+**Umgesetzt** (Stand 2026-12-15): Ereignisart `jagd` (ereignisse.ts) mit der Rechnung in `jagd.ts`, die Ansicht in Bestiarium.tsx.
+
+| Wesen | Region | Wann | Begegnung |
+|---|---|---|---|
+| Slender Man | Wald | nachts | Duell |
+| Wendigo | Finsterwald | nachts | Rätsel |
+| Minotaurus | Höhlen | jederzeit | Duell |
+| Mädchen in Rot | Gebirge | in der Dämmerung | Rätsel |
+
+- Beginn: 25 bis 30 Sekunden nach dem Betreten der Region, zur rechten Zeit und nach der Pause (10 bis 15 Minuten). Der Jäger startet auf einem
+  erreichbaren Feld außerhalb der Sichtweite (8 Felder) und läuft auf dem kürzesten Weg zur Figur; nachts in 0,65-facher Zeit je Feld.
+- Fackel (an, nachts oder in der Höhle): Er hält vier Felder Abstand. Ohne Fackel holt er einen ein: Bleibt er ein Feld nah und 1,4 Sekunden
+  lang, ist man gefangen.
+- Ansprechen, bevor er einen einholt, stellt ihn: normale Begegnung. Gefangen: Beim Duell hält man zwei Handkarten weniger (mindestens vier) und
+  der Gegner beginnt (`NACHTEIL_HAND`, DuellBrett.tsx); bei Rätseln und Gesprächen fallen 15 Taler aus dem Beutel.
+- Wer 20 Felder wegläuft, die Region verlässt oder drei Minuten wartet, verliert ihn aus den Augen; die Pause beginnt dann trotzdem.
+- Der Wendigo steht für Gier und Teilen in den Überlieferungen der Algonkin-Völker, der Slender Man ist eine erfundene Figur von 2009 (Texte
+  sagen es). Offen: Der Jäger ist ein Emoji-Marker, noch ohne 3D-Modell.
 
 ## 6. Köderstellen in allen Regionen
 
@@ -111,6 +143,26 @@ Die Gruft (`graveyard-gruft0`) hat zwei Sarkophage. Drei Wesen kommen nur noch a
 | Ziege am Strick, nachts | Chupacabra | Amerika |
 | Strick und Hund, nachts | Alraune | Moor |
 | Spiegelschild | Medusa | Höhlen |
+
+**Umgesetzt** (Stand 2026-12-15): Zehn Lockplätze außerhalb der Hauptstadt (`art: "koeder"`, ereignisse.ts), zehn neue Köder (gegenstaende.ts, alle mit Rezept beim Fallensteller Rufus).
+
+| Köder | Wesen | Ort (Platz) | Wann |
+|---|---|---|---|
+| Sack und Laterne | Elwetritsche | Dorf (Acker am Dorfrand) | nachts |
+| Schale Rahm | Brownie | Dorf, Wohnhaus (Ecke am Kamin) | jederzeit, 10 min Pause |
+| Grütze mit Butter | Tomte | Dorf, Hof (Ecke im Stall) | jederzeit |
+| Brot und Salz | Domovoi | Dorf, Wohnhaus (hinter dem Ofen) | jederzeit |
+| Korb Rüben | Rübezahl | Gebirge (Rübenacker) | jederzeit |
+| Sack am Hang | Dahu | Gebirge (steiler Hang) | jederzeit |
+| Gurke | Kappa | Japan (Ufer am Teich) | jederzeit |
+| Alter Schuh | Leprechaun | Burg (zwischen den Ruinen) | jederzeit |
+| Ziegenköder am Strick | Chupacabra | Amerika (Koppel) | nachts |
+| Strick und Hundekuchen | Alraune | Moor (Galgenhügel) | nachts |
+| Spiegelschild | Medusa | Höhlen (Nische mit Statuen) | jederzeit |
+
+- Diese Wesen stehen nicht mehr frei auf der Karte (`nurEreignis`): Man trifft sie nur am Lockplatz. Die Gerüchte-Markierungen und der Wesenplan lassen sie aus.
+- Die Ortstexte erklären die Überlieferung (Elwetritsche und Dahu sind Scherze für Neulinge, der Chupacabra erst seit 1995 bekannt).
+- Offen: Der Kappa und der Chupacabra haben je ein Dorf; die übrigen Kulturdörfer (Afrika, China, Indien …) haben noch keinen Lockplatz.
 
 ## 7. Die fünf Landschaften
 
@@ -133,3 +185,24 @@ Jede Landschaft folgt der Checkliste in `bestiarium-kulturdoerfer.md` (Karte, Bi
 mit Quellen und lässt sich gut parallel in eigenen Sitzungen erledigen. Ohne Texte ist eine Landschaft begehbar, ihre Wesen aber nicht spielbar.
 
 **Gäste vorab:** Bis eine Landschaft steht, können einzelne Wesen als Gäste kommen (Yeti am Gipfel bei Schneefall, Sphinx mit Rätsel in der Oase).
+
+**Umgesetzt: Wüste (Vorlage für die übrigen vier).** Karte 64×44 (`scripts/bestiarium/wueste_raster.py`): Dünen aus Felsreihen, Oase mit Teich, Tempelhof mit Pylonen und Gruft, Savanne mit Teichen. Zwei Ausgänge im Süden führen ins Dorf im Orient und ins Dorf in Afrika; die Dörfer haben dafür je einen Ausgang im Norden. `welt_verbinden.py` legt Ausgänge jetzt nur noch an Felder, die vom Start aus zu erreichen sind (sonst lag der Weg in einer abgeschnittenen Lichtung). Der Maler kennt trockene Landschaften (`TROCKEN` in `karte_malen.py`: Sandpalette, Dornbüsche statt Wald und Blumen), `atlas_bauen.py` hat eine Sandkachel, und das Umland (`umlandBild.ts`) lässt den grünen Waldboden weg. Fünf Leute (Händler Idris, Oasenwächterin, Tempelwächter, Savannenjäger, Hüterin Samira; die Hüterfigur entsteht aus einer Vorlage mit `hueter_umfaerben.py`). Zugang: Wüstenschleier bei Rufus, Kamelhaar vom Pferdehirten Temur in der Steppe (Stoff aus Stufe 3, Ziel Stufe 4). 37 Wesen mit geprüften Texten, Region steht in `SPIELBARE_REGIONEN` nach `underworld`.
+
+**Folge für den Aufstieg:** Stufe 5 verlangt jetzt je ein Hüter aller Regionen unterhalb. Mit der Wüste (Stufe 4) steigt die Zahl von 14 auf 15 (`STUFEN[4].ab`); mit Meer und Regenwald kommen zwei weitere dazu, und auch der Ritualkreis zur Unterwelt (Stufe 5) rückt entsprechend später. Spielstände auf Stufe 4 brauchen dann mehr Hüter. Dungeons: Die Wüste bekam nur wenige Höhleneingänge (`umland.ts`), weil sie sonst fast nur epische und legendäre Verliese stellte.
+
+**Umgesetzt: Regenwald, Meer, Eis, Himmel.** Alle vier laufen über `scripts/bestiarium/regionen_raster.py` (Karten 64×44, danach `welt_verbinden.py` und `karte_malen.py <region>`) und folgen der Wüste als Vorlage. Der Maler kennt jetzt vier kahle Paletten (Sand, Strand, Schnee, Wolke; `PALETTEN`, `BUSCH`, `TROCKEN` in `karte_malen.py`, Kacheln in `atlas_bauen.py`), `umlandBild.ts` und `drei/szene.ts` dieselben Farben für Umland und 3D, der Regenwald ist ein dunkler Wald (`DUNKEL_AB`) mit eigenem Grün.
+
+| Region | Stufe | Karte | Zugänge | Zugang (Rufus + Stoff) |
+|---|---|---|---|---|
+| `rainforest` | 4 | Dschungel mit Fluss und Lianenbrücken, im Osten Baumkronen mit Riesenbäumen und einer Ruine | Dörfer in Südostasien und Amerika | Machete; Klingenstahl von Ritterin Adelheid auf der Burg |
+| `sea` | 4 | Festland mit Hafen, Stegen und zwei Schiffen, im Osten Inseln, ringsum ein Strand | Gewässer (Norden) und Dorf in Ozeanien | Boot; Teer von Moorhexe Gesche |
+| `ice` | 5 | Tundra, Schneefelder, im Osten ein Gletscher mit See | Gebirge und Jurtenlager der Steppe | Pelzmantel; Wolfspelz von Bergführer Kaspar |
+| `sky` | 5 | Wolkenfelder mit Teichen, im Osten der Tempelhof des Himmelreichs | Gipfel des Gebirges | Federschwingen; Greifenfeder von Sternenseher Liran im Mythischen Wald |
+
+Je Region fünf Leute (Händler, drei Trainer, Hüter; die Hüterfiguren mit `hueter_umfaerben.py`), die Texte der 50 / 39 / 22 / 27 Wesen sind geprüft. Die Zugangsstoffe liegen in leichteren Gebieten als das Ziel (Prüfung `bestiariumReisestoffe`).
+
+**Folgen für Aufstieg und Stärke (bewusst so):**
+- Stufe 5 verlangt jetzt 13 Hüter der Stufen darunter plus vier Stufenprüfungen: 17 statt 14.
+- Die Schwere der Trainer innerhalb einer Stufe richtet sich nach `GEBIET_STUFE` statt nach dem Platz in `SPIELBARE_REGIONEN` (`trainerSchwere`); die Unterwelt ist der schwerste Ort der Stufe 5. Auf Stufe 5 gibt es keine leichten Trainer mehr (Untergrenze 0,5), sonst blieben sie mit ihren Zweisterne-Decks zu weit hinter der Spielerin.
+- Die Referenzkraft für Hüter (`referenzKraft`) nimmt alle Gebiete bis zur eigenen Stufe, nicht mehr die ersten drei je Stufe.
+- Wenige Höhleneingänge im Meer, im Eis und im Himmel (`umland.ts`), sonst stellen die kleinen Regionen fast nur epische und legendäre Verliese. Der Test »leichte Verliese sind nicht seltener als legendäre« hat jetzt 10 % Spielraum.

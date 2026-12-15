@@ -14,6 +14,11 @@ import MOOR from "./karten/moor.json";
 import HOEHLEN from "./karten/caves.json";
 import GEBIRGE from "./karten/mountains.json";
 import UNTERWELT_KARTE from "./karten/underworld.json";
+import WUESTE_KARTE from "./karten/desert.json";
+import MEER_KARTE from "./karten/sea.json";
+import REGENWALD_KARTE from "./karten/rainforest.json";
+import EIS_KARTE from "./karten/ice.json";
+import HIMMEL_KARTE from "./karten/sky.json";
 import DORF_JAPAN from "./karten/village_japan.json";
 import DORF_AFRICA from "./karten/village_africa.json";
 import DORF_OCEANIA from "./karten/village_oceania.json";
@@ -77,6 +82,11 @@ export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
   caves: HOEHLEN as unknown as RegionKarte,
   mountains: GEBIRGE as unknown as RegionKarte,
   underworld: UNTERWELT_KARTE as unknown as RegionKarte,
+  desert: WUESTE_KARTE as unknown as RegionKarte,
+  sea: MEER_KARTE as unknown as RegionKarte,
+  rainforest: REGENWALD_KARTE as unknown as RegionKarte,
+  ice: EIS_KARTE as unknown as RegionKarte,
+  sky: HIMMEL_KARTE as unknown as RegionKarte,
   // Kulturdörfer (kulturdaten.ts)
   village_japan: DORF_JAPAN as unknown as RegionKarte,
   village_africa: DORF_AFRICA as unknown as RegionKarte,
@@ -499,6 +509,66 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; /** 3D-Figur
     { id: "gamsjaeger", figur: "townsfolk_m", look: "jaeger_m", p: [21, 16], name: { de: "Gamsjäger Lenz", en: "Lenz the chamois hunter" } },
     { id: "huettenwirtin", figur: "townsfolk_f", look: "baecker_w", p: [29, 24], name: { de: "Hüttenwirtin Resi", en: "Resi the hut landlady" } },
   ],
+  // Wüste (Stufe 4): von der Oase und vom Dorf in Afrika aus; Plätze wie LEUTE in scripts/bestiarium/wueste_raster.py
+  desert: [
+    { id: "haendler", figur: "merchant", look: "haendler_m", p: [13, 21], name: { de: "Karawanenhändler Idris", en: "Idris the caravan trader" }, laden: "waren",
+      satz: { de: "Salz gegen Gold, Gold gegen Wasser. In der Wüste ist ein Schluck mehr wert als ein Sack Münzen, und ein Wort mehr als beides.", en: "Salt for gold, gold for water. In the desert a sip is worth more than a sack of coins, and a word more than both." } },
+    { id: "oasenwaechterin", figur: "townsfolk_f", look: "heiler_w", p: [25, 15], name: { de: "Oasenwächterin Layla", en: "Layla the oasis keeper" },
+      satz: { de: "Wer an der Quelle lügt, dem trocknet sie aus. Das erzählt man sich, und ich habe es nie ausprobiert.", en: "Whoever lies at the spring finds it dry. So they say, and I have never tried it." } },
+    { id: "tempelwaechter", figur: "mage", look: "gelehrte_m", p: [46, 16], name: { de: "Tempelwächter Khafre", en: "Khafre the temple guard" },
+      satz: { de: "Die Sphinx fragt, und wer falsch antwortet, bleibt. Seit tausend Jahren hat sie noch jedem zugehört.", en: "The sphinx asks, and whoever answers wrong stays. For a thousand years she has listened to everyone." } },
+    { id: "savannenjaeger", figur: "townsfolk_m", look: "jaeger_m", p: [38, 33], name: { de: "Savannenjäger Jabari", en: "Jabari the savanna hunter" },
+      satz: { de: "Am Wasserloch trinken alle in Frieden, auch die, die sich sonst jagen. Das ist das älteste Gesetz hier.", en: "At the waterhole everyone drinks in peace, even those who hunt each other. That is the oldest law here." } },
+    { id: "hueter", figur: "bes_hueter_desert", look: "adlige_w", p: [55, 8], name: { de: "Dünenhüterin Samira", en: "Samira, keeper of the dunes" } },
+  ],
+  // Regenwald (Stufe 4): von den Dörfern in Südostasien und Amerika aus; Plätze wie RAINFOREST_LEUTE in scripts/bestiarium/regionen_raster.py
+  rainforest: [
+    { id: "haendler", figur: "merchant", look: "haendler_w", p: [12, 36], name: { de: "Flusshändlerin Marisol", en: "Marisol the river trader" }, laden: "waren",
+      satz: { de: "Was der Fluss bringt, verkaufe ich. Was er mitnimmt, vermisst niemand mehr. Nimm dich an den Ufern vor den Wurzeln in Acht.", en: "What the river brings I sell. What it takes nobody misses any more. Mind the roots on the banks." } },
+    { id: "forscherin", figur: "mage", look: "forscher_w", p: [24, 20], name: { de: "Forscherin Amara", en: "Amara the explorer" },
+      satz: { de: "In einem einzigen Baum wohnen mehr Arten als in ganz Europa. Ich zähle sie, seit Jahren, und werde nie fertig.", en: "A single tree is home to more species than all of Europe. I have counted them for years and will never finish." } },
+    { id: "flusswaechter", figur: "townsfolk_m", look: "waechter_m", p: [27, 37], name: { de: "Flusswächter Tupa", en: "Tupa the river warden" },
+      satz: { de: "Die Brücke ist aus Lianen und hält länger als jede aus Stein. Du musst ihr nur vertrauen, nicht hinunterschauen.", en: "The bridge is made of vines and outlasts any of stone. You only have to trust it and not look down." } },
+    { id: "schamane", figur: "mage", look: "druide_m", p: [47, 14], name: { de: "Schamane Ixtli", en: "Ixtli the shaman" },
+      satz: { de: "Der Wald hört dich schon, bevor du ihn hörst. Sprich leise, und er antwortet.", en: "The forest hears you before you hear it. Speak softly and it answers." } },
+    { id: "hueter", figur: "bes_hueter_rainforest", look: "druide_w", p: [57, 28], name: { de: "Kronenhüterin Naira", en: "Naira, keeper of the canopy" } },
+  ],
+  // Meer (Stufe 4): vom Gewässer und vom Dorf in Ozeanien aus; Plätze wie SEA_LEUTE
+  sea: [
+    { id: "haendler", figur: "merchant", look: "haendler_m", p: [13, 21], name: { de: "Hafenhändler Marek", en: "Marek the harbour trader" }, laden: "waren",
+      satz: { de: "Alles, was über das Meer kommt, ist gesalzen, gewürzt oder gestohlen. Ich weiß nie, was davon.", en: "Everything that comes across the sea is salted, spiced or stolen. I never know which." } },
+    { id: "fischerin", figur: "townsfolk_f", look: "fischer_w", p: [9, 33], name: { de: "Fischerin Ingrid", en: "Ingrid the fisher" },
+      satz: { de: "Das Netz fängt, was es fängt. Wer mehr will, als das Meer gibt, kommt mit leerem Boot zurück.", en: "The net catches what it catches. Whoever wants more than the sea gives returns with an empty boat." } },
+    { id: "kapitaen", figur: "townsfolk_m", look: "adlige_m", p: [33, 12], name: { de: "Kapitän Barnabas", en: "Captain Barnabas" },
+      satz: { de: "Ein Schiff ist nur so gut wie die Geschichten seiner Mannschaft. Meine kenne ich alle, und keine stimmt.", en: "A ship is only as good as its crew's stories. I know all of mine, and none is true." } },
+    { id: "leuchtturmwaerter", figur: "mage", look: "gelehrte_m", p: [44, 12], name: { de: "Leuchtturmwärter Olaf", en: "Olaf the lighthouse keeper" },
+      satz: { de: "Nachts schaue ich hinaus und manchmal schaut etwas zurück. Das Licht lasse ich trotzdem brennen.", en: "At night I look out and sometimes something looks back. I keep the light burning anyway." } },
+    { id: "hueter", figur: "bes_hueter_sea", look: "fischer_w", p: [55, 27], name: { de: "Wellenhüterin Nerea", en: "Nerea, keeper of the waves" } },
+  ],
+  // Eis (Stufe 5): vom Gebirge und vom Jurtenlager der Steppe aus; Plätze wie ICE_LEUTE
+  ice: [
+    { id: "haendler", figur: "merchant", look: "haendler_m", p: [12, 21], name: { de: "Pelzhändler Bjarne", en: "Bjarne the fur trader" }, laden: "waren",
+      satz: { de: "Im Winter zählt nur, was warm hält. Gold friert, Pelz nicht.", en: "In winter only what keeps you warm counts. Gold freezes, fur does not." } },
+    { id: "fallenstellerin", figur: "townsfolk_f", look: "jaeger_w", p: [30, 12], name: { de: "Fallenstellerin Aino", en: "Aino the trapper" },
+      satz: { de: "Im Schnee verrät jeder seine Spur. Ich lese sie, bevor das Tier weiß, dass es eine gelegt hat.", en: "In the snow everyone gives away their trail. I read it before the animal knows it left one." } },
+    { id: "eisfischer", figur: "townsfolk_m", look: "fischer_m", p: [36, 31], name: { de: "Eisfischer Kalle", en: "Kalle the ice fisher" },
+      satz: { de: "Man bohrt ein Loch, setzt sich hin und wartet. Wer das kann, hat im Leben alles Wichtige gelernt.", en: "You drill a hole, sit down and wait. Whoever can do that has learned everything that matters." } },
+    { id: "schamanin", figur: "mage", look: "druide_w", p: [49, 12], name: { de: "Schamanin Sedna", en: "Sedna the shaman" },
+      satz: { de: "Unter dem Eis liegt eine zweite Welt. Wenn es knackt, ruft sie.", en: "Beneath the ice lies a second world. When it cracks, it is calling." } },
+    { id: "hueter", figur: "bes_hueter_ice", look: "waechter_w", p: [58, 35], name: { de: "Gletscherhüterin Anuk", en: "Anuk, keeper of the glacier" } },
+  ],
+  // Himmel (Stufe 5): vom Gipfel des Gebirges aus; Plätze wie SKY_LEUTE
+  sky: [
+    { id: "haendler", figur: "merchant", look: "haendler_w", p: [12, 29], name: { de: "Wolkenhändlerin Zephyra", en: "Zephyra the cloud trader" }, laden: "waren",
+      satz: { de: "Ich handle mit Dingen, die leichter sind als Luft. Die Preise dagegen sind schwer.", en: "I trade in things lighter than air. The prices, however, are heavy." } },
+    { id: "wolkenhirtin", figur: "townsfolk_f", look: "bauer_w", p: [24, 14], name: { de: "Wolkenhirtin Iris", en: "Iris the cloud herder" },
+      satz: { de: "Jede Wolke hat ihren Kopf. Die kleinen ziehen mit dem Wind, die großen dagegen, nur um zu zeigen, dass sie es können.", en: "Every cloud has a mind of its own. The small ones drift with the wind, the big ones against it, just to show they can." } },
+    { id: "torwaechter", figur: "townsfolk_m", look: "waechter_m", p: [35, 21], name: { de: "Torwächter Gabriel", en: "Gabriel the gatekeeper" },
+      satz: { de: "Das Tor steht offen, und trotzdem kommt nicht jeder hindurch. Es liegt nicht am Tor.", en: "The gate stands open, and still not everyone gets through. It is not the gate's doing." } },
+    { id: "mondwaechter", figur: "mage", look: "gelehrte_w", p: [50, 9], name: { de: "Mondwächterin Selene", en: "Selene the moon keeper" },
+      satz: { de: "Ich putze den Mond, wenn er trüb wird, und ordne die Sterne neu, wenn jemand sie verrückt hat.", en: "I polish the moon when it clouds over and rearrange the stars when someone has moved them." } },
+    { id: "hueter", figur: "bes_hueter_sky", look: "adlige_w", p: [56, 21], name: { de: "Himmelshüterin Aurelia", en: "Aurelia, keeper of the heavens" } },
+  ],
   // Unterwelt (Stufe 5): nur durch den Ritualkreis auf dem Friedhof (unterwelt.ts); Plätze wie LEUTE in scripts/bestiarium/unterwelt_raster.py
   underworld: [
     { id: "faehrmann", figur: "merchant", look: "fischer_m", p: [8, 22], name: { de: "Fährmann Charis", en: "Charis the ferryman" }, laden: "waren",
@@ -538,6 +608,11 @@ export const NACHBARN: Record<string, string[]> = {
   underworld: [],   // kein Weg am Kartenrand: nur durch den Ritualkreis auf dem Friedhof
   mountains: ["forest", "castle", "mythic_forest", "village_japan"],
   village_japan: ["forest", "mountains"],
+  desert: ["village_middle_east", "village_africa"],   // Stufe 4: von der Oase und vom Dorf in Afrika aus
+  rainforest: ["village_southeast_asia", "village_americas"],   // Stufe 4
+  sea: ["waters", "village_oceania"],                          // Stufe 4: vom Hafen aus, mit dem Boot
+  ice: ["mountains", "village_steppe"],                        // Stufe 5
+  sky: ["mountains"],                                          // Stufe 5: vom Gipfel aus
 };
 
 // Kulturdörfer: Nachbarn aus kulturdaten.ts, in beide Richtungen

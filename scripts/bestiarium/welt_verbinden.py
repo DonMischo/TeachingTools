@@ -27,22 +27,29 @@ AUSGAENGE = {
     "dark_forest": [("W", "forest", 0.6, 1.0), ("N", "mythic_forest", 0.3, 1.0), ("S", "caves", 0.2, 0.9)],
     "castle": [("S", "village", 0.3, 0.7), ("E", "graveyard", 0.5, 1.0), ("N", "mountains", 0.55, 0.95), ("W", "village_middle_east", 0.2, 0.8)],
     "graveyard": [("S", "village", 0.1, 0.6), ("W", "castle", 0.5, 0.9), ("E", "caves", 0.2, 0.8)],
-    "waters": [("W", "village", 0.3, 0.7), ("S", "moor", 0.1, 0.5), ("E", "village_africa", 0.2, 0.8), ("S", "village_oceania", 0.6, 0.95)],
+    "waters": [("W", "village", 0.3, 0.7), ("S", "moor", 0.1, 0.5), ("E", "village_africa", 0.2, 0.8), ("S", "village_oceania", 0.6, 0.95), ("N", "sea", 0.3, 0.9)],
     "moor": [("W", "forest", 0.3, 0.7), ("N", "waters", 0.1, 0.45), ("E", "village_southeast_asia", 0.3, 0.8)],
     "caves": [("W", "graveyard", 0.3, 0.7), ("N", "dark_forest", 0.1, 0.4), ("E", "village_india", 0.2, 0.8)],
-    "mountains": [("W", "forest", 0.3, 0.7), ("S", "castle", 0.1, 0.45), ("N", "village_japan", 0.0, 0.45), ("E", "village_steppe", 0.2, 0.8)],
+    "mountains": [("W", "forest", 0.3, 0.7), ("S", "castle", 0.1, 0.45), ("N", "village_japan", 0.0, 0.45), ("E", "village_steppe", 0.2, 0.8), ("N", "sky", 0.55, 0.95), ("E", "ice", 0.84, 0.98)],
     # Kulturdörfer (lib/bestiarium/kulturen.ts)
     "village_japan": [("S", "forest", 0.0, 0.3), ("S", "mountains", 0.5, 1.0), ("E", "village_china", 0.2, 0.6)],
     "village_china": [("W", "village_japan", 0.3, 0.7)],
-    "village_africa": [("W", "waters", 0.3, 0.7)],
-    "village_oceania": [("N", "waters", 0.3, 0.7)],
-    "village_southeast_asia": [("W", "moor", 0.3, 0.7)],
-    "village_steppe": [("W", "mountains", 0.3, 0.7)],
+    "village_africa": [("W", "waters", 0.3, 0.7), ("N", "desert", 0.5, 0.9)],
+    "village_oceania": [("N", "waters", 0.3, 0.7), ("E", "sea", 0.3, 0.7)],
+    "village_southeast_asia": [("W", "moor", 0.3, 0.7), ("N", "rainforest", 0.2, 0.8)],
+    "village_steppe": [("W", "mountains", 0.3, 0.7), ("N", "ice", 0.3, 0.8)],
     "village_india": [("W", "caves", 0.3, 0.7)],
-    "village_middle_east": [("E", "castle", 0.3, 0.7)],
-    "village_americas": [("E", "forest", 0.3, 0.7)],
+    "village_middle_east": [("E", "castle", 0.3, 0.7), ("N", "desert", 0.2, 0.6)],
+    # Wüste (Stufe 4, wueste_raster.py): von der Oase und vom Dorf in Afrika aus
+    "desert": [("S", "village_middle_east", 0.05, 0.4), ("S", "village_africa", 0.6, 0.95)],
+    "village_americas": [("E", "forest", 0.3, 0.7), ("N", "rainforest", 0.2, 0.8)],
+    # Regenwald und Meer (Stufe 4), Eis und Himmel (Stufe 5), regionen_raster.py
+    "rainforest": [("S", "village_southeast_asia", 0.05, 0.4), ("S", "village_americas", 0.6, 0.95)],
+    "sea": [("S", "waters", 0.03, 0.2), ("W", "village_oceania", 0.4, 0.7)],
+    "ice": [("W", "mountains", 0.3, 0.7), ("S", "village_steppe", 0.05, 0.4)],
+    "sky": [("S", "mountains", 0.05, 0.4)],
 }
-STEINE = {"village_japan": [3, 28], "village_china": [3, 28], "village_africa": [3, 28], "village_oceania": [3, 28], "village_southeast_asia": [3, 28], "village_steppe": [3, 28], "village_india": [3, 28], "village_middle_east": [3, 28], "village_americas": [3, 28], "village": [2, 24], "forest": [2, 19], "mythic_forest": [2, 13], "dark_forest": [2, 15], "castle": [2, 15], "graveyard": [2, 17], "waters": [2, 16], "moor": [3, 16], "caves": [3, 17], "mountains": [3, 16]}
+STEINE = {"village_japan": [3, 28], "village_china": [3, 28], "village_africa": [3, 28], "village_oceania": [3, 28], "village_southeast_asia": [3, 28], "village_steppe": [3, 28], "village_india": [3, 28], "village_middle_east": [3, 28], "village_americas": [3, 28], "village": [2, 24], "forest": [2, 19], "mythic_forest": [2, 13], "dark_forest": [2, 15], "castle": [2, 15], "graveyard": [2, 17], "waters": [2, 16], "moor": [3, 16], "caves": [3, 17], "mountains": [3, 16], "desert": [7, 19], "rainforest": [8, 35], "sea": [7, 19], "ice": [7, 19], "sky": [7, 27]}
 
 # Innenraum je Gebäude: Region → Art → Liste der Vorlagen in der Reihenfolge der Objekte
 INNEN = {
@@ -264,6 +271,15 @@ def oeffne(k, seite, von, bis):
     """Legt einen Weg vom Kartenrand bis zum nächsten begehbaren Feld; liefert Randfeld und Ankunftsfeld."""
     R, B, H = [list(z) for z in k["raster"]], k["breite"], k["hoehe"]
     laenge = H if seite in "WE" else B
+    # Nur Felder, die vom Start aus zu erreichen sind: Sonst endet der Weg in einer Lichtung, die vom Rest der Karte abgeschnitten ist
+    da, schlange = {tuple(k["start"])}, [tuple(k["start"])]
+    while schlange:
+        x, y = schlange.pop()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (x + dx, y + dy)
+            if 0 <= n[0] < B and 0 <= n[1] < H and n not in da and R[n[1]][n[0]] in BODEN:
+                da.add(n)
+                schlange.append(n)
     beste = None
     for i in range(max(2, int(von * laenge)), min(laenge - 2, int(bis * laenge) + 1)):
         felder = []
@@ -272,7 +288,7 @@ def oeffne(k, seite, von, bis):
             if not (0 <= x < B and 0 <= y < H):
                 break
             z = R[y][x]
-            if z in BODEN and t > 0:
+            if z in BODEN and t > 0 and (x, y) in da:
                 kosten = len(felder) + (0 if z in ",s" else 4)
                 if beste is None or kosten < beste[0]:
                     beste = (kosten, list(felder), (x, y))

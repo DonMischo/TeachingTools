@@ -2,7 +2,7 @@
  "breite": 56,
  "hoehe": 44,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,~~TTTTTTTTTTTTTTTTTTT",
   "TT.TTT.TTTTTTTT.T..TT..TTTT.TT.TTT.~~TTTTTTTT..TTT.T.T.T",
   "TTTT...TTT.T.T.TTT..T.TTT.TTT.T..T.~~T.........T.T....TT",
   "T..T..T............................~~.ffffffffffffffff.T",
@@ -290,6 +290,10 @@
    6
   ]
  },
+ "stein": [
+  5,
+  14
+ ],
  "ausgaenge": [
   {
    "p": [
@@ -301,11 +305,18 @@
     50,
     19
    ]
+  },
+  {
+   "p": [
+    34,
+    0
+   ],
+   "ziel": "desert",
+   "an": [
+    41,
+    42
+   ]
   }
- ],
- "stein": [
-  5,
-  14
  ],
  "tueren": []
 }

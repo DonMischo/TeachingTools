@@ -7,7 +7,7 @@ import { lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } fr
 import { dreiMax, sterneMax, STUFEN } from "@/lib/bestiarium/stufen";
 import { leererStand, type Stand } from "@/lib/bestiarium/stand";
 
-const REGIONEN_JE_STUFE = [["village", "forest", "waters"], ["dark_forest", "castle", "graveyard"], ["moor", "caves", "mountains"], ["mythic_forest"]];
+const REGIONEN_JE_STUFE = [["village", "forest", "waters"], ["dark_forest", "castle", "graveyard"], ["moor", "caves", "mountains"], ["mythic_forest", "desert", "sea", "rainforest"]];
 /** Hüter, die zur Stufe n gehören: alle Hüter der Stufen darunter und je Stufe die Prüfung */
 const stufe = (n: number): Stand => ({ ...leererStand(), hueter: REGIONEN_JE_STUFE.slice(0, n - 1).flatMap((r, i) => [...r, `pruefung:${i + 1}`]) });
 const sterne = (ids: string[]) => ids.reduce((x, id) => x + (KARTEN.find(k => k.id === id)?.sterne ?? 0), 0);

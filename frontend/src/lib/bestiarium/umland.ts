@@ -67,6 +67,18 @@ const PROFILE: Record<string, Profil> = {
   moor: { ...WIESE, wald: 0.68, teich: 0.6, blumen: 0.8, biotope: [["quelle", 3], ["hohlstamm", 3], ["dickicht", 3], ["steinkreis", 2], ["wurzelhoehle", 2], ["felsnadel", 1], ["uralt", 1], ["pilzring", 2]] },
   mountains: { ...WIESE, wald: 0.62, teich: 2, feld: 2, blumen: 0.8, einzeln: 0.04, fels: 0.06,
     biotope: [["felsnadel", 4], ["hoehleneingang", 4], ["quelle", 2], ["kristall", 2], ["steinkreis", 1], ["uralt", 1], ["dickicht", 1], ["hohlstamm", 1]] },
+  // Wüste: offener Sand, dürre Bäume am Rand, Felsen und alte Steine statt Wald
+  desert: { wand: "T", grund: ".", wald: 1.5, teich: 0.9, blumen: 2, feld: 2, einzeln: 0.018, fels: 0.03,
+    biotope: [["ruinenbogen", 2], ["steinkreis", 3], ["felsnadel", 3], ["quelle", 3], ["hoehleneingang", 1]] },
+  // Regenwald: sehr dichter Wald, viele Tümpel; Meer: Palmen und Teiche am Strand; Eis: lichte Tundra, Findlinge; Himmel: offene Wolkenfelder
+  rainforest: { ...WIESE, wald: 0.34, teich: 0.7, blumen: 2, feld: 2, einzeln: 0.05, dickicht: 0.35,
+    biotope: [["uralt", 3], ["baumhoehle", 3], ["wurzelhoehle", 3], ["hohlstamm", 3], ["quelle", 2], ["dickicht", 2], ["ruinenbogen", 1], ["steinkreis", 1]] },
+  sea: { wand: "T", grund: ".", wald: 1.2, teich: 0.9, blumen: 2, feld: 2, einzeln: 0.03, fels: 0.04,
+    biotope: [["felsnadel", 4], ["quelle", 3], ["steinkreis", 3], ["ruinenbogen", 1]] },
+  ice: { wand: "T", grund: ".", wald: 1.0, teich: 0.8, blumen: 2, feld: 2, einzeln: 0.03, fels: 0.05,
+    biotope: [["felsnadel", 4], ["steinkreis", 3], ["quelle", 2], ["hoehleneingang", 1], ["kristall", 2], ["ruinenbogen", 1]] },
+  sky: { wand: "T", grund: ".", wald: 1.1, teich: 2, blumen: 2, feld: 2, einzeln: 0.04, fels: 0.01,
+    biotope: [["steinkreis", 4], ["kristall", 3], ["quelle", 3], ["ruinenbogen", 2], ["felsnadel", 1], ["hoehleneingang", 1]] },
   caves: { wand: "V", grund: "u", wald: 2, teich: 2, blumen: 2, feld: 2, einzeln: 0, fels: 0.02,
     biotope: [["kristall", 5], ["tropfstein", 5], ["quelle", 2], ["pilzring", 2], ["hoehleneingang", 2], ["ruinenbogen", 1]] },
   underworld: { wand: "V", grund: "u", wald: 2, teich: 2, blumen: 2, feld: 2, einzeln: 0, fels: 0.03,

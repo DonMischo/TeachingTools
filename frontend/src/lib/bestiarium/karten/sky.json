@@ -1,0 +1,189 @@
+{
+ "breite": 64,
+ "hoehe": 44,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT.TTTTTTT.TTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTT",
+  "T................T.T...T......................................TT",
+  "TT...........T.T..........T.....T.............................TT",
+  "TT.......................TT...................................TT",
+  "TT....T.T...........~..T.........T............................TT",
+  "TT...........T....~~~~~...T.....T...T.........................TT",
+  "TT.T......TT...T....~..........T...T....sssssssssssssssssss...TT",
+  "TT.HHHHH................T.T.....T.,,,,,,sssssssssssssssssss...TT",
+  "TT.HHHHH..................T.....T.,.....sssssssssssssssssss...TT",
+  "TT.HHHHH..........................,..T..sssXsssssssssssXsss...TT",
+  "TTTHHHHH.........T....T...........,.....sssssssssssssssssss...TT",
+  "TT....T...T......................T,....YYYsssssssssssssssss...TT",
+  "TT...T........T.T.T...............,....YYYsssssssssssssssss...TT",
+  "TTT.....~..T............,.........,....YYYsXsssswwwssssXsss...TT",
+  "T.....~~~~~.............,..T..T...,....YYYsssssswwwssssssss...TT",
+  "TTT..~~~~~~~...........T,.T......T,.T...sssssssssssssssssss...TT",
+  "TT....~~~~~.............,.......T.,.....sssssssssssssssssss...TT",
+  "T...T...~..T....T.....T.,.........,T....sssXsssssssssssXsss...TT",
+  "TT......................,.........,.....sssssssssssssssssss...TT",
+  "TT......................,.......T.,.....ssssssssXssXsssssss...TT",
+  "TT.....T................,.........,,sssssssssssssssssssssss,,.TT",
+  "TTT.T..........T..T.....,......T..,.....sssXsssssssssssXsss...TT",
+  "TT............T.........,.........,..T..sssssssssssssssssss...TT",
+  "TTT............T......TT,...T....T,.T...sssssssssssssssssss...TT",
+  "TT..T........T..T.......,.........,.T...sssssssssssssssssss...TT",
+  "TT........T.......TT..T.,.........,.....sssXsssssssKKssXsss...TT",
+  "TT......................,.........,.T...sssssssssssKKssssss...TT",
+  "TT.............T..T...T.,.....T..T,....YYYsssssssssssssssss...TT",
+  "TT.......T.........T....,T.....T..,....YYYsssssssssssssssss....T",
+  "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T.YYYsXsssssssssssXsss...TT",
+  "TT..........,...........T..T...T.......YYYsssssssssssssssss...TT",
+  "TT..T...TT..,...T............T....T.....sssssssssssssssssss...TT",
+  "TT..........,..T........................sssssssssssssssssss...TT",
+  "TTT.....TTT.,..........T....~..T........sssssssssssssssssss...TT",
+  "T...........,...T...T....~~~~~~~..............................TT",
+  "TT......T...,....SSSSS..~~~~~~~~~T...T........................TT",
+  "TT.TT..T....,...TSSSSS...~~~~~~~TT.............................T",
+  "TT.........T,....SSSSS......~.................................TT",
+  "TT...............SSSSS.T....T.......T.........................TT",
+  "TT...T..T.T.......T.................T.........................TT",
+  "TTT...T....T........................T..........................T",
+  "TTTTTTTTTTTTTTTTTT.T..TTTTTTTT.TTTTTTT.TT..TTT..TTTTTT.TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {
+  "clouds": [
+   1,
+   1,
+   37,
+   42
+  ],
+  "heavens": [
+   38,
+   1,
+   62,
+   42
+  ]
+ },
+ "objekte": [
+  {
+   "art": "statue",
+   "x": 43,
+   "y": 10
+  },
+  {
+   "art": "statue",
+   "x": 55,
+   "y": 10
+  },
+  {
+   "art": "statue",
+   "x": 43,
+   "y": 14
+  },
+  {
+   "art": "statue",
+   "x": 55,
+   "y": 14
+  },
+  {
+   "art": "statue",
+   "x": 43,
+   "y": 18
+  },
+  {
+   "art": "statue",
+   "x": 55,
+   "y": 18
+  },
+  {
+   "art": "statue",
+   "x": 43,
+   "y": 22
+  },
+  {
+   "art": "statue",
+   "x": 55,
+   "y": 22
+  },
+  {
+   "art": "statue",
+   "x": 43,
+   "y": 26
+  },
+  {
+   "art": "statue",
+   "x": 55,
+   "y": 26
+  },
+  {
+   "art": "statue",
+   "x": 43,
+   "y": 30
+  },
+  {
+   "art": "statue",
+   "x": 55,
+   "y": 30
+  },
+  {
+   "art": "turm",
+   "x": 39,
+   "y": 12
+  },
+  {
+   "art": "turm",
+   "x": 39,
+   "y": 28
+  },
+  {
+   "art": "brunnen",
+   "x": 48,
+   "y": 14
+  },
+  {
+   "art": "gruft",
+   "x": 51,
+   "y": 26
+  },
+  {
+   "art": "statue",
+   "x": 48,
+   "y": 20
+  },
+  {
+   "art": "statue2",
+   "x": 51,
+   "y": 20
+  },
+  {
+   "art": "haus",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "art": "hof",
+   "x": 17,
+   "y": 36
+  }
+ ],
+ "start": [
+  3,
+  30
+ ],
+ "bild": "/bestiarium/karten/sky.png",
+ "stein": [
+  7,
+  27
+ ],
+ "ausgaenge": [
+  {
+   "p": [
+    18,
+    43
+   ],
+   "ziel": "mountains",
+   "an": [
+    29,
+    1
+   ]
+  }
+ ],
+ "tueren": []
+}

@@ -48,6 +48,22 @@ export const TRAINER: Record<string, Trainer> = {
   "mythic_forest:druide": { rang: 4, fokus: "mag", spruch: T("Die alten Haine flüstern, und ich höre zu. Gegen mich brauchst du Magie.", "The old groves whisper, and I listen. Against me you need magic.") },
   "mythic_forest:spielmann": { rang: 4, fokus: "soc", spruch: T("Ein Lied öffnet Türen, die kein Schlüssel öffnet. Ich spiele mit Charme.", "A song opens doors no key can. I play with charm.") },
   "mythic_forest:sternenseher": { rang: 5, fokus: "int", spruch: T("Die Sterne sind ein Rätsel, das ich jede Nacht lese. Bring Köpfchen mit.", "The stars are a riddle I read every night. Bring wits.") },
+  // Wüste (Stufe 4, von der Oase und vom Dorf in Afrika aus)
+  "desert:oasenwaechterin": { rang: 4, fokus: "soc", spruch: T("Wasser teilt man, wer sich daran verschluckt, hat zu hastig getrunken. Ich spiele mit Charme.", "Water is shared, and whoever chokes on it drank too fast. I play with charm.") },
+  "desert:tempelwaechter": { rang: 4, fokus: "int", spruch: T("Die Rätsel des Tempels sind älter als dein Dorf. Bring Köpfchen mit.", "The temple's riddles are older than your village. Bring wits.") },
+  "desert:savannenjaeger": { rang: 4, fokus: "elu", spruch: T("Im hohen Gras gewinnt, wer nicht gesehen wird. Ich setze auf Tarnung.", "In the tall grass whoever is not seen wins. I rely on stealth.") },
+  "rainforest:forscherin": { rang: 4, fokus: "int", spruch: T("Im Dschungel hilft nur Köpfchen. Wer sich verläuft, läuft im Kreis, und ich zähle jede Runde mit.", "In the jungle only wits help. Whoever gets lost walks in circles, and I count every lap.") },
+  "rainforest:flusswaechter": { rang: 4, fokus: "phy", spruch: T("Der Fluss prüft jeden. Wer ihn nicht überquert, hat ihn nicht verdient. Ich setze auf Kraft.", "The river tests everyone. Whoever does not cross it has not earned it. I rely on strength.") },
+  "rainforest:schamane": { rang: 4, fokus: "mag", spruch: T("Der Wald hat tausend Stimmen, und ich kenne die meisten. Ich spiele mit Zauber.", "The forest has a thousand voices and I know most of them. I play with magic.") },
+  "sea:fischerin": { rang: 4, fokus: "elu", spruch: T("Wer das Meer lesen will, braucht Geduld und flinke Finger. Ich setze auf Geschick.", "Whoever wants to read the sea needs patience and nimble fingers. I rely on skill.") },
+  "sea:kapitaen": { rang: 4, fokus: "soc", spruch: T("Ein Kapitän führt mit Worten, nicht mit der Peitsche. Ich spiele mit Überzeugungskraft.", "A captain leads with words, not with the whip. I play with persuasion.") },
+  "sea:leuchtturmwaerter": { rang: 4, fokus: "int", spruch: T("Mein Licht zeigt den Weg, aber du musst ihn selbst finden. Bring Köpfchen mit.", "My light shows the way, but you must find it yourself. Bring wits.") },
+  "ice:fallenstellerin": { rang: 5, fokus: "elu", spruch: T("Im Schnee verrät sich jeder. Ich setze auf Tarnung und darauf, dass du es zuerst tust.", "In the snow everyone gives themselves away. I rely on stealth, and on you doing it first.") },
+  "ice:eisfischer": { rang: 5, fokus: "phy", spruch: T("Das Eis trägt nur, wer ruhig bleibt. Ich setze auf Ausdauer.", "The ice only holds whoever stays calm. I rely on endurance.") },
+  "ice:schamanin": { rang: 5, fokus: "mag", spruch: T("Unter dem Eis atmet etwas. Ich spiele mit seiner Kraft.", "Something breathes beneath the ice. I play with its power.") },
+  "sky:wolkenhirtin": { rang: 5, fokus: "soc", spruch: T("Wolken folgen dem, der sie freundlich ruft. Ich spiele mit Charme.", "Clouds follow whoever calls them kindly. I play with charm.") },
+  "sky:torwaechter": { rang: 5, fokus: "phy", spruch: T("Das Tor ist breit, aber ich stehe darin. Ich setze auf Stärke.", "The gate is wide, but I stand in it. I rely on strength.") },
+  "sky:mondwaechter": { rang: 5, fokus: "mag", spruch: T("Der Mond leiht mir sein Licht, und ich leihe es dir, wenn du es verdienst. Ich spiele mit Zauber.", "The moon lends me its light, and I lend it to you if you earn it. I play with magic.") },
   // Unterwelt (Stufe 5, nur durch den Ritualkreis)
   "underworld:seelenfuehrerin": { rang: 5, fokus: "mag", spruch: T("Ich bringe die Seelen ans andere Ufer, ohne dass sie sich umdrehen. Gegen mich hilft nur Magie.", "I guide the souls to the other bank without letting them look back. Only magic helps against me.") },
   "underworld:knochenleser": { rang: 5, fokus: "int", spruch: T("Knochen lügen nicht, sie zählen nur. Ohne Köpfchen verrechnest du dich gegen mich.", "Bones do not lie, they only count. Without wits you will miscount against me.") },
@@ -162,7 +178,7 @@ export const HUETER_RANG: Record<string, StufeNr> = Object.fromEntries(
  * Hüter; sie bleibt, damit wertvolles Material weiter nur in den hinteren Gebieten liegt.
  */
 export const REGION_TIEFE: Record<string, number> = {
-  village: 1, village_japan: 3, forest: 2, waters: 2, mythic_forest: 5, dark_forest: 3, moor: 3, graveyard: 3, caves: 3, castle: 4, mountains: 4, underworld: 5,
+  village: 1, village_japan: 3, forest: 2, waters: 2, mythic_forest: 5, dark_forest: 3, moor: 3, graveyard: 3, caves: 3, castle: 4, mountains: 4, underworld: 5, desert: 5, sea: 5, rainforest: 5, ice: 5, sky: 5,
 };
 for (const region of Object.keys(KULTUR_LEUTE)) REGION_TIEFE[region] = Math.min(5, kulturStufe(region) + 1);
 
@@ -174,7 +190,7 @@ export const HUETER_FOKUS: Record<string, Wert> = {
   village: "phy", forest: "elu", waters: "int",
   dark_forest: "elu", castle: "soc", graveyard: "mag",
   moor: "int", caves: "phy", mountains: "soc",
-  mythic_forest: "mag", underworld: "phy",
+  mythic_forest: "mag", underworld: "phy", desert: "elu", sea: "soc", rainforest: "phy", ice: "int", sky: "soc",
 };
 /**
  * Stufenprüfung: Wer die drei Hüter einer Stufe besiegt hat, tritt zum vierten Hüter an, der etwas stärker ist als sie (zwei Dreisterne-Karten

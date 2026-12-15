@@ -79,7 +79,7 @@ export const karteMit = (id: string) => NACH_ID.get(id);
 
 /** Regionen, die schon begehbar sind (Karte + geprüfte Texte). */
 // Reihenfolge = Fortschritt: je drei Gebiete eine Stufe. Der Mythische Wald ist das Endspiel-Gebiet (Stufe 4, erreichbar erst nach dem Gebirgshüter).
-export const SPIELBARE_REGIONEN = ["village", "forest", "waters", "dark_forest", "castle", "graveyard", "moor", "caves", "mountains", "mythic_forest", "underworld", "village_japan", "village_africa", "village_oceania", "village_southeast_asia", "village_steppe", "village_americas", "village_china", "village_india", "village_middle_east"] as const;
+export const SPIELBARE_REGIONEN = ["village", "forest", "waters", "dark_forest", "castle", "graveyard", "moor", "caves", "mountains", "mythic_forest", "underworld", "desert", "sea", "rainforest", "ice", "sky", "village_japan", "village_africa", "village_oceania", "village_southeast_asia", "village_steppe", "village_americas", "village_china", "village_india", "village_middle_east"] as const;
 
 export const t = (x: Text | undefined, s: Sprache) => (x ? x[s] ?? x.en ?? x.de ?? "" : "");
 export const liste = <T,>(x: { de?: T[]; en?: T[] } | undefined, s: Sprache): T[] => (x ? x[s] ?? x.en ?? x.de ?? [] : []);
@@ -97,6 +97,11 @@ export async function texteLaden(region: string): Promise<Record<string, WesenTe
     case "moor": return (await import("./texte/moor.json")).default as unknown as Record<string, WesenText>;
     case "caves": return (await import("./texte/caves.json")).default as unknown as Record<string, WesenText>;
     case "mountains": return (await import("./texte/mountains.json")).default as unknown as Record<string, WesenText>;
+    case "desert": return (await import("./texte/desert.json")).default as unknown as Record<string, WesenText>;
+    case "sea": return (await import("./texte/sea.json")).default as unknown as Record<string, WesenText>;
+    case "rainforest": return (await import("./texte/rainforest.json")).default as unknown as Record<string, WesenText>;
+    case "ice": return (await import("./texte/ice.json")).default as unknown as Record<string, WesenText>;
+    case "sky": return (await import("./texte/sky.json")).default as unknown as Record<string, WesenText>;
     default: return kulturTexte(region);
   }
 }
