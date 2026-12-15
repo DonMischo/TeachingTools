@@ -19,6 +19,8 @@ import { SzeneBild, type ZielZustand } from "@/components/szene/SzeneBild";
 import { perKlick, type Szene } from "@/lib/szene";
 import dynamic from "next/dynamic";
 import { lies3D, merke3D, type BuehnenFigur } from "@/components/caputh/AvatarBuehne";
+import { WandBrett } from "@/components/wissenswand/WandBrett";
+import { fortschritt, punkteText, type WandSpalte } from "@/lib/wissenswand/raster";
 
 // three.js nur laden, wenn die 3D-Bühne an ist
 const TreffpunktWiese = dynamic(() => import("@/components/caputh/AvatarBuehne").then(m => m.TreffpunktWiese), { ssr: false });
@@ -39,7 +41,14 @@ type QuestionInfo = {
   timeLimit: number;
   previewTime: number | null;
   type: string;
+  /** Wissenswand: das gewählte Feld */
+  wand?: { kategorie: string; wert: number; joker?: boolean } | null;
 };
+
+/** Titel der Frage in der Kopfzeile: Wand-Feld oder »Frage 3 / 10«. */
+function frageTitel(q: QuestionInfo): string {
+  return q.wand ? `${q.wand.kategorie} · ${q.wand.wert}${q.wand.joker ? " · Joker ×2" : ""}` : `Frage ${q.idx + 1} / ${q.total}`;
+}
 
 type RankEntry = {
   pid: number;
@@ -61,6 +70,7 @@ type HostPhase =
   | { kind: "answering"; q: QuestionInfo; answers: Answer[]; timeLimit: number; counts: Record<number, number>; responses: number; participantCount: number; timeline: TimelineBoard | null }
   | { kind: "revealed"; q: QuestionInfo; answers: Answer[]; correctIds: number[] | null; counts: Record<number, number>; isLast: boolean; timelineSolution: TimelineSolution | null; karte?: KartenBrettDaten | null; kartenLoesung?: KartenLoesung | null }
   | { kind: "ranking"; ranking: RankEntry[]; isLast: boolean }
+  | { kind: "wand"; kategorien: WandSpalte[]; ranking: RankEntry[]; minuspunkte: boolean }
   | { kind: "finished"; pointsAwarded: number; title: string; finalRanking: RankEntry[]; scoreRatio: number; isReplay: boolean;
       pointsByClass: ClassPoints[]; scopeLabel: string; isGroupScope: boolean };
 
@@ -214,6 +224,9 @@ export default function HostPage() {
   const [lehrkraftRanking, setLehrkraftRanking] = useState(false);
   // 3D-Bühne (Lobby-Wiese, Siegertreppe) — abschaltbar für schwache Beamer-Rechner
   const [mit3D, setMit3D] = useState(true);
+  // Wissenswand: dieselbe Sitzung, aber mit der Wand zwischen den Fragen
+  const [istWand, setIstWand] = useState(false);
+  const spielName = istWand ? "Wissenswand" : "Caputh";
   useEffect(() => { setMit3D(lies3D()); }, []);
   const schalte3D = () => setMit3D(an => { merke3D(!an); return !an; });
 
@@ -267,6 +280,7 @@ export default function HostPage() {
         // Waiting room initial state — nach Neuladen oder Wiederverbinden samt
         // der schon Beigetretenen, sonst stünde dort nur die Zahl.
         setPhase({ kind: "waiting", participantCount: msg.participant_count, participants: msg.participants ?? [] });
+        setIstWand(!!msg.wand);
         if (msg.team_mode) { setTeamMode(true); reloadTeams(); }
         setAuto(!!msg.auto_mode);
         setGeschlossen(!!msg.closed);
@@ -331,7 +345,9 @@ export default function HostPage() {
           timeLimit: msg.time_limit,
           previewTime: msg.preview_time ?? null,
           type: msg.question_type,
+          wand: msg.wand ?? null,
         };
+        if (msg.wand) setIstWand(true);
         currentQ.current = q;
         currentAnswers.current = [];
         setPhase((prev) => ({
@@ -389,6 +405,10 @@ export default function HostPage() {
           ranking: msg.ranking,
           isLast: msg.is_last,
         });
+
+      } else if (msg.event === "wand") {
+        setIstWand(true);
+        setPhase({ kind: "wand", kategorien: msg.kategorien, ranking: msg.ranking ?? [], minuspunkte: !!msg.minuspunkte });
 
       } else if (msg.event === "finished") {
         setPhase({
@@ -469,7 +489,7 @@ export default function HostPage() {
 
   // Auswertung jederzeit, auch mitten im Quiz — als Schublade über dem Beamerbild
   const auswertungKnopf = (
-    <AuswertungKnopf titel={`Caputh ${code}`} quelle={caputhQuelle(code)}
+    <AuswertungKnopf titel={`${spielName} ${code}`} quelle={caputhQuelle(code)}
       className="text-xs border border-line rounded-lg px-2.5 py-1 hover:border-accent" />
   );
 
@@ -718,7 +738,7 @@ export default function HostPage() {
                 disabled={phase.participantCount === 0}
                 className="btn-primary px-10 py-4 text-xl font-bold rounded-2xl"
               >
-                Caputh starten 🚀
+                {istWand ? "Wissenswand starten 🧱" : "Caputh starten 🚀"}
               </button>
               <button
                 onClick={() => setConfirmDialog({ msg: "Session zurücksetzen? Alle Antworten werden gelöscht.", onYes: () => send("restart") })}
@@ -744,7 +764,7 @@ export default function HostPage() {
         <div className="flex items-center justify-between px-6 py-3 bg-surface border-b border-line">
           <button onClick={() => setShowJoinQR(true)} className="font-mono text-muted hover:text-fg transition-colors" title="QR zeigen">{code}</button>
           <span className="text-fg font-semibold">
-            Frage {q.idx + 1} / {q.total}
+            {frageTitel(q)}
           </span>
           <span className="flex items-center gap-3">
             {mitspielenKnopf}
@@ -758,7 +778,14 @@ export default function HostPage() {
 
         {/* Question content — large for beamer */}
         <div className="flex-1 flex flex-col items-center justify-center gap-6 px-8">
-          {!zeigen ? <h2 className="text-4xl font-bold text-center text-muted">📱 Frage {q.idx + 1} — lest sie auf eurem Gerät</h2> : <>
+          {q.wand && (
+            <div className="flex flex-col items-center gap-1">
+              <span className="text-lg text-muted font-semibold">{q.wand.kategorie}</span>
+              <span className="text-6xl font-black text-accent tabular-nums">{q.wand.wert}</span>
+              {q.wand.joker && <span className="mt-1 rounded-full bg-accent text-accent-fg px-4 py-1 text-xl font-black animate-pulse">🃏 Joker — zählt doppelt!</span>}
+            </div>
+          )}
+          {!zeigen ? <h2 className="text-4xl font-bold text-center text-muted">📱 {q.wand ? "Die Frage" : `Frage ${q.idx + 1}`} — lest sie auf eurem Gerät</h2> : <>
           {q.imagePath && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -813,7 +840,7 @@ export default function HostPage() {
         {/* Top bar */}
         <div className="flex items-center justify-between px-6 py-3 bg-surface border-b border-line">
           <button onClick={() => setShowJoinQR(true)} className="font-mono text-muted hover:text-fg transition-colors" title="QR zeigen">{code}</button>
-          <span className="text-fg font-semibold">Frage {q.idx + 1} / {q.total}</span>
+          <span className="text-fg font-semibold">{frageTitel(q)}</span>
           <span className="flex items-center gap-3">
             {mitspielenKnopf}
             {rankingKnopf}
@@ -939,7 +966,7 @@ export default function HostPage() {
         {qrOverlay}
         <div className="flex items-center justify-between px-6 py-3 bg-surface border-b border-line">
           <button onClick={() => setShowJoinQR(true)} className="font-mono text-muted hover:text-fg transition-colors" title="QR zeigen">{code}</button>
-          <span className="text-fg font-semibold">Auflösung – Frage {q.idx + 1} / {q.total}</span>
+          <span className="text-fg font-semibold">Auflösung – {frageTitel(q)}</span>
           <span className="flex items-center gap-3">{mitspielenKnopf}{rankingKnopf}{autoKnopf}{auswertungKnopf}</span>
         </div>
 
@@ -1031,8 +1058,54 @@ export default function HostPage() {
             onClick={() => send("next", { von: "revealed" })}
             className="btn-primary px-8 py-3 font-bold rounded-xl text-lg"
           >
-            Ranking zeigen 🏆
+            {istWand ? (phase.isLast ? "Wissenswand beenden 🏁" : "Zurück zur Wand 🧱") : "Ranking zeigen 🏆"}
           </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Wissenswand: die Wand, Lehrkraft wählt ein Feld ─────────────────────────
+  if (phase.kind === "wand") {
+    const { gespielt, gesamt } = fortschritt(phase.kategorien);
+    return (
+      <div className="flex flex-col h-screen bg-page text-fg">
+        {qrOverlay}
+        {confirmModal}
+        <div className="flex items-center justify-between px-6 py-3 bg-surface border-b border-line gap-3">
+          <button onClick={() => setShowJoinQR(true)} className="font-mono text-muted hover:text-fg transition-colors" title="QR zeigen">{code}</button>
+          <span className="text-fg font-semibold text-xl">🧱 Wähle ein Feld <span className="text-muted text-sm font-normal">· {gespielt} / {gesamt} gespielt{phase.minuspunkte && " · mit Minuspunkten"}</span></span>
+          <span className="flex items-center gap-3">
+            {mitspielenKnopf}{rankingKnopf}{auswertungKnopf}
+            <button type="button" className="text-xs border border-line rounded-lg px-2.5 py-1 hover:border-bad"
+              onClick={() => setConfirmDialog({ msg: "Wissenswand jetzt beenden? Gezählt werden die gespielten Felder.", onYes: () => send("finish") })}>
+              🏁 Beenden
+            </button>
+          </span>
+        </div>
+        <div className="flex-1 flex min-h-0">
+          <div className="flex-1 flex flex-col p-6 min-w-0 overflow-y-auto">
+            <WandBrett kategorien={phase.kategorien} gross className="flex-1"
+              onWaehle={qid => send("feld", { question_id: qid })} />
+          </div>
+          {phase.ranking.length > 0 && (
+            <div className="w-60 border-l border-line flex flex-col shrink-0">
+              <div className="text-xs font-bold uppercase tracking-wide text-muted px-3 py-2 border-b border-line">🏆 Stand</div>
+              <div className="flex-1 overflow-y-auto divide-y divide-line">
+                {phase.ranking.map(r => (
+                  <div key={r.pid} className="flex items-center gap-2 px-3 py-2">
+                    <span className="text-sm font-black w-5 text-center text-accent shrink-0">{r.rank}</span>
+                    <AvatarDisplay avatarId={r.avatar} size="sm" />
+                    <span className="flex-1 text-sm truncate">{r.name}{r.lehrkraft && " 🧑‍🏫"}</span>
+                    <span className="text-right shrink-0">
+                      <span className="block font-mono font-bold text-accent">{Math.round(r.score)}</span>
+                      {r.delta !== 0 && <span className={`block text-xs ${r.delta > 0 ? "text-ok" : "text-bad"}`}>{punkteText(r.delta)}</span>}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     );

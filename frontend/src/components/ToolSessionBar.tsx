@@ -8,7 +8,7 @@
  * Der Code bleibt pro Lehrkraft, Werkzeug, Inhalt und Klasse derselbe, ein
  * ausgedruckter QR gilt also weiter. Siehe docs/plan-sitzung-dashboard-auswertung.md.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api, type ToolSessionOut } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -29,7 +29,7 @@ import { TicketMelden } from "@/components/tickets/TicketMelden";
 
 type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln" | "wiki" | "ticket" | "start" | "teilen";
 
-export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht, wahl, menue, anzeige, anonym = false, quelle }: {
+export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht, wahl, menue, anzeige, anonym = false, quelle, onSitzung }: {
   tool: string;
   title: string;
   /** Einstellungen, die das Werkzeug für seine Sitzung anbietet (Geschichte der Medien: alles freischalten) */
@@ -50,6 +50,12 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
   anonym?: boolean;
   /** Eigene Datenquelle (Adapter) für Werkzeuge mit eigenen Tabellen — dann ohne »Neue Runde« (macht das Werkzeug selbst) */
   quelle?: SitzungQuelle;
+  /**
+   * Meldet die Sitzung, die die Leiste gerade führt (gewählt, gewechselt oder
+   * keine) — für Werkzeuge, die Einstellungen in ihr ablegen (Minen-Quiz), ohne
+   * die übliche Klassenwahl selbst nachzubauen.
+   */
+  onSitzung?: (session: ToolSessionOut | null) => void;
 }) {
   const { auth } = useAuth();
   const qc = useQueryClient();
@@ -62,6 +68,10 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
   const intern = useWerkzeugSitzung(tool, isTeacher && eigeneWahl, { refId });
   const w = wahl ?? (eigeneWahl ? intern : undefined);
   const session = sitzung ?? w?.sitzung ?? geholt;
+  const melde = useRef(onSitzung);
+  melde.current = onSitzung;
+  // Nur bei einem Wechsel der Sitzung melden, nicht bei jedem Rendern
+  useEffect(() => { melde.current?.(session ?? null); }, [session?.code]); // eslint-disable-line react-hooks/exhaustive-deps
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   // Hooks müssen vor dem frühen Return laufen.

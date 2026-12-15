@@ -802,7 +802,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         const kapitel = t(REGIONEN[region]?.name, sprache);
         const bisStufe = aufstieg(stand);
         setGespraech({ wer: n.name[sprache], zeilen: [de ? `Ich hüte das Kapitel »${kapitel}«. Schlag mich im Duell mit den stärksten Karten dieser Gegend, dann öffnen sich die Wege in die Nachbarregionen.` : `I keep the chapter “${kapitel}”. Beat the strongest cards of this land in a duel and the roads to the neighbouring regions open.`,
-          ...(bisStufe.naechste ? [bisStufe.fehlt <= 1
+          // (wer ablehnt, verspricht keinen Aufstieg: das sagt dann der Rat unten)
+          ...(bisStufe.naechste && abstandZu(meine.nr, HUETER_RANG[region] ?? 3) !== "zuhoch" ? [bisStufe.fehlt <= 1
             ? (de ? `🎖️ Besiegst du mich, steigst du zum ${t(bisStufe.naechste.name, "de")} auf.` : `🎖️ Beat me and you rise to ${t(bisStufe.naechste.name, "en")}.`)
             : (de ? `🎖️ Noch ${bisStufe.fehlt} Hüter bis zur nächsten Stufe. Mehr Karten bekommst du, indem du Trainer in diesen Gebieten besiegst.` : `🎖️ ${bisStufe.fehlt} more keepers to the next level. You get more cards by beating trainers in these regions.`)] : [])], hueter: true });
         return;
@@ -929,7 +930,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const gegnerRangHier = gespraech?.hueter ? HUETER_RANG[region] ?? 3 : gespraech?.trainer ? TRAINER[gespraech.trainer]?.rang ?? 0 : 0;
   const abstandHier = gegnerRangHier ? abstandZu(meine.nr, gegnerRangHier) : "gleich";
   const zuHoch = abstandHier === "zuhoch", eineHoeher = abstandHier === "eins";
-  const hinweisHueter = naechsterHueter(stand);
+  const hinweisHueter = naechsterHueter(stand, r => HUETER_RANG[r] ?? 3);
   /** Kraft des Gegners / deine bei einer Herausforderung jetzt (wie beim Start des Duells) */
   const verhaeltnisVon = (g: Gegner): number | undefined => {
     const gd = gegnerDeckVon(g);

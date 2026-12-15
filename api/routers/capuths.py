@@ -28,6 +28,7 @@ from .. import exitgame_katalog
 from .. import szene as szene_mod
 from .. import timeline_engine
 from .. import vorlage_ki
+from .. import wissenswand
 from .. import karten_quiz as karten_engine
 from .karten_quiz import karten_aufloesen
 from ..database import get_db, SessionLocal
@@ -223,10 +224,17 @@ async def _auto_schritt(code: str, ph: dict, phase: str, idx: int, delay: float)
 # ---------------------------------------------------------------------------
 
 def _parse_caputh_json(data: dict) -> tuple[dict, list[dict]]:
+    # Wissenswand darf verschachtelt kommen (kategorien → fragen)
+    data = wissenswand.flach(data)
     if "title" not in data:
         raise ValueError("Missing 'title'")
     if "questions" not in data or not isinstance(data["questions"], list):
         raise ValueError("Missing or invalid 'questions'")
+    ist_wand = data.get("type", data.get("quiz_type")) == wissenswand.ART
+    if ist_wand:
+        wand_fehler = wissenswand.feld_fehler([q if isinstance(q, dict) else {} for q in data["questions"]])
+        if wand_fehler:
+            raise ValueError("; ".join(wand_fehler))
 
     VALID_TYPES = {"single", "multi", "survey", "true_false", "sort", "umrechnung", "timeline", "karte"}
     questions = []
@@ -277,6 +285,7 @@ def _parse_caputh_json(data: dict) -> tuple[dict, list[dict]]:
             "content": content,
             "sim": q.get("sim"),
             "szene": q.get("szene"),
+            "wand": wissenswand.feld(q) if ist_wand else None,
             "answers": answers,
         })
 
@@ -289,7 +298,7 @@ def _parse_caputh_json(data: dict) -> tuple[dict, list[dict]]:
         warning = f"max_points {requested} überschreitet das Limit ({n_scored} Aufgaben × 2 = {max_allowed}). Wurde auf {max_allowed} gesetzt."
         requested = max_allowed
 
-    VALID_QUIZ_TYPES = {"classic", "tue", "test", "assignment", "competition", "custom"}
+    VALID_QUIZ_TYPES = {"classic", "tue", "test", "assignment", "competition", "custom", wissenswand.ART}
     raw_type = data.get("type", data.get("quiz_type", "classic"))
     quiz_type = raw_type if raw_type in VALID_QUIZ_TYPES else "classic"
 
@@ -308,6 +317,7 @@ def _parse_caputh_json(data: dict) -> tuple[dict, list[dict]]:
         "quiz_type": quiz_type,
         "tags": tags,
         "grades": grades,
+        "wand": wissenswand.einstellungen(settings) if ist_wand else None,
         "warning": warning,
     }, questions
 
@@ -344,8 +354,10 @@ def _score_by_class(session: QuizSession) -> dict[int, dict]:
     Klasse gewaehlt hat, zaehlt nirgends mit, weder als Zaehler noch als
     Nenner, statt einer fremden Klasse angerechnet zu werden.
     """
-    scored_questions = [q for q in session.quiz.questions if q.type != "survey"]
-    n_q = len(scored_questions)
+    scored_questions = _gewertete_fragen(session)
+    # Auf der Wissenswand zaehlt jedes Feld mit seinem Wert, sonst jede Frage gleich.
+    gewicht = {q.id: (wissenswand.gewicht(q) if wissenswand.ist_wand(session.quiz) else 1) for q in scored_questions}
+    n_q = sum(gewicht.values())
     if n_q == 0:
         return {}
 
@@ -362,11 +374,11 @@ def _score_by_class(session: QuizSession) -> dict[int, dict]:
 
     by_participant = {p.id: class_of(p) for p in _schueler(session)}
     for r in session.responses:
-        if r.is_correct is not True:
+        if r.is_correct is not True or r.question_id not in gewicht:
             continue
         cid = by_participant.get(r.participant_id)
         if cid is not None and cid in per_class:
-            per_class[cid]["correct"] += 1
+            per_class[cid]["correct"] += gewicht[r.question_id]
 
     for cid, d in per_class.items():
         d["ratio"] = d["correct"] / (d["participants"] * n_q)
@@ -375,8 +387,40 @@ def _score_by_class(session: QuizSession) -> dict[int, dict]:
 
 
 
+def _gewertete_fragen(s: QuizSession) -> list[QuizQuestion]:
+    """Die Fragen, die zaehlen: ohne Umfragen, auf der Wissenswand nur die
+    gespielten Felder (nicht jedes Feld kommt in einer Stunde dran)."""
+    if wissenswand.ist_wand(s.quiz):
+        gespielt = set((s.wand or {}).get("gespielt", []))
+        return [q for q in s.quiz.questions if q.id in gespielt]
+    return [q for q in s.quiz.questions if q.type != "survey"]
+
+
+def _ist_letzte(s: QuizSession) -> bool:
+    if wissenswand.ist_wand(s.quiz):
+        return len((s.wand or {}).get("gespielt", [])) >= len(s.quiz.questions)
+    return s.current_question_idx + 1 >= len(s.quiz.questions)
+
+
+def _wand_msg(s: QuizSession) -> dict:
+    """Die Wand mit dem Spielstand — nach dem Start und nach jeder Auflösung."""
+    ph = _phases.get(s.join_code, {})
+    gespielt = (s.wand or {}).get("gespielt", [])
+    return {
+        "event": "wand",
+        "titel": s.quiz.title,
+        "kategorien": wissenswand.brett(s.quiz.questions, gespielt),
+        "ranking": _build_ranking(s, ph.get("scores", {}), ph.get("last_delta", {})),
+        "gespielt": len(gespielt),
+        "gesamt": len(s.quiz.questions),
+        "minuspunkte": bool((s.quiz.wand or {}).get("minuspunkte")),
+    }
+
+
 def _question_preview_msg(q: QuizQuestion, idx: int, total: int, time_limit: int, participant_count: int = 0) -> dict:
     return {
+        # Wissenswand: Kategorie, Wert und ob es ein Joker ist (erst jetzt bekannt)
+        **({"wand": q.wand} if q.wand else {}),
         "event": "question_preview",
         "question_id": q.id,
         "question_idx": idx,
@@ -501,6 +545,8 @@ def _state_msg(s: QuizSession, db: Session) -> dict:
     return {
         "event": "state",
         "status": s.status,
+        "wand": wissenswand.ist_wand(s.quiz),
+        "titel": s.quiz.title,
         "team_mode": s.team_mode,
         "auto_mode": s.auto_mode,
         "closed": s.closed,
@@ -657,17 +703,87 @@ def template_optionen(_: Teacher = Depends(get_current_teacher)):
 
 
 @router.get("/api/capuths/template")
-def download_template(module: str | None = None, werkzeuge: str | None = None,
+def download_template(module: str | None = None, werkzeuge: str | None = None, art: str | None = None,
                       _: Teacher = Depends(get_current_teacher)):
     """Die Vorlage zum Ausfüllen durch eine KI. `module` und `werkzeuge`
     (kommagetrennt) kommen aus dem Download-Dialog; ohne Parameter: alle
-    Bausteine, keine Werkzeuge."""
+    Bausteine, keine Werkzeuge. `art=wissenswand`: Vorlage für eine Wissenswand."""
     gewaehlt = vorlage_ki.auswahl(module, VORLAGE_MODULE)
     an = set(VORLAGE_MODULE if gewaehlt is None else gewaehlt)
     tools = vorlage_ki.auswahl(werkzeuge, exitgame_katalog.WERKZEUGE) or []
+    if art == wissenswand.ART:
+        beispiel = _wand_beispiel()
+        fragen = [q for q in beispiel["questions"] if q["type"] not in VORLAGE_MODULE or q["type"] in an]
+        return {"_ai_instructions": _wand_anleitung(an, tools), **beispiel, "questions": fragen}
     beispiel = _beispiel()
     fragen = [q for q in beispiel["questions"] if q["type"] not in VORLAGE_MODULE or q["type"] in an]
     return {"_ai_instructions": _anleitung(an, tools), **beispiel, "questions": fragen}
+
+
+def _wand_anleitung(an: set[str], werkzeuge: list[str]) -> dict:
+    """Die Caputh-Anleitung, ergänzt um Kategorien und Werte der Wand."""
+    basis = _anleitung(an, werkzeuge)
+    basis["auftrag"] = (
+        "Erstelle eine Wissenswand zu deinem Thema: eine Wand aus Kategorien (Spalten) und Punktwerten "
+        "(Zeilen). Die Lehrkraft wählt am Beamer ein Feld, die ganze Klasse beantwortet die Frage dahinter "
+        "auf dem eigenen Gerät und bekommt den Feldwert. Das Beispiel zeigt das Format — ersetze die "
+        "Inhalte, behalte das Format.")
+    felder = dict(basis["felder"])
+    felder["type"] = "immer 'wissenswand'"
+    felder["settings"] = "{randomize_answer_order: true|false, minuspunkte: true|false} — minuspunkte: ganz falsche Antwort kostet den Feldwert"
+    felder["max_points"] = "Hauspunkte für die Klasse bei 100 %; höchstens Anzahl Felder × 2"
+    basis["felder"] = felder
+    fragen = dict(basis["fragen"])
+    fragen["felder"] = {
+        **fragen["felder"],
+        "kategorie": "Pflicht: Name der Spalte, kurz (z. B. 'Planeten')",
+        "wert": f"Pflicht: Punktwert des Feldes, ganze Zahl 1–{wissenswand.MAX_WERT}; üblich 100, 200, 300, 400, 500",
+        "joker": "optional true: das Feld zählt doppelt; erst beim Aufdecken sichtbar. Höchstens ein bis zwei je Wand.",
+    }
+    fragen["type"] = {k: v for k, v in fragen["type"].items() if k != "survey"}
+    basis["fragen"] = fragen
+    basis["wand"] = {
+        "aufbau": f"Höchstens {wissenswand.MAX_KATEGORIEN} Kategorien mit je höchstens "
+                  f"{wissenswand.MAX_JE_KATEGORIE} Feldern; gut sind 4–5 Kategorien × 5 Werte.",
+        "schwierigkeit": "Höherer Wert = schwierigere Frage. Innerhalb einer Kategorie steigt die Schwierigkeit.",
+        "alternativ": "Statt 'questions' geht auch 'kategorien': [{name, fragen: [{wert, type, question, answers, ...}]}].",
+    }
+    basis["pruefliste"] = basis["pruefliste"] + [
+        "Jede Frage hat 'kategorie' und 'wert'; keine Umfragen (type 'survey').",
+        "Je Kategorie steigen die Werte mit der Schwierigkeit.",
+    ]
+    return basis
+
+
+def _wand_beispiel() -> dict:
+    def frage(kat: str, wert: int, text: str, richtig: str, falsch: list[str], **extra) -> dict:
+        return {"kategorie": kat, "wert": wert, "type": "single", "question": text,
+                "answers": [{"text": richtig, "correct": True}] + [{"text": f, "correct": False} for f in falsch],
+                **extra}
+    return {
+        "title": "Beispiel Wissenswand",
+        "description": "Zwei Kategorien mit steigenden Werten",
+        "type": wissenswand.ART,
+        "grade": "5-7",
+        "tags": ["erdkunde"],
+        "max_points": 12,
+        "time_limit_default": 30,
+        "preview_time_default": 3,
+        "settings": {"randomize_answer_order": True, "minuspunkte": False},
+        "questions": [
+            frage("Planeten", 100, "Welcher Planet ist der Sonne am nächsten?", "Merkur", ["Venus", "Mars", "Erde"]),
+            frage("Planeten", 200, "Welcher Planet ist der größte?", "Jupiter", ["Saturn", "Neptun", "Erde"]),
+            {"kategorie": "Planeten", "wert": 300, "type": "true_false",
+             "question": "Ein Tag auf der Venus dauert länger als ein Jahr auf der Venus.",
+             "answers": [{"text": "Wahr", "correct": True}, {"text": "Falsch", "correct": False}]},
+            frage("Kontinente", 100, "Auf welchem Kontinent liegt Ägypten?", "Afrika", ["Asien", "Europa", "Südamerika"]),
+            frage("Kontinente", 200, "Welcher Kontinent hat die meisten Einwohner?", "Asien", ["Afrika", "Europa", "Amerika"]),
+            {"kategorie": "Kontinente", "wert": 300, "joker": True, "type": "sort",
+             "question": "Ordne nach der Fläche, größter zuerst.",
+             "answers": [{"text": "Asien", "order": 1}, {"text": "Afrika", "order": 2},
+                         {"text": "Europa", "order": 3}, {"text": "Australien", "order": 4}]},
+        ],
+    }
 
 
 def _beispiel() -> dict:
@@ -858,6 +974,8 @@ def _caputh_to_json(quiz: Quiz) -> dict:
     questions = []
     for q in quiz.questions:
         d: dict = {"type": q.type, "question": q.question_text}
+        if q.wand:
+            d.update(q.wand)
         if q.image_path:
             d["image"] = q.image_path
         if q.time_limit is not None:
@@ -886,7 +1004,7 @@ def _caputh_to_json(quiz: Quiz) -> dict:
         "max_points": quiz.max_points,
         "time_limit_default": quiz.time_limit_default,
         "preview_time_default": quiz.preview_time_default,
-        "settings": {"randomize_answer_order": quiz.randomize_answers},
+        "settings": {"randomize_answer_order": quiz.randomize_answers, **(quiz.wand or {})},
         "tags": quiz.tags or [],
         "grades": quiz.grades or [],
         "questions": questions,
@@ -1360,6 +1478,7 @@ def reset_session(code: str, db: Session = Depends(get_db), current: Teacher = D
     s.current_question_idx = 0
     s.started_at = None
     s.finished_at = None
+    s.wand = None
     db.query(QuizResponse).filter_by(session_id=s.id).delete()
     db.commit()
     return {"join_code": code, "status": "waiting"}
@@ -1373,7 +1492,9 @@ def get_session_report(code: str, fmt: str = "json", db: Session = Depends(get_d
     require_session_owner(s, current)
 
     questions = s.quiz.questions
-    scored_qs = [q for q in questions if q.type != "survey"]
+    # Wissenswand: nicht gespielte Felder zaehlen nicht (stehen als »–« da)
+    scored_qs = _gewertete_fragen(s)
+    scored_ids = {q.id for q in scored_qs}
     # In einer Kurs/WPF-Runde sagt der Name allein nicht, fuer welche Klasse
     # jemand gespielt hat.
     class_codes = {c.id: c.code for c in db.query(Class).all()}
@@ -1388,7 +1509,7 @@ def get_session_report(code: str, fmt: str = "json", db: Session = Depends(get_d
         correct_count = 0
         for q in questions:
             resp = responses.get((p.id, q.id))
-            if q.type == "survey":
+            if q.id not in scored_ids:
                 q_results.append({"question": q.question_text, "type": q.type, "answered": resp is not None, "correct": None})
             elif resp is None:
                 q_results.append({"question": q.question_text, "type": q.type, "answered": False, "correct": False})
@@ -1722,7 +1843,10 @@ async def _resync_teacher(s: QuizSession, db: Session, code: str, ws: WebSocket)
 
     n_participants = len(s.participants)
 
-    if ph["phase"] == "preview":
+    if ph["phase"] == "wand":
+        await ws.send_json(_wand_msg(s))
+
+    elif ph["phase"] == "preview":
         await ws.send_json(_question_preview_msg(q, s.current_question_idx, len(questions), tl, n_participants))
 
     elif ph["phase"] == "answering":
@@ -1758,7 +1882,7 @@ async def _resync_teacher(s: QuizSession, db: Session, code: str, ws: WebSocket)
             "correct_answer_ids": correct_ids,
             "answer_counts": counts,
             "score_ratios": {},
-            "is_last": s.current_question_idx + 1 >= len(questions),
+            "is_last": _ist_letzte(s),
         }
         if q.type == "timeline" and q.content:
             msg["timeline_solution"] = timeline_engine.solution_payload(q.content)
@@ -1770,7 +1894,7 @@ async def _resync_teacher(s: QuizSession, db: Session, code: str, ws: WebSocket)
             await ws.send_json({
                 "event": "ranking",
                 "ranking": ranking,
-                "is_last": s.current_question_idx + 1 >= len(questions),
+                "is_last": _ist_letzte(s),
             })
 
 
@@ -1784,7 +1908,10 @@ async def _resync_student(s: QuizSession, db: Session, code: str, pid: int, ws: 
     q = questions[s.current_question_idx]
     tl = q.time_limit or s.quiz.time_limit_default
 
-    if ph["phase"] == "preview":
+    if ph["phase"] == "wand":
+        await ws.send_json(_wand_msg(s))
+
+    elif ph["phase"] == "preview":
         await ws.send_json(_question_preview_msg(q, s.current_question_idx, len(questions), tl))
 
     elif ph["phase"] == "answering":
@@ -1815,7 +1942,7 @@ async def _resync_student(s: QuizSession, db: Session, code: str, pid: int, ws: 
             "correct_answer_ids": correct_ids,
             "answer_counts": counts,
             "score_ratios": score_ratios,
-            "is_last": s.current_question_idx + 1 >= len(questions),
+            "is_last": _ist_letzte(s),
         }
         if q.type == "timeline" and q.content:
             msg["timeline_solution"] = timeline_engine.solution_payload(q.content)
@@ -1827,7 +1954,7 @@ async def _resync_student(s: QuizSession, db: Session, code: str, pid: int, ws: 
             await ws.send_json({
                 "event": "ranking",
                 "ranking": ranking,
-                "is_last": s.current_question_idx + 1 >= len(questions),
+                "is_last": _ist_letzte(s),
             })
 
     elif ph["phase"] == "finished":
@@ -1857,8 +1984,9 @@ async def _handle_teacher_action(action: str, data: dict, s: QuizSession, db: Se
     # Auch »läuft« ohne Spielstand: nach einem Server-Neustart ist _phases leer,
     # die Lobby zeigt dann wieder »Starten« — der Knopf darf nicht ins Leere gehen.
     if action == "start" and (s.status == "waiting" or (s.status == "active" and not ph)):
+        wand = wissenswand.ist_wand(s.quiz)
         _phases[code] = {
-            "phase": "preview",
+            "phase": "wand" if wand else "preview",
             "answer_start_time": None,
             "time_limit": 0,
             "scores": {},
@@ -1866,9 +1994,34 @@ async def _handle_teacher_action(action: str, data: dict, s: QuizSession, db: Se
             "answer_times": {},
             "answered_pids": set(),
         }
+        if wand:
+            # Nach einem Server-Neustart bleiben gespielte Felder gespielt: ihre
+            # Antworten stehen schon in der DB und liessen sich nicht nochmal geben.
+            alt = (s.wand or {}).get("gespielt", []) if s.status == "active" else []
+            s.wand = {"gespielt": list(alt)}
         s.status = "active"
         s.started_at = datetime.now(timezone.utc)
         s.current_question_idx = 0
+        db.commit()
+        db.expire_all()
+        s = db.query(QuizSession).filter_by(join_code=code).first()
+        if wand:
+            await mgr.broadcast(code, _wand_msg(s))
+        else:
+            await _zeige_vorschau(s, code)
+
+    # ── feld — Wissenswand: ein Feld wählen, seine Frage kommt dran ─────────
+    elif action == "feld" and s.status == "active" and ph and ph["phase"] == "wand":
+        gespielt = list((s.wand or {}).get("gespielt", []))
+        qid = data.get("question_id")
+        idx = next((i for i, q in enumerate(questions) if q.id == qid), None)
+        if idx is None or qid in gespielt:
+            return
+        ph.update({"phase": "preview", "answer_start_time": None, "answer_times": {},
+                   "answered_pids": set(), "last_delta": {}})
+        ph.pop("answer_order", None)
+        s.wand = {"gespielt": gespielt + [qid]}
+        s.current_question_idx = idx
         db.commit()
         db.expire_all()
         s = db.query(QuizSession).filter_by(join_code=code).first()
@@ -1941,6 +2094,7 @@ async def _handle_teacher_action(action: str, data: dict, s: QuizSession, db: Se
         s.current_question_idx = 0
         s.started_at = None
         s.finished_at = None
+        s.wand = None
         # points_awarded intentionally kept — replay won't re-score
         db.query(QuizResponse).filter_by(session_id=s.id).delete()
         db.commit()
@@ -2014,6 +2168,8 @@ async def _weiter(s: QuizSession, db: Session, code: str):
         await _antworten_zeigen(s, code)
     elif ph["phase"] == "answering":
         await _do_reveal(s, db, code)
+    elif ph["phase"] == "revealed" and wissenswand.ist_wand(s.quiz):
+        await _zur_wand(s, db, code)
     elif ph["phase"] == "revealed":
         await _do_ranking(s, code)
     elif ph["phase"] == "ranking":
@@ -2032,6 +2188,20 @@ async def _weiter(s: QuizSession, db: Session, code: str):
         db.expire_all()
         s = db.query(QuizSession).filter_by(join_code=code).first()
         await _zeige_vorschau(s, code)
+
+
+async def _zur_wand(s: QuizSession, db: Session, code: str):
+    """Wissenswand: nach der Auflösung zurück zur Wand — oder Schluss, wenn
+    alle Felder gespielt sind. Das Zwischenranking steht an der Wand."""
+    if _ist_letzte(s):
+        await _finish_session(s, db, code)
+        return
+    ph = _phases[code]
+    ph["phase"] = "wand"
+    ph["answer_start_time"] = None
+    ph["answered_pids"] = set()
+    ph.pop("answer_order", None)
+    await mgr.broadcast(code, _wand_msg(s))
 
 
 async def _do_reveal(s: QuizSession, db: Session, code: str):
@@ -2070,6 +2240,16 @@ async def _do_reveal(s: QuizSession, db: Session, code: str):
     last_delta: dict[int, float] = {}
     n_scoring = len(sorted_scoring)
 
+    if wissenswand.ist_wand(s.quiz):
+        # Feldwert statt Tempo-Bonus; mit Minuspunkten kostet eine ganz falsche Antwort.
+        minus = bool((s.quiz.wand or {}).get("minuspunkte"))
+        for r in responses:
+            delta = wissenswand.punkte(pid_ratios.get(r.participant_id, 0.0), q, minus, geantwortet=True)
+            if delta:
+                scores[r.participant_id] = round(scores.get(r.participant_id, 0.0) + delta, 2)
+                last_delta[r.participant_id] = delta
+        sorted_scoring = []
+
     for i, pid in enumerate(sorted_scoring):
         ratio = pid_ratios[pid]
         if n_scoring == 1:
@@ -2093,8 +2273,11 @@ async def _do_reveal(s: QuizSession, db: Session, code: str):
         "correct_answer_ids": correct_ids,
         "answer_counts": counts,
         "score_ratios": score_ratios,
-        "is_last": s.current_question_idx + 1 >= len(questions),
+        "is_last": _ist_letzte(s),
     }
+    if wissenswand.ist_wand(s.quiz):
+        # Punkte dieser Frage je Teilnehmer (auch negative), fürs Gerät
+        msg["punkte"] = {str(pid): d for pid, d in last_delta.items()}
     if q.type == "timeline" and q.content:
         msg["timeline_solution"] = timeline_engine.solution_payload(q.content)
     if q.type == "karte" and q.content:
@@ -2110,7 +2293,7 @@ async def _do_ranking(s: QuizSession, code: str):
     await mgr.broadcast(code, {
         "event": "ranking",
         "ranking": ranking,
-        "is_last": s.current_question_idx + 1 >= len(s.quiz.questions),
+        "is_last": _ist_letzte(s),
     })
     _plane_auto(code, s)
 
@@ -2151,7 +2334,7 @@ def _award_points(s: QuizSession, db: Session) -> tuple[int, list[dict]]:
     for r in rows:
         if r["points"] <= 0:
             continue
-        reason = f"Caputh: {s.quiz.title}"
+        reason = f"{'Wissenswand' if wissenswand.ist_wand(s.quiz) else 'Caputh'}: {s.quiz.title}"
         if s.group_id is not None:
             reason += f" ({scope})"
         if r["multiplier"] < 1.0:
@@ -2199,11 +2382,12 @@ async def _finish_session(s: QuizSession, db: Session, code: str):
     ph = _phases.get(code, {})
     final_ranking = _build_ranking(s, ph.get("scores", {}), {})
 
-    scored_questions = [q for q in s.quiz.questions if q.type != "survey"]
-    n_q = len(scored_questions)
+    scored_ids = {q.id for q in _gewertete_fragen(s)}
+    n_q = len(scored_ids)
     schueler = {p.id for p in _schueler(s)}
     n_p = len(schueler)
-    score_ratio = (sum(1 for r in s.responses if r.is_correct is True and r.participant_id in schueler)
+    score_ratio = (sum(1 for r in s.responses if r.is_correct is True and r.participant_id in schueler
+                       and r.question_id in scored_ids)
                    / (n_p * n_q)) if n_q and n_p else 0.0
 
     await mgr.broadcast(code, {

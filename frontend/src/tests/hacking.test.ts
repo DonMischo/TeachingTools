@@ -179,12 +179,32 @@ describe("Der Anruf", () => {
 
 describe("Platine", () => {
   const pl = pf.baue();
-  it("jedes Spiel hat genau einen Anschluss, und alle Anschlüsse sind vom Start erreichbar", () => {
-    for (const sp of SPIELE) {
-      expect(pl.knoten.get(sp.id)?.spiel, sp.id).toBe(sp.id);
-      expect(pf.weg(pl, pf.START, sp.id).length, sp.id).toBeGreaterThan(0);
+  it("jedes Spiel steckt in einem Bauteil, jeder Eingang ist vom Start erreichbar, jeder Raum führt zu seinen Spielen", () => {
+    expect(Object.keys(pf.SPIEL_BAUTEIL).sort()).toEqual(SPIELE.map(s => s.id).sort());
+    for (const b of Object.keys(pf.EINGAENGE) as pf.BauteilId[]) {
+      expect(pl.knoten.get(b)?.bauteil, b).toBe(b);
+      expect(pf.weg(pl, pf.START, b).length, b).toBeGreaterThan(0);
+      const raum = pf.raumNetz(b);
+      expect(pf.spieleIn(b).length, b).toBeGreaterThan(0);
+      for (const s of pf.spieleIn(b)) expect(pf.weg(raum, pf.RAUS, s).length, `${b}/${s}`).toBeGreaterThan(0);
     }
-    expect(Object.keys(pf.PADS).sort()).toEqual(SPIELE.map(s => s.id).sort());
+    for (const s of SPIELE) expect(pf.EINGAENGE[pf.SPIEL_BAUTEIL[s.id]], s.id).toBeTruthy();
+  });
+  it("Busse liegen als eigene Lage auf der Platine und verkürzen Wege", () => {
+    const busKanten = pl.kanten.filter(k => k.bus);
+    expect(busKanten.length).toBeGreaterThan(20);
+    // Jeder benannte Bus kommt vor
+    for (const b of pf.BUSSE.filter(x => x.name)) expect(busKanten.some(k => k.bus === b.id), b.id).toBe(true);
+    // CPU → Grafikkarte über PCIe ×16 ist kürzer als über die Leiterbahnen allein
+    const ohne = { ...pl, kanten: pl.kanten.filter(k => !k.bus), nachbarn: new Map([...pl.nachbarn].map(([k, v]) => [k, v.filter(n => !pl.knoten.get(n)!.bus && !pl.knoten.get(k)!.bus && !busKanten.some(e => (e.a === k && e.b === n) || (e.b === k && e.a === n)))])) };
+    expect(pf.weglaenge(pl, "cpu", pf.weg(pl, "cpu", "gpu"))).toBeLessThan(pf.weglaenge(ohne, "cpu", pf.weg(ohne, "cpu", "gpu")));
+  });
+  it("an keinem Knoten zeigen zwei Bahnen in dieselbe Richtung (Tastatur bleibt eindeutig)", () => {
+    const netze = [pl, ...(Object.keys(pf.EINGAENGE) as pf.BauteilId[]).map(b => pf.raumNetz(b))];
+    for (const n of netze) for (const [id, nb] of n.nachbarn) {
+      const r = nb.map(x => pf.richtungVon(n.knoten.get(id)!, n.knoten.get(x)!));
+      expect(new Set(r).size, id).toBe(r.length);
+    }
   });
   it("Leiterbahnen laufen nur waagerecht oder senkrecht, nie schräg", () => {
     for (const k of pl.kanten) {
@@ -202,16 +222,16 @@ describe("Platine", () => {
     }
   });
   it("Wegsuche: Weg ist zusammenhängend, nachbarIn und Kamera verhalten sich", () => {
-    const w = pf.weg(pl, pf.START, "datenstrom");
+    const w = pf.weg(pl, pf.START, "lan");
     let akt = pf.START;
     for (const n of w) { expect(pl.nachbarn.get(akt)).toContain(n); akt = n; }
-    expect(akt).toBe("datenstrom");
+    expect(akt).toBe("lan");
     expect(pf.nachbarIn(pl, pf.START, "links")).toBeTruthy();
     const kam = pf.kamera({ x: 0, y: 0 }, 880, 600);
     expect(kam.x).toBe(-120); expect(kam.y).toBe(-120);
   });
   it("jedes Bauteil hat Name und Erklärung", () => {
-    for (const p of Object.values(pf.PADS)) { expect(pf.BAUTEILE[p.bauteil].name.length).toBeGreaterThan(3); expect(pf.BAUTEILE[p.bauteil].info.length).toBeGreaterThan(40); }
+    for (const b of Object.keys(pf.EINGAENGE) as pf.BauteilId[]) { expect(pf.BAUTEILE[b].name.length).toBeGreaterThan(3); expect(pf.BAUTEILE[b].info.length).toBeGreaterThan(40); }
   });
 });
 

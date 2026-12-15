@@ -23,19 +23,20 @@ from burg_friedhof_raster import rand, streuen
 from gewaesser_raster import ellipse
 from waldarten_raster import BODEN, GROESSE, Raster
 
-GROESSE.update({"hof": (5, 4, "S"), "fass": (1, 1, "X"), "kiste": (1, 1, "X"), "statue": (1, 1, "X"), "statue2": (1, 1, "X"), "fels": (2, 2, "F")})
+GROESSE.update({"hof": (5, 4, "S"), "fass": (1, 1, "X"), "kiste": (1, 1, "X"), "statue": (1, 1, "X"), "statue2": (1, 1, "X"), "fels": (2, 2, "F"),
+                "lore": (1, 1, "X"), "grubenlampe": (1, 1, "X"), "erzhaufen": (1, 1, "X")})
 LEUTE = {
     "moor": [(6, 17), (13, 12), (30, 17), (41, 27), (47, 17)],
     "caves": [(4, 17), (13, 17), (29, 8), (33, 31), (47, 17)],
 }
 
 
-def schreibe(region, r, gebiete, start):
+def schreibe(region, r, gebiete, start, mehr=None):
     raster = ["".join(z) for z in r.g]
     ziel = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "src", "lib", "bestiarium", "karten", f"{region}.json")
     with open(ziel, "w", encoding="utf-8") as f:
         json.dump({"breite": r.B, "hoehe": r.H, "raster": raster, "gebiete": gebiete, "objekte": r.objekte,
-                   "start": list(start), "bild": f"/bestiarium/karten/{region}.png"}, f, ensure_ascii=False, indent=1)
+                   "start": list(start), "bild": f"/bestiarium/karten/{region}.png", **(mehr or {})}, f, ensure_ascii=False, indent=1)
     print("\n".join(raster))
     for x, y in LEUTE[region]:
         assert raster[y][x] in BODEN, f"{region}: Platz für Leute bei {x},{y} ist versperrt ({raster[y][x]})"
@@ -106,6 +107,15 @@ def hoehlen():
     for art, x, y in [("kiste", 7, 6), ("fass", 8, 6), ("kiste", 19, 6), ("fass", 15, 33), ("kiste", 20, 33), ("kiste", 7, 33), ("fass", 11, 21), ("kiste", 21, 8)]:
         if r.g[y][x] == "u":
             r.objekt(art, x, y)
+    # Bergwerk: Grubengleise in den Stollen (begehbar, gemalt von karte_malen.py, in 3D die Gleise der Tropfsteinhöhle), Loren darauf,
+    # Grubenlampen und Erzhaufen in den Kammern. Die senkrechten Gleise lassen den Teleportstein (9, 10) frei.
+    gleise = [(x, 9) for x in range(11, 22)] + [(x, 19) for x in range(7, 23)] + [(x, 31) for x in range(7, 22)] \
+        + [(10, y) for y in range(13, 31)] + [(18, y) for y in range(10, 31)]
+    gleise = [p for p in dict.fromkeys(gleise) if r.g[p[1]][p[0]] == "u"]
+    for art, x, y in [("lore", 15, 9), ("lore", 14, 31), ("grubenlampe", 12, 6), ("grubenlampe", 16, 6), ("grubenlampe", 12, 33),
+                      ("grubenlampe", 16, 33), ("erzhaufen", 20, 6), ("erzhaufen", 19, 33)]:
+        if r.g[y][x] == "u":
+            r.objekt(art, x, y)
     # Tiefe Höhlen: runde Hallen, unterirdischer See, Tropfsteine
     for cx, cy, rx, ry in [(30, 9, 6, 4), (29, 21, 5, 5), (33, 31, 5, 3), (25, 31, 2, 2)]:
         ellipse(r, cx, cy, rx, ry, "u", nur="V")
@@ -155,7 +165,8 @@ def hoehlen():
         for x in range(B):
             if r.g[y][x] in BODEN and (x, y) not in gesehen:
                 r.g[y][x] = "V"
-    schreibe("caves", r, {"mines": [5, 1, 22, H - 2], "deep_caves": [23, 1, 38, H - 2], "labyrinth": [39, 1, B - 2, H - 2]}, start)
+    schreibe("caves", r, {"mines": [5, 1, 22, H - 2], "deep_caves": [23, 1, 38, H - 2], "labyrinth": [39, 1, B - 2, H - 2]}, start,
+             {"gleise": [list(p) for p in gleise if r.g[p[1]][p[0]] in "uX"]})
     print(f"caves: begehbar {len(gesehen)} Felder, {len(r.objekte)} Objekte")
 
 

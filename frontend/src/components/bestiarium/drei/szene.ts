@@ -25,6 +25,7 @@ import { maleBoden3D } from "../umlandBild";
 import { PLATZ, WAND, WEG, ZELLE, freieStrecke, schiebeHeraus, type FreiEbene } from "@/lib/gebaeude/frei";
 import type { WaldArt } from "@/components/gebaeude/frei/pilzwald";
 import type { Landschaft } from "@/components/gebaeude/frei/welt";
+import type { HoehlenLicht, HoehlenTeil } from "@/components/gebaeude/frei/hoehlenwelt";
 import { baueMaler, type Bildton, type Guete, type Maler } from "@/components/gebaeude/frei/malfilter";
 import { DURCHSICHT, durchsicht, durchsichtFuer } from "@/components/gebaeude/frei/durchsicht";
 import { FASSUNGEN } from "@/components/gebaeude/frei/modelle";
@@ -62,6 +63,43 @@ function waldEbene(k: RegionKarte): FreiEbene {
   }
   const start = (k.start ?? [0, 0]) as [number, number];
   return { b, h, art, wasser, start, ziel: start, raeume: [] } as unknown as FreiEbene;
+}
+/**
+ * Höhlen und Minen als Ebene der Tropfsteinhöhle des TaskCrawlers (hoehlenwelt.ts): Fels (V) und der Wald am Eingang (T) werden Wand,
+ * alles andere Gang, der unterirdische See Wasser. Das Tor der Höhle steht am Eingang der Karte.
+ */
+function hoehlenEbene(k: RegionKarte): FreiEbene {
+  const e = waldEbene(k) as FreiEbene & { art: Uint8Array };
+  for (let y = 0; y < k.hoehe; y++) for (let x = 0; x < k.breite; x++) if ((k.raster[y]?.[x] ?? "V") === "V") e.art[y * e.b + x] = WAND;
+  return e;
+}
+/** Das Bergwerk der Karte mit den Teilen der Tropfsteinhöhle (Meter, 1 Feld = ZELLE): Gleise, Loren, Grubenlampen, Erzhaufen */
+function bergwerk(k: RegionKarte, setze: HoehlenTeil, lichter: HoehlenLicht[]) {
+  const Z = ZELLE, mitte = (x: number, y: number): [number, number] => [(x + 0.5) * Z, (y + 0.5) * Z];
+  const gleis = new Set((k.gleise ?? []).map(([x, y]) => `${x},${y}`));
+  const waag = (x: number, y: number) => gleis.has(`${x + 1},${y}`) || gleis.has(`${x - 1},${y}`);
+  const senk = (x: number, y: number) => gleis.has(`${x},${y + 1}`) || gleis.has(`${x},${y - 1}`);
+  // ein Gleisstück ist 2,8 m lang (zwei Felder): halb so lang je Feld, an Kreuzungen in beide Richtungen
+  const stueck = new THREE.Vector3(0.5, 1, 1);
+  for (const [x, y] of k.gleise ?? []) {
+    const [mx, mz] = mitte(x, y);
+    if (waag(x, y) || !senk(x, y)) setze("gleis1", mx, mz, 0, stueck, 0);
+    if (senk(x, y)) setze("gleis1", mx, mz, Math.PI / 2, stueck, 0);
+  }
+  for (const o of k.objekte) {
+    const [mx, mz] = mitte(o.x, o.y);
+    // Lore: längs ihres Gleises, ihr eigenes Gleisstück knapp über dem gelegten (sonst flimmern die beiden)
+    if (o.art === "lore") setze("lore1", mx, mz, senk(o.x, o.y) && !waag(o.x, o.y) ? Math.PI / 2 : 0, 1, 0.012);
+    else if (o.art === "grubenlampe") {
+      setze("laterne2", mx, mz, 0, 1);
+      lichter.push({ p: new THREE.Vector3(mx, 1.8, mz), f: 0xffa050, staerke: 8 });
+    } else if (o.art === "erzhaufen") {
+      setze("geroell1", mx, mz, (o.x * 7 + o.y) % 6, 0.9);
+      setze("quarz1", mx + 0.3, mz - 0.2, (o.x + o.y) % 6, 0.8);
+      setze("kristallchen1", mx - 0.35, mz + 0.15, o.x % 6, 1.1);
+      lichter.push({ p: new THREE.Vector3(mx, 0.8, mz), f: 0xa080f0, staerke: 3 });
+    }
+  }
 }
 /** Durchsicht des TaskCrawlers in Metern (durchsicht.ts); hier umgerechnet in Felder und nach der Szene wieder zurückgestellt */
 const DS_RADIUS = DURCHSICHT.uDsRadius.value, DS_HOEHE = DURCHSICHT.uDsHoehe.value;
@@ -860,6 +898,8 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   let augeDa = false;
   // Kronen der Pilzwald-Bäume: von schräg oben verdecken sie den ganzen Wald, darum nur sichtbar, wenn die Kamera hinter der Figur steht (wie im TaskCrawler)
   const pwKronen: THREE.Object3D[] = [];
+  // Höhle: Felswände von schräg oben halb so hoch (sonst sieht man nur Wand), hinter der Figur in voller Höhe bis zur Decke
+  const hoehlenWaende: THREE.Object3D[] = [];
   // Drinnen: von schräg oben ein offenes Puppenhaus (niedrige Vorderwand, keine Decke), über der Schulter ein geschlossener Raum wie im TaskCrawler
   const innenHinter: THREE.Object3D[] = [], innenSchraeg: THREE.Object3D[] = [];
   /** Kamera über der Schulter: Wände und Decke, an denen sie heranrückt (draußen offen) */
@@ -867,6 +907,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const waehleKamera = () => {
     const hinter = kameraArt === "hinter";
     for (const m of pwKronen) m.visible = hinter;
+    for (const m of hoehlenWaende) m.scale.y = hinter ? 1 : 0.5;
     for (const m of innenHinter) m.visible = hinter;
     for (const m of innenSchraeg) m.visible = !hinter;
     NAH.value = hinter ? 3.6 : 0;
@@ -964,11 +1005,42 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     }
   }
 
-  // Wasser: bewegte Lichtreflexe über der gemalten Fläche, nur wo die Maske Wasser zeigt
+  // Höhlen und Minen (und die Höhlen im Gebirge): die Tropfsteinhöhle des TaskCrawlers mit Felswänden, Decke, Tropfsteinen, leuchtenden
+  // Kristallen und See, dazu das Bergwerk der Karte. Der gemalte Boden und der Fels des Bestiariums treten dahinter zurück; Wesen, Leute,
+  // Kisten und Stein bleiben die des Bestiariums. Die Decke mit ihren Zapfen sieht man nur hinter der Figur (von oben verdeckte sie alles).
+  let hoehleLand: Landschaft | null = null;
+  if (!innen && region === "caves") {
+    const [{ hoehlenLandschaft, HOEHLE }, { ladeKit }] = await Promise.all([import("@/components/gebaeude/frei/hoehlenwelt"), import("@/components/gebaeude/frei/modelle")]);
+    if (await ladeKit(HOEHLE)) hoehleLand = hoehlenLandschaft(hoehlenEbene(k), saatVon(ort), (setze, lichter) => bergwerk(k, setze, lichter));
+    if (hoehleLand) {
+      hoehleLand.gruppe.scale.setScalar(1 / ZELLE);
+      szene.add(hoehleLand.gruppe);
+      flaeche.visible = false;
+      hoehleLand.gruppe.traverse(o => {
+        if (/^(decke|tropfstein\d|wurzeln)/.test(o.name)) { pwKronen.push(o); o.visible = kameraArt === "hinter"; }
+        if (/^(wand|felsen)\d/.test(o.name)) { hoehlenWaende.push(o); o.scale.y = kameraArt === "hinter" ? 1 : 0.5; }
+        const m = o as THREE.Mesh;
+        if (!m.isMesh && !(o as THREE.Points).isPoints) return;
+        if (!m.geometry.userData.geteilt) entsorgen.push(m.geometry);
+        // Stoffe mit eigenem Shader (weltStoff: Felsen) sind zwischengespeichert und gehören auch dem TaskCrawler: Sie bleiben, wie sie sind
+        for (const s of Array.isArray(m.material) ? m.material : [m.material]) { if ((o as THREE.InstancedMesh).isInstancedMesh && s.onBeforeCompile === THREE.Material.prototype.onBeforeCompile) nahWeg(s); entsorgen.push(s); const map = (s as THREE.MeshLambertMaterial).map; if (map && !map.userData.geteilt) entsorgen.push(map); }
+      });
+      durchsichtFuer(hoehleLand.gruppe);
+      // Über der Schulter: Die Felswände halten die Kamera im Gang, unter der Decke
+      const ebene = hoehlenEbene(k);
+      schulterWelt = {
+        m: ZELLE, wandHoehe: 99, decke: 6.4, kameraRand: hoehleLand.kameraRand ?? 0.3, kopf: KOPF_M,
+        frei: (ax, az, bx, bz, rand) => freieStrecke(ebene, ax * ZELLE, az * ZELLE, bx * ZELLE, bz * ZELLE, rand * ZELLE),
+        schiebe: (x, z, r) => { const [a, c] = schiebeHeraus(ebene, x * ZELLE, z * ZELLE, r * ZELLE); return [a / ZELLE, c / ZELLE]; },
+      };
+    }
+  }
+
+  // Wasser: bewegte Lichtreflexe über der gemalten Fläche, nur wo die Maske Wasser zeigt (in der Höhle hat der See sein eigenes Wasser)
   const zeit = { value: 0 };
   const wasserflaechen: { maske: THREE.Texture; x: number; z: number; b: number; h: number }[] = [];
   const kernRaster = k.kern ? k.raster.slice(ky, ky + kh).map(zeile => zeile.slice(kx, kx + kb)) : k.raster;
-  if (!innen && kernRaster.some(zeile => /[~l]/.test(zeile))) wasserflaechen.push({ maske: await lader.loadAsync(`${bildPfad}_wasser.png`), x: kx, z: ky, b: kb, h: kh });
+  if (!innen && !hoehleLand && kernRaster.some(zeile => /[~l]/.test(zeile))) wasserflaechen.push({ maske: await lader.loadAsync(`${bildPfad}_wasser.png`), x: kx, z: ky, b: kb, h: kh });
   if (umlandWasser) {
     // im Kern gilt die feine Maske: dort die grobe löschen
     const u = umlandWasser.getContext("2d")!, q = umlandWasser.width / k.breite;
@@ -1138,7 +1210,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   // Fels »V« als Gelände: Wände steigen in Stufen an (vorn niedrig, damit sie den Gang nicht verdecken), oben eine Hochfläche.
   // So sieht eine Schlucht wie eine Schlucht aus, und zwischen den Felsen bleiben keine schwarzen Löcher.
   let felsHoehe: (x: number, z: number) => number = () => 0;
-  if (!innen && k.raster.some(zeile => zeile.includes("V"))) {
+  if (!innen && !hoehleLand && k.raster.some(zeile => zeile.includes("V"))) {
     const B = k.breite, H = k.hoehe, N = 3;
     // Abstand jedes Felsfelds zum nächsten Feld, das kein Fels ist (in Feldern, über acht Nachbarn)
     const weit = new Float32Array(B * H).fill(99);
@@ -1687,6 +1759,8 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     }
     if (!opts.ruhig) zeit.value += dt;
     waldLand?.takt?.(zeit.value);
+    hoehleLand?.takt?.(zeit.value);
+    hoehleLand?.lichter?.(halter.position.x * ZELLE, halter.position.z * ZELLE, zeit.value);
     nexus?.takt(opts.ruhig ? 0 : dt);
     for (const b of boegen.values()) b.takt(opts.ruhig ? 0 : dt);
     // Durchsicht um die Figur: Bildschirmort und Tiefe der Figur (Brusthöhe)

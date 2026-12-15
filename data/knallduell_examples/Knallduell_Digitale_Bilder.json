@@ -1,0 +1,106 @@
+{
+  "titel": "Knall-Duell: Digitale Bilder",
+  "info": "Klasse 5, Informatik – Pixel, Farben und Dateiformate",
+  "fragen": [
+    {
+      "frage": "Woraus besteht ein digitales Bild?",
+      "antworten": ["Aus Pixeln", "Aus Papier", "Aus Tönen", "Aus Buchstaben"],
+      "richtig": 0
+    },
+    {
+      "frage": "Welches Format ist ein Bildformat?",
+      "antworten": ["JPG", "DOCX", "MP3", "TXT"],
+      "richtig": 0
+    },
+    {
+      "frage": "Welche Farben mischt ein Bildschirm?",
+      "antworten": ["Rot, Grün, Blau", "Rot, Gelb, Blau", "Schwarz, Weiß, Grau"],
+      "richtig": 0
+    },
+    {
+      "frage": "Wie viele Pixel hat ein Bild mit 4 × 3 Pixeln?",
+      "antworten": ["12", "7", "34", "43"],
+      "richtig": 0
+    },
+    {
+      "frage": "PNG speichert Bilder verlustfrei.",
+      "antworten": ["wahr", "falsch"],
+      "richtig": 0
+    },
+    {
+      "frage": "Welches Format unterstützt Transparenz?",
+      "antworten": ["PNG", "JPG", "BMP"],
+      "richtig": 0
+    },
+    {
+      "frage": "Was bedeutet „Crop“?",
+      "antworten": ["Zuschneiden", "Drehen", "Heller machen", "Speichern"],
+      "richtig": 0
+    },
+    {
+      "frage": "Wie viele Farbwerte hat ein Pixel bei 8 Bit pro Kanal?",
+      "antworten": ["256", "8", "16", "100"],
+      "richtig": 0
+    },
+    {
+      "frage": "Alle Bilder im Internet darf man frei nutzen.",
+      "antworten": ["falsch", "wahr"],
+      "richtig": 0
+    },
+    {
+      "frage": "Welche Farbe entsteht bei Rot, Grün und Blau voll aufgedreht?",
+      "antworten": ["Weiß", "Schwarz", "Grau", "Gelb"],
+      "richtig": 0
+    },
+    {
+      "frage": "Was bedeutet „Auflösung“?",
+      "antworten": ["Pixelanzahl", "Helligkeit", "Dateigröße", "Farbanzahl"],
+      "richtig": 0
+    },
+    {
+      "frage": "Ein Pixel mit Rot=0, Grün=0, Blau=0 ist schwarz.",
+      "antworten": ["wahr", "falsch"],
+      "richtig": 0
+    },
+    {
+      "frage": "Welches Format kann einfache Animationen speichern?",
+      "antworten": ["GIF", "JPG", "BMP", "PNG"],
+      "richtig": 0
+    },
+    {
+      "frage": "Was passiert beim starken Vergrößern eines Bildes?",
+      "antworten": ["Pixel werden sichtbar", "Bild wird schärfer", "Farben verschwinden"],
+      "richtig": 0
+    },
+    {
+      "frage": "800 × 600 Pixel – wie viele Pixel insgesamt?",
+      "antworten": ["480.000", "1.400", "4.800", "48.000"],
+      "richtig": 0
+    },
+    {
+      "frage": "Was bedeutet „Bildrechte“?",
+      "antworten": ["Urheber bestimmt die Nutzung", "Jeder darf alles nutzen", "Bilder nur in Schwarz-Weiß"],
+      "richtig": 0
+    },
+    {
+      "frage": "JPG verliert bei jedem Speichern Qualität.",
+      "antworten": ["wahr", "falsch"],
+      "richtig": 0
+    },
+    {
+      "frage": "Welche Funktion macht ein Bild heller?",
+      "antworten": ["Helligkeit anpassen", "Zuschneiden", "Drehen", "Speichern"],
+      "richtig": 0
+    },
+    {
+      "frage": "Wie viele Farben bei 24 Bit insgesamt?",
+      "antworten": ["16.777.216", "256", "24", "1.024"],
+      "richtig": 0
+    },
+    {
+      "frage": "Ein Screenshot eines geschützten Bildes ist immer erlaubt.",
+      "antworten": ["falsch", "wahr"],
+      "richtig": 0
+    }
+  ]
+}

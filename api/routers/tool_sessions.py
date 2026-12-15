@@ -27,7 +27,7 @@ router = APIRouter(prefix="/api/tool-sessions", tags=["tool-sessions"])
 SESSION_TOOLS = ("abacus", "gleichungswaage", "bildformate", "tippen", "zeitstrahl",
                  "vierecke", "geometrie", "funktionen", "rechenregeln", "groessen", "rechenzeichen", "prozent", "dreiecke", "trigonometrie", "quadratisch", "stochastik", "kreis", "koerper", "stellenwert", "zahlenbereiche", "brueche", "lgs", "aehnlichkeit", "strahlensaetze", "schriftlich", "farbmodelle", "uebung",
                  "ki", "maus", "kikompass", "markieren", "pcbau", "klikk", "medien", "elemon", "bestiarium", "sonnensystem", "verkehr", "leben", "kueste",
-                 "erdaufbau", "wilson", "regeln", "wfc", "leviathan", "karten", "algo", "dla", "hacking", "schichten", "pse", "atommodelle", "strukturformeln", "challenge", "stadt", "erosion", "vulkan", "baum", "stromkreis", "stroemung", "diagramme", "spielalgo", "pixel", "main-character", "playalong", "ruhe-safari")
+                 "erdaufbau", "wilson", "regeln", "wfc", "leviathan", "karten", "algo", "dla", "hacking", "schichten", "pse", "atommodelle", "strukturformeln", "challenge", "stadt", "erosion", "vulkan", "baum", "stromkreis", "stroemung", "diagramme", "spielalgo", "pixel", "main-character", "playalong", "knallduell", "zettelbombe", "ruhe-safari", "minenquiz")
 
 # Werkzeuge, die einen konkreten Inhalt teilen statt nur sich selbst. Der
 # Zeitstrahl ist eine Bibliothek: geteilt wird immer *eine* Zeitleiste, also
@@ -188,6 +188,8 @@ def get_session(code: str, db: Session = Depends(get_db)):
 # Obergrenze für die Einstellungen einer Sitzung – sie sind öffentlich lesbar
 # und sollen klein bleiben (Krisenstufe, Rundenzahl, ein kurzes Drehbuch).
 SETTINGS_MAX_BYTES = 4000
+# Ausnahmen mit mehr Platz: das Minen-Quiz trägt seinen ganzen Fragensatz darin.
+SETTINGS_MAX_BYTES_JE_WERKZEUG = {"minenquiz": 64000}
 
 
 @router.put("/{code}/settings", response_model=ToolSessionOut)
@@ -207,7 +209,7 @@ def update_settings(
     # Besitzerin oder Vertretung — Admins nicht: es sind die Einstellungen der Lehrkraft
     if not darf_vertreten(db, teacher, "simulation", session):
         raise HTTPException(403, "Das ist nicht deine Sitzung.")
-    if len(json.dumps(body)) > SETTINGS_MAX_BYTES:
+    if len(json.dumps(body)) > SETTINGS_MAX_BYTES_JE_WERKZEUG.get(session.tool_slug, SETTINGS_MAX_BYTES):
         raise HTTPException(413, "Die Einstellungen sind zu groß.")
     session.settings = body
     db.commit()

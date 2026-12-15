@@ -48,10 +48,31 @@ function ordner(s: Server, pfad: string[]): Knoten {
   return k;
 }
 
+/** Löst einen Pfad wie in einer echten Shell auf: mehrere Stufen (logs/alt/), .., ., absolut (/archiv) und ~ (Wurzel).
+ *  Liefert den Pfad als Liste und den Knoten dort, oder einen Fehler, wenn unterwegs etwas fehlt. */
+export function loese(s: Server, pfad: string[], angabe: string): { pfad: string[]; knoten: Knoten | Datei } | { fehler: string } {
+  let jetzt = angabe.startsWith("/") || angabe === "~" || angabe.startsWith("~/") ? [] : [...pfad];
+  const teile = angabe.replace(/^~/, "").split("/").filter(Boolean);
+  let k: Knoten | Datei = ordner(s, jetzt);
+  for (const [i, t] of teile.entries()) {
+    if (t === ".") continue;
+    if (t === "..") { jetzt = jetzt.slice(0, -1); k = ordner(s, jetzt); continue; }
+    if (istDatei(k)) return { fehler: `${teile.slice(0, i).join("/")}: kein Ordner` };
+    const weiter: Knoten | Datei | undefined = Object.prototype.hasOwnProperty.call(k, t) ? k[t] : undefined;
+    if (!weiter) return { fehler: `${angabe}: Datei oder Ordner nicht gefunden` };
+    jetzt = [...jetzt, t]; k = weiter;
+  }
+  // Ein abschließender Schrägstrich verlangt einen Ordner
+  if (angabe.endsWith("/") && istDatei(k)) return { fehler: `${angabe}: kein Ordner` };
+  return { pfad: jetzt, knoten: k };
+}
+
+const auflisten = (k: Knoten) => Object.keys(k).sort().map(n => (istDatei(k[n]) ? n : `${n}/`)).concat(Object.keys(k).length ? [] : ["(leer)"]);
+
 export const eingabeZeile = (s: Server, sz: Sitzung) => `${s.name}:/${sz.pfad.join("/")}$`;
 
 /** Führt einen Befehl aus: liefert Ausgabezeilen und die neue Sitzung. */
-export function ausfuehren(s: Server, sz: Sitzung, eingabe: string): { aus: string[]; sitzung: Sitzung } {
+export function ausfuehren(s: Server, sz: Sitzung, eingabe: string): { aus: string[]; sitzung: Sitzung; leeren?: boolean } {
   const teile = eingabe.trim().split(/\s+/).filter(Boolean);
   if (!teile.length) return { aus: [], sitzung: sz };
   const [cmd, ...arg] = teile;
@@ -59,22 +80,48 @@ export function ausfuehren(s: Server, sz: Sitzung, eingabe: string): { aus: stri
   const hier = ordner(s, sz.pfad);
   switch (cmd.toLowerCase()) {
     case "help":
-      return { aus: ["ls – Inhalt anzeigen", "cd <ordner> / cd .. – wechseln", "cat <datei> – lesen", `login <nutzer> <passwort> – anmelden (${MAX_VERSUCHE} Versuche)`, "Tab – ergänzt Befehle, Ordner und Dateinamen"], sitzung: neu };
-    case "ls":
-      return { aus: Object.keys(hier).sort().map(n => (istDatei(hier[n]) ? n : `${n}/`)).concat(Object.keys(hier).length ? [] : ["(leer)"]), sitzung: neu };
+      return { aus: [
+        "ls [pfad]       – Inhalt anzeigen (z. B. ls notizen/)",
+        "cd <pfad>       – wechseln: cd logs/alt, cd .., cd ../notizen, cd / (cd allein = Wurzel)",
+        "cat <pfad>      – Datei lesen, auch aus anderen Ordnern: cat logs/alt/vergessen.log",
+        "pwd             – zeigt, wo du bist",
+        "clear           – Bildschirm leeren",
+        `login <nutzer> <passwort> – anmelden (${MAX_VERSUCHE} Versuche)`,
+        "Tab ergänzt Befehle und Pfade, ↑ / ↓ holen frühere Befehle zurück",
+      ], sitzung: neu };
+    case "pwd":
+      return { aus: [`/${sz.pfad.join("/")}`], sitzung: neu };
+    case "clear":
+      return { aus: [], sitzung: neu, leeren: true };
+    case "ls": {
+      if (!arg.length) return { aus: auflisten(hier), sitzung: neu };
+      const aus: string[] = [];
+      for (const a of arg) {
+        const l = loese(s, sz.pfad, a);
+        if ("fehler" in l) { aus.push(`ls: ${l.fehler}`); continue; }
+        if (istDatei(l.knoten)) { aus.push(a); continue; }
+        if (arg.length > 1) aus.push(`${a.replace(/\/$/, "")}/:`);
+        aus.push(...auflisten(l.knoten));
+      }
+      return { aus, sitzung: neu };
+    }
     case "cd": {
-      const ziel = arg[0]?.replace(/\/$/, "");
-      if (!ziel) return { aus: ["cd: Ordner fehlt"], sitzung: neu };
-      if (ziel === "..") return { aus: [], sitzung: { ...neu, pfad: sz.pfad.slice(0, -1) } };
-      const k = hier[ziel];
-      if (!k || istDatei(k)) return { aus: [`cd: ${ziel}: kein Ordner`], sitzung: neu };
-      return { aus: [], sitzung: { ...neu, pfad: [...sz.pfad, ziel] } };
+      if (!arg[0]) return { aus: [], sitzung: { ...neu, pfad: [] } };
+      const l = loese(s, sz.pfad, arg[0]);
+      if ("fehler" in l) return { aus: [`cd: ${l.fehler}`], sitzung: neu };
+      if (istDatei(l.knoten)) return { aus: [`cd: ${arg[0]}: kein Ordner`], sitzung: neu };
+      return { aus: [], sitzung: { ...neu, pfad: l.pfad } };
     }
     case "cat": {
-      const k = arg[0] ? hier[arg[0]] : undefined;
-      if (!k) return { aus: [`cat: ${arg[0] ?? ""}: nicht gefunden`], sitzung: neu };
-      if (!istDatei(k)) return { aus: [`cat: ${arg[0]} ist ein Ordner`], sitzung: neu };
-      return { aus: k.text ? k.text.split("\n") : ["(leer)"], sitzung: neu };
+      if (!arg.length) return { aus: ["cat: Datei fehlt"], sitzung: neu };
+      const aus: string[] = [];
+      for (const a of arg) {
+        const l = loese(s, sz.pfad, a);
+        if ("fehler" in l) aus.push(`cat: ${l.fehler}`);
+        else if (!istDatei(l.knoten)) aus.push(`cat: ${a}: ist ein Ordner`);
+        else aus.push(...(l.knoten.text ? l.knoten.text.split("\n") : ["(leer)"]));
+      }
+      return { aus, sitzung: neu };
     }
     case "login": {
       if (sz.versuche >= MAX_VERSUCHE) return { aus: ["Gesperrt."], sitzung: neu };
@@ -105,7 +152,7 @@ export function fundstellen(s: Server): string[] {
 }
 void mische;
 
-const BEFEHLE = ["cat", "cd", "help", "login", "ls"];
+const BEFEHLE = ["cat", "cd", "clear", "help", "login", "ls", "pwd"];
 const gemeinsam = (liste: string[]) => liste.reduce((a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return a.slice(0, i); });
 
 /** Tab-Taste: ergänzt Befehl, Ordner (bei cd) oder Datei (bei cat). Gibt den neuen Text und – bei mehreren Möglichkeiten – die Liste zurück. */
@@ -121,13 +168,17 @@ export function vervollstaendige(s: Server, sz: Sitzung, eingabe: string): { tex
     return { text: pre + (g.length > anfang.length ? g : anfang), moeglich: treffer };
   };
   if (!trenn) return fertig(BEFEHLE, erstes, vor, x => x + " ");
-  const hier = ordner(s, sz.pfad);
   const cmd = erstes.toLowerCase();
-  const pre = `${vor}${erstes}${trenn}`;
-  if (cmd === "cd") {
-    const ordnerNamen = Object.keys(hier).filter(n => !istDatei(hier[n])).sort();
-    return fertig(sz.pfad.length ? [...ordnerNamen, ".."] : ordnerNamen, rest, pre, x => (x === ".." ? x : x + "/"));
-  }
-  if (cmd === "cat") return fertig(Object.keys(hier).filter(n => istDatei(hier[n])).sort(), rest, pre, x => x);
-  return { text: eingabe, moeglich: [] };
+  if (!["cd", "cat", "ls"].includes(cmd)) return { text: eingabe, moeglich: [] };
+  // Nur das letzte Pfadstück ergänzen, im Ordner davor
+  const schnitt = rest.lastIndexOf("/") + 1;
+  const kopf = rest.slice(0, schnitt), anfang = rest.slice(schnitt);
+  const dort = kopf ? loese(s, sz.pfad, kopf) : { pfad: sz.pfad, knoten: ordner(s, sz.pfad) as Knoten | Datei };
+  if ("fehler" in dort || istDatei(dort.knoten)) return { text: eingabe, moeglich: [] };
+  const k = dort.knoten;
+  const namen = Object.keys(k).filter(n => cmd !== "cd" || !istDatei(k[n])).sort();
+  // Außerhalb der Wurzel bietet cd auch den Weg nach oben an
+  if (cmd === "cd" && dort.pfad.length) namen.push("..");
+  const pre = `${vor}${erstes}${trenn}${kopf}`;
+  return fertig(namen, anfang, pre, x => (x === ".." ? x : istDatei(k[x]) ? x : x + "/"));
 }

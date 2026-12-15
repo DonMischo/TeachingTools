@@ -13,6 +13,9 @@
  * - Am Ziel ein Torbogen mit Licht am Gangende; Lore auf Gleisen, Statuen, Knochen, Quarz, Höhlenpilze.
  *
  * Gibt null zurück, solange der Baukasten nicht geladen ist (dann baut welt.ts die alte Höhle).
+ *
+ * `extra` stellt weitere Teile des Baukastens auf (Meter, wie die Höhle selbst) und trägt ihre Lichter ein: So setzt das
+ * Bestiarium in »Höhlen und Minen« Gleise, Loren und Grubenlampen seiner Karte in dieselbe Höhle.
  */
 import * as THREE from "three";
 import { PLATZ, WAND, ZELLE, type FreiEbene } from "@/lib/gebaeude/frei";
@@ -42,7 +45,10 @@ const RICHTUNGEN: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 /** Drehung, damit die Schauseite (+z im Modell) in Richtung (dx, dz) zeigt */
 const schauNach = (dx: number, dz: number) => Math.atan2(dx, dz);
 
-export function hoehlenLandschaft(e: FreiEbene, seed: number): Landschaft | null {
+export type HoehlenTeil = (modell: string, x: number, z: number, w: number, s?: number | THREE.Vector3, y?: number) => boolean;
+export type HoehlenLicht = { p: THREE.Vector3; f: number; staerke?: number };
+
+export function hoehlenLandschaft(e: FreiEbene, seed: number, extra?: (setze: HoehlenTeil, lichter: HoehlenLicht[]) => void): Landschaft | null {
   const K = kit(HOEHLE);
   if (!K) return null;
   const r = zufallAus(seed * 17 + 5);
@@ -79,7 +85,7 @@ export function hoehlenLandschaft(e: FreiEbene, seed: number): Landschaft | null
   if (wm) g.add(wm);
 
   const auf = kitAufsteller(K, gelaende, FUSS);
-  const lichtOrte: { p: THREE.Vector3; f: number; staerke?: number }[] = [];
+  const lichtOrte: HoehlenLicht[] = [];
   const setze = auf.setze;
 
   // ── Wände: je Kante Gang/Fels ein Wandstück, mit Abstand zum letzten gleicher Richtung ──
@@ -301,6 +307,7 @@ export function hoehlenLandschaft(e: FreiEbene, seed: number): Landschaft | null
   const innen = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
   const glut = glutStoff(1.6), kristall = glutStoff(1.4, true);
   const sanft = new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color(1.1, 1.1, 1.1), transparent: true, opacity: 0.85, depthWrite: false });
+  extra?.(setze, lichtOrte);
   mauerKappen(e, K, g, r);
   auf.fertig(g,
     (k, teil) => (teil.glut ? (/_wasser$|_becken$|_schaum$/.test(k) && !k.startsWith("wasserfall1_wasser") ? sanft : /kristall/.test(k) ? kristall : glut)

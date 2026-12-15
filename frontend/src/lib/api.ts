@@ -710,6 +710,8 @@ export type QuizQuestion = {
   image_path: string | null;
   time_limit: number | null;
   answers: QuizAnswer[];
+  /** Wissenswand: Feld der Frage */
+  wand?: { kategorie: string; wert: number; joker?: boolean } | null;
 };
 
 export type QuizOut = {
@@ -1798,6 +1800,7 @@ export interface WikiSeiteOut extends WikiSeiteKurz { inhalt: string; autor: str
 export interface WikiVorlage { seiten: WikiSeiteIn[] }
 
 export interface PlayalongStueckKurz { id: number; titel: string; geteilt: boolean; mein: boolean; von: string | null; stimmen: number; tempo: number; daten: import("@/lib/playalong/typen").Stueck }
+export interface KnallduellSatz { id: number; titel: string; geteilt: boolean; mein: boolean; von: string | null; fragen: number; daten: import("@/lib/knallduell/typen").Fragensatz }
 export interface PlayalongStueckOut { id: number; titel: string; geteilt: boolean; mein: boolean; daten: import("@/lib/playalong/typen").Stueck }
 
 export const api = {
@@ -2343,6 +2346,24 @@ export const api = {
     templateOptionen: () => apiFetch<{ module: VorlageModul[] }>("playalong/template/optionen"),
   },
 
+  // Knall-Duell: eigene Fragensätze (api/routers/knallduell.py)
+  knallduell: {
+    liste: () => apiFetch<KnallduellSatz[]>("knallduell/fragen"),
+    anlegen: (daten: unknown, geteilt: boolean) =>
+      apiFetch<KnallduellSatz>("knallduell/fragen", { method: "POST", body: JSON.stringify({ daten, geteilt }) }),
+    aendern: (id: number, daten: unknown, geteilt: boolean) =>
+      apiFetch<KnallduellSatz>(`knallduell/fragen/${id}`, { method: "PUT", body: JSON.stringify({ daten, geteilt }) }),
+    loeschen: (id: number) => apiFetch<void>(`knallduell/fragen/${id}`, { method: "DELETE" }),
+    /** Beispiel samt KI-Anleitung */
+    template: () => apiFetch<Record<string, unknown>>("knallduell/template"),
+  },
+
+  // Zettelbombe: nur die KI-Vorlage; Sätze liegen als Datei vor (api/routers/zettelbombe.py)
+  zettelbombe: {
+    /** Beispiel samt KI-Anleitung */
+    template: () => apiFetch<Record<string, unknown>>("zettelbombe/template"),
+  },
+
   // Hochgeladenes Tippmaterial (siehe api/routers/tipptexte.py)
   tipptexte: {
     list: () => apiFetch<TippSammlungKurz[]>("tipptexte"),
@@ -2610,7 +2631,11 @@ export const api = {
     delete: (id: number) => apiFetch<void>(`capuths/${id}`, { method: "DELETE" }),
     /** Bearbeiten-Modus: Inhalt im Upload-Format laden und zurückschreiben. */
     exportJson: (id: number) => apiFetch<Record<string, unknown>>(`capuths/${id}/export`),
-    template: (auswahl?: VorlageAuswahl) => apiFetch<Record<string, unknown>>("capuths/template" + vorlageQuery(auswahl)),
+    /** `art: "wissenswand"` liefert die Vorlage für eine Wissenswand. */
+    template: (auswahl?: VorlageAuswahl, art?: string) => {
+      const q = vorlageQuery(auswahl);
+      return apiFetch<Record<string, unknown>>("capuths/template" + q + (art ? `${q ? "&" : "?"}art=${encodeURIComponent(art)}` : ""));
+    },
     templateOptionen: () => apiFetch<{ module: VorlageModul[] }>("capuths/template/optionen"),
     uploadAsset: (id: number, file: File) => uploadAsset(`capuths/${id}/assets`, file),
     update: (id: number, data: unknown) =>

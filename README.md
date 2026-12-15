@@ -51,6 +51,9 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 ### 🎮 Aktivitäten
 
 - **[Caputh](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#caputh)** — Live-Quiz mit Host-Screen, Team-Modus, Auto-Modus, 3D-Lobby und Siegertreppe mit den Avataren, Szenen statt Bildern (Skizze/Graph, Antwort per Klick), Quiz-Bibliothek und Werkzeugen (Simulationen) je Frage; Vorlage mit wählbaren Fragetypen und Werkzeugen für die KI
+- **[Wissenswand](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#wissenswand)** — Quiz-Wand aus Kategorien × Punktwerten am Beamer, alle antworten auf dem eigenen Gerät; Joker, Minuspunkte, Teams, Werkzeuge (Simulationen) und Szenen je Frage, Bearbeiten im Raster, JSON-Import/-Export und KI-Vorlage; läuft auf der Caputh-Sitzung
+- **[Zettelbombe](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#zettelbombe)** — Ball aus Fragen: eine Frage wird ausgewickelt, wer die passende Antwort auf dem Zettel hat, meldet sich und liest vor, die Klasse flaggt Falsches, die Lehrkraft bestätigt oder greift ein; JSON-Vorlage mit Import, Export und Editor
+- **[Karteikarten-Builder](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#karteikarten)** — Lernkarten mit Thema und Fakten bauen (Editor oder JSON-Import/-Export), Karten durchklicken (Aufdecken, Gewusst/Nochmal), sechs Karten je A4-Seite als PDF oder Word drucken oder als eigenständige Lern-HTML-Datei für zu Hause laden
 - **[Bingo](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#bingo)** — eigene Karte je Person, Lehrkraft ruft auf
 - **[TaskCrawler](https://github.com/DonMischo/TeachingTools/wiki/TaskCrawler)** — Aufgabenpfad im eigenen Tempo, als Folien, Gebäude, Verlies oder 3D-Welt; Vorlage mit wählbaren Bausteinen und Werkzeugen für die KI
 - **[Challenge](https://github.com/DonMischo/TeachingTools/wiki/Challenge)** — Leistungsüberprüfung als Minispiel in zehn Spielarten auf denselben Daten
@@ -58,6 +61,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 - **[Zeitstrahl](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#zeitstrahl)** — Zeitleisten anzeigen, Ereignisse einsortieren, Fehler finden
 - **[Karten](https://github.com/DonMischo/TeachingTools/wiki/Karten)** — selbst gehostete Atlaskarten, Kartensätze, Arbeitsblätter und Kartenquiz
 - **[Übung](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#übung)** — generierte Matheaufgaben Kl. 1–7 mit mitwachsender Schwierigkeit
+- **Minen-Quiz** — Minesweeper, bei dem jede Mine mit einer richtigen Antwort entschärft wird; Fragenwahl per Fuzzy-DDA, Feldgröße und Fragen je Sitzung (Formular, Text oder JSON), auch als schlichtes Textquiz
 - **[Elemon](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#elemon)** — Monster-Sammelspiel mit QR-Karten, Arenen und Duellen
 - **Das zerstreute Bestiarium** — Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Burgstadt Aldermark, neun Regionen mit prozeduralem Umland je Sitzung, Verstecke, Truhen, Teleportsteine, betretbare Gebäude), wahlweise als 3D-Bühne im Bilderbuch-Stil oder als ruhige Kachelkarte; animierte Karten sammeln, geprüfte Wiki-Seiten (DE/EN) studieren und vorlesen lassen, Kartenduell »Drei Orte« gegen den Computer mit Ortsregeln, Ausrüstung und Rätseln, die zum Wesen passen
 
@@ -99,7 +103,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Atommodelle** — fünf Atommodelle, Bindungs- und Lewis-Labor, Teilchenmodell
 - **Strukturformeln** — IUPAC-Namen eintippen, Strukturformel und 3D-Modell entstehen
 - **Baumleben** — ein Baum vom Samen bis zum Humus, Fotosynthese, Bestimmen, Spiel
-- **Cyberspace – Hacking-Spiele** — sechzehn Minispiele nach Vorbildern aus Computerspielen auf einem Mainboard von oben: ein Daten-Käfer fährt über Leiterbahnen zu Bauteilen (CPU, RAM, Netzwerk …); Einsteiger-Erklärungen, Fortschritt im Browser und 17 Erfolge
+- **Cyberspace – Hacking-Spiele** — achtundzwanzig Minispiele nach Vorbildern aus Computerspielen auf einem Mainboard von oben: ein Daten-Käfer fährt über Leiterbahnen und Busse zu dreizehn Bauteilen (CPU, RAM, Netzwerk …) und betritt sie als Räume; dabei Kryptografie, Binärzahlen, Logikgatter, Phishing, SQL-Injection und Passwortsicherheit; Einsteiger-Erklärungen, Fortschritt im Browser und 44 Erfolge
 - **Fraktales Wachstum** — diffusionsbegrenzte Aggregation in 2D und 3D
 
 **[Geografie](https://github.com/DonMischo/TeachingTools/wiki/Sim-Geografie)**

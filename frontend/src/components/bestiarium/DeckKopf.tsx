@@ -6,6 +6,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { karteMit, t, type Sprache } from "@/lib/bestiarium/daten";
 import { DECK_KARTEN } from "@/lib/bestiarium/duell";
+import { HUETER_RANG } from "@/lib/bestiarium/gegner";
 import { aktuellesDeck, besteDeck, deckMin, eigeneKarten, eigenesDeckGueltig, kartenFuer } from "@/lib/bestiarium/deck";
 import { aufstieg, dreiMax, fortschritt, naechsterHueter, GEBIETE_JE_STUFE, SCHRITTE, sterneMax, sterneVerdient, stufeVon, STUFEN } from "@/lib/bestiarium/stufen";
 import type { Stand, Vorlage } from "@/lib/bestiarium/stand";
@@ -55,7 +56,7 @@ export default function DeckKopf({ stand, sprache, setDeck, setVorlagen }: { sta
   const stufeTipp = de
     ? `Stufe: Je ${GEBIETE_JE_STUFE} Gebiete gehören zu einer Stufe. Besiege den Hüter des dritten Gebiets, um aufzusteigen${auf.naechste ? ` (noch ${auf.fehlt} Hüter bis ${t(auf.naechste.name, sprache)})` : ""}. Dann darfst du mehr Karten an jeden Ort legen.`
     : `Level: every ${GEBIETE_JE_STUFE} regions make a level. Beat the keeper of the third region to level up${auf.naechste ? ` (${auf.fehlt} keeper${auf.fehlt === 1 ? "" : "s"} to ${t(auf.naechste.name, sprache)})` : ""}. Then you may place more cards at each place.`;
-  const hueterHin = naechsterHueter(stand);
+  const hueterHin = naechsterHueter(stand, r => HUETER_RANG[r] ?? 3);
   const tipp = "cursor-help underline decoration-dotted decoration-muted underline-offset-2";
   // Fortschritt bis zur nächsten Karte (Trainer der Stufe, Staffel SCHRITTE) und bis zum nächsten Stern (studiert / Siege über starke Wesen)
   // Der Balken läuft von 0 bis zur nächsten Karte, in so vielen Segmenten, wie Trainer dafür nötig sind

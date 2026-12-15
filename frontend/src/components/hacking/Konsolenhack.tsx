@@ -12,6 +12,10 @@ export default function Konsolenhack({ onEnde, onNochmal, onZurueck }: SpielProp
   const [sz, setSz] = useState<Sitzung>(neueSitzung);
   const [zeilen, setZeilen] = useState<string[]>(["Verbunden. Tippe help für Befehle."]);
   const [eingabe, setEingabe] = useState("");
+  /** Befehlsverlauf wie in einer echten Shell: ↑ holt frühere Befehle, ↓ geht zurück bis zur angefangenen Zeile */
+  const verlauf = useRef<string[]>([]);
+  const platz = useRef<number | null>(null);
+  const entwurf = useRef("");
   const [punkte, setPunkte] = useState(0);
   const { erg, melde } = useEnde(onEnde);
   const ende = useRef<HTMLDivElement>(null);
@@ -20,8 +24,10 @@ export default function Konsolenhack({ onEnde, onNochmal, onZurueck }: SpielProp
   const sende = (e: React.FormEvent) => {
     e.preventDefault();
     if (erg || !eingabe.trim()) return;
-    const { aus, sitzung } = ausfuehren(server, sz, eingabe);
-    setZeilen(l => [...l, `${eingabeZeile(server, sz)} ${eingabe}`, ...aus]);
+    const { aus, sitzung, leeren } = ausfuehren(server, sz, eingabe);
+    if (verlauf.current[verlauf.current.length - 1] !== eingabe.trim()) verlauf.current.push(eingabe.trim());
+    platz.current = null; entwurf.current = "";
+    setZeilen(l => (leeren ? [] : [...l, `${eingabeZeile(server, sz)} ${eingabe}`, ...aus]));
     setEingabe("");
     if (sitzung.offen) {
       if (sitzung.versuche === 0) markiere("konsole-sauber");
@@ -38,6 +44,25 @@ export default function Konsolenhack({ onEnde, onNochmal, onZurueck }: SpielProp
 
   /** Tab ergänzt Befehle, Ordner und Dateien; bei mehreren Möglichkeiten zeigt ein zweiter Druck die Liste. */
   const taste = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      const v = verlauf.current;
+      if (!v.length) return;
+      if (platz.current === null) {
+        if (e.key === "ArrowDown") return;
+        entwurf.current = eingabe;
+        platz.current = v.length - 1;
+      } else if (e.key === "ArrowUp") platz.current = Math.max(0, platz.current - 1);
+      else if (platz.current >= v.length - 1) { platz.current = null; setEingabe(entwurf.current); return; }
+      else platz.current += 1;
+      setEingabe(v[platz.current]);
+      return;
+    }
+    // Strg+L leert den Bildschirm, Strg+C verwirft die Zeile
+    if (e.ctrlKey && (e.key === "l" || e.key === "L")) { e.preventDefault(); setZeilen([]); return; }
+    if (e.ctrlKey && (e.key === "c" || e.key === "C") && !window.getSelection()?.toString()) {
+      e.preventDefault(); setZeilen(l => [...l, `${eingabeZeile(server, sz)} ${eingabe}^C`]); setEingabe(""); platz.current = null; return;
+    }
     if (e.key !== "Tab") return;
     e.preventDefault();
     if (erg) return;
@@ -57,7 +82,7 @@ export default function Konsolenhack({ onEnde, onNochmal, onZurueck }: SpielProp
           <label htmlFor="kons-eingabe" className="hx-glow whitespace-nowrap">{eingabeZeile(server, sz)}</label>
           <input id="kons-eingabe" className="hx-feld flex-1 px-2 py-1.5 text-left" value={eingabe} onChange={e => setEingabe(e.target.value)} onKeyDown={taste} autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus />
           <button className="hx-btn" type="submit">⏎</button>
-          <span className="text-xs opacity-60 hidden sm:inline">Tab ergänzt</span>
+          <span className="text-xs opacity-60 hidden sm:inline">Tab ergänzt · ↑↓ Verlauf</span>
         </form>
       )}
       {erg && <Ergebnis erg={erg} onNochmal={onNochmal} onZurueck={onZurueck} />}

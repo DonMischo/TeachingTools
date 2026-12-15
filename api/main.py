@@ -122,6 +122,10 @@ from .routers import sonnensystem as sonnensystem_router
 app.include_router(sonnensystem_router.router)
 from .routers import playalong as playalong_router
 app.include_router(playalong_router.router)
+from .routers import knallduell as knallduell_router
+app.include_router(knallduell_router.router)
+from .routers import zettelbombe as zettelbombe_router
+app.include_router(zettelbombe_router.router)
 from .routers import leben as leben_router
 app.include_router(leben_router.router)
 from .routers import algo as algo_router
@@ -487,6 +491,10 @@ def _run_migrations(db_engine):
         # Caputh: Szene statt Bild, Antworten per Klick in die Szene
         "ALTER TABLE quiz_questions ADD COLUMN IF NOT EXISTS szene JSON",
         "ALTER TABLE quiz_answers ADD COLUMN IF NOT EXISTS ziel VARCHAR(60)",
+        # Wissenswand: Felder (Kategorie, Wert, Joker), Einstellungen, gespielte Felder
+        "ALTER TABLE quizzes ADD COLUMN IF NOT EXISTS wand JSON",
+        "ALTER TABLE quiz_questions ADD COLUMN IF NOT EXISTS wand JSON",
+        "ALTER TABLE quiz_sessions ADD COLUMN IF NOT EXISTS wand JSON",
         # Zwei-Faktor fuer Lehrkraefte (Klarpasswort-Zugriffe, siehe api/totp.py).
         "ALTER TABLE teachers ADD COLUMN IF NOT EXISTS totp_secret VARCHAR(64)",
         "ALTER TABLE teachers ADD COLUMN IF NOT EXISTS totp_confirmed BOOLEAN NOT NULL DEFAULT FALSE",

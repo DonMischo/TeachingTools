@@ -210,6 +210,8 @@ class QuizQuestionOut(BaseModel):
     # endpoints; students get the sanitized board over the WS instead.
     content: dict | None = None
     sim: dict | None = None
+    # Wissenswand: {"kategorie", "wert", "joker"?}
+    wand: dict | None = None
 
     model_config = {"from_attributes": True}
 

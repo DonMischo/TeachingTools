@@ -8,10 +8,10 @@
   "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuuuuuuuuuuuVuuVV",
   "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuuuuuuuuuuuVuuVV",
   "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVuVVVVVVVVVVVVuuVVVVuuVuuVV",
-  "VVVVVVVXXuuuuVVuuuuXuVVVVVVuuuuuuuVVVVVVuuuuuVuuVuuuuuVV",
+  "VVVVVVVXXuuuXVVuXuuXXVVVVVVuuuuuuuVVVVVVuuuuuVuuVuuuuuVV",
   "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuuuVVVVuuuuuVuuVuuuuu,,",
   "VVVVVVuuuuuuuuuuuuuuuXuuuuuuuuuuuuuuVVVVuuVVVVuuVVVVuuVV",
-  "VVVVVVuuuuuuuuuuuuuuuuuOuuyuuuuuuuuuuVVVuuVuuVuuuuuuuuVV",
+  "VVVVVVuuuuuuuuuXuuuuuuuOuuyuuuuuuuuuuVVVuuVuuVuuuuuuuuVV",
   "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuuuVVVVuuVuuVuuuuuuuuVV",
   "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuOuVVVVuuVuuVuuVVVVVVVV",
   "VVVVVVVVVyuVVVVVVuuVVVVVVVVuuuuOuuVVVVVVuuVuuVuuuuuuuuVV",
@@ -33,9 +33,9 @@
   "VVVVVVVuuuuuuVVuyuuuuVVVVVVVVVVVuuVVVVVVuuVuuVuuuuuuuuVV",
   "VVVVVVVuuuuuuVVuuuuuuVVVVuVVVVuuuuuuuVVVuuVuuVVVVuuVuuVV",
   "VVVVVVuuuuuuuuuuuuuyuuuuuuuuuuuyuuuyuuVVuuVuuuuuVuuVuuVV",
-  "VVVVVVuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuVuuVuuuuuVuuVuuVV",
+  "VVVVVVuuuuuuuuXuuuuuuuuuuuuuuuuuuuuuuuuVuuVuuuuuVuuVuuVV",
   "VVVVVVVuuuyyuVVuuuuuuVVVuuuVVOuuuuuuuuVVuuVVVVuuVVVVuuVV",
-  "VVVVVVVXuuuuuVVXuuuuXVVVVuVVVVuuuuuuuVVVuuuuuuuuuuuuuuVV",
+  "VVVVVVVXuuuuXVVXXuuXXVVVVuVVVVuuuuuuuVVVuuuuuuuuuuuuuuVV",
   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuVVVVVVuuuuuuuuuuuuuuVV",
   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
@@ -121,7 +121,365 @@
    "art": "statue2",
    "x": 49,
    "y": 20
+  },
+  {
+   "art": "lore",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "art": "lore",
+   "x": 14,
+   "y": 31
+  },
+  {
+   "art": "grubenlampe",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "art": "grubenlampe",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "art": "grubenlampe",
+   "x": 12,
+   "y": 33
+  },
+  {
+   "art": "grubenlampe",
+   "x": 16,
+   "y": 33
+  },
+  {
+   "art": "erzhaufen",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "art": "erzhaufen",
+   "x": 19,
+   "y": 33
   }
+ ],
+ "gleise": [
+  [
+   11,
+   9
+  ],
+  [
+   12,
+   9
+  ],
+  [
+   13,
+   9
+  ],
+  [
+   14,
+   9
+  ],
+  [
+   15,
+   9
+  ],
+  [
+   16,
+   9
+  ],
+  [
+   17,
+   9
+  ],
+  [
+   18,
+   9
+  ],
+  [
+   19,
+   9
+  ],
+  [
+   20,
+   9
+  ],
+  [
+   21,
+   9
+  ],
+  [
+   7,
+   19
+  ],
+  [
+   8,
+   19
+  ],
+  [
+   9,
+   19
+  ],
+  [
+   10,
+   19
+  ],
+  [
+   11,
+   19
+  ],
+  [
+   12,
+   19
+  ],
+  [
+   13,
+   19
+  ],
+  [
+   14,
+   19
+  ],
+  [
+   15,
+   19
+  ],
+  [
+   16,
+   19
+  ],
+  [
+   17,
+   19
+  ],
+  [
+   18,
+   19
+  ],
+  [
+   19,
+   19
+  ],
+  [
+   20,
+   19
+  ],
+  [
+   21,
+   19
+  ],
+  [
+   22,
+   19
+  ],
+  [
+   7,
+   31
+  ],
+  [
+   8,
+   31
+  ],
+  [
+   9,
+   31
+  ],
+  [
+   10,
+   31
+  ],
+  [
+   11,
+   31
+  ],
+  [
+   12,
+   31
+  ],
+  [
+   13,
+   31
+  ],
+  [
+   14,
+   31
+  ],
+  [
+   15,
+   31
+  ],
+  [
+   16,
+   31
+  ],
+  [
+   17,
+   31
+  ],
+  [
+   18,
+   31
+  ],
+  [
+   19,
+   31
+  ],
+  [
+   20,
+   31
+  ],
+  [
+   21,
+   31
+  ],
+  [
+   10,
+   13
+  ],
+  [
+   10,
+   14
+  ],
+  [
+   10,
+   15
+  ],
+  [
+   10,
+   16
+  ],
+  [
+   10,
+   17
+  ],
+  [
+   10,
+   18
+  ],
+  [
+   10,
+   20
+  ],
+  [
+   10,
+   21
+  ],
+  [
+   10,
+   22
+  ],
+  [
+   10,
+   23
+  ],
+  [
+   10,
+   24
+  ],
+  [
+   10,
+   25
+  ],
+  [
+   10,
+   26
+  ],
+  [
+   10,
+   27
+  ],
+  [
+   10,
+   28
+  ],
+  [
+   10,
+   29
+  ],
+  [
+   10,
+   30
+  ],
+  [
+   18,
+   10
+  ],
+  [
+   18,
+   11
+  ],
+  [
+   18,
+   12
+  ],
+  [
+   18,
+   13
+  ],
+  [
+   18,
+   14
+  ],
+  [
+   18,
+   15
+  ],
+  [
+   18,
+   16
+  ],
+  [
+   18,
+   17
+  ],
+  [
+   18,
+   18
+  ],
+  [
+   18,
+   20
+  ],
+  [
+   18,
+   21
+  ],
+  [
+   18,
+   22
+  ],
+  [
+   18,
+   23
+  ],
+  [
+   18,
+   24
+  ],
+  [
+   18,
+   25
+  ],
+  [
+   18,
+   26
+  ],
+  [
+   18,
+   27
+  ],
+  [
+   18,
+   28
+  ],
+  [
+   18,
+   29
+  ],
+  [
+   18,
+   30
+  ]
  ],
  "start": [
   2,

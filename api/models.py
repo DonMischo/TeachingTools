@@ -134,6 +134,8 @@ class Quiz(Base):
     tags: Mapped[list] = mapped_column(JSON, nullable=False, server_default="[]")
     # target grade levels: e.g. [5,6,7] (null/empty = all grades)
     grades: Mapped[list] = mapped_column(JSON, nullable=False, server_default="[]")
+    # Wissenswand (quiz_type "wissenswand", api/wissenswand.py): {"minuspunkte": bool}
+    wand: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     # Student author (shared student pool). NULL = teacher-authored content,
     # which students never see; non-NULL = created by a student and visible to
     # all students. Quizzes have no teacher `created_by` (all teachers share them).
@@ -167,6 +169,8 @@ class QuizQuestion(Base):
     sim: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     # Szene statt Bild (api/szene.py): Skizze oder Graph aus den Sim-Bausteinen
     szene: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    # Feld auf der Wissenswand: {"kategorie", "wert", "joker"?} (api/wissenswand.py)
+    wand: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
     quiz: Mapped["Quiz"] = relationship(back_populates="questions")
     answers: Mapped[list["QuizAnswer"]] = relationship(
@@ -229,6 +233,8 @@ class QuizSession(Base):
     closed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
     # Auto-Modus: der Server schaltet Auflösung, Ranking und naechste Frage selbst weiter.
     auto_mode: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
+    # Wissenswand: {"gespielt": [question_id, ...]} — welche Felder schon dran waren
+    wand: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     # Mitspielende Lehrkraft im Ranking zeigen (nie in den Klassenpunkten)
     teacher_in_ranking: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
     # QR/join-link guests may join this session (teacher opt-in)
@@ -2351,6 +2357,26 @@ class PlayalongStueck(Base):
     der Schule sichtbar (nur lesen und kopieren).
     """
     __tablename__ = "playalong_stuecke"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    titel: Mapped[str] = mapped_column(String(200), nullable=False)
+    daten: Mapped[dict] = mapped_column(JSON, nullable=False, server_default="{}")
+    geteilt: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=sql_expr.false())
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+    creator: Mapped["Teacher"] = relationship()
+
+
+class KnallduellFragensatz(Base):
+    """Fragen für das Knall-Duell (Mehrfachauswahl, 2–4 Antworten).
+
+    JSON-Blob-Muster wie PlayalongStueck: geprüft wird beim Speichern in
+    api/knallduell_fragen.py. ``geteilt`` macht den Satz für alle Lehrkräfte
+    der Schule sichtbar (nur lesen und kopieren).
+    """
+    __tablename__ = "knallduell_fragensaetze"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     titel: Mapped[str] = mapped_column(String(200), nullable=False)

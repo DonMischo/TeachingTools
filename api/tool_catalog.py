@@ -56,6 +56,13 @@ CATALOG: list[CatalogTool] = [
         "host": _cap(True, False),
         "upload": _cap(True, True),
     }),
+    # Wissenswand: Caputh als Wand aus Kategorien × Werten (api/wissenswand.py).
+    # Läuft über die Caputh-Endpunkte; sperrt man Caputh, ist auch die Wand gesperrt.
+    CatalogTool("wissenswand", "🧱 Wissenswand", "🧱", "aktivitaeten", {
+        "use": _cap(True, True),
+        "host": _cap(True, False),
+        "upload": _cap(True, False),
+    }),
     # Karten: Atlas mit Themenebenen, Kartensätze, Arbeitsblätter, Kartenquiz per Code.
     # Erscheint auch auf der Tools-Übersicht (Karte dort von Hand eingetragen).
     CatalogTool("karten", "🗺️ Karten", "🗺️", "aktivitaeten", {
@@ -93,6 +100,11 @@ CATALOG: list[CatalogTool] = [
     # Übung ist ein Aufgabenformat, kein Modell zum Ausprobieren: eigenes
     # Tempo, eigener QR, kein Host.
     CatalogTool("uebung", "📚 Übung", "📚", "aktivitaeten", {
+        "use": _cap(True, True),
+    }),
+    # Minen-Quiz: Minesweeper, Minen werden mit Fragen entschärft (DDA wählt
+    # die Frage). Fragen und Feldgröße stehen in den Sitzungs-Einstellungen.
+    CatalogTool("minenquiz", "💣 Minen-Quiz", "💣", "aktivitaeten", {
         "use": _cap(True, True),
     }),
     # ── Simulationen (Modelle zum Ausprobieren — wie die Aktivitäten für alle offen) ──
@@ -214,6 +226,24 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("playalong", "🥁 Play-Along", "🥁", "simulationen", {
         "use": _cap(True, True),
         "host": _cap(True, False),
+    }),
+    # Duell zu zweit auf dem Raster: Knaller legen, Kisten sprengen; alle 20 s
+    # eine Frage der Lehrkraft, wer zuerst richtig antwortet, bekommt ein
+    # Power-up. Der Server führt jedes Duell (routers/knallduell.py).
+    CatalogTool("knallduell", "💥 Knall-Duell", "💥", "aktivitaeten", {
+        "use": _cap(True, True),
+        "host": _cap(True, False),
+    }),
+    # Ball aus Fragen: Die Lehrkraft wickelt eine Frage aus, wer die passende
+    # Antwort hat, meldet sich und liest vor, die Klasse flaggt Falsches
+    # (routers/zettelbombe.py, Regeln in zettelbombe_spiel.py).
+    CatalogTool("zettelbombe", "💣 Zettelbombe", "💣", "aktivitaeten", {
+        "use": _cap(True, True),
+        "host": _cap(True, False),
+    }),
+    # Karteikarten-Builder: Werkzeug ohne Sitzung, alles im Browser (JSON, PDF, Word).
+    CatalogTool("karteikarten", "🗂️ Karteikarten-Builder", "🗂️", "aktivitaeten", {
+        "use": _cap(True, True),
     }),
     CatalogTool("algo", "🔀 Algorithmen-Werkstatt", "🔀", "simulationen", {
         "use": _cap(True, True),

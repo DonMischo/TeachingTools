@@ -15,6 +15,7 @@ import inspect
 
 import bauten_japan as japan
 import bauten_kultur as kultur
+import bergwerk
 
 T = 16
 DACH = {  # dunkel, Grundton, Licht
@@ -728,7 +729,7 @@ def karren(rnd):
 
 
 # Straßenmöbel: Art → Breite in Feldern (alle ein Feld tief; sie versperren ihr Feld)
-KLEIN = {"laterne": 1, "fahne": 1, "heu": 1, "karren": 2, **japan.KLEIN, **kultur.KLEIN}
+KLEIN = {"laterne": 1, "fahne": 1, "heu": 1, "karren": 2, **japan.KLEIN, **kultur.KLEIN, **bergwerk.KLEIN}
 
 
 def klein(art, rnd):
@@ -736,6 +737,8 @@ def klein(art, rnd):
         return japan.KLEIN_BAUER[art](rnd)
     if art in kultur.KLEIN_BAUER:
         return kultur.KLEIN_BAUER[art](rnd)
+    if art in bergwerk.KLEIN_BAUER:
+        return bergwerk.KLEIN_BAUER[art](rnd)
     return {"laterne": laterne, "fahne": fahne, "heu": heu, "karren": karren}[art](rnd)
 
 

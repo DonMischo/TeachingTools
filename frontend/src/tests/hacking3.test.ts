@@ -35,7 +35,7 @@ describe("Tab im Konsolen-Hack", () => {
     expect(vervollstaendige(server, s, "cd lo").text).toBe("cd logs/");
     expect(vervollstaendige(server, s, "cd no").text).toBe("cd notizen/");
     expect(vervollstaendige(server, s, "cat re").text).toBe("cat readme.txt");
-    expect(vervollstaendige(server, s, "cat lo").text).toBe("cat lo"); // logs ist ein Ordner
+    expect(vervollstaendige(server, s, "cat lo").text).toBe("cat logs/"); // Ordner werden wie in der Shell als Pfadstück ergänzt
     const innen = ausfuehren(server, s, "cd logs").sitzung;
     expect(vervollstaendige(server, innen, "cd ").text).toBe("cd ..");
     expect(vervollstaendige(server, innen, "cat s").text).toBe("cat system.log");

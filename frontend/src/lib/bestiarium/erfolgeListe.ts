@@ -4,6 +4,7 @@
  * Reine Daten und Rechnung, ohne React.
  */
 import { KARTEN, REGIONEN, SPIELBARE_REGIONEN, karteMit, type Text } from "./daten";
+import { startkarten } from "./deck";
 import { EREIGNISSE } from "./ereignisse";
 import { STUFEN, hueterBesiegt, stufeVon } from "./stufen";
 import { zaehlen, type Stand } from "./stand";
@@ -11,7 +12,10 @@ import { registriere, type ErfolgDef } from "./erfolge";
 
 const T = (de: string, en: string): Text => ({ de, en });
 const hat = (s: Stand, id: string) => s.karten[id] === "getroffen" || s.karten[id] === "studiert";
-const gesammelt = (s: Stand) => Object.values(s.karten).filter(x => x === "getroffen" || x === "studiert").length;
+/** Die zwölf Startkarten sind geschenkt, nicht gesammelt: Sie zählen für »Erster Fang« und die Sammel-Leiter nicht mit */
+let startSet: Set<string> | undefined;
+const geschenkt = () => (startSet ??= new Set(startkarten("village")));
+const gesammelt = (s: Stand) => Object.entries(s.karten).filter(([id, x]) => (x === "getroffen" || x === "studiert") && !geschenkt().has(id)).length;
 const studiert = (s: Stand) => Object.values(s.karten).filter(x => x === "studiert").length;
 const dreisterne = (s: Stand) => KARTEN.filter(k => k.sterne === 3 && hat(s, k.id)).length;
 const anz = (x: unknown[] | undefined) => x?.length ?? 0;
