@@ -64,7 +64,24 @@ const SKRIPT = `
   var aktiv = themen.slice();            // gewählte Themen
   var mischen = false, gleich = false;   // Optionen
   var deck = [], i = 0, offen = false;   // aktuelle Runde
-  var gewusst = {}, nochmal = {};        // id -> true
+  var gewusst = {}, nochmal = {};        // id -> true (diese Runde)
+  var gelernt = {};                      // id -> true (gemerkt: Cookie, sonst localStorage)
+
+  function hash(t) { var h = 5381; for (var j = 0; j < t.length; j++) h = ((h * 33) ^ t.charCodeAt(j)) >>> 0; return h.toString(36); }
+  var KEY = "kk" + hash(D.titel + "|" + D.karten.map(function (k) { return k.id; }).join(","));
+  function laden() {
+    var roh = null;
+    try { document.cookie.split("; ").forEach(function (c) { if (c.indexOf(KEY + "=") === 0) roh = decodeURIComponent(c.slice(KEY.length + 1)); }); } catch (e) {}
+    if (roh == null) { try { roh = localStorage.getItem(KEY); } catch (e) {} }
+    (roh ? roh.split(",") : []).forEach(function (id) { if (id) gelernt[id] = true; });
+  }
+  function sichern() {
+    var roh = Object.keys(gelernt).join(",");
+    // Cookies gibt es nicht überall (z. B. bei file:// in manchen Browsern), dann hilft localStorage.
+    try { document.cookie = KEY + "=" + encodeURIComponent(roh) + "; max-age=31536000; path=/; SameSite=Lax"; } catch (e) {}
+    try { localStorage.setItem(KEY, roh); } catch (e) {}
+  }
+  var ausblenden = true;
 
   function neueRunde(karten) {
     deck = karten.slice();
@@ -72,7 +89,7 @@ const SKRIPT = `
     i = 0; offen = false; gewusst = {}; nochmal = {};
     zeigen();
   }
-  function gewaehlte() { return D.karten.filter(function (k) { return aktiv.indexOf(k.thema) >= 0; }); }
+  function gewaehlte() { return D.karten.filter(function (k) { return aktiv.indexOf(k.thema) >= 0 && !(ausblenden && gelernt[k.id]); }); }
   function anzahl(o) { return Object.keys(o).length; }
 
   function chips() {
@@ -95,7 +112,8 @@ const SKRIPT = `
   function zeigen() {
     var main = $("karte"); main.textContent = "";
     var n = deck.length;
-    $("zaehler").textContent = i < n ? "Karte " + (i + 1) + " von " + n : "Fertig";
+    var gl = D.karten.filter(function (k) { return gelernt[k.id]; }).length;
+    $("zaehler").textContent = (i < n ? "Karte " + (i + 1) + " von " + n : "Fertig") + " · gelernt " + gl + "/" + D.karten.length;
     var bal = $("balken"); bal.textContent = "";
     [[anzahl(gewusst), "#6a921a"], [anzahl(nochmal), "#e07820"]].forEach(function (x) { var s = el("i"); s.style.width = (n ? 100 * x[0] / n : 0) + "%"; s.style.background = x[1]; bal.appendChild(s); });
     $("zurueck").disabled = i <= 0 || i >= n;
@@ -126,6 +144,13 @@ const SKRIPT = `
   function ende(main) {
     var g = anzahl(gewusst), nm = anzahl(nochmal);
     var box = el("div", "ende");
+    if (deck.length === 0) {
+      box.appendChild(el("h2", null, "Alles gelernt! 🎉"));
+      box.appendChild(el("p", null, "Alle gewählten Karten sind als gelernt gemerkt."));
+      var r0 = el("button", "k", "Fortschritt zurücksetzen"); r0.type = "button";
+      r0.onclick = function () { gelernt = {}; sichern(); neueRunde(gewaehlte()); };
+      var kn0 = el("div", "knoepfe"); kn0.appendChild(r0); box.appendChild(kn0); main.appendChild(box); return;
+    }
     box.appendChild(el("h2", null, nm === 0 ? "Geschafft! 🎉" : "Runde zu Ende"));
     box.appendChild(el("p", null, g + " gewusst, " + nm + " nochmal" + (deck.length - g - nm > 0 ? ", " + (deck.length - g - nm) + " nicht bewertet" : "")));
     var kn = el("div", "knoepfe");
@@ -142,6 +167,8 @@ const SKRIPT = `
     if (i >= deck.length) return;
     var id = deck[i].id; delete gewusst[id]; delete nochmal[id];
     (gut ? gewusst : nochmal)[id] = true;
+    if (gut) gelernt[id] = true; else delete gelernt[id];
+    sichern();
     i++; offen = false; zeigen();
   }
   function weiter(d) { var n = i + d; if (n < 0 || n > deck.length) return; i = n; offen = false; zeigen(); }
@@ -151,6 +178,8 @@ const SKRIPT = `
   $("zurueck").onclick = function () { weiter(-1); };
   $("weiter").onclick = function () { weiter(1); };
   $("mischen").onchange = function (e) { mischen = e.target.checked; neueRunde(gewaehlte()); };
+  $("ausblenden").onchange = function (e) { ausblenden = e.target.checked; neueRunde(gewaehlte()); };
+  $("zuruecksetzen").onclick = function () { gelernt = {}; sichern(); neueRunde(gewaehlte()); };
   $("gleich").onchange = function (e) { gleich = e.target.checked; offen = false; zeigen(); };
   document.addEventListener("keydown", function (e) {
     if (e.target && /^(INPUT|TEXTAREA|BUTTON)$/.test(e.target.tagName) && (e.key === " " || e.key === "Enter")) return;
@@ -167,7 +196,7 @@ const SKRIPT = `
     if (Math.abs(dx) > 60) weiter(dx < 0 ? 1 : -1);
   }, { passive: true });
 
-  chips(); neueRunde(gewaehlte());
+  laden(); chips(); neueRunde(gewaehlte());
 })();
 `;
 
@@ -192,6 +221,8 @@ export function kartenHtml(satz: Kartensatz): string {
 <div class="leiste">
   <label><input type="checkbox" id="mischen"> Mischen</label>
   <label><input type="checkbox" id="gleich"> Fakten gleich zeigen</label>
+  <label><input type="checkbox" id="ausblenden" checked> Gelernte ausblenden</label>
+  <button class="chip" id="zuruecksetzen" type="button">↺ Fortschritt zurücksetzen</button>
 </div>
 <div class="balken" id="balken"></div>
 <main>
@@ -203,7 +234,7 @@ export function kartenHtml(satz: Kartensatz): string {
     <button class="k" id="weiter" type="button" aria-label="Weiter">▶</button>
   </div>
 </main>
-<footer>Tippen oder Leertaste: umdrehen · ← →: blättern · 1 = Nochmal, 2 = Gewusst · erstellt mit TT – Teaching Tools</footer>
+<footer>Tippen oder Leertaste: umdrehen · ← →: blättern · 1 = Nochmal, 2 = Gewusst · Der Lernfortschritt wird in einem Cookie (und localStorage) auf diesem Gerät gemerkt · erstellt mit TT – Teaching Tools</footer>
 <script type="application/json" id="daten">${jsonFuerScript(daten)}</script>
 <script>${SKRIPT}</script>
 </body>
