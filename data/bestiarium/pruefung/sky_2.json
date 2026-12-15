@@ -1,0 +1,778 @@
+{
+  "kinnara": {
+    "name": { "de": "Kinnara", "en": "Kinnara" },
+    "hintergrund": {
+      "de": "Halb Mensch, halb Vogel: himmlische Musiker aus dem Himalaya, die für Liebe, Treue und Harmonie stehen.",
+      "en": "Half human, half bird: heavenly musicians from the Himalaya who stand for love, loyalty and harmony."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Kinnaras sind Wesen aus dem Hinduismus und Buddhismus, halb Mensch und halb Vogel, eng verbunden mit Musik und Liebe. Man glaubt, dass sie aus dem Himalaya stammen und den Menschen in Gefahr beistehen.",
+        "origin_and_history": "In hinduistischen Quellen erscheinen die Kinnaras als halb Mensch, halb Pferd, im Buddhismus meist als halb Mensch, halb Vogel. Das Mahabharata beschreibt sie als ein Paar, das sich nie trennt. Buddhistische Jataka-Erzählungen und das Lotos-Sutra erzählen von ihnen.",
+        "stories_and_traits": "Eine bekannte Geschichte ist die der Kinnari Manohara, die auf den Reliefs von Borobudur zu sehen ist. In einer anderen Erzählung rettet die Liebe einer Kinnari ihren verwundeten Mann: Der Gott Indra kommt und heilt ihn. In Thailand wird aus Manohara die Tänzerin Manora.",
+        "today": "In Indonesien stehen Kinnara und Kinnari als Paar an Tempeln wie Borobudur, Mendut, Pawon und Prambanan und bewachen den Lebensbaum. In Thailand sieht man die Kinnari als junge Frau mit Vogelunterkörper, zum Beispiel als goldene Figuren im Wat Phra Kaew. In Myanmar ist der Kinnara ein Zeichen des Volkes der Karenni und steht auf der Flagge von Kayah.",
+        "think_about_it": "Ein Kinnara-Paar bleibt für immer zusammen. Was macht für dich eine Freundschaft oder Familie beständig?"
+      },
+      "en": {
+        "summary": "The kinnaras are beings from Hinduism and Buddhism, half human and half bird, closely tied to music and love. They are believed to come from the Himalaya and to help people in danger.",
+        "origin_and_history": "In Hindu sources the kinnaras appear as half human, half horse; in Buddhism usually as half human, half bird. The Mahabharata describes them as a couple that never separates. Buddhist Jataka tales and the Lotus Sutra tell of them.",
+        "stories_and_traits": "A well-known story is that of the kinnari Manohara, which can be seen on the reliefs of Borobudur. In another tale the love of a kinnari saves her wounded husband: the god Indra comes and heals him. In Thailand Manohara becomes the dancer Manora.",
+        "today": "In Indonesia kinnara and kinnari stand as a pair at temples such as Borobudur, Mendut, Pawon and Prambanan and guard the tree of life. In Thailand the kinnari is shown as a young woman with a bird's lower body, for example as golden figures at Wat Phra Kaew. In Myanmar the kinnara is a symbol of the Karenni people and appears on the flag of Kayah.",
+        "think_about_it": "A kinnara pair stays together forever. What makes a friendship or family lasting for you?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Kinnara"],
+    "korrekturen": "Seite fast vollständig gelesen; sie trägt einen Hinweis auf bestrittene Genauigkeit (2017). Bestätigt: halb Mensch, halb Vogel/Pferd, Musik, Liebe, Borobudur. Der Eintrag im Entwurf zur heutigen Verwendung des Wortes für eine Gemeinschaft dritten Geschlechts steht nicht im Text der Seite (nur ein Hinweis auf Hijra) und wurde weggelassen, weil es eine andere Bedeutung ist. Ergänzt: Manohara und Manora, Karenni-Flagge. Die Seite nennt die Geschichte als »Chanda Kinnara Jataka«.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Wo sieht man die Geschichte der Kinnari Manohara auf Reliefs?", "en": "Where can the story of the kinnari Manohara be seen on reliefs?" },
+        "antworten": { "de": ["Auf Borobudur", "Auf der Chinesischen Mauer", "In den Pyramiden"], "en": ["On Borobudur", "On the Great Wall of China", "In the pyramids"] }
+      },
+      {
+        "frage": { "de": "Wie beschreibt das Mahabharata ein Kinnara-Paar?", "en": "How does the Mahabharata describe a kinnara couple?" },
+        "antworten": { "de": ["Als ein Paar, das sich nie trennt", "Als Feinde der Götter", "Als Wächter des Meeres"], "en": ["As a couple that never separates", "As enemies of the gods", "As guardians of the sea"] }
+      }
+    ],
+    "spur": {
+      "de": "In den Zweigen hängt eine zarte Melodie, die immer zu zweit erklingt, als würden zwei Stimmen aufeinander antworten.",
+      "en": "A delicate melody hangs in the branches that always sounds in two parts, as if two voices were answering each other."
+    },
+    "gruss": {
+      "de": "Zwei Wesen mit Menschenkopf und Vogelkörper sitzen Seite an Seite auf einem Ast. Sie singen leise und halten sich mit den Flügeln fest. »Wir haben ein kleines Anliegen.«",
+      "en": "Two beings with human heads and bird bodies sit side by side on a branch. They sing softly and hold each other with their wings. 'We have a small request.'"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "blume",
+      "bitte": {
+        "de": "Zum Fest unserer Treue brauchen wir eine frische Blume als Schmuck. Hast du eine für uns?",
+        "en": "For the feast of our loyalty we need a fresh flower as decoration. Do you have one for us?"
+      },
+      "dank": {
+        "de": "Wie schön! Wir singen dir ein Lied, das dir Freude und Frieden bringt. Danke.",
+        "en": "How lovely! We'll sing you a song to bring you joy and peace. Thank you."
+      }
+    },
+    "gespraech": null
+  },
+  "qilin": {
+    "name": { "de": "Qilin", "en": "Qilin" },
+    "hintergrund": {
+      "de": "Sanfter Glückshuftier mit Schuppen und Mähne. Sein Erscheinen kündigt einen weisen Herrscher oder Gelehrten an, oder dessen Tod.",
+      "en": "Gentle lucky hoofed beast with scales and a mane. Its appearance announces a wise ruler or scholar, or their death."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Das Qilin ist ein sagenhaftes Huftier aus der chinesischen Mythologie. Es soll erscheinen, wenn ein Weiser oder ein großer Herrscher kommt oder stirbt.",
+        "origin_and_history": "Schon das »Buch der Lieder« (11. bis 7. Jahrhundert vor Christus) hat ein Gedicht über die »Füße des Lin«. Die Frühlings- und Herbstannalen berichten, dass im Jahr 481 vor Christus ein Lin gefangen wurde, und der Zuo Zhuan sagt, Konfuzius habe das Tier erkannt. Der Name besteht aus zwei Teilen: Qi bezeichnet das männliche, Lin das weibliche Tier.",
+        "stories_and_traits": "Das Qilin hat einen drachenähnlichen Kopf mit Geweih, eine wallende Mähne und einen Körper mit Schuppen, der an Ochse, Hirsch, Pferd oder Ziege erinnert. Es hat immer gespaltene Hufe und ist oft golden. Man erzählt, dass die Geburt des Konfuzius durch das Erscheinen eines Qilin angekündigt wurde.",
+        "today": "1414 brachte ein Schiff der Flotte von Zheng He aus Malindi eine Giraffe nach China, und Hofbeamte hielten sie für ein Qilin. Im modernen Japanisch und Koreanisch heißt die Giraffe bis heute »Kirin« beziehungsweise »Girin«. Zu Neujahr und bei Hochzeiten tanzen die Hakka einen Qilin-Tanz.",
+        "think_about_it": "Eine Giraffe wurde für ein Glückstier gehalten. Warum sehen Menschen manchmal in etwas Neuem ein Zeichen?"
+      },
+      "en": {
+        "summary": "The qilin is a legendary hoofed creature from Chinese mythology. It is said to appear when a sage or great ruler arrives or dies.",
+        "origin_and_history": "The 'Classic of Poetry' (11th to 7th century BC) already has a poem about the 'Feet of the Lin'. The Spring and Autumn Annals report that a lin was captured in 481 BC, and the Zuo Zhuan says Confucius recognised the animal. The name has two parts: qi means the male, lin the female animal.",
+        "stories_and_traits": "The qilin has a dragon-like head with antlers, a flowing mane and a scaly body that recalls an ox, deer, horse or goat. It always has cloven hooves and is often golden. It is told that the birth of Confucius was announced by the appearance of a qilin.",
+        "today": "In 1414 a ship of Zheng He's fleet brought a giraffe from Malindi to China, and court officials took it for a qilin. In modern Japanese and Korean the giraffe is still called 'kirin' and 'girin'. At New Year and at weddings the Hakka perform a qilin dance.",
+        "think_about_it": "A giraffe was taken for a lucky animal. Why do people sometimes see a sign in something new?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Qilin"],
+    "korrekturen": "Seite vollständig gelesen. Bestätigt: sanftes Mischwesen, Weisen-Omen, Zheng-He-Giraffe 1414, Konfuzius-Geburt. Nicht auf der Seite: »tritt keine Gräser nieder«, Shan Hai Jing, Zhuangzi, Bier-Marke; weggelassen. Korrigiert: Der Entwurf erwähnt einen Tod des Konfuzius und das Qilin; die Seite sagt nur, das Qilin erscheine, wenn ein Weiser kommt oder stirbt, und erwähnt Konfuzius bei Geburt und beim Erkennen. Begegnung legendary_duel beibehalten.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Für welches Tier hielten Hofbeamte 1414 eine Giraffe?", "en": "What did court officials take a giraffe for in 1414?" },
+        "antworten": { "de": ["Für ein Qilin", "Für einen Drachen", "Für einen Phönix"], "en": ["A qilin", "A dragon", "A phoenix"] }
+      },
+      {
+        "frage": { "de": "Wann soll das Qilin der Überlieferung nach erscheinen?", "en": "When is the qilin said to appear according to tradition?" },
+        "antworten": { "de": ["Wenn ein Weiser oder Herrscher kommt oder stirbt", "Bei jedem Vollmond", "Wenn es regnet"], "en": ["When a sage or ruler arrives or dies", "At every full moon", "When it rains"] }
+      }
+    ],
+    "spur": {
+      "de": "Am Teich stehen frische Abdrücke von gespaltenen Hufen im Gras, aber kein Halm ist geknickt. Ein alter Gelehrter lächelt: Ein gutes Zeichen.",
+      "en": "At the pond fresh prints of cloven hooves stand in the grass, yet no blade is bent. An old scholar smiles: a good sign."
+    },
+    "gruss": {
+      "de": "Aus dem Dunst tritt ein goldenes Wesen mit Geweih und Mähne. Es setzt vorsichtig einen Huf vor den anderen, als wolle es nichts zertreten.",
+      "en": "Out of the mist steps a golden creature with antlers and a mane. It sets one hoof carefully in front of the other as if it wished to crush nothing."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "hundun": {
+    "name": { "de": "Hundun", "en": "Hundun" },
+    "hintergrund": {
+      "de": "Gesichtsloses Wesen der chinesischen Sagen und Sinnbild für das Urchaos, bevor die Welt Ordnung bekam.",
+      "en": "Faceless being of Chinese legend and a symbol of primordial chaos, before the world received order."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Hundun ist ein gesichtsloses Wesen der chinesischen Mythologie und das Urchaos in der chinesischen Weltentstehung. Man vergleicht es mit dem Welt-Ei.",
+        "origin_and_history": "Das Wort taucht in Büchern der Zeit der Streitenden Reiche auf. Im Zuo Zhuan ist Hundun ein unbegabter Sohn des Gelben Kaisers und einer der »Vier Plagen«, die der Herrscher Shun verbannte, zusammen mit Qiongqi, Taowu und Taotie. Der Name bedeutet etwa »verworrene Dunkelheit«.",
+        "stories_and_traits": "Berühmt ist die Geschichte aus dem Buch Zhuangzi (3. bis 2. Jahrhundert vor Christus): Shu aus dem Südmeer und Hu aus dem Nordmeer wollten sich bei Hundun für seine Gastfreundschaft bedanken. Sie bohrten ihm sieben Öffnungen, damit er sehen, hören und essen konnte wie Menschen, jeden Tag eine. Am siebten Tag starb Hundun. Das Shanhaijing nennt ein gesichtsloses Wesen auf dem Tian Shan.",
+        "today": "Das Wort hundun hängt mit »Wonton« zusammen, den chinesischen Teigtaschen in Suppe. Hundun taucht in Filmen wie »Pacific Rim« und »Shang-Chi« sowie in Computerspielen auf.",
+        "think_about_it": "Shu und Hu meinten es gut und zerstörten doch etwas. Wann kann gut Gemeintes schaden?"
+      },
+      "en": {
+        "summary": "Hundun is a faceless being of Chinese mythology and the primordial chaos in Chinese creation. It is compared to the world egg.",
+        "origin_and_history": "The word appears in books of the Warring States period. In the Zuo Zhuan Hundun is an untalented son of the Yellow Emperor and one of the 'Four Perils' banished by the ruler Shun, together with Qiongqi, Taowu and Taotie. The name means roughly 'muddled confusion'.",
+        "stories_and_traits": "Famous is the story from the book Zhuangzi (3rd to 2nd century BC): Shu of the South Sea and Hu of the North Sea wanted to thank Hundun for his hospitality. They bored him seven openings, one a day, so he could see, hear and eat like humans. On the seventh day Hundun died. The Shanhaijing mentions a faceless being on Tian Shan.",
+        "today": "The word hundun is related to 'wonton', the Chinese dumplings in soup. Hundun appears in films such as 'Pacific Rim' and 'Shang-Chi' and in computer games.",
+        "think_about_it": "Shu and Hu meant well and still destroyed something. When can something meant well do harm?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Hundun"],
+    "korrekturen": "Seite vollständig gelesen. Bestätigt: gesichtsloses Urchaos, Zhuangzi-Geschichte mit Shu und Hu, Vier Plagen. Ergänzt: Name als »verworrene Dunkelheit«, Wonton-Verbindung. »Vier Dämonen« steht nicht auf der Seite; die Seite nennt »Vier Plagen/Perils«. Die Geschichte nur sachlich erzählt. Quellen-Angaben zu Filmen nur kurz.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Wie viele Öffnungen bohrten Shu und Hu in Hundun?", "en": "How many openings did Shu and Hu bore into Hundun?" },
+        "antworten": { "de": ["Sieben", "Drei", "Neun"], "en": ["Seven", "Three", "Nine"] }
+      },
+      {
+        "frage": { "de": "Welches Gericht ist mit dem Wort hundun verwandt?", "en": "Which dish is related to the word hundun?" },
+        "antworten": { "de": ["Wonton, Teigtaschen in Suppe", "Gebratener Reis", "Frühlingsrollen"], "en": ["Wonton, dumplings in soup", "Fried rice", "Spring rolls"] }
+      }
+    ],
+    "spur": {
+      "de": "Am Meer steht ein runder Fels ohne Merkmale, glatt wie ein Ei, und niemand erinnert sich, ihn gestern gesehen zu haben.",
+      "en": "At the sea stands a round rock without any features, smooth as an egg, and no one remembers seeing it yesterday."
+    },
+    "gruss": {
+      "de": "Ein rundes Wesen ohne Gesicht schwebt vor dir. Obwohl es keinen Mund hat, hörst du eine Stimme, die dir ein Rätsel stellt.",
+      "en": "A round being without a face floats in front of you. Although it has no mouth, you hear a voice that sets you a riddle."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe ein Gesicht, aber keinen Kopf. Ich habe Zeiger, aber keine Hände. Was bin ich?",
+        "en": "I have a face but no head. I have hands, but no arms. What am I?"
+      },
+      "antworten": { "de": ["Eine Uhr", "Ein Stein", "Ein Apfel"], "en": ["A clock", "A stone", "An apple"] },
+      "geloest": {
+        "de": "Eine Uhr! Das Wesen scheint zu lächeln, obwohl es kein Gesicht hat. Der Weg ist frei.",
+        "en": "A clock! The being seems to smile, though it has no face. The way is clear."
+      },
+      "falsch": {
+        "de": "Das Wesen schüttelt sich, rund und wortlos. Denk daran, was Zeit anzeigt.",
+        "en": "The being shakes itself, round and wordless. Think of what shows the time."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "tiangou": {
+    "name": { "de": "Tiangou", "en": "Tiangou" },
+    "hintergrund": {
+      "de": "»Himmelshund« der chinesischen Sagen. Er soll bei Finsternissen Sonne oder Mond fressen und sieht wie eine Sternschnuppe aus.",
+      "en": "'Heavenly dog' of Chinese legend. It is said to eat the sun or moon during eclipses and looks like a shooting star."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Tiangou, der »Himmelshund«, ist ein Wesen aus der chinesischen Überlieferung. Es sieht wie ein schwarzer Hund oder eine Sternschnuppe aus und soll bei einer Finsternis die Sonne oder den Mond fressen.",
+        "origin_and_history": "Das Wesen taucht in alten Texten wie dem Shanhaijing auf, dem »Klassiker der Berge und Meere«. Es gibt auch eine gute Gestalt: einen weißköpfigen Fuchs, der Frieden bringt und vor Unheil schützt. Zudem ist Tiangou ein Sternbild aus sieben Sternen.",
+        "stories_and_traits": "Eine bekannte Erzählung geht so: Der Bogenschütze Hou Yi hatte neun der zehn Sonnen vom Himmel geholt und bekam von der Königinmutter des Westens einen Unsterblichkeitstrank. Seine Frau Chang'e trank ihn und floh auf den Mond. Sein Hund leckte den Rest auf, wuchs und verschluckte den Mond samt Chang'e. Die Königinmutter fing den Hund, machte ihn zum Torwächter des Himmels und gab ihm den Titel Tiangou. Er spuckte den Mond und Chang'e wieder aus.",
+        "today": "Der Gott Zhang Xian, Beschützer der Kinder, gilt als Feind des Tiangou und schießt mit dem Bogen nach ihm. Auch das japanische Wort »Tengu« geht vielleicht auf die gleichen Schriftzeichen zurück, doch die beiden Wesen haben keinen gemeinsamen Ursprung.",
+        "think_about_it": "Früher erklärten Menschen eine Finsternis mit einem Hund, der den Mond frisst. Wie erklärt man heute, dass der Mond manchmal dunkel wird?"
+      },
+      "en": {
+        "summary": "Tiangou, the 'heavenly dog', is a being from Chinese tradition. It looks like a black dog or a shooting star and is said to eat the sun or the moon during an eclipse.",
+        "origin_and_history": "The being appears in old texts such as the Shanhaijing, the 'Classic of Mountains and Seas'. There is also a good form: a white-headed fox that brings peace and protects against trouble. Tiangou is also a constellation of seven stars.",
+        "stories_and_traits": "One well-known tale goes like this: the archer Hou Yi had shot down nine of the ten suns and received an immortality potion from the Queen Mother of the West. His wife Chang'e drank it and fled to the moon. His dog licked up the rest, grew and swallowed the moon together with Chang'e. The Queen Mother caught the dog, made it the gate guard of heaven and gave it the title Tiangou. It spat out the moon and Chang'e.",
+        "today": "The god Zhang Xian, protector of children, is considered the enemy of the tiangou and shoots his bow at it. The Japanese word 'tengu' may also go back to the same characters, but the two beings have no common origin.",
+        "think_about_it": "People once explained an eclipse with a dog that eats the moon. How do we explain today why the moon sometimes goes dark?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Tiangou"],
+    "korrekturen": "Seite vollständig gelesen. Bestätigt: »Himmelshund«, frisst Sonne und Mond, Meteor-ähnlich, Tengu-Verbindung nicht gesichert. Nicht auf der Seite: Trommeln gegen die Finsternis, Entstehungsdatum, Kunst; weggelassen. Ergänzt: Chang'e-Sage, guter Fuchs, Zhang Xian. Begegnung duel beibehalten: Wesen der Sage, kein Gegenstand lebender Glaubenspraxis.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet der Name Tiangou?", "en": "What does the name Tiangou mean?" },
+        "antworten": { "de": ["Himmelshund", "Mondfuchs", "Sonnenwolf"], "en": ["Heavenly dog", "Moon fox", "Sun wolf"] }
+      },
+      {
+        "frage": { "de": "Zu welcher Aufgabe machte die Königinmutter den Hund?", "en": "What task did the Queen Mother give the dog?" },
+        "antworten": { "de": ["Zum Torwächter des Himmels", "Zum Boten der Götter", "Zum Wächter des Mondes"], "en": ["Gate guard of heaven", "Messenger of the gods", "Guardian of the moon"] }
+      }
+    ],
+    "spur": {
+      "de": "Heute Nacht ist der Mond nur halb zu sehen, und die Hunde im Dorf heulen, als wollten sie ihm etwas zurufen.",
+      "en": "Tonight only half the moon can be seen, and the dogs in the village howl as if calling something up to it."
+    },
+    "gruss": {
+      "de": "Ein schwarzer Hund, groß wie ein Pferd, steht auf einer Wolke und schnappt nach dem Licht. Als er dich sieht, knurrt er: »Bist du der Dieb des Mondes?«",
+      "en": "A black dog as big as a horse stands on a cloud and snaps at the light. When it sees you it growls: 'Are you the thief of the moon?'"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "samjoko": {
+    "name": { "de": "Samjoko", "en": "Samjoko" },
+    "hintergrund": {
+      "de": "Dreibeinige Krähe, Sinnbild der Sonne und der Königsmacht. Sie ist in Wandbildern des Reiches Goguryeo zu sehen.",
+      "en": "Three-legged crow, symbol of the sun and royal power. It appears in wall paintings of the kingdom of Goguryeo."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die dreibeinige Krähe ist ein mythischer Vogel, der in Ostasien für die Sonne steht. Auf Koreanisch heißt sie Samjoko, auf Chinesisch Sanzuwu.",
+        "origin_and_history": "Das Shanhaijing erwähnt sie, und die älteste Abbildung findet sich auf Keramik der Yangshao-Kultur. Im Reich Goguryeo war sie ein Symbol der Sonne und der königlichen Macht und galt als noch bedeutender als Drache und Phönix. Ein Wandbild im Grab Ohoe Nr. 4 (6. oder 7. Jahrhundert, Ji'an in China) zeigt die Krähe mit Drache und Phönix. Später übernahmen Silla, Goryeo und Joseon das Zeichen.",
+        "stories_and_traits": "Nach chinesischer Überlieferung gab es einst zehn Sonnenkrähen, die auf dem Maulbeerbaum Fusang saßen. Als sie gemeinsam aufgingen, holte der Schütze Hou Yi alle bis auf eine vom Himmel. In Japan führt die achtspannige Krähe Yatagarasu den ersten Kaiser Jimmu.",
+        "today": "In Südkorea tritt die Samjoko in Fernsehserien wie »Jumong« auf. 2008 überlegte man, sie statt des Bonghwang ins Staatssiegel zu setzen. Der Fußballverein Jeonbuk Hyundai Motors führt sie im Wappen. In Japan trägt der Fußballverband die Krähe im Zeichen.",
+        "think_about_it": "Die Sonne wird in vielen Ländern als Vogel gedacht. Warum passt ein fliegender Vogel gut zum Bild der Sonne?"
+      },
+      "en": {
+        "summary": "The three-legged crow is a mythical bird that stands for the sun in East Asia. In Korean it is called samjoko, in Chinese sanzuwu.",
+        "origin_and_history": "The Shanhaijing mentions it, and the oldest depiction is found on pottery of the Yangshao culture. In the kingdom of Goguryeo it was a symbol of the sun and royal power and was seen as even more important than the dragon and the phoenix. A wall painting in Ohoe Tomb No. 4 (6th or 7th century, Ji'an in China) shows the crow with a dragon and a phoenix. Later Silla, Goryeo and Joseon took up the sign.",
+        "stories_and_traits": "According to Chinese tradition there were once ten sun crows that sat on the mulberry tree Fusang. When they rose together, the archer Hou Yi brought down all but one. In Japan the eight-span crow Yatagarasu guides the first emperor Jimmu.",
+        "today": "In South Korea the samjoko appears in TV series such as 'Jumong'. In 2008 people considered putting it in the state seal instead of the bonghwang. The football club Jeonbuk Hyundai Motors carries it in its emblem. In Japan the football association has the crow in its sign.",
+        "think_about_it": "In many countries the sun is imagined as a bird. Why does a flying bird suit the image of the sun?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Three-legged_crow"],
+    "korrekturen": "Seite »Three-legged crow« gelesen; die Seite behandelt Samjoko zusammen mit Sanzuwu und Yatagarasu. Bestätigt: Goguryeo-Bild, Symbol der Sonne und Königsmacht, heutige Nutzung. Das Jahr des Abschusses der Sonnen (2170 v. Chr.) steht in der Quelle, wurde aber wegen Unsicherheit weggelassen. Die Seite nennt die Krähe im Kojiki nicht dreibeinig. Ergänzt: Fusang, Yatagarasu.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Wofür stand die Samjoko im Reich Goguryeo?", "en": "What did the samjoko stand for in the kingdom of Goguryeo?" },
+        "antworten": { "de": ["Für die Sonne und die königliche Macht", "Für den Mond und die Nacht", "Für das Meer und den Handel"], "en": ["The sun and royal power", "The moon and the night", "The sea and trade"] }
+      },
+      {
+        "frage": { "de": "Wie heißt die Krähe in Japan, die Kaiser Jimmu führt?", "en": "What is the crow in Japan called that guides Emperor Jimmu?" },
+        "antworten": { "de": ["Yatagarasu", "Tengu", "Kitsune"], "en": ["Yatagarasu", "Tengu", "Kitsune"] }
+      }
+    ],
+    "spur": {
+      "de": "Auf einer alten Grabmalerei ist eine dreibeinige Krähe vor einer roten Scheibe zu sehen, und die frische Farbe glänzt, als wäre sie heute erst gemalt.",
+      "en": "On an old tomb painting a three-legged crow is shown before a red disc, and the fresh colour gleams as if painted today."
+    },
+    "gruss": {
+      "de": "Eine schwarze Krähe mit drei Beinen hüpft auf einen Stein. Sie sieht dich neugierig an: »Die Sonne wartet auf dich. Aber erst eine kleine Hilfe.«",
+      "en": "A black crow with three legs hops onto a stone. It looks at you curiously: 'The sun is waiting for you. But first a small favour.'"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "ei",
+      "bitte": {
+        "de": "Ich habe den ganzen Tag die Sonne getragen und brauche etwas Kraft. Hast du ein Ei für mich?",
+        "en": "I have carried the sun all day and need some strength. Do you have an egg for me?"
+      },
+      "dank": {
+        "de": "Danke dir! Morgen früh gehe ich wieder auf, und du bekommst den ersten Strahl.",
+        "en": "Thank you! Tomorrow morning I will rise again, and you get the first ray."
+      }
+    },
+    "gespraech": null
+  },
+  "yinglong": {
+    "name": { "de": "Yinglong", "en": "Yinglong" },
+    "hintergrund": {
+      "de": "Geflügelter Drache der chinesischen Sage und Regengott. Er half dem Gelben Kaiser und Yu dem Großen, blieb aber auf der Erde zurück.",
+      "en": "Winged dragon of Chinese legend and rain god. He helped the Yellow Emperor and Yu the Great but remained stuck on earth."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Yinglong, der »antwortende Drache«, ist ein geflügelter Drache und Regengott im alten China.",
+        "origin_and_history": "Das Gedicht-Buch Chuci (3. bis 2. Jahrhundert vor Christus) erzählt, dass Yinglong dem König Yu half, die große Flut zu bändigen. Das Shanhaijing (zwischen dem 4. Jahrhundert vor und dem 1. Jahrhundert nach Christus) kennt andere Fassungen. Der Name setzt sich aus »antworten« und »Drache« zusammen.",
+        "stories_and_traits": "Nach dem Shanhaijing schickte der Gelbe Kaiser Yinglong in den Kampf gegen den Kriegsherrn Chiyou. Danach konnte Yinglong nicht mehr in den Himmel zurückkehren. Ohne ihn, so heißt es, litten die Menschen unter ständiger Dürre. Darum stellten sie Drachen aus Lehm her oder verkleideten sich als Yinglong, um Regen zu rufen. Ein Kommentar sagt, Yinglong habe dem Yu mit der Schwanzspitze Linien auf den Boden gezogen, damit er Kanäle graben konnte.",
+        "today": "Yinglong ist ein Beispiel dafür, wie Drachen in China mit Wasser, Regen und Flut verbunden sind. Ein altes Bild aus dem Shanhaijing zeigt ihn mit Flügeln.",
+        "think_about_it": "Die Menschen riefen Yinglong, wenn der Regen fehlte. Wie gehen wir heute mit Dürre und Fluten um?"
+      },
+      "en": {
+        "summary": "Yinglong, the 'responding dragon', is a winged dragon and rain god of ancient China.",
+        "origin_and_history": "The poetry book Chuci (3rd to 2nd century BC) tells that Yinglong helped King Yu to tame the great flood. The Shanhaijing (between the 4th century BC and the 1st century AD) knows other versions. The name is made of 'respond' and 'dragon'.",
+        "stories_and_traits": "According to the Shanhaijing the Yellow Emperor sent Yinglong into battle against the warlord Chiyou. Afterwards Yinglong could no longer return to heaven. Without him, it is said, people suffered constant drought. So they made dragons of clay or dressed up as Yinglong to call for rain. A commentary says Yinglong drew lines on the ground with the tip of its tail for Yu so he could dig canals.",
+        "today": "Yinglong is an example of how dragons in China are linked with water, rain and flood. An old picture from the Shanhaijing shows him with wings.",
+        "think_about_it": "People called on Yinglong when rain was missing. How do we deal with drought and floods today?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Yinglong"],
+    "korrekturen": "Seite vollständig gelesen; der Abschnitt zur modernen Verwendung nur aus der Zusammenfassung, weggelassen. Bestätigt: Flügeldrache, half dem Gelben Kaiser und Yu, blieb auf der Erde, Regen und Dürre. Ergänzt: Quellen und Datierungen, Lehmdrachen. Kampf gegen Chiyou nur als »Kampf« genannt; das Töten wurde nicht ausgeführt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet der Name Yinglong?", "en": "What does the name Yinglong mean?" },
+        "antworten": { "de": ["Antwortender Drache", "Roter Drache", "Wolkenschlange"], "en": ["Responding dragon", "Red dragon", "Cloud serpent"] }
+      },
+      {
+        "frage": { "de": "Warum litten die Menschen nach der Sage unter Dürre?", "en": "Why did people suffer drought in the legend?" },
+        "antworten": { "de": ["Yinglong konnte nicht in den Himmel zurückkehren", "Der Gelbe Kaiser hatte es verboten", "Die Flüsse wurden umgeleitet"], "en": ["Yinglong could not return to heaven", "The Yellow Emperor had forbidden it", "The rivers were diverted"] }
+      }
+    ],
+    "spur": {
+      "de": "Der Boden ist rissig und staubig, aber in einer Mulde steht ein Tongefäß in Form eines Drachen, an dem frisches Wasser herunterläuft.",
+      "en": "The ground is cracked and dusty, but in a hollow stands a clay vessel in the shape of a dragon, with fresh water running down it."
+    },
+    "gruss": {
+      "de": "Ein Drache mit gewaltigen Flügeln sinkt aus den Wolken. Seine Schuppen glänzen wie nasses Gras. »Ich bin auf der Erde gefangen, aber ich kann noch kämpfen.«",
+      "en": "A dragon with mighty wings descends from the clouds. Its scales shine like wet grass. 'I am stuck on earth, but I can still fight.'"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "long-chinese-dragon": {
+    "name": { "de": "Lóng (Chinesischer Drache)", "en": "Lóng (Chinese dragon)" },
+    "hintergrund": {
+      "de": "Schlangenförmiger Wasser- und Regendrache Chinas mit vier Beinen. Anders als der europäische Drache bringt er Glück und Wohlstand.",
+      "en": "China's serpentine water and rain dragon with four legs. Unlike the European dragon, it brings luck and prosperity."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Lóng ist ein Wesen der chinesischen Mythologie. Er wird meist schlangenartig mit vier Beinen dargestellt und gilt als Zeichen für Wohlstand, Glück und Regen.",
+        "origin_and_history": "Drachenähnliche Zeichen findet man schon in der Xinglongwa-Kultur (6200 bis 5400 vor Christus) und in Jade-Drachen der Hongshan-Kultur (um 4700 bis 2920 vor Christus). Der Chinesische Drache hat ganz andere Bedeutungen als der feuerspeiende, aggressive Drache Europas.",
+        "stories_and_traits": "Drachen sind eng mit Wasser und Wetter verbunden. Vier Drachenkönige regieren die vier Meere, und der Drachenkönig verteilt den Regen. Bei Dürre oder Flut brachten Beamte Opfer dar. Die Ming-Zeit kennt die »Neun Söhne des Drachen«. Fünf Krallen waren dem Kaiser vorbehalten, und die Nutzung durch andere galt als Hochverrat.",
+        "today": "Beim Drachenbootfest fahren Boote mit geschnitzten Drachenköpfen um die Wette, mit bis zu 20 Paddlern, einem Trommler und einem Steuermann. Drachentänze gibt es zu Neujahr und bei Geschäftseröffnungen. Der Drache gehört auch zu den zwölf Tieren des chinesischen Tierkreises.",
+        "think_about_it": "In Europa ist der Drache ein Gegner, in China ein Glücksbringer. Was sagt das über die Kulturen aus?"
+      },
+      "en": {
+        "summary": "The lóng is a being of Chinese mythology. It is usually shown snake-like with four legs and is a sign of prosperity, luck and rain.",
+        "origin_and_history": "Dragon-like signs are found as early as in the Xinglongwa culture (6200 to 5400 BC) and in jade dragons of the Hongshan culture (around 4700 to 2920 BC). The Chinese dragon has very different meanings from the fire-breathing, aggressive dragon of Europe.",
+        "stories_and_traits": "Dragons are closely tied to water and weather. Four dragon kings rule the four seas, and the dragon king dispenses the rain. In drought or flood officials made offerings. The Ming period knows the 'Nine Sons of the Dragon'. Five claws were reserved for the emperor, and use by others counted as treason.",
+        "today": "At the Dragon Boat Festival boats with carved dragon heads race, with up to 20 paddlers, a drummer and a steersman. Dragon dances are held at New Year and at shop openings. The dragon is also one of the twelve animals of the Chinese zodiac.",
+        "think_about_it": "In Europe the dragon is an opponent, in China a bringer of luck. What does that say about the cultures?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Chinese_dragon"],
+    "korrekturen": "Seite vollständig gelesen (in Abschnitten). Bestätigt: schlangenartig, Wasser und Regen, Drachenkönige, Kaiser, Gegensatz zum europäischen Drachen. Der Entwurf nennt nur »gütig«; die Seite betont Wohlstand, Glück und Regen. Das Datum des Drachenbootfests steht nicht auf der Seite. Begegnung talk beibehalten: Drache als Zeichen der Kultur; es spricht ein Tänzer. Kaiserliche Bedeutung sachlich dargestellt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Wie viele Krallen durfte nur der Kaiser auf seinem Drachen tragen?", "en": "How many claws could only the emperor have on his dragon?" },
+        "antworten": { "de": ["Fünf", "Drei", "Sieben"], "en": ["Five", "Three", "Seven"] }
+      },
+      {
+        "frage": { "de": "Womit ist der Chinesische Drache vor allem verbunden?", "en": "What is the Chinese dragon mainly linked with?" },
+        "antworten": { "de": ["Mit Wasser und Regen", "Mit Feuer und Schmieden", "Mit Gold und Höhlen"], "en": ["Water and rain", "Fire and smithing", "Gold and caves"] }
+      }
+    ],
+    "spur": {
+      "de": "Über die Straße zieht ein langer, bunter Drache aus Stoff, getragen von vielen Menschen. Trommeln und Gongs lärmen, und Kinder laufen hinterher.",
+      "en": "A long, colourful dragon of cloth moves down the street, carried by many people. Drums and gongs clamour, and children run after it."
+    },
+    "gruss": {
+      "de": "Ein Tänzer im Drachenkostüm hält an und nimmt den Kopf ab. »Möchtest du wissen, wofür der Drache bei uns steht? Dann hör zu.«",
+      "en": "A dancer in a dragon costume stops and takes off the head. 'Would you like to know what the dragon stands for with us? Then listen.'"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Ich tanze jedes Jahr zum Neujahrsfest im Drachentanz mit. Bei uns bringt der Drache Regen, Glück und Wohlstand, ganz anders als der feuerspeiende Drache in europäischen Geschichten.",
+          "en": "Every year I take part in the dragon dance at the New Year festival. With us the dragon brings rain, luck and prosperity, quite unlike the fire-breathing dragon in European stories."
+        },
+        {
+          "de": "Früher durfte nur der Kaiser den Drachen mit fünf Krallen tragen. Heute gehört er allen und ist auch eines der zwölf Tiere unseres Tierkreises.",
+          "en": "In the past only the emperor could use the dragon with five claws. Today it belongs to everyone and is also one of the twelve animals of our zodiac."
+        },
+        {
+          "de": "Wenn du mit der Trommel im Takt hüpfst, bringst du dem Drachen Glück. Komm mit!",
+          "en": "If you hop to the beat of the drum, you bring the dragon luck. Come along!"
+        }
+      ],
+      "dank": {
+        "de": "Danke fürs Zuhören! Möge dir der Drache Regen und Glück bringen.",
+        "en": "Thank you for listening! May the dragon bring you rain and luck."
+      }
+    }
+  },
+  "impundulu": {
+    "name": { "de": "Impundulu", "en": "Impundulu (lightning bird)" },
+    "hintergrund": {
+      "de": "Blitzvogel aus dem Volksglauben der Zulu und weiterer Völker Südafrikas. Er ruft Donner und Blitz herbei.",
+      "en": "Lightning bird from the folk belief of the Zulu and other peoples of southern Africa. It calls down thunder and lightning."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Impundulu, übersetzt »Blitzvogel«, ist ein Wesen aus dem Volksglauben der Zulu in Südafrika. Er wird auch Thekwane, Izulu oder Inyoni yezulu genannt.",
+        "origin_and_history": "Man beschreibt ihn als schwarzweißen Vogel von der Größe eines Menschen, der mit Flügeln und Krallen Blitz und Donner herbeiruft. Manche Berichte nennen schillernde Federn oder einen feuerroten Schwanz, und er kann menschliche Gestalt annehmen. Bei manchen Gruppen hält man den Hammerkopf (Hamerkop) für den Blitzvogel.",
+        "stories_and_traits": "Im Volksglauben gilt der Impundulu als Begleiter und Diener von Hexen oder Heilern, der deren Feinde angreifen soll. Es heißt, er habe einen unstillbaren Durst. Weil man diesen Glauben ernst nimmt, ist er auch gefährlich: Der Glaube an Hexerei hat in Südafrika schon echten Menschen geschadet. 2005 wurde dort ein Mann verurteilt, der ein Kind für einen Impundulu gehalten hatte.",
+        "today": "Der Impundulu kommt heute in Büchern vor, etwa in Marlon James' Romanreihe »Dark Star«. Quellen zu seiner Überlieferung sind unter anderem Werke zur südafrikanischen Volkskunde.",
+        "think_about_it": "Ein Glaube kann Menschen Sinn geben und sie zugleich gefährden. Wie können Menschen mit alten Erzählungen verantwortungsvoll umgehen?"
+      },
+      "en": {
+        "summary": "The impundulu, translated 'lightning bird', is a being from the folk belief of the Zulu in South Africa. It is also called thekwane, izulu or inyoni yezulu.",
+        "origin_and_history": "It is described as a black-and-white bird the size of a person that calls up lightning and thunder with its wings and talons. Some accounts mention iridescent feathers or a fiery red tail, and it can take human form. Among some groups the hammerkop is taken to be the lightning bird.",
+        "stories_and_traits": "In folk belief the impundulu is seen as the companion and servant of witches or healers, said to attack their enemies. It is said to have an unquenchable thirst. Because this belief is taken seriously, it is also dangerous: belief in witchcraft has already harmed real people in South Africa. In 2005 a man there was convicted after mistaking a child for an impundulu.",
+        "today": "The impundulu appears today in books, for example in Marlon James's 'Dark Star' novels. Sources on its tradition include works on southern African folklore.",
+        "think_about_it": "A belief can give people meaning and at the same time endanger them. How can people handle old stories responsibly?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Lightning_bird"],
+    "korrekturen": "Seite »Impundulu« leitet auf »Lightning bird« weiter; vollständig gelesen. Bestätigt: Blitzvogel, Hexenbegleiter, Gestaltwandel. Der Entwurf nennt Xhosa und Zulu; die Seite nennt nur die Zulu. »Mpondo« steht nicht auf der Seite. Blutdurst nur als »unstillbarer Durst« umschrieben. Das Urteil von 2005 steht auf der Seite; die Geschichte wurde knapp und ohne Einzelheiten wiedergegeben. Begegnung von duel auf riddle geändert: lebender Volksglaube Südafrikas, der echten Menschen geschadet hat; Hexenverfolgung nicht spielerisch bekämpfen.",
+    "fsk": 12,
+    "fsk_grund": "Thema Hexenglaube mit realen Folgen, ohne Einzelheiten.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet der Name Impundulu?", "en": "What does the name impundulu mean?" },
+        "antworten": { "de": ["Blitzvogel", "Donnerschlange", "Regengeist"], "en": ["Lightning bird", "Thunder snake", "Rain spirit"] }
+      },
+      {
+        "frage": { "de": "Welches Tier wird bei manchen Gruppen für den Blitzvogel gehalten?", "en": "Which animal is taken for the lightning bird among some groups?" },
+        "antworten": { "de": ["Der Hammerkopf", "Der Strauß", "Der Marabu"], "en": ["The hamerkop", "The ostrich", "The marabou"] }
+      }
+    ],
+    "spur": {
+      "de": "Vor dem Gewitter hängt ein schwarzweißer Schatten über dem Hügel. Die Alten schließen leise die Fensterläden und sagen kein Wort.",
+      "en": "Before the thunderstorm a black-and-white shadow hangs over the hill. The elders quietly close the shutters and say not a word."
+    },
+    "gruss": {
+      "de": "Der Himmel wird dunkel, und ein riesiger schwarzweißer Vogel landet vor dir. Funken knistern in seinen Federn. »Ein Rätsel für dich, Reisende.«",
+      "en": "The sky darkens, and a huge black-and-white bird lands in front of you. Sparks crackle in its feathers. 'A riddle for you, traveller.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Man sieht mich, bevor man mich hört. Ich leuchte hell, aber ich wärme nicht. Was bin ich?",
+        "en": "You see me before you hear me. I shine brightly, but I don't warm. What am I?"
+      },
+      "antworten": { "de": ["Der Blitz", "Der Nebel", "Der Schnee"], "en": ["Lightning", "Fog", "Snow"] },
+      "geloest": {
+        "de": "Der Blitz! Funken springen von seinen Flügeln. »Das war mein Zeichen. Geh sicher, Reisende.«",
+        "en": "Lightning! Sparks leap from its wings. 'That was my sign. Go safely, traveller.'"
+      },
+      "falsch": {
+        "de": "Es donnert in der Ferne. »Nein, nein. Denk daran, was vor dem Donner kommt.«",
+        "en": "Thunder rumbles in the distance. 'No, no. Think of what comes before the thunder.'"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "mothman": {
+    "name": { "de": "Mothman", "en": "Mothman" },
+    "hintergrund": {
+      "de": "Geflügeltes Wesen mit roten Augen aus Point Pleasant in West Virginia, gesichtet 1966 und 1967. Sein Name erinnert an eine Motte.",
+      "en": "Winged being with red eyes from Point Pleasant in West Virginia, sighted in 1966 and 1967. Its name recalls a moth."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Mothman, der »Mottenmann«, ist eine moderne Stadtlegende aus den USA: ein geflügeltes, menschenähnliches Wesen mit roten Augen. Er gilt als Kryptid, als ein Wesen, nach dem manche suchen, ohne dass es Beweise gibt.",
+        "origin_and_history": "Es begann am 15. November 1966 in Point Pleasant, West Virginia. Zwei junge Paare erzählten der Polizei, sie hätten nahe dem früheren TNT-Gelände eine große schwarze Gestalt mit rot leuchtenden Augen gesehen. Linda Scarberry nannte sie »einen Mann mit Flügeln«. Schon am 17. November 1966 schrieb die Presse vom »Moth Man«, wohl nach dem Bösewicht Killer Moth aus der Batman-Fernsehserie.",
+        "stories_and_traits": "Am 15. Dezember 1967 stürzte die Silver Bridge ein, 46 Menschen starben. Der Autor John Keel verband den Einsturz in seinem Buch »The Mothman Prophecies« (1975) mit den Sichtungen; das Buch machte die Legende bekannt. Wissenschaftler erklären die Sichtungen mit Kranichen, Reihern und Streifenkäuzen, deren Augen im Licht rot aufleuchten.",
+        "today": "Seit 2002 feiert Point Pleasant jedes Jahr am dritten Wochenende im September das Mothman-Festival, das nach Angaben der Veranstalter 10.000 bis 12.000 Gäste anzieht. 2003 wurde eine rund vier Meter hohe Metallstatue des Künstlers Bob Roach enthüllt, 2006 öffnete ein Museum. Im Januar 2002 kam der Film »Die Mothman-Prophezeiungen« mit Richard Gere in die Kinos.",
+        "think_about_it": "Ein Unglück macht aus einer Sichtung eine große Legende. Warum suchen Menschen nach Zeichen, die ein Unglück vorhersagen?"
+      },
+      "en": {
+        "summary": "Mothman is a modern urban legend from the USA: a winged, human-like creature with red eyes. It is considered a cryptid, a being some people search for without any proof.",
+        "origin_and_history": "It began on 15 November 1966 in Point Pleasant, West Virginia. Two young couples told police they had seen a large black figure with glowing red eyes near the former TNT area. Linda Scarberry called it 'a man with wings'. As early as 17 November 1966 the press wrote of 'Moth Man', probably after the villain Killer Moth from the Batman TV series.",
+        "stories_and_traits": "On 15 December 1967 the Silver Bridge collapsed, and 46 people died. The author John Keel linked the collapse with the sightings in his book 'The Mothman Prophecies' (1975); the book made the legend famous. Scientists explain the sightings with cranes, herons and barred owls, whose eyes glow red in light.",
+        "today": "Since 2002 Point Pleasant has held the Mothman Festival every year on the third weekend of September, which according to the organisers draws 10,000 to 12,000 visitors. In 2003 a metal statue about four metres tall by the artist Bob Roach was unveiled, and in 2006 a museum opened. In January 2002 the film 'The Mothman Prophecies' with Richard Gere came to cinemas.",
+        "think_about_it": "A disaster turns a sighting into a great legend. Why do people look for signs that foretell a disaster?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Mothman"],
+    "korrekturen": "Seite nur zu etwa 40 % wörtlich gelesen. Bestätigt: Point Pleasant, 1966, Silver Bridge 1967, Kryptid, Erklärungen mit Vögeln. Korrigiert: Der Entwurf nennt 1966–67 und Silver Bridge; die Seite verbindet den Einsturz erst durch Keels Buch von 1975 mit der Legende. Statt »Scheuneneule« nennt die Quelle Streifenkäuze. Die Höhe der Statue ist mit rund 4 m aus »12 Fuß« umgerechnet. Das Unglück nur sachlich genannt.",
+    "fsk": 12,
+    "fsk_grund": "Thema Unglück und unheimliche Sichtungen, ohne Einzelheiten.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "In welchem Ort wurde der Mothman 1966 zum ersten Mal gemeldet?", "en": "In which town was the Mothman first reported in 1966?" },
+        "antworten": { "de": ["Point Pleasant", "Salem", "Roswell"], "en": ["Point Pleasant", "Salem", "Roswell"] }
+      },
+      {
+        "frage": { "de": "Womit erklären Wissenschaftler die Sichtungen?", "en": "What do scientists use to explain the sightings?" },
+        "antworten": { "de": ["Mit Kranichen, Reihern und Streifenkäuzen", "Mit Flugzeugen", "Mit Wetterballons"], "en": ["Cranes, herons and barred owls", "Aeroplanes", "Weather balloons"] }
+      }
+    ],
+    "spur": {
+      "de": "An der Brücke erzählt ein Angler, er habe in der Dämmerung zwei rote Lichter über dem Wasser gesehen. Als er hinsah, waren sie fort.",
+      "en": "At the bridge an angler says he saw two red lights above the water at dusk. When he looked again, they were gone."
+    },
+    "gruss": {
+      "de": "Zwei rote Augen leuchten im Dunkeln, und eine große Gestalt mit Flügeln breitet sich über dir aus. »Ich stelle Fragen, du gibst Antworten«, flüstert sie.",
+      "en": "Two red eyes glow in the dark, and a large winged figure spreads above you. 'I ask the questions, you give the answers,' it whispers."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich liebe das Licht so sehr, dass ich nachts um jede Lampe flattere. Wer bin ich?",
+        "en": "I love the light so much that I flutter around every lamp at night. Who am I?"
+      },
+      "antworten": { "de": ["Eine Motte", "Ein Marienkäfer", "Ein Regenwurm"], "en": ["A moth", "A ladybird", "An earthworm"] },
+      "geloest": {
+        "de": "Eine Motte! Die Augen glimmen kurz. »Du weißt mehr, als du aussiehst. Geh.«",
+        "en": "A moth! The eyes glimmer briefly. 'You know more than you look. Go.'"
+      },
+      "falsch": {
+        "de": "Die roten Augen starren. »Falsch. Denk an meinen Namen.«",
+        "en": "The red eyes stare. 'Wrong. Think of my name.'"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "airavata": {
+    "name": { "de": "Airavata", "en": "Airavata" },
+    "hintergrund": {
+      "de": "Weißer Götterelefant, das Reittier des Gottes Indra. Er entstand beim Quirlen des Milchozeans und steht für Wolken und Regen.",
+      "en": "White divine elephant, the mount of the god Indra. He arose when the ocean of milk was churned and stands for clouds and rain."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Airavata ist ein göttlicher Elefant in den hinduistischen Texten, der »König der Elefanten« und das wichtigste Reittier des Gottes Indra. Im Jainismus ist er ein weißer Elefant, auf dem Indra zur Geburt eines Tirthankara reitet.",
+        "origin_and_history": "Der Name bedeutet »der zu Iravati Gehörende«. Weitere Namen sind Abhra-matanga, »Elefant der Wolken«, Naga-malla, »der kämpfende Elefant«, und Arkasodara, »Bruder der Sonne«. Nach den heiligen Texten hat er drei Köpfe, sechs Stoßzähne und drei Rüssel; einige Puranas sagen zehn Stoßzähne und fünf Rüssel für die zehn Himmelsrichtungen.",
+        "stories_and_traits": "Beim Quirlen des Milchozeans (Samudra Manthana) tauchte Airavata erneut aus dem Meer auf, zusammen mit seiner Gefährtin Abhramu, deren Name »die, die die Wolken bindet« bedeutet. Er ist mit Wolken und Regen verbunden. Indra reitet auf ihm, als er den Drachen Vritra besiegt.",
+        "today": "In Thailand heißt er Erawan und hat drei oder sogar 33 Köpfe. Er ist ein Zeichen für Bangkok, und am Wat Arun in Bangkok sieht man Indra auf dem dreiköpfigen Elefanten. Auch in Computerspielen und als Name eines Busdienstes in Karnataka lebt der Name weiter.",
+        "think_about_it": "Ein Elefant bringt in dieser Geschichte den Regen. Warum verbinden Menschen große Tiere mit den Kräften der Natur?"
+      },
+      "en": {
+        "summary": "Airavata is a divine elephant in the Hindu texts, the 'king of elephants' and the main mount of the god Indra. In Jainism he is a white elephant on which Indra rides to celebrate the birth of a Tirthankara.",
+        "origin_and_history": "The name means 'belonging to Iravati'. Other names are Abhra-matanga, 'elephant of the clouds', Naga-malla, 'the fighting elephant', and Arkasodara, 'brother of the sun'. According to the sacred texts he has three heads, six tusks and three trunks; some Puranas say ten tusks and five trunks for the ten directions.",
+        "stories_and_traits": "When the ocean of milk was churned (Samudra Manthana), Airavata rose again from the sea, together with his consort Abhramu, whose name means 'the one who binds the clouds'. He is linked with clouds and rain. Indra rides him when he defeats the dragon Vritra.",
+        "today": "In Thailand he is called Erawan and has three or even 33 heads. He is a sign of Bangkok, and at Wat Arun in Bangkok you can see Indra on the three-headed elephant. The name also lives on in computer games and as the name of a bus service in Karnataka.",
+        "think_about_it": "In this story an elephant brings the rain. Why do people link large animals with the forces of nature?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Airavata"],
+    "korrekturen": "Seite vollständig gelesen. Bestätigt: weißer Elefant, Indras Reittier, Milchozean, Wolken und Regen, Erawan in Thailand. Ergänzt: Namen und Zahl der Köpfe und Stoßzähne. Der Erawan-Schrein und -Nationalpark stehen nicht im Text; weggelassen. Begegnung talk beibehalten: heiliges Wesen der Hindu-Tradition; es spricht eine Tempelführerin in Bangkok.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Wessen Reittier ist Airavata?", "en": "Whose mount is Airavata?" },
+        "antworten": { "de": ["Indras", "Vishnus", "Shivas"], "en": ["Indra's", "Vishnu's", "Shiva's"] }
+      },
+      {
+        "frage": { "de": "Was bedeutet der Name Abhra-matanga?", "en": "What does the name Abhra-matanga mean?" },
+        "antworten": { "de": ["Elefant der Wolken", "König der Wälder", "Bruder der Sonne"], "en": ["Elephant of the clouds", "King of the forests", "Brother of the sun"] }
+      }
+    ],
+    "spur": {
+      "de": "Über dem Tempel türmen sich weiße Wolken in Form eines Elefanten, und kurz darauf regnet es zum ersten Mal seit Wochen.",
+      "en": "Above the temple white clouds pile up in the shape of an elephant, and shortly afterwards it rains for the first time in weeks."
+    },
+    "gruss": {
+      "de": "Vor dem Wat Arun steht eine Führerin neben einem großen steinernen Elefanten mit drei Köpfen. »Die Wolken kennen ihn«, sagt sie freundlich. »Möchtest du mehr erfahren?«",
+      "en": "In front of Wat Arun a guide stands beside a large stone elephant with three heads. 'The clouds know him,' she says kindly. 'Would you like to learn more?'"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Ich führe Besucher durch den Tempel. Airavata ist der weiße Elefant des Gottes Indra, entstanden, als der Ozean aus Milch gequirlt wurde.",
+          "en": "I guide visitors through the temple. Airavata is the white elephant of the god Indra, who arose when the ocean of milk was churned."
+        },
+        {
+          "de": "Bei uns in Thailand heißt er Erawan. Er hat drei Köpfe oder manchmal sogar 33 und ist ein Zeichen für Bangkok.",
+          "en": "With us in Thailand he is called Erawan. He has three heads, or sometimes even 33, and is a sign of Bangkok."
+        },
+        {
+          "de": "Elefanten und Wolken gehören zusammen, sagt man, denn beide bringen den Regen, den wir zum Leben brauchen.",
+          "en": "Elephants and clouds belong together, it is said, for both bring the rain we need to live."
+        }
+      ],
+      "dank": {
+        "de": "Danke fürs Zuhören. Möge dir der Regen zur rechten Zeit kommen.",
+        "en": "Thank you for listening. May the rain come to you at the right time."
+      }
+    }
+  },
+  "angel": {
+    "name": { "de": "Engel", "en": "Angel" },
+    "hintergrund": {
+      "de": "Geistige Boten Gottes in Judentum, Christentum und Islam. Das Wort bedeutet »Bote«; Flügel und Heiligenschein kommen aus der Kunst.",
+      "en": "Spiritual messengers and servants of God in Judaism, Christianity and Islam. The word means 'messenger'; wings and halo come from art."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Engel ist ein geistiges oder übernatürliches Wesen, oft menschenähnlich mit Vogelflügeln dargestellt. Meist ist er ein Bote oder Vermittler zwischen Gott und den Menschen.",
+        "origin_and_history": "Das Wort kommt vom griechischen »angelos«, »Bote«, und vom hebräischen »mal'ach«, ebenfalls »Bote«. Die Septuaginta, die griechische Übersetzung der hebräischen Bibel, benutzte »angelos« dafür. Im Judentum sind die Engel Gott untergeordnet. Manche Forscher meinen, die Vorstellung von guten Boten Gottes sei von der persischen Religion des Zoroastrismus beeinflusst worden.",
+        "stories_and_traits": "Im Christentum kennt man die Erzengel Gabriel, Michael, Raphael und Uriel. Eine bekannte Einteilung ordnet die Engel in neun Gruppen, von den Seraphim bis zu den Engeln. Im Islam heißt der Engel »malak«, auch dies bedeutet »Bote«. Nach einer Überlieferung sind Engel aus Licht geschaffen; Gabriel und Michael werden im Koran genannt. Muslime sehen in Gabriel den Boten der Offenbarung.",
+        "today": "In der Kunst erkennt man Engel an Flügeln, Heiligenschein und Licht. Die frühesten bekannten geflügelten Engel zeigt der »Prinzensarkophag« aus der Zeit von Kaiser Theodosius I. Die Bibel erwähnt keine Flügel an Engeln. Viele Menschen glauben an Schutzengel, die sie begleiten.",
+        "think_about_it": "Das Wort »Engel« heißt einfach »Bote«. Wen würdest du in deinem Leben einen Boten für etwas Gutes nennen?"
+      },
+      "en": {
+        "summary": "An angel is a spiritual or supernatural being, often shown human-like with bird wings. Usually it is a messenger or intermediary between God and humans.",
+        "origin_and_history": "The word comes from Greek 'angelos', 'messenger', and from Hebrew 'mal'akh', also 'messenger'. The Septuagint, the Greek translation of the Hebrew Bible, used 'angelos' for it. In Judaism angels are subordinate to God. Some scholars think the idea of good messengers of God was influenced by the Persian religion of Zoroastrianism.",
+        "stories_and_traits": "In Christianity the archangels Gabriel, Michael, Raphael and Uriel are known. A well-known scheme sorts the angels into nine groups, from seraphim to angels. In Islam the angel is called 'malak', which also means 'messenger'. According to one tradition angels were created from light; Gabriel and Michael are named in the Quran. Muslims see Gabriel as the messenger of revelation.",
+        "today": "In art angels are recognised by wings, halo and light. The earliest known winged angels appear on the 'Prince's Sarcophagus' from the time of Emperor Theodosius I. The Bible mentions no wings on angels. Many people believe in guardian angels who accompany them.",
+        "think_about_it": "The word 'angel' simply means 'messenger'. Whom in your life would you call a messenger of something good?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Angel"],
+    "korrekturen": "Die Seite ist sehr lang; sie wurde in mehreren Abschnitten gelesen, einige Teile nur teilweise. Bestätigt: Boten, Hebräisch und Griechisch, Flügel aus der Kunst, Zoroastrismus. Der Entwurf nennt »nur Flügel und Heiligenschein aus der Kunst«; die Seite sagt außerdem, die Bibel erwähne keine Flügel. Pseudo-Dionysius und die Zahl der Chöre nicht bestätigt; nur die neungliedrige Einteilung der Seite genannt. Mit Rücksicht auf drei Religionen nur beschreibend. Begegnung talk beibehalten: heilige Wesen lebender Religionen; es spricht ein Museumsführer.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet das griechische Wort »angelos«?", "en": "What does the Greek word 'angelos' mean?" },
+        "antworten": { "de": ["Bote", "Wächter", "Licht"], "en": ["Messenger", "Guardian", "Light"] }
+      },
+      {
+        "frage": { "de": "In wie viele Gruppen ordnet die bekannte christliche Einteilung die Engel?", "en": "Into how many groups does the well-known Christian scheme sort the angels?" },
+        "antworten": { "de": ["Neun", "Drei", "Zwölf"], "en": ["Nine", "Three", "Twelve"] }
+      }
+    ],
+    "spur": {
+      "de": "In der Kirche und im Museum, in Moscheen und Synagogen erzählt man von Boten des Guten. Eine Besucherin sagt, sie habe sich neulich von einem Fremden helfen lassen und gedacht: ein Engel.",
+      "en": "In churches and museums, in mosques and synagogues, people tell of messengers of good. A visitor says she recently let a stranger help her and thought: an angel."
+    },
+    "gruss": {
+      "de": "In einem stillen Museumssaal steht ein Führer vor einem Gemälde mit Engeln aus verschiedenen Zeiten. »Wusstest du, dass das Wort ursprünglich nur ›Bote‹ heißt? Komm, ich erzähle dir mehr.«",
+      "en": "In a quiet museum hall a guide stands in front of a painting with angels from different times. 'Did you know the word originally just means \"messenger\"? Come, I'll tell you more.'"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Ich führe durch ein Museum für Religionskunst. Das Wort Engel kommt vom griechischen »angelos« und vom hebräischen »mal'ach«, beides heißt Bote.",
+          "en": "I guide through a museum of religious art. The word angel comes from Greek 'angelos' and Hebrew 'mal'akh', both meaning messenger."
+        },
+        {
+          "de": "Im Judentum, im Christentum und im Islam gibt es Engel als Boten Gottes. Gabriel und Michael tauchen in mehreren Religionen auf.",
+          "en": "In Judaism, Christianity and Islam there are angels as messengers of God. Gabriel and Michael appear in several religions."
+        },
+        {
+          "de": "Die Flügel und der Heiligenschein kommen aus der Kunst. Wir sollten Engel respektvoll betrachten, denn für viele Menschen sind sie Teil ihres Glaubens.",
+          "en": "Wings and halo come from art. We should regard angels respectfully, for to many people they are part of their faith."
+        }
+      ],
+      "dank": {
+        "de": "Danke fürs Zuhören. Mögest du heute ein guter Bote für jemanden sein.",
+        "en": "Thank you for listening. May you be a good messenger for someone today."
+      }
+    }
+  },
+  "moon-rabbit": {
+    "name": { "de": "Mondhase", "en": "Moon Rabbit" },
+    "hintergrund": {
+      "de": "Hase im Mond, den Menschen in Ostasien in den dunklen Flecken sehen. Er stampft den Trank der Unsterblichkeit oder Reiskuchen.",
+      "en": "Rabbit in the moon that people in East Asia see in its dark patches. It pounds the elixir of life or rice cakes."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Mondhase ist ein mythischer Hase oder ein Kaninchen, das Menschen in den dunklen Flecken des Mondes sehen. Es kommt in der Folklore Ostasiens und Amerikas vor.",
+        "origin_and_history": "In China heißt er Yùtù, »Jadehase«, und ist ein Begleiter der Mondgöttin Chang'e. Er stampft ständig den Trank der Unsterblichkeit. Das alte Buch Chuci sagt, ein Hase auf dem Mond zerstampfe Kräuter für die Unsterblichen. In Japan und Korea stampft er stattdessen Zutaten für Reiskuchen (Mochi und Tteok).",
+        "stories_and_traits": "Im buddhistischen Jataka Nr. 316 sind ein Affe, ein Otter, ein Schakal und ein Hase Freunde, die am Vollmondtag Gutes tun. Der Hase hat keine Nahrung zum Teilen und bietet sich selbst an. Der Gott Śakra zeichnet sein Bild auf den Mond. Bei den Azteken erzählt man, Quetzalcoatl habe das Bild eines Hasen auf den Mond gesetzt, und bei den Cree gelangte ein Hase mit einem Kranich zum Mond.",
+        "today": "Die Geschichte gab Anlass zu Festen wie dem chinesischen Mittherbstfest, dem vietnamesischen Tết Trung Thu, dem japanischen Tsukimi und dem koreanischen Chuseok. Der erste chinesische Mondrover wurde Yutu genannt; er landete am 14. Dezember 2013 auf dem Mond und erhielt den Namen nach einer Umfrage im Internet.",
+        "think_about_it": "Menschen auf der ganzen Welt sahen im Mond ein Tier. Was siehst du, wenn du in den Mond schaust?"
+      },
+      "en": {
+        "summary": "The moon rabbit is a mythical hare or rabbit that people see in the dark patches of the moon. It appears in the folklore of East Asia and the Americas.",
+        "origin_and_history": "In China it is called Yùtù, 'jade rabbit', and is a companion of the moon goddess Chang'e. It constantly pounds the elixir of life. The old book Chuci says a hare on the moon pounds herbs for the immortals. In Japan and Korea it pounds ingredients for rice cakes (mochi and tteok) instead.",
+        "stories_and_traits": "In Buddhist Jataka no. 316 a monkey, an otter, a jackal and a hare are friends who do good deeds on the full-moon day. The hare has no food to share and offers itself. The god Śakra draws its likeness on the moon. Among the Aztecs it is told that Quetzalcoatl set the image of a rabbit on the moon, and among the Cree a rabbit reached the moon with a crane.",
+        "today": "The story gave rise to festivals such as the Chinese Mid-Autumn Festival, the Vietnamese Tết Trung Thu, the Japanese Tsukimi and the Korean Chuseok. The first Chinese lunar rover was named Yutu; it landed on the moon on 14 December 2013 and got its name after an online poll.",
+        "think_about_it": "People all over the world saw an animal in the moon. What do you see when you look at the moon?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Moon_rabbit"],
+    "korrekturen": "Seite nur zu etwa 50 % wörtlich gelesen. Bestätigt: Yùtù, Elixier, Reiskuchen in Japan und Korea, Jataka-Hase. Ergänzt: Cree und Azteken, Feste, Mondrover. Der Eintrag nennt in der Quelle den Namen »Chang'e-3« nicht; die Seite sagt nur, der Rover Yutu sei am 14. Dezember 2013 gelandet. Das Opfer des Hasen im Jataka nur als »bietet sich selbst an« wiedergegeben.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Was stampft der Mondhase in der chinesischen Sage?", "en": "What does the moon rabbit pound in the Chinese legend?" },
+        "antworten": { "de": ["Den Trank der Unsterblichkeit", "Reis für die Götter", "Gold für den Kaiser"], "en": ["The elixir of life", "Rice for the gods", "Gold for the emperor"] }
+      },
+      {
+        "frage": { "de": "Wonach ist der erste chinesische Mondrover benannt?", "en": "After what is the first Chinese lunar rover named?" },
+        "antworten": { "de": ["Nach dem Jadehasen", "Nach dem Mondgott", "Nach dem Himmelsdrachen"], "en": ["The jade rabbit", "The moon god", "The sky dragon"] }
+      }
+    ],
+    "spur": {
+      "de": "Beim Mondfest stehen Kinder im Hof und zeigen zum Himmel: Dort oben stampft ein Hase! Auf dem Tisch liegen frische Kuchen.",
+      "en": "At the moon festival children stand in the yard pointing at the sky: up there a rabbit is pounding! Fresh cakes lie on the table."
+    },
+    "gruss": {
+      "de": "Im Mondlicht sitzt ein weißer Hase mit einem Stößel in der Pfote. Er sieht dich an und stampft weiter, ganz im Takt. »Hast du einen Moment?«",
+      "en": "In the moonlight sits a white rabbit with a pestle in its paw. It looks at you and pounds on, perfectly in rhythm. 'Do you have a moment?'"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "kraeuter",
+      "bitte": {
+        "de": "Ich habe fast alle Kräuter für meinen Trank aufgebraucht. Hast du ein paar Kräuter für mich?",
+        "en": "I have almost used up all the herbs for my potion. Do you have a few herbs for me?"
+      },
+      "dank": {
+        "de": "Danke dir! Ein Schluck davon, und du bleibst heute von Müdigkeit verschont.",
+        "en": "Thank you! One sip of it, and you will be spared from tiredness today."
+      }
+    },
+    "gespraech": null
+  },
+  "sylph": {
+    "name": { "de": "Sylphe", "en": "Sylph" },
+    "hintergrund": {
+      "de": "Luftgeist, den der Gelehrte Paracelsus im 16. Jahrhundert erfand. Er gehört zu den vier Elementarwesen von Luft, Erde, Feuer und Wasser.",
+      "en": "Air spirit coined by the scholar Paracelsus in the 16th century. It is one of four elemental beings of air, earth, fire and water."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Eine Sylphe ist ein Luftgeist aus der Lehre des Paracelsus. Sie ist eine Erfindung eines Gelehrten und kein altes Volkswesen.",
+        "origin_and_history": "Der Schweizer Arzt und Alchemist Theophrastus von Hohenheim, genannt Paracelsus, prägte das Wort im 16. Jahrhundert. In seiner Lehre gehört die Sylphe zu vier Elementarwesen: Gnome gehören zur Erde, Salamander zum Feuer, Undinen zum Wasser und Sylphen zur Luft. Darüber schrieb er im »Liber de Nymphis«. Der Name kommt vielleicht von lateinisch »sylvestris« (»des Waldes«) und »nympha«.",
+        "stories_and_traits": "Im Gedicht »The Rape of the Lock« von Alexander Pope (letzte Fassung 1717) beschützen Sylphen die Schönheit der jungen Belinda. Ihr Anführer heißt Ariel, wie der Luftgeist in Shakespeares »Sturm«. Im Roman »Comte de Gabalis« (1670) taucht das Wort »Sylphide« auf.",
+        "today": "1832 wurde in Paris das Ballett »La Sylphide« uraufgeführt, in dem eine Sylphe verliebt in einen Menschen ist. Sylphen kommen auch in Büchern wie Brandon Sandersons »Stormlight Archive« vor und in der Firma Silph Co. im Videospiel »Pokémon«.",
+        "think_about_it": "Paracelsus ordnete die Natur in vier Elemente. Welche Ordnungen benutzen wir heute, um die Welt zu verstehen?"
+      },
+      "en": {
+        "summary": "A sylph is an air spirit from the teaching of Paracelsus. It is the invention of a scholar and not an old folk creature.",
+        "origin_and_history": "The Swiss physician and alchemist Theophrastus von Hohenheim, called Paracelsus, coined the word in the 16th century. In his teaching the sylph is one of four elemental beings: gnomes belong to earth, salamanders to fire, undines to water and sylphs to air. He wrote about them in the 'Liber de Nymphis'. The name perhaps comes from Latin 'sylvestris' ('of the forest') and 'nympha'.",
+        "stories_and_traits": "In the poem 'The Rape of the Lock' by Alexander Pope (final edition 1717) sylphs guard the beauty of young Belinda. Their leader is called Ariel, like the air spirit in Shakespeare's 'Tempest'. In the novel 'Comte de Gabalis' (1670) the word 'sylphid' appears.",
+        "today": "In 1832 the ballet 'La Sylphide' premiered in Paris, in which a sylph falls in love with a human. Sylphs also appear in books such as Brandon Sanderson's 'Stormlight Archive' and in the company Silph Co. in the video game 'Pokémon'.",
+        "think_about_it": "Paracelsus sorted nature into four elements. Which orderings do we use today to understand the world?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Sylph"],
+    "korrekturen": "Seite nur zu etwa 65 % wörtlich gelesen. Bestätigt: Luftgeist des Paracelsus, vier Elemente, literarisches Wesen. Der Entwurf sagt »unsichtbar«; das steht auf der Seite nicht. Korrigiert: Pope-Jahre 1712/1714 nicht auf der Seite, nur die letzte Fassung 1717. Der Abschnitt der Seite zur Größe und Kraft der Sylphen wurde weggelassen. Als literarisches Wesen, nicht als Volkswesen, beschrieben.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Wer prägte das Wort »Sylphe«?", "en": "Who coined the word 'sylph'?" },
+        "antworten": { "de": ["Paracelsus", "Shakespeare", "Goethe"], "en": ["Paracelsus", "Shakespeare", "Goethe"] }
+      },
+      {
+        "frage": { "de": "Zu welchem Element gehören nach Paracelsus die Salamander?", "en": "Which element do salamanders belong to, according to Paracelsus?" },
+        "antworten": { "de": ["Zum Feuer", "Zur Luft", "Zum Wasser"], "en": ["Fire", "Air", "Water"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Wetterfahne dreht sich ohne Wind, und in der Luft hängt ein leises Klingeln, das niemand erklären kann.",
+      "en": "A weathervane turns without any wind, and in the air hangs a soft chiming that no one can explain."
+    },
+    "gruss": {
+      "de": "Ein durchscheinendes Wesen schwebt vor dir, kaum mehr als ein Flimmern in der Luft. »Ich bin leichter als der Wind. Aber manchmal brauche ich etwas Gewicht.«",
+      "en": "A translucent being hovers in front of you, little more than a shimmer in the air. 'I am lighter than the wind. But sometimes I need a little weight.'"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "glocke",
+      "bitte": {
+        "de": "Ich wohne in der Luft und höre nur noch Stille. Hast du eine Glocke, damit der Wind mir etwas vorspielen kann?",
+        "en": "I live in the air and hear nothing but silence. Do you have a bell so the wind can play something for me?"
+      },
+      "dank": {
+        "de": "Wie sie klingt! Ich werde sie in den Wind hängen. Danke dir. Möge die Luft dich tragen, wohin du willst.",
+        "en": "How it rings! I'll hang it in the wind. Thank you. May the air carry you wherever you wish."
+      }
+    },
+    "gespraech": null
+  }
+}

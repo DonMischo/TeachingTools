@@ -1,0 +1,852 @@
+{
+  "pegasus": {
+    "name": { "de": "Pegasus", "en": "Pegasus" },
+    "hintergrund": {
+      "de": "Geflügeltes Pferd der griechischen Sage. Es soll die Quelle Hippokrene geschaffen haben und trug Bellerophon in den Kampf gegen die Chimäre.",
+      "en": "Winged horse of Greek myth. It is said to have created the spring Hippocrene and carried Bellerophon into battle against the Chimera."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Pegasus ist ein geflügeltes Pferd aus der griechischen Mythologie, meist ein weißer Hengst. Als Gott der Pferde zeugte ihn Poseidon, Medusa brachte ihn zur Welt.",
+        "origin_and_history": "Der Dichter Hesiod erzählt, dass Pegasus und sein Bruder Chrysaor aus dem Blut der Medusa entstanden, als der Held Perseus sie besiegte. Hesiod nennt ihn auch den Träger von Blitz und Donner des Zeus. Der Name wird in der Antike mit dem griechischen Wort pēgē verbunden, das »Quelle« bedeutet.",
+        "stories_and_traits": "Pegasus gilt als Schöpfer der Quelle Hippokrene, der »Pferdequelle«, auf dem Berg Helikon. Der Held Bellerophon fing ihn mit Hilfe der Göttin Athene und ritt auf ihm, um die Chimäre zu besiegen. Nach der bekanntesten Fassung schenkte Athene Bellerophon im Traum einen goldenen Zaum. Für seine Dienste machte Zeus Pegasus später zu einem Sternbild.",
+        "today": "Pegasus ist auf antiken Gefäßen und Mosaiken zu sehen, etwa auf einer Schale aus der Zeit um 575 bis 550 vor Christus. Er ist bis heute ein beliebtes Zeichen: Ein britisches Luftlandeabzeichen von 1941, eine Fluggesellschaft und die Toskana tragen ihn im Wappen oder Logo.",
+        "think_about_it": "Pegasus entsteht aus einer dunklen Geschichte und wird doch zum Zeichen für Dichtung und Freiheit. Warum können aus schlimmen Anfängen schöne Dinge werden?"
+      },
+      "en": {
+        "summary": "Pegasus is a winged horse from Greek mythology, usually a white stallion. The sea god Poseidon sired him, and Medusa gave birth to him.",
+        "origin_and_history": "The poet Hesiod tells that Pegasus and his brother Chrysaor were born from the blood of Medusa when the hero Perseus defeated her. Hesiod also names him as the bearer of Zeus's thunder and lightning. In antiquity the name was linked to the Greek word pēgē, which means 'spring'.",
+        "stories_and_traits": "Pegasus is said to have created the spring Hippocrene, the 'horse spring', on Mount Helicon. The hero Bellerophon caught him with help from the goddess Athena and rode him to defeat the Chimera. In the best-known version Athena gave Bellerophon a golden bridle in a dream. For his service Pegasus was later made a constellation.",
+        "today": "Pegasus can be seen on ancient vessels and mosaics, for example on a cup from around 575 to 550 BC. He is still a popular sign today: a British airborne emblem of 1941, an airline and Tuscany carry him in their emblems or logos.",
+        "think_about_it": "Pegasus is born from a dark story and still becomes a sign of poetry and freedom. Why can beautiful things grow from bad beginnings?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Pegasus"],
+    "korrekturen": "Die Seite war zu lang und wurde nur zu etwa einem Viertel wörtlich gelesen; das Ende fehlt. Bestätigt: Medusas Blut, Bellerophon und die Chimäre, Hippokrene (die Seite nennt Pegasus dessen Schöpfer), Sternbild. Ergänzt: Poseidon als Vater, Hesiod, goldener Zaum im Traum, Quellen-Wortspiel. Hufschlag auf den Berg steht nicht wörtlich da; weggelassen. Das Köpfen der Medusa nur als »besiegte« umschrieben.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Wer schenkte Bellerophon im Traum den goldenen Zaum?", "en": "Who gave Bellerophon the golden bridle in a dream?" },
+        "antworten": { "de": ["Athene", "Hera", "Artemis"], "en": ["Athena", "Hera", "Artemis"] }
+      },
+      {
+        "frage": { "de": "Was bedeutet der Name der Quelle Hippokrene?", "en": "What does the name of the spring Hippocrene mean?" },
+        "antworten": { "de": ["Pferdequelle", "Dichterbrunnen", "Quelle der Götter"], "en": ["Horse spring", "Poets' well", "Spring of the gods"] }
+      }
+    ],
+    "spur": {
+      "de": "Hoch oben auf dem Berg sprudelt eine Quelle, wo gestern noch nichts war. Ein Hirte schwört, er habe Hufschlag in den Wolken gehört.",
+      "en": "High on the mountain a spring bubbles where yesterday there was nothing. A shepherd swears he heard hoofbeats in the clouds."
+    },
+    "gruss": {
+      "de": "Mit einem Rauschen landet ein weißes Pferd mit mächtigen Flügeln vor dir. Es scharrt, als wolle es gleich wieder in den Himmel springen.",
+      "en": "With a rush of air a white horse with mighty wings lands in front of you. It paws the ground as if about to leap back into the sky."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "sleipnir": {
+    "name": { "de": "Sleipnir", "en": "Sleipnir" },
+    "hintergrund": {
+      "de": "Odins graues Pferd mit acht Beinen, schneller als jedes andere. Es trug Götter und Boten sogar bis ins Reich der Toten.",
+      "en": "Odin's grey horse with eight legs, faster than any other. It carried gods and messengers even into the realm of the dead."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Sleipnir ist das achtbeinige Pferd des Gottes Odin in der nordischen Mythologie. Es gilt als das beste aller Pferde.",
+        "origin_and_history": "Sleipnirs Eltern sind der Hengst Svaðilfari und der Gott Loki. Das erzählen die Lieder-Edda und die Prosa-Edda aus dem 13. Jahrhundert. Der Name bedeutet etwa »der Gleitende«. Schon im 8. Jahrhundert zeigen die Bildsteine von Tjängvide und Ardre auf der schwedischen Insel Gotland ein achtbeiniges Pferd.",
+        "stories_and_traits": "In der Prosa-Edda wird Sleipnir als grau beschrieben und hat, wie dort steht, acht Beine. Besonders bekannt ist der Ritt des Boten Hermóðr: Er reitet Sleipnir neun Nächte lang nach Hel, um die Rückkehr des toten Gottes Baldr zu erbitten. Am Tor von Hel springt Sleipnir mit einem gewaltigen Satz hinüber.",
+        "today": "In Island erzählt man, die hufeisenförmige Schlucht Ásbyrgi sei von Sleipnirs Huf entstanden. Der Name wird für Schiffe, Kunstwerke, Bücher und Programme benutzt.",
+        "think_about_it": "Ein Pferd mit acht Beinen ist schneller als alle anderen. Welche Eigenschaft würdest du einem Fabeltier geben, um es besonders zu machen?"
+      },
+      "en": {
+        "summary": "Sleipnir is the eight-legged horse of the god Odin in Norse mythology. He is considered the best of all horses.",
+        "origin_and_history": "Sleipnir's parents are the stallion Svaðilfari and the god Loki. The Poetic Edda and the Prose Edda from the 13th century tell this. The name means roughly 'the slipper'. As early as the 8th century the picture stones of Tjängvide and Ardre on the Swedish island of Gotland show an eight-legged horse.",
+        "stories_and_traits": "The Prose Edda describes Sleipnir as grey and says he has eight legs. Best known is the ride of the messenger Hermóðr: he rides Sleipnir for nine nights to Hel to ask for the return of the dead god Baldr. At the gate of Hel Sleipnir clears it with one mighty leap.",
+        "today": "In Iceland people say the horseshoe-shaped canyon Ásbyrgi was made by Sleipnir's hoof. The name is used for ships, works of art, books and programs.",
+        "think_about_it": "A horse with eight legs is faster than all others. Which trait would you give a mythical creature to make it special?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Sleipnir"],
+    "korrekturen": "Seite nur zu etwa 45 % wörtlich gelesen. Bestätigt: Odins Pferd, acht Beine, Loki als Elternteil, Ritt nach Hel. Präzisiert: Der Ritt nach Hel ist die Fahrt des Boten Hermóðr, nicht Odins. Die Erklärung der acht Beine (Sargträger) stand im Entwurf, ist in der gelesenen Seite nicht belegt und wurde weggelassen. Svaðilfari und Lokis Rolle in der Sage nur knapp genannt. Kiplings Erzählung von 1888 nur in der Zusammenfassung; weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Wie viele Beine hat Sleipnir?", "en": "How many legs does Sleipnir have?" },
+        "antworten": { "de": ["Acht", "Sechs", "Zwölf"], "en": ["Eight", "Six", "Twelve"] }
+      },
+      {
+        "frage": { "de": "Wer reitet auf Sleipnir nach Hel, um Baldrs Rückkehr zu erbitten?", "en": "Who rides Sleipnir to Hel to ask for Baldr's return?" },
+        "antworten": { "de": ["Hermóðr", "Thor", "Týr"], "en": ["Hermóðr", "Thor", "Týr"] }
+      }
+    ],
+    "spur": {
+      "de": "Im Schnee verläuft eine Hufspur, bei der immer vier Abdrücke nebeneinander liegen, als wäre ein Pferd mit doppelt so vielen Beinen vorbeigeprescht.",
+      "en": "A track of hoofprints runs through the snow with four prints side by side, as if a horse with twice as many legs had galloped past."
+    },
+    "gruss": {
+      "de": "Ein graues Pferd mit acht Beinen schnaubt vor dir. Nebel steigt von seinem Fell auf. Es sieht dich an, als wüsste es schon, wohin du willst.",
+      "en": "A grey horse with eight legs snorts in front of you. Mist rises from its coat. It looks at you as if it already knew where you are going."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "valkyrie": {
+    "name": { "de": "Walküren", "en": "Valkyries" },
+    "hintergrund": {
+      "de": "Frauengestalten der nordischen Sagen, die Gefallene nach Walhall führen und dort bedienen. Ihr Name heißt »Wählerin der Gefallenen«.",
+      "en": "Female figures of Norse legend who guide the fallen to Odin's hall Valhalla and serve them there. Their name means 'chooser of the slain'."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Walküren sind weibliche Gestalten der nordischen Mythologie. Sie führen die Gefallenen in Odins Halle Walhall, wo diese zu den »Einherjern« werden, und bringen ihnen dort Met.",
+        "origin_and_history": "Der Name kommt von altnordisch valr, »die Gefallenen«, und kjósa, »wählen«, bedeutet also »Wählerin der Gefallenen«. Erzählt wird von ihnen in der Lieder-Edda, der Prosa-Edda, der Heimskringla und in der Njáls saga, alle aus dem 13. Jahrhundert. Im Altenglischen gibt es ein verwandtes Wort, wælcyrge.",
+        "stories_and_traits": "Einige Walküren tragen Namen wie Skuld, Skögul, Gunnr oder Hildr; ein Lied nennt elf weitere, darunter Þrúðr und Hlökk. Manchmal werden sie mit Schwänen verbunden: In einer Erzählung findet man ein Schwanengewand bei ihnen, und es heißt, sie seien Walküren.",
+        "today": "Archäologen fanden eine kleine silbervergoldete Figur, die »Walküre von Hårby«, sowie Bildsteine, auf denen eine Frau einem Mann ein Horn reicht. Walküren erscheinen heute in Kunst, Musik, Comics, Videospielen und Gedichten.",
+        "think_about_it": "Die Walküren entscheiden, wer nach Walhall kommt. Wie war es für Menschen früher, das Schicksal als etwas Bestimmtes zu sehen, das jemand »wählt«?"
+      },
+      "en": {
+        "summary": "The valkyries are female figures of Norse mythology. They guide the fallen to Odin's hall Valhalla, where they become the 'einherjar', and bring them mead there.",
+        "origin_and_history": "The name comes from Old Norse valr, 'the slain', and kjósa, 'to choose', so it means 'chooser of the slain'. They are told of in the Poetic Edda, the Prose Edda, the Heimskringla and Njáls saga, all from the 13th century. Old English has a related word, wælcyrge.",
+        "stories_and_traits": "Some valkyries bear names such as Skuld, Skögul, Gunnr or Hildr; one poem names eleven more, including Þrúðr and Hlökk. Sometimes they are linked with swans: in one tale a swan garment is found near them and it is said they were valkyries.",
+        "today": "Archaeologists found a small silver-gilt figure, the 'Valkyrie from Hårby', as well as picture stones on which a woman hands a man a horn. Valkyries appear today in art, music, comics, video games and poetry.",
+        "think_about_it": "The valkyries decide who goes to Valhalla. How was it for people long ago to see fate as something specific that someone 'chooses'?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Valkyrie"],
+    "korrekturen": "Seite nur zu etwa 25 % wörtlich gelesen. Bestätigt: Walhall, Name als »Wählerin der Gefallenen«, Schwanenbezug, Quellen. Wagner und die Oper »Die Walküre« stehen nur in der nicht geprüften Zusammenfassung und fehlen deshalb; Marvel und Filme ebenso. Die Frage, ob frühe Quellen sie »grimmig und zart« zeigen, ist auf der Seite nicht geprüft; weggelassen. Das Kampfgeschehen nur als »Gefallene« genannt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet das Wort »Walküre«?", "en": "What does the word 'valkyrie' mean?" },
+        "antworten": { "de": ["Wählerin der Gefallenen", "Hüterin des Goldes", "Reiterin der Wolken"], "en": ["Chooser of the slain", "Keeper of gold", "Rider of the clouds"] }
+      },
+      {
+        "frage": { "de": "Wohin führen die Walküren die Gefallenen?", "en": "Where do the valkyries lead the fallen?" },
+        "antworten": { "de": ["Nach Walhall, in Odins Halle", "Nach Midgard", "Zum Regenbogen"], "en": ["To Valhalla, Odin's hall", "To Midgard", "To the rainbow"] }
+      }
+    ],
+    "spur": {
+      "de": "Über dem Schlachtfeld früherer Zeiten kreist ein Schwarm Schwäne. Alte Leute sagen, dort schauen manchmal noch Frauen in glänzender Rüstung hinunter.",
+      "en": "A flock of swans circles over a battlefield of long ago. Old people say that women in shining armour sometimes still look down from there."
+    },
+    "gruss": {
+      "de": "Eine hohe Gestalt in glänzender Rüstung steigt von einem Wolkenpferd und mustert dich. »Ich wähle aus. Aber heute bin ich neugierig auf deinen Verstand.«",
+      "en": "A tall figure in shining armour dismounts from a cloud horse and studies you. 'I choose. But today I am curious about your mind.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Je mehr du von mir nimmst, desto mehr lässt du hinter dir zurück. Was bin ich?",
+        "en": "The more of me you take, the more you leave behind. What am I?"
+      },
+      "antworten": { "de": ["Schritte", "Wolle", "Wasser"], "en": ["Steps", "Wool", "Water"] },
+      "geloest": {
+        "de": "Schritte! Gut gewählt. Geh weiter, deine Spuren liegen hinter dir, aber der Weg liegt vor dir.",
+        "en": "Steps! Well chosen. Go on; your footprints lie behind you, but the road lies ahead."
+      },
+      "falsch": {
+        "de": "Nicht ganz. Sieh dich um, was bleibt hinter dir im Schnee?",
+        "en": "Not quite. Look around; what remains behind you in the snow?"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "huginn-muninn": {
+    "name": { "de": "Huginn und Muninn", "en": "Huginn and Muninn" },
+    "hintergrund": {
+      "de": "Odins zwei Raben, deren Namen »Gedanke« und »Gedächtnis« bedeuten. Jeden Tag fliegen sie über die Welt und berichten ihm, was sie sehen.",
+      "en": "Odin's two ravens, whose names mean 'thought' and 'memory'. Every day they fly over the world and report to him what they see."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Huginn und Muninn sind zwei Raben, die Odin in der nordischen Mythologie dienen. Sie fliegen über die Welt und bringen ihm Nachrichten.",
+        "origin_and_history": "Ihre Namen bedeuten etwa »Denken« und »Gedächtnis«, mit dem Beiklang von Absicht und Wille. Das Lied Grímnismál in der Lieder-Edda sagt, dass die beiden jeden Tag über die weite Erde fliegen, und Odin fürchtet, dass Huginn nicht zurückkehrt, noch mehr sorgt er sich um Muninn.",
+        "stories_and_traits": "In der Prosa-Edda sitzen die Raben auf Odins Schultern und erzählen ihm, was sie gesehen und gehört haben. Sie fliegen bei Tagesanbruch los und kommen zur Essenszeit zurück. Die Heimskringla sagt, Odin habe ihnen die Gabe der Sprache gegeben. Odin trägt deshalb auch den Namen »Rabengott«.",
+        "today": "Raben wie diese sind auf Helmplatten aus der Vendelzeit in Schweden (6. oder 7. Jahrhundert), auf Anhängern, auf einem Wandteppich aus dem Oseberg-Fund und auf einer Odin-Figur aus Lejre (10. Jahrhundert) zu sehen. Heute tauchen sie in Comics und Videospielen auf.",
+        "think_about_it": "Odin schickt Gedanke und Gedächtnis in die Welt. Warum braucht man beides, um etwas zu verstehen?"
+      },
+      "en": {
+        "summary": "Huginn and Muninn are two ravens who serve Odin in Norse mythology. They fly around the world and bring him news.",
+        "origin_and_history": "Their names mean roughly 'thought' and 'memory', with a sense of intent and will. The poem Grímnismál in the Poetic Edda says the two fly every day over the wide earth, and Odin fears Huginn may not return, though he worries even more about Muninn.",
+        "stories_and_traits": "In the Prose Edda the ravens sit on Odin's shoulders and tell him what they have seen and heard. They fly out at dawn and come back at dinner time. The Heimskringla says Odin gave them the gift of speech. Odin is therefore also called 'raven god'.",
+        "today": "Ravens like these can be seen on helmet plates of the Vendel era in Sweden (6th or 7th century), on pendants, on a tapestry from the Oseberg find and on an Odin figure from Lejre (10th century). Today they appear in comics and video games.",
+        "think_about_it": "Odin sends Thought and Memory out into the world. Why do you need both to understand something?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Huginn_and_Muninn"],
+    "korrekturen": "Seite nur zu etwa 45 % wörtlich gelesen. Bestätigt: Odins Raben, Namen, tägliche Flüge, Bericht an Odin, Sorge um sie. Präzisiert: Die Bedeutung ist »Denken« und »Gedächtnis« (die Seite sagt auch »Wille«). Ergänzt: Quellen, Funde. »Sutton Hoo« steht nicht auf der Seite. Musik, Filme und die ESA-Missionsnamen weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": { "de": "Wo sitzen die beiden Raben, wenn sie Odin berichten?", "en": "Where do the two ravens sit when they report to Odin?" },
+        "antworten": { "de": ["Auf seinen Schultern", "Auf seinem Speer", "Auf dem Dach von Walhall"], "en": ["On his shoulders", "On his spear", "On the roof of Valhalla"] }
+      },
+      {
+        "frage": { "de": "Wofür stehen die Namen Huginn und Muninn?", "en": "What do the names Huginn and Muninn stand for?" },
+        "antworten": { "de": ["Denken und Gedächtnis", "Sturm und Regen", "Sonne und Mond"], "en": ["Thought and memory", "Storm and rain", "Sun and moon"] }
+      }
+    ],
+    "spur": {
+      "de": "Zwei schwarze Raben kreisen jeden Morgen über dem Hof, und abends sitzt der eine immer genau dort, wo der andere am Morgen saß.",
+      "en": "Two black ravens circle above the farm every morning, and in the evening one always sits exactly where the other sat in the morning."
+    },
+    "gruss": {
+      "de": "Zwei Raben landen auf einem Ast und sehen dich an. »Ich habe dich gestern gesehen«, krächzt der eine. »Ich erinnere mich an alles«, krächzt der andere.",
+      "en": "Two ravens land on a branch and look at you. 'I saw you yesterday,' croaks one. 'I remember everything,' croaks the other."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Je mehr du mich teilst, desto größer werde ich. Was bin ich?",
+        "en": "The more you share me, the bigger I become. What am I?"
+      },
+      "antworten": { "de": ["Wissen", "Ein Kuchen", "Ein Schatz"], "en": ["Knowledge", "A cake", "A treasure"] },
+      "geloest": {
+        "de": "Wissen! Genau. Das gefällt Odin. Die Raben nicken, und der Weg ist frei.",
+        "en": "Knowledge! Exactly. Odin will like that. The ravens nod, and the way is clear."
+      },
+      "falsch": {
+        "de": "Kra! Falsch. Was wird mehr, wenn du es mit anderen teilst?",
+        "en": "Caw! Wrong. What grows when you share it with others?"
+      }
+    },
+    "hilfe": {
+      "gegenstand": "brot",
+      "bitte": {
+        "de": "Wir sind den ganzen Tag über die Welt geflogen und haben Hunger. Hast du ein Stück Brot für uns?",
+        "en": "We have flown over the world all day and are hungry. Do you have a piece of bread for us?"
+      },
+      "dank": {
+        "de": "Kra, danke! Wir erinnern uns an jeden, der freundlich war. Odin soll es erfahren.",
+        "en": "Caw, thank you! We remember everyone who was kind. Odin shall hear of it."
+      }
+    },
+    "gespraech": null
+  },
+  "skoll-hati": {
+    "name": { "de": "Sköll und Hati", "en": "Sköll and Hati" },
+    "hintergrund": {
+      "de": "Zwei Wölfe der nordischen Sagen, Söhne Fenrirs. Sie jagen Sonne und Mond über den Himmel, bis zum Ende der Welt.",
+      "en": "Two wolves of Norse legend, sons of Fenrir. They chase the sun and moon across the sky until the end of the world."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Sköll und Hati sind zwei Wölfe der nordischen Mythologie. Sköll jagt die Sonne, Hati den Mond.",
+        "origin_and_history": "Beide gelten als Söhne des Wolfes Fenrir und einer Riesin, die nach Snorri östlich von Midgard im »Eisenwald« Járnviðr lebt. Sköll bedeutet etwa »Verrat« oder »Spott«, Hati »der, der hasst« oder »Feind«. Die wichtigsten Quellen sind die Lieder-Edda und die Prosa-Edda des Isländers Snorri Sturluson.",
+        "stories_and_traits": "Nach der Prosa-Edda jagt Sköll die Göttin Sól, die den Sonnenwagen lenkt, am Tag, und Hati die Mondgestalt Máni in der Nacht. Man sagt, sie jagen die beiden, bis das Weltende Ragnarök kommt und die Wölfe sie einholen. Snorri nennt auch den Mondhund Mánagarmr; vermutlich ist das ein anderer Name für einen der beiden.",
+        "today": "Der Forscher Rudolf Simek schlug vor, dass die Wölfe an Nebensonnen und Nebenmonde erinnern, die man in den skandinavischen Sprachen »Sonnenwolf« nennt, etwa norwegisch solulv und schwedisch solvarg.",
+        "think_about_it": "Früher erklärten Menschen Sonne und Mond mit jagenden Wölfen. Welche Erklärungen kennst du heute dafür, dass Tag und Nacht wechseln?"
+      },
+      "en": {
+        "summary": "Sköll and Hati are two wolves of Norse mythology. Sköll chases the sun, Hati the moon.",
+        "origin_and_history": "Both are held to be sons of the wolf Fenrir and a giantess who, according to Snorri, lives east of Midgard in the 'Iron Wood' Járnviðr. Sköll means roughly 'treachery' or 'mockery', Hati 'he who hates' or 'enemy'. The main sources are the Poetic Edda and the Prose Edda of the Icelander Snorri Sturluson.",
+        "stories_and_traits": "According to the Prose Edda, Sköll chases the goddess Sól, who drives the sun's chariot, by day, and Hati chases the moon figure Máni at night. It is said they chase them until the end of the world, Ragnarök, comes and the wolves catch up. Snorri also names the moon hound Mánagarmr; presumably that is another name for one of the two.",
+        "today": "The scholar Rudolf Simek suggested that the wolves recall sun dogs and moon dogs, which Scandinavian languages call 'sun wolf', for example Norwegian solulv and Swedish solvarg.",
+        "think_about_it": "People once explained sun and moon with chasing wolves. What explanations do you know today for why day and night change?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Sk%C3%B6ll", "https://en.wikipedia.org/wiki/Hati_Hr%C3%B3%C3%B0vitnisson"],
+    "korrekturen": "Die Seite »Sköll and Hati« gibt es nicht (404); gelesen wurden die beiden Einzelseiten, vollständig. Bestätigt: Wölfe jagen Sonne und Mond, Ragnarök. Ergänzt: Eltern, Namensbedeutungen, Mánagarmr, Simeks Deutung. Sonnen- und Mondfinsternis-Folklore und Musik, Spiele stehen nicht auf den Seiten; weggelassen. Dass sie »Finsternisse« erklären, ist daher nicht belegt und wurde als Vermutung weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": { "de": "Wer ist laut der Prosa-Edda der Vater von Sköll und Hati?", "en": "According to the Prose Edda, who is the father of Sköll and Hati?" },
+        "antworten": { "de": ["Der Wolf Fenrir", "Der Gott Thor", "Der Riese Ymir"], "en": ["The wolf Fenrir", "The god Thor", "The giant Ymir"] }
+      },
+      {
+        "frage": { "de": "Was jagt Hati in der Nacht?", "en": "What does Hati chase at night?" },
+        "antworten": { "de": ["Den Mond", "Die Sonne", "Die Sterne"], "en": ["The moon", "The sun", "The stars"] }
+      }
+    ],
+    "spur": {
+      "de": "Der Schnee liegt tief, doch am Waldrand sind zwei Wolfsspuren zu sehen, die dem Mond entgegenführen und dann einfach aufhören.",
+      "en": "The snow lies deep, yet at the forest edge two wolf tracks lead toward the moon and then simply stop."
+    },
+    "gruss": {
+      "de": "Zwei graue Wölfe stehen im Mondlicht. Einer blickt zur Sonne am Horizont, der andere zum Mond. »Wir haben es eilig«, knurren sie. »Wenn du eine Weile zuhörst, vielleicht auch nicht.«",
+      "en": "Two grey wolves stand in the moonlight. One looks at the sun on the horizon, the other at the moon. 'We are in a hurry,' they growl. 'But if you listen a while, perhaps not.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich wandere bei Tag über den Himmel und bringe Licht und Wärme. Ein Wolf jagt mich. Wer bin ich?",
+        "en": "By day I wander across the sky and bring light and warmth. A wolf chases me. What am I?"
+      },
+      "antworten": { "de": ["Die Sonne", "Ein Regenbogen", "Ein Wolkenschiff"], "en": ["The sun", "A rainbow", "A cloud ship"] },
+      "geloest": {
+        "de": "Die Sonne, ja! Die Wölfe knurren. Aber du kannst gehen, ihr Fang ist heute nicht für dich.",
+        "en": "The sun, yes! The wolves growl. But you may go; today their prey is not you."
+      },
+      "falsch": {
+        "de": "Falsch. Was ist am Tag am Himmel und macht dich warm?",
+        "en": "Wrong. What is in the sky by day and keeps you warm?"
+      }
+    },
+    "hilfe": {
+      "gegenstand": "fisch",
+      "bitte": {
+        "de": "Wir laufen schon so lange, dass wir nichts mehr gefangen haben. Hast du einen Fisch für uns?",
+        "en": "We have run for so long that we have caught nothing. Do you have a fish for us?"
+      },
+      "dank": {
+        "de": "Danke! Wir jagen weiter, aber heute mit vollem Magen. Wir vergessen deine Freundlichkeit nicht.",
+        "en": "Thank you! We chase on, but today with full bellies. We won't forget your kindness."
+      }
+    },
+    "gespraech": null
+  },
+  "firebird": {
+    "name": { "de": "Feuervogel", "en": "Firebird (Zhar-ptitsa)" },
+    "hintergrund": {
+      "de": "Leuchtender Zaubervogel russischer Märchen. Schon eine Feder erhellt einen großen Raum, und Helden werden ausgeschickt, ihn zu fangen.",
+      "en": "Glowing magic bird of Russian fairy tales. A single feather lights a large room, and heroes are sent out to catch it."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Feuervogel (russisch Schar-Ptiza) ist ein magischer, weissagender Vogel aus einem fernen Land, der leuchtet oder brennt. Für den, der ihn fängt, ist er ein Segen und zugleich ein Vorbote von Unglück.",
+        "origin_and_history": "Der Volkskundler Alexander Afanassjew sammelte Märchen über den Feuervogel. Es gibt ihn in vielen slawischen Sprachen, im Tschechischen etwa als »Pták Ohnivák«. Beschrieben wird er mit goldenen Federn und Augen wie Kristall.",
+        "stories_and_traits": "Eine Feder des Feuervogels leuchtet weiter, auch wenn man sie entfernt, und kann einen großen Raum erhellen. In vielen Märchen findet jemand eine verlorene Schwanzfeder, und der Held wird auf Wunsch seines Vaters oder des Zaren losgeschickt, den ganzen Vogel zu holen. In einer häufigen Fassung versuchen die drei Söhne eines Zaren, den Vogel zu fangen, der die goldenen Äpfel des Zaren frisst.",
+        "today": "Der Komponist Igor Strawinsky schrieb im Auftrag von Sergei Diaghilews Ballets Russes das Ballett »Der Feuervogel«. Darin befreit Prinz Iwan den Vogel und erhält dafür eine Feder, mit der er den Bösen Kastschej besiegt. Der Maler Iwan Bilibin zeichnete 1899 ein Märchenbild vom Feuervogel, und Romane wie Katherine Ardens »Winternacht« greifen ihn auf.",
+        "think_about_it": "Der Vogel ist ein Segen und ein Unglück zugleich. Warum bringt etwas, das wir uns sehr wünschen, manchmal auch Schwierigkeiten mit sich?"
+      },
+      "en": {
+        "summary": "The firebird (Russian zhar-ptitsa) is a magical, prophetic bird from a faraway land that glows or burns. For the one who captures it, it is both a blessing and a harbinger of doom.",
+        "origin_and_history": "The folklorist Alexander Afanasyev collected fairy tales about the firebird. It exists in many Slavic languages, in Czech for example as 'Pták Ohnivák'. It is described with golden feathers and eyes like crystal.",
+        "stories_and_traits": "A feather of the firebird keeps glowing even when removed and can light a large room. In many tales someone finds a lost tail feather, and the hero is sent, at the wish of his father or the tsar, to fetch the whole bird. In a common version a tsar's three sons try to catch the bird that eats the tsar's golden apples.",
+        "today": "The composer Igor Stravinsky wrote the ballet 'The Firebird' for Sergei Diaghilev's Ballets Russes. In it Prince Ivan frees the bird and receives a feather with which he defeats the evil Kashchei. The painter Ivan Bilibin drew a fairy-tale picture of the firebird in 1899, and novels such as Katherine Arden's 'Winternight' take it up.",
+        "think_about_it": "The bird is a blessing and a misfortune at the same time. Why does something we want badly sometimes also bring trouble?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Firebird_(Slavic_folklore)"],
+    "korrekturen": "Seite vollständig gelesen. Bestätigt: Leuchtfeder, Suche im Auftrag eines Zaren oder Vaters, Strawinsky. Präzisiert: Nicht der »jüngste Sohn«, sondern in einer häufigen Fassung die drei Söhne; das Entstehungsjahr des Balletts (1910) und Wasnezows Jahr stehen nicht auf der Seite und wurden weggelassen. Die Einleitung der Seite beschreibt den Vogel auch als Vorboten von Unglück.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Was kann schon eine einzige Feder des Feuervogels tun?", "en": "What can even a single feather of the firebird do?" },
+        "antworten": { "de": ["Einen großen Raum erhellen", "Einen Fluss einfrieren", "Wunden heilen"], "en": ["Light a large room", "Freeze a river", "Heal wounds"] }
+      },
+      {
+        "frage": { "de": "Wer schrieb für die Ballets Russes die Musik zum Ballett »Der Feuervogel«?", "en": "Who wrote the music for the ballet 'The Firebird' for the Ballets Russes?" },
+        "antworten": { "de": ["Igor Strawinsky", "Peter Tschaikowsky", "Sergei Rachmaninow"], "en": ["Igor Stravinsky", "Pyotr Tchaikovsky", "Sergei Rachmaninoff"] }
+      }
+    ],
+    "spur": {
+      "de": "Im dunklen Wald liegt etwas Leuchtendes im Moos, golden wie eine glühende Kohle, und doch ist es kalt und rührt kein Blatt an.",
+      "en": "In the dark forest something glowing lies in the moss, golden like a live coal, and yet it is cold and burns no leaf."
+    },
+    "gruss": {
+      "de": "Zwischen den Bäumen leuchtet es auf, und ein Vogel mit goldenem Gefieder breitet die Flügel aus. Sein Licht tanzt über die Stämme. Er sieht dich an, wach und wild.",
+      "en": "Between the trees a light flares, and a bird with golden plumage spreads its wings. Its glow dances over the trunks. It looks at you, alert and wild."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "alkonost": {
+    "name": { "de": "Alkonost", "en": "Alkonost" },
+    "hintergrund": {
+      "de": "Vogel mit Frauenkopf aus russischen Legenden, Sinnbild für Freude und Paradies. Wer ihr Lied hört, vergisst alles andere.",
+      "en": "Woman-headed bird of Russian legend, a symbol of joy and paradise. Whoever hears her song forgets everything else."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Alkonost ist ein Vogel mit Frauenkopf aus der russischen Überlieferung. Er ist mit dem Sirin verwandt und gilt als Sinnbild für Glück und Paradies.",
+        "origin_and_history": "Der Name könnte von einem persischen Wort, Xrafstar, stammen. In Russland sieht man ihn fast immer zusammen mit dem Sirin: Der Alkonost steht für Glück und Paradies, der Sirin für Unglück. Er soll im »Rai« leben, wo die Toten wohnen.",
+        "stories_and_traits": "Sein Lied ist so schön, dass man alles vergisst und nichts mehr will. Der Alkonost legt seine Eier am Strand ab und rollt sie ins Meer. Solange sie dort liegen, gibt es keine Stürme oder Unglück. Schlüpfen die Küken, entstehen sehr heftige Stürme. Im Christentum sah man ihn auch als Boten Gottes, der Leid wegnimmt, oder als Zeichen für die Seele, die in den Himmel aufsteigt.",
+        "today": "Der Maler Viktor Wasnezow malte 1896 »Vögel der Freude und der Trauer« mit dem Sirin und dem Alkonost, und Iwan Bilibin zeichnete 1905 einen Alkonost. Er kommt auch in einer russischen Oper über die unsichtbare Stadt Kitesch, in einem Kartenspiel und in der Musikszene vor.",
+        "think_about_it": "Der Alkonost und der Sirin zeigen Freude und Trauer als zwei Vögel. Warum erzählen Menschen gern von zwei Seiten einer Sache?"
+      },
+      "en": {
+        "summary": "The alkonost is a woman-headed bird of Russian tradition. It is related to the sirin and is seen as a symbol of happiness and paradise.",
+        "origin_and_history": "The name might come from a Persian word, Xrafstar. In Russia it is almost always shown together with the sirin: the alkonost stands for happiness and paradise, the sirin for misfortune. It is said to live in 'Rai', where the dead dwell.",
+        "stories_and_traits": "Its song is so beautiful that you forget everything and want nothing more. The alkonost lays its eggs on a beach and rolls them into the sea. While they lie there, there are no storms or disasters. When the chicks hatch, very violent storms arise. In Christianity it was also seen as a messenger of God who takes away hardship, or as a sign of the soul rising to heaven.",
+        "today": "The painter Viktor Vasnetsov painted 'Birds of Joy and Sorrow' in 1896 with the sirin and the alkonost, and Ivan Bilibin drew an alkonost in 1905. It also appears in a Russian opera about the invisible city of Kitezh, in a card game and in the music scene.",
+        "think_about_it": "The alkonost and the sirin show joy and sorrow as two birds. Why do people like to tell of two sides of one thing?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Alkonost"],
+    "korrekturen": "Seite vollständig gelesen. Bestätigt: Vogel mit Frauenkopf, Paarung mit dem Sirin, Glück und Paradies, Lied, Wasnezow. Korrigiert: Der Entwurf leitet den Namen von griechisch »halcyon« ab. Das steht nicht auf der Seite; sie nennt eine mögliche persische Herkunft, deshalb steht dort »könnte«. Ergänzt: Eier und Meer, Christentum, Bilibin 1905. Die Eier-Geschichte gehört zur Überlieferung, nicht zu festen Quellen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Wofür steht der Alkonost im Gegensatz zum Sirin?", "en": "What does the alkonost stand for, in contrast to the sirin?" },
+        "antworten": { "de": ["Für Glück und Paradies", "Für Krieg und Kampf", "Für Reichtum und Macht"], "en": ["Happiness and paradise", "War and battle", "Wealth and power"] }
+      },
+      {
+        "frage": { "de": "Was geschieht, solange die Eier des Alkonost im Meer liegen?", "en": "What happens while the alkonost's eggs lie in the sea?" },
+        "antworten": { "de": ["Es gibt keine Stürme", "Das Meer friert zu", "Die Sonne scheint nicht"], "en": ["There are no storms", "The sea freezes over", "The sun does not shine"] }
+      }
+    ],
+    "spur": {
+      "de": "Am Strand liegen große, glänzende Eier im Sand, und das Meer ist so still, dass die Fischer sich fragen, wann der Sturm kommt.",
+      "en": "Large, shining eggs lie on the beach sand, and the sea is so calm that the fishers wonder when the storm will come."
+    },
+    "gruss": {
+      "de": "Ein Lied weht über das Wasser. Eine Frau mit Vogelleib sitzt auf einem Felsen und lächelt. »Ich singe von Freude. Hilfst du mir kurz?«",
+      "en": "A song drifts over the water. A woman with a bird's body sits on a rock and smiles. 'I sing of joy. Will you help me for a moment?'"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "korn",
+      "bitte": {
+        "de": "Meine Eier liegen im warmen Sand, und ich will nicht fortfliegen. Bringst du mir ein paar Körner zum Fressen?",
+        "en": "My eggs lie in the warm sand, and I don't want to fly away. Will you bring me some grains to eat?"
+      },
+      "dank": {
+        "de": "Danke dir. Dafür singe ich dir noch ein Lied, und das Meer bleibt heute ruhig.",
+        "en": "Thank you. For that I'll sing you another song, and the sea stays calm today."
+      }
+    },
+    "gespraech": null
+  },
+  "gamayun": {
+    "name": { "de": "Gamajun", "en": "Gamayun" },
+    "hintergrund": {
+      "de": "Prophetischer Vogel mit Frauenkopf aus russischen Legenden. Er lebt auf einer Insel im Osten nahe dem Paradies und weiß, was kommt.",
+      "en": "Prophetic bird with a woman's head from Russian legend. It lives on an island in the east near paradise and knows what is to come."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Gamajun ist ein weissagender Vogel in der russischen Überlieferung und ein Sinnbild für Weisheit und Wissen.",
+        "origin_and_history": "Er lebt auf einer Insel im sagenhaften Osten, nahe beim Paradies. Man beschreibt ihn meist als großen schwarzen Vogel mit dem Kopf einer Frau. Der Name könnte persischen Ursprungs sein und mit dem Huma-Vogel zusammenhängen.",
+        "stories_and_traits": "Gamajun verbreitet göttliche Botschaften durch seine Lieder. In mittelalterlichen russischen Schriften wird er vom Phönix, vom Alkonost und vom Sirin unterschieden, als Paradiesvogel, der sein ganzes Leben in der Luft verbringt. Spätere Bücher aus dem 17. bis 19. Jahrhundert beschreiben ihn sogar ohne Beine und Flügel.",
+        "today": "Der Maler Viktor Wasnezow malte 1897 »Gamajun, den prophetischen Vogel«. Der Dichter Alexander Blok machte ihn zu einer Gestalt trauriger Weissagungen. Das Wappen der Stadt Smolensk zeigt einen Gamajun.",
+        "think_about_it": "Gamajun weiß, was kommt, und singt es doch nur als Lied. Möchtest du die Zukunft wissen, wenn du sie nicht ändern könntest?"
+      },
+      "en": {
+        "summary": "Gamayun is a prophetic bird in Russian tradition and a symbol of wisdom and knowledge.",
+        "origin_and_history": "It lives on an island in the mythical east, close to paradise. It is usually described as a large black bird with a woman's head. The name may be of Persian origin and linked to the huma bird.",
+        "stories_and_traits": "Gamayun spreads divine messages through its songs. In medieval Russian writings it is set apart from the phoenix, the alkonost and the sirin as a bird of paradise that spends its whole life in the air. Later books from the 17th to the 19th century even describe it without legs or wings.",
+        "today": "The painter Viktor Vasnetsov painted 'Gamayun, the Prophetic Bird' in 1897. The poet Alexander Blok made it a figure of sad prophecies. The coat of arms of the city of Smolensk shows a gamayun.",
+        "think_about_it": "Gamayun knows what is coming and yet only sings it as a song. Would you want to know the future if you could not change it?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Gamayun"],
+    "korrekturen": "Seite vollständig gelesen. Bestätigt: Weissagung, Wissen, Wasnezow, Blok. Korrigiert: Der Entwurf nannte Wasnezows Bild eine Verbindung zur »Tragödie des russischen Volkes«; die Seite sagt nur, Blok habe sie als Quelle tragischer Weissagungen genutzt. Ergänzt: Insel im Osten, Wappen von Smolensk, spätere Beschreibung ohne Beine und Flügel. Ein Entstehungsdatum der Überlieferung steht nicht auf der Seite; deshalb keines genannt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Wo lebt Gamajun der Überlieferung nach?", "en": "Where does Gamayun live, according to tradition?" },
+        "antworten": { "de": ["Auf einer Insel im Osten nahe dem Paradies", "In einer Höhle im Norden", "In einem Wald im Westen"], "en": ["On an island in the east near paradise", "In a cave in the north", "In a forest in the west"] }
+      },
+      {
+        "frage": { "de": "Welche Stadt führt einen Gamajun im Wappen?", "en": "Which city has a gamayun on its coat of arms?" },
+        "antworten": { "de": ["Smolensk", "Moskau", "Nowgorod"], "en": ["Smolensk", "Moscow", "Novgorod"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Fischer erzählt, am Abend habe ein riesiger schwarzer Vogel über dem Wasser gesungen. Seitdem wisse er, was morgen passiert, und sage es niemandem.",
+      "en": "A fisher says that in the evening a huge black bird sang over the water. Since then he knows what will happen tomorrow, and tells no one."
+    },
+    "gruss": {
+      "de": "Ein schwarzer Vogel mit dem Gesicht einer Frau sitzt auf dem Zweig. »Ich weiß, wer du bist, und was du suchst«, singt er. »Aber heute musst du mir etwas geben.«",
+      "en": "A black bird with a woman's face sits on the branch. 'I know who you are and what you seek,' it sings. 'But today you must give me something.'"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "kerze",
+      "bitte": {
+        "de": "Es wird dunkel auf meiner Insel, und ich möchte die Sterne lesen. Bringst du mir eine Kerze?",
+        "en": "It grows dark on my island, and I want to read the stars. Will you bring me a candle?"
+      },
+      "dank": {
+        "de": "Danke. Ich sehe etwas Gutes für dich. Mehr verrate ich nicht, aber geh mutig weiter.",
+        "en": "Thank you. I see something good for you. I will say no more, but go on bravely."
+      }
+    },
+    "gespraech": null
+  },
+  "humay": {
+    "name": { "de": "Humay (Huma)", "en": "Humay (Huma)" },
+    "hintergrund": {
+      "de": "Sagenhafter Vogel Irans, der nie den Boden berührt. Wem sein Schatten fällt, dem winkt Glück und die Königswürde.",
+      "en": "Legendary bird of Iran that never touches the ground. Whoever its shadow falls on is promised luck and kingship."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Humay oder Huma ist ein sagenhafter Vogel der iranischen Überlieferung. Sein Merkmal ist, dass er nie auf dem Boden landet. Er erscheint in der Dichtung der Sufis und an anderen Orten Zentralasiens.",
+        "origin_and_history": "Der Name wird »Homā« oder »Homāy« geschrieben und stammt aus dem Persischen, in älterer Form aus dem Avestischen. In manchen Fassungen verbrennt sich der Vogel alle paar hundert Jahre und steigt neu aus der Asche auf, ähnlich dem Phönix.",
+        "stories_and_traits": "Der Huma gilt als mitfühlender Glücksvogel. Sein Schatten, so heißt es, bringt Glück, und wem er auf den Kopf fällt oder wer ihn berührt, dem verleiht er die Königswürde. Federn auf den Turbanen der Mogulkönige sollen von ihm stammen. Der Dichter Attar von Nischapur nennt ihn in seinem Werk »Die Konferenz der Vögel«. In der osmanischen Dichtung ist er ein Paradiesvogel, in türkischen Volksliedern ein Sinnbild für unerreichbare Höhe.",
+        "today": "Das Logo der Fluggesellschaft Iran Air zeigt einen Huma. Auch Usbekistan und Karakalpakstan führen ihn im Wappen, und der Flughafen Taschkent-Humo ist nach ihm benannt. Der Schriftsteller Herman Melville spielt im »Moby-Dick« auf den Vogel an, der nie landet.",
+        "think_about_it": "Der Huma landet nie, und doch bringt sein Schatten Glück. Was bedeutet es, Glück zu haben, ohne es festhalten zu können?"
+      },
+      "en": {
+        "summary": "The humay or huma is a legendary bird of Iranian tradition. Its mark is that it never lands on the ground. It appears in Sufi poetry and in other parts of Central Asia.",
+        "origin_and_history": "The name is written 'Homā' or 'Homāy' and comes from Persian, in an older form from Avestan. In some versions the bird burns itself every few hundred years and rises anew from the ashes, like the phoenix.",
+        "stories_and_traits": "The huma is seen as a compassionate bird of fortune. Its shadow, it is said, brings luck, and whoever it lands on, or whoever it touches, it grants kingship. Feathers on the turbans of Mughal kings were said to come from it. The poet Attar of Nishapur names it in his work 'The Conference of the Birds'. In Ottoman poetry it is a bird of paradise, in Turkish folk literature a symbol of unreachable highness.",
+        "today": "The logo of the airline Iran Air shows a huma. Uzbekistan and Karakalpakstan also carry it in their emblems, and Tashkent-Humo Airport is named after it. The writer Herman Melville alludes in 'Moby-Dick' to the bird that never lands.",
+        "think_about_it": "The huma never lands, and yet its shadow brings luck. What does it mean to be lucky without being able to hold on to it?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Huma_bird"],
+    "korrekturen": "Seite »Humā« gibt es nicht (404); gelesen wurde »Huma bird«, vollständig. Bestätigt: Bote von Glück und Königtum, landet nie, Sufi-Dichtung. Korrigiert: Der Name Humayun steht nicht auf der Seite; die Verbindung wurde weggelassen. Der Entwurf nennt Mogul-Kunst; die Seite spricht von Federn auf Turbanen. Die Warnung, den Vogel zu töten, wurde weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Was ist das Besondere am Humay?", "en": "What is special about the humay?" },
+        "antworten": { "de": ["Er landet nie auf dem Boden", "Er singt nur nachts", "Er hat drei Köpfe"], "en": ["It never lands on the ground", "It sings only at night", "It has three heads"] }
+      },
+      {
+        "frage": { "de": "Welche Fluggesellschaft zeigt einen Huma in ihrem Logo?", "en": "Which airline shows a huma in its logo?" },
+        "antworten": { "de": ["Iran Air", "Lufthansa", "Turkish Airlines"], "en": ["Iran Air", "Lufthansa", "Turkish Airlines"] }
+      }
+    ],
+    "spur": {
+      "de": "Hoch über dem Basar kreist ein großer Vogel, der seit Stunden nicht gelandet ist. Händler sagen, wem sein Schatten falle, dem gehe es bald gut.",
+      "en": "High above the bazaar a large bird circles that has not landed for hours. Traders say whoever its shadow falls on will soon do well."
+    },
+    "gruss": {
+      "de": "Ein Schatten gleitet über dich, und ein prachtvoller Vogel schwebt in der Luft, ohne den Boden zu berühren. »Ein kleiner Dienst«, ruft er. »Dann trifft dich mein Schatten.«",
+      "en": "A shadow glides over you, and a magnificent bird hovers in the air without touching the ground. 'A small favour,' it calls. 'Then my shadow will fall on you.'"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "honig",
+      "bitte": {
+        "de": "Ich fliege schon so lange, dass ich Kraft brauche. Hast du etwas Honig für mich?",
+        "en": "I have flown for so long that I need strength. Do you have some honey for me?"
+      },
+      "dank": {
+        "de": "Danke, du Freundlicher. Mein Schatten fällt auf dich, und er soll dir Glück bringen.",
+        "en": "Thank you, kind one. My shadow falls on you, and may it bring you luck."
+      }
+    },
+    "gespraech": null
+  },
+  "ziz": {
+    "name": { "de": "Ziz", "en": "Ziz" },
+    "hintergrund": {
+      "de": "Riesiger Vogel der jüdischen Überlieferung, dessen Flügel die Sonne verdunkeln. Er gilt als König der Vögel.",
+      "en": "Giant bird of Jewish tradition whose wings darken the sun. He is seen as king of the birds."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Ziz ist ein riesiger, greifenähnlicher Vogel in der jüdischen Mythologie. Seine Flügel sind so breit, dass sie die Sonne verdunkeln, wenn er sie ausbreitet.",
+        "origin_and_history": "Der Name steht schon im Psalm 50, Vers 11: »Ich kenne alle Vögel der Berge, und Ziz Sadai ist mein.« Die meisten deutschen und englischen Bibeln übersetzen das Wort aber mit »Getier«. Der Talmud erzählt von ihm unter anderem im Traktat Bava Batra, in den Seereisen des Rabba bar bar Hana.",
+        "stories_and_traits": "So wie der Leviathan der König der Fische ist, ist der Ziz der Herrscher über die Vögel. Auf einem mittelalterlichen Bild aus dem 13. Jahrhundert stehen Behemoth auf der Erde, Ziz am Himmel und Leviathan im Meer beieinander. Der Name soll sich von dem Wort »dies und dies« ableiten, denn sein Fleisch soll viele Geschmacksarten haben. Beim Ende der Zeit soll der Ziz, wie der Leviathan, als Festessen für die Frommen dienen. Er hat auch die Namen Renanim und Sekwi.",
+        "today": "Gelehrte vergleichen den Ziz mit dem persischen Simurgh, dem sumerischen Anzû und dem griechischen Phönix. Er gehört zu den Wesen, die die Welt in drei Bereiche teilen: Himmel, Meer und Land.",
+        "think_about_it": "In dieser Geschichte hat jeder Bereich der Welt einen Herrscher. Warum erzählen Menschen von Wesen, die für die Ordnung der Welt stehen?"
+      },
+      "en": {
+        "summary": "The ziz is a giant, griffin-like bird in Jewish mythology. Its wings are so broad that when spread they darken the sun.",
+        "origin_and_history": "The name already appears in Psalm 50, verse 11: 'I know all the birds of the mountains, and zîz śādai is mine.' Most English Bibles translate the word as 'beasts', however. The Talmud tells of it, among other places, in tractate Bava Batra, in the sea voyages of Rabbah bar bar Hana.",
+        "stories_and_traits": "As Leviathan is the king of fishes, so the ziz is appointed to rule over the birds. A 13th-century illuminated manuscript shows Behemoth on the earth, Ziz in the sky and Leviathan in the sea. The name is said to come from the words 'this and this', because its flesh has many tastes. At the end of time the ziz, like Leviathan, is to serve as a feast for the pious. It also bears the names Renanim and Sekwi.",
+        "today": "Scholars compare the ziz with the Persian simurgh, the Sumerian Anzû and the Greek phoenix. It belongs to the beings that divide the world into three realms: sky, sea and land.",
+        "think_about_it": "In this story each part of the world has a ruler. Why do people tell of beings that stand for the order of the world?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Ziz"],
+    "korrekturen": "Seite vollständig gelesen. Bestätigt: Psalm 50:11, Flügel verdunkeln die Sonne, Leviathan, Behemoth und Ziz. Korrigiert: Der Entwurf nannte »Midrasch«; die Seite nennt vor allem den Talmud (Bava Batra, Bekhorot). Ergänzt: Namen, Vergleiche mit Simurgh und Anzû. Das Festmahl am Ende der Zeit nur knapp genannt. Begegnung von legendary_duel auf riddle geändert: Figur aus der Überlieferung einer lebenden Religion, kein Gegner für einen Kampf.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "In welchem Psalm steht der Name Ziz?", "en": "In which psalm does the name Ziz appear?" },
+        "antworten": { "de": ["Psalm 50", "Psalm 23", "Psalm 121"], "en": ["Psalm 50", "Psalm 23", "Psalm 121"] }
+      },
+      {
+        "frage": { "de": "Was tun die Flügel des Ziz, wenn er sie ausbreitet?", "en": "What do the ziz's wings do when it spreads them?" },
+        "antworten": { "de": ["Sie verdunkeln die Sonne", "Sie lassen es regnen", "Sie vertreiben die Wolken"], "en": ["They darken the sun", "They make it rain", "They drive away the clouds"] }
+      }
+    ],
+    "spur": {
+      "de": "Mitten am Tag wird es plötzlich dunkel, als zöge ein Schatten, groß wie ein Berg, über die Felder. Dann ist es wieder hell.",
+      "en": "In the middle of the day it suddenly goes dark, as if a shadow as big as a mountain were passing over the fields. Then it is bright again."
+    },
+    "gruss": {
+      "de": "Ein gewaltiger Vogel breitet seine Flügel aus, und es wird Nacht. Aus der Dunkelheit hörst du eine tiefe Stimme: »Lass uns sehen, wie klug du bist.«",
+      "en": "A mighty bird spreads its wings, and night falls. From the darkness you hear a deep voice: 'Let us see how clever you are.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe viele Federn, aber ich singe nicht und fliege nicht. Du legst abends deinen Kopf auf mich. Was bin ich?",
+        "en": "I have many feathers, but I don't sing and I don't fly. In the evening you lay your head on me. What am I?"
+      },
+      "antworten": { "de": ["Ein Kopfkissen", "Ein Besen", "Ein Regenschirm"], "en": ["A pillow", "A broom", "An umbrella"] },
+      "geloest": {
+        "de": "Ein Kopfkissen! Der große Vogel zieht die Flügel ein, und die Sonne scheint wieder. »Schlau. Du darfst weiter.«",
+        "en": "A pillow! The great bird folds its wings, and the sun shines again. 'Clever. You may pass.'"
+      },
+      "falsch": {
+        "de": "Es bleibt dunkel. »Falsch. Denk an das Bett.«",
+        "en": "It stays dark. 'Wrong. Think of the bed.'"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "pari": {
+    "name": { "de": "Pari", "en": "Pari" },
+    "hintergrund": {
+      "de": "Berg- und Wolkenfeen der persischen Erzählung. In Hunza gelten sie als Geister der hohen Weiden, die zu Heilern sprechen.",
+      "en": "Mountain and cloud fairies of Persian tales. In Hunza they are seen as spirits of the high pastures who speak to healers."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Eine Pari (persisch auch Peri) ist ein übernatürliches Wesen aus persischen Erzählungen, das sich später in vielen Teilen Asiens verbreitete. Man stellt sie sich meist geflügelt und sehr schön vor.",
+        "origin_and_history": "Das Wort stammt aus dem Altpersischen und könnte mit dem Wort für »Flügel« zusammenhängen. Ob es mit dem englischen »fairy« verwandt ist, ist umstritten. In frühen persischen Vorstellungen waren Paris vielleicht böse Geister, später sah man sie als schöne, vielschichtige Wesen. Im Schahname erscheint der Bote Sorush in Gestalt einer Pari, und in »Tausendundeine Nacht« gibt es die Geschichte von Ahmad und Pari Banu.",
+        "stories_and_traits": "In Hunza im Norden Pakistans heißen die Feen Pariting. Sie sollen in den Zeiten der Kirsch- und Aprikosenblüte auf die Erde herabsteigen. Dort wählen sie bestimmte Menschen als Mittler aus: den Bitan (auf Burushaski) oder Dayal (auf Shina), eine Art Schamane. In einem Trancezustand sprechen die Paris mit ihm und sagen die Zukunft voraus. Dabei verbrennt man Wacholder und Weinraute, und Musiker spielen Trommeln.",
+        "today": "Der Glaube lebt in Hunza und anderen Orten Zentralasiens bis heute in unterschiedlicher Form weiter. Kasachische Schamanen befragen Paris bei Ritualen, und uigurische Schamaninnen sollen mit ihrer Hilfe Frauen heilen. In Europa wurden die Peris durch das Gedicht »Paradise and the Peri« von Thomas Moore und Schumanns Oratorium bekannt.",
+        "think_about_it": "In Hunza hängt das Leben der Menschen von hohen Bergweiden und vom Wetter ab. Wie könnte das ihre Geschichten über Bergfeen geprägt haben?"
+      },
+      "en": {
+        "summary": "A pari (in Persian also peri) is a supernatural being from Persian tales that later spread to many parts of Asia. People usually picture it winged and very beautiful.",
+        "origin_and_history": "The word comes from Old Persian and may be related to the word for 'wing'. Whether it is related to English 'fairy' is disputed. In early Persian ideas paris may have been evil spirits; later they were seen as beautiful, complex beings. In the Shahnameh the messenger Sorush appears in the form of a pari, and 'One Thousand and One Nights' has the tale of Ahmad and Pari Banu.",
+        "stories_and_traits": "In Hunza in northern Pakistan the fairies are called pariting. They are said to descend to the earth during the cherry and apricot blossom seasons. There they choose certain people as go-betweens: the bitan (in Burushaski) or dayal (in Shina), a kind of shaman. In a trance the paris speak with him and foretell the future. Juniper and Syrian rue are burned, and musicians play drums.",
+        "today": "The belief lives on in Hunza and other parts of Central Asia in different forms today. Kazakh shamans consult paris in rituals, and Uyghur shamans are said to heal women with their help. In Europe the peris became known through Thomas Moore's poem 'Paradise and the Peri' and Schumann's oratorio.",
+        "think_about_it": "In Hunza people's lives depend on high mountain pastures and the weather. How might that have shaped their stories about mountain fairies?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Par%C4%AB", "https://en.wikipedia.org/wiki/Shamanism_in_Pakistan"],
+    "korrekturen": "Die Seiten »Pari (Hunza)« und »Pari (Persian folklore)« gibt es nicht (404). Gelesen: »Parī« (zum Teil) und »Shamanism in Pakistan« (Redirect von Shamanism in Hunza, mit Warnhinweis zur Überarbeitung). Der Entwurf nannte Hunza, Chitral und Gilgit-Baltistan; die Seiten belegen nur Hunza (Gilgit nur als Shina-Sprache). Ergänzt: Persische Herkunft, Mittler. Die Paris »ziehen Menschen ins Paristan« und Dämonen-Käfige weggelassen; Blutrituale weggelassen. Dünne Quelle für Hunza.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Wann steigen die Pariting in Hunza der Überlieferung nach auf die Erde herab?", "en": "When do the pariting in Hunza descend to earth, according to tradition?" },
+        "antworten": { "de": ["In der Kirsch- und Aprikosenblüte", "Im tiefen Winter", "Bei Neumond"], "en": ["During cherry and apricot blossom", "In deep winter", "At new moon"] }
+      },
+      {
+        "frage": { "de": "Wie heißt in Hunza der Mittler, mit dem die Pari sprechen, auf Burushaski?", "en": "What is the go-between with whom the pari speak called in Hunza, in Burushaski?" },
+        "antworten": { "de": ["Bitan", "Dayal", "Imam"], "en": ["Bitan", "Dayal", "Imam"] }
+      }
+    ],
+    "spur": {
+      "de": "Auf einer hohen Weide blüht mitten im Sommer ein Aprikosenbaum, an dem noch nie Früchte hingen. Ein alter Mann sagt leise: Hier waren sie.",
+      "en": "On a high pasture an apricot tree is in bloom in midsummer, one that has never borne fruit. An old man says quietly: they were here."
+    },
+    "gruss": {
+      "de": "Ein weißer Schimmer weht zwischen den Wacholderbüschen, und eine zierliche Gestalt mit durchsichtigen Flügeln erscheint. »Du kommst zur richtigen Zeit. Ich brauche etwas.«",
+      "en": "A white shimmer drifts between the juniper bushes, and a slender figure with transparent wings appears. 'You come at the right time. I need something.'"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "kraeuter",
+      "bitte": {
+        "de": "Der Wacholder und die Kräuter hier oben sind fast alle verblüht. Bringst du mir ein paar Kräuter für das Feuer, damit ich den Menschen im Tal ein Zeichen schicken kann?",
+        "en": "The juniper and herbs up here have almost all finished blooming. Will you bring me a few herbs for the fire so I can send the people in the valley a sign?"
+      },
+      "dank": {
+        "de": "Der Rauch steigt auf, und die Menschen werden es wissen. Danke. Die Berge werden dir den Weg zeigen.",
+        "en": "The smoke rises, and the people will know. Thank you. The mountains will show you the way."
+      }
+    },
+    "gespraech": null
+  },
+  "tulpar": {
+    "name": { "de": "Tulpar", "en": "Tulpar" },
+    "hintergrund": {
+      "de": "Geflügeltes Pferd der turksprachigen Völker Zentralasiens. Es ist Gefährte der Helden und Wappentier Kasachstans.",
+      "en": "Winged horse of the Turkic-speaking peoples of Central Asia. It is companion of heroes and an emblem animal of Kazakhstan."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Tulpar ist ein geflügeltes oder besonders schnelles Pferd in der turksprachigen Überlieferung Zentralasiens. Er gilt als himmlisches Pferd.",
+        "origin_and_history": "Die Vorstellung hängt wohl mit der Jagd in Zentralasien zusammen, bei der man Pferde und Jagdvögel nutzte. In der Phantasie der Menschen sollen beide verschmolzen sein. Geflügelte Pferde finden sich schon auf Gegenständen der Saken und Skythen, zum Beispiel auf dem Kopfschmuck des »Goldenen Mannes« von Issyk.",
+        "stories_and_traits": "In der Überlieferung turksprachiger Völker sind Tulpare treue Gefährten der Batyre, der Helden. Das himmlische Pferd verbindet Erde und Himmel. Ähnliche Pferde finden sich in buddhistischen Erzählungen, in denen ein Pferd einen König um den Berg Sumeru trägt, und in der islamischen Überlieferung beim Buraq.",
+        "today": "Zwei goldene Tulpare tragen das Wappen Kasachstans, zusammen mit der Spitze einer Jurte und Sonnenstrahlen auf blauem Grund. Die Tulpare sind in mehreren Ländern bekannt, etwa bei Türken, Usbeken, Baschkiren, Kasachen und Kirgisen.",
+        "think_about_it": "Ein Pferd mit Flügeln: Warum ist es für Menschen, die viel reiten, besonders schön, sich ein Pferd vorzustellen, das fliegen kann?"
+      },
+      "en": {
+        "summary": "The tulpar is a winged or exceptionally swift horse in the Turkic tradition of Central Asia. It is regarded as a heavenly horse.",
+        "origin_and_history": "The idea is probably linked to hunting in Central Asia, where horses and hunting birds were used. In people's imagination the two are said to have merged. Winged horses are found as early as on objects of the Saka and Scythians, for example on the headdress of the 'Golden Man' of Issyk.",
+        "stories_and_traits": "In the tradition of Turkic-speaking peoples tulpars are faithful companions of the batyrs, the heroes. The heavenly horse links earth and sky. Similar horses appear in Buddhist tales, in which a horse carries a king around Mount Sumeru, and in the Islamic tradition in the Buraq.",
+        "today": "Two golden tulpars hold up the emblem of Kazakhstan, together with the top of a yurt and sun rays on a blue field. The tulpar is known in several countries, for example among Turks, Uzbeks, Bashkirs, Kazakhs and Kyrgyz.",
+        "think_about_it": "A horse with wings: why might it be especially lovely to imagine a flying horse for people who ride a lot?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Tulpar"],
+    "korrekturen": "Seite vollständig gelesen; sie trägt Hinweise auf fehlende Belege. Bestätigt: geflügeltes Pferd, Wappen Kasachstans, Gefährte von Helden. Nicht auf der Seite: Tataren, Astana-Denkmäler, Pegasus-Vergleich, konkrete Epen; weggelassen. Ergänzt: Saken und Skythen, buddhistische und islamische Parallelen. Dünne Quelle, wie im Entwurf bereits vermerkt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Wie viele goldene Tulpare zeigt das Wappen Kasachstans?", "en": "How many golden tulpars does the emblem of Kazakhstan show?" },
+        "antworten": { "de": ["Zwei", "Einen", "Vier"], "en": ["Two", "One", "Four"] }
+      },
+      {
+        "frage": { "de": "Wessen treue Gefährten sind die Tulpare in der Überlieferung?", "en": "Whose faithful companions are the tulpars in the tradition?" },
+        "antworten": { "de": ["Der Batyre, der Helden", "Der Händler", "Der Hirtenkinder"], "en": ["The batyrs, the heroes", "The merchants", "The shepherd children"] }
+      }
+    ],
+    "spur": {
+      "de": "Über die Steppe jagt etwas schneller als der Wind. Die Hirten sehen nur Staub und einen Schatten, der kurz zu fliegen scheint.",
+      "en": "Something races across the steppe faster than the wind. The herders see only dust and a shadow that seems to fly for a moment."
+    },
+    "gruss": {
+      "de": "Ein weißes Pferd mit Flügeln wiehert und tänzelt vor dir. Es scheint zu fragen, ob du ein Freund bist.",
+      "en": "A white horse with wings neighs and prances in front of you. It seems to ask whether you are a friend."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "apfel",
+      "bitte": {
+        "de": "Ich bin über die ganze Steppe geflogen und bin müde. Hast du einen Apfel für mich?",
+        "en": "I have flown across the whole steppe and am tired. Do you have an apple for me?"
+      },
+      "dank": {
+        "de": "Danke, Freund. Wenn du je schnell irgendwohin musst, denk an mich.",
+        "en": "Thank you, friend. If you ever need to get somewhere fast, think of me."
+      }
+    },
+    "gespraech": null
+  },
+  "garuda": {
+    "name": { "de": "Garuda", "en": "Garuda" },
+    "hintergrund": {
+      "de": "Göttlicher Adler und Reittier des Gottes Vishnu. Er ist Wappentier von Indonesien und Thailand und steht für Mut und Treue.",
+      "en": "Divine eagle and mount of the god Vishnu. He is an emblem of Indonesia and Thailand and stands for courage and loyalty."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Garuda ist eine hinduistische Gottheit in Gestalt eines Adlers und vor allem das Reittier (Vahana) des Gottes Vishnu. Er kommt auch im Buddhismus und im Jainismus vor.",
+        "origin_and_history": "Garudas Eltern sind der Weise Kashyapa und Vinata, sein älterer Bruder ist Aruna, der Wagenlenker des Sonnengottes Surya. Schon der Rigveda nennt einen geflügelten himmlischen Gott namens Garutman, und die Mahabharata setzt ihn mit Garuda gleich. Das Shatapatha Brahmana sieht in ihm den Mut selbst.",
+        "stories_and_traits": "Eine bekannte Erzählung berichtet, dass Garuda seine Mutter aus der Knechtschaft befreien wollte und dafür den Nektar der Unsterblichkeit, Amrita, brachte. Garuda ist der Feind der Nagas, der Schlangenwesen. Im Buddhismus zählt er zu den acht Klassen übermenschlicher Wesen; er hört dort den Predigten des Buddha zu und bewacht den Berg Sumeru.",
+        "today": "Garuda ist Teil der Staatssymbole von Indien, Indonesien und Thailand. Alte Darstellungen gibt es zum Beispiel auf einer Säule in Bharhut (um 100 vor Christus), auf einem Relief aus Gandhara (2. Jahrhundert) und als khmerische Statue (10. Jahrhundert). Die Indische Luftwaffe nennt eine Spezialeinheit »Garud«.",
+        "think_about_it": "Garuda steht für Mut und Treue. Warum passt ein starker Vogel so gut zu diesen beiden Eigenschaften?"
+      },
+      "en": {
+        "summary": "Garuda is a Hindu deity in the form of an eagle and above all the mount (vahana) of the god Vishnu. He also appears in Buddhism and Jainism.",
+        "origin_and_history": "Garuda's parents are the sage Kashyapa and Vinata; his elder brother is Aruna, charioteer of the sun god Surya. The Rigveda already names a winged heavenly god called Garutman, and the Mahabharata equates him with Garuda. The Shatapatha Brahmana sees in him courage itself.",
+        "stories_and_traits": "A well-known tale says Garuda wanted to free his mother from servitude and brought the nectar of immortality, amrita, for this. Garuda is the enemy of the nagas, the serpent beings. In Buddhism he counts among the eight classes of superhuman beings; there he listens to the Buddha's sermons and guards Mount Sumeru.",
+        "today": "Garuda is part of the state symbols of India, Indonesia and Thailand. Ancient depictions include a pillar at Bharhut (around 100 BC), a relief from Gandhara (2nd century) and a Khmer statue (10th century). The Indian Air Force has a special unit called 'Garud'.",
+        "think_about_it": "Garuda stands for courage and loyalty. Why does a strong bird fit these two qualities so well?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Garuda"],
+    "korrekturen": "Seite nur zu etwa 25 % wörtlich gelesen; Abschnitte zu Jainismus, Kambodscha, China, Japan und Garuda Indonesia wurden nicht gelesen. Bestätigt: Vishnus Reittier, Feindschaft mit den Nagas, Wappen von Indonesien und Thailand, Gift-Besiegung nur als »Nektar der Unsterblichkeit« umschrieben. Korrigiert: Der Entwurf nennt »isst Schlangen«; die Gewalt wurde abstrakt gelassen. Die Fluggesellschaft Garuda Indonesia nur aus nicht geprüfter Zusammenfassung; weggelassen. Begegnung talk beibehalten: heilige Figur des Hinduismus; es spricht eine Tempelführerin.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Wessen Reittier ist Garuda?", "en": "Whose mount is Garuda?" },
+        "antworten": { "de": ["Vishnus", "Shivas", "Indras"], "en": ["Vishnu's", "Shiva's", "Indra's"] }
+      },
+      {
+        "frage": { "de": "Welche Länder führen Garuda unter anderem als Staatssymbol?", "en": "Which countries, among others, carry Garuda as a state symbol?" },
+        "antworten": { "de": ["Indonesien und Thailand", "Japan und Korea", "Ägypten und Griechenland"], "en": ["Indonesia and Thailand", "Japan and Korea", "Egypt and Greece"] }
+      }
+    ],
+    "spur": {
+      "de": "Auf einem alten Tempel sitzt ein steinerner Adler mit Menschengesicht. Die Besucher legen Blumen vor ihn und sprechen leise.",
+      "en": "On an old temple sits a stone eagle with a human face. Visitors lay flowers in front of it and speak softly."
+    },
+    "gruss": {
+      "de": "Ein großer goldener Adler breitet die Schwingen aus, und die Luft zittert. Neben ihm steht eine Tempelführerin und verneigt sich: »Er hört zu. Möchtest du etwas über ihn erfahren?«",
+      "en": "A great golden eagle spreads its wings, and the air trembles. Beside it a temple guide bows: 'He is listening. Would you like to learn about him?'"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Ich führe Gäste durch unseren Tempel. Garuda ist der Vogel, der Vishnu trägt, und viele Menschen sehen in ihm Mut und Treue.",
+          "en": "I guide visitors through our temple. Garuda is the bird who carries Vishnu, and many people see courage and loyalty in him."
+        },
+        {
+          "de": "In Indonesien und Thailand ist er sogar Teil des Staatssymbols. Auch im Buddhismus kennt man ihn, als einen der Zuhörer des Buddha.",
+          "en": "In Indonesia and Thailand he is even part of the state symbol. Buddhism also knows him, as one of those who listen to the Buddha."
+        },
+        {
+          "de": "Wir ehren ihn mit Blumen und Gebeten, nicht mit Waffen. Er ist ein Vorbild, kein Gegner.",
+          "en": "We honour him with flowers and prayers, not with weapons. He is a model, not an opponent."
+        }
+      ],
+      "dank": {
+        "de": "Danke fürs Zuhören. Möge der Mut dich begleiten.",
+        "en": "Thank you for listening. May courage go with you."
+      }
+    }
+  },
+  "gandharva-and-apsara": {
+    "name": { "de": "Gandharva und Apsara", "en": "Gandharva and Apsara" },
+    "hintergrund": {
+      "de": "Himmlische Musiker und Tänzerinnen am Hof des Gottes Indra. Sie stehen für Kunst und Schönheit und prüfen die Selbstbeherrschung von Weisen.",
+      "en": "Heavenly musicians and dancers at the court of the god Indra. They stand for art and beauty and test the self-control of sages."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Gandharvas und Apsaras sind himmlische Wesen in den indischen Religionen. Die männlichen Gandharvas sind göttliche Musiker und Sänger, die weiblichen Apsaras göttliche Tänzerinnen.",
+        "origin_and_history": "Im Rigveda taucht ein Gandharva als Hüter des Soma auf. Der Atharvaveda spricht von 6333 Gandharvas. Die Apsara war ursprünglich ein weiblicher Geist der Wolken und Gewässer und wurde später zu einer Nymphe oder Fee. Sie gilt oft als Ehefrau der Gandharvas.",
+        "stories_and_traits": "Beide dienen am Hof des Gottes Indra: Die Gandharvas spielen Musik, die Apsaras tanzen dazu in den Palästen der Götter. Von den Apsaras am Hof Indras sollen sechsundzwanzig jeweils eine Kunst der Aufführung verkörpern, deshalb vergleicht man sie mit den Musen der alten Griechen. Berühmt sind unter anderem Urvashi, Menaka, Rambha, Tilottama und Ghritachi. Es heißt, Apsaras würden manchmal zu Weisen geschickt, um sie von ihrer Übung abzulenken.",
+        "today": "Im Buddhismus sind Gandharvas einfache Götterwesen unter dem Wächter des Ostens. In Japan heißen die Apsaras Tennin, in Kerala gibt es Tempel für Gandharvas. Der berühmteste Gandharva Tumburu wird mit einem Pferdekopf dargestellt.",
+        "think_about_it": "Musik und Tanz galten als Gaben der Götter. Was bedeuten dir Musik oder Tanz?"
+      },
+      "en": {
+        "summary": "Gandharvas and apsaras are heavenly beings in the Indian religions. The male gandharvas are divine musicians and singers, the female apsaras divine dancers.",
+        "origin_and_history": "In the Rigveda a gandharva appears as guardian of the soma. The Atharvaveda speaks of 6,333 gandharvas. The apsara was originally a female spirit of clouds and waters and later became a nymph or fairy. She is often seen as the wife of the gandharvas.",
+        "stories_and_traits": "Both serve at the court of the god Indra: the gandharvas play music, and the apsaras dance to it in the palaces of the gods. Of the apsaras at Indra's court, twenty-six are each said to embody one performing art, which is why they are compared to the Muses of the ancient Greeks. Famous ones include Urvashi, Menaka, Rambha, Tilottama and Ghritachi. It is said apsaras were sometimes sent to sages to distract them from their practice.",
+        "today": "In Buddhism gandharvas are simple divine beings under the Guardian of the East. In Japan apsaras are called tennin, and in Kerala there are shrines for gandharvas. The most famous gandharva, Tumburu, is shown with a horse's head.",
+        "think_about_it": "Music and dance were seen as gifts of the gods. What do music or dance mean to you?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Gandharva", "https://en.wikipedia.org/wiki/Apsara"],
+    "korrekturen": "Beide Seiten nur zu etwa 30 % wörtlich gelesen. Bestätigt: himmlische Musiker und Tänzerinnen, Indras Hof, Verführung von Weisen als Prüfung (sachlich umschrieben). Ergänzt: Rigveda, Atharvaveda, 26 Apsaras, Tumburu. Der Tanz von Angkor Wat und Borobudur steht nur in der nicht geprüften Zusammenfassung; weggelassen. Sexualisierende Details weggelassen. Begegnung talk beibehalten: heilige Wesen lebender Religionen; es spricht eine Tänzerin.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "An wessen Hof dienen Gandharvas und Apsaras?", "en": "At whose court do gandharvas and apsaras serve?" },
+        "antworten": { "de": ["Am Hof des Gottes Indra", "Am Hof des Königs Rama", "Am Hof des Gottes Yama"], "en": ["At the court of the god Indra", "At the court of King Rama", "At the court of the god Yama"] }
+      },
+      {
+        "frage": { "de": "Wie viele Apsaras am Hof Indras verkörpern je eine Kunst?", "en": "How many of the apsaras at Indra's court each embody one art?" },
+        "antworten": { "de": ["Sechsundzwanzig", "Sieben", "Hundert"], "en": ["Twenty-six", "Seven", "A hundred"] }
+      }
+    ],
+    "spur": {
+      "de": "Aus dem Tempelgarten klingen Flöten und Trommeln, doch kein Musiker ist zu sehen. Auf dem Boden liegen frische Blüten, als wäre jemand getanzt.",
+      "en": "Flutes and drums sound from the temple garden, but no musician is in sight. Fresh blossoms lie on the ground as if someone had danced."
+    },
+    "gruss": {
+      "de": "Zwischen den Säulen dreht sich eine Tänzerin im Takt unsichtbarer Musik. Sie bleibt stehen und lächelt dir zu: »Setz dich, wenn du magst. Ich erzähle dir von uns.«",
+      "en": "Between the pillars a dancer turns to the beat of unseen music. She stops and smiles at you: 'Sit down if you like. I'll tell you about us.'"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Ich bin Tänzerin und erzähle, wie wir die Geschichten der Gandharvas und Apsaras in Tanz und Musik weitergeben.",
+          "en": "I am a dancer, and I tell how we pass on the stories of the gandharvas and apsaras in dance and music."
+        },
+        {
+          "de": "Die Gandharvas spielen für die Götter, die Apsaras tanzen dazu. In alten Texten heißt es, sie verkörpern die Künste selbst.",
+          "en": "The gandharvas play for the gods, and the apsaras dance to it. In old texts it is said they embody the arts themselves."
+        },
+        {
+          "de": "Wer tanzt oder musiziert, ehrt sie. Man muss keine Göttin sein, um mit Hingabe zu tanzen.",
+          "en": "Whoever dances or makes music honours them. You don't have to be a goddess to dance with devotion."
+        }
+      ],
+      "dank": {
+        "de": "Danke fürs Zuhören. Mögen Musik und Tanz dich begleiten.",
+        "en": "Thank you for listening. May music and dance go with you."
+      }
+    }
+  }
+}
