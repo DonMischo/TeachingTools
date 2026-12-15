@@ -76,18 +76,20 @@ export const ZEITEN: Record<Scharf, {
   taktDauer: number; taktHalb: number;
   /** verzeiht zu frühes Drücken und falsche Tasten */
   nachsichtig: boolean;
+  /** Ausweichen: so viele Augen hat der Wächter (ab drei ungerade, damit es eine Mehrheit gibt) */
+  augen: number;
 }> = {
   leicht: {
     konterDauer: 2.4, konterHalb: 0.13, reaktion: 1.4, folgeLaenge: 3, folgeZeit: 5, ladeZeit: 1.8, blockHalb: 0.15,
-    zielNoetig: 3, zielFade: 1.5, runenLaenge: 3, runenZeig: 0.8, kraftStoss: 0.12, kraftZug: 0.09, taktDauer: 1.8, taktHalb: 0.17, nachsichtig: true,
+    zielNoetig: 3, zielFade: 1.5, runenLaenge: 3, runenZeig: 0.8, kraftStoss: 0.12, kraftZug: 0.09, taktDauer: 1.8, taktHalb: 0.17, nachsichtig: true, augen: 2,
   },
   mittel: {
     konterDauer: 1.8, konterHalb: 0.09, reaktion: 0.9, folgeLaenge: 4, folgeZeit: 4, ladeZeit: 1.4, blockHalb: 0.1,
-    zielNoetig: 4, zielFade: 1.0, runenLaenge: 4, runenZeig: 0.6, kraftStoss: 0.1, kraftZug: 0.12, taktDauer: 1.3, taktHalb: 0.12, nachsichtig: false,
+    zielNoetig: 4, zielFade: 1.0, runenLaenge: 4, runenZeig: 0.6, kraftStoss: 0.1, kraftZug: 0.12, taktDauer: 1.3, taktHalb: 0.12, nachsichtig: false, augen: 3,
   },
   schwer: {
     konterDauer: 1.3, konterHalb: 0.06, reaktion: 0.6, folgeLaenge: 5, folgeZeit: 3.2, ladeZeit: 1.1, blockHalb: 0.07,
-    zielNoetig: 5, zielFade: 0.7, runenLaenge: 5, runenZeig: 0.45, kraftStoss: 0.09, kraftZug: 0.15, taktDauer: 0.95, taktHalb: 0.08, nachsichtig: false,
+    zielNoetig: 5, zielFade: 0.7, runenLaenge: 5, runenZeig: 0.45, kraftStoss: 0.09, kraftZug: 0.15, taktDauer: 0.95, taktHalb: 0.08, nachsichtig: false, augen: 5,
   },
 };
 
@@ -107,6 +109,8 @@ export interface Kampf {
   /** ausweichen: ab dieser Zeit ist der Pfeil zu sehen */
   ab: number;
   richtung: "links" | "rechts";
+  /** ausweichen: wohin jedes Auge schaut; die meisten Augen entscheiden (richtung), einzelne dürfen gegenläufig schauen */
+  augen: ("links" | "rechts")[];
   /** folge/runen: die Tasten und wie viele schon stimmen; ziel: Treffer bisher */
   folge: Taste[];
   pos: number;
@@ -139,13 +143,18 @@ export function neuerKampf(art: KampfArt, stufe: Scharf, zufall: () => number = 
   const Z = ZEITEN[stufe];
   const ab = art === "ausweichen" ? 0.6 + zufall() * 0.9 : 0;
   const richtung = zufall() < 0.5 ? "links" : "rechts";
+  // Augen: leicht zwei, die gleich schauen; mittel drei und schwer fünf, davon schauen einzelne gegenläufig (die Mehrheit zählt)
+  const anzahl = art === "ausweichen" ? Z.augen : 0;
+  const gegen = anzahl > 2 ? Math.min((anzahl - 1) / 2, Math.floor(zufall() * ((anzahl - 1) / 2 + 1)) + (anzahl > 3 ? 1 : 0)) : 0;
+  const augen: ("links" | "rechts")[] = Array.from({ length: anzahl }, (_, i) => (i < gegen ? (richtung === "links" ? "rechts" : "links") : richtung));
+  for (let i = augen.length - 1; i > 0; i--) { const j = Math.floor(zufall() * (i + 1)); [augen[i], augen[j]] = [augen[j], augen[i]]; }
   const laenge = art === "folge" ? Z.folgeLaenge : art === "runen" ? Z.runenLaenge : 0;
   const folge = Array.from({ length: laenge }, () => RICHTUNGEN[Math.floor(zufall() * 4)]);
   const dauer = art === "konter" ? Z.konterDauer : art === "ausweichen" ? ab + Z.reaktion : art === "folge" ? Z.folgeZeit
     : art === "block" ? 7 : art === "ziel" ? Z.zielNoetig * (Z.zielFade + 0.5) + (Z.nachsichtig ? 5 : 1.5)
     : art === "runen" ? laenge * Z.runenZeig + 0.4 + laenge * 1.8 : 9;
   return {
-    art, t: 0, dauer, stand: 0, halb: art === "block" ? Z.blockHalb : Z.konterHalb, ab, richtung, folge, pos: 0,
+    art, t: 0, dauer, stand: 0, halb: art === "block" ? Z.blockHalb : Z.konterHalb, ab, richtung, augen, folge, pos: 0,
     haelt: false, ladung: 0, ladeZeit: Z.ladeZeit,
     ziel: null, zielSeit: 0.5, noetig: Z.zielNoetig, fade: Z.zielFade,
     phase: art === "runen" ? "zeigen" : "eingeben", zeig: Z.runenZeig, zeigt: -1,

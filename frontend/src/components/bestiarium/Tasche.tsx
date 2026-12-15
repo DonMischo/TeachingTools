@@ -3,6 +3,7 @@
  * Tasche (Inventar) und Händler. Gleiche Gegenstände liegen gestapelt, die Farbe des Rahmens zeigt die Seltenheit,
  * seltene Stücke glänzen. Ausrüstung legt man hier an (sechs Plätze, je einer pro Wert); sie zählt im Duell an ihrem Ort dazu.
  */
+import { hilfAn, hilfsmittel, hilfUmschalten } from "@/lib/bestiarium/hilfsmittel";
 import { useState, type ReactNode } from "react";
 import { t, type Sprache } from "@/lib/bestiarium/daten";
 import { ORTE as DUELLORTE } from "@/lib/bestiarium/duell";
@@ -128,6 +129,26 @@ export function Tasche({ stand, sprache, setStand }: { stand: Stand; sprache: Sp
           </p>
         )}
       </section>
+
+      {hilfsmittel(stand).length > 0 && (
+        <section className="card p-3 flex flex-col gap-2" aria-label={de ? "Hilfsmittel" : "Utility"}>
+          <h2 className="font-bold">🧭 {de ? "Hilfsmittel" : "Utility"} <span className="text-sm font-normal text-muted">({hilfsmittel(stand).filter(id => hilfAn(stand, id)).length}/{hilfsmittel(stand).length})</span></h2>
+          <p className="text-sm text-muted">{de ? "Dein Reisebedarf aus den Regionen. Mit dem Häkchen schaltest du ein Stück an: Dann siehst du es an deiner Figur (die Fackel leuchtet nachts rund um dich). Den Weg in ein Gebiet öffnet der Besitz, nicht das Häkchen."
+            : "Your travel gear from the regions. Tick a piece to switch it on: you then see it on your figure (the torch lights the area around you at night). Owning a piece opens the way into a region, not the tick."}</p>
+          <ul className="grid gap-1.5 sm:grid-cols-2">
+            {hilfsmittel(stand).map(id => (
+              <li key={id}>
+                <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-line px-2 py-1.5 text-sm hover:bg-surface-hover">
+                  <input type="checkbox" className="size-4 accent-[var(--color-accent,#facc15)]" checked={hilfAn(stand, id)} onChange={() => setStand(s => hilfUmschalten(s, id))} />
+                  <DingBild id={id} groesse={28} />
+                  <span className="min-w-0 flex-1 truncate font-semibold" style={{ color: SELTENHEIT[DINGE[id].seltenheit].farbe }}>{t(DINGE[id].name, sprache)}</span>
+                  <span className="text-xs text-muted">{hilfAn(stand, id) ? (de ? "an" : "on") : (de ? "aus" : "off")}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="flex flex-col gap-2" aria-label={de ? "Beutel" : "Bag"}>
         <div className="flex flex-wrap items-center gap-2">

@@ -15,14 +15,14 @@
  */
 import { KAMPF_ARTEN, type KampfArt, type Stufe } from "@/lib/gebaeude/kampf";
 import { type Karte } from "./daten";
-import { HUETER_RANG } from "./gegner";
+import { REGION_TIEFE } from "./gegner";
 import { verliesMaterial } from "./gegenstaende";
 import type { Stand } from "./stand";
 import { ANGREIFER_MAX, SCHWEREN, freieKarten, gangIn, raumErgebnis, raumWert, type Raum, type RaumErgebnis, type Verlies } from "./verlies";
 import { zufallAus } from "./welt";
 
 /** Tiefe der Gegend für das Material: der Rang des Hüters der Region, in schweren Verliesen etwas mehr (wie die Belohnung am Ende) */
-export const verliesTiefe = (v: Pick<Verlies, "region" | "schwere">): number => (HUETER_RANG[v.region] ?? 2) + Math.max(0, SCHWEREN.indexOf(v.schwere) - 1);
+export const verliesTiefe = (v: Pick<Verlies, "region" | "schwere">): number => (REGION_TIEFE[v.region] ?? 2) + Math.max(0, SCHWEREN.indexOf(v.schwere) - 1);
 
 /** So viele Adern liegen im Verlies: eine bis drei, mit der Länge des Gangs mehr */
 export const anzahlFunde = (v: Pick<Verlies, "raeume" | "spass">): number => (v.spass ? 1 : Math.min(3, 1 + Math.floor(v.raeume.length / 3)));

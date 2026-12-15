@@ -193,7 +193,7 @@ function HandKarte({ id, d, sprache, gewaehlt, onClick, aus, tipp, versteckt = f
  * zeigt. Beide Seiten zusammen wählen drei Orte; bei ebenbürtigen Decks wirft eine Münze, wer zwei bekommt.
  */
 function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe, sprache, rang, fokus, proOrt, studiert, studiertGegner, prozent, prozentGegner, onFertig, onAuto }: {
-  gegnerKarte?: Karte; anteil: WahlAnteil; deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert; proOrt: number; studiert?: readonly string[]; studiertGegner?: readonly string[]; prozent?: number; prozentGegner?: number; onFertig(w: OrtArt[]): void; /** nur gegen schwächere Gegner: eine KI spielt das ganze Duell für dich */ onAuto?(): void;
+  gegnerKarte?: Karte; anteil: WahlAnteil; deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert; proOrt: number; studiert?: readonly string[]; studiertGegner?: readonly string[]; prozent?: number; prozentGegner?: number; onFertig(w: OrtArt[]): void; /** nur gegen deutlich schwächere Gegner: eine KI spielt das ganze Duell für dich */ onAuto?(): void;
 }) {
   const de = sprache === "de";
   const [pick, setPick] = useState<OrtArt[]>([]);
@@ -249,7 +249,7 @@ function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, s
       <div className="flex flex-wrap gap-2 justify-end">
         {onAuto && (
           <button className="btn-secondary mr-auto" onClick={onAuto}
-            title={de ? "Gegen schwächere Gegner: Eine KI wählt die Orte und spielt das Duell für dich. Du bekommst nur das Ergebnis." : "Against weaker opponents: an AI picks places and plays the duel for you. You only get the result."}>
+            title={de ? "Gegen deutlich schwächere Gegner: Eine KI wählt die Orte und spielt das Duell für dich. Du bekommst nur das Ergebnis." : "Against much weaker opponents: an AI picks places and plays the duel for you. You only get the result."}>
             🤖 {de ? "Automatisch spielen" : "Auto-play"}</button>
         )}
         <button className="btn-primary" onClick={() => onFertig(pick)}>
@@ -306,7 +306,7 @@ function DuellGegenComputer(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlB
     const cw = computerWahl(p.gegnerDeck, anteil.gegner, p.fokus);
     return { orte: orteAus([], cw, Math.random, 1), heim: [undefined, cw[0]] };
   });
-  // Autospiel: nur gegen schwächere Gegner; die KI wählt die Orte und spielt das ganze Duell
+  // Autospiel: nur gegen deutlich schwächere Gegner (etwas schwächere müssen gespielt werden); die KI wählt die Orte und spielt das ganze Duell
   const [autoErg, setAutoErg] = useState<AutoErgebnis | null>(null);
   const autoStart = () => {
     const w = computerWahl(p.deck, anteil.ich);
@@ -331,7 +331,7 @@ function DuellGegenComputer(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlB
   if (!orte) {
     return <OrtWahl anteil={anteil} deck={p.deck} gegnerDeck={p.gegnerDeck} gegnerName={p.gegnerName} gegnerKarte={p.gegnerKarte} legende={p.legende} stufe={p.stufe ?? "mittel"} sprache={p.sprache} rang={p.gegnerRang} fokus={p.fokus}
       proOrt={duellRegeln(p.deck, p.gegnerDeck, p.meineStufe, p.gegnerRang, hoeher).proOrt} studiert={p.studiert} studiertGegner={p.gegnerStudiert} prozent={p.wahlBonus?.prozent} prozentGegner={p.wahlBonus?.prozentGegner}
-      onAuto={anteil.stufe <= 2 ? autoStart : undefined}
+      onAuto={anteil.stufe <= 1 ? autoStart : undefined}
       onFertig={w => {
         const cw = computerWahl(p.gegnerDeck, anteil.gegner, p.fokus);
         // Heimatort jeder Seite: der erste gewählte Ort (Wildnis +2); wer nichts gewählt hat, behält den gelosten
@@ -583,7 +583,7 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
           <button className="btn-secondary" onClick={() => { if (fern && !d.ende) fern.senden({ art: "aufgeben" }, angewendet.current); onEnde("aufgegeben"); }}>{tx(L.aufgeben, sprache)}</button>
         </span>
       </div>
-      <div className="flex gap-2 overflow-x-auto pt-3 pb-1">
+      <div className="flex flex-wrap gap-2 pt-3 pb-1">
         {d.seiten[0].hand.filter(id => !neuGezogen?.[0].includes(id)).map(id => (
           <HandKarte key={id} id={id} d={d} sprache={sprache} gewaehlt={wahl === id} aus={!meinZug || kniffOrt !== null} tipp={tippVon(id, setTipp)}
             versteckt={!!ziehen?.karten.includes(id) && !ziehen.da.includes(id)} onClick={() => setWahl(w => (w === id ? null : id))} />

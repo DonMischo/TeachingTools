@@ -181,20 +181,20 @@ const GESCHMIEDET: Record<string, Ding> = {
 export interface Rezept { id: string; ergebnis: string; zutaten: Record<string, number>; taler: number; /** nur einmal fertigbar */ einmalig?: boolean }
 const rezept = (ergebnis: string, taler: number, zutaten: Record<string, number>): Rezept => ({ id: ergebnis, ergebnis, taler, zutaten });
 export const REZEPTE: Rezept[] = [
-  // magisch (+2): nur gewöhnliches Material, damit man früh schmieden kann
-  rezept("stahlhandschuhe", 80, { eisenbarren: 3, lederstreifen: 2 }),
-  rezept("silberstab", 80, { hartholz: 3, eisenbarren: 1 }),
-  rezept("gelehrtenhaube", 80, { lederstreifen: 3, hartholz: 1 }),
-  rezept("stahlstiefel", 80, { eisenbarren: 2, lederstreifen: 3 }),
-  rezept("silberbeutel", 80, { lederstreifen: 4, eisenbarren: 1 }),
-  // episch (+3): der magische Vorgänger und zwei seltene Stoffe aus den Verliesen
-  rezept("schuppenhandschuhe", 250, { stahlhandschuhe: 1, drachenschuppe: 2 }),
-  rezept("runenglasstab", 250, { silberstab: 1, runenglas: 2 }),
-  rezept("mondsilberreif", 250, { gelehrtenhaube: 1, mondsilber: 2 }),
-  rezept("schattenstiefel", 250, { stahlstiefel: 1, schattenseide: 2 }),
-  rezept("mondsilberbeutel", 250, { silberbeutel: 1, mondsilber: 2 }),
-  // legendär: das Talisman-Fach
-  rezept("sternenamulett", 1200, { sternenkern: 1, drachenschuppe: 1, runenglas: 1 }),
+  // magisch (+2): gewöhnliches Material in größeren Mengen, dazu Silbererz aus den Verliesen (ein Verlies gibt eins bis zwei Stücke)
+  rezept("stahlhandschuhe", 80, { eisenbarren: 5, lederstreifen: 3, silbererz: 2 }),
+  rezept("silberstab", 80, { hartholz: 5, eisenbarren: 2, silbererz: 2 }),
+  rezept("gelehrtenhaube", 80, { lederstreifen: 5, hartholz: 2, silbererz: 2 }),
+  rezept("stahlstiefel", 80, { eisenbarren: 4, lederstreifen: 4, silbererz: 2 }),
+  rezept("silberbeutel", 80, { lederstreifen: 6, eisenbarren: 2, silbererz: 2 }),
+  // episch (+3): drei magische Stücke derselben Art und ein besonderer Stoff aus den tieferen Verliesen
+  rezept("schuppenhandschuhe", 250, { stahlhandschuhe: 3, drachenschuppe: 1 }),
+  rezept("runenglasstab", 250, { silberstab: 3, runenglas: 1 }),
+  rezept("mondsilberreif", 250, { gelehrtenhaube: 3, mondsilber: 1 }),
+  rezept("schattenstiefel", 250, { stahlstiefel: 3, schattenseide: 1 }),
+  rezept("mondsilberbeutel", 250, { silberbeutel: 3, mondsilber: 1 }),
+  // legendär: das Talisman-Fach. Von jeder epischen Art ein Stück (fünf Arten), dazu die Spitzenstoffe der tiefsten Verliese
+  rezept("sternenamulett", 1200, { schuppenhandschuhe: 1, runenglasstab: 1, mondsilberreif: 1, schattenstiefel: 1, mondsilberbeutel: 1, sternenkern: 1, drachenschuppe: 1, runenglas: 1 }),
 ];
 /** Rezepte des Fallenstellers: Köder aus Fundstücken und Gaben, dazu Reisebedarf für die höheren Gebiete (zugang.ts); jedes Stück Reisebedarf braucht einen besonderen Stoff (REISE_STOFFE_DINGE) */
 export const KOEDER_REZEPTE: Rezept[] = [
@@ -369,13 +369,23 @@ export function verliesMaterial(schluessel: string, mal: number, raeume: number,
   return aus;
 }
 
-/** Arena: Drei Ränge, je ein Duell gegen einen Meister der Arena. Eintritt zahlt man vorher; wer gewinnt, bekommt Preis und Material. */
-export interface ArenaRang { nr: 1 | 2 | 3; name: Text; eintritt: number; preis: number; /** Material, aus dem der Preis fest gewürfelt wird */ material: string[] }
+/**
+ * Arena: Fünf Ränge, einer je Stufe (man wählt den Rang bis zur eigenen Stufe), je ein Duell gegen einen Meister der Arena. Die Meister
+ * spielen mit Hüter-Decks ihrer Stufe (die stärksten Karten, bis zu drei Sterne je Karte). Eintritt zahlt man vorher; wer gewinnt, bekommt
+ * Preis und Material. Nach jedem Antreten ruht der Rang ARENA_PAUSE_MS (Stand.arenaPause).
+ */
+export interface ArenaRang { nr: 1 | 2 | 3 | 4 | 5; name: Text; eintritt: number; preis: number; /** Material, aus dem der Preis fest gewürfelt wird */ material: string[] }
 export const ARENA: ArenaRang[] = [
   { nr: 1, name: { de: "Bronze-Käfig", en: "Bronze cage" }, eintritt: 10, preis: 30, material: ["eisenbarren", "lederstreifen", "hartholz", "silbererz"] },
   { nr: 2, name: { de: "Silber-Ring", en: "Silver ring" }, eintritt: 30, preis: 80, material: ["silbererz", "mondsilber", "schattenseide"] },
   { nr: 3, name: { de: "Goldene Grube", en: "Golden pit" }, eintritt: 80, preis: 200, material: ["mondsilber", "schattenseide", "drachenschuppe", "runenglas"] },
+  { nr: 4, name: { de: "Platin-Halle", en: "Platinum hall" }, eintritt: 200, preis: 500, material: ["mondsilber", "schattenseide", "drachenschuppe", "runenglas"] },
+  { nr: 5, name: { de: "Diamant-Kuppel", en: "Diamond dome" }, eintritt: 500, preis: 1200, material: ["drachenschuppe", "runenglas", "sternenkern"] },
 ];
+/** So lange ruht ein Rang der Arena nach dem Antreten (Echtzeit): Die Meister brauchen Erholung, und man grast die Arena nicht ab */
+export const ARENA_PAUSE_MS = 10 * 60 * 1000;
+/** Wann ist der Rang wieder offen? (0: jetzt) */
+export const arenaRuhtBis = (s: Pick<Stand, "arenaPause">, nr: number): number => s.arenaPause?.[nr] ?? 0;
 export const ARENA_MEISTER: Text[] = [
   { de: "Gunnar der Eiserne", en: "Gunnar the Iron" }, { de: "Schwester Morgaine", en: "Sister Morgaine" }, { de: "Der Maskierte Pfau", en: "The Masked Peacock" },
   { de: "Bruno Fausthammer", en: "Bruno Fisthammer" }, { de: "Lady Nebelschleier", en: "Lady Mistveil" }, { de: "Kapitän Sturmbart", en: "Captain Stormbeard" },

@@ -372,6 +372,8 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; /** 3D-Figur
   city: [
     { id: "wache", figur: "townsfolk_m", look: "waechter_m", p: [36, 45], name: { de: "Torwächter Hartmut", en: "Hartmut the gate guard" },
       satz: { de: "Durch das Südtor kommst du ins Dorf. Jede Region hat einen blauen Stein: Berühr ihn, dann bringt er dich jederzeit hierher zurück.", en: "The south gate leads to the village. Every region has a blue stone: touch it, and it will bring you back here any time." } },
+    { id: "pruefer", figur: "king", look: "adlige_m", p: [43, 25], name: { de: "Stufenprüfer Alderic", en: "Alderic the examiner" },
+      satz: { de: "Ich prüfe, wer reif für die nächste Stufe ist. Wer die drei Hüter einer Stufe geschlagen hat, tritt bei mir zur Prüfung an.", en: "I test who is ready for the next level. Whoever has beaten the three keepers of a level faces me in the examination." } },
     { id: "marktfrau", figur: "townsfolk_f", look: "haendler_w", p: [35, 29], name: { de: "Marktfrau Jorinde", en: "Jorinde the market woman" }, laden: "waren",
       satz: { de: "Die Große Bibliothek steht drüben, östlich vom Kanal, unter der grünen Kuppel. Oben im Norden thront die Burg. Lexi wartet dort auf die verlorenen Seiten.", en: "The Great Library stands east of the canal, under the green dome. Lexi is waiting there for the lost pages." } },
     { id: "spielmann", figur: "merchant", look: "barde_m", p: [40, 29], name: { de: "Bänkelsänger Veit", en: "Veit the ballad singer" },

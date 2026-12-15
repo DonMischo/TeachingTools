@@ -10,15 +10,19 @@ const rang = (r: string) => HUETER_RANG[r] ?? 3;
 
 describe("Rat zum nächsten Hüter", () => {
   it("schickt nicht zur Burgherrin, wenn sie einen Gesellen ablehnt", () => {
-    const s = stand({ hueter: ["village", "forest", "waters", "dark_forest"] });
+    const s = stand({ hueter: ["village", "forest", "waters", "pruefung:1", "dark_forest"] });
     expect(stufeVon(s).nr).toBe(2);
-    expect(abstandZu(2, rang("castle"))).toBe("zuhoch");
-    const rat = naechsterHueter(s, rang);
+    // Hüter spielen eine Stufe über ihrem Gebiet: Die Burg (Gebiet der Stufe 2) hat Rang 3, ein Geselle fordert sie also noch
+    expect(rang("castle")).toBe(3);
+    // Wäre ihr Rang zwei Stufen über dem Gesellen, wiese der Rat an ihr vorbei
+    const strenger = (r: string) => (r === "castle" ? 5 : rang(r));
+    expect(abstandZu(2, strenger("castle"))).toBe("zuhoch");
+    const rat = naechsterHueter(s, strenger);
     expect(rat?.region).not.toBe("castle");
-    expect(abstandZu(stufeVon(s).nr, rang(rat!.region))).not.toBe("zuhoch");
+    expect(abstandZu(stufeVon(s).nr, strenger(rat!.region))).not.toBe("zuhoch");
   });
   it("ohne Ränge bleibt es bei der Reihenfolge der Gebiete", () => {
-    expect(naechsterHueter(stand({ hueter: ["village", "forest", "waters", "dark_forest"] }))?.region).toBe("castle");
+    expect(naechsterHueter(stand({ hueter: ["village", "forest", "waters", "pruefung:1", "dark_forest"] }))?.region).toBe("castle");
   });
 });
 

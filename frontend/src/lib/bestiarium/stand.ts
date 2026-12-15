@@ -49,6 +49,10 @@ export interface Stand {
   geschmiedet?: number;
   /** Siege in der Arena (für den Preis und die Anzeige) */
   arenaSiege?: number;
+  /** Spielstand kennt die Stufenprüfung (stufen.ts pruefungNachtragen) */
+  pruefungV?: 1;
+  /** Arena: bis wann ein Rang (je Stufe) nach dem Antreten ruht (Echtzeit in ms) */
+  arenaPause?: Record<number, number>;
   /** Nacht in der Hauptstadt: Man schläft in einem Bett bis zur Nacht (oder bis zum Morgen); `nachtNr` zählt die Nächte */
   nacht?: boolean;
   nachtNr?: number;
@@ -58,6 +62,8 @@ export interface Stand {
   schwer?: boolean;
   /** Fackel ausgeschaltet (sie leuchtet sonst nachts rund um die Figur) */
   fackelAus?: boolean;
+  /** Hilfsmittel (Reisebedarf), die ausgeschaltet sind (hilfsmittel.ts); die Fackel merkt sich ihr Häkchen in fackelAus */
+  reiseAus?: string[];
   /** Rezepte, die es nur einmal gibt und die schon gefertigt wurden (Kennungen der Rezepte) */
   gefertigt?: string[];
   /** Errungene Erfolge: Kennung → Zeitpunkt (ms), siehe erfolge.ts */
@@ -329,4 +335,16 @@ export function ersetzeAlteKarten(s: Stand): Stand {
   if (s.erschienen) { const e: typeof s.erschienen = {}; for (const [a, n] of Object.entries(s.erschienen)) e[id(a)] = n; neu.erschienen = e; }
   if (s.gesichtet) { const g: typeof s.gesichtet = {}; for (const [a, n] of Object.entries(s.gesichtet)) g[id(a)] = n; neu.gesichtet = g; }
   return neu;
+}
+
+/** Teleportmenü: je Region, wie viele ihrer Wesen schon gefangen sind (Karte getroffen oder studiert) und wie viele dort leben (ohne Mimik) */
+export function fangJeRegion(s: Stand): Record<string, { hat: number; alle: number }> {
+  const aus: Record<string, { hat: number; alle: number }> = {};
+  for (const k of KARTEN) {
+    if (k.id === "mimic") continue;
+    const r = aus[k.region] ??= { hat: 0, alle: 0 };
+    r.alle++;
+    if (besitzt(s, k.id)) r.hat++;
+  }
+  return aus;
 }

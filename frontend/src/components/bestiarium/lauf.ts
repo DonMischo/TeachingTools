@@ -77,6 +77,8 @@ export interface WeltProps {
   ort?: string; saat?: string;
   /** Die Fackel brennt (nachts: Licht rund um die Figur) */
   fackel?: boolean;
+  /** angeschaltete Hilfsmittel, die man an der Figur sieht (hilfsmittel.ts) */
+  traegt?: string[];
   /** Lager in der Wildnis (3D): Hier stehen Bettrolle und Feuer in der Szene */
   lager?: Punkt | null;
   /** Wohin die Spielfigur gehen soll (Klick auf eine Markierung der Karte): ein neuer Auftrag je `nr` */

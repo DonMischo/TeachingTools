@@ -11,8 +11,12 @@ import { ortName, STADT } from "@/lib/bestiarium/welt";
 
 const ROEMISCH = ["I", "II", "III", "IV", "V"];
 
-export function SteinReise({ ziele, sprache, onReise }: {
+/** Wie viele Wesen einer Region schon gefangen sind (hat) von allen, die dort leben (alle) */
+export type Fang = { hat: number; alle: number };
+
+export function SteinReise({ ziele, sprache, onReise, fang }: {
   ziele: { ort: string; aktiv: boolean; hier: boolean }[];
+  fang?: Record<string, Fang>;
   sprache: Sprache;
   onReise(ort: string): void;
 }) {
@@ -22,6 +26,11 @@ export function SteinReise({ ziele, sprache, onReise }: {
   const stufen = [...new Set(mitStufe.map(z => z.stufe))] as StufeNr[];
   const [reiter, setReiter] = useState<StufeNr>(() => mitStufe.find(z => z.hier)?.stufe ?? stufen[0] ?? 1);
   const liste = mitStufe.filter(z => z.stufe === reiter);
+  const zaehler = (ort: string) => {
+    const f = fang?.[ort];
+    if (!f || !f.alle) return null;
+    return <span className={`shrink-0 rounded-full border px-2 py-0.5 text-xs tabular-nums ${f.hat >= f.alle ? "border-ok text-ok" : "border-line text-muted"}`} title={de ? "Gefangene Wesen dieser Region" : "Creatures caught in this region"}>🃏 {f.hat}/{f.alle}</span>;
+  };
 
   return (
     <div className="flex flex-col gap-3">
@@ -46,6 +55,7 @@ export function SteinReise({ ziele, sprache, onReise }: {
             <li key={z.ort} className="flex items-center gap-3 rounded-lg border border-line-active bg-surface px-2 py-1.5 opacity-60" aria-current="location">
               <span aria-hidden className="grid size-8 place-items-center rounded-md border-2 border-accent text-accent">✦</span>
               <span className="flex-1 font-semibold text-fg">{z.name}</span>
+              {zaehler(z.ort)}
               <span className="text-xs italic text-muted">{de ? "Du bist hier" : "You are here"}</span>
             </li>
           );
@@ -53,6 +63,7 @@ export function SteinReise({ ziele, sprache, onReise }: {
             <li key={z.ort} className="flex items-center gap-3 rounded-lg border border-dashed border-line px-2 py-1.5 opacity-45" aria-disabled>
               <span aria-hidden className="grid size-8 place-items-center rounded-md border border-dashed border-line text-muted">·</span>
               <span className="flex-1 text-muted">{z.name}</span>
+              {zaehler(z.ort)}
               <span aria-hidden className="text-xs">🔒</span>
             </li>
           );
@@ -62,6 +73,7 @@ export function SteinReise({ ziele, sprache, onReise }: {
                 className="group flex w-full items-center gap-3 rounded-lg border border-line bg-surface px-2 py-1.5 text-left hover:border-line-active hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-accent">
                 <span aria-hidden className="grid size-8 place-items-center rounded-md bg-accent text-accent-fg shadow-sm group-hover:scale-105 transition-transform">✦</span>
                 <span className="flex-1 font-semibold text-fg">{z.name}</span>
+                {zaehler(z.ort)}
               </button>
             </li>
           );

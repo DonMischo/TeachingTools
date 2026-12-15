@@ -251,7 +251,8 @@ export function gegnerDeck(regionRoh: string, kern: string | null, hueter = fals
   // leihen sie sich Karten aus den Nachbarregionen und zuletzt aus allen, sonst wäre ein Meister im Moor schwächer als ein Lehrling im Dorf.
   const taugt = (p: string[]) => p.length >= karten + 2 && erreichbar(p) >= budget * 0.9;
   const pool = taugt(eigene) ? eigene : taugt(nachbarn) ? nachbarn : alle;
-  if (hueter && !fokus) return besteDeck(pool, undefined, budget, karten, dreiLimit);
+  // Hüter: die stärksten Karten; mit Schwerpunkt zählt der Wert dort mit (jeder Hüter setzt auf etwas anderes), ohne wie bisher
+  if (hueter) return besteDeck(pool, undefined, budget, karten, dreiLimit, fokus ? k => kraft(k) * (1 + k.werte[fokus] / 40) : undefined);
   // Trainer: die stärksten Karten im Budget, wie eine Spielerin sie wählen würde. Ihr Schwerpunkt zählt etwas mehr, dazu eine kleine,
   // feste Streuung je Trainer: So spielen nicht alle einer Region dasselbe Deck, aber alle so stark, wie es ihre Stufe hergibt.
   if (trainer) {

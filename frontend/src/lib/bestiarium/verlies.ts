@@ -177,12 +177,18 @@ export function verliesFuer(saat: string, region: string, nr: number, art: Bioto
     if (leicht.length) kandidaten = leicht; else spass = false;
   }
   // Wie schwer es werden soll (0 leicht … 1 am schwersten): fest je Stelle und Besuch, leichte Verliese etwas häufiger
-  const ziel = spass ? 0 : Math.pow(zufallAus(`${saat}:${region}:${nr}:schwere:${mal}`)(), 1.5);
-  // In den schwersten Verliesen wartet eher eine Legende, in leichten kaum
-  const gewicht = (k: Karte) => (k.begegnung === "legendary_duel" ? (ziel >= 0.75 ? 6 : ziel >= 0.5 ? 1 : 0.2) : 3);
-  let w = rnd() * kandidaten.reduce((n, k) => n + gewicht(k), 0);
-  let boss = kandidaten[kandidaten.length - 1];
-  for (const k of kandidaten) { w -= gewicht(k); if (w <= 0) { boss = k; break; } }
+  const zielRoh = spass ? 0 : Math.pow(zufallAus(`${saat}:${region}:${nr}:schwere:${mal}`)(), 1.5);
+  // Das Wesen im Innersten wechselt mit jedem Besuch: Die Kandidaten stehen je Stelle in fester Reihenfolge, und jedes geschaffte Verlies
+  // rückt eins weiter (so zieht nie dasselbe Wesen wieder ein, solange es mehr als eines gibt). In den schwersten Verliesen wartet eher
+  // eine Legende, in leichten kaum: Wer dafür zu leicht ist, kommt in der Reihe nach hinten.
+  const reihe = kandidaten.map(k => ({ k, r: zufallAus(`${saat}:${region}:${nr}:boss:${k.id}`)() }))
+    .sort((a, b) => a.r - b.r || a.k.id.localeCompare(b.k.id)).map(x => x.k);
+  const passt = (k: Karte) => (k.begegnung !== "legendary_duel" || zielRoh >= 0.5);
+  const reihePasst = reihe.some(passt) ? reihe.filter(passt) : reihe;
+  const boss = reihePasst[((mal % reihePasst.length) + reihePasst.length) % reihePasst.length];
+  const dreiSterne = !spass && (boss.sterne >= 3 || boss.begegnung === "legendary_duel");
+  // Verliese mit einem Dreisterne-Wesen im Innersten sind schwerer: mindestens mittlere Größe und Stärke, Legenden noch mehr
+  const ziel = spass ? 0 : dreiSterne ? Math.max(zielRoh, boss.begegnung === "legendary_duel" ? 0.7 : 0.5 + 0.3 * zielRoh) : zielRoh;
   const haupt = besterWert(boss), neben = zweiterWert(boss);
   const legendaer = boss.begegnung === "legendary_duel";
 
@@ -215,9 +221,11 @@ export function verliesFuer(saat: string, region: string, nr: number, art: Bioto
   const summeHaupt = alle.reduce((n, k) => n + k.werte[haupt], 0), summeNeben = alle.reduce((n, k) => n + k.werte[neben], 0);
   const anspruch = alle.reduce((n, k) => n + raumWert(k, haupt, neben), 0);
   const wertung = anspruch / Math.max(1, hoechst);
-  const schwere: Schwere = spass ? "normal" : schwereVon(wertung);
+  let schwere: Schwere = spass ? "normal" : schwereVon(wertung);
+  if (dreiSterne && SCHWEREN.indexOf(schwere) < SCHWEREN.indexOf("schwer")) schwere = "schwer";   // nie »normal« mit einem Dreisterne-Wesen im Innersten
   // Das Duell im Innersten: normal und schwer auf deiner Stufe (gleich viele Karten), episch eine, legendär zwei Stufen darüber
-  const rang = Math.min(5, meine.nr + (schwere === "legendaer" ? 2 : schwere === "episch" ? 1 : 0)) as StufeNr;
+  // (ein Dreisterne-Wesen spielt eine Stufe höher als der Schwerere ihm sonst gäbe: die Spielerin braucht ihre besten Karten)
+  const rang = Math.min(5, meine.nr + (schwere === "legendaer" ? 2 : schwere === "episch" ? 1 : 0) + (dreiSterne && schwere !== "legendaer" ? 1 : 0)) as StufeNr;
   return {
     key: `${region}:${nr}`, region, art, haupt, neben, raeume, boss, legendaer, spass: spass || undefined, rang, stufe: meine.nr,
     karten: alle.length, anspruch, summeHaupt, summeNeben, hoechst, wertung, schwere,

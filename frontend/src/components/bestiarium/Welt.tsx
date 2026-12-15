@@ -14,6 +14,7 @@ import { useLauf, type WeltProps } from "./lauf";
 import { kachelSchluessel, kacheln } from "./umlandBild";
 import { STREIF_MS } from "@/lib/bestiarium/weltbau";
 import { figurBogen, REIHEN } from "./FigurWahl";
+import { Ausstattung } from "./Ausstattung";
 import { FACKEL_REICHWEITE, istFinster, LEUCHTEND } from "@/lib/bestiarium/licht";
 import { regionVon } from "@/lib/bestiarium/welt";
 import { useFigurBogen } from "./figurBogen";
@@ -178,6 +179,7 @@ export default function Welt(props: WeltProps) {
             <div ref={figur} className="absolute pointer-events-none" aria-label="Spielfigur" role="img" data-feld={`${pos[0]},${pos[1]}`}
               style={{ left: 0, top: 0, opacity: schleicht ? 0.72 : 1 }}>
               <Sprite src={eigene ?? sp.src} frame={lauf[0]} scale={2} animation={geht ? { frames: lauf, fps: schleicht ? 4 : 8 } : undefined} />
+              <Ausstattung ids={props.traegt} />
             </div>
             {props.begleiter && <div ref={gefaehrte} className="absolute left-0 top-0 pointer-events-none" aria-label="Begleiter" role="img">{props.begleiter.bild}</div>}
             {/* Kronen, Dächer und Nebel liegen über Figur und Wesen: wer dahinter steht, ist verdeckt */}

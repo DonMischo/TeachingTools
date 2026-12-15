@@ -104,13 +104,15 @@ interface DuellBild {
   art: KampfArt; halb: number;
   /** Ausweichen: erst nach der Pause bekannt */
   richtung: "links" | "rechts" | null;
+  /** Ausweichen: wohin jedes Auge schaut (erst nach der Pause bekannt) und wie viele es sind */
+  augen: ("links" | "rechts")[] | null; augenAnzahl: number;
   folge: Taste[]; pos: number;
   /** Schildblock: Schild oben? · Schwachstelle: leuchtende Seite, nötige Treffer · Runen: Phase, leuchtende Rune */
   haelt: boolean; ziel: Taste | null; noetig: number; phase: "zeigen" | "eingeben"; zeigt: number;
   ergebnis: "gut" | "schlecht" | null; reaktion: number | null;
 }
 const bildVon = (k: Kampf, gezeigt: boolean): DuellBild => ({
-  art: k.art, halb: k.halb, richtung: gezeigt ? k.richtung : null, folge: k.folge, pos: k.pos,
+  art: k.art, halb: k.halb, richtung: gezeigt ? k.richtung : null, augen: gezeigt ? k.augen : null, augenAnzahl: k.augen.length, folge: k.folge, pos: k.pos,
   haelt: k.haelt, ziel: k.ziel, noetig: k.noetig, phase: k.phase, zeigt: k.zeigt, ergebnis: k.ergebnis, reaktion: k.reaktion,
 });
 /** Runen der vier Richtungen, je in eigener Farbe */
@@ -1206,21 +1208,24 @@ export default function FreiWelt({
             )}
             {duell.art === "ausweichen" && (
               <>
-                {/* zwei Augen starren dich an, blinzeln und schauen dann nach links oder rechts */}
-                <div ref={augenEl} className="h-20 flex items-center gap-3" data-richtung={duell.richtung ?? ""} style={{ "--lid": "0" } as CSSProperties}>
-                  {[0, 1].map(i => (
-                    <div key={i} className="relative w-16 h-12 rounded-[50%] bg-white border-[3px] border-gray-900 overflow-hidden">
-                      <div className="absolute left-1/2 top-1/2 w-7 h-7 -ml-3.5 -mt-3.5 rounded-full bg-gray-900 transition-transform duration-75"
-                        style={{ transform: duell.richtung ? `translateX(${duell.richtung === "links" ? -17 : 17}px)` : "scale(1.15)" }}>
-                        <div className="absolute left-1.5 top-1.5 w-2 h-2 rounded-full bg-white" />
+                {/* der Wächter starrt dich an, blinzelt und schaut dann: Die meisten Augen zeigen den Weg, einzelne schauen gegenläufig */}
+                <div ref={augenEl} className="min-h-20 flex flex-wrap items-center justify-center gap-2 max-w-[22rem]" data-richtung={duell.richtung ?? ""} style={{ "--lid": "0" } as CSSProperties}>
+                  {Array.from({ length: Math.max(2, duell.augenAnzahl) }, (_, i) => {
+                    const dir = duell.augen?.[i] ?? null, klein = duell.augenAnzahl > 3;
+                    return (
+                      <div key={i} className={`relative ${klein ? "w-11 h-8" : "w-16 h-12"} rounded-[50%] bg-white border-[3px] border-gray-900 overflow-hidden`}>
+                        <div className={`absolute left-1/2 top-1/2 ${klein ? "w-5 h-5 -ml-2.5 -mt-2.5" : "w-7 h-7 -ml-3.5 -mt-3.5"} rounded-full bg-gray-900 transition-transform duration-75`}
+                          style={{ transform: dir ? `translateX(${(dir === "links" ? -1 : 1) * (klein ? 11 : 17)}px)` : "scale(1.15)" }}>
+                          <div className="absolute left-1 top-1 w-1.5 h-1.5 rounded-full bg-white" />
+                        </div>
+                        <div className="absolute inset-x-0 top-0 bg-violet-700 border-b-[3px] border-gray-900" style={{ height: "calc(var(--lid) * 100%)" }} />
                       </div>
-                      <div className="absolute inset-x-0 top-0 bg-violet-700 border-b-[3px] border-gray-900" style={{ height: "calc(var(--lid) * 100%)" }} />
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
                 <p className="text-xs text-muted text-center">
                   {duell.ergebnis === "gut" && duell.reaktion !== null ? `Reaktion: ${duell.reaktion.toFixed(2).replace(".", ",")} s`
-                    : duell.richtung ? "Schnell dorthin, wohin die Augen schauen!" : "Achtung … nach dem Blinzeln schauen die Augen, wohin du ausweichst (A/D oder ←/→)."}
+                    : duell.richtung ? (duell.augenAnzahl > 2 ? "Schnell dorthin, wohin die meisten Augen schauen!" : "Schnell dorthin, wohin die Augen schauen!") : "Achtung … nach dem Blinzeln schauen die Augen, wohin du ausweichst (A/D oder ←/→)."}
                 </p>
                 <div className="flex gap-3">
                   {(["links", "rechts"] as const).map(t => (

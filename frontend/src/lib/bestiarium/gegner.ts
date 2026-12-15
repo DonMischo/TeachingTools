@@ -5,7 +5,7 @@
  */
 import { KARTEN, WERTE, type Karte, type Text, type Wert } from "./daten";
 import { besterWert, ORTE, type OrtArt, type Stufe as KiStufe } from "./duell";
-import { gebietStufe, stufeNr, type StufeNr } from "./stufen";
+import { gebietStufe, GEBIET_STUFE, stufeNr, type StufeNr } from "./stufen";
 import { DORFLEUTE, regionVon, STADT } from "./welt";
 import { trainerSchwere } from "./deck";
 import { beuteKarte, type Stand } from "./stand";
@@ -90,7 +90,7 @@ const SPRUCH: Record<Wert, Text> = {
   elu: T("Ich bin schwer zu fassen: Tarnung ist mein Spiel. Zeig, dass du mich findest.", "I am hard to pin down: stealth is my game. Show that you can find me."),
   soc: T("Ein gutes Wort gewinnt jedes Spiel. Ich setze auf Charme.", "A good word wins every game. I rely on charm."),
 };
-const KEIN_TRAINER = new Set(["hueter", "lexi", "arenameister", "schmied-laden"]);
+const KEIN_TRAINER = new Set(["hueter", "pruefer", "lexi", "arenameister", "schmied-laden"]);
 function weitereTrainer(): Record<string, Trainer> {
   const aus: Record<string, Trainer> = {};
   const jeStufe: Record<number, number> = {};
@@ -149,13 +149,43 @@ const ALTE_TRAINER: Record<string, string> = {
 export const trainerListe = (liste: string[] | undefined): string[] => [...new Set((liste ?? []).map(x => ALTE_TRAINER[x] ?? x))];
 export const trainerBesiegt = (liste: string[] | undefined, key: string): boolean => trainerListe(liste).includes(key);
 
-/** Stufe der Hüter je Region: die ersten Kapitel sind leichter */
-export const HUETER_RANG: Record<string, StufeNr> = {
-  village: 1, village_japan: 3, forest: 2, waters: 2, mythic_forest: 5, dark_forest: 3, moor: 3, graveyard: 3, caves: 3, castle: 4, mountains: 4, underworld: 5,
-};
-
+/**
+ * Stufe der Hüter je Region: immer eine Stufe über dem Gebiet (gebietStufe), höchstens die fünfte. Burgherrin Mechthild steht in einem
+ * Gebiet der Stufe 2, also spielt sie als Stufe 3. Die Stufe des Gebiets selbst steht in stufen.ts (GEBIET_STUFE).
+ */
+export const HUETER_RANG: Record<string, StufeNr> = Object.fromEntries(
+  Object.keys(GEBIET_STUFE).map(r => [r, Math.min(5, GEBIET_STUFE[r] + 1) as StufeNr]),
+);
 // Hüter der Kulturdörfer: eine Stufe über dem Dorf
 for (const region of Object.keys(KULTUR_LEUTE)) HUETER_RANG[region] = Math.min(5, kulturStufe(region) + 1) as StufeNr;
+
+/**
+ * Wie tief eine Region liegt (für Verliese: Material und Fundstellen werden mit der Tiefe besser). Das ist die frühere Staffelung der
+ * Hüter; sie bleibt, damit wertvolles Material weiter nur in den hinteren Gebieten liegt.
+ */
+export const REGION_TIEFE: Record<string, number> = {
+  village: 1, village_japan: 3, forest: 2, waters: 2, mythic_forest: 5, dark_forest: 3, moor: 3, graveyard: 3, caves: 3, castle: 4, mountains: 4, underworld: 5,
+};
+for (const region of Object.keys(KULTUR_LEUTE)) REGION_TIEFE[region] = Math.min(5, kulturStufe(region) + 1);
+
+/**
+ * Jeder Hüter setzt auf einen anderen Wert: Innerhalb einer Stufe haben die drei Hüter verschiedene Schwerpunkte, und auch der Hüter
+ * der Stufenprüfung (PRUEFUNG_FOKUS) weicht ab. Wer sein Deck darauf abstimmt, hat es leichter (wie bei Trainern).
+ */
+export const HUETER_FOKUS: Record<string, Wert> = {
+  village: "phy", forest: "elu", waters: "int",
+  dark_forest: "elu", castle: "soc", graveyard: "mag",
+  moor: "int", caves: "phy", mountains: "soc",
+  mythic_forest: "mag", underworld: "phy",
+};
+/**
+ * Stufenprüfung: Wer die drei Hüter einer Stufe besiegt hat, tritt zum vierten Hüter an, der etwas stärker ist als sie (zwei Dreisterne-Karten
+ * mehr als die Stufe erlaubt, mehr Sterne je Karte). Gewinnt man, steigt man zur nächsten Stufe auf. Er steht in der Hauptstadt.
+ */
+export const PRUEFUNG_FOKUS: Wert[] = ["soc", "mag", "phy", "int", "elu"];
+export { pruefungKey } from "./stufen";
+/** Wie viel stärker der Prüfungshüter spielt (Zuschlag in Sternen je Karte: öffnet auch Dreisterne-Plätze, siehe gegnerDeck) */
+export const PRUEFUNG_PLUS = 0.5;
 
 /**
  * Stufe eines Wesens, das zum Duell fordert. Mit `region` richtet sie sich nach den Leuten dort: Ein Zwei-Sterne-Wesen spielt so stark wie

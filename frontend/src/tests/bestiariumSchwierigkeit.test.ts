@@ -7,7 +7,9 @@ import { lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } fr
 import { dreiMax, sterneMax, STUFEN } from "@/lib/bestiarium/stufen";
 import { leererStand, type Stand } from "@/lib/bestiarium/stand";
 
-const stufe = (n: number): Stand => ({ ...leererStand(), hueter: ["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "mountains"].slice(0, [0, 3, 6, 9, 12][n - 1]) });
+const REGIONEN_JE_STUFE = [["village", "forest", "waters"], ["dark_forest", "castle", "graveyard"], ["moor", "caves", "mountains"], ["mythic_forest"]];
+/** Hüter, die zur Stufe n gehören: alle Hüter der Stufen darunter und je Stufe die Prüfung */
+const stufe = (n: number): Stand => ({ ...leererStand(), hueter: REGIONEN_JE_STUFE.slice(0, n - 1).flatMap((r, i) => [...r, `pruefung:${i + 1}`]) });
 const sterne = (ids: string[]) => ids.reduce((x, id) => x + (KARTEN.find(k => k.id === id)?.sterne ?? 0), 0);
 
 describe("Sternengrenzen je Stufe", () => {
@@ -105,7 +107,7 @@ describe("Mythischer Wald als Endspiel-Gebiet", () => {
   it("das Mindestdeck ist der Beginn des Bandes der Stufe, aber nie mehr, als man besitzt", () => {
     const karten = Object.fromEntries(KARTEN.slice(0, 40).map(k => [k.id, "getroffen" as const]));
     expect(deckMin({ ...leererStand(), karten })).toBe(12);
-    expect(deckMin({ ...leererStand(), karten, hueter: ["village", "forest", "waters"] })).toBe(18);
-    expect(deckMin({ ...leererStand(), karten: Object.fromEntries(KARTEN.slice(0, 14).map(k => [k.id, "getroffen" as const])), hueter: ["village", "forest", "waters"] })).toBe(14);
+    expect(deckMin({ ...leererStand(), karten, hueter: ["village", "forest", "waters", "pruefung:1"] })).toBe(18);
+    expect(deckMin({ ...leererStand(), karten: Object.fromEntries(KARTEN.slice(0, 14).map(k => [k.id, "getroffen" as const])), hueter: ["village", "forest", "waters", "pruefung:1"] })).toBe(14);
   });
 });

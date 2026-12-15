@@ -286,7 +286,7 @@ describe("Duell: Ortsregeln, Lernbonus, Rundenbild, Sterne", () => {
     expect(sterneMax(s)).toBe(DECK_STERNE);
     expect(sterneMax({ ...s, siegeStark: 300 })).toBe(DECK_STERNE);
     // Stufe 2 (drei Hüter besiegt): verdiente Sterne füllen bis 2,25 je Karte auf (18 Karten: 36 Basis, höchstens 40)
-    const s2: Stand = { ...s, hueter: ["village", "forest", "mythic_forest"] };
+    const s2: Stand = { ...s, hueter: ["village", "forest", "mythic_forest", "pruefung:1"] };
     expect(sterneMax({ ...s2, siegeStark: 0 }, 18)).toBe(36 + 3);   // 9 studierte Karten = 3 Sterne
     expect(sterneMax({ ...s2, siegeStark: 300 }, 18)).toBe(40);
   });
@@ -297,14 +297,14 @@ describe("Duell: Ortsregeln, Lernbonus, Rundenbild, Sterne", () => {
     expect(STUFEN.map(x => x.sterneMax)).toEqual([36, 54, 72, 90, 108]);
     expect(STUFEN.map(x => x.sterneBasis)).toEqual([24, 36, 48, 60, 72]);
     expect(STUFEN.map(x => x.kartenMax)).toEqual([18, 24, 30, 36, 36]);
-    // Die Stufe hängt nur an den Hütern: jeder dritte hebt sie (die letzte schon der letzte spielbare)
-    expect(STUFEN.map(x => x.ab)).toEqual([0, 3, 6, 9, 10]);
+    // Die Stufe hängt nur an den Hütern: drei Hüter und die Prüfung je Stufe (die letzte Stufe: alle spielbaren Hüter und vier Prüfungen)
+    expect(STUFEN.map(x => x.ab)).toEqual([0, 4, 8, 12, 14]);
     expect(stufeVon({ ...leererStand(), trainer: Array.from({ length: 20 }, (_, i) => "t" + i), grosse: ["g"] }).nr).toBe(1);
-    expect(stufeVon({ ...leererStand(), hueter: ["x", "y"] }).nr).toBe(1);
-    const s: Stand = { ...leererStand(), hueter: ["x", "y", "z"] };
+    expect(stufeVon({ ...leererStand(), hueter: ["x", "y", "z"] }).nr).toBe(1);
+    const s: Stand = { ...leererStand(), hueter: ["x", "y", "z", "w"] };
     expect(stufeVon(s).nr).toBe(2);
-    expect(stufeVon({ ...s, hueter: ["a", "b", "c", "d", "e", "f"] }).nr).toBe(3);
-    expect(stufeVon({ ...s, hueter: Array.from({ length: 10 }, (_, i) => "h" + i) }).nr).toBe(5);
+    expect(stufeVon({ ...s, hueter: ["a", "b", "c", "d", "e", "f", "g", "h"] }).nr).toBe(3);
+    expect(stufeVon({ ...s, hueter: Array.from({ length: 14 }, (_, i) => "h" + i) }).nr).toBe(5);
     // Stufe 2: Grundzahl 36 Sterne, auch ohne verdiente
     expect(sterneMax(s)).toBe(36);
     const ids = KARTEN.map(k => k.id);

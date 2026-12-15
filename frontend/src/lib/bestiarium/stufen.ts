@@ -9,8 +9,8 @@
  *  - Kartenlimit: Innerhalb einer Stufe wächst das Limit mit den Trainern (Leuten, die man zum Duell fordert) aus den Gebieten dieser
  *    Stufe, und jede Karte kostet mehr als die vorige: die erste Karte 1 Trainer, die zweite 2 Trainer insgesamt, dann 4, 8, 12 und
  *    16 (SCHRITTE). Trainer anderer Stufen zählen hier nicht; so lässt sich am Anfang nichts abgrasen.
- *  - Stufe: Jedes Gebiet gehört zu einer Stufe (GEBIET_STUFE). Wer die Hüter aller Gebiete der Stufen darunter besiegt hat, steigt auf
- *    (dritter, sechster, neunter Hüter …). Mit der neuen Stufe beginnt das nächste Band.
+ *  - Stufe: Jedes Gebiet gehört zu einer Stufe (GEBIET_STUFE). Wer die Hüter aller Gebiete einer Stufe besiegt hat, tritt zum vierten Hüter
+ *    an, der Stufenprüfung (gegner.ts, Prüfer in der Hauptstadt); gewinnt man, steigt man auf. Mit der neuen Stufe beginnt das nächste Band.
  *  - Sterne: Karten studieren und Duelle gegen starke Wesen (zwei und drei Sterne) gewinnen.
  */
 import { REGIONEN, SPIELBARE_REGIONEN, type Text } from "./daten";
@@ -66,15 +66,33 @@ const DREI_MAX = [2, 3, 5, 7, Infinity];
 export const STUFEN: Stufe[] = ([1, 2, 3, 4, 5] as StufeNr[]).map(nr => {
   const karten = 6 + 6 * nr;
   const proOrt = Math.min(5, nr + 1);
-  // die Hüter aller spielbaren Gebiete der Stufen darunter
-  const ab = BASIS_REGIONEN.filter(r => (GEBIET_STUFE[r] ?? 1) < nr).length;
+  // die Hüter aller spielbaren Gebiete der Stufen darunter und je Stufe darunter die Prüfung
+  const ab = BASIS_REGIONEN.filter(r => (GEBIET_STUFE[r] ?? 1) < nr).length + (nr - 1);
   return { nr, name: NAMEN[nr - 1], karten, kartenMax: Math.min(KARTEN_MAX, karten + 6), proOrt, hand: 4 + 2 * proOrt, sterneBasis: karten * 2, sterneMax: karten * 3, ab, sterneSchnitt: SCHNITT[nr - 1], dreiMax: DREI_MAX[nr - 1] };
 });
 export const stufeNr = (nr: number): Stufe => STUFEN[Math.max(1, Math.min(5, Math.round(nr))) - 1];
 /** Die Stufe, deren Band bei dieser Kartenzahl beginnt (sonst die größte, die hineinpasst): nur zum Schätzen, wenn die Stufe fehlt */
 export const stufeFuerKarten = (n: number): Stufe => [...STUFEN].reverse().find(s => s.karten <= n) ?? STUFEN[0];
 
-/** Besiegte Hüter: Sie heben die Stufe (jeder dritte) */
+/** Kennung der Prüfung der Stufe nr in der Liste der besiegten Hüter (Stand.hueter) */
+export const pruefungKey = (nr: number): string => `pruefung:${nr}`;
+/** Die spielbaren Gebiete einer Stufe: Ihre Hüter muss man besiegen, bevor die Prüfung der Stufe offen ist */
+export const gebieteDerStufe = (nr: number): string[] => BASIS_REGIONEN.filter(r => (GEBIET_STUFE[r] ?? 1) === nr);
+/** Ist die Prüfung der eigenen Stufe offen (alle Hüter der Stufe besiegt, Prüfung noch nicht bestanden, es gibt eine höhere Stufe)? */
+export function pruefungOffen(s: Stand, nr: number): boolean {
+  return nr >= 1 && nr < 5 && !(s.hueter ?? []).includes(pruefungKey(nr)) && gebieteDerStufe(nr).every(r => (s.hueter ?? []).includes(r));
+}
+/**
+ * Spielstände von früher kannten die Prüfung nicht: Wer die Hüter einer Stufe schon besiegt hat, hat sie als bestanden (einmal beim
+ * Laden nachgetragen, danach zählt `pruefungV`). Ohne Änderung kommt derselbe Stand zurück.
+ */
+export function pruefungNachtragen(s: Stand): Stand {
+  if (s.pruefungV) return s;
+  const neu = [1, 2, 3, 4].filter(nr => pruefungOffen(s, nr)).map(pruefungKey);
+  return { ...s, pruefungV: 1, hueter: neu.length ? [...(s.hueter ?? []), ...neu] : s.hueter };
+}
+
+/** Besiegte Hüter: Sie heben die Stufe (je drei Hüter und die Prüfung einer Stufe) */
 export const hueterBesiegt = (s: Stand): number => new Set((s.hueter ?? []).filter(r => !r.startsWith("village_"))).size;
 /** Besiegte Leute der Welt (Trainer und Hüter, je einmal): Jeder hebt das Kartenlimit um eins */
 export const leuteBesiegt = (s: Stand): number => new Set(s.trainer ?? []).size + hueterBesiegt(s);
