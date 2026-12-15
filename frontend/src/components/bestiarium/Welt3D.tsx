@@ -12,6 +12,8 @@ import { Leiste } from "./Welt";
 import { FIGUR_MASS, holeSzene, verwerfeBuehne, type KameraArt, type Person3D, type Welt3DSzene } from "./drei/szene";
 import type { Detail } from "./drei/leicht";
 import { STREIF_MS } from "@/lib/bestiarium/weltbau";
+import { istFinster, LEUCHTEND } from "@/lib/bestiarium/licht";
+import { regionVon } from "@/lib/bestiarium/welt";
 import type { Avatar } from "@/components/gebaeude/avatar";
 
 /** Wie viele Welt-Ansichten gerade eingehängt sind; ist keine mehr da, gibt die Bühne nach einer Weile ihren Speicher frei */
@@ -28,6 +30,8 @@ export default function Welt3D(props: WeltProps & {
   wirbel?: { x: number; y: number; an: boolean }[];
 }) {
   const { karte, objekte, pausiert, ort, detail } = props;
+  /** Finsteres Gebiet (Höhlen, licht.ts): Die Zeichen der Wesen und Dinge liegen ohne Fackel im Dunkeln */
+  const finster = !karte.innen && istFinster(karte.region ?? regionVon(ort));
   const szene = useRef<Welt3DSzene | null>(null);
   const kamera = props.kamera ?? "schraeg";
   const kameraRef = useRef(kamera);
@@ -198,11 +202,13 @@ export default function Welt3D(props: WeltProps & {
         <div ref={huelle} className="absolute inset-0" />
         {zustand === "bereit" && objekte.map(o => {
           const istNah = nah?.id === o.id;
+          // Höhle ohne Fackel: Man sieht nichts. Nur Leute in der Nähe und leuchtende Wesen bleiben zu erkennen
+          const imDunkeln = finster && !props.fackel && !o.figur3d && !istNah && !(o.id.startsWith("w:") && LEUCHTEND[o.id.slice(2)]);
           return (
             <button key={o.id} ref={merke(o.id)} type="button" aria-label={o.label} title={o.label} data-nah={istNah || undefined}
               onClick={e => { e.stopPropagation(); zuObjekt(o); }}
               className={`absolute left-0 top-0 flex items-end justify-center focus-visible:outline-2 focus-visible:outline-accent ${o.figur3d ? "be-figur3d" : ""}`}
-              style={{ width: 64, height: o.figur3d ? Math.round(64 * FIGUR_MASS) : 64, transformOrigin: "50% 100%" }}>
+              style={{ width: 64, height: o.figur3d ? Math.round(64 * FIGUR_MASS) : 64, transformOrigin: "50% 100%", ...(imDunkeln ? { filter: "brightness(0.06)", opacity: 0.35 } : {}) }}>
               {!o.figur3d && <span className="be-inhalt flex items-end justify-center">{o.render(istNah)}</span>}
               <span className="be-anzeiger" aria-hidden />
               {istNah && <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-surface/90 px-1.5 text-[11px] font-semibold text-fg shadow whitespace-nowrap">{o.label} · E</span>}

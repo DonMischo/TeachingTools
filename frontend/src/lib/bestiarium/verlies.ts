@@ -8,9 +8,9 @@
  * des Wesens im Innersten, zum Beispiel Stärke und Magie). So lässt sich das Deck vorher darauf abstimmen.
  *
  *  - Kampfwert einer Karte: Hauptwert plus die Hälfte des Nebenwerts (abgerundet), eigene studierte Karten +1.
- *  - Größe: In allen Begegnungen zusammen greifen so viele Karten an, wie zur eigenen Stufe passen: bei einem leichten Verlies
- *    knapp die Hälfte des größten Decks der Stufe (Lehrling: 8), bei den schwersten so viele wie das größte Deck (Lehrling: 18).
- *    Wer weniger Karten im Deck hat, muss dann drei Angreifer auch einmal mit zwei Karten schlagen.
+ *  - Größe: In allen Begegnungen zusammen greifen so viele Karten an, wie eine Spielerin der Stufe dabeihat: Maß ist das Deck in der
+ *    Mitte ihres Kartenbands (verliesDeck: Lehrling 15, Geselle 21 …). Ein leichtes Verlies hat knapp die Hälfte davon an Angreifern
+ *    (Lehrling: 7), die schwersten so viele, wie das Deck Karten hat (Lehrling: 15).
  *  - Tiefe: Die Begegnungen werden schwerer, je tiefer man kommt: erst eine Karte, dann mehr (höchstens sechs), und die Karten
  *    selbst werden stärker.
  *  - Begegnung: Du hältst mit höchstens einer Karte mehr dagegen. Wer mindestens so viel aufbringt wie die Angreifer, kommt durch.
@@ -18,8 +18,9 @@
  *  - Im Innersten: ein gewöhnliches Kartenduell »Drei Orte« mit dem ganzen Deck, mit dem man hineingegangen ist.
  *
  * Wertung: Der Anspruch eines Verlieses ist die Summe der Kampfwerte aller Angreifer. Er wird am Höchstwert gemessen: an dem, was
- * das beste denkbare Deck in der größten Größe der Stufe in genau diesen beiden Werten aufbringen könnte. Aus dem Anteil ergibt
- * sich die Einstufung: normal, schwer, episch, legendär.
+ * das beste Deck, das eine Spielerin der Stufe haben darf (so viele Karten wie verliesDeck, Sterne und Dreisterne-Karten im Rahmen der
+ * Stufe), in genau diesen beiden Werten aufbrächte. Aus dem Anteil ergibt sich die Einstufung: normal, schwer, episch, legendär.
+ * So passen Größe und Stärke der Angreifer zu dem, was man auf dieser Stufe mitbringen kann.
  *
  * Alles ist fest je Welt, Stelle, Besuch und Stufe, damit Tests nicht würfeln.
  */
@@ -36,9 +37,9 @@ export type Schwere = "normal" | "schwer" | "episch" | "legendaer";
 export const SCHWEREN: Schwere[] = ["normal", "schwer", "episch", "legendaer"];
 export const SCHWERE: Record<Schwere, { name: Text; farbe: string; icon: string; /** ab diesem Anteil am Höchstwert */ ab: number }> = {
   normal: { name: { de: "Normal", en: "Normal" }, farbe: "#16a34a", icon: "🟢", ab: 0 },
-  schwer: { name: { de: "Schwer", en: "Hard" }, farbe: "#2563eb", icon: "🔵", ab: 0.3 },
-  episch: { name: { de: "Episch", en: "Epic" }, farbe: "#9333ea", icon: "🟣", ab: 0.41 },
-  legendaer: { name: { de: "Legendär", en: "Legendary" }, farbe: "#d97706", icon: "🟠", ab: 0.53 },
+  schwer: { name: { de: "Schwer", en: "Hard" }, farbe: "#2563eb", icon: "🔵", ab: 0.34 },
+  episch: { name: { de: "Episch", en: "Epic" }, farbe: "#9333ea", icon: "🟣", ab: 0.48 },
+  legendaer: { name: { de: "Legendär", en: "Legendary" }, farbe: "#d97706", icon: "🟠", ab: 0.62 },
 };
 /** Einstufung nach dem Anteil des Anspruchs am Höchstwert */
 export const schwereVon = (wertung: number): Schwere => [...SCHWEREN].reverse().find(x => wertung >= SCHWERE[x].ab) ?? "normal";
@@ -63,7 +64,7 @@ export interface Verlies {
   karten: number;
   /** Anspruch: Summe der Kampfwerte aller Angreifer; davon der Hauptwert und der Nebenwert (ungeteilt) */
   anspruch: number; summeHaupt: number; summeNeben: number;
-  /** Höchstwert: was das beste denkbare Deck in der größten Größe der Stufe in diesen beiden Werten aufbringt */
+  /** Höchstwert: was das beste Deck einer Spielerin der Stufe (verliesDeck Karten, Sterne im Rahmen der Stufe) in diesen beiden Werten aufbringt */
   hoechst: number;
   /** Anteil des Anspruchs am Höchstwert (0 bis etwa 0,8) und die Einstufung daraus */
   wertung: number; schwere: Schwere;
@@ -80,7 +81,7 @@ const SPASS_NAMEN: Text[] = [
 
 /** Höchstens so viele Karten greifen in einer Begegnung an */
 export const ANGREIFER_MAX = 6;
-/** Ein leichtes Verlies hat diesen Anteil des größten Decks der Stufe an Angreifern (Lehrling: 8 von 18), das schwerste alle */
+/** Ein leichtes Verlies hat diesen Anteil des Decks der Stufe an Angreifern (Lehrling: 7 von 15), das schwerste so viele, wie das Deck Karten hat */
 export const KLEIN_ANTEIL = 4 / 9;
 
 const NAME: Partial<Record<BiotopArt, Text>> = {
@@ -106,9 +107,12 @@ export function zweiterWert(k: Karte): Wert {
 export const raumWert = (k: Karte | undefined, haupt: Wert, neben: Wert, studiert = false): number =>
   (k ? k.werte[haupt] + Math.floor(k.werte[neben] / 2) + (studiert ? 1 : 0) : 0);
 
+/** So viele Karten hat eine Spielerin dieser Stufe typischerweise dabei: die Mitte ihres Kartenbands (Lehrling 12 bis 18: 15) */
+export const verliesDeck = (stufe: number): number => { const st = stufeNr(stufe); return Math.round((st.karten + st.kartenMax) / 2); };
+
 /** Größe der Verliese einer Stufe: so viele Karten greifen in allen Begegnungen zusammen an (leichtestes bis schwerstes) */
 export function verliesGroesse(stufe: number): { von: number; bis: number } {
-  const bis = stufeNr(stufe).kartenMax;
+  const bis = verliesDeck(stufe);
   return { von: Math.round(bis * KLEIN_ANTEIL), bis };
 }
 
@@ -131,6 +135,23 @@ export function hoechstwert(haupt: Wert, neben: Wert, karten: number): number {
   if (h === undefined) {
     h = KARTEN.filter(SPIELBAR).map(k => raumWert(k, haupt, neben)).sort((a, b) => b - a).slice(0, karten).reduce((n, x) => n + x, 0);
     HOECHST.set(key, h);
+  }
+  return h;
+}
+
+const STUFEN_HOECHST = new Map<string, number>();
+/**
+ * Höchstwert einer Stufe für ein Paar von Werten: das beste Deck, das eine Spielerin dieser Stufe haben darf (verliesDeck Karten, höchstens
+ * so viele Sterne wie der Schnitt der Stufe erlaubt und ihre Dreisterne-Karten), aus allen Wesen der spielbaren Welt.
+ */
+export function stufenHoechst(haupt: Wert, neben: Wert, stufe: number): number {
+  const key = `${haupt}:${neben}:${stufe}`;
+  let h = STUFEN_HOECHST.get(key);
+  if (h === undefined) {
+    const st = stufeNr(stufe), n = verliesDeck(stufe);
+    const deck = abgestimmtesDeck({ haupt, neben }, KARTEN.filter(SPIELBAR).map(k => k.id), n, Math.floor(n * st.sterneSchnitt + 1e-9), [], st.dreiMax);
+    h = deck.reduce((x, id) => x + raumWert(KARTEN_NACH_ID.get(id), haupt, neben), 0);
+    STUFEN_HOECHST.set(key, h);
   }
   return h;
 }
@@ -165,12 +186,12 @@ export function verliesFuer(saat: string, region: string, nr: number, art: Bioto
   const haupt = besterWert(boss), neben = zweiterWert(boss);
   const legendaer = boss.begegnung === "legendary_duel";
 
-  // Größe: von knapp der Hälfte bis zur vollen Größe des größten Decks der Stufe; ein Spaß-Verlies ist noch zwei Karten kleiner
+  // Größe: von knapp der Hälfte bis zur vollen Größe des Decks, das man auf dieser Stufe dabeihat; ein Spaß-Verlies ist noch zwei Karten kleiner
   const { von, bis } = verliesGroesse(meine.nr);
   const karten = spass ? Math.max(4, von - 2) : Math.round(von + ziel * (bis - von));
   const groessen = begegnungen(karten);
-  const hoechst = hoechstwert(haupt, neben, bis);
-  const jeKarte = hoechst / bis;   // Kampfwert einer Spitzenkarte in diesen beiden Werten
+  const hoechst = stufenHoechst(haupt, neben, meine.nr);
+  const jeKarte = hoechst / bis;   // Kampfwert einer Karte im besten Deck der Stufe in diesen beiden Werten
   // Angreifer: Wesen dieser Gegend zuerst, dann der Nachbarn, dann der übrigen Welt, damit es für jede Stärke passende gibt
   const nachbarn = NACHBARN[region] ?? [];
   const fern = (k: Karte) => (k.region === region ? 0 : nachbarn.includes(k.region) ? 0.6 : 1.4);
@@ -181,7 +202,7 @@ export function verliesFuer(saat: string, region: string, nr: number, art: Bioto
   groessen.forEach((zahl, i) => {
     // Tiefe 0 (erste Begegnung) bis 1 (letzte): Die Karten werden stärker, von schwach bis nahe an die Spitze
     const tiefe = groessen.length > 1 ? i / (groessen.length - 1) : 1;
-    const anteil = (spass ? 0.3 : 0.35 + 0.15 * ziel) + tiefe * (spass ? 0.15 : 0.2 + 0.1 * ziel);
+    const anteil = (spass ? 0.3 : 0.35 + 0.25 * ziel) + tiefe * (spass ? 0.15 : 0.2 + 0.25 * ziel);
     const soll = jeKarte * anteil;
     const wahl = [...frei].sort((x, y) => (Math.abs(x.w - soll) + fern(x.k) + x.r * 0.8) - (Math.abs(y.w - soll) + fern(y.k) + y.r * 0.8)).slice(0, zahl);
     for (const x of wahl) frei.splice(frei.indexOf(x), 1);

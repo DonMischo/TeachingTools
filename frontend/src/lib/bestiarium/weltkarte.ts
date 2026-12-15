@@ -10,18 +10,21 @@ import { DORFLEUTE, ortName, regionVon, STADT, wegOffen, type Punkt } from "./we
 import { KARTEN, KLASSEN, REGIONEN, WERTE, type Text } from "./daten";
 import { HUETER_RANG, TRAINER, trainerAuf, trainerBesiegt } from "./gegner";
 import { gebietStufe, stufeNr } from "./stufen";
-import { stellen, truhen, wesenPlan, type Welt } from "./weltbau";
+import { imUmland, stellen, truhen, wesenPlan, type Welt } from "./weltbau";
+import { TARNUNGEN, type Tarnung } from "./mimik";
 import { versteckt, type Stand } from "./stand";
-import { EREIGNISSE } from "./ereignisse";
+import { EREIGNISSE, freieWesen } from "./ereignisse";
 import { dingName, zugangFehlt } from "./zugang";
 
 const T = (de: string, en: string): Text => ({ de, en });
+/** »eine Truhe«, »ein Fass« … für die Beschreibung der Mimik */
+const ARTIKEL: Record<Tarnung, Text> = { truhe: T("eine Truhe", "a chest"), fass: T("ein Fass", "a barrel"), stumpf: T("ein hohler Baumstumpf", "a hollow stump"), korb: T("ein Weidenkorb", "a wicker basket"), lore: T("eine Erzlore", "an ore cart"), rucksack: T("ein Rucksack", "a backpack") };
 
 export const BLOCK = 4;
 /** so weit sieht man (in Feldern) */
 export const SICHT = 7;
 
-export type MarkeArt = "haendler" | "truhe" | "mimik" | "wesen" | "stein" | "kaempfer" | "koeder" | "nachtgast" | "portal" | "ausgang";
+export type MarkeArt = "haendler" | "truhe" | "mimik" | "wesen" | "stein" | "kaempfer" | "koeder" | "nachtgast" | "sarg" | "wache" | "portal" | "ausgang";
 export interface Marke {
   art: MarkeArt; p: Punkt; text: Text; /** zum Beispiel Kartenklasse oder Laden */ id?: string;
   /** Bild statt des Standardbildes der Art (zum Beispiel Hammer für die Schmiede) */ icon?: string;
@@ -94,7 +97,7 @@ export function mimikEntlarvt(s: Stand, schl: string): Stand {
  * möglichst nebeneinander. Regionen, die hier fehlen, kommen ans Ende ihrer Zeile.
  */
 const REIHE: string[] = [
-  "mountains", "castle", "graveyard", "caves", STADT, "village", "waters", "dark_forest", "mythic_forest", "forest", "moor",
+  "mountains", "castle", "underworld", "graveyard", "caves", STADT, "village", "waters", "dark_forest", "mythic_forest", "forest", "moor",
   "village_japan", "village_china", "village_africa", "village_oceania",
   "village_southeast_asia", "village_steppe", "village_india", "village_middle_east", "village_americas",
 ];
@@ -158,14 +161,14 @@ export function markierungen(welt: Welt, s: Stand, ort: string): Marke[] {
   for (const tr of truhen(welt, ort)) {
     if (s.truhen?.includes(tr.schluessel) || !sichtbar(tr.p)) continue;
     if (tr.mimik && s.mimiken?.includes(tr.schluessel)) aus.push({ art: "mimik", p: tr.p, id: tr.schluessel, text: T("Mimik: Wer sie besiegt, bekommt ihren Hort", "Mimic: whoever beats it gets its hoard"),
-      info: [T("Mimik", "Mimic"), T("Sie sieht aus wie eine Truhe und beißt. Wer sie im Duell besiegt, bekommt ihren Hort und eine Karte.", "It looks like a chest and bites. Beat it in a duel to take its hoard and a card.")] });
-    else aus.push({ art: "truhe", p: tr.p, id: tr.schluessel, text: T("Truhe", "Chest"), info: [T("Truhe", "Chest"), T("Etwas liegt darin. Aber nicht jede Truhe ist, was sie scheint.", "Something lies inside. But not every chest is what it seems.")] });
+      info: [T("Mimik", "Mimic"), T(`Sie sieht aus wie ${ARTIKEL[tr.tarnung].de} und beißt. Wer sie im Duell besiegt, bekommt ihren Hort und eine Karte.`, `It looks like ${ARTIKEL[tr.tarnung].en} and bites. Beat it in a duel to take its hoard and a card.`)] });
+    else { const n = TARNUNGEN[tr.tarnung].name; aus.push({ art: "truhe", p: tr.p, id: tr.schluessel, text: n, info: [n, T("Etwas liegt darin. Aber nicht jedes Versteck ist, was es scheint.", "Something lies inside. But not every hiding place is what it seems.")] }); }
   }
   // Gerüchte: Wer von einem Wesen gehört hat, bekommt seinen Fundort auf der Karte (auch auf noch nicht aufgedeckten Feldern: Das Gerücht
   // verrät die Gegend). Steht es in einem Haus, zeigt die Markierung dessen Tür. Gesehene Wesen haben unten ihre eigene Markierung.
   const gerueckte = Object.entries(s.karten).filter(([id, st]) => st === "geruecht" && !s.gesichtet?.[id]).map(([id]) => KARTEN.find(x => x.id === id)).filter((x): x is NonNullable<typeof x> => !!x && x.region === ort);
   if (gerueckte.length) {
-    const plan = wesenPlan(welt, ort, KARTEN.filter(x => x.region === ort));
+    const plan = wesenPlan(welt, ort, freieWesen(ort));
     for (const karte of gerueckte) {
       const h = plan.heim.get(karte.id);
       const p = !h ? undefined : h.ort === ort ? h.p : k.tueren?.find(tu => tu.ziel === h.ort)?.p;
@@ -196,10 +199,16 @@ export function markierungen(welt: Welt, s: Stand, ort: string): Marke[] {
   }
   // Lockplätze: Hier legt man einen Köder aus (Fallensteller), und nachts kommt etwas. Der Wasserspeier wacht nachts auf.
   for (const e of EREIGNISSE) {
-    if (e.ort !== ort || !e.p || !sichtbar(e.p) || (e.art !== "koeder" && e.art !== "nachtgast")) continue;
+    if (e.ort !== ort || !e.p || e.art === "nachtbesuch") continue;
+    const p = imUmland(welt, ort, e.p);
+    if (!sichtbar(p)) continue;
+    if (e.art === "sarg" || e.art === "wache") {
+      aus.push({ art: e.art, p, id: e.id, text: e.name, info: [e.art === "wache" ? T("Wächter", "Guardian") : T("Sarg", "Coffin"), e.beschreibung, e.nurNachts ? T("Nur nachts tut sich hier etwas.", "Only at night does anything happen here.") : T("Hier schläft etwas, das sich wecken lässt.", "Something sleeps here that can be woken.")] });
+      continue;
+    }
     const koeder = e.art === "koeder";
     aus.push({
-      art: koeder ? "koeder" : "nachtgast", p: e.p, id: e.id, text: e.name,
+      art: koeder ? "koeder" : "nachtgast", p, id: e.id, text: e.name,
       info: [koeder ? T("Lockplatz", "Lure spot") : T("Nachtgast", "Night guest"), e.beschreibung,
         koeder ? T("Köder auslegen: nur nachts. Köder baut der Fallensteller.", "Lay a lure here: at night only. The trapper makes lures.") : T("Nachts wacht hier etwas auf.", "Something wakes up here at night.")],
     });

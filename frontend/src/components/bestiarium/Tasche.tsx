@@ -3,11 +3,12 @@
  * Tasche (Inventar) und Händler. Gleiche Gegenstände liegen gestapelt, die Farbe des Rahmens zeigt die Seltenheit,
  * seltene Stücke glänzen. Ausrüstung legt man hier an (sechs Plätze, je einer pro Wert); sie zählt im Duell an ihrem Ort dazu.
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { t, type Sprache } from "@/lib/bestiarium/daten";
 import { ORTE as DUELLORTE } from "@/lib/bestiarium/duell";
 import { anlegen, DINGE, duellBonus, getragen, kaufen, PLAETZE, PLATZ, PLATZ_REIHE, platzVon, SELTENHEIT, sortiment, stapel, verkaufen, verkaufspreis, wahlBonus, type Ding, type Laden, type Platz } from "@/lib/bestiarium/gegenstaende";
 import type { Stand } from "@/lib/bestiarium/stand";
+import type { Tarnung } from "@/lib/bestiarium/mimik";
 import { Fenster } from "./Begegnung";
 
 /** Bild eines Gegenstands mit Rahmen in Seltenheitsfarbe; seltene glänzen, gewöhnliche liegen still */
@@ -31,7 +32,7 @@ function bonusText(d: Ding, sprache: Sprache) {
   return `+${d.bonus.wert} ${sprache === "de" ? "im Duell" : "in duels"}: ${wo}${wahl}`;
 }
 
-export function Zeile({ id, sprache, rechts, anzahl }: { id: string; sprache: Sprache; rechts: React.ReactNode; anzahl?: number }) {
+export function Zeile({ id, sprache, rechts, anzahl, unten }: { id: string; sprache: Sprache; rechts: React.ReactNode; anzahl?: number; /** ein Hinweis unter dem Namen (Werkbank: wo es den besonderen Stoff gibt) */ unten?: React.ReactNode }) {
   const d = DINGE[id];
   if (!d) return null;
   const s = SELTENHEIT[d.seltenheit];
@@ -41,6 +42,7 @@ export function Zeile({ id, sprache, rechts, anzahl }: { id: string; sprache: Sp
       <div className="min-w-0 flex-1 text-sm leading-tight">
         <div className="font-semibold truncate" style={{ color: s.farbe }}>{t(d.name, sprache)}</div>
         <div className="text-xs text-muted">{t(s.name, sprache)}{d.bonus ? ` · ${bonusText(d, sprache)}` : ""}</div>
+        {unten}
       </div>
       {rechts}
     </li>
@@ -237,7 +239,60 @@ export function Haendler({ name, laden, stand, sprache, setStand, onSchliessen }
 }
 
 /** Truhe auf der Karte (Kachelansicht und als Ersatzbild): Holz mit Eisenbändern; als Mimik mit Zähnen, Zunge und Augen */
-export function TruheBild({ mimik, groesse = 34 }: { mimik?: boolean; groesse?: number }) {
+/** Maul einer Mimik: Zahnreihe von x0 bis x1 auf Höhe y, Zunge und zwei Kulleraugen */
+function MimikMaul({ x0, x1, y, augeY, augen = [12, 22] }: { x0: number; x1: number; y: number; augeY: number; augen?: [number, number] }) {
+  const n = Math.max(3, Math.round((x1 - x0) / 4));
+  return (
+    <>
+      <rect x={x0} y={y - 1} width={x1 - x0} height="4" fill="#2a1418" />
+      {Array.from({ length: n }, (_, i) => x0 + 0.5 + i * ((x1 - x0) / n)).map(x => <path key={x} d={`M${x} ${y - 1} l1.5 3 l1.5 -3 Z`} fill="#fff" />)}
+      <path d={`M${(x0 + x1) / 2 - 3} ${y + 2} Q${(x0 + x1) / 2} ${y + 10} ${(x0 + x1) / 2 + 3} ${y + 2} Z`} fill="#f06a8a" stroke="#a83a56" strokeWidth=".8" />
+      {augen.map((x, i) => <g key={x}><circle cx={x} cy={augeY} r="3" fill="#fff" stroke="#3a2418" /><circle cx={x + (i ? -0.6 : 0.6)} cy={augeY + 0.4} r="1.3" fill="#1c1d26" /></g>)}
+    </>
+  );
+}
+
+/** Versteck eines Schatzes je Gegend (mimik.ts): Truhe, Fass, hohler Stumpf, Weidenkorb, Erzlore, Rucksack; mit `mimik` die entlarvte Mimik */
+export function TruheBild({ mimik, groesse = 34, tarnung = "truhe" }: { mimik?: boolean; groesse?: number; tarnung?: Tarnung }) {
+  const svg = (inhalt: ReactNode) => (
+    <svg width={groesse} height={groesse} viewBox="0 0 34 34" aria-hidden style={{ filter: "drop-shadow(0 2px 1px rgba(0,0,0,.45))" }}>{inhalt}</svg>
+  );
+  if (tarnung === "fass") return svg(<>
+    <path d="M8 12 Q6 21 8 30 L26 30 Q28 21 26 12 Z" fill="#9a6538" stroke="#3a2418" strokeWidth="1.5" />
+    {[13, 19, 22, 28].map(y => <rect key={y} x={y === 19 || y === 22 ? 6.6 : 7.6} y={y} width={y === 19 || y === 22 ? 20.8 : 18.8} height="1.8" fill="#4a4a56" />)}
+    {[12, 17, 22].map(x => <line key={x} x1={x} y1="13" x2={x} y2="30" stroke="#6b4426" strokeWidth=".8" />)}
+    {mimik ? <><ellipse cx="15" cy="7" rx="9" ry="2.6" fill="#b8824a" stroke="#3a2418" strokeWidth="1.2" transform="rotate(-22 15 7)" /><MimikMaul x0={8} x1={26} y={12} augeY={21} /></>
+      : <ellipse cx="17" cy="12" rx="9" ry="2.4" fill="#b8824a" stroke="#3a2418" strokeWidth="1.2" />}
+  </>);
+  if (tarnung === "stumpf") return svg(<>
+    <path d="M7 31 L9 13 Q17 9 25 13 L27 31 Q30 32 31 31 L4 31 Q5 32 7 31 Z" fill="#7a5236" stroke="#3a2418" strokeWidth="1.5" />
+    <ellipse cx="17" cy="13" rx="8" ry="2.6" fill={mimik ? "#2a1418" : "#d6b47c"} stroke="#3a2418" strokeWidth="1.2" />
+    {!mimik && <><ellipse cx="17" cy="13" rx="4.5" ry="1.3" fill="none" stroke="#a8824e" strokeWidth=".7" /><ellipse cx="17" cy="23" rx="2.4" ry="3" fill="#2a1a12" /><path d="M10 16 L11 28 M22 17 L24 29" stroke="#5a3a24" strokeWidth=".8" /></>}
+    {mimik && <><path d="M9 22 L12 19 L15 22 L18 19 L21 22 L24 19 L26 22 L24 25 L10 25 Z" fill="#2a1418" />{[11, 15, 19, 23].map(x => <path key={x} d={`M${x} 22 l1.5 2.5 l1.5 -2.5 Z`} fill="#fff" />)}
+      <path d="M15 24 Q17 31 19 24 Z" fill="#f06a8a" stroke="#a83a56" strokeWidth=".8" />
+      {[13, 21].map((x, i) => <g key={x}><circle cx={x} cy="16" r="2.6" fill="#fff" stroke="#3a2418" /><circle cx={x + (i ? -0.5 : 0.5)} cy="16.4" r="1.1" fill="#1c1d26" /></g>)}</>}
+  </>);
+  if (tarnung === "korb") return svg(<>
+    <path d="M6 15 L9 30 L25 30 L28 15 Z" fill="#c89a5a" stroke="#5a3a1e" strokeWidth="1.5" />
+    {[18, 22, 26].map(y => <path key={y} d={`M7 ${y} Q17 ${y + 2} 27.5 ${y}`} fill="none" stroke="#8a6232" strokeWidth="1" />)}
+    {[11, 15, 19, 23].map(x => <line key={x} x1={x} y1="15" x2={x + (x - 17) * 0.15} y2="30" stroke="#8a6232" strokeWidth=".8" />)}
+    {mimik ? <><path d="M5 9 Q17 2 29 11 L28 13 Q17 5 6 11 Z" fill="#d8ae6a" stroke="#5a3a1e" strokeWidth="1.2" /><MimikMaul x0={7} x1={27} y={15} augeY={10} augen={[13, 21]} /></>
+      : <path d="M5 15 Q17 9 29 15 Z" fill="#d8ae6a" stroke="#5a3a1e" strokeWidth="1.2" />}
+  </>);
+  if (tarnung === "lore") return svg(<>
+    <path d="M4 14 L7 27 L27 27 L30 14 Z" fill="#6a6a74" stroke="#2a2a32" strokeWidth="1.5" />
+    <rect x="3" y="13" width="28" height="2.4" fill="#8a8a94" stroke="#2a2a32" strokeWidth=".8" />
+    {[11, 23].map(x => <g key={x}><circle cx={x} cy="29" r="3" fill="#3a3a42" stroke="#1c1c22" /><circle cx={x} cy="29" r="1" fill="#8a8a94" /></g>)}
+    {mimik ? <><path d="M6 13 L9 7 L13 10 L17 5 L21 9 L25 6 L28 13 Z" fill="#8a7a62" stroke="#3a3020" strokeWidth="1" transform="rotate(-10 17 10)" /><MimikMaul x0={6} x1={28} y={14} augeY={21} /></>
+      : <path d="M6 13 L9 8 L13 10 L17 6 L21 9 L25 7 L28 13 Z" fill="#8a7a62" stroke="#3a3020" strokeWidth="1" />}
+    {!mimik && <><circle cx="14" cy="9.5" r="1" fill="#f0c850" /><circle cx="22" cy="9" r=".9" fill="#f0c850" /></>}
+  </>);
+  if (tarnung === "rucksack") return svg(<>
+    <path d="M8 12 Q8 8 17 8 Q26 8 26 12 L27 30 L7 30 Z" fill="#5c7a3a" stroke="#2a3a1a" strokeWidth="1.5" />
+    <rect x="11" y="21" width="12" height="7" rx="1.5" fill="#4a6630" stroke="#2a3a1a" strokeWidth="1" />
+    {mimik ? <><path d="M8 11 Q17 2 26 6 L26 9 Q17 6 8 13 Z" fill="#6e8e48" stroke="#2a3a1a" strokeWidth="1.2" /><MimikMaul x0={9} x1={25} y={12} augeY={17} augen={[13, 21]} /></>
+      : <><path d="M8 12 Q17 7 26 12 L25 19 Q17 21 9 19 Z" fill="#6e8e48" stroke="#2a3a1a" strokeWidth="1.2" /><rect x="16" y="17" width="2.4" height="4" rx=".6" fill="#c8a050" /></>}
+  </>);
   return (
     <svg width={groesse} height={groesse} viewBox="0 0 34 34" aria-hidden style={{ filter: "drop-shadow(0 2px 1px rgba(0,0,0,.45))" }}>
       <rect x="4" y="16" width="26" height="14" rx="2" fill="#8a5a34" stroke="#3a2418" strokeWidth="1.5" />

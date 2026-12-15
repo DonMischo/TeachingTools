@@ -16,6 +16,7 @@
  *  - Scheue Wesen fliehen an einen anderen Standort, wenn man auf sie zurennt (flucht).
  */
 import { zeitPasst } from "./zeit";
+import { mimikMoeglich, tarnungVon, versteckTaler, type Tarnung } from "./mimik";
 import type { Karte, Klasse, Sprache } from "./daten";
 import { RITUAL_PAUSE_MS, SUCH_PAUSE_MS, type Stand } from "./stand";
 import { BIOTOP, erweitere, type BiotopArt, type Umland } from "./umland";
@@ -48,7 +49,9 @@ export function weltFuer(saat: string = STANDARD_SAAT): Welt {
   const orte: Record<string, RegionKarte> = {};
   for (const [id, k] of Object.entries(ORTE)) {
     const u = umland[id];
-    if (u) orte[id] = { ...u.karte, ausgaenge: u.karte.ausgaenge?.map(a => ({ ...a, an: ankunft(id, a.ziel, a.an) })) };
+    // Türen von einer Region in eine andere (Unterwelt → Friedhof): Ankunft im Umland des Ziels verschoben
+    if (u) orte[id] = { ...u.karte, ausgaenge: u.karte.ausgaenge?.map(a => ({ ...a, an: ankunft(id, a.ziel, a.an) })),
+      tueren: u.karte.tueren?.map(t => { const z = umland[t.ziel]; return z && t.an ? { ...t, an: [t.an[0] + z.dx, t.an[1] + z.dy] as Punkt } : t; }) };
     else if (id === STADT) orte[id] = { ...k, ausgaenge: k.ausgaenge?.map(a => ({ ...a, an: ankunft(id, a.ziel, a.an) })) };
     else orte[id] = { ...k, tueren: k.tueren?.map(t => { const z = umland[t.ziel]; return z && t.an ? { ...t, an: [t.an[0] + z.dx, t.an[1] + z.dy] as Punkt } : t; }) };
   }
@@ -62,6 +65,12 @@ export function weltFuer(saat: string = STANDARD_SAAT): Welt {
   if (WELTEN.size > 4) WELTEN.delete(WELTEN.keys().next().value as string);
   return welt;
 }
+
+/** Ein Punkt der Kernkarte eines Ortes in der Welt (Regionen haben Umland: verschoben), etwa der Platz eines Ereignisses */
+export const imUmland = (welt: Welt, ort: string, p: Punkt): Punkt => {
+  const u = welt.umland[ort];
+  return u ? [p[0] + u.dx, p[1] + u.dy] : p;
+};
 
 // ── Wesen ──
 
@@ -510,12 +519,17 @@ export function wittert(von: Punkt, wesen: { p: Punkt }[], reichweite: number): 
 
 // ── Truhen ──
 
-export interface Truhe { schluessel: string; p: Punkt; /** In dieser Truhe sitzt die Mimik */ mimik: boolean; taler: number }
-/** Truhen einer Karte: im Umland der Regionen; etwa jede vierte ist eine Mimik (mindestens eine je Region ab fünf Truhen). */
+export interface Truhe { schluessel: string; p: Punkt; /** In dieser Truhe sitzt die Mimik */ mimik: boolean; taler: number; /** Worin der Schatz liegt (Truhe, Fass, Stumpf …, mimik.ts) */ tarnung: Tarnung }
+/** Truhen einer Karte: im Umland der Regionen; etwa jede vierte ist eine Mimik (mindestens eine je Region ab fünf Truhen, keine auf dem
+ * Friedhof). Die Taler wachsen mit der Stufe des Gebiets; das Versteck sieht aus wie die Dinge der Gegend (mimik.ts). */
 export function truhen(welt: Welt, ort: string): Truhe[] {
   const u = welt.umland[ort];
   if (!u) return [];
   const rnd = zufallAus(`${welt.saat}:${ort}:truhen`);
   const da = erreichbar(u.karte);
-  return u.truhen.filter(p => da[p[1] * u.karte.breite + p[0]]).map((p, i) => ({ schluessel: `${ort}:truhe${i}`, p, mimik: i === 2 || rnd() < 0.06, taler: 8 + Math.floor(rnd() * 5) * 3 }));
+  const mimikDa = mimikMoeglich(ort), tarnung = tarnungVon(ort);
+  return u.truhen.filter(p => da[p[1] * u.karte.breite + p[0]]).map((p, i) => {
+    const mimik = (i === 2 || rnd() < 0.06) && mimikDa;
+    return { schluessel: `${ort}:truhe${i}`, p, mimik, taler: versteckTaler(8 + Math.floor(rnd() * 5) * 3, ort), tarnung };
+  });
 }

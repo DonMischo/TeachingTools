@@ -533,6 +533,9 @@ HUETER = {
                   hut=lambda b, w: grubenlampe(b), geraet=lambda b, w: hacke(b), kopf_hut=True, schuerze="#8a6a3a", haut="#d9a066"),
     "mountains": dict(name="Alma", w=True, kleid="#dce8f6", stoff="#dce8f6", hose="#aac0dc", akzent="#6ac0e0", haar=("", "#e8e8f0"), stil=("", "bob"), schuh="#5a6a88",
                       hut=lambda b, w: reif_krone(b), geraet=lambda b, w: kristallstab(b), umhang="#4a6a9a", haut="#f6e0d0"),
+    # Unterwelt (Stufe 5): Schattenfürstin Nyx, Kleid aus Nacht, Krone aus Knochengold, Stab mit Seelenflamme
+    "underworld": dict(name="Nyx", w=True, kleid="#2a1838", stoff="#2a1838", hose="#1a0e24", akzent="#ff7a3a", haar=("", "#e8e0f0"), stil=("", "lang"), schuh="#120a18",
+                       hut=lambda b, w: krone(b, "#c8b890"), geraet=lambda b, w: stab(b, "#3a2a3a", spitze="#ff7a3a", hoehe=9), umhang="#5a1a2a", rock="#2a1838", haut="#d8ccd8"),
 }
 
 

@@ -83,17 +83,34 @@ for (const d of Object.values(KOEDER_DINGE)) d.art = "koeder";
  * Skizzen, Zeichen und Briefe geben Leute aus den Nachbargebieten weiter. Jedes Stück gibt es nur einmal, und es bleibt.
  */
 const REISE_DINGE: Record<string, Ding> = {
-  moorschuhe: { ...ware("👢", "Moorschuhe", "Bog shoes", "ungewoehnlich", 45, "Breite Sohlen aus Hartholz, mit Leder geschnürt und mit Wolle gefüttert. Damit trägt dich auch schwankender Boden: Ohne sie kommst du nicht ins Moor.", "Wide hardwood soles, laced with leather and lined with wool. They carry you even on swaying ground: without them you cannot enter the moor."), einmalig: true },
-  bergausruestung: { ...ware("🧗", "Bergausrüstung", "Climbing gear", "ungewoehnlich", 70, "Ein Seil, Steigeisen und ein Eispickel. Ohne sie kommst du den vereisten Pfad ins Gebirge nicht hinauf.", "A rope, crampons and an ice axe. Without them you cannot climb the icy path into the mountains."), einmalig: true },
+  moorschuhe: { ...ware("👢", "Moorschuhe", "Bog shoes", "ungewoehnlich", 45, "Breite Sohlen aus Erlenholz, mit Leder geschnürt und mit Wolle gefüttert. Damit trägt dich auch schwankender Boden: Ohne sie kommst du nicht ins Moor.", "Wide alder soles, laced with leather and lined with wool. They carry you even on swaying ground: without them you cannot enter the moor."), einmalig: true },
+  bergausruestung: { ...ware("🧗", "Bergausrüstung", "Climbing gear", "ungewoehnlich", 70, "Ein Hanfseil, Steigeisen und ein Eispickel. Ohne sie kommst du den vereisten Pfad ins Gebirge nicht hinauf.", "A hemp rope, crampons and an ice axe. Without them you cannot climb the icy path into the mountains."), einmalig: true },
   hainskizze: { ...ware("📜", "Skizze des Hainwegs", "Sketch of the grove path", "magisch", 20, "Einsiedler Anselm hat dir den alten Weg durch den Nebel aufgezeichnet. Damit findest du in den Mythischen Wald.", "Anselm the hermit drew the old path through the mist for you. With it you will find your way into the Mythic Forest."), einmalig: true },
   // Kulturdörfer der höheren Stufen
-  sonnenhut: { ...ware("👒", "Sonnenhut", "Sun hat", "ungewoehnlich", 30, "Breit geflochten aus Stroh, mit einem Band aus Wolle. Damit hältst du die Mittagssonne der Savanne aus.", "Broadly woven from straw, with a woollen band. With it you can bear the midday sun of the savanna."), einmalig: true },
-  wasserschlauch: { ...ware("💧", "Wasserschlauch", "Water skin", "ungewoehnlich", 50, "Ein Schlauch aus Leder, mit Wolle umwickelt, damit das Wasser kühl bleibt. Ohne ihn kommst du nicht durch die Wüste zur Oase.", "A leather skin wrapped in wool to keep the water cool. Without it you cannot cross the desert to the oasis."), einmalig: true },
-  oelpapierschirm: { ...ware("☂️", "Ölpapierschirm", "Oil-paper umbrella", "ungewoehnlich", 40, "Ein Schirm aus Holzstäben und gewachstem Papier. Damit kommst du trocken durch den Monsun zum Dorf am Reisfeld.", "An umbrella of wooden ribs and waxed paper. With it you stay dry through the monsoon on the way to the rice-field village."), einmalig: true },
+  sonnenhut: { ...ware("👒", "Sonnenhut", "Sun hat", "ungewoehnlich", 30, "Breit geflochten aus Binsen und Stroh, mit einem Band aus Wolle. Damit hältst du die Mittagssonne der Savanne aus.", "Broadly woven from rushes and straw, with a woollen band. With it you can bear the midday sun of the savanna."), einmalig: true },
+  wasserschlauch: { ...ware("💧", "Wasserschlauch", "Water skin", "ungewoehnlich", 50, "Ein Schlauch aus Leder, die Nähte mit Birkenpech gedichtet und mit Wolle umwickelt, damit das Wasser kühl bleibt. Ohne ihn kommst du nicht durch die Wüste zur Oase.", "A leather skin, its seams sealed with birch tar and wrapped in wool to keep the water cool. Without it you cannot cross the desert to the oasis."), einmalig: true },
+  oelpapierschirm: { ...ware("☂️", "Ölpapierschirm", "Oil-paper umbrella", "ungewoehnlich", 40, "Ein Schirm aus Holzstäben und geöltem Papier aus Maulbeerbast. Damit kommst du trocken durch den Monsun zum Dorf am Reisfeld.", "An umbrella of wooden ribs and oiled mulberry paper. With it you stay dry through the monsoon on the way to the rice-field village."), einmalig: true },
   faehrtenzeichen: { ...ware("🐾", "Fährtenzeichen", "Trail signs", "magisch", 20, "Jäger Konrad hat dir gezeigt, wie die Fährtenleser ihre Zeichen setzen: geritzte Steine und geknickte Halme. Damit findest du durch das Gras der Weiten Länder.", "Konrad the hunter showed you how the trackers leave their signs: scratched stones and bent grass. With them you find your way through the grass of the Wide Lands."), einmalig: true },
   empfehlungsschreiben: { ...ware("📨", "Empfehlungsschreiben", "Letter of introduction", "magisch", 20, "Ein paar Zeilen von Schreinwächter Daichi mit dem Siegel des Schreins. Der Fährmann am Gelben Fluss setzt dich damit über.", "A few lines from Daichi the shrine guardian, sealed by the shrine. With it the ferryman on the Yellow River takes you across."), einmalig: true },
+  totenkerzen: { ...ware("🕯️", "Totenkerzen", "Candles of the dead", "magisch", 60, "Sieben schwarze Kerzen aus Grabwachs. Im Ritualkreis auf dem Friedhof entzündet, öffnen sie den Weg in die Unterwelt und wieder hinaus.", "Seven black candles of grave wax. Lit in the ritual circle on the graveyard, they open the way into the underworld and back out."), einmalig: true },
   pilgerkarte: { ...ware("🛕", "Pilgerkarte", "Pilgrim's map", "magisch", 20, "Höhlenforscherin Runa hat dir die Abzweigungen des alten Pilgerwegs aufgezeichnet. Damit findest du durch die Gänge hinauf zum Tempeldorf.", "Runa the cave explorer drew the turnings of the old pilgrim path for you. With it you find your way through the tunnels up to the temple village."), einmalig: true },
 };
+/**
+ * Besondere Stoffe für den Reisebedarf: Jeder steckt in genau einem Rezept des Fallenstellers, und es gibt ihn nur an einer Stelle in
+ * einem leichteren Gebiet (als Lohn eines bestimmten Trainers oder in den Verliesen einer Region, zugang.ts REISE_STOFFE). Kein Händler
+ * führt sie, und verkaufen lassen sie sich nicht.
+ */
+const REISE_STOFFE_DINGE: Record<string, Ding> = {
+  erlenholz: { ...ware("🌳", "Erlenholz", "Alder wood", "ungewoehnlich", 20, "Erlenholz fault unter Wasser nicht, es wird dort sogar härter. Ein Teil von Venedig steht auf Pfählen aus Erle.", "Alder does not rot under water; it even grows harder there. Part of Venice stands on alder piles."), einmalig: true },
+  kiefernharz: { ...ware("🌲", "Kiefernharz", "Pine resin", "ungewoehnlich", 20, "Klebrig und duftend. Harz brennt hell und lange: Früher tauchte man Fackeln und Kienspäne hinein.", "Sticky and fragrant. Resin burns brightly and for a long time: torches and pine splints used to be dipped in it."), einmalig: true },
+  hanfseil: { ...ware("🪢", "Hanfseil", "Hemp rope", "ungewoehnlich", 25, "Aus Hanffasern gedreht, zäh und reißfest. Jahrhundertelang hielt Hanf auch die Segel der großen Schiffe.", "Twisted from hemp fibre, tough and strong. For centuries hemp also held the sails of the great ships."), einmalig: true },
+  binsen: { ...ware("🎋", "Binsenbündel", "Bundle of rushes", "ungewoehnlich", 15, "Binsen wachsen, wo es immer feucht ist. Seit der Steinzeit flicht man aus ihnen Matten, Körbe und Hüte.", "Rushes grow where it is always damp. Since the Stone Age people have woven mats, baskets and hats from them."), einmalig: true },
+  birkenpech: { ...ware("🫕", "Birkenpech", "Birch tar", "ungewoehnlich", 25, "Aus Birkenrinde gekocht: der älteste Klebstoff der Menschen. Schon Ötzi befestigte damit seine Pfeilspitzen. Es macht auch Nähte wasserdicht.", "Boiled from birch bark: the oldest glue people ever made. Ötzi fixed his arrowheads with it. It also makes seams watertight."), einmalig: true },
+  grabwachs: { ...ware("🫙", "Grabwachs", "Grave wax", "magisch", 30, "Leichenwachs (Adipocire) bildet sich, wo Körper lange im Nassen und ohne Luft liegen. Hier ist es nur das gelbliche Wachs aus der tiefsten Kammer der Bergverliese: In alten Sagen zog man daraus Kerzen, die Tote sehen.", "Grave wax (adipocere) forms where bodies lie long in damp, airless places. This is only the yellowish wax from the deepest chamber of the mountain dungeons: old tales say candles drawn from it are seen by the dead."), einmalig: true },
+  maulbeerbast: { ...ware("🍃", "Maulbeerbast", "Mulberry bark", "ungewoehnlich", 20, "Die innere Rinde des Papiermaulbeerbaums (Kōzo). In Japan schöpft man daraus Washi, ein zähes Papier, das geölt sogar Regen abhält.", "The inner bark of the paper mulberry (kōzo). In Japan it is made into washi, a tough paper that keeps out even rain once oiled."), einmalig: true },
+};
+for (const d of Object.values(REISE_STOFFE_DINGE)) d.art = "material";
+
 // Fackel und Bettrolle gehören auch zum Reisebedarf (Rezepte beim Fallensteller wie bisher)
 KOEDER_DINGE.fackel.art = KOEDER_DINGE.bettrolle.art = "reise";
 for (const d of Object.values(REISE_DINGE)) d.art = "reise";
@@ -179,17 +196,18 @@ export const REZEPTE: Rezept[] = [
   // legendär: das Talisman-Fach
   rezept("sternenamulett", 1200, { sternenkern: 1, drachenschuppe: 1, runenglas: 1 }),
 ];
-/** Rezepte des Fallenstellers: Köder aus Fundstücken und Gaben, dazu Reisebedarf für die höheren Gebiete (zugang.ts) */
+/** Rezepte des Fallenstellers: Köder aus Fundstücken und Gaben, dazu Reisebedarf für die höheren Gebiete (zugang.ts); jedes Stück Reisebedarf braucht einen besonderen Stoff (REISE_STOFFE_DINGE) */
 export const KOEDER_REZEPTE: Rezept[] = [
   rezept("koeder_samt", 60, { feder: 2, bernstein: 1 }),
   rezept("koeder_silber", 80, { silberring: 1, perle: 1 }),
   rezept("bettrolle", 30, { wolle: 3, lederstreifen: 2 }),
-  { ...rezept("fackel", 25, { holz: 2, wolle: 1, honig: 1 }), einmalig: true },
-  { ...rezept("moorschuhe", 30, { hartholz: 2, lederstreifen: 2, wolle: 1 }), einmalig: true },
-  { ...rezept("bergausruestung", 45, { eisenbarren: 2, lederstreifen: 2, wolle: 2 }), einmalig: true },
-  { ...rezept("sonnenhut", 20, { korn: 3, wolle: 1 }), einmalig: true },
-  { ...rezept("wasserschlauch", 35, { lederstreifen: 3, wolle: 1 }), einmalig: true },
-  { ...rezept("oelpapierschirm", 25, { holz: 2, kerze: 2 }), einmalig: true },
+  { ...rezept("fackel", 25, { holz: 2, wolle: 1, kiefernharz: 1 }), einmalig: true },
+  { ...rezept("moorschuhe", 30, { erlenholz: 1, lederstreifen: 2, wolle: 1 }), einmalig: true },
+  { ...rezept("bergausruestung", 45, { hanfseil: 1, eisenbarren: 2, lederstreifen: 1 }), einmalig: true },
+  { ...rezept("sonnenhut", 20, { binsen: 1, korn: 2, wolle: 1 }), einmalig: true },
+  { ...rezept("wasserschlauch", 35, { lederstreifen: 3, birkenpech: 1, wolle: 1 }), einmalig: true },
+  { ...rezept("oelpapierschirm", 25, { holz: 2, maulbeerbast: 1, kerze: 1 }), einmalig: true },
+  { ...rezept("totenkerzen", 60, { grabwachs: 1, kerze: 2, wolle: 1 }), einmalig: true },
   rezept("koeder_zucker", 15, { honig: 2 }),
   rezept("koeder_klapper", 20, { glocke: 1, kerze: 1 }),
 ];
@@ -223,7 +241,7 @@ export function schmieden(s: Stand, id: string): Stand {
 const WAHL_JE_SELTENHEIT: Partial<Record<Seltenheit, WahlBonus>> = { ungewoehnlich: { prozent: 4 }, magisch: { prozent: 8 }, episch: { prozent: 14 }, legendaer: { prozent: 10, voll: 1 } };
 for (const d of [...Object.values(AUSRUESTUNG), ...Object.values(GESCHMIEDET)]) d.wahl = WAHL_JE_SELTENHEIT[d.seltenheit];
 
-export const DINGE: Record<string, Ding> = { ...GABEN, ...WAREN, ...MATERIALIEN, ...KOEDER_DINGE, ...REISE_DINGE, ...AUSRUESTUNG, ...GESCHMIEDET };
+export const DINGE: Record<string, Ding> = { ...GABEN, ...WAREN, ...MATERIALIEN, ...REISE_STOFFE_DINGE, ...KOEDER_DINGE, ...REISE_DINGE, ...AUSRUESTUNG, ...GESCHMIEDET };
 export const ding = (id: string): Ding | undefined => DINGE[id];
 export const verkaufspreis = (id: string) => Math.max(1, Math.floor((DINGE[id]?.preis ?? 2) / 2));
 

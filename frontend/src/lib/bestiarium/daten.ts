@@ -5,6 +5,7 @@
  */
 import DATEN from "./wesen.json";
 import { GEBAUT, GEBIET_NACH_HERKUNFT, KULTUR_REGIONEN, UMZUG_AUS, dorfFuer } from "./kulturdaten";
+import { FRIEDHOF_REGION_NAME, SCHWELLE, UNTERWELT, UNTERWELT_REGION, UNTERWELT_VON, UNTERWELT_WESEN } from "./unterwelt";
 
 export type Sprache = "de" | "en";
 export type Text = { de?: string; en?: string };
@@ -61,17 +62,24 @@ export interface Region { name: Text; gebiete: Record<string, Text> }
  * Sie bekommen die Region des Dorfs und ein Gebiet darin; `herkunft` merkt sich, wo ihre geprüften Texte liegen.
  */
 export const KARTEN = (DATEN.karten as Karte[]).map((k): Karte => {
+  // Die Unterwelt ist eine eigene Region (Stufe 5, unterwelt.ts): Ihre Wesen ziehen vom Friedhof dorthin
+  const unten = k.region === UNTERWELT_VON ? UNTERWELT_WESEN[k.id] : undefined;
+  if (unten) return { ...k, region: UNTERWELT, herkunft: UNTERWELT_VON, gebiet: unten };
   const dorf = dorfFuer(k);
   if (!dorf || !GEBAUT.includes(dorf) || !k.geprueft || !UMZUG_AUS.includes(k.region)) return k;
   return { ...k, region: dorf, herkunft: k.region, gebiet: GEBIET_NACH_HERKUNFT[dorf]?.[k.region] ?? "homes" };
 });
-export const REGIONEN = { ...(DATEN.regionen as Record<string, Region>), ...KULTUR_REGIONEN };
+const GRUND_REGIONEN = DATEN.regionen as Record<string, Region>;
+export const REGIONEN: Record<string, Region> = {
+  ...GRUND_REGIONEN, ...KULTUR_REGIONEN, [UNTERWELT]: UNTERWELT_REGION,
+  [UNTERWELT_VON]: { name: FRIEDHOF_REGION_NAME, gebiete: { graves: GRUND_REGIONEN[UNTERWELT_VON].gebiete.graves, roads: GRUND_REGIONEN[UNTERWELT_VON].gebiete.roads, schwelle: SCHWELLE } },
+};
 const NACH_ID = new Map(KARTEN.map(k => [k.id, k]));
 export const karteMit = (id: string) => NACH_ID.get(id);
 
 /** Regionen, die schon begehbar sind (Karte + geprüfte Texte). */
 // Reihenfolge = Fortschritt: je drei Gebiete eine Stufe. Der Mythische Wald ist das Endspiel-Gebiet (Stufe 4, erreichbar erst nach dem Gebirgshüter).
-export const SPIELBARE_REGIONEN = ["village", "forest", "waters", "dark_forest", "castle", "graveyard", "moor", "caves", "mountains", "mythic_forest", "village_japan", "village_africa", "village_oceania", "village_southeast_asia", "village_steppe", "village_americas", "village_china", "village_india", "village_middle_east"] as const;
+export const SPIELBARE_REGIONEN = ["village", "forest", "waters", "dark_forest", "castle", "graveyard", "moor", "caves", "mountains", "mythic_forest", "underworld", "village_japan", "village_africa", "village_oceania", "village_southeast_asia", "village_steppe", "village_americas", "village_china", "village_india", "village_middle_east"] as const;
 
 export const t = (x: Text | undefined, s: Sprache) => (x ? x[s] ?? x.en ?? x.de ?? "" : "");
 export const liste = <T,>(x: { de?: T[]; en?: T[] } | undefined, s: Sprache): T[] => (x ? x[s] ?? x.en ?? x.de ?? [] : []);
@@ -141,7 +149,7 @@ export const GEGENSTAENDE: Record<string, { name: Text; icon: string }> = {
 
 /** Texte eines Kulturdorfs: die geprüften Texte seiner Wesen, aus den Dateien der Regionen, in denen sie vorher geführt wurden */
 async function kulturTexte(region: string): Promise<Record<string, WesenText>> {
-  if (!KULTUR_REGIONEN[region]) return {};
+  if (!KULTUR_REGIONEN[region] && region !== UNTERWELT) return {};
   const wesen = KARTEN.filter(k => k.region === region && k.herkunft);
   const quellen = [...new Set(wesen.map(k => k.herkunft!))];
   const aus: Record<string, WesenText> = {};

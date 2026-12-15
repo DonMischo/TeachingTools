@@ -1,0 +1,11 @@
+# Fass (Versteck im Dorf): Dauben aus Eichenholz, drei Eisenreifen, flacher Deckel. Ein Feld = 1; Fuß auf z = 0
+def holz(m)=m | mat("fass_holz",color=(0.62,0.40,0.22))
+def dholz(m)=m | mat("deckel_holz",color=(0.76,0.55,0.33))
+def eisen(m)=m | mat("eisen",color=(0.29,0.29,0.34))
+ding_koerper = holz(revolve([(0.0,0.0),(0.2,0.0),(0.24,0.14),(0.255,0.28),(0.24,0.42),(0.2,0.56),(0.0,0.56)],segs=24))
+ding_reif1 = eisen(torus(0.217,0.014,segs=24) | move(0,0,0.06))
+ding_reif2 = eisen(torus(0.258,0.014,segs=24) | move(0,0,0.25))
+ding_reif3 = eisen(torus(0.258,0.014,segs=24) | move(0,0,0.32))
+ding_reif4 = eisen(torus(0.217,0.014,segs=24) | move(0,0,0.5))
+ding_deckel = dholz(cyl(0.19,0.025,segs=24) | move(0,0,0.56))
+ding_spund = eisen(cyl(0.03,0.02,segs=10,axis=y) | move(0,-0.25,0.28))

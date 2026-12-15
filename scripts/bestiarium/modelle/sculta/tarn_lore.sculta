@@ -1,0 +1,10 @@
+# Erzlore (Versteck in den Höhlen): Kasten aus Eisenblech auf vier Rädern, voll Erz mit Goldkörnern
+def blech(m)=m | mat("blech",color=(0.42,0.42,0.46),metallic=0.4,roughness=0.6)
+def kante(m)=m | mat("rand",color=(0.55,0.55,0.6),metallic=0.5,roughness=0.5)
+def erz(m)=m | mat("erz",color=(0.5,0.43,0.34))
+def gold(m)=m | mat("gold",color=(0.94,0.78,0.31))
+ding_kasten = blech(loft([(0.1,[(-0.26,-0.17),(0.26,-0.17),(0.26,0.17),(-0.26,0.17)]),(0.42,[(-0.33,-0.22),(0.33,-0.22),(0.33,0.22),(-0.33,0.22)])]))
+ding_rand = kante(box(0.7,0.48,0.035,z0=0.41) | bevel(vertical,0.02))
+inst(cyl(0.075,0.04,segs=14,axis=x) | mat("rad",color=(0.2,0.2,0.24)), at=[(-0.27,-0.13,0.075),(0.27,-0.13,0.075),(-0.27,0.13,0.075),(0.27,0.13,0.075)], name="ding_rad")
+ding_erz = erz([icosphere(0.11,subdiv=1) | move(-0.16+0.1*i,0.08*((i%3)-1),0.45+0.02*(i%2)) for i in range(5)])
+inst(icosphere(0.035,subdiv=1) | mat("gold",color=(0.94,0.78,0.31)), at=[(-0.08,-0.05,0.55),(0.1,0.06,0.55),(0.02,-0.1,0.52)], name="ding_gold")

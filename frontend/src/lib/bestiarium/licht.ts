@@ -24,3 +24,10 @@ export const LEUCHTEND: Record<string, { farbe: [number, number, number]; reichw
   "kitsune-fox-form": { farbe: [255, 170, 120], reichweite: 3 },
 };
 export const leuchtet = (kennung: string) => LEUCHTEND[kennung];
+
+/**
+ * Finstere Gebiete: In den Höhlen ist es immer stockdunkel, auch am Tag. Ohne Fackel sieht man dort nichts; Licht geben nur die Fackel,
+ * leuchtende Wesen und der Teleportstein. Die Ansichten zeichnen dafür volle Nacht und eine fast schwarze Dunkelheit (Welt.tsx, szene.ts).
+ */
+export const FINSTER = new Set(["caves", "underworld"]);
+export const istFinster = (region: string | undefined): boolean => !!region && FINSTER.has(region);

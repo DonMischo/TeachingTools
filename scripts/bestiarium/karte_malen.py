@@ -29,7 +29,7 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 GFX = os.path.join(WURZEL, "frontend", "public", "challenge", "pixel", "gfx")
 ZIEL = os.path.join(WURZEL, "frontend", "public", "bestiarium", "karten")
 KARTEN = os.path.join(WURZEL, "frontend", "src", "lib", "bestiarium", "karten")
-REGIONEN = ["village", "village_japan", "village_africa", "village_oceania", "village_southeast_asia", "village_steppe", "village_americas", "village_china", "village_india", "village_middle_east", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "mountains", "city"]
+REGIONEN = ["underworld", "village", "village_japan", "village_africa", "village_oceania", "village_southeast_asia", "village_steppe", "village_americas", "village_china", "village_india", "village_middle_east", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "mountains", "city"]
 # Kachelnummern ab HB liegen im Höhlenbogen (cave.png), ab IB im Innenraumbogen (Inner.png), je 40 Spalten
 HB, IB = 10000, 20000
 T, F, SPALTEN = 16, 2, 40
@@ -792,6 +792,9 @@ class Maler:
                     self.pflanze(pflanzen.busch("dunkel", rnd), cx + rnd.randint(-6, 6), fy + rnd.randint(-8, 0))
                     self.pflanze(pflanzen.baum(rnd.choice(["dunkeltanne", "dunkel", "dunkeltanne"]), rnd.choice(["s", "m", "m", "l"]), rnd), cx + rnd.randint(-8, 8), fy + rnd.randint(-2, 3))
         for o in self.K["objekte"]:
+            if o["art"] == "ritualkreis":   # auf den Boden gemalt (begehbar), 3 × 3 Felder
+                self.ritualkreis(o["x"], o["y"])
+                continue
             if o["art"] in ("baum", "bergkiefer", "schneetanne"):   # 2×2-Baum: mal alt und mächtig, mal die runde Krone aus dem Tileset
                 cx, fy = o["x"] * S + S, o["y"] * S + 2 * S - 4
                 dunkel = self.dunkel_bei(cx, fy)
@@ -845,6 +848,29 @@ class Maler:
             x0, y0 = o["x"] * S, (o["y"] - ueber) * S
             self.ds.ellipse((x0 + 2, y0 + h * F - 16, x0 + w * F + 8, y0 + h * F + 6), fill=(8, 30, 20, 70))
             self.stuecke.append((y0 + h * F, b, (x0, y0 - mehr)))
+
+    def ritualkreis(self, x, y):
+        """Ritualkreis auf dem Höhlenboden (Friedhof, Schwelle der Unterwelt): zwei Ringe aus Asche und Kreide, Zeichen dazwischen,
+        sieben Kerzenstümpfe auf dem äußeren Ring. Keine Glut: Ob er brennt, zeigt das Spiel (Bestiarium.tsx)."""
+        import math
+        d, rnd = ImageDraw.Draw(self.bild), random.Random(x * 31 + y)
+        cx, cy, r = (x + 1.5) * S, (y + 1.5) * S, 1.42 * S
+        d.ellipse((cx - r - 3, cy - r - 3, cx + r + 3, cy + r + 3), fill=(30, 24, 30, 70))
+        for rr, farbe, w in ((r, (206, 200, 186, 255), 3), (r - 7, (120, 40, 44, 255), 2), (r * 0.48, (206, 200, 186, 255), 2)):
+            d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=farbe, width=w)
+        for i in range(14):   # Zeichen zwischen den Ringen: kurze Striche und Haken
+            w = i / 14 * 2 * math.pi
+            mx, my = cx + math.cos(w) * (r - 14), cy + math.sin(w) * (r - 14)
+            q = rnd.choice(((0, -4, 0, 4), (-3, -3, 3, 3), (-4, 0, 4, 0)))
+            d.line((mx + q[0], my + q[1], mx + q[2], my + q[3]), fill=(206, 200, 186, 255), width=2)
+            if i % 2:
+                d.point((mx + 3, my - 3), fill=(206, 200, 186, 255))
+        d.ellipse((cx - 5, cy - 5, cx + 5, cy + 5), fill=(60, 20, 24, 255))
+        for i in range(7):    # Kerzenstümpfe: schwarzes Wachs, heller Docht
+            w = -math.pi / 2 + i / 7 * 2 * math.pi
+            kx, ky = cx + math.cos(w) * r, cy + math.sin(w) * r
+            d.rectangle((kx - 3, ky - 7, kx + 3, ky + 2), fill=(28, 24, 30, 255), outline=(10, 8, 12, 255))
+            d.line((kx, ky - 10, kx, ky - 8), fill=(230, 220, 190, 255), width=1)
 
     @staticmethod
     def haus_variante(b, o):
@@ -1517,7 +1543,55 @@ def male(region, karte=None, mit_rand=False):
     return (bild, oben, m.rand, m.stand) if mit_rand else (bild, oben)
 
 
+def unterwelt_toenen(bild, karte, maske=False):
+    """Unterwelt: gemalt wie eine Höhle, dann umgefärbt. Fels und Boden zu Basalt (dunkler, ins Rote), der Styx westlich von
+    `glut_ab` grünlich trüb, Wasser östlich davon Glut (Helligkeit auf einen Verlauf Dunkelrot → Orange → Gelb). Mit maske=True ist
+    `bild` die Wassermaske: Dort verschwindet die Glut (sie glänzt nicht wie Wasser)."""
+    R, ab = karte["raster"], karte.get("glut_ab", 10 ** 6)
+    a = np.asarray(bild.convert("RGBA") if not maske else bild).astype("float32").copy()
+    q = a.shape[1] // karte["breite"]
+    glut = np.zeros(a.shape[:2], dtype=bool)
+    styx = np.zeros(a.shape[:2], dtype=bool)
+    for y, zeile in enumerate(R):
+        for x, z in enumerate(zeile):
+            if z == "~":
+                (glut if x >= ab else styx)[y * q:(y + 1) * q, x * q:(x + 1) * q] = True
+    if maske:
+        a[glut] = 0
+        return Image.fromarray(a.astype("uint8"), bild.mode)
+    rgb = a[..., :3]
+    rgb *= np.asarray((0.80, 0.66, 0.70), dtype="float32")
+    rgb[styx] *= np.asarray((0.55, 1.0, 0.72), dtype="float32")
+    # Ufer der Glut: blaue Uferpixel des Höhlensees in der Nähe der Glut werden mitgefärbt
+    nah = np.zeros_like(glut)
+    for dy in range(-q // 2, q // 2 + 1, 4):
+        for dx in range(-q // 2, q // 2 + 1, 4):
+            nah |= np.roll(np.roll(glut, dy, 0), dx, 1)
+    glut = glut | (nah & (a[..., 2] > a[..., 0] + 12))
+    hell = (a[..., 0] * 0.3 + a[..., 1] * 0.59 + a[..., 2] * 0.11) / 255
+    t = np.clip(hell * 2.2, 0, 1)[..., None]
+    verlauf = np.where(t < 0.5, np.asarray((110, 18, 8)) + (np.asarray((240, 96, 20)) - np.asarray((110, 18, 8))) * (t * 2),
+                       np.asarray((240, 96, 20)) + (np.asarray((255, 220, 110)) - np.asarray((240, 96, 20))) * ((t - 0.5) * 2))
+    rgb[glut] = verlauf[glut]
+    a[..., :3] = np.clip(rgb, 0, 255)
+    return Image.fromarray(a.astype("uint8"), "RGBA")
+
+
 def main(region):
+    if region == "underworld":   # Unterwelt: eine Höhle aus Basalt mit Styx und Glut (unterwelt_raster.py)
+        karte = json.load(open(os.path.join(KARTEN, "underworld.json"), encoding="utf-8"))
+        bild, oben, rand, stand = male("caves", karte, mit_rand=True)
+        bild, oben, rand = unterwelt_toenen(bild, karte), unterwelt_toenen(oben, karte), unterwelt_toenen(rand, {**karte, "raster": []})
+        os.makedirs(ZIEL, exist_ok=True)
+        rand.save(os.path.join(ZIEL, f"{region}_rand.png"), optimize=True)
+        stand.save(os.path.join(ZIEL, f"{region}_stand.png"), optimize=True)
+        for b, name in ((bild.convert("RGB"), f"{region}.png"), (oben, f"{region}_oben.png")):
+            b.save(os.path.join(ZIEL, name), optimize=True)
+            print(name, b.size, os.path.getsize(os.path.join(ZIEL, name)) // 1024, "KB")
+        boden, wasser = male_boden("caves", karte)
+        unterwelt_toenen(boden, karte).convert("RGB").save(os.path.join(ZIEL, f"{region}_boden.jpg"), quality=86)
+        unterwelt_toenen(wasser, karte, maske=True).save(os.path.join(ZIEL, f"{region}_wasser.png"), optimize=True)
+        return
     bild, oben, rand, stand = male(region, mit_rand=True)
     os.makedirs(ZIEL, exist_ok=True)
     rand.save(os.path.join(ZIEL, f"{region}_rand.png"), optimize=True)

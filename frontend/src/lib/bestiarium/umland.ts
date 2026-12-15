@@ -69,6 +69,8 @@ const PROFILE: Record<string, Profil> = {
     biotope: [["felsnadel", 4], ["hoehleneingang", 4], ["quelle", 2], ["kristall", 2], ["steinkreis", 1], ["uralt", 1], ["dickicht", 1], ["hohlstamm", 1]] },
   caves: { wand: "V", grund: "u", wald: 2, teich: 2, blumen: 2, feld: 2, einzeln: 0, fels: 0.02,
     biotope: [["kristall", 5], ["tropfstein", 5], ["quelle", 2], ["pilzring", 2], ["hoehleneingang", 2], ["ruinenbogen", 1]] },
+  underworld: { wand: "V", grund: "u", wald: 2, teich: 2, blumen: 2, feld: 2, einzeln: 0, fels: 0.03,
+    biotope: [["kristall", 4], ["tropfstein", 4], ["ruinenbogen", 3], ["steinkreis", 2], ["hoehleneingang", 1]] },
 };
 
 // ── fester Zufall und Rauschen (nur ganze Zahlen, damit jedes Gerät dasselbe rechnet) ──
@@ -368,7 +370,7 @@ export function erweitere(kern: RegionKarte, region: string, saat: string): Umla
 
   // Truhen: an erreichbaren, abgelegenen Stellen im Umland
   const truhen: Punkt[] = [];
-  for (let versuch = 0; versuch < 500 && truhen.length < 5; versuch++) {
+  for (let versuch = 0; versuch < 2000 && truhen.length < 5; versuch++) {   // enge Umländer (Unterwelt) brauchen mehr Versuche
     const x = WALL + 1 + Math.floor(rnd() * (B - 2 * WALL - 2)), y = WALL + 1 + Math.floor(rnd() * (H - 2 * WALL - 2));
     if (!da[y * B + x] || zumKern(x, y) < 5 || ",b".includes(R[y][x]) || !frei(x, y + 1)) continue;
     if (truhen.some(p => weite(p[0] - x, p[1] - y) < 14) || verstecke.some(v => weite(v.platz[0] - x, v.platz[1] - y) < 5)) continue;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { KARTEN } from "@/lib/bestiarium/daten";
-import { auslegen, EREIGNISSE, fensterUmschalten, gastDa, gastVermerken, istNacht, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken } from "@/lib/bestiarium/ereignisse";
+import { auslegen, EREIGNISSE, freieWesen, istTat, NUR_EREIGNIS, fensterUmschalten, gastDa, gastVermerken, istNacht, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken } from "@/lib/bestiarium/ereignisse";
 import { DINGE, KOEDER_REZEPTE, rezeptFehlt, schmieden } from "@/lib/bestiarium/gegenstaende";
 import { leererStand } from "@/lib/bestiarium/stand";
 import { begehbar, DORFLEUTE } from "@/lib/bestiarium/welt";
@@ -8,11 +8,40 @@ import { ORTE } from "@/lib/bestiarium/welt";
 
 const SCHLAFRAUM = "city-wirtshaus0-og1";
 
+describe("Särge der Gruft", () => {
+  it("Strzyga, Nachzehrer und Pocong kommen nur aus der Gruft, nicht frei auf dem Friedhof", () => {
+    const saerge = EREIGNISSE.filter(e => e.art === "sarg");
+    expect(saerge.map(e => e.wesen).sort()).toEqual(["nachzehrer", "pocong", "strzyga"]);
+    for (const e of saerge) {
+      expect(e.ort, e.id).toBe("graveyard-gruft0");
+      expect(NUR_EREIGNIS.has(e.wesen), e.id).toBe(true);
+      expect(KARTEN.find(k => k.id === e.wesen)?.region, e.id).toBe("graveyard");
+    }
+    const frei = freieWesen("graveyard").map(k => k.id);
+    for (const id of NUR_EREIGNIS) expect(frei, id).not.toContain(id);
+    expect(frei.length).toBe(KARTEN.filter(k => k.region === "graveyard").length - 3);
+    expect(freieWesen("caves").some(k => k.id === "mimic")).toBe(false);
+  });
+  it("nachts die Sichel, jederzeit mit Münze; danach Ruhe bis zur nächsten Nacht oder Pause", () => {
+    const strzyga = EREIGNISSE.find(e => e.id === "strzyga")!, nachzehrer = EREIGNISSE.find(e => e.id === "nachzehrer")!;
+    let s = { ...leererStand(), tasche: ["muenze"] };
+    expect(lockenGeht(s, strzyga)).toEqual({ ok: false, grund: "tag" });
+    expect(lockenGeht(s, nachzehrer)).toEqual({ ok: true });
+    s = auslegen(s, nachzehrer, 1000);
+    expect(s.tasche).toEqual([]);
+    expect(lockenGeht({ ...s, tasche: ["muenze"] }, nachzehrer, 2000)).toEqual({ ok: false, grund: "pause" });
+    s = schlafen(s);
+    expect(lockenGeht(s, strzyga)).toEqual({ ok: true });
+    s = auslegen(s, strzyga);
+    expect(lockenGeht(s, strzyga)).toEqual({ ok: false, grund: "nacht-schon" });
+  });
+});
+
 describe("Ereignisse der Hauptstadt", () => {
   it("jedes Ereignis hat ein Wesen und einen Köder, die es gibt; die Lockplätze sind begehbar", () => {
     for (const e of EREIGNISSE) {
       expect(KARTEN.some(k => k.id === e.wesen), e.id).toBe(true);
-      if (e.koeder) expect(DINGE[e.koeder]?.art, e.id).toBe("koeder");
+      if (e.koeder) expect(istTat(e) ? DINGE[e.koeder] : DINGE[e.koeder]?.art, e.id).toEqual(istTat(e) ? expect.anything() : "koeder");
       if (e.ort && e.p) {
         const k = ORTE[e.ort];
         expect(k, e.id).toBeDefined();
@@ -30,7 +59,7 @@ describe("Ereignisse der Hauptstadt", () => {
     expect(n.taler).toBe(40);
     expect((DORFLEUTE.city ?? []).some(p => p.laden === "koeder")).toBe(true);
     // jeder Köder aus dem Verzeichnis der Ereignisse lässt sich herstellen
-    for (const e of EREIGNISSE.filter(x => x.koeder)) expect(KOEDER_REZEPTE.some(r => r.ergebnis === e.koeder), e.id).toBe(true);
+    for (const e of EREIGNISSE.filter(x => x.koeder && x.art === "koeder")) expect(KOEDER_REZEPTE.some(r => r.ergebnis === e.koeder), e.id).toBe(true);
   });
   it("Schlafen: bis zur Nacht, dann bis zum Morgen; der Morgen löscht Kerzen und Fenster", () => {
     let s = leererStand();

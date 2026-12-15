@@ -9,8 +9,8 @@
  *  - Kartenlimit: Innerhalb einer Stufe wächst das Limit mit den Trainern (Leuten, die man zum Duell fordert) aus den Gebieten dieser
  *    Stufe, und jede Karte kostet mehr als die vorige: die erste Karte 1 Trainer, die zweite 2 Trainer insgesamt, dann 4, 8, 12 und
  *    16 (SCHRITTE). Trainer anderer Stufen zählen hier nicht; so lässt sich am Anfang nichts abgrasen.
- *  - Stufe: Je drei Gebiete gehören zu einer Stufe. Wer den Hüter des dritten Gebiets besiegt, steigt auf (dritter, sechster,
- *    neunter Hüter …). Mit der neuen Stufe beginnt das nächste Band.
+ *  - Stufe: Jedes Gebiet gehört zu einer Stufe (GEBIET_STUFE). Wer die Hüter aller Gebiete der Stufen darunter besiegt hat, steigt auf
+ *    (dritter, sechster, neunter Hüter …). Mit der neuen Stufe beginnt das nächste Band.
  *  - Sterne: Karten studieren und Duelle gegen starke Wesen (zwei und drei Sterne) gewinnen.
  */
 import { REGIONEN, SPIELBARE_REGIONEN, type Text } from "./daten";
@@ -49,6 +49,14 @@ const NAMEN: Text[] = [
 export const GEBIETE_JE_STUFE = 3;
 /** Die Regionen der Reihe, die die Stufe heben; Kulturdörfer (kulturen.ts) haben ihre eigene Stufe und zählen hier nicht mit */
 const BASIS_REGIONEN = SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_"));
+/**
+ * Stufe jedes Gebiets (docs/bestiarium-ereignisse-regionen.md, Abschnitt 7). Die Stufen 4 und 5 haben mehr als drei Gebiete:
+ * Meer, Wüste und Regenwald neben dem Mythischen Wald, Eis, Himmel und Unterwelt ganz oben. Noch nicht gebaute zählen nicht mit.
+ */
+export const GEBIET_STUFE: Record<string, StufeNr> = {
+  village: 1, forest: 1, waters: 1, dark_forest: 2, castle: 2, graveyard: 2, moor: 3, caves: 3, mountains: 3,
+  mythic_forest: 4, sea: 4, desert: 4, rainforest: 4, ice: 5, sky: 5, underworld: 5,
+};
 /** Das größte Deck überhaupt */
 export const KARTEN_MAX = 36;
 
@@ -58,8 +66,8 @@ const DREI_MAX = [2, 3, 5, 7, Infinity];
 export const STUFEN: Stufe[] = ([1, 2, 3, 4, 5] as StufeNr[]).map(nr => {
   const karten = 6 + 6 * nr;
   const proOrt = Math.min(5, nr + 1);
-  // solange noch nicht alle Gebiete gebaut sind, reicht für die letzte Stufe der letzte spielbare Hüter
-  const ab = Math.min(GEBIETE_JE_STUFE * (nr - 1), BASIS_REGIONEN.length);
+  // die Hüter aller spielbaren Gebiete der Stufen darunter
+  const ab = BASIS_REGIONEN.filter(r => (GEBIET_STUFE[r] ?? 1) < nr).length;
   return { nr, name: NAMEN[nr - 1], karten, kartenMax: Math.min(KARTEN_MAX, karten + 6), proOrt, hand: 4 + 2 * proOrt, sterneBasis: karten * 2, sterneMax: karten * 3, ab, sterneSchnitt: SCHNITT[nr - 1], dreiMax: DREI_MAX[nr - 1] };
 });
 export const stufeNr = (nr: number): Stufe => STUFEN[Math.max(1, Math.min(5, Math.round(nr))) - 1];
@@ -74,12 +82,11 @@ export const leuteBesiegt = (s: Stand): number => new Set(s.trainer ?? []).size 
 /** Wie viele Trainer der Stufe man insgesamt besiegt haben muss, damit das Limit um eine Karte, zwei, drei … steigt */
 export const SCHRITTE = [1, 2, 4, 8, 12, 16];
 
-/** Zu welcher Stufe ein Gebiet gehört: Je drei Gebiete der Reihe nach (die Hauptstadt zählt zur ersten). */
+/** Zu welcher Stufe ein Gebiet gehört (GEBIET_STUFE; die Hauptstadt zählt zur ersten). */
 export function gebietStufe(ort: string): StufeNr {
   const r = regionVon(ort);
   if (KULTURDOERFER.some(d => d.region === r)) return stufeNr(kulturStufe(r)).nr;   // Kulturdörfer: Stufe nach dem Anspruch ihrer Wesen (kulturen.ts)
-  const i = (SPIELBARE_REGIONEN as readonly string[]).indexOf(r);
-  return stufeNr(i < 0 ? 1 : Math.floor(i / GEBIETE_JE_STUFE) + 1).nr;
+  return GEBIET_STUFE[r] ?? 1;
 }
 /** Die Stufe, zu der ein Trainer gehört (Kennung »<ort>:<id>«) */
 export const trainerStufe = (key: string): StufeNr => gebietStufe(key.split(":")[0]);

@@ -130,7 +130,7 @@ def friedhof():
     streuen(r, 21, 36, 1, r.H - 2, "O", 0.03, auf=":")
     streuen(r, 21, 36, 1, r.H - 2, "x", 0.02, auf=":")
     r.runde_baeume(6, 22, 35)
-    # Unterwelt im Osten: Höhle aus Fels mit ausgewaschenen Kammern
+    # Schwelle zur Unterwelt im Osten: Höhle aus Fels mit ausgewaschenen Kammern
     for y in range(1, r.H - 1):
         for x in range(37, r.B - 1):
             r.g[y][x] = "V"
@@ -160,7 +160,9 @@ def friedhof():
     r.weg([(28, 30), (22, 30)])
     start = (2, 19)
     n = r.zuwachsen(start)
-    gebiete = {"graves": [1, 1, 20, r.H - 2], "roads": [21, 1, 36, r.H - 2], "underworld": [37, 1, r.B - 2, r.H - 2]}
+    # Ritualkreis in der nördlichen Kammer (3 × 3 Felder, begehbar: auf den Boden gemalt): Er öffnet den Weg in die Unterwelt
+    r.objekte.append({"art": "ritualkreis", "x": 41, "y": 7})
+    gebiete = {"graves": [1, 1, 20, r.H - 2], "roads": [21, 1, 36, r.H - 2], "schwelle": [37, 1, r.B - 2, r.H - 2]}
     return r, start, gebiete, n
 
 

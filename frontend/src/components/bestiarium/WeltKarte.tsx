@@ -32,10 +32,12 @@ const ZEICHEN: Record<MarkeArt, { icon: string; name: { de: string; en: string }
   kaempfer: { icon: "⚔️", name: { de: "Fordert zum Duell", en: "Wants a duel" } },
   koeder: { icon: "🪤", name: { de: "Lockplatz", en: "Lure spot" } },
   nachtgast: { icon: "🗿", name: { de: "Nachtgast", en: "Night guest" } },
+  sarg: { icon: "⚰️", name: { de: "Sarg", en: "Coffin" } },
+  wache: { icon: "🐕", name: { de: "Wächter", en: "Guardian" } },
   portal: { icon: "🌀", name: { de: "Portal ins Verlies", en: "Dungeon portal" } },
   ausgang: { icon: "🚪", name: { de: "Übergang ins Nachbargebiet", en: "Area exit" } },
 };
-const GRUND: Record<string, string> = { caves: "#2a2230", graveyard: "#4a4a54", mountains: "#7b7d86", moor: "#4f5c3c", dark_forest: "#2f4a35", [STADT]: "#6a8f58" };
+const GRUND: Record<string, string> = { caves: "#2a2230", underworld: "#2a1418", graveyard: "#4a4a54", mountains: "#7b7d86", moor: "#4f5c3c", dark_forest: "#2f4a35", [STADT]: "#6a8f58" };
 
 /** Das ganze Kartenbild mit Umland (wie im Spiel, aus der Saat der Welt), einmal je Welt und Region gemalt */
 const UMLAND = new Map<string, Promise<{ unten: HTMLCanvasElement; oben: HTMLCanvasElement } | null>>();

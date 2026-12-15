@@ -14,7 +14,8 @@ import { useLauf, type WeltProps } from "./lauf";
 import { kachelSchluessel, kacheln } from "./umlandBild";
 import { STREIF_MS } from "@/lib/bestiarium/weltbau";
 import { figurBogen, REIHEN } from "./FigurWahl";
-import { FACKEL_REICHWEITE, LEUCHTEND } from "@/lib/bestiarium/licht";
+import { FACKEL_REICHWEITE, istFinster, LEUCHTEND } from "@/lib/bestiarium/licht";
+import { regionVon } from "@/lib/bestiarium/welt";
 import { useFigurBogen } from "./figurBogen";
 
 export type { WeltObjekt } from "./lauf";
@@ -60,7 +61,9 @@ export default function Welt(props: WeltProps) {
 
   // ── Nacht (nur draußen): Eine Dunkelheitsebene in kühlem Blau liegt über der Karte, Lichter stoßen Löcher hinein (Laternen, Fenster der
   // Häuser, Teleportstein, Lagerfeuer), dazu ein warmer Schein. Die Ebene wird klein gezeichnet (8 px je Feld) und weich hochskaliert.
-  const nachtStufe = Math.round(Math.max(0, Math.min(1, props.nacht ?? 0)) * 20) / 20;   // in Schritten von 5 %, damit nicht jede Sekunde neu gemalt wird
+  // Finstere Gebiete (Höhlen): immer volle Nacht, und die Dunkelheit ist fast schwarz: Ohne Fackel sieht man nichts
+  const finster = !karte.innen && istFinster(karte.region ?? (props.ort ? regionVon(props.ort) : undefined));
+  const nachtStufe = finster ? 1 : Math.round(Math.max(0, Math.min(1, props.nacht ?? 0)) * 20) / 20;   // in Schritten von 5 %, damit nicht jede Sekunde neu gemalt wird
   const lichter = useMemo(() => {
     if (karte.innen) return [] as { x: number; y: number; r: number; farbe: [number, number, number]; flackern?: boolean; st?: number }[];
     const l: { x: number; y: number; r: number; farbe: [number, number, number]; flackern?: boolean; st?: number }[] = [];
@@ -85,7 +88,7 @@ export default function Welt(props: WeltProps) {
     for (const c of [d, s]) { c.width = w; c.height = h; c.getContext("2d")!.clearRect(0, 0, w, h); }
     if (nachtStufe <= 0 || karte.innen) return;
     const x = d.getContext("2d")!;
-    x.fillStyle = `rgba(14,22,66,${(0.7 * nachtStufe).toFixed(3)})`;   // tiefes Nachtblau über allem
+    x.fillStyle = finster ? "rgba(2,2,6,0.985)" : `rgba(14,22,66,${(0.7 * nachtStufe).toFixed(3)})`;   // tiefes Nachtblau über allem (in Höhlen fast schwarz)
     x.fillRect(0, 0, w, h);
     x.globalCompositeOperation = "destination-out";   // Lichter schneiden die Dunkelheit weich auf
     const y = s.getContext("2d")!;
@@ -99,7 +102,7 @@ export default function Welt(props: WeltProps) {
       schein.addColorStop(0, `rgba(${f[0]},${f[1]},${f[2]},${(0.55 * nachtStufe).toFixed(3)}`); schein.addColorStop(0.6, `rgba(${f[0]},${f[1]},${f[2]},${(0.16 * nachtStufe).toFixed(3)})`); schein.addColorStop(1, `rgba(${f[0]},${f[1]},${f[2]},0)`);
       y.fillStyle = schein; y.fillRect(cx - r, cy - r, 2 * r, 2 * r);
     }
-  }, [nachtStufe, lichter, wesenLichter, karte.breite, karte.hoehe, karte.innen]);
+  }, [nachtStufe, finster, lichter, wesenLichter, karte.breite, karte.hoehe, karte.innen]);
 
   // Figur und Ausschnitt folgen der Lage je Bild (ohne React neu zu zeichnen)
   useEffect(() => {

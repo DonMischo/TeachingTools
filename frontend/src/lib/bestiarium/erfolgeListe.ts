@@ -183,7 +183,7 @@ export const ERFOLGE_LISTE: ErfolgDef[] = [
     { ab: 50, name: T("Kind der Nacht", "Child of the night"), text: T("Erlebe 50 Nächte.", "Live through 50 nights.") },
   ]),
   ...EREIGNISSE.filter(e => e.art !== "nachtbesuch").map(e => ({
-    id: `ereignis_${e.id}`, icon: "🌑", bei: ["stand"] as ErfolgDef["bei"], geheim: true, reihe: "ereignis", name: e.name, text: T("Erlebe, was in der Stadt nachts geschieht.", "Experience what happens in the city at night."),
+    id: `ereignis_${e.id}`, icon: "🌑", bei: ["stand"] as ErfolgDef["bei"], geheim: true, reihe: "ereignis", name: e.name, text: e.art === "sarg" ? T("Wecke, was in der Gruft schläft.", "Wake what sleeps in the crypt.") : e.art === "wache" ? T("Besänftige den Wächter der Unterwelt.", "Soothe the guardian of the underworld.") : T("Erlebe, was in der Stadt nachts geschieht.", "Experience what happens in the city at night."),
     pruefe: (s: Stand) => s.ereignisse?.[e.id] !== undefined,
   } satisfies ErfolgDef)),
   { id: "vampir", icon: "🧛", bei: ["stand"], geheim: true, name: T("Besuch in der Nacht", "A visit in the night"), text: T("Lass den Vampir herein.", "Let the vampire in."), pruefe: s => s.ereignisse?.vampir !== undefined },

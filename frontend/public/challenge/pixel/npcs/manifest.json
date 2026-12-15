@@ -50,7 +50,8 @@
     "bes_hueter_waters",
     "bes_hueter_moor",
     "bes_hueter_caves",
-    "bes_hueter_mountains"
+    "bes_hueter_mountains",
+    "bes_hueter_underworld"
   ],
   "frames": [
     "idle_1",

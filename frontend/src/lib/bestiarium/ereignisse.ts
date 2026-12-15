@@ -6,15 +6,20 @@
  *  - Nachtbesuch: Der Vampir kommt nur in einer Nacht zu jemandem, der in einem Bett schläft, die Kerzen gelöscht und das Fenster
  *    einen Spalt geöffnet hat. Er muss eingeladen werden.
  *  - Nachtgast: Der Wasserspeier an der Kathedrale ist tagsüber Stein und wacht nachts auf.
+ *  - Sarg: In der Gruft des Friedhofs schlafen Wesen, die nur dort erwachen: Man tut, was der alte Brauch verbietet (oder verlangt).
+ *
+ * Wesen mit `nurEreignis` stehen nicht frei auf der Karte ihrer Region (freieWesen): Man trifft sie nur über ihr Ereignis.
  *
  * Die Nacht beginnt, wenn man in einem Bett schläft (Stand.nacht), und endet mit dem nächsten Schlaf. Reine Rechnung, ohne React.
  */
-import type { Text } from "./daten";
+import { KARTEN, type Karte, type Text } from "./daten";
 import type { Stand } from "./stand";
 import { zeitSchlafen } from "./zeit";
 import type { Punkt } from "./welt";
 
-export type EreignisArt = "koeder" | "nachtbesuch" | "nachtgast";
+export type EreignisArt = "koeder" | "nachtbesuch" | "nachtgast" | "sarg" | "wache";
+/** Särge und Wächter: Man tut etwas (Sichel weg, Münze hinein, Honigkuchen hinwerfen), dann erwacht oder kommt das Wesen */
+export const istTat = (e: { art: EreignisArt }): boolean => e.art === "sarg" || e.art === "wache";
 export interface Ereignis {
   id: string;
   /** das Wesen, das kommt (Kennung der Karte) */
@@ -24,7 +29,7 @@ export interface Ereignis {
   ort?: string;
   p?: Punkt;
   raeume?: RegExp;
-  /** welchen Köder man braucht (wird beim Auslegen verbraucht) */
+  /** welchen Köder man braucht (wird beim Auslegen verbraucht; beim Sarg ein beliebiges Ding, z. B. eine Münze) */
   koeder?: string;
   nurNachts?: boolean;
   name: Text;
@@ -33,6 +38,11 @@ export interface Ereignis {
   ausgelegt: Text;
   /** Pause bis zum nächsten Mal in Millisekunden (nur Ereignisse, die nicht an die Nacht gebunden sind) */
   pause?: number;
+  /** Sarg: was man tut (Knopf), und wie der Platz aussieht */
+  tat?: Text;
+  icon?: string;
+  /** Das Wesen kommt nur über dieses Ereignis, nicht frei auf der Karte seiner Region */
+  nurEreignis?: boolean;
 }
 
 const T = (de: string, en: string): Text => ({ de, en });
@@ -74,7 +84,45 @@ export const EREIGNISSE: Ereignis[] = [
     beschreibung: T("Eine steinerne Fratze, die über dem Platz hockt. Nachts, sagt man, wacht sie auf.", "A stone grimace crouching over the square. At night, they say, it wakes up."),
     ausgelegt: T("Der Stein knackt. Die Fratze streckt sich, gähnt und klettert langsam von ihrem Sockel.", "The stone cracks. The grimace stretches, yawns and slowly climbs down from its plinth."),
   },
+  // Friedhof, Gruft: drei Särge, drei Bräuche
+  {
+    id: "strzyga", wesen: "strzyga", art: "sarg", ort: "graveyard-gruft0", p: [9, 7], nurNachts: true, nurEreignis: true, icon: "⚰️",
+    name: T("Sarg mit der Sichel", "Coffin with the sickle"),
+    beschreibung: T("Auf dem Deckel liegt eine alte Sichel. In Polen legte man sie früher auf Gräber von Menschen, die mit zwei Seelen geboren sein sollten, damit die zweite nicht aufsteht.", "An old sickle lies on the lid. In Poland it was once laid on the graves of people said to be born with two souls, so that the second one would not rise."),
+    tat: T("Sichel wegnehmen", "Take the sickle away"),
+    ausgelegt: T("Kaum liegt die Sichel neben dir, knirscht der Stein. Der Deckel rutscht zur Seite, und aus dem Sarg setzt sich jemand auf: Die zweite Seele ist wach.", "As soon as the sickle lies beside you, the stone grinds. The lid slides aside and someone sits up in the coffin: the second soul is awake."),
+  },
+  {
+    id: "nachzehrer", wesen: "nachzehrer", art: "sarg", ort: "graveyard-gruft0", p: [12, 7], koeder: "muenze", pause: 10 * 60_000, nurEreignis: true, icon: "⚰️",
+    name: T("Schmatzender Sarg", "Munching coffin"),
+    beschreibung: T("Wer das Ohr an den Stein legt, hört es: ein leises Schmatzen und Kauen. In Norddeutschland legte man Toten eine Münze in den Mund, damit sie nicht an ihrem Leichentuch kauen.", "Put your ear to the stone and you hear it: a soft munching and chewing. In northern Germany people put a coin in the mouth of the dead so they would not chew on their shroud."),
+    tat: T("Deckel heben und eine Münze hineinlegen", "Lift the lid and put a coin inside"),
+    ausgelegt: T("Du schiebst den Deckel einen Spalt auf. Das Kauen hört auf. Zwei Augen blinzeln dich an, und eine Hand greift nach der Münze.", "You push the lid open a crack. The chewing stops. Two eyes blink at you, and a hand reaches for the coin."),
+  },
+  {
+    id: "pocong", wesen: "pocong", art: "sarg", ort: "graveyard-gruft0", p: [13, 4], nurNachts: true, nurEreignis: true, icon: "🪢",
+    name: T("Bahre in der Wandnische", "Bier in the wall niche"),
+    beschreibung: T("In der Nische liegt eine Gestalt, ganz in ein weißes Tuch gewickelt und über dem Kopf verknotet. In Indonesien heißt es: Wer die Knoten nicht löst, dessen Geist findet keine Ruhe.", "A figure lies in the niche, wrapped entirely in white cloth and knotted above the head. In Indonesia they say: if the knots are not untied, the spirit finds no rest."),
+    tat: T("Den Knoten lösen", "Untie the knot"),
+    ausgelegt: T("Der Knoten gibt nach. Das Tuch richtet sich auf und hüpft in kleinen Sprüngen auf dich zu, die Füße noch zusammengebunden.", "The knot gives way. The cloth sits up and hops towards you in little jumps, its feet still tied together."),
+  },
+  // Unterwelt: Am Tor zur Halle des Gerichts wacht Kerberos (Stufe 5, unterwelt.ts)
+  {
+    id: "kerberos", wesen: "cerberos", art: "wache", ort: "underworld", p: [19, 17], koeder: "honig", pause: 10 * 60_000, nurEreignis: true, icon: "🐕",
+    name: T("Tor des dreiköpfigen Hundes", "Gate of the three-headed dog"),
+    beschreibung: T("Im Dunkel vor dem Tor knurrt es dreistimmig. In der griechischen Sage lässt Kerberos jeden hinein und niemanden hinaus. Die Seherin Sibylle warf ihm einen Honigkuchen hin, Orpheus spielte ihm vor, bis er einschlief.", "Something growls in three voices in the dark before the gate. In Greek myth Cerberus lets everyone in and nobody out. The Sibyl threw him a honey cake, Orpheus played to him until he fell asleep."),
+    tat: T("Einen Honigkuchen hinwerfen", "Throw down a honey cake"),
+    ausgelegt: T("Drei Köpfe schnappen zugleich nach dem Kuchen und raufen um jeden Krümel. Dann dreht sich der mittlere zu dir um, die Schnauze voller Honig.", "Three heads snap at the cake at once and fight over every crumb. Then the middle one turns to you, its muzzle full of honey."),
+  },
+
 ];
+
+/** Wesen, die man nur über ihr Ereignis trifft */
+export const NUR_EREIGNIS: ReadonlySet<string> = new Set(EREIGNISSE.filter(e => e.nurEreignis).map(e => e.wesen));
+/** Die Mimik wohnt in Verstecken (mimik.ts), nicht an einem Standort */
+const NICHT_FREI = new Set(["mimic", ...NUR_EREIGNIS]);
+/** Wesen, die frei auf der Karte einer Region stehen: alle ihre Karten außer Mimik und Ereigniswesen */
+export const freieWesen = (region: string): Karte[] => KARTEN.filter(k => k.region === region && !NICHT_FREI.has(k.id));
 
 export const ereignisMit = (id: string) => EREIGNISSE.find(e => e.id === id);
 /** Räume der Hauptstadt, in denen man schlafen kann: die mit einem Bett */

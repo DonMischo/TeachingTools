@@ -1,0 +1,10 @@
+# Weidenkorb mit Deckel (Versteck am Wasser und im Moor): geflochtene Bänder, zwei Henkel
+def weide(m)=m | mat("weide_holz",color=(0.78,0.6,0.35))
+def dweide(m)=m | mat("band_holz",color=(0.58,0.42,0.22))
+ding_korb = weide(loft([(0.0,[(-0.24,-0.17),(0.24,-0.17),(0.24,0.17),(-0.24,0.17)]),(0.32,[(-0.29,-0.21),(0.29,-0.21),(0.29,0.21),(-0.29,0.21)])]) | bevel(vertical,0.06,segs=2))
+ding_band1 = dweide(box(0.56,0.4,0.025) | bevel(vertical,0.07,segs=2) | move(0,0,0.1))
+ding_band2 = dweide(box(0.58,0.42,0.025) | bevel(vertical,0.07,segs=2) | move(0,0,0.2))
+ding_deckel = weide(box(0.62,0.46,0.05,z0=0.32) | bevel(all,0.03,segs=2))
+ding_knauf = dweide(sphere(0.04,segs=8) | move(0,0,0.38))
+ding_henkel1 = dweide(torus(0.06,0.012,segs=12) | rot(90,0,90) | move(-0.31,0,0.26))
+ding_henkel2 = dweide(torus(0.06,0.012,segs=12) | rot(90,0,90) | move(0.31,0,0.26))

@@ -1,16 +1,18 @@
 /**
  * Zugang zu den höheren Gebieten (Stufe 3 und mehr, auch die Kulturdörfer): Hinein kommt man erst, wenn der Weg offen ist
  * (Hüter besiegt, welt.ts wegOffen) und man das Passende dabeihat. Ausrüstung (Moorschuhe, Fackel, Bergausrüstung, Sonnenhut,
- * Wasserschlauch, Ölpapierschirm) macht der Fallensteller in der Hauptstadt (gegenstaende.ts, KOEDER_REZEPTE). Wissen (Skizzen,
+ * Wasserschlauch, Ölpapierschirm) macht der Fallensteller in der Hauptstadt (gegenstaende.ts, KOEDER_REZEPTE), jedes Stück mit einem
+ * besonderen Stoff aus einem leichteren Gebiet (REISE_STOFFE unten). Wissen (Skizzen,
  * Zeichen, ein Brief) gibt jemand aus einem Nachbargebiet weiter (KUNDE). Alles davon gibt es nur einmal, es bleibt für immer
  * und ist nicht verkäuflich.
  *
  * Geprüft wird nur an den Wegen am Kartenrand. Teleportsteine bringen einen ohne Prüfung hin: Wer einen Stein berührt hat,
  * war schon dort.
  */
-import type { Sprache, Text } from "./daten";
+import { REGIONEN, t, type Sprache, type Text } from "./daten";
 import { DINGE } from "./gegenstaende";
 import type { Stand } from "./stand";
+import { DORFLEUTE } from "./welt";
 
 export interface Zugang {
   region: string;
@@ -27,26 +29,26 @@ const T = (de: string, en: string): Text => ({ de, en });
 export const ZUGAENGE: Zugang[] = [
   { region: "moor", ding: "moorschuhe",
     grund: T("Der Boden schwankt und schmatzt. Wer mit gewöhnlichen Schuhen ins Moor geht, sinkt bis zu den Knien ein.", "The ground sways and squelches. Whoever walks into the moor in ordinary shoes sinks in up to the knees."),
-    tipp: T("Fallensteller Rufus in der Hauptstadt macht Moorschuhe mit breiten Sohlen aus Hartholz, Leder und Wolle.", "Rufus the trapper in the capital makes bog shoes with wide soles from hardwood, leather and wool.") },
+    tipp: T("Fallensteller Rufus in der Hauptstadt macht Moorschuhe mit breiten Sohlen aus Erlenholz. Das Holz hat Müller Bendix an den Flüssen und Seen.", "Rufus the trapper in the capital makes bog shoes with wide alder soles. Bendix the miller by the rivers and lakes has the wood.") },
   { region: "caves", ding: "fackel",
     grund: T("In den Höhlen ist es stockdunkel. Ohne Licht kommst du keinen Schritt weit.", "It is pitch-dark in the caves. Without a light you will not get a single step further."),
-    tipp: T("Fallensteller Rufus in der Hauptstadt baut dir eine Fackel aus Holz, Wolle und Honig.", "Rufus the trapper in the capital builds you a torch from wood, wool and honey.") },
+    tipp: T("Fallensteller Rufus in der Hauptstadt baut dir eine Fackel. Dafür braucht er Kiefernharz aus den Verliesen im Finsterwald.", "Rufus the trapper in the capital builds you a torch. He needs pine resin from the dungeons of the dark forest for it.") },
   { region: "mountains", ding: "bergausruestung",
     grund: T("Der Pfad ins Gebirge wird steil und vereist. Ohne Seil und Steigeisen kommst du nicht hinauf.", "The path into the mountains turns steep and icy. Without rope and crampons you cannot climb up."),
-    tipp: T("Fallensteller Rufus in der Hauptstadt stellt dir eine Bergausrüstung aus Eisen, Leder und Wolle zusammen.", "Rufus the trapper in the capital puts together climbing gear for you from iron, leather and wool.") },
+    tipp: T("Fallensteller Rufus in der Hauptstadt stellt dir eine Bergausrüstung zusammen. Das Hanfseil dafür hat Kastellan Gerold auf der Burg.", "Rufus the trapper in the capital puts together climbing gear for you. Gerold the castellan at the castle has the hemp rope for it.") },
   { region: "mythic_forest", ding: "hainskizze",
     grund: T("Hinter dem Pass liegt dichter Nebel. Wer den alten Hainweg nicht kennt, läuft im Kreis und steht bald wieder hier.", "Thick mist lies beyond the pass. Whoever does not know the old grove path walks in circles and soon ends up back here."),
     tipp: T("Einsiedler Anselm im Gebirge kennt den Weg. Frag ihn danach.", "Anselm the hermit in the mountains knows the way. Ask him about it.") },
   // Kulturdörfer ab Stufe 3
   { region: "village_africa", ding: "sonnenhut",
     grund: T("Jenseits des Wassers beginnt die Savanne. Die Mittagssonne brennt dort so heiß, dass niemand ohne Schutz für den Kopf losgeht.", "Beyond the water the savanna begins. The midday sun burns so hot there that nobody sets out without something to shade their head."),
-    tipp: T("Fallensteller Rufus in der Hauptstadt flicht dir einen Sonnenhut aus Korn und Wolle.", "Rufus the trapper in the capital weaves you a sun hat from grain straw and wool.") },
+    tipp: T("Fallensteller Rufus in der Hauptstadt flicht dir einen Sonnenhut. Die Binsen dafür findest du in den Verliesen an den Flüssen und Seen.", "Rufus the trapper in the capital weaves you a sun hat. You find the rushes for it in the dungeons by the rivers and lakes.") },
   { region: "village_middle_east", ding: "wasserschlauch",
     grund: T("Zwischen der Burg und der Oase liegt die Wüste. Ohne Wasser für unterwegs kommst du dort nicht an.", "The desert lies between the castle and the oasis. Without water for the journey you will not get there."),
-    tipp: T("Fallensteller Rufus in der Hauptstadt näht dir einen Wasserschlauch aus Leder und Wolle.", "Rufus the trapper in the capital sews you a water skin from leather and wool.") },
+    tipp: T("Fallensteller Rufus in der Hauptstadt näht dir einen Wasserschlauch. Das Birkenpech dafür kocht Kräuterweib Agnes im Finsterwald.", "Rufus the trapper in the capital sews you a water skin. Agnes the wise woman in the dark forest boils the birch tar for it.") },
   { region: "village_southeast_asia", ding: "oelpapierschirm",
     grund: T("Hinter dem Moor beginnt der Monsun. Der Regen fällt so dicht, dass du ohne Schirm nach drei Schritten durchnässt umkehrst.", "Beyond the moor the monsoon begins. The rain falls so thickly that without an umbrella you turn back soaked after three steps."),
-    tipp: T("Fallensteller Rufus in der Hauptstadt baut dir einen Ölpapierschirm aus Holz und Kerzenwachs.", "Rufus the trapper in the capital builds you an oil-paper umbrella from wood and candle wax.") },
+    tipp: T("Fallensteller Rufus in der Hauptstadt baut dir einen Ölpapierschirm. Den Maulbeerbast dafür schält Holzfäller Tarō im Bergdorf in Japan.", "Rufus the trapper in the capital builds you an oil-paper umbrella. Tarō the woodcutter in the Japanese mountain village peels the mulberry bark for it.") },
   { region: "village_americas", ding: "faehrtenzeichen",
     grund: T("Die Weiten Länder haben keine Wege, nur Gras bis zum Horizont. Ohne die Zeichen der Fährtenleser findest du das Dorf nicht.", "The Wide Lands have no roads, only grass to the horizon. Without the trackers' signs you will not find the village."),
     tipp: T("Jäger Konrad im Wald kennt die Zeichen. Frag ihn danach.", "Konrad the hunter in the forest knows the signs. Ask him about them.") },
@@ -56,6 +58,10 @@ export const ZUGAENGE: Zugang[] = [
   { region: "village_india", ding: "pilgerkarte",
     grund: T("Hinter den Höhlen verzweigen sich die Gänge zu einem Labyrinth. Nur wer den alten Pilgerweg kennt, kommt hinauf zum Tempel.", "Beyond the caves the tunnels branch into a maze. Only those who know the old pilgrim path reach the temple above."),
     tipp: T("Höhlenforscherin Runa in den Höhlen hat ihn aufgezeichnet. Frag sie danach.", "Runa the cave explorer in the caves has drawn it. Ask her about it.") },
+  // Unterwelt (Stufe 5): kein Weg am Kartenrand, nur der Ritualkreis auf dem Friedhof (unterwelt.ts)
+  { region: "underworld", ding: "totenkerzen",
+    grund: T("Der Ritualkreis bleibt kalt. Nur Totenkerzen öffnen den Weg in die Unterwelt, und nur für jemanden, der stark genug ist (Stufe 5).", "The ritual circle stays cold. Only candles of the dead open the way into the underworld, and only for someone strong enough (level 5)."),
+    tipp: T("Fallensteller Rufus in der Hauptstadt zieht dir Totenkerzen. Das Grabwachs dafür liegt im Innersten der Verliese im Gebirge.", "Rufus the trapper in the capital draws candles of the dead for you. The grave wax for them lies at the heart of the dungeons in the mountains.") },
 ];
 
 export const zugangFuer = (region: string): Zugang | undefined => ZUGAENGE.find(z => z.region === region);
@@ -102,3 +108,76 @@ export const kundeVon = (ort: string, person: string): Kunde | undefined => KUND
 
 /** Gibt das Ding der Kunde in die Tasche (einmal) */
 export const kundeErhalten = (s: Stand, k: Kunde): Stand => (hatDing(s, k.ding) ? s : { ...s, tasche: [...s.tasche, k.ding] });
+
+// ── Besondere Stoffe für den Reisebedarf ──────────────────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Jedes Stück Reisebedarf beim Fallensteller braucht einen besonderen Stoff (gegenstaende.ts, REISE_STOFFE_DINGE). Den gibt es nur an
+ * einer Stelle in einem leichteren Gebiet: als Lohn eines bestimmten Trainers (bei jedem Sieg, solange man ihn braucht) oder im
+ * Innersten der Verliese einer Region. So muss man vorher etwas schaffen, statt nur Gewöhnliches zu kaufen. Rufus verrät, wo.
+ */
+export interface Reisestoff {
+  stoff: string;
+  /** das Stück Reisebedarf, in das er gehört */
+  fuer: string;
+  quelle: { trainer: string } | { verlies: string };
+  /** Was Rufus über den Stoff sagt (warum er ihn braucht) */
+  warum: Text;
+}
+export const REISE_STOFFE: Reisestoff[] = [
+  { stoff: "kiefernharz", fuer: "fackel", quelle: { verlies: "dark_forest" },
+    warum: T("Eine Fackel brennt nur mit Kiefernharz lange genug, sonst bist du in den Höhlen nach ein paar Schritten im Dunkeln.", "A torch only burns long enough with pine resin; otherwise you are in the dark after a few steps in the caves.") },
+  { stoff: "erlenholz", fuer: "moorschuhe", quelle: { trainer: "waters:mueller" },
+    warum: T("Für Moorschuhe brauche ich Erlenholz: Es fault im nassen Boden nicht. Der Müller nimmt es für sein Mühlrad.", "For bog shoes I need alder wood: it does not rot in wet ground. The miller uses it for his mill wheel.") },
+  { stoff: "hanfseil", fuer: "bergausruestung", quelle: { trainer: "castle:kastellan" },
+    warum: T("Ohne ein festes Hanfseil schickt dich niemand ins Gebirge. Auf der Burg hängen die Seile der Zugbrücke.", "Without a strong hemp rope nobody sends you into the mountains. The castle keeps the ropes of its drawbridge.") },
+  { stoff: "binsen", fuer: "sonnenhut", quelle: { verlies: "waters" },
+    warum: T("Einen Sonnenhut flechte ich aus Binsen. Die wachsen nur, wo es immer feucht ist.", "I weave a sun hat from rushes. They only grow where it is always damp.") },
+  { stoff: "birkenpech", fuer: "wasserschlauch", quelle: { trainer: "dark_forest:kraeuterweib" },
+    warum: T("Ein Wasserschlauch hält nur dicht, wenn die Nähte mit Birkenpech verschlossen sind. Das kocht man aus Birkenrinde.", "A water skin only stays tight if the seams are sealed with birch tar. It is boiled from birch bark.") },
+  { stoff: "maulbeerbast", fuer: "oelpapierschirm", quelle: { trainer: "village_japan:holzfaeller" },
+    warum: T("Für einen Ölpapierschirm brauche ich zähes Papier aus Maulbeerbast. Das wächst nicht bei uns.", "For an oil-paper umbrella I need tough paper from mulberry bark. That does not grow here.") },
+  { stoff: "grabwachs", fuer: "totenkerzen", quelle: { verlies: "mountains" },
+    warum: T("Totenkerzen ziehe ich nur aus Grabwachs. Gewöhnliches Wachs sieht da unten niemand.", "I only draw candles of the dead from grave wax. Down there nobody can see ordinary wax.") },
+];
+export const reisestoffFuer = (ding: string): Reisestoff | undefined => REISE_STOFFE.find(r => r.fuer === ding);
+export const reisestoffVon = (stoff: string): Reisestoff | undefined => REISE_STOFFE.find(r => r.stoff === stoff);
+
+/** Braucht man den Stoff noch? Ja, solange er nicht in der Tasche liegt und das Stück noch nicht gefertigt ist. */
+export const brauchtStoff = (s: Stand, r: Reisestoff): boolean => !s.tasche.includes(r.stoff) && !hatDing(s, r.fuer);
+
+/** Der Stoff, den diese Quelle jetzt hergibt (null: keiner oder man braucht ihn nicht mehr) */
+export function stoffAusQuelle(s: Stand, quelle: { trainer: string } | { verlies: string }): string | null {
+  const r = REISE_STOFFE.find(x => ("trainer" in x.quelle && "trainer" in quelle && x.quelle.trainer === quelle.trainer)
+    || ("verlies" in x.quelle && "verlies" in quelle && x.quelle.verlies === quelle.verlies));
+  return r && brauchtStoff(s, r) ? r.stoff : null;
+}
+/** Legt den Stoff der Quelle in die Tasche, falls man ihn braucht */
+export function stoffErhalten(s: Stand, quelle: { trainer: string } | { verlies: string }): { stand: Stand; stoff: string | null } {
+  const stoff = stoffAusQuelle(s, quelle);
+  return stoff ? { stand: { ...s, tasche: [...s.tasche, stoff] }, stoff } : { stand: s, stoff: null };
+}
+
+/** Wo es den Stoff gibt, als kurzer Satz (für Rufus und die Werkbank) */
+export function stoffQuelleText(r: Reisestoff, sprache: Sprache): string {
+  const de = sprache === "de";
+  if ("verlies" in r.quelle) {
+    const wo = t(REGIONEN[r.quelle.verlies]?.name, sprache);
+    return de ? `Zu finden im Innersten der Verliese in »${wo}«: Schaff eines bis zum Ende.` : `You find it at the heart of the dungeons in “${wo}”: clear one to the end.`;
+  }
+  const [region, id] = r.quelle.trainer.split(":");
+  const n = DORFLEUTE[region]?.find(x => x.id === id);
+  const wer = n ? n.name[sprache] : id, wo = t(REGIONEN[region]?.name, sprache), sie = !!n?.look?.endsWith("_w");
+  return de ? `Das bekommst du von ${wer} in »${wo}«, wenn du ${sie ? "sie" : "ihn"} im Duell besiegst.` : `${wer} in “${wo}” gives it to you if you beat ${sie ? "her" : "him"} in a duel.`;
+}
+
+/**
+ * Was Rufus erzählt, bevor er handelt: für jedes Stück Reisebedarf, das man noch nicht hat, ob der besondere Stoff schon da ist
+ * oder wo man ihn findet. Die leichteren Gebiete zuerst, höchstens `max` Hinweise.
+ */
+export function rufusHinweise(s: Stand, sprache: Sprache, max = 3): string[] {
+  const de = sprache === "de";
+  return REISE_STOFFE.filter(r => !hatDing(s, r.fuer)).slice(0, max).map(r => s.tasche.includes(r.stoff)
+    ? (de ? `✅ Du hast ${dingName(r.stoff, sprache)} dabei: Damit mache ich dir ${dingName(r.fuer, sprache)}.` : `✅ You have ${dingName(r.stoff, sprache)} with you: with it I can make you ${dingName(r.fuer, sprache)}.`)
+    : `📍 ${t(r.warum, sprache)} ${stoffQuelleText(r, sprache)}`);
+}

@@ -54,7 +54,7 @@
    36,
    36
   ],
-  "underworld": [
+  "schwelle": [
    37,
    1,
    52,
@@ -216,6 +216,11 @@
    "art": "falltuer",
    "x": 35,
    "y": 16
+  },
+  {
+   "art": "ritualkreis",
+   "x": 41,
+   "y": 7
   }
  ],
  "start": [

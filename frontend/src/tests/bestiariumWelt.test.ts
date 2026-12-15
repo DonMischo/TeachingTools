@@ -6,8 +6,9 @@ import { besterWert, DECK_STERNE, deckGueltig, legen, neuesDuell, passen, summe,
 import { begegnungBeimErscheinen, besucht, gewinnKarte, leererStand, mitStufe, RITUAL_PAUSE_MS, SUCH_PAUSE_MS, versteckt, vorlageLoeschen, vorlageSpeichern, type Stand } from "@/lib/bestiarium/stand";
 import { BIOTOP, erweitere, RAND } from "@/lib/bestiarium/umland";
 import { begehbar, DORFLEUTE, erreichbar, KARTEN_DER_REGIONEN, ORTE, STADT } from "@/lib/bestiarium/welt";
-import { achtel, brauchtGeruecht, durchsuche, rufe, sichtbareWesen, spuersinn, stellen, STELLEN_TAT, truhen, UNTERWEGS, weltFuer, wesenPlan, wittert } from "@/lib/bestiarium/weltbau";
+import { achtel, brauchtGeruecht, durchsuche, imFreien, rufe, sichtbareWesen, spuersinn, stellen, STELLEN_TAT, truhen, UNTERWEGS, weltFuer, wesenPlan, wittert } from "@/lib/bestiarium/weltbau";
 import { ordne, ORDNUNG } from "@/components/bestiarium/Ordnung";
+import { mimikMoeglich, mimikNimmt, mimikRang, tarnungVon, versteck3d, versteckTaler } from "@/lib/bestiarium/mimik";
 
 const welt = weltFuer("probe");
 const wesenIn = (region: string) => KARTEN.filter(k => k.region === region && k.id !== "mimic");
@@ -77,16 +78,32 @@ describe("Umland: prozedurale Landschaft um jede Region", () => {
     }
   });
 
-  it("Truhen stehen erreichbar im Umland; in jeder Region sitzt mindestens eine Mimik", () => {
+  it("Truhen stehen erreichbar im Umland; in jeder Region außer dem Friedhof sitzt mindestens eine Mimik", () => {
     for (const region of SPIELBARE_REGIONEN) {
       const liste = truhen(welt, region);
       expect(liste.length, region).toBeGreaterThanOrEqual(3);
       for (const tr of liste) expect(da(region, tr.p), `${region}: ${tr.schluessel}`).toBe(true);
-      expect(liste.some(tr => tr.mimik), region).toBe(true);
+      expect(liste.some(tr => tr.mimik), region).toBe(mimikMoeglich(region));
       expect(liste.some(tr => !tr.mimik), region).toBe(true);
+      expect(new Set(liste.map(tr => tr.tarnung)).size, region).toBe(1);   // eine Tarnung je Gegend
     }
     expect(truhen(welt, STADT)).toEqual([]);
     expect(karteMit("mimic")?.name.de).toBe("Mimik");
+  });
+
+  it("Mimiken passen sich der Gegend an: Tarnung, Rang, Hort und Strafe wachsen mit der Stufe", () => {
+    expect(tarnungVon("village")).toBe("fass");
+    expect(tarnungVon("caves")).toBe("lore");
+    expect(tarnungVon("mountains")).toBe("rucksack");
+    expect(tarnungVon("castle")).toBe("truhe");
+    expect(mimikRang("village")).toBe(1);
+    expect(mimikRang("caves")).toBe(3);
+    expect(versteckTaler(10, "caves")).toBe(30);
+    expect(mimikNimmt(100, 3)).toBeGreaterThan(mimikNimmt(100, 1));
+    expect(mimikNimmt(4, 5)).toBe(4);
+    expect(versteck3d("truhe", true)).toBe("mimik");
+    expect(versteck3d("lore", false)).toBe("tarn_lore");
+    expect(versteck3d("lore", true)).toBe("mimik_lore");
   });
 });
 
@@ -108,8 +125,10 @@ describe("Wesen suchen: Standorte, Gerüchte, Flucht, Spürsinn", () => {
       const sicht = sichtbareWesen(welt, region, ws, alle(region), () => true);
       const draussen = sicht.filter(x => x.ort === region);
       expect(draussen.length, region).toBeLessThanOrEqual(UNTERWEGS);
-      // kleine Dörfer (unter 14 Wesen) zeigen mindestens so viele, wie nach Abzug von sechs übrig bleiben, große mehr als fünf
-      if (ws.length < 14) expect(draussen.length, region).toBeGreaterThanOrEqual(Math.min(5, ws.length - 6)); else expect(draussen.length, region).toBeGreaterThan(Math.min(5, ws.length - 6));
+      // kleine Dörfer (unter 14 Wesen) zeigen mindestens so viele, wie nach Abzug von sechs übrig bleiben, große mehr als fünf.
+      // Gezählt wird, wer überhaupt draußen sein kann (keine Drei-Sterne-Wesen): In der Unterwelt sind das nur wenige
+      const n = ws.filter(imFreien).length;
+      if (n < 14) expect(draussen.length, region).toBeGreaterThanOrEqual(Math.min(5, n - 6)); else expect(draussen.length, region).toBeGreaterThan(Math.min(5, n - 6));
       // locker verteilt: nie zwei Wesen dicht beieinander
       for (const a of draussen) for (const b of draussen) if (a !== b) expect(Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]), `${region}: ${a.karte.id} / ${b.karte.id}`).toBeGreaterThanOrEqual(5);
       // nichts steht auf Leuten
@@ -315,7 +334,7 @@ describe("Duell: Ortsregeln, Lernbonus, Rundenbild, Sterne", () => {
 import { aufstieg, fortschritt, gebietStufe, kartenLimit, kartenSchritte, SCHRITTE, START_KARTEN, trainerInStufe, trainerStufe } from "@/lib/bestiarium/stufen";
 import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, gegnerStufe, kartenFuer, kraftVergleich } from "@/lib/bestiarium/deck";
 import { TRAINER, trainerBesiegt, trainerListe } from "@/lib/bestiarium/gegner";
-import { abgestimmtesDeck, aussicht, begegnungen, betreten, deckWert, freieKarten, gangIn, hoechstwert, raumErgebnis, raumKampf, raumWert, SCHWERE, SCHWEREN, schwereVon, verlassen, verliesFuer, verliesGroesse, vorschlag, zweiterWert, type Schwere } from "@/lib/bestiarium/verlies";
+import { abgestimmtesDeck, aussicht, begegnungen, betreten, deckWert, freieKarten, gangIn, hoechstwert, raumErgebnis, raumKampf, raumWert, SCHWERE, SCHWEREN, schwereVon, stufenHoechst, verlassen, verliesDeck, verliesFuer, verliesGroesse, vorschlag, zweiterWert, type Schwere } from "@/lib/bestiarium/verlies";
 
 describe("Kartenlimit: Trainer der Stufe, jede Karte kostet mehr (1, 2, 4, 8, 12, 16)", () => {
   const mitKarten = (n: number, extra: Partial<Stand> = {}) => {
@@ -554,10 +573,11 @@ describe("Verliese: mit dem Deck hinein, Begegnungen werden schwerer, im Innerst
     .flatMap(st => male.map(mal => ({ region, st, mal, v: verliesFuer(welt.saat, region, st.nr, st.art, wesenIn(region), mal, stufe)! })))
     .filter(x => x.v));   // Regionen ohne starkes Wesen (kleine Kulturdörfer) haben keine Verliese: die Stelle bleibt ein Versteck
 
-  it("Größe nach Stufe: als Lehrling 8 bis 18 Angreifer (das größte Deck der Stufe), Spaß-Verliese noch kleiner", () => {
-    expect(verliesGroesse(1)).toEqual({ von: 8, bis: 18 });
-    expect(verliesGroesse(2)).toEqual({ von: 11, bis: 24 });
-    expect(verliesGroesse(4).bis).toBe(36);
+  it("Größe nach Stufe: als Lehrling 7 bis 15 Angreifer (so viele Karten, wie man auf der Stufe dabeihat), Spaß-Verliese noch kleiner", () => {
+    expect([1, 2, 3, 4, 5].map(verliesDeck)).toEqual([15, 21, 27, 33, 36]);
+    expect(verliesGroesse(1)).toEqual({ von: 7, bis: 15 });
+    expect(verliesGroesse(2)).toEqual({ von: 9, bis: 21 });
+    expect(verliesGroesse(4).bis).toBe(33);
     for (const stufe of [1, 2, 3]) {
       const { von, bis } = verliesGroesse(stufe);
       const groessen = new Set<number>();
@@ -592,7 +612,7 @@ describe("Verliese: mit dem Deck hinein, Begegnungen werden schwerer, im Innerst
     }
   });
   it("Wertung: Anspruch (Hauptwert plus halber Nebenwert aller Angreifer) gemessen am Höchstwert beider Werte, daraus normal bis legendär", () => {
-    expect([0, 0.29, 0.3, 0.41, 0.53, 0.9].map(schwereVon)).toEqual(["normal", "normal", "schwer", "episch", "legendaer", "legendaer"]);
+    expect([0, 0.33, 0.34, 0.48, 0.62, 0.9].map(schwereVon)).toEqual(["normal", "normal", "schwer", "episch", "legendaer", "legendaer"]);
     expect(SCHWEREN.map(x => SCHWERE[x].name.en)).toEqual(["Normal", "Hard", "Epic", "Legendary"]);
     // Höchstwert: die 18 höchsten Kampfwerte der spielbaren Welt in diesem Wertepaar
     const beste = KARTEN.filter(k => (SPIELBARE_REGIONEN as readonly string[]).includes(k.region) && k.id !== "mimic").map(k => raumWert(k, "phy", "mag")).sort((a, b) => b - a).slice(0, 18).reduce((a, b) => a + b, 0);
@@ -608,7 +628,7 @@ describe("Verliese: mit dem Deck hinein, Begegnungen werden schwerer, im Innerst
       expect(v.summeHaupt).toBe(alle.reduce((n, k) => n + k.werte[v.haupt], 0));
       expect(v.summeNeben).toBe(alle.reduce((n, k) => n + k.werte[v.neben], 0));
       expect(v.anspruch).toBe(alle.reduce((n, k) => n + raumWert(k, v.haupt, v.neben), 0));
-      expect(v.hoechst).toBe(hoechstwert(v.haupt, v.neben, 18));
+      expect(v.hoechst).toBe(stufenHoechst(v.haupt, v.neben, 1));
       expect(v.wertung).toBeCloseTo(v.anspruch / v.hoechst, 10);
       if (v.spass) { spass++; expect(v.schwere).toBe("normal"); expect(v.boss.sterne).toBe(2); expect(v.rang).toBe(1); continue; }
       expect(v.schwere).toBe(schwereVon(v.wertung));
@@ -626,7 +646,7 @@ describe("Verliese: mit dem Deck hinein, Begegnungen werden schwerer, im Innerst
     expect(mittel(jeSchwere.episch)).toBeGreaterThan(mittel(jeSchwere.schwer));
     expect(mittel(jeSchwere.schwer)).toBeGreaterThan(mittel(jeSchwere.normal));
     expect(Math.max(...jeSchwere.normal)).toBeLessThanOrEqual(11);               // normale Verliese: wenige Angreifer
-    expect(Math.min(...jeSchwere.legendaer)).toBeGreaterThanOrEqual(14);         // legendäre: fast so viele wie das größte Deck
+    expect(Math.min(...jeSchwere.legendaer)).toBeGreaterThanOrEqual(12);         // legendäre: mindestens vier Fünftel des Decks der Stufe (15)
   });
   it("mit 16 Karten im Deck: normale Verliese schafft ein gewöhnliches Deck, für epische und legendäre braucht es ein abgestimmtes", () => {
     // Sammlung eines Lehrlings im zweiten Gebiet: 40 Karten mit einem oder zwei Sternen aus Dorf und Wald

@@ -13,6 +13,7 @@ import GEWAESSER from "./karten/waters.json";
 import MOOR from "./karten/moor.json";
 import HOEHLEN from "./karten/caves.json";
 import GEBIRGE from "./karten/mountains.json";
+import UNTERWELT_KARTE from "./karten/underworld.json";
 import DORF_JAPAN from "./karten/village_japan.json";
 import DORF_AFRICA from "./karten/village_africa.json";
 import DORF_OCEANIA from "./karten/village_oceania.json";
@@ -60,6 +61,8 @@ export interface RegionKarte {
   kern?: [number, number, number, number];
   /** Höhlen und Minen: Felder mit Grubengleis (begehbar; 2D gemalt, in 3D die Gleise der Tropfsteinhöhle) */
   gleise?: Punkt[];
+  /** Unterwelt: Wasser ab dieser Spalte ist Glut (2D gemalt in karte_malen.py, 3D in hoehlenwelt.ts) */
+  glut_ab?: number;
 }
 
 export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
@@ -73,6 +76,7 @@ export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
   moor: MOOR as unknown as RegionKarte,
   caves: HOEHLEN as unknown as RegionKarte,
   mountains: GEBIRGE as unknown as RegionKarte,
+  underworld: UNTERWELT_KARTE as unknown as RegionKarte,
   // Kulturdörfer (kulturdaten.ts)
   village_japan: DORF_JAPAN as unknown as RegionKarte,
   village_africa: DORF_AFRICA as unknown as RegionKarte,
@@ -493,6 +497,18 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; /** 3D-Figur
     { id: "gamsjaeger", figur: "townsfolk_m", look: "jaeger_m", p: [21, 16], name: { de: "Gamsjäger Lenz", en: "Lenz the chamois hunter" } },
     { id: "huettenwirtin", figur: "townsfolk_f", look: "baecker_w", p: [29, 24], name: { de: "Hüttenwirtin Resi", en: "Resi the hut landlady" } },
   ],
+  // Unterwelt (Stufe 5): nur durch den Ritualkreis auf dem Friedhof (unterwelt.ts); Plätze wie LEUTE in scripts/bestiarium/unterwelt_raster.py
+  underworld: [
+    { id: "faehrmann", figur: "merchant", look: "fischer_m", p: [8, 22], name: { de: "Fährmann Charis", en: "Charis the ferryman" }, laden: "waren",
+      satz: { de: "Früher hat man den Toten eine Münze unter die Zunge gelegt, als Fährgeld. Du lebst noch, also zahlst du mit Fragen.", en: "People used to put a coin under the tongue of the dead as the ferry fare. You are still alive, so you pay with questions." } },
+    { id: "seelenfuehrerin", figur: "mage", look: "gelehrte_w", p: [24, 12], name: { de: "Seelenführerin Ianthe", en: "Ianthe the soul guide" },
+      satz: { de: "In fast jeder Kultur bringt jemand die Seelen hinüber: ein Hund, ein Fährmann, ein Bote in Schwarz und Weiß.", en: "In almost every culture someone guides the souls across: a dog, a ferryman, a messenger in black and white." } },
+    { id: "knochenleser", figur: "alchemist", look: "druide_m", p: [32, 26], name: { de: "Knochenleser Morten", en: "Morten the bone reader" },
+      satz: { de: "In der Halle wird gewogen, was ein Leben wert war. Ägypten wog das Herz gegen eine Feder.", en: "In the hall they weigh what a life was worth. Egypt weighed the heart against a feather." } },
+    { id: "glutwaechter", figur: "townsfolk_m", look: "schmied_m", p: [42, 10], name: { de: "Glutwächter Brann", en: "Brann the ember warden" },
+      satz: { de: "Bleib vom Glutsee weg. Was dort unten liegt, hat sich selbst in den Schwanz gebissen, um nicht wieder aufzuwachen.", en: "Keep away from the ember lake. What lies down there bit its own tail so it would not wake again." } },
+    { id: "hueter", figur: "bes_hueter_underworld", look: "adlige_w", p: [49, 19], name: { de: "Schattenfürstin Nyx", en: "Nyx, princess of shadows" } },
+  ],
 };
 
 // Kulturdörfer: Dorfleute aus kulturleute.ts, Plätze aus der Karte
@@ -517,6 +533,7 @@ export const NACHBARN: Record<string, string[]> = {
   dark_forest: ["forest", "caves"],
   moor: ["forest", "waters"],
   caves: ["graveyard", "dark_forest"],
+  underworld: [],   // kein Weg am Kartenrand: nur durch den Ritualkreis auf dem Friedhof
   mountains: ["forest", "castle", "mythic_forest", "village_japan"],
   village_japan: ["forest", "mountains"],
 };

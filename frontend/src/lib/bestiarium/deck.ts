@@ -181,7 +181,7 @@ export function trainerSchwere(regionRoh: string, rang: number): number {
   return stufeNr(rang).nr > gebiet ? 1 : stufeNr(rang).nr < gebiet ? 0 : (i % 3) / 2;
 }
 /** So viele Sterne je Karte liegt der leichteste Trainer einer Stufe unter der Obergrenze der Stufe */
-export const TRAINER_ABZUG = 0.2;
+export const TRAINER_ABZUG = 0.1;
 /**
  * Sterne je Karte im Deck eines Trainers: die Obergrenze seiner Stufe (wie die Spielerin), der leichteste (`schwere` 0) etwas darunter.
  * Ohne `schwere`: der stärkste.
@@ -221,11 +221,14 @@ export function gegnerDeck(regionRoh: string, kern: string | null, hueter = fals
   // Sterne je Karte: Trainer nach ihrer Stufe, Hüter etwas darüber, wilde Wesen zwei; dazu der Zuschlag (Siegesserie, schwerer Modus), höchstens drei
   // (wilde Wesen wie ein Trainer ihrer Stufe, aber ohne studierte Karten: Das Studieren und die Ausrüstung bleiben Trainern, Hütern und dir)
   const trainer = !kern && !hueter;
-  const basis = hueter ? TRAINER_STERNE[stufeNr(rang).nr - 1] + HUETER_PLUS : trainer ? trainerSterne(rang, schwere) : TRAINER_STERNE[stufeNr(rang).nr - 1];
+  // Wilde Wesen (mit Kern) bauen ihr Deck wie ein Trainer ihrer Stufe (Sterne und Dreisterne nach trainerSterne, trainerDrei), nur ohne
+  // studierte Karten und Ausrüstung; der Zuschlag aus Siegesserie und schwerem Modus geht bei ihnen in die Sterne.
+  const wild = !!kern && !hueter;
+  const basis = hueter ? TRAINER_STERNE[stufeNr(rang).nr - 1] + HUETER_PLUS : trainer || wild ? trainerSterne(rang, schwere) : TRAINER_STERNE[stufeNr(rang).nr - 1];
   // Dreisterne-Plätze wie bei der Spielerin nach der Stufe (Hüter zwei mehr, Trainer je nach `schwere` bis zur Grenze der Stufe)
   // (der Zuschlag aus Siegesserie und schwerem Modus öffnet je 0,25 Sterne einen weiteren Dreisterne-Platz; Trainern gibt er Ausrüstung)
   const extraDrei = trainer ? 0 : Math.round(zuschlag * 4);
-  const dreiLimit = trainer ? trainerDrei(rang, schwere, karten) : (hueter ? stufeNr(rang).dreiMax + 2 : stufeNr(rang).dreiMax) + extraDrei;
+  const dreiLimit = trainer ? trainerDrei(rang, schwere, karten) : wild ? trainerDrei(rang, schwere, karten) + extraDrei : (hueter ? stufeNr(rang).dreiMax + 2 : stufeNr(rang).dreiMax) + extraDrei;
   const drei = Math.min(dreiLimit, karten);
   // mehr als die erlaubten Dreisterne und lauter Zweisterne sind nicht möglich: Das Budget kann nie darüber liegen
   const budget = Math.min(Math.round(karten * Math.min(3, basis + (trainer ? 0 : zuschlag))), 3 * drei + 2 * (karten - drei));
@@ -256,6 +259,12 @@ export function gegnerDeck(regionRoh: string, kern: string | null, hueter = fals
     const r = zufallAus(`trainer:${regionRoh}:${rang}`);
     const streu = new Map(pool.map(id => [id, 0.95 + r() * 0.1]));
     return besteDeck(pool, undefined, budget, karten, dreiLimit, k => kraft(k) * (streu.get(k.id) ?? 1) * (fokus ? 1 + k.werte[fokus] / 40 : 1));
+  }
+  // Wilde Wesen: wie ein Trainer die stärksten Karten im Budget, sie selbst sicher dabei (fest je Wesen gestreut, mit Gewicht auf ihrem Schwerpunkt)
+  if (wild && kern) {
+    const r = zufallAus(`wesen:${kern}:${rang}`);
+    const streu = new Map(pool.map(id => [id, 0.95 + r() * 0.1]));
+    return besteDeck(pool, kern, budget, karten, dreiLimit, k => kraft(k) * (streu.get(k.id) ?? 1) * (fokus ? 1 + k.werte[fokus] / 40 : 1));
   }
   const rnd = zufallAus(`gegner:${kern}:${rang}:${fokus ?? ""}`);
   let gemischt = pool.map(id => ({ id, r: rnd() })).sort((a, b) => a.r - b.r).map(x => x.id);

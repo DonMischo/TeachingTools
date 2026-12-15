@@ -48,6 +48,10 @@ export const TRAINER: Record<string, Trainer> = {
   "mythic_forest:druide": { rang: 4, fokus: "mag", spruch: T("Die alten Haine flüstern, und ich höre zu. Gegen mich brauchst du Magie.", "The old groves whisper, and I listen. Against me you need magic.") },
   "mythic_forest:spielmann": { rang: 4, fokus: "soc", spruch: T("Ein Lied öffnet Türen, die kein Schlüssel öffnet. Ich spiele mit Charme.", "A song opens doors no key can. I play with charm.") },
   "mythic_forest:sternenseher": { rang: 5, fokus: "int", spruch: T("Die Sterne sind ein Rätsel, das ich jede Nacht lese. Bring Köpfchen mit.", "The stars are a riddle I read every night. Bring wits.") },
+  // Unterwelt (Stufe 5, nur durch den Ritualkreis)
+  "underworld:seelenfuehrerin": { rang: 5, fokus: "mag", spruch: T("Ich bringe die Seelen ans andere Ufer, ohne dass sie sich umdrehen. Gegen mich hilft nur Magie.", "I guide the souls to the other bank without letting them look back. Only magic helps against me.") },
+  "underworld:knochenleser": { rang: 5, fokus: "int", spruch: T("Knochen lügen nicht, sie zählen nur. Ohne Köpfchen verrechnest du dich gegen mich.", "Bones do not lie, they only count. Without wits you will miscount against me.") },
+  "underworld:glutwaechter": { rang: 5, fokus: "phy", spruch: T("Wer die Glut bewacht, braucht breite Schultern. Gegen mich hilft Stärke.", "Whoever guards the embers needs broad shoulders. Strength helps against me.") },
   // Finsterwald
   "dark_forest:jaegerin": { rang: 3, fokus: "elu", spruch: T("Im Finsterwald überlebt, wer nicht gesehen wird. Tarnung, sonst nichts.", "In the dark forest, whoever stays unseen survives. Stealth, nothing else.") },
   "dark_forest:kraeuterweib": { rang: 3, fokus: "mag", spruch: T("Meine Kräuter wirken, auch wenn keiner daran glaubt. Ich setze auf Magie.", "My herbs work whether you believe in them or not. I rely on magic.") },
@@ -147,7 +151,7 @@ export const trainerBesiegt = (liste: string[] | undefined, key: string): boolea
 
 /** Stufe der Hüter je Region: die ersten Kapitel sind leichter */
 export const HUETER_RANG: Record<string, StufeNr> = {
-  village: 1, village_japan: 3, forest: 2, waters: 2, mythic_forest: 5, dark_forest: 3, moor: 3, graveyard: 3, caves: 3, castle: 4, mountains: 4,
+  village: 1, village_japan: 3, forest: 2, waters: 2, mythic_forest: 5, dark_forest: 3, moor: 3, graveyard: 3, caves: 3, castle: 4, mountains: 4, underworld: 5,
 };
 
 // Hüter der Kulturdörfer: eine Stufe über dem Dorf

@@ -178,6 +178,7 @@ describe("Welt aus einem Stück: Hauptstadt, Wege, Steine, Innenräume", () => {
     for (const [ort, k] of Object.entries(ORTE)) {
       if (k.innen || k.region) continue;   // Innenräume und Höhlen im Berg sind selbst die Ziele
       for (const tu of k.tueren ?? []) {
+        if (KARTEN_DER_REGIONEN[tu.ziel]) continue;   // Tür in eine andere Region (Unterwelt → Friedhof): eigener Test in bestiariumUnterwelt
         raeume++;
         expect(weg(k, k.start, tu.p).length, `${ort}: Tür ${tu.ziel}`).toBeGreaterThan(0);
         const raum = ORTE[tu.ziel];
@@ -262,7 +263,7 @@ describe("3D-Ansicht und Klang", () => {
   const BAUSATZ = new Set(["rund1", "rund2", "rund3", "schlank1", "schlank2", "weide1", "tanne1", "tanne2", "tanne3", "tot1", "tot2", "busch1", "busch2", "fels1", "fels2",
     ...[3, 4, 5].flatMap(b => [`markise${b}`, ...[2, 3, 4].flatMap(st => [0, 1].map(g => `fw${b}${st}${g}`))]),
     "kathedrale", "bibliothek", "rathaus", "gildenhaus", "stadttor", "mauer", "mauerecke", "turm", "ruine", "scheune", "muehle", "steinhaus", "brunnen", "stand", "stein",
-    "fass", "kiste", "sack", "grab1", "grab2", "gruft", "falltuer", "statue", "zaun", "stumpf", "stamm", "bruecke", "brueckenkopf",
+    "fass", "kiste", "sack", "grab1", "grab2", "gruft", "falltuer", "ritualkreis", "statue", "zaun", "stumpf", "stamm", "bruecke", "brueckenkopf",
     "m_tisch", "m_tafel", "m_stuhl", "m_thron", "m_bett", "m_schrank", "m_kommode", "m_regal", "m_theke", "m_kamin", "m_ofen", "m_pflanze", "m_saeule",
     "m_pult", "m_altar", "m_kirchenbank", "m_sarkophag", "m_muehlstein", "m_bogen", "m_kerze", "m_buecher", "m_geschirr", "m_leuchter", "m_treppe", "m_treppe_ab",
     // Verstecke im Umland, Truhen, Burgstadt

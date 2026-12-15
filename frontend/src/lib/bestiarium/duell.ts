@@ -472,6 +472,8 @@ const handWert = (id: string) => {
 };
 
 export type Stufe = "leicht" | "mittel" | "schwer";
+/** So oft legt der leichte Computer eine beliebige Karte statt der besten (früher jede zweite; jetzt etwas klüger) */
+export const LEICHT_ZUFALL = 0.35;
 
 /** Alle Züge einer Seite, Volk-Karten mit ihrem besten Kniff (oder ohne). */
 function alleZuege(d: Duell): Zug[] {
@@ -492,7 +494,7 @@ export function computerZug(d: Duell, stufe: Stufe = "mittel", zufall: () => num
   const gegner = (1 - seite) as SeiteNr;
   const zuege = alleZuege(d);
   if (!zuege.length) return null;
-  if (stufe === "leicht" && zufall() < 0.5) return zuege[Math.floor(zufall() * zuege.length)];
+  if (stufe === "leicht" && zufall() < LEICHT_ZUFALL) return zuege[Math.floor(zufall() * zuege.length)];
 
   const jetzt = rundenStand(d);
   const gegnerRaus = d.seiten[gegner].passt;

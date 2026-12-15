@@ -18,8 +18,9 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { baueAvatar, ladeAvatar, type Avatar } from "@/components/gebaeude/avatar";
 import { beendeAvatar, bewegeAvatar, tickAvatare } from "@/components/gebaeude/avatarModell";
 import { STREIF_MS } from "@/lib/bestiarium/weltbau";
+import { istFinster } from "@/lib/bestiarium/licht";
 import { entsorge } from "@/components/gebaeude/szene";
-import { begehbar, zufallAus, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
+import { begehbar, regionVon, zufallAus, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
 import { BIOTOP, rausch, type BiotopArt } from "@/lib/bestiarium/umland";
 import { maleBoden3D } from "../umlandBild";
 import { PLATZ, WAND, WEG, ZELLE, freieStrecke, schiebeHeraus, type FreiEbene } from "@/lib/gebaeude/frei";
@@ -37,6 +38,7 @@ import { webglDa, type Detail } from "./leicht";
 import { handwerkTeile } from "./handwerk3d";
 import { japanTeile } from "./japan3d";
 import { FARBE, kulturDach, kulturHaus, kulturName, kulturTeile, type KulturBau } from "./kultur3d";
+import type { Versteck3D } from "@/lib/bestiarium/mimik";
 import { baueNexus, type Nexus } from "./nexus";
 
 export { webglDa };
@@ -71,6 +73,13 @@ function waldEbene(k: RegionKarte): FreiEbene {
 function hoehlenEbene(k: RegionKarte): FreiEbene {
   const e = waldEbene(k) as FreiEbene & { art: Uint8Array };
   for (let y = 0; y < k.hoehe; y++) for (let x = 0; x < k.breite; x++) if ((k.raster[y]?.[x] ?? "V") === "V") e.art[y * e.b + x] = WAND;
+  // Unterwelt: Wasser östlich von glut_ab ist ein Lavasee (hoehlenwelt.ts)
+  if (k.glut_ab !== undefined && e.wasser) {
+    const glut = new Uint8Array(e.b * e.h);
+    const ab = k.glut_ab + (k.kern?.[0] ?? 0);   // glut_ab zählt in der Kernkarte; mit Umland ist sie verschoben
+    for (let y = 0; y < k.hoehe; y++) for (let x = ab; x < k.breite; x++) if (e.wasser[y * e.b + x]) glut[y * e.b + x] = 1;
+    (e as FreiEbene & { glut?: Uint8Array }).glut = glut;
+  }
   return e;
 }
 /** Das Bergwerk der Karte mit den Teilen der Tropfsteinhöhle (Meter, 1 Feld = ZELLE): Gleise, Loren, Grubenlampen, Erzhaufen */
@@ -278,6 +287,7 @@ const STIMMUNG: Record<string, Stimmung> = {
   forest: { himmel: 0xa8d8d0, boden: 0xb09a68, hemi: 1.15, sonne: 0xffdc96, staerke: 3.0, nebel: [0x8cbcc0, 24, 62], grund: 0x4a6a30 },
   mountains: { himmel: 0xdcecff, boden: 0xb4aca4, hemi: 1.3, sonne: 0xfff2dc, staerke: 2.8, grund: 0x6c8c60 },
   caves: { himmel: 0x8a7a9a, boden: 0x3a2c30, hemi: 0.85, sonne: 0xffc890, staerke: 1.3, nebel: [0x1a1420, 14, 38], grund: 0x120e16 },
+  underworld: { himmel: 0x7a4a5a, boden: 0x3a1c1c, hemi: 0.8, sonne: 0xff9a60, staerke: 1.2, nebel: [0x240e12, 12, 34], grund: 0x160a0c },
   dark_forest: { himmel: 0xa8c0b0, boden: 0x34503c, hemi: 0.85, sonne: 0xd4e4cc, staerke: 1.2, nebel: [0x55756a, 13, 36], grund: 0x21382c },
   graveyard: { himmel: 0x8298dc, boden: 0x2a3050, hemi: 0.9, sonne: 0xbccaff, staerke: 1.3, nebel: [0x242c4c, 15, 40], grund: 0x171c30 },
   innen: { himmel: 0xffe9cc, boden: 0x8a6a50, hemi: 1.05, sonne: 0xffe0b0, staerke: 1.3, grund: 0x120e16 },
@@ -588,6 +598,7 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
       case "grab": case "grab2": out.push({ modell: o.art === "grab" ? "grab1" : "grab2", x: x + 1, z: y + 1.2, s: 1.7 }); break;
       case "gruft": out.push({ modell: "gruft", x: x + 1, z: y + 1.1, farbe: DACH.schiefer }); break;
       case "falltuer": out.push({ modell: "falltuer", x: x + 1, z: y + 1 }); break;
+      case "ritualkreis": out.push({ modell: "ritualkreis", x: x + 1.5, z: y + 1.5 }); break;
       case "statue": case "statue2": out.push({ modell: "statue", x: x + 0.5, z: y + 0.5, s: 1.3 }); break;
       case "laterne": case "heu":
         out.push({ modell: o.art, x: x + 0.5, z: y + 0.5 });
@@ -653,7 +664,7 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
 /** Eine Person als 3D-Figur: Lexi (eigenes Modell) oder eine der animierten Figuren aus dem TaskCrawler */
 /** Kamera: fest schräg von oben (Bilderbuch) oder hinter der Figur wie im TaskCrawler (Dritte Person; drinnen mit Decke und voller Vorderwand) */
 export type KameraArt = "schraeg" | "hinter";
-export interface Person3D { id: string; p: Punkt; figur: "lexi" | "truhe" | "mimik" | Avatar }
+export interface Person3D { id: string; p: Punkt; figur: "lexi" | Versteck3D | Avatar }
 
 export interface Welt3DSzene {
   /** Bildschirmort eines Punktes der Karte und Größe eines Feldes in Pixeln */
@@ -859,8 +870,10 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   }
   const innen = k.innen as Innen | undefined;
   const region = k.stimmung ?? k.region ?? ort;   // Höhlen im Gebirge: Licht, Funken und Felsfarbe wie in »caves«
+  // Die Unterwelt ist gebaut wie eine Höhle, hat aber ihr eigenes Licht und ihre Funken (glühende Asche)
+  const ton = (k.region ?? ort) === "underworld" ? "underworld" : region;
   const gelaende = gelaendeFuer(k, region, !!innen), eben = !k.kern || region !== "mountains" || !!innen;
-  const st = innen ? STIMMUNG.innen : STIMMUNG[region] ?? STIMMUNG.tag;
+  const st = innen ? STIMMUNG.innen : STIMMUNG[ton] ?? STIMMUNG.tag;
   const fein = opts.detail === 1;
   const { canvas, renderer } = buehne;
   let lageFn = opts.lage;
@@ -1009,6 +1022,10 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   // Kristallen und See, dazu das Bergwerk der Karte. Der gemalte Boden und der Fels des Bestiariums treten dahinter zurück; Wesen, Leute,
   // Kisten und Stein bleiben die des Bestiariums. Die Decke mit ihren Zapfen sieht man nur hinter der Figur (von oben verdeckte sie alles).
   let hoehleLand: Landschaft | null = null;
+  /** Lampen der Höhle: In finsteren Gebieten glimmen sie nur noch (siehe setzeNachtIntern und den Bildschritt) */
+  const hoehlenLampen: THREE.PointLight[] = [];
+  // Finstere Gebiete (licht.ts): immer volle Nacht und fast kein Umgebungslicht. Ohne Fackel sieht man dort nichts
+  const finster = !innen && istFinster(k.region ?? regionVon(ort));
   if (!innen && region === "caves") {
     const [{ hoehlenLandschaft, HOEHLE }, { ladeKit }] = await Promise.all([import("@/components/gebaeude/frei/hoehlenwelt"), import("@/components/gebaeude/frei/modelle")]);
     if (await ladeKit(HOEHLE)) hoehleLand = hoehlenLandschaft(hoehlenEbene(k), saatVon(ort), (setze, lichter) => bergwerk(k, setze, lichter));
@@ -1026,6 +1043,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
         for (const s of Array.isArray(m.material) ? m.material : [m.material]) { if ((o as THREE.InstancedMesh).isInstancedMesh && s.onBeforeCompile === THREE.Material.prototype.onBeforeCompile) nahWeg(s); entsorgen.push(s); const map = (s as THREE.MeshLambertMaterial).map; if (map && !map.userData.geteilt) entsorgen.push(map); }
       });
       durchsichtFuer(hoehleLand.gruppe);
+      hoehleLand.gruppe.traverse(o => { if ((o as THREE.PointLight).isPointLight) hoehlenLampen.push(o as THREE.PointLight); });
       // Über der Schulter: Die Felswände halten die Kamera im Gang, unter der Decke
       const ebene = hoehlenEbene(k);
       schulterWelt = {
@@ -1077,9 +1095,9 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
 
   // Glühwürmchen und Feenlichter: schwebende Leuchtpunkte in Nacht- und Zauberregionen (nicht sparsam, nicht bei »weniger Bewegung«)
   let lichtbahnen: THREE.MeshBasicMaterial | null = null;
-  const FUNKEN: Record<string, [number, number]> = { forest: [0xffe9a0, 120], mythic_forest: [0xfff0a0, 160], graveyard: [0xa8d8ff, 90], dark_forest: [0xc8ffb0, 70], moor: [0xb8ffd0, 110], caves: [0xffd890, 60] };
-  if (!innen && FUNKEN[region] && fein && !opts.ruhig) {
-    const [ton, anzahl] = FUNKEN[region];
+  const FUNKEN: Record<string, [number, number]> = { forest: [0xffe9a0, 120], mythic_forest: [0xfff0a0, 160], graveyard: [0xa8d8ff, 90], dark_forest: [0xc8ffb0, 70], moor: [0xb8ffd0, 110], caves: [0xffd890, 60], underworld: [0xff8a40, 90] };
+  if (!innen && FUNKEN[ton] && fein && !opts.ruhig) {
+    const [funkenTon, anzahl] = FUNKEN[ton];
     const rnd = zufallAus(ort + ":funken");
     const orte: number[] = [], phase: number[] = [];
     for (let n = 0; n < anzahl * 6 && orte.length < anzahl * 3; n++) {
@@ -1093,7 +1111,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     g.setAttribute("phase", new THREE.Float32BufferAttribute(phase, 1));
     const m = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { zeit, farbe: { value: new THREE.Color(ton) } },
+      uniforms: { zeit, farbe: { value: new THREE.Color(funkenTon) } },
       vertexShader: `uniform float zeit; attribute float phase; varying float vHell;
         void main(){
           vec3 p = position + vec3(sin(zeit * 0.5 + phase) * 0.35, sin(zeit * 0.8 + phase * 1.7) * 0.25, cos(zeit * 0.4 + phase * 1.3) * 0.35);
@@ -1517,7 +1535,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const setzeNachtIntern = (grad: number) => {
     if (innen) return;
     // Der Mythische Wald liegt immer in der Dämmerung: Er ist nie heller als ein Viertel Nacht, auch am Tag
-    const g = Math.max(region === "mythic_forest" ? 0.3 : 0, Math.min(1, grad));
+    const g = finster ? 1 : Math.max(region === "mythic_forest" ? 0.3 : 0, Math.min(1, grad));
     // Dämmerung: Tag und Nacht blenden stufenlos über; Laternen gehen an, sobald es merklich dunkelt (an/aus löst nur einmal Shader aus)
     nachtGrad = g;
     mischen(tagFarben.himmel, nachtFarben.himmel, g, hemi.color); mischen(tagFarben.boden, nachtFarben.boden, g, hemi.groundColor);
@@ -1541,6 +1559,12 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     for (const l of laternen) { l.visible = brennt; l.intensity = 26 * Math.max(0, Math.min(1, (g - 0.35) / 0.4)); }
     maler.belichtung(tagBelichtung * (1 - 0.21 * g));
     canvas.style.filter = g > 0.02 ? `saturate(${(1 - 0.58 * g).toFixed(2)}) contrast(${(1 + 0.05 * g).toFixed(2)})` : "";   // bis ins Dunkelgraue entsättigt; das warme Laternenlicht bleibt kräftig
+    if (finster) {   // Höhle: Himmel und Mond fast aus, alles schwarz; die Fackel (und leuchtende Wesen) machen das einzige Licht
+      hemi.intensity *= 0.05; sonne.intensity *= 0.03;
+      (szene.background as THREE.Color).setRGB(0.008, 0.008, 0.012);
+      if (szene.fog) (szene.fog as THREE.Fog).color.setRGB(0.008, 0.008, 0.012);
+      maler.belichtung(tagBelichtung * 0.7);
+    }
   };
   let steinSchein: THREE.PointLight | null = null;
   if (k.stein && fein) {   // der Teleportstein wirft blaues Licht auf seine Umgebung
@@ -1574,13 +1598,14 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   };
   for (const person of opts.personen) {
     let g: THREE.Object3D;
-    if (person.figur === "lexi" || person.figur === "truhe" || person.figur === "mimik") {
-      const gg = geo.get(`${person.figur}_ding`);
+    if (typeof person.figur === "string") {
+      // Verstecke (Truhe, Fass, Stumpf, Korb, Lore, Rucksack) und ihre Mimiken; fehlt ein Modell im Bausatz, steht die Truhe da
+      const gg = geo.get(`${person.figur}_ding`) ?? geo.get(person.figur.startsWith("mimik") ? "mimik_ding" : "truhe_ding");
       if (!gg) continue;
       g = new THREE.Mesh(gg, STOFF.ding);
       g.castShadow = true;
       if (person.figur === "lexi") g.scale.setScalar(FIGUR_MASS);   // Lexi ist eine der Leute: so klein wie sie
-      if (person.figur !== "truhe") g.userData.wippt = person.p[0] * 1.7;
+      if (person.figur === "lexi" || person.figur.startsWith("mimik")) g.userData.wippt = person.p[0] * 1.7;
     } else {
       const a = baueAvatar(person.figur);
       aufMass(a);
@@ -1761,6 +1786,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     waldLand?.takt?.(zeit.value);
     hoehleLand?.takt?.(zeit.value);
     hoehleLand?.lichter?.(halter.position.x * ZELLE, halter.position.z * ZELLE, zeit.value);
+    if (finster) for (const l of hoehlenLampen) l.intensity *= 0.12;   // die Lampen der Höhle glimmen nur
     nexus?.takt(opts.ruhig ? 0 : dt);
     for (const b of boegen.values()) b.takt(opts.ruhig ? 0 : dt);
     // Durchsicht um die Figur: Bildschirmort und Tiefe der Figur (Brusthöhe)

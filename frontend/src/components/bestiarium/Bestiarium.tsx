@@ -19,7 +19,7 @@ import Tausch from "./Tausch";
 import Duelle, { DuellRuf } from "./Duelle";
 import SpielerDuell from "./SpielerDuell";
 import { BuchIcon } from "./BuchIcon";
-import { hausVon } from "@/lib/bestiarium/weltbau";
+import { hausVon, imUmland } from "@/lib/bestiarium/weltbau";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBeute, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { ersetzeAlteKarten, zuHaben } from "@/lib/bestiarium/stand";
 import { HART_STUDIERT, lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } from "@/lib/bestiarium/schwierigkeit";
@@ -47,6 +47,8 @@ import { KARTEN_CSS } from "./WesenKarte";
 import { KartenFeier } from "./KartenFeier";
 import { WeltKarte } from "./WeltKarte";
 import { aufdecken, mimikEntlarvt, sichten, SICHT } from "@/lib/bestiarium/weltkarte";
+import { mimikNimmt, mimikRang, TARNUNGEN, versteck3d } from "@/lib/bestiarium/mimik";
+import { RITUAL_STUFE, UNTERWELT, UNTERWELT_ANKUNFT } from "@/lib/bestiarium/unterwelt";
 import DuellBrett, { GegnerStaerke } from "./DuellBrett";
 import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, hueterAusruestung, studiertVon, trainerGegnerAusruestung, trainerSchwere } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
@@ -55,9 +57,9 @@ import { Vorlesen } from "./Vorlesen";
 import { klang, musik, stueckFuer } from "@/lib/bestiarium/klang";
 import { ARENA_MEISTER, arenaPreis, DINGE, duellBonus, duellLohn, fundstuecke, holzDa, holzHolen, holzStellen, SELTENHEIT, verliesMaterial, wahlBonus, type ArenaRang, type Laden } from "@/lib/bestiarium/gegenstaende";
 import { Schmiede } from "./Schmiede";
-import { auslegen, EREIGNISSE, ereignisMit, fensterIstAuf, fensterUmschalten, gastDa, gastVermerken, istDunkel, istNacht, istSchlafraum, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken, type Ereignis } from "@/lib/bestiarium/ereignisse";
+import { auslegen, EREIGNISSE, ereignisMit, istTat, freieWesen, fensterIstAuf, fensterUmschalten, gastDa, gastVermerken, istDunkel, istNacht, istSchlafraum, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken, type Ereignis } from "@/lib/bestiarium/ereignisse";
 import { KOEDER_REZEPTE } from "@/lib/bestiarium/gegenstaende";
-import { dingName, kundeErhalten, kundeVon, zugangFehlt } from "@/lib/bestiarium/zugang";
+import { dingName, kundeErhalten, kundeVon, rufusHinweise, stoffAusQuelle, stoffErhalten, zugangFehlt } from "@/lib/bestiarium/zugang";
 import { Speicher } from "./Speicher";
 import { FigurWahl, STANDARD_FIGUR } from "./FigurWahl";
 import { Arena } from "./Arena";
@@ -139,7 +141,6 @@ export const kachelFigur = (figur: string, look?: string) =>
 const npcBild = (figur: string, look?: string) => `/challenge/pixel/npcs/${kachelFigur(figur, look)}_idle_1.png`;
 
 /** Wie klug der Computer im Duell spielt: Legenden und Drei-Stern-Wesen schwer, zwei Sterne mittel. */
-const kiStufe = (k: Karte, art: Art): Stufe => (art === "legendary_duel" || k.sterne === 3 ? "schwer" : k.sterne === 2 ? "mittel" : "leicht");
 
 export default function Bestiarium({ action }: { action?: ReactNode }) {
   usePerson();
@@ -278,7 +279,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const spiele = (art: Parameters<typeof klang>[0]) => { if (ton) klang(art); };
   useEffect(() => { if (!meldung) return; const t = setTimeout(() => setMeldung(null), 2600); return () => clearTimeout(t); }, [meldung]);
 
-  const wesen = useMemo(() => KARTEN.filter(k => k.region === region && k.id !== MIMIK), [region]);
+  const wesen = useMemo(() => freieWesen(region), [region]);   // ohne Mimik und Ereigniswesen (Särge der Gruft …)
   // Wo jedes Wesen zu Hause ist (Versteck im Umland, Platz im Kern oder ein Haus)
   const plan = useMemo(() => wesenPlan(welt, region, wesen), [welt, region, wesen]);
   // Gegenstände liegen dort, wo sie natürlich zu finden sind (Schmiede, Küche, Ufer …); für Wesen im Haus zählt die Haustür als ihr Platz
@@ -324,8 +325,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     const deck = verliesDeck(g) ?? aktuellesDeck(stand);
     if (!deck) return null;
     const schwach = g.wesen && !g.hueter && !g.trainer && !g.truhe && !g.verlies ? schwacheDeckGroesse(g.wesen) : undefined;
-    // Trainer: die leichteren ihrer Stufe mit etwas weniger Sternen und Dreisterne-Karten (trainerSchwere); Arena-Meister wie die stärksten
-    const schwere = g.trainer ? trainerSchwere(region, g.rang ?? 1) : 1;
+    // Trainer und wilde Wesen: die leichteren ihrer Stufe mit etwas weniger Sternen und Dreisterne-Karten (trainerSchwere); Arena-Meister wie die stärksten
+    const schwere = g.trainer || (g.wesen && !g.hueter) ? trainerSchwere(region, g.rang ?? 1) : 1;
     return gegnerDeck(region, g.wesen?.id ?? null, !!g.hueter, g.rang ?? 1, g.fokus, deck.length, schwach, meine.nr, sterneZuschlag(stand), schwere);
   };
   /** Im Verlies spielt man mit dem Deck, mit dem man hineingegangen ist: auch das Duell im Innersten (alle Karten sind dafür wieder da) */
@@ -356,7 +357,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   };
   const hueterGegner = (name: string): Gegner => ({ gegner: name, stufe: "schwer", hueter: true, rang: HUETER_RANG[region] ?? 3 });
   const trainerGegner = (name: string, key: string): Gegner => ({ gegner: name, stufe: kiFuerRang(TRAINER[key].rang), rang: TRAINER[key].rang, fokus: TRAINER[key].fokus, trainer: key });
-  const wesenGegner = (k: Karte, art: Art): Gegner => ({ gegner: t(k.name, sprache) || k.id, wesen: k, legende: art === "legendary_duel" ? k.id : undefined, stufe: kiStufe(k, art), rang: wesenRang(k, art === "legendary_duel", region), fokus: wesenFokus(k) });
+  const wesenGegner = (k: Karte, art: Art): Gegner => ({ gegner: t(k.name, sprache) || k.id, wesen: k, legende: art === "legendary_duel" ? k.id : undefined, stufe: kiFuerRang(wesenRang(k, art === "legendary_duel", region)), rang: wesenRang(k, art === "legendary_duel", region), fokus: wesenFokus(k) });   // spielt so geschickt wie ein Trainer seiner Stufe
   /** Arena: Eintritt zahlen, dann gegen einen Meister des Rangs antreten */
   const arenaKampf = (r: ArenaRang) => {
     if (!aktuellesDeck(stand) || (stand.taler ?? 0) < r.eintritt) { setMeldung(de ? "Für die Arena brauchst du ein Deck und den Eintritt." : "The arena needs a deck and the entry fee."); return; }
@@ -554,8 +555,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       if (stand.truhen?.includes(tr.schluessel)) continue;
       // eine Mimik, die einen schon einmal geschlagen hat, verstellt sich nicht mehr
       const entlarvt = tr.mimik && (stand.mimikSchatz ?? 0) > 0;
-      os.push({ id: `k:${tr.schluessel}`, p: tr.p, art: "person", label: entlarvt ? (de ? "Mimik" : "Mimic") : de ? "Truhe" : "Chest", figur3d: entlarvt ? "mimik" : "truhe",
-        render: () => <TruheBild mimik={entlarvt} /> });
+      os.push({ id: `k:${tr.schluessel}`, p: tr.p, art: "person", label: entlarvt ? (de ? "Mimik" : "Mimic") : t(TARNUNGEN[tr.tarnung].name, sprache), figur3d: versteck3d(tr.tarnung, entlarvt),
+        render: () => <TruheBild mimik={entlarvt} tarnung={tr.tarnung} /> });
     }
     // Verstecke: Man kann sie untersuchen; eine Marke daneben zeigt, was es dort zu tun gibt
     for (const st of stellenHier) {
@@ -579,12 +580,21 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       render: nah => stil === "3d"
         ? <span aria-hidden style={{ display: "block", width: 72, height: 56, borderRadius: "50%", boxShadow: nah ? "0 0 16px 5px rgba(104,192,255,.55)" : "none", transition: "box-shadow .2s" }} />
         : <Nexus an={inStadt || !!stand.steine?.includes(region)} /> });
+    // Ritualkreis auf dem Friedhof (gemalt bzw. Modell in 3D): Er glimmt, sobald man stark genug ist und Totenkerzen dabeihat
+    for (const o of karte.objekte as { art: string; x: number; y: number }[]) {
+      if (o.art !== "ritualkreis") continue;
+      const bereit = meine.nr >= RITUAL_STUFE && !zugangFehlt(stand, UNTERWELT);
+      os.push({ id: "u:kreis", p: [o.x + 1, o.y + 1], art: "person", label: de ? "Ritualkreis" : "Ritual circle",
+        render: nah => <span aria-hidden style={{ display: "block", width: 84, height: 60, borderRadius: "50%", transition: "box-shadow .2s",
+          boxShadow: nah || bereit ? `0 0 ${nah ? 18 : 10}px ${nah ? 6 : 3}px ${bereit ? "rgba(255,120,60,.6)" : "rgba(200,190,180,.35)"}` : "none" }} /> });
+    }
     // Hauptstadt: Lockplätze, der Wasserspeier und Betten zum Schlafen (Ereignisse, ereignisse.ts)
     for (const e of EREIGNISSE) {
-      if (e.ort !== ortId || !e.p || (e.art !== "koeder" && e.art !== "nachtgast")) continue;
-      const wach = e.art === "nachtgast" && gastDa(stand, e);
-      const icon = e.art === "nachtgast" ? (wach ? "👹" : "🗿") : e.nurNachts ? "🌙" : "🪤";
-      os.push({ id: `e:${e.id}`, p: e.p, art: "person", label: t(e.name, sprache),
+      if (e.ort !== ortId || !e.p || e.art === "nachtbesuch") continue;
+      // Särge leuchten, wenn sich gerade etwas wecken ließe
+      const wach = e.art === "nachtgast" ? gastDa(stand, e) : istTat(e) ? lockenGeht(stand, e).ok : false;
+      const icon = e.icon ?? (e.art === "nachtgast" ? (wach ? "👹" : "🗿") : e.nurNachts ? "🌙" : "🪤");
+      os.push({ id: `e:${e.id}`, p: imUmland(welt, ortId, e.p), art: "person", label: t(e.name, sprache),
         render: nah => <span aria-hidden style={{ fontSize: 17, opacity: nah ? 1 : 0.75, filter: wach ? "drop-shadow(0 0 6px #f59e0b)" : "drop-shadow(0 1px 1px rgba(0,0,0,.6))" }}>{icon}</span> });
     }
     if (karte.innen && istSchlafraum(ortId)) {
@@ -672,6 +682,24 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     }
     const geht = lockenGeht(stand, e);
     const koeder = e.koeder ? DINGE[e.koeder] : undefined;
+    // Sarg: Man tut, was der Brauch verbietet (Sichel weg, Knoten lösen) oder verlangt (eine Münze); dann erwacht, was darin schläft
+    if (istTat(e)) {
+      const NICHT_SARG: Record<string, { de: string; en: string }> = {
+        tag: { de: "Tagsüber regt sich hier nichts. Komm in der Nacht wieder (schlafen kannst du im Lager oder in einem Bett).", en: "Nothing stirs here by day. Come back at night (you can sleep in your camp or in a bed)." },
+        koeder: { de: `Dafür brauchst du ${koeder?.icon ?? ""} ${t(koeder?.name, "de")}.`, en: `For this you need ${koeder?.icon ?? ""} ${t(koeder?.name, "en")}.` },
+        pause: { de: "Es ist wieder still. Lass ihn eine Weile ruhen.", en: "It is quiet again. Let it rest for a while." },
+        "nacht-schon": { de: "In dieser Nacht ist hier schon etwas erwacht. Warte auf die nächste.", en: "Something already woke here tonight. Wait for the next night." },
+      };
+      if (!geht.ok) { ereignisFenster(name, [t(e.beschreibung, sprache), t(NICHT_SARG[geht.grund], sprache)], [{ label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]); return; }
+      ereignisFenster(name, [t(e.beschreibung, sprache)], [
+        { label: `${e.art === "wache" && koeder ? koeder.icon : e.icon ?? "⚰️"} ${t(e.tat, sprache)}`, haupt: true, tu: () => {
+          setStand(s => auslegen(s, e));
+          ereignisFenster(name, [t(e.ausgelegt, sprache)], [{ label: de ? "Hinsehen" : "Look", haupt: true, tu: () => { ereignisZu(); zeigeStadtWesen(e.wesen); } }]);
+        } },
+        { label: de ? "Lieber in Ruhe lassen" : "Better leave it be", tu: ereignisZu },
+      ]);
+      return;
+    }
     if (!geht.ok) {
       ereignisFenster(name, [t(e.beschreibung, sprache), t(NICHT_JETZT[geht.grund], sprache), ...(koeder && geht.grund === "koeder" ? [de ? `Gebraucht: ${koeder.icon} ${t(koeder.name, "de")}` : `Needed: ${koeder.icon} ${t(koeder.name, "en")}`] : [])], [{ label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]);
       return;
@@ -733,11 +761,30 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
        { label: de ? "🎒 Lager abbauen" : "🎒 Pack up camp", tu: () => { ereignisZu(); setStand(s => ({ ...s, lager: undefined })); setMeldung(de ? "Du rollst die Bettrolle ein und löschst das Feuer." : "You roll up the bedroll and put out the fire."); } },
        { label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]);
   };
+  /** Ritualkreis: ab Stufe 5 und mit Totenkerzen öffnet er den Weg in die Unterwelt (unterwelt.ts, zugang.ts) */
+  const ritualkreis = () => {
+    const wer = de ? "🕯️ Ritualkreis" : "🕯️ Ritual circle";
+    if (meine.nr < RITUAL_STUFE) {
+      setGespraech({ wer, zeilen: [de ? "Asche, Kreide und sieben kalte Kerzenstümpfe. Die Zeichen im Kreis sind alt: Hier ging man früher hinab zu den Toten." : "Ash, chalk and seven cold candle stubs. The signs in the circle are old: this is where people once went down to the dead.",
+        de ? `Der Kreis öffnet sich nur für jemanden der Stufe ${stufeNr(RITUAL_STUFE).name.de}. Du bist ${meine.name.de}.` : `The circle only opens for someone of level ${stufeNr(RITUAL_STUFE).name.en}. You are ${meine.name.en}.`] });
+      return;
+    }
+    const fehlt = zugangFehlt(stand, UNTERWELT);
+    if (fehlt) {
+      setGespraech({ wer, zeilen: [t(fehlt.grund, sprache), `${de ? "Du brauchst" : "You need"}: ${dingName(fehlt.ding, sprache)}. ${t(fehlt.tipp, sprache)}`] });
+      return;
+    }
+    geheNach(UNTERWELT, imUmland(welt, UNTERWELT, UNTERWELT_ANKUNFT));
+    spiele("stein");
+    melden.erkundet("Durch den Ritualkreis in die Unterwelt");
+    setMeldung(de ? "🕯️ Die sieben Kerzen flammen auf, der Boden gibt nach … Du stehst am Ufer des Totenflusses." : "🕯️ The seven candles flare up, the ground gives way … You stand on the bank of the river of the dead.");
+  };
   const ansprechen = (id: string) => {
     const [art, rest] = [id.slice(0, 1), id.slice(2)];
     if (art === "e") { const e = ereignisMit(rest); if (e) ereignisAnsprechen(e); return; }
     if (art === "b") { bettMenue(); return; }
     if (art === "l") { lagerMenue(); return; }
+    if (art === "u") { ritualkreis(); return; }
     if (art === "r") {
       if (!inStadt && !stand.steine?.includes(region)) {
         setStand(s => ({ ...s, steine: [...new Set([...(s.steine ?? []), region])] }));
@@ -753,8 +800,9 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       if (tr.mimik) {
         setStand(s => mimikEntlarvt(s, tr.schluessel));
         const deck = aktuellesDeck(stand);
+        const tn = TARNUNGEN[tr.tarnung];
         setGespraech({ wer: de ? "Mimik" : "Mimic", truhe: deck ? tr.schluessel : undefined, zeilen: [
-          de ? "Der Deckel klappt auf: Zähne, eine Zunge, zwei Augen! In dieser Truhe sitzt eine Mimik." : "The lid flips open: teeth, a tongue, two eyes! A mimic lives in this chest.",
+          `${t(tn.auf, sprache)} ${t(tn.darin, sprache)} ${de ? `Sie kämpft wie eine Gegnerin der Stufe ${stufeNr(mimikRang(tr.schluessel.split(":")[0])).name.de}.` : `It fights like a ${stufeNr(mimikRang(tr.schluessel.split(":")[0])).name.en}-level opponent.`}`,
           deck ? (de ? "Sie schnappt nach deinen Talern. Schlag sie im Kartenduell, dann gehört dir alles, was sie hortet. Verlierst du, behält sie einen Teil deiner Taler."
               : "It snaps at your thalers. Beat it in a card duel and everything it hoards is yours. If you lose, it keeps part of your thalers.")
             : (de ? "Ohne Deck aus 12 Karten kannst du nichts ausrichten. Du springst zurück." : "Without a 12-card deck there is nothing you can do. You jump back.")] });
@@ -765,7 +813,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       setStand(s => ({ ...s, truhen: [...(s.truhen ?? []), tr.schluessel], taler: (s.taler ?? 0) + tr.taler, tasche: fund ? [...s.tasche, fund] : s.tasche }));
       spiele("karte");
       melden.erkundet("Truhe geöffnet");
-      setMeldung(`${de ? "Truhe geöffnet" : "Chest opened"}: 🪙 +${tr.taler}${fund ? ` · ${DINGE[fund]?.icon} ${t(DINGE[fund]?.name, sprache)}` : ""}`);
+      setMeldung(`${t(TARNUNGEN[tr.tarnung].name, sprache)} ${de ? "geöffnet" : "opened"}: 🪙 +${tr.taler}${fund ? ` · ${DINGE[fund]?.icon} ${t(DINGE[fund]?.name, sprache)}` : ""}`);
       return;
     }
     if (art === "v") {
@@ -781,6 +829,11 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     } else if (art === "p") {
       const n = leute.find(x => x.id === rest);
       if (!n) return;
+      // Fallensteller Rufus verrät zuerst, wo es die besonderen Stoffe für den Reisebedarf gibt (zugang.ts), dann wird gehandelt
+      if (n.id === "fallensteller" && n.laden) {
+        const hinweise = rufusHinweise(stand, sprache);
+        if (hinweise.length) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Für den Weg in die fernen Gebiete mache ich dir Ausrüstung. Gewöhnliches kaufst du überall, aber jedes Stück braucht etwas Besonderes:" : "I make gear for the road to the far regions. Ordinary stuff you can buy anywhere, but every piece needs something special:", ...hinweise], laden: n.laden }); return; }
+      }
       if (n.laden && !n.satz) { setHandel({ name: n.name[sprache], laden: n.laden }); return; }
       // Wissen, das jemand weitergibt (zugang.ts): beim ersten Gespräch, danach redet die Person wie alle anderen
       const kunde = kundeVon(ortId, n.id);
@@ -986,7 +1039,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         {stand.tasche.includes("fackel") && (
           <button type="button" aria-pressed={fackelAn(stand)} onClick={() => setStand(s => ({ ...s, fackelAus: !s.fackelAus }))}
             className={`rounded-full border px-2 py-0.5 text-sm ${fackelAn(stand) ? "border-accent bg-accent/10 font-semibold" : "border-line text-muted"}`}
-            title={de ? "Fackel an/aus: Nachts leuchtet sie rund um dich" : "Torch on/off: it lights the area around you at night"}>🔥 {de ? "Fackel" : "Torch"}</button>
+            title={de ? "Fackel an/aus: Nachts und in den Höhlen leuchtet sie rund um dich" : "Torch on/off: at night and in the caves it lights the area around you"}>🔥 {de ? "Fackel" : "Torch"}</button>
         )}
         {/* Einstellung: schwerer Modus (jederzeit ein- und ausschaltbar) */}
         <button type="button" aria-pressed={!!stand.schwer} onClick={() => setStand(s => ({ ...s, schwer: !s.schwer, erschoepft: undefined }))}
@@ -1105,9 +1158,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
                 const b = erst ? trainerLohn(kampf.trainer) : null;   // eine Karte seiner Region: 1 Stern von leichteren, 2 von stärkeren Trainern
                 gebeBeute(b);
                 const bn = b ? t(karteMit(b.id)?.name, sprache) : "";
+                // Besonderer Stoff für den Reisebedarf (zugang.ts): Dieser Trainer gibt ihn bei jedem Sieg, solange man ihn braucht
+                const stoff = stoffAusQuelle(stand, { trainer: kampf.trainer });
+                if (stoff) setStand(s => stoffErhalten(s, { trainer: kampf.trainer! }).stand);
+                const stoffText = stoff ? ` · ${dingName(stoff, sprache)}` : "";
                 const zaehltNicht = trainerStufe(kampf.trainer) !== meine.nr;
                 const zuLeicht = zaehltNicht ? (de ? ` · Trainer der Stufe ${trainerStufe(kampf.trainer)}: zählt nicht für dein Kartenlimit (nur Trainer deiner Stufe)` : ` · level ${trainerStufe(kampf.trainer)} trainer: does not count for your card limit (only your own level's trainers)`) : !zaehlt && !trainerBesiegt(stand.trainer, kampf.trainer) ? (de ? " · zu leicht: zählt noch nicht fürs Kartenlimit, fordere sie mit einem schwächeren Deck erneut heraus" : " · too easy: does not count for your card limit yet, challenge them again with a weaker deck") : "";
-                setMeldung(de ? `🎓 ${kampf.gegner} besiegt! 🪙 +${lohn}${bn ? ` · 🃏 ${bn}${b!.doppelt ? " (doppelt)" : ""}` : ""}${zuLeicht}` : `🎓 Beat ${kampf.gegner}! 🪙 +${lohn}${bn ? ` · 🃏 ${bn}${b!.doppelt ? " (spare)" : ""}` : ""}${zuLeicht}`);
+                setMeldung(de ? `🎓 ${kampf.gegner} besiegt! 🪙 +${lohn}${bn ? ` · 🃏 ${bn}${b!.doppelt ? " (doppelt)" : ""}` : ""}${stoffText}${zuLeicht}` : `🎓 Beat ${kampf.gegner}! 🪙 +${lohn}${bn ? ` · 🃏 ${bn}${b!.doppelt ? " (spare)" : ""}` : ""}${stoffText}${zuLeicht}`);
               }
             }
             // Arena: Wer gewinnt, nimmt Preis und Material mit; bei Remis gibt es den Eintritt zurück
@@ -1142,7 +1199,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
                     : de ? `🏆 Mimik besiegt! Ihr Hort gehört dir: 🪙 +${hort}` : `🏆 Mimic beaten! Its hoard is yours: 🪙 +${hort}`);
                 })();
               } else if (ende !== "remis") {
-                const weg = Math.min(stand.taler ?? 0, 5 + Math.floor((stand.taler ?? 0) / 5));
+                const weg = mimikNimmt(stand.taler ?? 0, kampf.rang ?? 1);
                 setStand(s => ({ ...s, taler: (s.taler ?? 0) - weg, mimikSchatz: (s.mimikSchatz ?? 0) + weg }));
                 if (weg) void geteilt.mimikBeute(kampf.truhe, weg);   // in der Sitzung füllt es den gemeinsamen Hort
                 setMeldung(weg ? (de ? `😈 Die Mimik schnappt sich 🪙 ${weg} und hortet sie. Besiege sie, dann bekommst du alles zurück.` : `😈 The mimic grabs 🪙 ${weg} and hoards them. Beat it to get everything back.`)
@@ -1180,9 +1237,12 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
                 const schatz = Math.round((vk.spass ? 5 : 10) * vk.raeume.length * [1, 1.5, 2, 3][stufeNrV]);
                 // Seltenes Material: je Verlies und Besuch fest, tiefer in der Welt und in schwereren Verliesen besser; Spaß-Verliese geben nur Silbererz
                 const stoffe = verliesMaterial(vk.key, stand.verliese?.[vk.key]?.mal ?? 0, vk.raeume.length, (HUETER_RANG[vk.region] ?? 2) + Math.max(0, stufeNrV - 1), vk.legendaer || vk.schwere === "legendaer", vk.spass);
+                // Besonderer Stoff für den Reisebedarf (zugang.ts), wenn die Verliese dieser Region einen haben und man ihn braucht
+                const reise = stoffAusQuelle(stand, { verlies: vk.region });
+                if (reise) stoffe.push(reise);
                 setStand(s => ({ ...verlassen(s), verliese: besucht(s.verliese, vk.key), taler: (s.taler ?? 0) + schatz, tasche: [...s.tasche, ...stoffe] }));
                 melden.erkundet(`Verlies geschafft: ${t(vk.name, "de")}`);
-                setMeldung(de ? `🏆 Verlies geschafft! ${t(vk.boss.name, "de")}: Karte gewonnen · 🪙 +${schatz + duellLohn(vk.boss.sterne)} · ${stoffe.map(id => `${DINGE[id]?.icon} ${t(DINGE[id]?.name, "de")}`).join(", ")}` : `🏆 Dungeon cleared! ${t(vk.boss.name, "en")}: card won · 🪙 +${schatz + duellLohn(vk.boss.sterne)}`);
+                setMeldung(de ? `🏆 Verlies geschafft! ${t(vk.boss.name, "de")}: Karte gewonnen · 🪙 +${schatz + duellLohn(vk.boss.sterne)} · ${stoffe.map(id => `${DINGE[id]?.icon} ${t(DINGE[id]?.name, "de")}`).join(", ")}` : `🏆 Dungeon cleared! ${t(vk.boss.name, "en")}: card won · 🪙 +${schatz + duellLohn(vk.boss.sterne)} · ${stoffe.map(id => `${DINGE[id]?.icon} ${t(DINGE[id]?.name, "en")}`).join(", ")}`);
               } else {
                 setStand(verlassen);
                 setMeldung(de ? "🕳️ Du wirst aus dem Verlies gedrängt. Beim nächsten Mal beginnst du wieder vorn." : "🕳️ You are driven out of the dungeon. Next time you start from the front again.");
@@ -1357,7 +1417,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             )}
             {gespraech.truhe && (
               <button className="btn-primary" autoFocus onClick={() => {
-                fordere({ gegner: gespraech.wer, stufe: "mittel", wesen: karteMit(MIMIK), truhe: gespraech.truhe });
+                const rang = mimikRang(gespraech.truhe!.split(":")[0]);   // so stark wie die Gegend: Rang und KI nach der Stufe des Gebiets
+                fordere({ gegner: gespraech.wer, stufe: kiFuerRang(rang), rang, wesen: karteMit(MIMIK), truhe: gespraech.truhe });
                 setGespraech(null);
               }}>⚔️ {de ? "Zum Duell" : "To the duel"}</button>
             )}

@@ -6,6 +6,7 @@
 import { t, type Sprache } from "@/lib/bestiarium/daten";
 import { DINGE, REZEPTE, rezeptFehlt, rezeptSchonGefertigt, schmieden, type Rezept } from "@/lib/bestiarium/gegenstaende";
 import type { Stand } from "@/lib/bestiarium/stand";
+import { brauchtStoff, reisestoffFuer, stoffQuelleText } from "@/lib/bestiarium/zugang";
 import { Fenster } from "./Begegnung";
 import { DingBild, Zeile } from "./Tasche";
 
@@ -29,8 +30,11 @@ export function Schmiede({ name, stand, sprache, setStand, onSchliessen, rezepte
       <ul className="flex max-h-[52vh] flex-col gap-2 overflow-y-auto pr-1">
         {rezepte.map(r => {
           const fehlt = rezeptFehlt(stand, r);
+          // Reisebedarf: Fehlt der besondere Stoff, steht darunter, wo es ihn gibt
+          const rs = reisestoffFuer(r.ergebnis);
+          const unten = rs && brauchtStoff(stand, rs) ? <div className="mt-0.5 text-xs text-muted">📍 {DINGE[rs.stoff]?.icon} {stoffQuelleText(rs, sprache)}</div> : undefined;
           return (
-            <Zeile key={r.id} id={r.ergebnis} sprache={sprache} anzahl={hat(r.ergebnis) || undefined} rechts={
+            <Zeile key={r.id} id={r.ergebnis} sprache={sprache} anzahl={hat(r.ergebnis) || undefined} unten={unten} rechts={
               <div className="flex flex-col items-end gap-1">
                 <div className="flex flex-wrap justify-end gap-x-2 text-xs">
                   {Object.entries(r.zutaten).map(([id, n]) => (

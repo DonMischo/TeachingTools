@@ -19,7 +19,7 @@ const GEGEND: Record<string, string> = {
 /** Welches Stück gehört zu einem Ort? Höhlen sind Verliese (keine Tageszeit); draußen Tag oder Nacht. */
 export function stueckFuer(ort: string, nacht = false): Stueck {
   const region = regionVon(ort);
-  if (region === "caves") return "verlies";
+  if (region === "caves" || region === "underworld") return "verlies";
   return `${GEGEND[region] ?? "village"}_${nacht ? "nacht" : "tag"}`;
 }
 

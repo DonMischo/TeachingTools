@@ -1617,6 +1617,9 @@ BURGSTADT = ["burg", "wehrturm", "fahne", "laterne", "karren", "heu", "kornfeld"
 def verstecke():
     uralt(); baumhoehle(); wurzelhoehle(); hohlstamm(); hoehleneingang(); felsnadel(); steinkreis(); pilzring(); quelle()
     dickicht(); ruinenbogen(); kristall(); tropfstein(); truhe("truhe"); truhe("mimik", lebendig=True)
+    # Verstecke je Gegend und ihre Mimiken (sculta/tarn_<art>.sculta, sculta/mimik_<art>.sculta; mimik.ts im Spiel)
+    for art in ("fass", "stumpf", "korb", "lore", "rucksack"):
+        truhe("tarn_" + art); truhe("mimik_" + art, lebendig=True)
 
 
 def burgstadt():
@@ -1664,6 +1667,9 @@ def gebirge():
     modell("schneetanne", t["stamm"], t["krone"], t["ding"])
     t = sculta("lagerfeuer", stoffe={"fels": lambda p, n, g: stein(p, n)}, kantig=("fels",))
     modell("lagerfeuer", t["ding"], t["licht"])
+    # Ritualkreis auf dem Friedhof (Schwelle der Unterwelt): flach, 3 × 3 Felder, Kerzenflammen leuchten
+    t = sculta("ritualkreis")
+    modell("ritualkreis", t["ding"], t["licht"])
 
 
 def lexi(name="lexi"):

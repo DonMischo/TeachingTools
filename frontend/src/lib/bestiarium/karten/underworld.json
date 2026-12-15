@@ -1,0 +1,150 @@
+{
+ "breite": 56,
+ "hoehe": 38,
+ "raster": [
+  "VVVVVVVVVVVVVVVVuuVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVVV~~~VVVuuVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVVV~~~VVVuuVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVVV~~~VVVuuVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVuuuVVV~~~VVuuyVVVVVVVVVVVVVVVVVVVVVVVVuuuuuuVVVVVVVV",
+  "VVVuuuuuuV~~~uuuuuuVVVVVVVVVVVVVVVVVVVVVuuuuuuuuyuuVVVVV",
+  "VVuuyuuuuV~~~uuuuuuuVVVVVVVVuVVVVVVVVVVXXuuuuuu~~~uuVVVV",
+  "VVuuuuuuyV~~~uuuyuuuVVVVVVVuuuuVVVVVVVuXXuuuu~~~~~~~VVVV",
+  "VVuuuuOuuV~~~uuuuuuuVVVVVuuXXuuuVVVVVVuuuuuuu~~~~~~~uVVV",
+  "VVVuuuuuyV~~~uuuyuuuVVVVuuuXXuuuuVVVVVuuuuuuu~~~~~~~uVVV",
+  "VVVVuuuuuV~~~uyuuuuuVVVVuuuuuuuuuuVVVVuuuuuuuu~~~~uuuVVV",
+  "VVVVVVVuuV~~~uuuuuuVVVuuuuuuuuuuuuVVVVVuuuuuuuuuuuuuVVVV",
+  "VVVVVVVuuV~~~uuuuuVVVVVuuuuuuuuyuuuVVVVuuuuuuuuuuyuuVVVV",
+  "VVVVVVVuuV~~~yuVVVVVVuuXuuuyuuuuuXuVVVVVuuuuuuuuuuuVVVVV",
+  "VVVVuuuuuV~~~uuVVVVVVVuuuuuuuuuyuuuVVVVVVVuuuuuuuVVVVVVV",
+  "VVVuuuuuuV~~~uuVVVVVVVuuuuuuyuuuuuuuVVVVVVVVuuVVVVVVVVVV",
+  "VVuuuuuuuV~~~uuVVVVVVuuuuuuuuuuuuuuuVVVVVVVVuuuuuuuVVVVV",
+  "VVuuuuuuuV~~~uuVVVVuuuuXuuuuuuuuuXuuVVVVVVVVuuuuuuuuVVVV",
+  "VVuuuuuuuV~~~uuVVVVuuuuuuuuuuuuuuuuuVVVVVVVVuuuuuuuuuVVV",
+  "V,,,uuuyuubbbuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "VVuuuuuuuubbbuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuyuu",
+  "VVuuuuuuuV~~~uuVVVVVVuuXuuuuuuOyuXuuVVVVVVVVVuuuuuuuVVVV",
+  "VVuuuuuuuV~~~uuVVVVVVuuuuuuuuuuuuuuuVVVVVVVVuuuuuuuVVVVV",
+  "VVVuuuuuuV~~~uuVVVVVVVuuuuuuuuuuuuuVVVVVVVVVuuVVVVVVVVVV",
+  "VVVVuuuuuV~~~uuVVVVVVVuuuuyuyuuuyuuVVVVVVVuuuuuuuVVVVVVV",
+  "VVVVVVVuuV~~~uuVVVVVVVuXuuuuuuuuuXuVVVVVuuuuOuuuuuuVVVVV",
+  "VVVVVVVuuV~~~uuuuuVVVVuuuuuuuuuuuuuVVVVuuuuuuuuyuuuuVVVV",
+  "VVVVVVVuuV~~~uuuuuuVVVVuuuuuuuuuuuVVVVuu~~uuuuuuuuuuuVVV",
+  "VVVVyuuuuV~~~uuuuuuuVVVVuuyuuuuuuuVVVVuu~~uuuy~~~~~uuVVV",
+  "VVuuuuuuuV~~~uuuuuuuVVVVuuuXXuuuuVVVVVuu~~uu~~~~~~~~~VVV",
+  "VVyuuuuuuV~~~uuuuuuuVVVVVuuXuuuuVVVVVVuu~~uu~~~~~~~~VVVV",
+  "VVuuuuuuuV~~~uuuuuuuVVVVVuuyuuVVVVVVVVVu~~yu~~~~~~~~~VVV",
+  "VVuyyuyuuV~~~uuuuuuuVVVVVVVVuuVVVVVVVVVVuuuuuu~~~~~VVVVV",
+  "VVVuyuuuuV~~~uuuuuuVVVVVVVVVuuVVVVVVVVVVuuuuuuuuuuuVVVVV",
+  "VVVuuuuuuV~~~uuuuyVVVVVVVVVVuuVVVVVVVVVVVVVuuuuuyVVVVVVV",
+  "VVVVVVVVVV~~~VVVVVVVVVVVVVVVuyVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVVV~~~VVVVVVVVVVVVVVVuuVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVuuVVVVVVVVVVVVVVVVVVVVVVVVVV"
+ ],
+ "gebiete": {
+  "styx": [
+   1,
+   1,
+   18,
+   36
+  ],
+  "gericht": [
+   19,
+   1,
+   36,
+   36
+  ],
+  "abgrund": [
+   37,
+   1,
+   54,
+   36
+  ]
+ },
+ "objekte": [
+  {
+   "art": "statue2",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "art": "statue2",
+   "x": 33,
+   "y": 13
+  },
+  {
+   "art": "statue2",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "art": "statue2",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "art": "statue2",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "art": "statue2",
+   "x": 33,
+   "y": 21
+  },
+  {
+   "art": "statue2",
+   "x": 23,
+   "y": 25
+  },
+  {
+   "art": "statue2",
+   "x": 33,
+   "y": 25
+  },
+  {
+   "art": "kristall",
+   "x": 27,
+   "y": 8
+  },
+  {
+   "art": "kristall",
+   "x": 27,
+   "y": 29
+  },
+  {
+   "art": "tropfstein",
+   "x": 39,
+   "y": 6
+  }
+ ],
+ "start": [
+  4,
+  19
+ ],
+ "bild": "/bestiarium/karten/underworld.png",
+ "stimmung": "caves",
+ "stein": [
+  6,
+  16
+ ],
+ "glut_ab": 37,
+ "ausgaenge": [],
+ "tueren": [
+  {
+   "p": [
+    1,
+    19
+   ],
+   "ziel": "graveyard",
+   "an": [
+    42,
+    11
+   ],
+   "name": {
+    "de": "Zurück durch den Ritualkreis",
+    "en": "Back through the ritual circle"
+   }
+  }
+ ]
+}

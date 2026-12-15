@@ -1,0 +1,13 @@
+# Hohler Baumstumpf (Versteck im Wald): Rinde, helle Schnittfläche mit Jahresringen, vorn ein Astloch, drei Wurzeln
+def rinde(m)=m | mat("rinde_holz",color=(0.42,0.29,0.2))
+def schnitt(m)=m | mat("schnitt_holz",color=(0.84,0.7,0.48))
+def ring(m)=m | mat("ring_holz",color=(0.66,0.5,0.32))
+def dunkel(m)=m | mat("dunkel",color=(0.1,0.07,0.05))
+ding_stamm = rinde(revolve([(0.0,0.0),(0.34,0.0),(0.3,0.06),(0.27,0.2),(0.26,0.44),(0.0,0.44)],segs=14))
+ding_schnitt = schnitt(cyl(0.245,0.02,segs=14) | move(0,0,0.44))
+ding_ring1 = ring(torus(0.16,0.008,segs=14) | move(0,0,0.461))
+ding_ring2 = ring(torus(0.08,0.008,segs=14) | move(0,0,0.461))
+ding_loch = dunkel(sphere(0.07,segs=10) | scale(0.8,0.5,1.1) | move(0.02,-0.255,0.22))
+ding_wurzel1 = rinde(cone(0.07,0.01,0.3,segs=8) | rot(0,72,0) | move(0.3,0,0.04))
+ding_wurzel2 = rinde(cone(0.07,0.01,0.28,segs=8) | rot(0,72,0) | rot(0,0,130) | move(-0.2,0.2,0.04))
+ding_wurzel3 = rinde(cone(0.06,0.01,0.26,segs=8) | rot(0,72,0) | rot(0,0,250) | move(-0.1,-0.27,0.04))

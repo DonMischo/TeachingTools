@@ -17,6 +17,7 @@ import type { Avatar } from "@/components/gebaeude/avatar";
 import { wenigerBewegung } from "@/lib/challenge/bewegung";
 import { begehbar, weg, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
 import { ZELLE } from "@/lib/gebaeude/frei";
+import type { Versteck3D } from "@/lib/bestiarium/mimik";
 import { GEHEN, RUECKWAERTS } from "@/components/gebaeude/frei/tempo";
 
 /** Felder je Sekunde: so schnell wie die Figur im TaskCrawler geht (ein Feld ist 1,4 m) */
@@ -38,7 +39,7 @@ export type WeltObjekt = {
   /** Lässt sich beiseiteschieben bzw. bitten, Platz zu machen (Wesen und Leute, die umherstreifen) */
   schiebbar?: boolean;
   /** In der 3D-Ansicht steht hier eine Figur in der Szene statt eines Bildes darüber */
-  figur3d?: "lexi" | "truhe" | "mimik" | Avatar;
+  figur3d?: "lexi" | Versteck3D | Avatar;
   render(nah: boolean): ReactNode;
 };
 

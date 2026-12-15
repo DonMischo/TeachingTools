@@ -81,11 +81,23 @@ export function hoehlenLandschaft(e: FreiEbene, seed: number, extra?: (setze: Ho
       }
     }
   }, 0x262c30, gelaende));
-  const wm = wasserFlaeche(e, BETT * 0.4, new THREE.MeshPhongMaterial({ color: 0x1f5f6e, specular: 0x9fe8f0, shininess: 100, emissive: 0x0f4a58, emissiveIntensity: 0.9, transparent: true, opacity: 0.85 }));
+  // Glut (Unterwelt des Bestiariums): Felder, die `glut` markiert, sind ein Lavasee statt Wasser
+  const lavaFelder = (e as FreiEbene & { glut?: Uint8Array }).glut;
+  const nurWasser = lavaFelder && e.wasser ? { ...e, wasser: e.wasser.map((w, i) => (lavaFelder[i] ? 0 : w)) } : e;
+  if (lavaFelder) {
+    // leuchtet wie die Glutteile des Bausatzes (glutStoff): Alpha 2 sagt dem Malfilter, dass Nacht und Dunkel es nicht dämpfen
+    const lavaStoff = new THREE.MeshBasicMaterial({ color: 0xff4a08, fog: false, toneMapped: false });   // kein Nebel: sonst wird die Glut in der Ferne dunkel und der Malfilter färbt sie kühl
+    lavaStoff.onBeforeCompile = shader => { shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", "#include <opaque_fragment>\ngl_FragColor.a = 2.0;"); };
+    const lava = wasserFlaeche({ ...e, wasser: lavaFelder }, 0.05, lavaStoff);   // knapp über dem Boden (das Bachbett liegt hier nicht tiefer)
+    if (lava) g.add(lava);
+  }
+  const wm = wasserFlaeche(nurWasser, BETT * 0.4, new THREE.MeshPhongMaterial({ color: 0x1f5f6e, specular: 0x9fe8f0, shininess: 100, emissive: 0x0f4a58, emissiveIntensity: 0.9, transparent: true, opacity: 0.85 }));
   if (wm) g.add(wm);
 
   const auf = kitAufsteller(K, gelaende, FUSS);
   const lichtOrte: HoehlenLicht[] = [];
+  // Die Glut leuchtet: ein warmes Licht über jedem vierten Lavafeld
+  if (lavaFelder) for (let i = 0, n = 0; i < lavaFelder.length; i++) if (lavaFelder[i] && n++ % 4 === 0) lichtOrte.push({ p: new THREE.Vector3(((i % e.b) + 0.5) * Z, 1.2, (Math.floor(i / e.b) + 0.5) * Z), f: 0xff6a28, staerke: 6 });
   const setze = auf.setze;
 
   // ── Wände: je Kante Gang/Fels ein Wandstück, mit Abstand zum letzten gleicher Richtung ──

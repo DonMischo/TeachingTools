@@ -1,0 +1,13 @@
+# Verlassener Rucksack (Versteck im Gebirge): grünes Segeltuch, Klappe mit Schnalle, Seitentasche, Schlafrolle obenauf
+def tuch(m)=m | mat("tuch",color=(0.36,0.48,0.24))
+def dtuch(m)=m | mat("klappe",color=(0.43,0.56,0.28))
+def leder(m)=m | mat("leder_holz",color=(0.45,0.3,0.18))
+def gold(m)=m | mat("gold",color=(0.85,0.68,0.3))
+def rolle(m)=m | mat("rolle",color=(0.7,0.25,0.2))
+ding_sack = tuch(box(0.4,0.26,0.5,z0=0) | bevel(vertical,0.1,segs=3) | bevel(top_rim,0.06,segs=2))
+ding_klappe = dtuch(box(0.42,0.2,0.05) | bevel(vertical,0.08,segs=2) | rot(-75,0,0) | move(0,-0.13,0.4))
+ding_tasche = tuch(box(0.24,0.08,0.16,z0=0.06) | bevel(all,0.03,segs=2) | move(0,-0.15,0))
+ding_riemen1 = leder(box(0.04,0.02,0.2) | move(-0.1,-0.17,0.34))
+ding_riemen2 = leder(box(0.04,0.02,0.2) | move(0.1,-0.17,0.34))
+ding_schnalle = gold(box(0.06,0.02,0.04) | move(0,-0.19,0.18))
+ding_rolle = rolle(cyl(0.07,0.46,segs=14,axis=x) | move(0,0.02,0.56))

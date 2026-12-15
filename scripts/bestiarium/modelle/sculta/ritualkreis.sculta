@@ -1,0 +1,13 @@
+# Ritualkreis (Friedhof, Schwelle der Unterwelt): 3 × 3 Felder, Mitte im Ursprung, flach auf dem Boden (begehbar).
+# Zwei Ringe aus hellem Stein, dazwischen Zeichensteine, sieben schwarze Kerzen mit Flammen (licht_), in der Mitte ein Opferstein.
+def kreide(m)=m | mat("kreide",color=(0.80,0.78,0.72))
+def runen(m)=m | mat("rune",color=(0.55,0.16,0.18))
+def wachs(m)=m | mat("wachs",color=(0.10,0.09,0.11))
+ding_aussen = kreide(torus(1.36,0.05,segs=48) | scale(1,1,0.35) | move(0,0,0.018))
+ding_innen = runen(torus(1.12,0.03,segs=48) | scale(1,1,0.35) | move(0,0,0.012))
+ding_kern = kreide(torus(0.62,0.035,segs=36) | scale(1,1,0.35) | move(0,0,0.014))
+ding_zeichen = kreide(box(0.06,0.16,0.02) | move(1.24,0,0.01) | radial(14))
+ding_stein = runen(cyl(0.2,0.06,segs=12) | bevel(all,0.02,segs=1) | align_z0(0))
+ding_kerzen = wachs(cyl(0.05,0.16,segs=8) | align_z0(0) | move(1.36,0,0) | rot(0,0,90) | radial(7))
+licht_flammen = revolve([(0,0),(0.035,0.02),(0.03,0.06),(0.0,0.11)],segs=6) | move(1.36,0,0.16) | rot(0,0,90) | radial(7) | mat("flamme",color=(1.0,0.55,0.2))
+licht_glut = cyl(0.12,0.01,segs=12) | align_z0(0.06) | mat("glut",color=(1.0,0.35,0.15))
