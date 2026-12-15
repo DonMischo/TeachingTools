@@ -1,0 +1,628 @@
+[
+ {
+  "id": "sphinx",
+  "eintrag": {
+   "name": "Sphinx",
+   "native": null,
+   "culture": "Greek and Egyptian",
+   "category": "hybrid guardian",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "In Greek myth, a winged woman-lion that poses a riddle to travelers at Thebes; in Egypt, a lion-bodied guardian figure.",
+   "stands_for": "Riddle, knowledge and guardianship.",
+   "interpretations": [
+    "The Greek and Egyptian sphinxes are different traditions sharing a shape.",
+    "Oedipus' answer, 'man', makes the tale about human life stages."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "sphinx",
+   "class": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 7,
+    "elu": 3,
+    "ali": -1,
+    "ali_range": [
+     -3,
+     2
+    ],
+    "int": 9,
+    "soc": 5
+   },
+   "map": {
+    "region": "desert",
+    "area": "temples"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "The Theban sphinx killed those who failed her riddle.",
+   "wiki": {
+    "summary": "A sphinx has a lion's body and a human head.",
+    "origin_and_history": "In Egypt sphinxes usually had a man's head and guarded temples and tombs. The Greek sphinx had a woman's head and was dangerous.",
+    "stories_and_traits": "At Thebes she asked a riddle and killed those who failed. Oedipus answered it: the answer was a human being.",
+    "today": "The Great Sphinx of Giza is world famous.",
+    "think_about_it": "Make up a riddle whose answer is something you use every day.",
+    "sources": [
+     "https://www.worldhistory.org/Sphinx/"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "basilisk",
+  "eintrag": {
+   "name": "Basilisk",
+   "native": null,
+   "culture": "Greek and medieval European",
+   "category": "serpent",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Serpent king whose gaze or breath kills; later said to hatch from a cock's egg.",
+   "stands_for": "Deadly gaze and corruption.",
+   "interpretations": [
+    "Ancient sources describe a small, deadly snake; the rooster-serpent form is medieval."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "basilisk",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 5,
+    "ali": -3,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "King of serpents with deadly gaze and breath; the weasel was held to be its enemy.",
+   "wiki": {
+    "summary": "The basilisk is a legendary serpent so poisonous that its breath, touch or even glance was said to kill. Its name comes from the Greek for 'little king'.",
+    "origin_and_history": "The Roman writer Pliny the Elder described it in his Natural History in the 1st century AD as a small snake from Cyrene (in today's Libya) with a white crown-like mark. Over the Middle Ages it grew larger and gained new powers and rooster-like features.",
+    "stories_and_traits": "It was said to wither plants and split stones. Its great enemy was the weasel. A later belief held that it hatched from an egg laid by an old rooster, and that a rooster's crow could kill it. The basilisk and the cockatrice were often treated as the same creature.",
+    "today": "It lives on in heraldry, for example as the symbol of the Swiss city of Basel, and in fantasy books and games.",
+    "think_about_it": "Pliny wrote it down in a work about nature. How could a reader at that time check whether it was true? How would you check today?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Basilisk"
+    ]
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "phoenix",
+  "eintrag": {
+   "name": "Phoenix",
+   "native": null,
+   "culture": "Greek and Egyptian roots",
+   "category": "fire bird",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Bird that burns and is reborn from its ashes.",
+   "stands_for": "Renewal.",
+   "interpretations": [
+    "Greek writers tied it to the Egyptian bennu; the ash-rebirth form comes later."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "phoenix",
+   "class": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 4,
+    "elu": 9,
+    "ali": 4,
+    "int": 6,
+    "soc": 1
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Single bird that renews itself, in later versions from its own ashes.",
+   "wiki": {
+    "summary": "The phoenix is a splendid bird that renews itself after a very long life. It has become a worldwide symbol of fresh starts.",
+    "origin_and_history": "Egypt had a sacred heron-like bird, the benu, linked to the sun, which may be one of its roots. Around 450 BC the Greek historian Herodotus described a red and gold bird that came to Heliopolis once every 500 years, and he doubted the story himself.",
+    "stories_and_traits": "In Herodotus there is no fire: the bird carries its dead parent to the temple wrapped in myrrh. Later writers told how a new phoenix rises from the old one, and the version with flames and ashes became the famous one. Early Christians used it as an image of resurrection.",
+    "today": "'Rising like a phoenix from the ashes' means recovering after a disaster. The Chinese fenghuang is sometimes called a phoenix but is a different bird.",
+    "think_about_it": "Why do you think the fiery version became more popular than the older one?",
+    "sources": [
+     "https://www.history.com/articles/phoenix-bird-myth-origins"
+    ]
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "karkadann",
+  "eintrag": {
+   "name": "Karkadann",
+   "native": null,
+   "culture": "Persian and Arabic",
+   "category": "horned beast",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Fierce one-horned beast in Islamic bestiaries, often identified with the rhinoceros.",
+   "stands_for": "Raw strength.",
+   "interpretations": [
+    "Descriptions blend actual rhinoceros accounts with wonder-tale elaboration."
+   ],
+   "sources": [],
+   "research_note": "Check medieval Arabic and Persian bestiaries."
+  },
+  "spiel": {
+   "creature_sim_id": "karkadann",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 9,
+    "elu": 4,
+    "ali": -1,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Fierce one-horned beast in Islamic bestiaries, often identified with the rhinoceros.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nasnas",
+  "eintrag": {
+   "name": "Nasnas",
+   "native": null,
+   "culture": "Arabic",
+   "category": "half-being",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Creature described as half a human, with one eye, one arm and one leg, hopping rapidly.",
+   "stands_for": "Marvels at the edge of the known world.",
+   "interpretations": [
+    "Appears in medieval 'wonders of creation' literature, reflecting curiosity about distant peoples and animals."
+   ],
+   "sources": [],
+   "research_note": "Check medieval Arabic wonders literature."
+  },
+  "spiel": {
+   "creature_sim_id": "nasnas",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 4,
+    "elu": 6,
+    "ali": -2,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Half a person with one arm and one leg, hopping with great agility.",
+   "wiki": {
+    "summary": "The nasnas is half a person: half a head, half a body, one arm and one leg.",
+    "origin_and_history": "It comes from Arabic tradition and was described by Edward Lane, a 19th-century translator of the Thousand and One Nights.",
+    "stories_and_traits": "Despite its shape it hops with great agility. In one tale a magician turns a person into a nasnas with a touch of eye paint.",
+    "today": "It is little known today, though the French writer Flaubert included it in a work.",
+    "think_about_it": "How would you design the daily life of a creature with one leg?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Nasnas"
+    ]
+   },
+   "cat": "humanoid"
+  }
+ },
+ {
+  "id": "pazuzu",
+  "eintrag": {
+   "name": "Pazuzu",
+   "native": null,
+   "culture": "Mesopotamia (Assyria, Babylonia)",
+   "category": "protective demon",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Winged wind demon with a grotesque face, invoked to drive away Lamashtu.",
+   "stands_for": "Fighting evil with evil.",
+   "interpretations": [
+    "Apotropaic figure used in amulets; popular culture knows him from the film The Exorcist."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "pazuzu",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 5,
+    "elu": 5,
+    "ali": 1,
+    "int": 6,
+    "soc": 1,
+    "ali_range": [
+     -1,
+     3
+    ]
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Winged wind demon with a grotesque face, invoked to drive away Lamashtu.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lamassu",
+  "eintrag": {
+   "name": "Lamassu",
+   "native": null,
+   "culture": "Assyria",
+   "category": "guardian",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Winged bull or lion with a human head, set at palace gates.",
+   "stands_for": "Royal protection and order.",
+   "interpretations": [
+    "Guardian figures meant to ward off chaos; several sites have suffered deliberate destruction in recent decades."
+   ],
+   "sources": [],
+   "research_note": "Check recent reports on site damage."
+  },
+  "spiel": {
+   "creature_sim_id": "lamassu",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 3,
+    "ali": 4,
+    "int": 7,
+    "soc": 1
+   },
+   "map": {
+    "region": "desert",
+    "area": "temples"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Winged bull or lion with a human head, set at palace gates.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mu-u-u",
+  "eintrag": {
+   "name": "Mušḫuššu",
+   "native": null,
+   "culture": "Babylon",
+   "category": "dragon",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Scaled, horned serpent-dragon with lion forelegs and eagle talons, associated with Marduk and shown on the Ishtar Gate.",
+   "stands_for": "Divine authority.",
+   "interpretations": [
+    "A symbol of the god's power and the city's protection."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mu-u-u",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 4,
+    "ali": 1,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "desert",
+    "area": "temples"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Scaled, horned serpent-dragon with lion forelegs and eagle talons, associated with Marduk and shown on the Ishtar Gate.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "jinn",
+  "eintrag": {
+   "name": "Jinn",
+   "native": null,
+   "culture": "Arabic and the wider Islamic world, including Pakistan and Afghanistan",
+   "category": "spirit class",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Beings made of smokeless fire in the Qur'an, with free will, who can be believers or not.",
+   "stands_for": "The unseen world alongside ours.",
+   "interpretations": [
+    "Local jinn beliefs blend with older spirit traditions; amulets and healers are used against harm."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jinn",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 5,
+    "elu": 9,
+    "ali": 0,
+    "ali_range": [
+     -4,
+     4
+    ],
+    "int": 7,
+    "soc": 4
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Unseen beings with societies and faiths of their own; may possess or aid humans.",
+   "wiki": {
+    "summary": "Jinn are unseen beings of Arabian and Islamic tradition who, like humans, can be good or bad.",
+    "origin_and_history": "Belief in them is older than Islam. The Quran says they were created from smokeless fire.",
+    "stories_and_traits": "They live in communities, hold different beliefs and can take on shapes. Stories tell of jinn who help, trick or harm people.",
+    "today": "The genie of films is a distant, playful descendant. For many Muslims jinn are part of living faith.",
+    "think_about_it": "If an unseen community lived next to yours, what rules would help both get along?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Jinn"
+    ],
+    "names_and_differences": "These three names mean the same beings. 'Jinn' is the usual English form (one is a jinni). 'Djinn' is a spelling that came largely through French and is common in story collections and fantasy, where wish-granting spirits appear. 'Al-jinn' is Arabic for 'the jinn', the whole people, and is also the title of a chapter of the Quran."
+   },
+   "variants": {
+    "djinn": {
+     "origin": "Arabian and Islamic tradition",
+     "region": "Middle East, North Africa",
+     "habitat": [
+      "desert",
+      "wells",
+      "ruins"
+     ],
+     "background": "French-influenced spelling of jinn; wish-granting comes mainly from story collections.",
+     "stats": {
+      "mag": 7,
+      "phy": 5,
+      "elu": 8,
+      "ali": 0,
+      "ali_range": [
+       -4,
+       4
+      ],
+      "int": 7,
+      "soc": 5
+     }
+    },
+    "al-jinn": {
+     "origin": "Pre-Islamic Arabia; Islamic tradition",
+     "region": "Arabian Peninsula",
+     "habitat": [
+      "desert",
+      "ruins"
+     ],
+     "background": "Arabic for 'the jinn', meaning the jinn as a whole people.",
+     "stats": {
+      "mag": 7,
+      "phy": 5,
+      "elu": 8,
+      "ali": 0,
+      "ali_range": [
+       -4,
+       4
+      ],
+      "int": 7,
+      "soc": 4
+     }
+    }
+   },
+   "cat": "jinn"
+  }
+ },
+ {
+  "id": "ghul-e-biyabani",
+  "eintrag": {
+   "name": "Ghul-e Biyabani",
+   "native": null,
+   "culture": "Persian and Afghan",
+   "category": "desert ghoul",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Wilderness ghoul that misleads travelers and preys on the lost.",
+   "stands_for": "Desert danger.",
+   "interpretations": [
+    "Reflects the risks of travel across steppe and desert."
+   ],
+   "sources": [],
+   "research_note": "Verify Persian and Afghan sources."
+  },
+  "spiel": {
+   "creature_sim_id": "ghul-e-biyabani",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 6,
+    "elu": 6,
+    "ali": -4,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Wilderness ghoul that misleads travelers and preys on the lost.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "olgoi-khorkhoi",
+  "eintrag": {
+   "name": "Olgoi-Khorkhoi",
+   "native": null,
+   "culture": "Mongolia (Gobi)",
+   "category": "cryptid",
+   "region_group": "Central Asia and Mongolia",
+   "region": "central_asia_turkic_mongolia",
+   "description": "'Intestine worm' said to live in the Gobi, spitting acid or shocking prey.",
+   "stands_for": "The Gobi's danger and mystery.",
+   "interpretations": [
+    "No evidence exists; explained as exaggerated reports of desert snakes or lizards."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; names and spellings vary across languages. Check epic traditions and ethnographic studies."
+  },
+  "spiel": {
+   "creature_sim_id": "olgoi-khorkhoi",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 6,
+    "elu": 8,
+    "ali": -4,
+    "int": 1,
+    "soc": 0
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "'Intestine worm' said to live in the Gobi, spitting acid or shocking prey.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "yali-vyala",
+  "eintrag": {
+   "name": "Yali / Vyala",
+   "native": "யாளி / व्याल",
+   "culture": null,
+   "category": "temple guardian",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Composite lion-elephant-horse creature carved on south Indian temples.",
+   "stands_for": "Protection and the taming of fierce energies.",
+   "interpretations": [
+    "Placed on pillars and gateways to ward off evil and to show that wild strength serves sacred space."
+   ],
+   "sources": [],
+   "research_note": "Verify iconography sources."
+  },
+  "spiel": {
+   "creature_sim_id": "yali-vyala",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 8,
+    "elu": 3,
+    "ali": 3,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "desert",
+    "area": "temples"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Composite lion-elephant-horse creature carved on south Indian temples.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "n-ba",
+  "eintrag": {
+   "name": "Nüba",
+   "native": "女魃",
+   "culture": null,
+   "category": "drought spirit",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Bald or hairless drought goddess who helped the Yellow Emperor defeat Chiyou but could not return to heaven; wherever she lived, rain stopped.",
+   "stands_for": "Drought and its social cost.",
+   "interpretations": [
+    "Later rituals sought to expel her during dry spells, so she embodies the outcast who solved a problem and became one.",
+    "Illustrates how helpers of the state can be burdened by their power."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "n-ba",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 2,
+    "elu": 5,
+    "ali": 0,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Bald or hairless drought goddess who helped the Yellow Emperor defeat Chiyou but could not return to heaven; wherever she lived, rain stopped.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

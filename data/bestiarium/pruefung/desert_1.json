@@ -1,0 +1,735 @@
+{
+  "sphinx": {
+    "name": { "de": "Sphinx", "en": "Sphinx" },
+    "hintergrund": {
+      "de": "Löwenkörper, Menschenkopf. In Ägypten ein Wächter der Tempel, in Griechenland ein Rätselwesen vor dem Tor von Theben.",
+      "en": "Lion's body, human head. In Egypt a guardian of temples, in Greece a riddling creature at the gate of Thebes."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Sphinx ist ein Fabelwesen mit dem Körper eines Löwen und dem Kopf eines Menschen. Es gibt sie in zwei sehr verschiedenen Überlieferungen: der ägyptischen und der griechischen.",
+        "origin_and_history": "In Ägypten trägt die Sphinx meist den Kopf eines Mannes, oft eines Pharaos, und hat keine Flügel. Sie war ein freundliches Zeichen der Stärke; Sphinx-Figuren säumten Tempeleingänge und bewachten Königsgräber. Allein in Karnak bei Theben in Ägypten stehen Reihen von Sphingen mit Widderköpfen für den Gott Amun.",
+        "stories_and_traits": "Die griechische Sphinx hat einen Frauenkopf, einen Löwenkörper und Vogelflügel und ist gefährlich. Sie saß vor der Stadt Theben in Griechenland und stellte Reisenden ein Rätsel: Welches Wesen geht morgens auf vier, mittags auf zwei und abends auf drei Beinen? Wer falsch antwortete, war verloren. Ödipus fand die Lösung: der Mensch, der als Baby krabbelt, als Erwachsener geht und im Alter einen Stock nimmt. Danach stürzte sich die Sphinx von ihrem Felsen.",
+        "today": "Die Große Sphinx von Gizeh ist ein Wahrzeichen Ägyptens. Die meisten Ägyptologen meinen, ihr Gesicht zeige den Pharao Chephren; dann wäre sie etwa 4500 Jahre alt. Sphingen schmücken bis heute Gärten, Paläste und Briefmarken.",
+        "think_about_it": "Das Rätsel der Sphinx beschreibt ein ganzes Menschenleben in einem Tag. Wie würdest du dein Leben als Rätsel beschreiben?"
+      },
+      "en": {
+        "summary": "The sphinx is a mythical creature with the body of a lion and the head of a human. It appears in two very different traditions: the Egyptian and the Greek.",
+        "origin_and_history": "In Egypt the sphinx usually has the head of a man, often a pharaoh, and no wings. It was a friendly sign of strength; sphinx statues lined temple entrances and guarded royal tombs. At Karnak near Egyptian Thebes alone there are rows of ram-headed sphinxes for the god Amun.",
+        "stories_and_traits": "The Greek sphinx has a woman's head, a lion's body and a bird's wings, and she is dangerous. She sat outside the city of Thebes in Greece and asked travellers a riddle: Which creature walks on four legs in the morning, two at noon and three in the evening? Whoever answered wrongly was lost. Oedipus found the answer: a human, who crawls as a baby, walks as an adult and takes a stick in old age. Then the sphinx threw herself from her rock.",
+        "today": "The Great Sphinx of Giza is a symbol of Egypt. Most Egyptologists think its face shows the pharaoh Khafre, which would make it about 4,500 years old. Sphinxes still decorate gardens, palaces and stamps today.",
+        "think_about_it": "The sphinx's riddle describes a whole human life as a single day. How would you describe your life as a riddle?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Sphinx"],
+    "korrekturen": "Entwurf bestätigt. Ergänzt: Wortlaut des Rätsels (laut Quelle erst spät vereinheitlicht), Ende der Sphinx, Chephren-Zuschreibung und Datierung der Großen Sphinx (2600–2500 v. Chr.). »Erwürgt und verschlungen« wurde zu »war verloren« abgemildert.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Welche Antwort gab Ödipus auf das Rätsel der Sphinx?", "en": "What answer did Oedipus give to the sphinx's riddle?" },
+        "antworten": { "de": ["Der Mensch", "Die Zeit", "Der Schatten"], "en": ["A human", "Time", "A shadow"] }
+      },
+      {
+        "frage": { "de": "Wessen Gesicht zeigt die Große Sphinx von Gizeh nach Meinung der meisten Ägyptologen?", "en": "Whose face does the Great Sphinx of Giza show, according to most Egyptologists?" },
+        "antworten": { "de": ["Das des Pharaos Chephren", "Das von Kleopatra", "Das von Tutanchamun"], "en": ["The pharaoh Khafre's", "Cleopatra's", "Tutankhamun's"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Karawanenführer erzählt, vor dem Tempel liege jemand mit Löwenpranken, der niemanden ohne richtige Antwort vorbeilasse.",
+      "en": "A caravan leader says that someone with lion's paws lies before the temple and lets no one pass without the right answer."
+    },
+    "gruss": {
+      "de": "Halt, Wanderer. Viele kamen bis hierher. Nur wenige gingen weiter.",
+      "en": "Halt, wanderer. Many have come this far. Few have gone further."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "basilisk": {
+    "name": { "de": "Basilisk", "en": "Basilisk" },
+    "hintergrund": {
+      "de": "Schlangenkönig mit einer Krone aus einem weißen Fleck. Sein Blick soll töten, doch Wiesel und Hahnenschrei fürchtet er.",
+      "en": "Serpent king with a crown-like white spot. His gaze is said to kill, yet he fears weasels and a rooster's crow."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Basilisk ist eine sagenhafte Schlange aus europäischen Tierbüchern und Sagen, deren Blick tödlich sein soll. Sein Name kommt vom griechischen »basiliskos«, »kleiner König«.",
+        "origin_and_history": "Die älteste bekannte Beschreibung stammt vom Römer Plinius dem Älteren (um 79 n. Chr.). Für ihn war der Basilisk eine kleine Schlange aus der Gegend von Kyrene im heutigen Libyen, mit einem weißen Fleck auf dem Kopf, der wie eine Krone aussieht. Im Mittelalter dichtete man ihm immer mehr Kräfte an, etwa einen giftigen Atem und eine tödliche Stimme.",
+        "stories_and_traits": "Schon Plinius schrieb, der Geruch des Wiesels sei für den Basilisken tödlich. Später hieß es, er schlüpfe aus einem Ei, das ein alter Hahn gelegt habe, und das Krähen eines Hahns könne ihn töten; Reisende sollen deshalb Hähne mitgenommen haben. Albertus Magnus hielt die Hahnenei-Geschichte schon im Mittelalter für Unsinn. In einer Sage aus Warschau besiegt ein junger Mann den Basilisken mit einem Spiegel.",
+        "today": "Der Basilisk ist das Wappentier der Stadt Basel und hält dort das Stadtwappen. In Fantasy-Büchern und Spielen taucht er bis heute als gefährliches Ungeheuer auf.",
+        "think_about_it": "Aus einer kleinen Schlange wurde über Jahrhunderte ein Riesenungeheuer. Wie verändert sich eine Geschichte, wenn sie immer wieder weitererzählt wird?"
+      },
+      "en": {
+        "summary": "The basilisk is a legendary serpent from European bestiaries and folklore whose gaze was said to kill. Its name comes from the Greek 'basiliskos', meaning 'little king'.",
+        "origin_and_history": "The oldest known description comes from the Roman writer Pliny the Elder (around AD 79). For him the basilisk was a small snake from the area of Cyrene in today's Libya, with a white spot on its head that looked like a crown. In the Middle Ages people gave it more and more powers, such as poisonous breath and a deadly voice.",
+        "stories_and_traits": "Pliny already wrote that the smell of a weasel was deadly to the basilisk. Later it was said to hatch from an egg laid by an old rooster, and that a rooster's crow could kill it; travellers are said to have taken roosters with them for that reason. Albertus Magnus called the rooster-egg story nonsense back in the Middle Ages. In a legend from Warsaw a young man defeats the basilisk with a mirror.",
+        "today": "The basilisk is the heraldic animal of the city of Basel, where it holds the city's coat of arms. It still appears as a dangerous monster in fantasy books and games.",
+        "think_about_it": "Over the centuries a small snake turned into a giant monster. How does a story change when it is retold again and again?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Basilisk"],
+    "korrekturen": "Entwurf bestätigt (Plinius, Kyrene, weißer Fleck, Wiesel, Hahnenei, Basel). Ergänzt: Albertus Magnus lehnte die Hahnenei-Sage ab; Warschauer Spiegel-Sage. Der Hahnenschrei als Gegenmittel stammt laut Quelle aus späteren Sagen (u. a. Kantabrien).",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Welches Tier galt schon bei Plinius als Feind des Basilisken?", "en": "Which animal was already named by Pliny as the basilisk's enemy?" },
+        "antworten": { "de": ["Das Wiesel", "Der Adler", "Die Katze"], "en": ["The weasel", "The eagle", "The cat"] }
+      },
+      {
+        "frage": { "de": "Was bedeutet der Name »Basilisk«?", "en": "What does the name 'basilisk' mean?" },
+        "antworten": { "de": ["Kleiner König", "Feuerauge", "Steinschlange"], "en": ["Little king", "Fire eye", "Stone snake"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Hirte rät, nie ohne Hahn durch die Felsen zu gehen, und sich vor allem nicht umzudrehen, wenn es zischt.",
+      "en": "A shepherd advises never to cross the rocks without a rooster, and above all not to turn around if something hisses."
+    },
+    "gruss": {
+      "de": "Sssieh mich an … Sieh mir nur einmal in die Augen …",
+      "en": "Lll-look at me ... Just look me in the eyes once ..."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "phoenix": {
+    "name": { "de": "Phönix", "en": "Phoenix" },
+    "hintergrund": {
+      "de": "Ein einziger Vogel, der sich nach langem Leben erneuert, in späteren Sagen aus der eigenen Asche. Zeichen für jeden Neuanfang.",
+      "en": "A single bird that renews itself after a long life, in later legends from its own ashes. A sign of every new beginning."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Phönix ist ein sagenhafter Vogel, der nach einem sehr langen Leben stirbt und neu geboren wird. Er ist eng mit der Sonne verbunden und heute weltweit ein Zeichen für Neuanfang.",
+        "origin_and_history": "Die ausführlichste frühe Beschreibung stammt vom griechischen Geschichtsschreiber Herodot im 5. Jahrhundert v. Chr. Die Priester von Heliopolis in Ägypten erzählten ihm, der Vogel komme nur alle 500 Jahre. Im 19. Jahrhundert entdeckte man, dass in Heliopolis der Bennu-Vogel verehrt wurde; ob er das Vorbild war, ist aber umstritten.",
+        "stories_and_traits": "Bei Herodot gibt es kein Feuer: Der junge Phönix formt eine Kugel aus Myrrhe, legt seinen toten Vater hinein und trägt ihn zum Sonnentempel. Plinius beschreibt ihn so groß wie einen Adler, mit goldenem Hals, purpurnem Gefieder und blauem Schwanz. Erst spätere Sagen erzählen, dass der Phönix in Flammen stirbt und aus der Asche neu ersteht. Christen sahen in ihm ein Bild für die Auferstehung.",
+        "today": "»Wie ein Phönix aus der Asche« sagt man, wenn sich jemand nach einem Unglück erholt. Viele Städte, Vereine und Länder haben den Phönix als Zeichen gewählt, und er fliegt durch unzählige Bücher und Filme.",
+        "think_about_it": "Der Phönix steht für einen Neuanfang nach dem Ende. Kennst du ein Beispiel, wo aus etwas Schwierigem etwas Neues entstanden ist?"
+      },
+      "en": {
+        "summary": "The phoenix is a legendary bird that dies after a very long life and is born again. It is closely linked to the sun and is today a worldwide symbol of new beginnings.",
+        "origin_and_history": "The most detailed early description comes from the Greek historian Herodotus in the 5th century BC. The priests of Heliopolis in Egypt told him the bird came only once every 500 years. In the 19th century scholars discovered that the bennu bird was honoured at Heliopolis, but whether it was the model is still debated.",
+        "stories_and_traits": "In Herodotus there is no fire: the young phoenix shapes a ball of myrrh, places its dead father inside and carries him to the temple of the sun. Pliny describes it as the size of an eagle, with a golden neck, purple feathers and a blue tail. Only later legends tell that the phoenix dies in flames and rises again from the ashes. Christians saw it as an image of the resurrection.",
+        "today": "'Rising like a phoenix from the ashes' is said of someone who recovers after a disaster. Many cities, clubs and countries have chosen the phoenix as their symbol, and it flies through countless books and films.",
+        "think_about_it": "The phoenix stands for a new beginning after an end. Do you know an example where something new grew out of something difficult?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Phoenix_(mythology)"],
+    "korrekturen": "Entwurf bestätigt. Bei Herodot eine »Kugel« aus Myrrhe, kein »Ei«. Die Verbindung zum Bennu ist laut Quelle unsicher, weil die ägyptischen Quellen schwierig sind. Christliche Deutung (Exeter Book) ergänzt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Wie oft kam der Phönix laut Herodot nach Ägypten?", "en": "How often did the phoenix come to Egypt, according to Herodotus?" },
+        "antworten": { "de": ["Alle 500 Jahre", "Jedes Jahr", "Alle 50 Jahre"], "en": ["Every 500 years", "Every year", "Every 50 years"] }
+      },
+      {
+        "frage": { "de": "Woraus formt der Phönix bei Herodot die Kugel für seinen toten Vater?", "en": "In Herodotus, what does the phoenix shape the ball for its dead father from?" },
+        "antworten": { "de": ["Aus Myrrhe", "Aus Gold", "Aus Lehm"], "en": ["Myrrh", "Gold", "Clay"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Gewürzhändlerin erzählt, über den Tempeldächern habe sie einen Vogel gesehen, der in der Sonne brannte, ohne zu verbrennen.",
+      "en": "A spice trader says she saw a bird above the temple roofs that blazed in the sun without burning up."
+    },
+    "gruss": {
+      "de": "Fünfhundert Jahre bin ich geflogen. Wer stellt sich mir in den Weg?",
+      "en": "Five hundred years I have flown. Who stands in my way?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "karkadann": {
+    "name": { "de": "Karkadann", "en": "Karkadann" },
+    "hintergrund": {
+      "de": "Wildes Tier mit einem Horn aus persischen und arabischen Büchern. Hinter der Sage steckt das echte Panzernashorn Indiens.",
+      "en": "Fierce one-horned beast from Persian and Arabic books. Behind the legend stands India's real rhinoceros."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Karkadann ist ein sagenhaftes, wildes Tier mit einem Horn aus der persischen Überlieferung. Er soll in den Graslandschaften Indiens und Irans leben. Auf Persisch und Arabisch bedeutet das Wort auch einfach »Nashorn«.",
+        "origin_and_history": "Vorbild war das Indische Panzernashorn. Die erste Beschreibung stammt vom Gelehrten al-Biruni (973–1048): ein büffelähnliches Tier mit schwarzer, schuppiger Haut, drei gelben Hufen an jedem Fuß und einem gebogenen Horn auf der Nase. Spätere Schreiber machten das Horn lang und gerade und setzten es auf die Stirn, so wurde der Karkadann dem Einhorn immer ähnlicher.",
+        "stories_and_traits": "Der Gelehrte al-Qazwini (gestorben 1283) schrieb, das Horn helfe gegen Gift und gegen Krankheiten. Der Reisende Ibn Battuta nannte im 14. Jahrhundert ein Nashorn, das er in Indien sah, einen Karkadann und beschrieb es als sehr wild. Auch in Sindbads zweiter Reise aus »Tausendundeine Nacht« kommt so ein Tier vor.",
+        "today": "Im Irak nennt man rötliche Gebetsperlen »Tränen des Karkadann«. Ein Dichter, Tawfiq Sayigh, schrieb ein langes Gedicht über ihn. Echte Nashörner sind heute bedroht, auch weil man ihren Hörnern noch immer Wunderkräfte nachsagt.",
+        "think_about_it": "Aus einem echten Tier wurde ein Fabelwesen. Welche echten Tiere würden in einer Sage zu Ungeheuern werden, wenn man sie nur aus Erzählungen kennt?"
+      },
+      "en": {
+        "summary": "The karkadann is a legendary, fierce one-horned beast of Persian tradition. It was said to live on the grasslands of India and Iran. In Persian and Arabic the word also simply means 'rhinoceros'.",
+        "origin_and_history": "Its model was the Indian rhinoceros. The first description comes from the scholar al-Biruni (973–1048): a buffalo-like animal with black, scaly skin, three yellow hooves on each foot and a curved horn on its nose. Later writers made the horn long and straight and put it on the forehead, so the karkadann came to look more and more like a unicorn.",
+        "stories_and_traits": "The scholar al-Qazwini (died 1283) wrote that the horn helped against poison and illnesses. In the 14th century the traveller Ibn Battuta called a rhinoceros he saw in India a karkadann and described it as very fierce. A beast like it also appears in Sinbad's second voyage in the 'Thousand and One Nights'.",
+        "today": "In Iraq, reddish prayer beads are called 'tears of the karkadann'. A poet, Tawfiq Sayigh, wrote a long poem about it. Real rhinos are endangered today, partly because people still believe their horns have magic powers.",
+        "think_about_it": "A real animal became a mythical beast. Which real animals would turn into monsters in a legend if people only knew them from stories?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Karkadann"],
+    "korrekturen": "Entwurf bestätigt. Präzisiert: Der Name steht laut Quelle in mittelalterlichen europäischen Bestiarien; die Beschreibungen stammen von persischen und arabischen Gelehrten (al-Biruni, al-Qazwini, Ibn Battuta). Der Satz über heutige Nashornbedrohung ist allgemeines Wissen, nicht aus der Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Welches echte Tier war das Vorbild für den Karkadann?", "en": "Which real animal was the model for the karkadann?" },
+        "antworten": { "de": ["Das Indische Panzernashorn", "Der Elefant", "Die Oryxantilope"], "en": ["The Indian rhinoceros", "The elephant", "The oryx antelope"] }
+      },
+      {
+        "frage": { "de": "Wer schrieb die erste bekannte Beschreibung des Karkadann?", "en": "Who wrote the first known description of the karkadann?" },
+        "antworten": { "de": ["Der Gelehrte al-Biruni", "Der Seefahrer Sindbad", "Der Römer Plinius"], "en": ["The scholar al-Biruni", "The sailor Sinbad", "The Roman Pliny"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Bauer zeigt auf zertrampeltes Gras: Hier ist etwas Schweres mit einem Horn durchgelaufen, größer als jeder Büffel.",
+      "en": "A farmer points at trampled grass: something heavy with one horn came through here, bigger than any buffalo."
+    },
+    "gruss": {
+      "de": "Schnauf! Wer stört meine Weide? Antworte mir richtig, dann darfst du bleiben.",
+      "en": "Snort! Who disturbs my pasture? Answer me rightly and you may stay."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich trage mein Horn auf der Nase, meine Haut ist dick wie ein Panzer, und ich lebe in Indien und Afrika. Welches echte Tier bin ich?",
+        "en": "I wear my horn on my nose, my skin is thick as armour, and I live in India and Africa. Which real animal am I?"
+      },
+      "antworten": { "de": ["Das Nashorn", "Das Krokodil", "Das Gürteltier"], "en": ["The rhinoceros", "The crocodile", "The armadillo"] },
+      "geloest": {
+        "de": "Schnauf! Richtig. In mir steckt ein Nashorn, auch wenn die Bücher mehr daraus gemacht haben.",
+        "en": "Snort! Right. There is a rhino in me, even if the books made more of it."
+      },
+      "falsch": {
+        "de": "Falsch! Schau dir mein Horn noch einmal genau an.",
+        "en": "Wrong! Take another close look at my horn."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "nasnas": {
+    "name": { "de": "Nasnas", "en": "Nasnas" },
+    "hintergrund": {
+      "de": "Ein halber Mensch: halber Kopf, ein Arm, ein Bein. Trotzdem hüpft der Nasnas erstaunlich schnell davon.",
+      "en": "Half a person: half a head, one arm, one leg. Even so, the nasnas hops away astonishingly fast."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Nasnas (arabisch, Mehrzahl Nisanis) ist ein Wesen aus der arabischen Überlieferung, das aussieht wie ein halbierter Mensch. Er gehört zu den Einbeinern, die man sich in fernen Ländern vorstellte.",
+        "origin_and_history": "Am bekanntesten ist die Beschreibung von Edward William Lane, der im 19. Jahrhundert »Tausendundeine Nacht« ins Englische übersetzte: halber Kopf, halber Körper, ein Arm und ein Bein. Bilder des Nasnas finden sich auch in mittelalterlichen Büchern über die »Wunder der Schöpfung«. Manche schiitischen Schriften erzählen, Nisanis hätten zusammen mit Dschinn vor den Menschen auf der Erde gelebt.",
+        "stories_and_traits": "Obwohl er nur ein Bein hat, hüpft der Nasnas sehr flink. In der »Geschichte vom Weisen und vom Gelehrten« streicht ein Zauberer einem Mann Kajal, eine dunkle Augenschminke, auf ein Auge, und der Mann wird zum Nasnas. In Somalia erzählt man von einem ähnlichen Wesen, dem Xunguruuf.",
+        "today": "Der Nasnas ist heute wenig bekannt. Der französische Dichter Gustave Flaubert ließ ihn in seinem Werk »Die Versuchung des heiligen Antonius« auftreten, und Jorge Luis Borges nahm ihn in sein »Buch der imaginären Wesen« auf.",
+        "think_about_it": "Früher stellte man sich ferne Länder voller seltsamer Menschen vor. Warum erfinden Menschen solche Wesen für Orte, die sie nicht kennen?"
+      },
+      "en": {
+        "summary": "The nasnas (Arabic, plural nisanis) is a being from Arabic tradition that looks like a human cut in half. It belongs to the one-legged creatures people imagined in faraway lands.",
+        "origin_and_history": "The best-known description is by Edward William Lane, who translated the 'Thousand and One Nights' into English in the 19th century: half a head, half a body, one arm and one leg. Pictures of the nasnas also appear in medieval books about the 'Wonders of Creation'. Some Shia writings say that nisanis lived on earth together with jinn before humans.",
+        "stories_and_traits": "Although it has only one leg, the nasnas hops very nimbly. In 'The Story of the Sage and the Scholar' a magician puts kohl, a dark eye make-up, on one of a man's eyes, and the man becomes a nasnas. In Somalia people tell of a similar being, the xunguruuf.",
+        "today": "The nasnas is little known today. The French writer Gustave Flaubert put it in his work 'The Temptation of Saint Anthony', and Jorge Luis Borges included it in his 'Book of Imaginary Beings'.",
+        "think_about_it": "Long ago people imagined faraway lands full of strange people. Why do people invent such beings for places they do not know?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Nasnas"],
+    "korrekturen": "Entwurf bestätigt (Lane, Kajal-Geschichte, Flaubert). Ergänzt: schiitische Überlieferung zu Koran 2:30, somalischer Xunguruuf, Borges. Die Quelle ist dünn (Wikipedia-Seite mit Hinweis auf fehlende Belege); ein Wohnort (Jemen o. ä.) wird dort nicht genannt und wurde weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Wodurch wird in einer Geschichte ein Mann zum Nasnas?", "en": "In one story, what turns a man into a nasnas?" },
+        "antworten": { "de": ["Durch Kajal auf einem Auge", "Durch einen Schlangenbiss", "Durch ein Bad im Fluss"], "en": ["Kohl put on one eye", "A snake bite", "A bath in a river"] }
+      },
+      {
+        "frage": { "de": "Wer machte die Beschreibung des Nasnas im 19. Jahrhundert bekannt?", "en": "Who made the description of the nasnas well known in the 19th century?" },
+        "antworten": { "de": ["Der Übersetzer Edward William Lane", "Der Forscher Alexander von Humboldt", "Der Dichter Goethe"], "en": ["The translator Edward William Lane", "The explorer Alexander von Humboldt", "The poet Goethe"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Junge schwört, er habe im Sand nur Spuren eines einzigen Fußes gesehen, in großen Sprüngen.",
+      "en": "A boy swears he saw tracks of only one foot in the sand, in great leaps."
+    },
+    "gruss": {
+      "de": "Hopp! Hopp! Fang mich doch, wenn du kannst!",
+      "en": "Hop! Hop! Catch me if you can!"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "pazuzu": {
+    "name": { "de": "Pazuzu", "en": "Pazuzu" },
+    "hintergrund": {
+      "de": "Windgeist aus Mesopotamien mit Hundefratze, vier Flügeln und Skorpionschwanz. Gefürchtet, doch als Beschützer von Babys getragen.",
+      "en": "Wind spirit from Mesopotamia with a dog-like face, four wings and a scorpion tail. Feared, yet worn to protect babies."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Pazuzu ist ein dämonisches Wesen der Babylonier und Assyrer aus dem 1. Jahrtausend v. Chr. Er galt meist als böse, konnte aber auch vor Krankheiten schützen, die der Wind brachte.",
+        "origin_and_history": "Pazuzu wurde im alten Mesopotamien, dem heutigen Irak, verehrt und gefürchtet. Als sein Vater wird Hanbi genannt. Viele Pazuzu-Köpfe wurden in großer Zahl aus Ton hergestellt, es gibt aber auch Figuren aus Bronze; eine bekannte, etwa 15 Zentimeter hohe Bronzefigur steht im Louvre in Paris.",
+        "stories_and_traits": "Er hat ein hundeartiges Gesicht mit vorstehenden Augen, Hörner, zwei Flügelpaare, Vogelkrallen und einen Skorpionschwanz. Man glaubte, er könne die Dämonin Lamaštu in die Unterwelt zurückjagen, die Müttern und Neugeborenen schaden sollte. Deshalb trugen schwangere Frauen Amulette mit seinem Kopf, und man hängte sie zum Schutz der Babys auf.",
+        "today": "Bekannt wurde Pazuzu durch den Horrorroman und -film »Der Exorzist« aus den 1970er-Jahren, wo er ganz anders, als reiner Bösewicht, dargestellt wird. In Museen kann man echte Pazuzu-Amulette sehen.",
+        "think_about_it": "Ein gefürchtetes Wesen wurde als Schutz getragen. Warum könnte man ausgerechnet etwas Unheimliches gegen anderes Unheimliches einsetzen?"
+      },
+      "en": {
+        "summary": "Pazuzu is a demonic being of the Babylonians and Assyrians from the 1st millennium BC. He was usually seen as evil, but he could also protect against illnesses carried by the wind.",
+        "origin_and_history": "Pazuzu was both honoured and feared in ancient Mesopotamia, today's Iraq. His father is named as Hanbi. Many Pazuzu heads were mass-produced from clay, but there are also bronze figures; a well-known bronze about 15 centimetres tall is in the Louvre in Paris.",
+        "stories_and_traits": "He has a dog-like face with bulging eyes, horns, two pairs of wings, bird's talons and a scorpion's tail. People believed he could chase the demoness Lamashtu, who was thought to harm mothers and newborns, back to the underworld. So pregnant women wore amulets with his head, and they were hung up to protect babies.",
+        "today": "Pazuzu became famous through the horror novel and film 'The Exorcist' from the 1970s, where he is shown very differently, as a pure villain. Real Pazuzu amulets can be seen in museums.",
+        "think_about_it": "A feared being was worn as protection. Why might people use something frightening against something else that is frightening?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Pazuzu"],
+    "korrekturen": "Entwurf bestätigt. Präzisiert: hundeartiges Gesicht (nicht Löwe), Vogelkrallen, Skorpionschwanz, zwei Flügelpaare. »Südwestwind« und »Der Exorzist« stehen nur im nicht wörtlich gelesenen Teil der Seite; der Südwestwind wurde weggelassen, »Der Exorzist« ist allgemein bekannt. Anatomische Einzelheiten der Figuren weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": { "de": "Vor welcher Dämonin sollte Pazuzu Mütter und Babys schützen?", "en": "Which demoness was Pazuzu supposed to protect mothers and babies from?" },
+        "antworten": { "de": ["Lamaštu", "Tiamat", "Medusa"], "en": ["Lamashtu", "Tiamat", "Medusa"] }
+      },
+      {
+        "frage": { "de": "Wie viele Flügelpaare hat Pazuzu?", "en": "How many pairs of wings does Pazuzu have?" },
+        "antworten": { "de": ["Zwei", "Eins", "Drei"], "en": ["Two", "One", "Three"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Mutter hat ein kleines Tonköpfchen mit Hundegesicht über die Wiege gehängt und sagt, es halte schlimme Winde fern.",
+      "en": "A mother has hung a little clay head with a dog's face over the cradle and says it keeps bad winds away."
+    },
+    "gruss": {
+      "de": "Hörst du den Wind heulen? Das bin ich. Ob er dir schadet oder dich schützt, das entscheidet sich jetzt.",
+      "en": "Do you hear the wind howling? That is me. Whether it harms you or protects you will be decided now."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe keine Flügel und fliege doch, keinen Mund und heule doch. Man sieht mich nie, aber die Palmen verneigen sich vor mir. Wer bin ich?",
+        "en": "I have no wings, yet I fly; no mouth, yet I howl. No one ever sees me, but the palm trees bow before me. Who am I?"
+      },
+      "antworten": { "de": ["Der Wind", "Ein Vogel", "Der Mond"], "en": ["The wind", "A bird", "The moon"] },
+      "geloest": {
+        "de": "Der Wind, ganz recht. Und ich bin sein Herr. Diesmal weht er dir freundlich.",
+        "en": "The wind, quite right. And I am its master. This time it will blow kindly for you."
+      },
+      "falsch": {
+        "de": "Nein! Spürst du nicht, wie es an deinen Haaren zerrt?",
+        "en": "No! Can't you feel it tugging at your hair?"
+      }
+    },
+    "hilfe": {
+      "gegenstand": "kraeuter",
+      "bitte": {
+        "de": "Im Haus dort liegt ein Säugling mit Fieber. Bring Heilkräuter, dann jage ich den bösen Wind von seiner Wiege fort.",
+        "en": "In that house a baby lies with a fever. Bring healing herbs, and I will chase the evil wind away from its cradle."
+      },
+      "dank": {
+        "de": "Gut. Der Wind dreht sich. Das Kind wird schlafen.",
+        "en": "Good. The wind is turning. The child will sleep."
+      }
+    },
+    "gespraech": null
+  },
+  "lamassu": {
+    "name": { "de": "Lamassu", "en": "Lamassu" },
+    "hintergrund": {
+      "de": "Geflügelter Stier mit Menschenkopf, der paarweise die Tore assyrischer Paläste bewachte. Seine Klugheit hält das Chaos fern.",
+      "en": "Winged bull with a human head that guarded the gates of Assyrian palaces in pairs. Its wisdom keeps chaos away."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Lamassu ist ein Schutzgeist aus dem alten Mesopotamien. Seit der Zeit der Assyrer wird er als Mischwesen mit Menschenkopf, Stier- oder Löwenkörper und Vogelflügeln dargestellt.",
+        "origin_and_history": "Bei den Sumerern war Lamma eine Schutzgöttin. Die Assyrer stellten riesige Lamassu-Figuren aus Stein paarweise an die Eingänge ihrer Paläste und Städte, etwa in Dur-Šarrukin (Chorsabad) unter König Sargon II. Das männliche Gegenstück heißt auch Schedu.",
+        "stories_and_traits": "Eine Deutung sagt: Der Menschenkopf steht für Klugheit, der Stierkörper für Stärke und die Flügel für Freiheit. Ältere Lamassu haben fünf Beine; von vorn sieht man zwei, von der Seite vier, so wirkt die Figur aus jeder Richtung vollständig. Die Wächter sollten Unheil und Chaos vom Tor fernhalten.",
+        "today": "Lamassu stehen heute im British Museum, im Louvre, im Metropolitan Museum und im Nationalmuseum des Irak. In den 2010er-Jahren zerstörte die Terrormiliz IS im Norden des Irak mehrere Figuren. Der Künstler Michael Rakowitz baute einen zerstörten Lamassu nach; er stand von 2018 bis 2020 auf dem Trafalgar Square in London. Für viele Assyrer ist der Lamassu bis heute ein Zeichen ihrer Herkunft.",
+        "think_about_it": "Kulturgüter wie die Lamassu wurden zerstört und werden nachgebaut. Warum ist es Menschen wichtig, solche alten Kunstwerke zu bewahren?"
+      },
+      "en": {
+        "summary": "The lamassu is a protective spirit from ancient Mesopotamia. Since Assyrian times it has been shown as a hybrid with a human head, the body of a bull or lion and the wings of a bird.",
+        "origin_and_history": "For the Sumerians, Lamma was a protective goddess. The Assyrians placed huge stone lamassu figures in pairs at the entrances of their palaces and cities, for example at Dur-Sharrukin (Khorsabad) under King Sargon II. The male counterpart is also called shedu.",
+        "stories_and_traits": "One interpretation says the human head stands for intelligence, the bull's body for strength and the wings for freedom. Earlier lamassu have five legs; from the front you see two, from the side four, so the figure looks complete from every direction. The guardians were meant to keep harm and chaos away from the gate.",
+        "today": "Lamassu stand today in the British Museum, the Louvre, the Metropolitan Museum and the National Museum of Iraq. In the 2010s the terrorist group IS destroyed several figures in northern Iraq. The artist Michael Rakowitz rebuilt a destroyed lamassu; it stood on Trafalgar Square in London from 2018 to 2020. For many Assyrians the lamassu is still a symbol of their heritage.",
+        "think_about_it": "Cultural treasures like the lamassu were destroyed and are being rebuilt. Why is it important to people to preserve such ancient works of art?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Lamassu"],
+    "korrekturen": "Entwurf bestätigt. Präzisiert: Zerstörung durch den IS »in den 2010er-Jahren im Nordirak« (Nimrud wird nicht als Ort genannt). Ergänzt: Göttin Lamma, Schedu, Dur-Šarrukin, Deutung von Kopf/Körper/Flügeln, Rakowitz-Nachbildung. Die Erklärung der fünf Beine (zwei von vorn, vier von der Seite) ist allgemein bekannt; die Quelle sagt nur, dass sie schräg gesehen alle sichtbar sind.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Wofür steht nach einer Deutung der Menschenkopf des Lamassu?", "en": "According to one interpretation, what does the lamassu's human head stand for?" },
+        "antworten": { "de": ["Für Klugheit", "Für Stärke", "Für Freiheit"], "en": ["Intelligence", "Strength", "Freedom"] }
+      },
+      {
+        "frage": { "de": "Wo stand von 2018 bis 2020 die Nachbildung eines zerstörten Lamassu?", "en": "Where did a replica of a destroyed lamassu stand from 2018 to 2020?" },
+        "antworten": { "de": ["Auf dem Trafalgar Square in London", "Vor dem Brandenburger Tor", "Auf dem Times Square in New York"], "en": ["On Trafalgar Square in London", "In front of the Brandenburg Gate", "On Times Square in New York"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Steinmetz erzählt, am alten Palasttor stehe ein steinerner Stier, der manchmal leise seufze.",
+      "en": "A stonemason says a stone bull stands at the old palace gate and sometimes sighs softly."
+    },
+    "gruss": {
+      "de": "Seit dreitausend Jahren halte ich Wache. Doch heute brauche ich selbst einmal Hilfe.",
+      "en": "For three thousand years I have kept watch. But today I need help myself."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "schluessel",
+      "bitte": {
+        "de": "Der Schlüssel zum Palasttor ist in den Sand gefallen. Ohne ihn kann ich das Tor nicht schützen. Bringst du mir einen?",
+        "en": "The key to the palace gate has fallen into the sand. Without it I cannot protect the gate. Will you bring me one?"
+      },
+      "dank": {
+        "de": "Das Tor ist wieder verschlossen. Möge das Chaos draußen bleiben, auch für dich.",
+        "en": "The gate is locked again. May chaos stay outside, for you as well."
+      }
+    },
+    "gespraech": null
+  },
+  "mu-u-u": {
+    "name": { "de": "Mušḫuššu", "en": "Mušḫuššu" },
+    "hintergrund": {
+      "de": "Schuppiger Schlangendrache mit Hörnern, Löwenbeinen und Adlerkrallen. Er leuchtet blau auf dem Ischtar-Tor von Babylon.",
+      "en": "Scaly serpent-dragon with horns, lion's forelegs and eagle's talons. He gleams blue on the Ishtar Gate of Babylon."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Mušḫuššu (gesprochen etwa »Muschchuschu«) ist ein Mischwesen aus dem alten Mesopotamien. Der Name kommt aus dem Sumerischen und bedeutet »rötliche Schlange« oder »grimmige Schlange«.",
+        "origin_and_history": "Er ist schon sehr alt: Auf einem Opfergefäß des Fürsten Gudea (um 2100 v. Chr., heute im Louvre) ist er zu sehen. Ursprünglich gehörte er zum Gott Tišpak der Stadt Ešnunna. In Babylon wurde er das heilige Tier des Stadtgottes Marduk und wird oft zu dessen Füßen gezeigt. Früher las man den Namen falsch als »Sirrusch«.",
+        "stories_and_traits": "Der Mušḫuššu hat einen schuppigen Körper, einen langen Hals und Schwanz, zwei Hörner, einen Kamm und eine gespaltene Schlangenzunge. Seine Vorderbeine sind die eines Löwen, seine Hinterbeine die Krallen eines Adlers. Berühmt ist er vom Ischtar-Tor in Babylon aus dem 6. Jahrhundert v. Chr., wo er auf blau glasierten Ziegeln neben Stieren schreitet.",
+        "today": "Ein Relief mit dem Mušḫuššu ist im Pergamonmuseum in Berlin zu sehen. Er gilt als Zeichen der Macht Marduks und des Schutzes der Stadt Babylon.",
+        "think_about_it": "Der Mušḫuššu ist aus Teilen verschiedener Tiere zusammengesetzt. Welche Tiere würdest du kombinieren, um einen Wächter für deine Stadt zu erfinden, und warum?"
+      },
+      "en": {
+        "summary": "The mušḫuššu (pronounced roughly 'mush-hoo-shoo') is a hybrid creature from ancient Mesopotamia. The name comes from Sumerian and means 'reddish snake' or 'fierce snake'.",
+        "origin_and_history": "It is very old: it can be seen on a libation vase of the ruler Gudea (around 2100 BC, now in the Louvre). Originally it belonged to the god Tishpak of the city of Eshnunna. In Babylon it became the sacred animal of the city god Marduk and is often shown at his feet. People used to misread its name as 'sirrush'.",
+        "stories_and_traits": "The mušḫuššu has a scaly body, a long neck and tail, two horns, a crest and a forked snake's tongue. Its front legs are those of a lion and its hind legs the talons of an eagle. It is famous from the Ishtar Gate of Babylon from the 6th century BC, where it strides on blue glazed bricks beside bulls.",
+        "today": "A relief with the mušḫuššu can be seen in the Pergamon Museum in Berlin. It is a symbol of Marduk's power and of the protection of the city of Babylon.",
+        "think_about_it": "The mušḫuššu is made from parts of different animals. Which animals would you combine to invent a guardian for your town, and why?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Mu%C5%A1%E1%B8%ABu%C5%A1%C5%A1u"],
+    "korrekturen": "Entwurf bestätigt. Präzisiert: Namensbedeutung »rötliche/grimmige Schlange« (nicht »wütende«); ursprünglich Tier des Gottes Tišpak. Nebukadnezar II. wird in der Quelle nicht genannt und wurde weggelassen; die Quelle nennt ein Relief im Pergamonmuseum, nicht das ganze Tor. Die Stiere auf dem Tor sind allgemein bekannt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Auf welchem berühmten Bauwerk ist der Mušḫuššu zu sehen?", "en": "On which famous structure can the mušḫuššu be seen?" },
+        "antworten": { "de": ["Auf dem Ischtar-Tor von Babylon", "Auf der Großen Pyramide", "Auf der Chinesischen Mauer"], "en": ["The Ishtar Gate of Babylon", "The Great Pyramid", "The Great Wall of China"] }
+      },
+      {
+        "frage": { "de": "Welchem Gott gehörte der Mušḫuššu in Babylon?", "en": "Which god did the mušḫuššu belong to in Babylon?" },
+        "antworten": { "de": ["Marduk", "Anubis", "Zeus"], "en": ["Marduk", "Anubis", "Zeus"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Ziegelbrenner sagt, auf dem blauen Tor sei heute Nacht ein Drache weniger gewesen als sonst.",
+      "en": "A brick maker says that last night there was one dragon fewer on the blue gate than usual."
+    },
+    "gruss": {
+      "de": "Zssss … Kein Fremder betritt Marduks Stadt, ohne meine Frage zu beantworten.",
+      "en": "Zssss ... No stranger enters Marduk's city without answering my question."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe einen Bart, aber kein Kinn. Ich drehe mich in einem Schloss, aber wohne nicht darin. Ohne mich bleibt jedes Tor zu. Was bin ich?",
+        "en": "I have teeth, but I never bite. I turn in a lock, but I do not live there. Without me every gate stays shut. What am I?"
+      },
+      "antworten": { "de": ["Ein Schlüssel", "Ein Kamm", "Ein Ziegenbock"], "en": ["A key", "A comb", "A saw"] },
+      "geloest": {
+        "de": "Ein Schlüssel. Zssss … Dann öffnet sich das Tor für dich.",
+        "en": "A key. Zssss ... Then the gate opens for you."
+      },
+      "falsch": {
+        "de": "Falsch. Das Tor bleibt verschlossen, Fremder.",
+        "en": "Wrong. The gate stays closed, stranger."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "jinn": {
+    "name": { "de": "Dschinn", "en": "Jinn" },
+    "hintergrund": {
+      "de": "Unsichtbare Wesen aus arabischer Überlieferung und Islam. Sie leben in eigenen Gemeinschaften und können gut oder böse sein.",
+      "en": "Invisible beings of Arabic tradition and Islam. They live in communities of their own and can be good or bad."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Dschinn (arabisch »Dschinn«, englisch auch »Djinn« oder »Genie«) sind übernatürliche Wesen im Islam, in der vorislamischen Religion Arabiens und in arabischen Volkserzählungen. Das Wort kommt von einer Wurzel, die »verbergen« bedeutet: Dschinn sind vor den Sinnen der Menschen verborgen.",
+        "origin_and_history": "Der Glaube an Dschinn ist älter als der Islam. Im alten Arabien fürchtete oder verehrte man sie, und von Dichtern und Wahrsagern hieß es, sie würden von Dschinn eingegeben. Im Koran sind sie Geschöpfe Gottes, aus rauchlosem Feuer erschaffen; die 72. Sure heißt sogar »al-Dschinn«.",
+        "stories_and_traits": "Dschinn sind unsichtbar und haben einen feinen Körper. In Erzählungen nehmen sie gern die Gestalt von Schlangen an, aber auch von Skorpionen, Eidechsen oder Menschen. Wie die Menschen müssen sie sich vor Gott verantworten und können gläubig sein oder nicht. Der Gelehrte al-Dschahiz beschrieb, dass sie in Stämmen leben.",
+        "today": "Für viele Musliminnen und Muslime gehören Dschinn bis heute zum Glauben. Der Flaschengeist »Genie« aus Filmen kam über eine französische Übersetzung von »Tausendundeine Nacht« (1706) nach Europa und hat mit dem religiösen Glauben nur noch wenig zu tun.",
+        "think_about_it": "Ein Wort kann für manche Menschen einen Teil ihres Glaubens bedeuten und für andere eine Märchenfigur. Wie kann man respektvoll über solche Dinge sprechen?"
+      },
+      "en": {
+        "summary": "Jinn (Arabic 'jinn', in English also 'djinn' or 'genie') are supernatural beings in Islam, in the pre-Islamic religion of Arabia and in Arabic folk tales. The word comes from a root meaning 'to hide': jinn are hidden from human senses.",
+        "origin_and_history": "Belief in jinn is older than Islam. In ancient Arabia people feared or honoured them, and poets and soothsayers were said to be inspired by jinn. In the Quran they are creatures of God, made from smokeless fire; the 72nd chapter is even called 'al-Jinn'.",
+        "stories_and_traits": "Jinn are invisible and have fine, subtle bodies. In stories they like to take the shape of snakes, but also of scorpions, lizards or humans. Like humans, they are answerable to God and can be believers or not. The scholar al-Jahiz described them as living in tribes.",
+        "today": "For many Muslims, jinn are still part of their faith today. The bottle 'genie' of films came to Europe through a French translation of the 'Thousand and One Nights' (1706) and has little to do with the religious belief.",
+        "think_about_it": "For some people a word is part of their faith, for others a fairy-tale figure. How can we talk about such things respectfully?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Jinn"],
+    "korrekturen": "Begegnung von by_alignment_roll auf riddle geändert: Dschinn gehören zum heute gelebten Islam und sind keine heiligen Wesen (Ausnahme der Anleitung, wie Marid und Ifrit). Entwurf bestätigt. »Rauchloses Feuer« (Sure 15:27, 55:15) steht nur im nicht wörtlich gelesenen Teil der langen Seite, ist aber allgemein belegt. Sulaiman/Salomo weggelassen (nicht wörtlich gelesen).",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet die Wortwurzel von »Dschinn« ungefähr?", "en": "Roughly what does the root of the word 'jinn' mean?" },
+        "antworten": { "de": ["Verbergen", "Brennen", "Fliegen"], "en": ["To hide", "To burn", "To fly"] }
+      },
+      {
+        "frage": { "de": "In welche Tiergestalt schlüpfen Dschinn in Erzählungen am häufigsten?", "en": "Which animal shape do jinn take most often in stories?" },
+        "antworten": { "de": ["Schlange", "Kamel", "Falke"], "en": ["Snake", "Camel", "Falcon"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein alter Brunnenwächter sagt, man solle in der Dämmerung grüßen, bevor man Wasser schöpft, denn man sei nie ganz allein.",
+      "en": "An old well keeper says to say a greeting at dusk before drawing water, because you are never quite alone."
+    },
+    "gruss": {
+      "de": "Du siehst mich nicht, aber ich sehe dich. Wollen wir sehen, wie klug du bist?",
+      "en": "You cannot see me, but I can see you. Shall we find out how clever you are?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ein Mann betrachtet ein Bild und sagt: »Brüder und Schwestern habe ich keine, aber der Vater dieses Mannes ist der Sohn meines Vaters.« Wen zeigt das Bild?",
+        "en": "A man looks at a picture and says: 'Brothers and sisters I have none, but this man's father is my father's son.' Who is in the picture?"
+      },
+      "antworten": { "de": ["Seinen Sohn", "Ihn selbst", "Seinen Vater"], "en": ["His son", "Himself", "His father"] },
+      "geloest": {
+        "de": "Sein Sohn! Der Sohn seines Vaters ist er selbst. Du denkst klar, Mensch. Geh in Frieden.",
+        "en": "His son! His father's son is he himself. You think clearly, human. Go in peace."
+      },
+      "falsch": {
+        "de": "Nein, nein. Denk noch einmal nach, wer »der Sohn meines Vaters« ist.",
+        "en": "No, no. Think again about who 'my father's son' is."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "ghul-e-biyabani": {
+    "name": { "de": "Ghul-e Biyabani", "en": "Ghul-e Biyabani" },
+    "hintergrund": {
+      "de": "Wüstengeist aus Iran und Afghanistan. Er nimmt die Gestalt eines Verwandten an und lockt Reisende in die leere Einöde.",
+      "en": "Desert spirit from Iran and Afghanistan. He takes the shape of a relative and lures travellers into the empty wasteland."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Ghul-e Biyabani, der »Ghul der Wüste«, ist ein Wesen, von dem man in den Einöden Afghanistans und Irans erzählt. Er gehört zu den Ghulen, unheimlichen Gestalten aus der arabischen und persischen Überlieferung.",
+        "origin_and_history": "Das arabische Wort »ghul« kommt von einem Verb, das »packen« bedeutet. Ghule kommen schon in vorislamischen Gedichten vor, etwa in der Geschichte vom Dichter Ta'abbata Scharran, der mit einem Ghul gerungen haben soll. Im Koran werden sie nicht erwähnt, und manche Gelehrte bestritten schon früh, dass es sie gibt.",
+        "stories_and_traits": "Ghule können ihre Gestalt wechseln. Sie erscheinen als verlorener Verwandter oder als alte Frau und locken Reisende vom Weg ab in die Wüste und an verlassene Orte. In den Geschichten sind sie gefährlich, doch kluge Helden durchschauen sie. Eine weibliche Ghula heißt in Erzählungen manchmal »Mutter Ghul«.",
+        "today": "Nach Europa kam der Ghul durch die französische Übersetzung von »Tausendundeine Nacht« von Antoine Galland; dort wurde er zu einem Friedhofsgespenst. Im Englischen taucht das Wort »ghoul« zuerst 1786 im Roman »Vathek« auf. Heute ist der Ghoul ein bekanntes Monster in Fantasy-Spielen.",
+        "think_about_it": "Wer sich in der Wüste verirrt, ist in großer Gefahr. Welche Warnung steckt in der Geschichte von einem Wesen, das Reisende vom Weg lockt?"
+      },
+      "en": {
+        "summary": "The ghul-e biyabani, the 'ghoul of the desert', is a being told of in the wastelands of Afghanistan and Iran. It belongs to the ghouls, eerie figures from Arabic and Persian tradition.",
+        "origin_and_history": "The Arabic word 'ghul' comes from a verb meaning 'to seize'. Ghouls already appear in pre-Islamic poems, for example in the story of the poet Ta'abbata Sharran, who is said to have wrestled with a ghoul. They are not mentioned in the Quran, and some scholars denied early on that they existed.",
+        "stories_and_traits": "Ghouls can change their shape. They appear as a lost relative or as an old woman and lure travellers off the path into the desert and to abandoned places. In the stories they are dangerous, but clever heroes see through them. A female ghoul is sometimes called 'Mother Ghoul' in tales.",
+        "today": "The ghoul came to Europe through Antoine Galland's French translation of the 'Thousand and One Nights', where it became a graveyard spook. In English the word 'ghoul' first appears in 1786 in the novel 'Vathek'. Today the ghoul is a well-known monster in fantasy games.",
+        "think_about_it": "Getting lost in the desert is very dangerous. What warning is hidden in the story of a being that lures travellers off the path?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Ghoul"],
+    "korrekturen": "Entwurf bestätigt: Die Quelle nennt den »Ghul-e Biyaban« als Wildnis-Ghul Afghanistans und Irans; das Locken in die Wüste gilt dort für Ghule allgemein. Name als »Ghul-e Biyabani« (persisch »Wüsten-Ghul«) beibehalten. Hyänengestalt nicht belegt, weggelassen. FSK von 12 auf null: Das Fressen von Menschen wurde weggelassen, erzählt wird nur das Weglocken.",
+    "fsk": null,
+    "fsk_grund": "Märchenhaftes Wüstenungeheuer, ohne verstörende Einzelheiten erzählt.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "In welcher Gestalt erscheint ein Ghul oft, um Reisende zu täuschen?", "en": "In what shape does a ghoul often appear to trick travellers?" },
+        "antworten": { "de": ["Als verlorener Verwandter oder alte Frau", "Als sprechendes Kamel", "Als Sandsturm"], "en": ["As a lost relative or an old woman", "As a talking camel", "As a sandstorm"] }
+      },
+      {
+        "frage": { "de": "Durch welches Buch kam der Ghul nach Europa?", "en": "Through which book did the ghoul come to Europe?" },
+        "antworten": { "de": ["Gallands Übersetzung von »Tausendundeine Nacht«", "Grimms Märchen", "Die Odyssee"], "en": ["Galland's translation of the 'Thousand and One Nights'", "Grimms' Fairy Tales", "The Odyssey"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Kameltreiber warnt: Wenn dich nachts in der Wüste jemand mit der Stimme deiner Tante ruft, antworte nicht.",
+      "en": "A camel driver warns: if someone calls you in the desert at night with your aunt's voice, do not answer."
+    },
+    "gruss": {
+      "de": "Da bist du ja endlich! Komm, komm mit mir, ich kenne einen kürzeren Weg …",
+      "en": "There you are at last! Come, come with me, I know a shorter way ..."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "olgoi-khorkhoi": {
+    "name": { "de": "Olgoi-Khorkhoi", "en": "Olgoi-Khorkhoi" },
+    "hintergrund": {
+      "de": "Wurstförmiger Wurm der Wüste Gobi, ohne Kopf und Beine. Er soll aus der Ferne töten, doch keine Expedition hat ihn gefunden.",
+      "en": "Sausage-shaped worm of the Gobi Desert, with no head or legs. It is said to kill from afar, yet no expedition has found it."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Olgoi-Khorkhoi, auch »Mongolischer Todeswurm« genannt, ist ein Wesen aus der mongolischen Volksüberlieferung, das in der Wüste Gobi leben soll. Sein Name bedeutet »Dickdarmwurm«.",
+        "origin_and_history": "1922 beschrieb der mongolische Ministerpräsident Damdinbazar das Tier einem Forscher. Der Amerikaner Roy Chapman Andrews gab den Bericht 1926 in seinem Buch »On the Trail of Ancient Man« wieder, glaubte aber selbst nicht daran.",
+        "stories_and_traits": "Der Wurm soll etwa 60 Zentimeter lang und wurstförmig sein, ohne Kopf und Beine. Er lebe meist unter dem Sand und verrate sich durch Sandwellen. Angeblich tötet er aus der Entfernung, mit verspritztem Gift oder einem elektrischen Schlag.",
+        "today": "Der Tscheche Ivan Mackerle suchte 1990 und 1992 nach ihm, sogar mit einer Klopfmaschine nach dem Vorbild des Romans »Dune«. Gefunden hat ihn niemand. 1983 erkannten Einheimische eine Tatarische Sandboa, eine harmlose Schlange, als »ihren« Wurm wieder; eine Expedition 2005 dachte an eine Doppelschleiche, ein grabendes Reptil.",
+        "think_about_it": "Viele Menschen haben den Todeswurm gesucht, aber nie gefunden. Wie viele Beweise braucht man, bis man glaubt, dass ein Tier wirklich existiert?"
+      },
+      "en": {
+        "summary": "The olgoi-khorkhoi, also called the 'Mongolian death worm', is a being from Mongolian folklore said to live in the Gobi Desert. Its name means 'large intestine worm'.",
+        "origin_and_history": "In 1922 the Mongolian prime minister Damdinbazar described the animal to an explorer. The American Roy Chapman Andrews repeated the account in 1926 in his book 'On the Trail of Ancient Man', but did not believe in it himself.",
+        "stories_and_traits": "The worm is said to be about 60 centimetres long and sausage-shaped, with no head or legs. It supposedly lives mostly under the sand and gives itself away by waves in the sand. It is said to kill from a distance, by spraying venom or with an electric shock.",
+        "today": "The Czech Ivan Mackerle searched for it in 1990 and 1992, even with a thumping machine inspired by the novel 'Dune'. No one has found it. In 1983 locals recognised a Tartar sand boa, a harmless snake, as 'their' worm; an expedition in 2005 suggested a worm lizard, a burrowing reptile.",
+        "think_about_it": "Many people have searched for the death worm, but no one has found it. How much evidence do you need before you believe an animal really exists?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Mongolian_death_worm"],
+    "korrekturen": "Präzisiert: Die Quelle spricht von verspritztem Gift oder elektrischem Schlag, nicht von Säure. Ergänzt: Damdinbazar 1922, Andrews 1926, Mackerle, Sandboa 1983, Expedition 2005.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet der Name »Olgoi-Khorkhoi«?", "en": "What does the name 'olgoi-khorkhoi' mean?" },
+        "antworten": { "de": ["Dickdarmwurm", "Sandkönig", "Blitzschlange"], "en": ["Large intestine worm", "Sand king", "Lightning snake"] }
+      },
+      {
+        "frage": { "de": "Welches harmlose Tier erkannten Einheimische 1983 als »ihren« Todeswurm?", "en": "Which harmless animal did locals recognise as 'their' death worm in 1983?" },
+        "antworten": { "de": ["Eine Tatarische Sandboa", "Einen Regenwurm", "Eine Wüstenspringmaus"], "en": ["A Tartar sand boa", "An earthworm", "A desert jerboa"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Nomadin rät, in der heißen Zeit keine gelben Dinge in den Sand zu legen, man wisse nie, was darunter lauert.",
+      "en": "A nomad woman advises not to put anything yellow on the sand in the hot season, you never know what lurks below."
+    },
+    "gruss": {
+      "de": "Der Sand vor dir wölbt sich … und bricht auf. Etwas Rotes, Dickes schießt heraus!",
+      "en": "The sand in front of you bulges ... and bursts open. Something red and fat shoots out!"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "yali-vyala": {
+    "name": { "de": "Yali", "en": "Yali" },
+    "hintergrund": {
+      "de": "Mischwesen aus Löwe, Elefant und manchmal Pferd. Auf den Säulen südindischer Tempel bewacht es die Eingänge.",
+      "en": "Hybrid of lion, elephant and sometimes horse. On the pillars of south Indian temples it guards the entrances."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Yali (tamilisch யாளி, auf Sanskrit Vyala) ist ein Fabelwesen der hinduistischen Überlieferung. Er hat meist Kopf und Körper eines Löwen, dazu Rüssel und Stoßzähne eines Elefanten, manchmal auch Merkmale eines Pferdes oder einen Schlangenschwanz.",
+        "origin_and_history": "Schon die alten tamilischen Sangam-Gedichte erwähnen ein Tier namens »Aali«. Besonders häufig wurde der Yali ab dem 16. Jahrhundert in Südindien gemeißelt, in der späten Vijayanagara- und der Nayak-Zeit. Es gibt verschiedene Arten, etwa den elefantenköpfigen Gaja-Vyala, den löwenköpfigen Simha-Vyala und den pferdeköpfigen Ashva-Vyala.",
+        "stories_and_traits": "Der Yali galt als stärker als Löwe, Tiger und Elefant zusammen. Er steht an Säulen und Eingangswänden vieler Tempel und soll den Tempel und die Menschen, die ihn betreten, beschützen, körperlich und geistig. Oft sieht man auf Säulen Reiter auf seinem Rücken.",
+        "today": "Prächtige Yalis findet man im Meenakshi-Tempel in Madurai mit seiner Tausend-Säulen-Halle und im Vittala-Tempel in Hampi. Der Yali ist auch im Wappen des Bundesstaates Karnataka und schmückt den Hals der Saraswati-Vina, eines indischen Saiteninstruments.",
+        "think_about_it": "Der Yali vereint die Stärken mehrerer Tiere. Warum stellt man an den Eingang eines wichtigen Ortes einen besonders starken Wächter?"
+      },
+      "en": {
+        "summary": "The yali (Tamil யாளி, in Sanskrit vyala) is a mythical creature of Hindu tradition. It usually has the head and body of a lion, with the trunk and tusks of an elephant, sometimes also features of a horse or a serpent's tail.",
+        "origin_and_history": "The ancient Tamil Sangam poems already mention an animal called 'aali'. The yali was carved especially often in south India from the 16th century, in the late Vijayanagara and Nayak periods. There are several types, such as the elephant-headed gaja-vyala, the lion-headed simha-vyala and the horse-headed ashva-vyala.",
+        "stories_and_traits": "The yali was thought to be stronger than lion, tiger and elephant. It stands on the pillars and entrance walls of many temples and is meant to protect the temple and the people who enter it, in body and in spirit. Pillars often show riders on its back.",
+        "today": "Splendid yalis can be found in the Meenakshi Temple in Madurai with its Thousand Pillar Hall and in the Vittala Temple at Hampi. The yali is also in the emblem of the state of Karnataka and decorates the neck of the Saraswati veena, an Indian string instrument.",
+        "think_about_it": "The yali combines the strengths of several animals. Why would people put a particularly strong guardian at the entrance of an important place?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Yali_(mythology)"],
+    "korrekturen": "Entwurf bestätigt. Ergänzt: Sangam-Gedichte, Blütezeit ab dem 16. Jahrhundert, Arten, Beispieltempel, Wappen Karnatakas, Saraswati-Vina. »Reiter auf dem Rücken« ist eine verbreitete Darstellung, in der Quelle nur auf Bildern.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Wo findet man den Yali besonders oft?", "en": "Where is the yali found especially often?" },
+        "antworten": { "de": ["An Säulen und Eingängen südindischer Tempel", "Auf Schiffsbugen in Japan", "Auf Wappen in Skandinavien"], "en": ["On the pillars and entrances of south Indian temples", "On ship bows in Japan", "On coats of arms in Scandinavia"] }
+      },
+      {
+        "frage": { "de": "Welches Musikinstrument trägt oft einen Yali-Kopf am Hals?", "en": "Which musical instrument often has a yali head on its neck?" },
+        "antworten": { "de": ["Die Saraswati-Vina", "Die Querflöte", "Die Trommel Tabla"], "en": ["The Saraswati veena", "The flute", "The tabla drum"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Blumenverkäuferin vor dem Tempel erzählt, eine der steinernen Säulenfiguren habe heute früh den Rüssel bewegt.",
+      "en": "A flower seller outside the temple says that one of the stone pillar figures moved its trunk this morning."
+    },
+    "gruss": {
+      "de": "Namaste, Wanderer. Ich hüte dieses Tor, doch heute fehlt mir etwas.",
+      "en": "Namaste, traveller. I guard this gate, but today something is missing."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "glocke",
+      "bitte": {
+        "de": "Die kleine Glocke am Tempeleingang ist verschwunden. Die Menschen läuten sie, wenn sie eintreten. Bringst du eine neue?",
+        "en": "The little bell at the temple entrance has disappeared. People ring it when they enter. Will you bring a new one?"
+      },
+      "dank": {
+        "de": "Hörst du ihren Klang? Nun ist der Eingang wieder vollständig. Danke, Freund.",
+        "en": "Do you hear its sound? Now the entrance is complete again. Thank you, friend."
+      }
+    },
+    "gespraech": null
+  },
+  "n-ba": {
+    "name": { "de": "Nüba", "en": "Nüba" },
+    "hintergrund": {
+      "de": "Dürregöttin aus China, Tochter des Gelben Kaisers. Sie half ihm im Krieg, konnte danach nicht heim, und wo sie ist, fällt kein Regen.",
+      "en": "Drought goddess from China, daughter of the Yellow Emperor. She helped him in war, could not go home, and where she is, no rain falls."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Nüba (女魃), auch Ba oder Hanba genannt, ist eine Dürregöttin der chinesischen Mythologie. »Ba« ist ihr Name, »Nü« bedeutet »Frau« und »Han« bedeutet »Dürre«.",
+        "origin_and_history": "Sie wird schon im Shijing, dem alten »Buch der Lieder«, erwähnt und später im Shanhaijing, dem »Klassiker der Berge und Meere«. Dort trägt sie dunkle Kleider. Ein anderes altes Buch beschreibt sie als klein und so schnell wie der Wind.",
+        "stories_and_traits": "Nüba ist die Tochter des Gelben Kaisers Huangdi. In der Schlacht von Zhuolu kämpfte er gegen Chiyou, der den Windgott Feng Bo und den Regengott Yu Shi zu Hilfe rief. Nüba brachte die Dürre und besiegte damit Wind und Regen. Doch danach kehrte sie nicht in den Himmel zurück, sondern wanderte nach Norden, und wo immer sie erschien, kam die Dürre.",
+        "today": "Bis ins 20. Jahrhundert hielt man in vielen Gegenden Chinas Regenzeremonien ab, um Nüba zu vertreiben; mit ihr sollte auch die Dürre gehen. In Japan gibt es eine ähnliche Gestalt, die Hiderigami.",
+        "think_about_it": "Nüba rettete ihren Vater und wurde danach von allen fortgeschickt. Ist es gerecht, dass jemand, der geholfen hat, später nicht mehr willkommen ist?"
+      },
+      "en": {
+        "summary": "Nüba (女魃), also called Ba or Hanba, is a drought goddess of Chinese mythology. 'Ba' is her name, 'nü' means 'woman' and 'han' means 'drought'.",
+        "origin_and_history": "She is already mentioned in the Shijing, the ancient 'Book of Songs', and later in the Shanhaijing, the 'Classic of Mountains and Seas'. There she wears dark clothes. Another old book describes her as small and as fast as the wind.",
+        "stories_and_traits": "Nüba is the daughter of the Yellow Emperor Huangdi. At the Battle of Zhuolu he fought Chiyou, who called on the wind god Feng Bo and the rain god Yu Shi for help. Nüba brought drought and so defeated wind and rain. But afterwards she did not return to heaven; she wandered north, and wherever she appeared, drought came.",
+        "today": "Until the 20th century, rain ceremonies were held in many parts of China to drive Nüba away; the drought was meant to leave with her. In Japan there is a similar figure, Hiderigami.",
+        "think_about_it": "Nüba saved her father and was then sent away by everyone. Is it fair that someone who helped is later no longer welcome?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/N%C3%BCba"],
+    "korrekturen": "Entwurf bestätigt (Tochter des Gelben Kaisers, Sieg über Chiyou, keine Rückkehr in den Himmel, Dürre). »Kahl/haarlos« steht nicht in der Quelle und wurde weggelassen, ebenso der Ruf »Geist, geh nach Norden«. Ergänzt: Feng Bo und Yu Shi, Shijing, Hiderigami. Sie spricht selbst, da sie heute nicht verehrt wird.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "In welcher Schlacht half Nüba ihrem Vater?", "en": "In which battle did Nüba help her father?" },
+        "antworten": { "de": ["In der Schlacht von Zhuolu", "In der Schlacht am Roten Felsen", "In der Schlacht von Troja"], "en": ["The Battle of Zhuolu", "The Battle of Red Cliffs", "The Battle of Troy"] }
+      },
+      {
+        "frage": { "de": "Was geschieht dort, wo Nüba erscheint?", "en": "What happens wherever Nüba appears?" },
+        "antworten": { "de": ["Es kommt eine Dürre", "Es schneit", "Es gibt Hochwasser"], "en": ["A drought comes", "It snows", "There is a flood"] }
+      }
+    ],
+    "spur": {
+      "de": "Die Bauern klagen, seit eine Fremde in dunklen Kleidern durchs Dorf ging, sei kein Tropfen Regen gefallen.",
+      "en": "The farmers complain that since a stranger in dark clothes walked through the village, not a drop of rain has fallen."
+    },
+    "gruss": {
+      "de": "Erschrick nicht. Ich weiß, dass niemand mich hier haben will. Darf ich mich trotzdem kurz zu dir setzen?",
+      "en": "Don't be frightened. I know that no one wants me here. May I sit with you for a moment anyway?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        { "de": "Ich bin Ba, die Tochter des Gelben Kaisers. Als Chiyou Wind und Regen gegen meinen Vater schickte, habe ich sie mit Trockenheit besiegt.", "en": "I am Ba, daughter of the Yellow Emperor. When Chiyou sent wind and rain against my father, I defeated them with dryness." },
+        { "de": "Doch meine Kraft blieb an mir haften. Den Weg zurück in den Himmel fand ich nicht mehr.", "en": "But my power clung to me. I could no longer find the way back to heaven." },
+        { "de": "Nun wandere ich nach Norden, und die Felder hinter mir werden trocken. Die Menschen halten Regenzeremonien ab, damit ich weiterziehe.", "en": "Now I wander north, and the fields behind me dry out. People hold rain ceremonies so that I move on." }
+      ],
+      "dank": {
+        "de": "Danke, dass du mir zugehört hast, statt mich fortzujagen. Ich gehe jetzt weiter, damit es hier wieder regnen kann.",
+        "en": "Thank you for listening to me instead of chasing me away. I will move on now, so that it can rain here again."
+      }
+    }
+  }
+}

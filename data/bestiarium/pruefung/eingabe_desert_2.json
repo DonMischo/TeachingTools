@@ -1,0 +1,536 @@
+[
+ {
+  "id": "mimi",
+  "eintrag": {
+   "name": "Mimi",
+   "native": null,
+   "culture": "Arnhem Land (Aboriginal Australia)",
+   "category": "spirit",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Tall, thin spirits who live in rock crevices; said to have taught people hunting and rock painting.",
+   "stands_for": "Origin of knowledge and art.",
+   "interpretations": [
+    "Connected to rock art traditions; said to be so thin and fragile that a strong wind could break them."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "mimi",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 8,
+    "ali": 2,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Tall, thin spirits who live in rock crevices; said to have taught people hunting and rock painting.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "quinkan",
+  "eintrag": {
+   "name": "Quinkan",
+   "native": null,
+   "culture": "Cape York (Aboriginal Australia)",
+   "category": "rock art spirits",
+   "region_group": "Oceania",
+   "region": "australia_additional",
+   "description": "Spirit beings in Laura rock art: tall, thin Timara and short, malevolent Imjim.",
+   "stands_for": "Law, danger and the spirit world.",
+   "interpretations": [
+    "Quinkan Country rock art is a major heritage site; traditions are held by the Traditional Owners."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "quinkan",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 8,
+    "ali": -1,
+    "int": 4,
+    "soc": 1,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Spirit beings in Laura rock art: tall, thin Timara and short, malevolent Imjim.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "yowie",
+  "eintrag": {
+   "name": "Yowie",
+   "native": null,
+   "culture": "Australia",
+   "category": "cryptid",
+   "region_group": "Oceania",
+   "region": "australia_additional",
+   "description": "Ape-like creature reported in the bush, with some roots in Aboriginal stories and many in settler reports.",
+   "stands_for": "The bush as wild and unknown.",
+   "interpretations": [
+    "Sightings are unverified; the story blends several traditions."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "yowie",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 8,
+    "ali": 0,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Ape-like creature reported in the bush, with some roots in Aboriginal stories and many in settler reports.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "min-min-light",
+  "eintrag": {
+   "name": "Min Min Light",
+   "native": null,
+   "culture": "Queensland outback",
+   "category": "ghost light",
+   "region_group": "Oceania",
+   "region": "australia_additional",
+   "description": "Mysterious light that appears and follows travelers at night.",
+   "stands_for": "Isolation and the unexplained.",
+   "interpretations": [
+    "Often explained as a mirage or distant headlights."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "min-min-light",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 0,
+    "elu": 8,
+    "ali": 0,
+    "int": 2,
+    "soc": 2
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Mysterious light that appears and follows travelers at night.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "wandjina",
+  "eintrag": {
+   "name": "Wandjina",
+   "native": null,
+   "culture": "Kimberley (Aboriginal Australia)",
+   "category": "creation spirits",
+   "region_group": "Oceania",
+   "region": "australia_additional",
+   "description": "Rain and creation beings painted with large eyes and no mouth.",
+   "stands_for": "Rain, law and renewal.",
+   "interpretations": [
+    "Sacred figures whose images are repainted in ceremony; understanding comes best from Traditional Owners."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "wandjina",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 9,
+    "phy": 3,
+    "elu": 5,
+    "ali": 3,
+    "int": 8,
+    "soc": 2
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Rain and creation beings painted with large eyes and no mouth.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mngwa",
+  "eintrag": {
+   "name": "Mngwa",
+   "native": null,
+   "culture": "Tanzania (coastal)",
+   "category": "cryptid",
+   "region_group": "Africa",
+   "region": "east_africa",
+   "description": "'The strange one,' a large gray or brindled cat said to be bigger than a leopard, reported in the 1920s.",
+   "stands_for": "Dread of the unknown predator.",
+   "interpretations": [
+    "Possibly a local legend mixed with reports of large cats; shares features with other big-cat cryptid stories."
+   ],
+   "sources": [],
+   "research_note": "Cryptid; check 1920s reports."
+  },
+  "spiel": {
+   "creature_sim_id": "mngwa",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 8,
+    "ali": -2,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "'The strange one,' a large gray or brindled cat said to be bigger than a leopard, reported in the 1920s.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nandi-bear-chemosit",
+  "eintrag": {
+   "name": "Nandi bear (Chemosit)",
+   "native": null,
+   "culture": "Nandi (Kenya)",
+   "category": "cryptid / folk beast",
+   "region_group": "Africa",
+   "region": "east_africa",
+   "description": "Bear-like or hyena-like beast reported in the highlands, said to attack livestock and people.",
+   "stands_for": "Wild-animal danger and rumor.",
+   "interpretations": [
+    "Names and descriptions vary; often linked to hyenas or other known animals reshaped by story."
+   ],
+   "sources": [],
+   "research_note": "Cryptid; accounts vary."
+  },
+  "spiel": {
+   "creature_sim_id": "nandi-bear-chemosit",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 7,
+    "ali": -2,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Bear-like or hyena-like beast reported in the highlands, said to attack livestock and people.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "zimwi",
+  "eintrag": {
+   "name": "Zimwi",
+   "native": null,
+   "culture": "Swahili",
+   "category": "ogre",
+   "region_group": "Africa",
+   "region": "east_africa",
+   "description": "Cannibal ogre in Swahili tales who tricks children and families.",
+   "stands_for": "Danger of strangers and the lessons of obedience.",
+   "interpretations": [
+    "A bogeyman figure used to teach children about trust and caution."
+   ],
+   "sources": [],
+   "research_note": "Verify Swahili tale sources."
+  },
+  "spiel": {
+   "creature_sim_id": "zimwi",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 7,
+    "elu": 4,
+    "ali": -4,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Cannibal ogre in Swahili tales who tricks children and families.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "buda",
+  "eintrag": {
+   "name": "Buda",
+   "native": null,
+   "culture": "Ethiopia and neighboring regions",
+   "category": "evil-eye sorcerer",
+   "region_group": "Africa",
+   "region": "east_africa",
+   "description": "Person, often a blacksmith or craftworker, believed to turn into a hyena at night and harm others with the evil eye.",
+   "stands_for": "Suspicion of outsiders and misfortune from envy.",
+   "interpretations": [
+    "Historically attached to low-status craft groups and to some minority communities, so belief carried social stigma.",
+    "Protective amulets and spirit healers such as zar specialists were used to treat the harm."
+   ],
+   "sources": [],
+   "research_note": "Check Ethiopian ethnographies; the stigma element needs care."
+  },
+  "spiel": {
+   "creature_sim_id": "buda",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 6,
+    "ali": -3,
+    "int": 5,
+    "soc": 2,
+    "ali_range": [
+     -5,
+     -1
+    ]
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Person, often a blacksmith or craftworker, believed to turn into a hyena at night and harm others with the evil eye.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kaggen-the-mantis",
+  "eintrag": {
+   "name": "/Kaggen (the Mantis)",
+   "native": null,
+   "culture": "San (Southern Africa)",
+   "category": "trickster-creator",
+   "region_group": "Africa",
+   "region": "southern_africa",
+   "description": "Praying mantis figure who is both creator and trickster, connected with the eland and with dreaming.",
+   "stands_for": "Creation, mischief and the unity of opposites.",
+   "interpretations": [
+    "Stories were recorded by Bleek and Lloyd in the 19th century from San informants.",
+    "San rock art, with its eland and trance imagery, is often read through these myths and shamanic experience."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kaggen-the-mantis",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 1,
+    "elu": 6,
+    "ali": 3,
+    "int": 9,
+    "soc": 3
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Praying mantis figure who is both creator and trickster, connected with the eland and with dreaming.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "aisha-qandisha",
+  "eintrag": {
+   "name": "Aisha Qandisha",
+   "native": null,
+   "culture": "Morocco",
+   "category": "jinn",
+   "region_group": "Africa",
+   "region": "north_africa_and_egypt",
+   "description": "Female jinn said to appear as a beautiful woman with goat or camel legs, who seduces and possesses men.",
+   "stands_for": "Desire, possession and danger outside social norms.",
+   "interpretations": [
+    "Central to the rituals of the Hamadsha brotherhood, where possession and healing are tied together.",
+    "Read as a symbol of forbidden desire and of women's power in a patriarchal setting."
+   ],
+   "sources": [],
+   "research_note": "Check Moroccan ethnographies on Hamadsha."
+  },
+  "spiel": {
+   "creature_sim_id": "aisha-qandisha",
+   "class": "shadow",
+   "cat": "jinn",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 4,
+    "elu": 7,
+    "ali": -3,
+    "int": 6,
+    "soc": 5
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "duel",
+   "fsk": 16,
+   "background": "Female jinn said to appear as a beautiful woman with goat or camel legs, who seduces and possesses men.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence, horror or sexual content in the description"
+  }
+ },
+ {
+  "id": "ammit",
+  "eintrag": {
+   "name": "Ammit",
+   "native": null,
+   "culture": "Ancient Egypt",
+   "category": "judgment beast",
+   "region_group": "Africa",
+   "region": "north_africa_and_egypt",
+   "description": "Composite creature (crocodile, lion and hippopotamus) that devours the hearts of those found unworthy in the afterlife judgment.",
+   "stands_for": "Moral accountability after death.",
+   "interpretations": [
+    "In the weighing-of-the-heart scene, a heart heavier than the feather of Ma'at is eaten, ending the chance of an afterlife.",
+    "Shows an ethical system in which truth, justice and order (ma'at) decide one's fate."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ammit",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 4,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "desert",
+    "area": "temples"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Composite creature (crocodile, lion and hippopotamus) that devours the hearts of those found unworthy in the afterlife judgment.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bennu",
+  "eintrag": {
+   "name": "Bennu",
+   "native": null,
+   "culture": "Ancient Egypt",
+   "category": "sacred bird",
+   "region_group": "Africa",
+   "region": "north_africa_and_egypt",
+   "description": "Heron-like bird tied to the sun god and creation, associated with Heliopolis.",
+   "stands_for": "Creation, renewal and the rising sun.",
+   "interpretations": [
+    "Often considered an inspiration for the Greek phoenix, though the Egyptian bird is not described as burning."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "bennu",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 6,
+    "ali": 4,
+    "int": 7,
+    "soc": 2
+   },
+   "map": {
+    "region": "desert",
+    "area": "temples"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Heron-like bird tied to the sun god and creation, associated with Heliopolis.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

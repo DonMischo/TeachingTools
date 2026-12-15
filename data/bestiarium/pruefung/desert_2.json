@@ -1,0 +1,749 @@
+{
+  "mimi": {
+    "name": { "de": "Mimi", "en": "Mimi" },
+    "hintergrund": {
+      "de": "Spindeldürre Geister aus Arnhemland, die in Felsspalten wohnen. Sie sollen den Menschen Jagen, Kochen und Malen gezeigt haben.",
+      "en": "Rake-thin spirits from Arnhem Land who live in rock crevices. They are said to have shown people how to hunt, cook and paint."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Mimi (auch Mimih) sind feenartige Geistwesen aus der Überlieferung der Aborigines in Arnhemland im Norden Australiens. Sie gelten als schelmisch, aber meist harmlos.",
+        "origin_and_history": "Nach der Überlieferung hatten die Mimi menschliche Gestalt und malten die ersten Felsbilder, noch bevor die Vorfahren der Aborigines ins Land kamen. Die Schreibweise »Mimih« stammt aus der Sprache Bininj Kunwok.",
+        "stories_and_traits": "Mimi sind so dünn und lang gestreckt, dass ein starker Wind sie zerbrechen könnte. Deshalb leben sie meist in Felsspalten. Sie sollen den Menschen gezeigt haben, wie man malt, jagt und Kängurufleisch zubereitet.",
+        "today": "Felsbilder mit Mimi-Figuren sind zum Beispiel in der Anbangbang-Galerie am Nourlangie-Felsen im Kakadu-Nationalpark zu sehen. Die Überlieferung gehört den Menschen in Arnhemland, die sie bis heute pflegen.",
+        "think_about_it": "Die Mimi sollen den Menschen das Malen beigebracht haben. Von wem hast du etwas gelernt, das dir heute wichtig ist?"
+      },
+      "en": {
+        "summary": "Mimi (also Mimih) are fairy-like spirit beings from the traditions of Aboriginal people in Arnhem Land in northern Australia. They are thought of as mischievous but mostly harmless.",
+        "origin_and_history": "According to tradition, the Mimi had human form and made the first rock paintings, even before the ancestors of Aboriginal people came to the land. The spelling 'Mimih' comes from the Bininj Kunwok language.",
+        "stories_and_traits": "Mimi are so thin and stretched out that a strong wind could break them. That is why they mostly live in rock crevices. They are said to have shown people how to paint, how to hunt and how to prepare kangaroo meat.",
+        "today": "Rock paintings with Mimi figures can be seen, for example, in the Anbangbang Gallery at Nourlangie Rock in Kakadu National Park. The tradition belongs to the people of Arnhem Land, who still care for it today.",
+        "think_about_it": "The Mimi are said to have taught people how to paint. Who taught you something that is important to you today?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Mimi_(folklore)"],
+    "korrekturen": "Entwurf bestätigt; Quelle sagt »extrem dünn und lang gestreckt« statt »groß«. Ergänzt: Kängurufleisch, Anbangbang-Galerie. Dünne Quelle: kurzer Wikipedia-Artikel (Stub), keine Quelle von Aborigines selbst gelesen. Das Öffnen von Felsen durch Pusten ist nicht belegt und wurde weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Warum leben die Mimi meist in Felsspalten?", "en": "Why do the Mimi mostly live in rock crevices?" },
+        "antworten": { "de": ["Weil sie so dünn sind, dass Wind sie zerbrechen könnte", "Weil sie das Sonnenlicht nicht vertragen", "Weil sie dort Gold verstecken"], "en": ["Because they are so thin that wind could break them", "Because they cannot stand sunlight", "Because they hide gold there"] }
+      },
+      {
+        "frage": { "de": "Was sollen die Mimi den Menschen beigebracht haben?", "en": "What are the Mimi said to have taught people?" },
+        "antworten": { "de": ["Malen, Jagen und Kochen", "Schreiben und Rechnen", "Segeln und Fischen mit Netzen"], "en": ["Painting, hunting and cooking", "Writing and counting", "Sailing and fishing with nets"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Mädchen erzählt, an windstillen Abenden sehe man an der Felswand lange, dünne Schatten, die tanzen.",
+      "en": "A girl says that on still evenings you can see long, thin shadows dancing on the rock face."
+    },
+    "gruss": {
+      "de": "Pssst, nicht so laut, sonst kommt der Wind! Kannst du mir bei etwas helfen?",
+      "en": "Shhh, not so loud, or the wind will come! Can you help me with something?"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "holz",
+      "bitte": {
+        "de": "Ich möchte dir zeigen, wie man Kängurufleisch zubereitet, so wie wir es die Menschen gelehrt haben. Bringst du mir Feuerholz? Ich selbst bin zu dünn zum Tragen.",
+        "en": "I want to show you how to prepare kangaroo meat, the way we taught people. Will you bring me firewood? I am too thin to carry it myself."
+      },
+      "dank": {
+        "de": "Danke! Siehst du, wie das Feuer brennt? Jetzt kennst du ein altes Geheimnis.",
+        "en": "Thank you! See how the fire burns? Now you know an old secret."
+      }
+    },
+    "gespraech": null
+  },
+  "quinkan": {
+    "name": { "de": "Quinkan", "en": "Quinkan" },
+    "hintergrund": {
+      "de": "Geistwesen der Aborigines, gemalt auf die Sandsteinfelsen bei Laura im Norden Australiens. Ihre Hüter sind die Traditional Owners.",
+      "en": "Aboriginal spirit beings painted on the sandstone cliffs near Laura in northern Australia. Their keepers are the Traditional Owners."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Quinkans (auch Quinkin) sind Geistwesen aus der Überlieferung der Aborigines auf der Kap-York-Halbinsel im Nordosten Australiens. Sie sind auf zahllosen Felsbildern rund um den kleinen Ort Laura dargestellt.",
+        "origin_and_history": "Die Felskunst um Laura gehört zu den größten Sammlungen alter Felskunst der Welt. Es gibt Malereien, Schablonenbilder und Gravuren von Menschen, Tieren, Spuren und Geistwesen, meist in rotem Ocker, aber auch in Weiß, Gelb, Schwarz und selten Blau. In den 1870er-Jahren brachte der Goldrausch am Palmer River Tausende Goldsucher in die Gegend, und es kam zu gewaltsamen Zusammenstößen mit den Aborigines.",
+        "stories_and_traits": "Wie die Quinkans genau sind und welche Geschichten man über sie erzählt, wissen vor allem die Traditional Owners, die traditionellen Eigentümer des Landes. Die Brüder George Musgrave und Tommy George schützten die Felskunst und gaben ihr Wissen an Jüngere weiter. Auch der Name »Quinkin« wird manchmal für ein haariges Wesen wie den Yowie gebraucht.",
+        "today": "Am 10. November 2018 wurde das »Quinkan Country« in die Liste des nationalen Erbes Australiens aufgenommen. Das Quinkan Regional Cultural Centre bietet geführte Touren an; manche Stätten wie Split Rock darf man selbst besuchen, andere sind geschlossen.",
+        "think_about_it": "Manche Felsbilder darf man besuchen, andere nicht. Warum ist es richtig, dass die Menschen, denen das Land gehört, darüber entscheiden?"
+      },
+      "en": {
+        "summary": "Quinkans (also Quinkin) are spirit beings from the traditions of Aboriginal people on the Cape York Peninsula in north-eastern Australia. They are shown on countless rock paintings around the small town of Laura.",
+        "origin_and_history": "The rock art around Laura is among the largest collections of ancient rock art in the world. There are paintings, stencils and engravings of people, animals, tracks and spirit beings, mostly in red ochre, but also in white, yellow, black and, rarely, blue. In the 1870s the Palmer River gold rush brought thousands of miners into the area, and there were violent clashes with Aboriginal people.",
+        "stories_and_traits": "What the Quinkans are like and which stories are told about them is known above all to the Traditional Owners, the traditional custodians of the land. The brothers George Musgrave and Tommy George protected the rock art and passed their knowledge on to younger people. The name 'Quinkin' is also sometimes used for a hairy being like the yowie.",
+        "today": "On 10 November 2018 'Quinkan Country' was added to Australia's National Heritage List. The Quinkan Regional Cultural Centre offers guided tours; some sites such as Split Rock may be visited on your own, others are closed.",
+        "think_about_it": "Some rock paintings may be visited, others may not. Why is it right that the people whose land it is decide this?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Quinkan_rock_art", "https://en.wikipedia.org/wiki/Yowie"],
+    "korrekturen": "Begegnung von by_alignment_roll auf riddle geändert: lebende Überlieferung der Aborigines (wie Wendigo). Die Seite »Quinkan« gibt es nicht (404); gelesen wurde »Quinkan rock art«. Die Namen Timara (groß, dünn) und Imjim (klein, böse) aus dem Entwurf stehen dort nicht und wurden weggelassen. Dünne Quelle zum Wesen selbst; die Felskunst ist gut belegt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Um welchen Ort liegen die berühmten Quinkan-Felsbilder?", "en": "Around which town are the famous Quinkan rock paintings found?" },
+        "antworten": { "de": ["Laura", "Sydney", "Alice Springs"], "en": ["Laura", "Sydney", "Alice Springs"] }
+      },
+      {
+        "frage": { "de": "In welcher Farbe sind die meisten Quinkan-Felsbilder gemalt?", "en": "What colour are most of the Quinkan rock paintings?" },
+        "antworten": { "de": ["Rotem Ocker", "Grün", "Gold"], "en": ["Red ochre", "Green", "Gold"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Ranger sagt, an manchen Felsen solle man nur mit einer Führerin aus dem Land gehen, sonst schauen die Bilder einen streng an.",
+      "en": "A ranger says that some rocks should only be visited with a guide from the land, otherwise the paintings look at you sternly."
+    },
+    "gruss": {
+      "de": "Du stehst vor meinem Felsen. Weißt du, was er erzählt?",
+      "en": "You are standing in front of my rock. Do you know what it tells?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bin seit Tausenden von Jahren an derselben Stelle. Ich habe keinen Mund und erzähle doch Geschichten. Wer mich sehen will, muss zu mir kommen. Was bin ich?",
+        "en": "I have been in the same place for thousands of years. I have no mouth, yet I tell stories. Whoever wants to see me must come to me. What am I?"
+      },
+      "antworten": { "de": ["Ein Felsbild", "Ein Echo", "Eine Eidechse"], "en": ["A rock painting", "An echo", "A lizard"] },
+      "geloest": {
+        "de": "Ein Felsbild. Du verstehst, dass der Stein spricht. Geh mit Achtung weiter.",
+        "en": "A rock painting. You understand that the stone speaks. Walk on with respect."
+      },
+      "falsch": {
+        "de": "Nein. Schau genauer auf den Felsen vor dir.",
+        "en": "No. Look more closely at the rock in front of you."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "yowie": {
+    "name": { "de": "Yowie", "en": "Yowie" },
+    "hintergrund": {
+      "de": "Haariges, affenähnliches Wesen aus dem australischen Busch, bis über drei Meter groß. Gesucht wurde es oft, gefunden nie.",
+      "en": "Hairy, ape-like being from the Australian bush, up to over three metres tall. It has often been searched for, never found."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Yowie ist ein Wesen aus der australischen Folklore, das im Busch und im Outback leben soll. Seine Wurzeln liegen in Erzählungen der Aborigines; später kamen viele Berichte von Siedlern hinzu.",
+        "origin_and_history": "1875 schrieb der Missionar William Ridley beim Volk der Gamilaraay das Wort »Yō-wī« auf, für einen Geist, der nachts umherstreift. Es gibt viele andere Namen, etwa »Yahoo«, »Doolaga« oder »Quinkin«. Die erste Zeitungsmeldung stammt von 1876; 1882 bot ein Mann namens McCooey an, für 40 Pfund einen Yowie für das Australische Museum zu fangen.",
+        "stories_and_traits": "Er wird meist als haarig, affenähnlich und aufrecht gehend beschrieben, 2,10 bis 3,60 Meter groß, mit breiter, flacher Nase. Manche Berichte nennen ihn scheu, andere angriffslustig. Angebliche Fußspuren sind viel größer als die von Menschen, sehen aber sehr unterschiedlich aus.",
+        "today": "Die meisten Sichtungen kommen aus der Gegend von Springbrook in Queensland. Der Ort Kilcoy hat eine Yowie-Statue und einen »Yowie Park«, und es gab sogar Yowie-Schokolade. Einen Beweis für das Wesen hat bis heute niemand gefunden.",
+        "think_about_it": "Viele Länder haben ein haariges Waldwesen, etwa Bigfoot oder den Yeti. Warum glaubst du, erzählen Menschen überall ähnliche Geschichten?"
+      },
+      "en": {
+        "summary": "The yowie is a being from Australian folklore said to live in the bush and the outback. Its roots lie in Aboriginal stories; later many reports by settlers were added.",
+        "origin_and_history": "In 1875 the missionary William Ridley recorded the word 'Yō-wī' among the Gamilaraay people, for a spirit that roams at night. There are many other names, such as 'yahoo', 'doolaga' or 'quinkin'. The first newspaper report dates from 1876; in 1882 a man called McCooey offered to catch a yowie for the Australian Museum for 40 pounds.",
+        "stories_and_traits": "It is usually described as hairy, ape-like and walking upright, 2.1 to 3.6 metres tall, with a wide, flat nose. Some reports call it shy, others aggressive. Supposed footprints are much bigger than human ones, but look very different from each other.",
+        "today": "Most sightings come from the Springbrook area in Queensland. The town of Kilcoy has a yowie statue and a 'Yowie Park', and there was even yowie chocolate. To this day no one has found proof of the creature.",
+        "think_about_it": "Many countries have a hairy forest being, such as Bigfoot or the yeti. Why do you think people everywhere tell similar stories?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Yowie"],
+    "korrekturen": "Entwurf bestätigt. Ergänzt: Ridley 1875 (Gamilaraay), Namensvarianten, Zeitungsbericht 1876, McCooey 1882, Springbrook, Kilcoy. Nur der wörtlich gelesene Teil der langen Seite wurde verwendet.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Bei welchem Volk schrieb William Ridley 1875 das Wort »Yō-wī« auf?", "en": "Among which people did William Ridley record the word 'Yō-wī' in 1875?" },
+        "antworten": { "de": ["Bei den Gamilaraay", "Bei den Maori", "Bei den Inuit"], "en": ["The Gamilaraay", "The Māori", "The Inuit"] }
+      },
+      {
+        "frage": { "de": "Aus welcher Gegend kommen die meisten Yowie-Sichtungen?", "en": "Which area do most yowie sightings come from?" },
+        "antworten": { "de": ["Springbrook in Queensland", "Der Insel Tasmanien", "Der Stadt Perth"], "en": ["Springbrook in Queensland", "The island of Tasmania", "The city of Perth"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Holzfäller schwört, er habe im Schlamm einen Fußabdruck gefunden, so lang wie sein Unterarm.",
+      "en": "A woodcutter swears he found a footprint in the mud as long as his forearm."
+    },
+    "gruss": {
+      "de": "Hrrmm. Du hast mich gefunden. Das schafft fast keiner. Aber kannst du auch raten?",
+      "en": "Hrrmm. You found me. Almost nobody manages that. But can you guess, too?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Je mehr du davon machst, desto mehr lässt du hinter dir. Was ist das?",
+        "en": "The more of them you make, the more you leave behind. What are they?"
+      },
+      "antworten": { "de": ["Fußspuren", "Schatten", "Krümel"], "en": ["Footprints", "Shadows", "Crumbs"] },
+      "geloest": {
+        "de": "Fußspuren! Hrrmm. Und meine sind die größten. Nur glaubt sie mir keiner.",
+        "en": "Footprints! Hrrmm. And mine are the biggest. Only nobody believes them."
+      },
+      "falsch": {
+        "de": "Hrrmm, nein. Schau doch mal nach unten in den Schlamm.",
+        "en": "Hrrmm, no. Just look down into the mud."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "min-min-light": {
+    "name": { "de": "Min-Min-Licht", "en": "Min Min Light" },
+    "hintergrund": {
+      "de": "Rätselhaftes Licht im australischen Outback, das über dem Horizont schwebt und nachts Reisenden folgt.",
+      "en": "Mysterious light in the Australian outback that hovers above the horizon and follows travellers at night."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Das Min-Min-Licht ist eine Lichterscheinung, von der im australischen Outback oft berichtet wird. Meist sind es unscharfe, scheibenförmige Lichter, die knapp über dem Horizont zu schweben scheinen.",
+        "origin_and_history": "Mehrere Völker der Aborigines erzählten schon vor der Ankunft der Europäer von solchen Lichtern. Woher der Name kommt, ist unsicher: vielleicht aus einer Sprache der Gegend um Cloncurry, vielleicht vom Min-Min-Hotel, wo ein Viehhirte 1918 das Licht gesehen haben soll. Beides ist nicht bewiesen.",
+        "stories_and_traits": "Die Lichter sind meist weiß, manchmal wechseln sie von Weiß zu Rot und Grün. Es heißt, sie folgten Menschen oder kämen auf sie zu, verschwänden, wenn man auf sie schießt, und tauchten später wieder auf. Wer eines fange, komme nie zurück, sagt man.",
+        "today": "Berichte kommen vor allem aus dem Channel Country zwischen Brewarrina und Boulia. Der Forscher Jack Pettigrew schlug 2003 eine Fata Morgana als Erklärung vor: Licht, etwa von Autoscheinwerfern weit hinter dem Horizont, wird durch Luftschichten verschiedener Temperatur gebogen und erscheint plötzlich schwebend.",
+        "think_about_it": "Eine Luftspiegelung kann Dinge zeigen, die eigentlich hinter dem Horizont liegen. Hast du schon einmal etwas gesehen, das ganz anders war, als es aussah?"
+      },
+      "en": {
+        "summary": "The Min Min light is a light phenomenon often reported in the Australian outback. Usually it is fuzzy, disc-shaped lights that seem to hover just above the horizon.",
+        "origin_and_history": "Several Aboriginal peoples told of such lights before Europeans arrived. Where the name comes from is uncertain: perhaps from a language of the area around Cloncurry, perhaps from the Min Min Hotel, where a stockman is said to have seen the light in 1918. Neither is proven.",
+        "stories_and_traits": "The lights are usually white, sometimes changing from white to red and green. It is said that they follow people or come towards them, vanish when shot at and reappear later. Whoever catches one never comes back, people say.",
+        "today": "Reports come mainly from the Channel Country between Brewarrina and Boulia. In 2003 the scientist Jack Pettigrew suggested a Fata Morgana as the explanation: light, for example from car headlights far beyond the horizon, is bent by layers of air at different temperatures and suddenly appears to hover.",
+        "think_about_it": "A mirage can show things that are really beyond the horizon. Have you ever seen something that was quite different from how it looked?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Min_Min_light"],
+    "korrekturen": "Korrigiert: Die Herkunft des Namens vom Min-Min-Hotel ist laut Quelle nicht bewiesen. Präzisiert: Berichte aus dem ganzen Outback, vor allem Channel Country, nicht nur Queensland. Ergänzt: Farben, Volksglauben, Pettigrews Fata-Morgana-Erklärung (2003).",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Welche Erklärung schlug Jack Pettigrew 2003 vor?", "en": "Which explanation did Jack Pettigrew suggest in 2003?" },
+        "antworten": { "de": ["Eine Fata Morgana", "Kugelblitze", "Leuchtende Pilze"], "en": ["A Fata Morgana mirage", "Ball lightning", "Glowing mushrooms"] }
+      },
+      {
+        "frage": { "de": "Was passiert laut Volksglauben, wenn man auf das Licht schießt?", "en": "According to folk belief, what happens if you shoot at the light?" },
+        "antworten": { "de": ["Es verschwindet und taucht später wieder auf", "Es zerspringt in Sterne", "Es wird zu einem Vogel"], "en": ["It vanishes and reappears later", "It shatters into stars", "It turns into a bird"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Viehtreiber erzählt, ein Licht sei ihm die halbe Nacht gefolgt, und als er anhielt, habe es auch angehalten.",
+      "en": "A drover says a light followed him half the night, and when he stopped, it stopped too."
+    },
+    "gruss": {
+      "de": "Ein weißes Leuchten schwebt vor dir, mal näher, mal ferner, und flüstert: Rate, was ich bin.",
+      "en": "A white glow hovers in front of you, now nearer, now farther, and whispers: Guess what I am."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich laufe immer vor dir her. Gehst du auf mich zu, weiche ich zurück. Einholen kannst du mich nie. Was bin ich?",
+        "en": "I always run ahead of you. If you walk towards me, I move back. You can never catch me. What am I?"
+      },
+      "antworten": { "de": ["Der Horizont", "Der Mond", "Der Wind"], "en": ["The horizon", "The moon", "The wind"] },
+      "geloest": {
+        "de": "Der Horizont. Und ich schwebe gleich darüber. Gute Reise!",
+        "en": "The horizon. And I hover just above it. Safe travels!"
+      },
+      "falsch": {
+        "de": "Falsch … Schau doch mal ganz weit nach vorn, dorthin, wo der Himmel die Erde berührt.",
+        "en": "Wrong ... Look far ahead, to where the sky touches the earth."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "wandjina": {
+    "name": { "de": "Wandjina", "en": "Wandjina" },
+    "hintergrund": {
+      "de": "Wolken- und Regenwesen aus der Kimberley-Region, ohne Mund gemalt. Ihre Felsbilder werden bis heute erneuert.",
+      "en": "Cloud and rain beings from the Kimberley region, painted without a mouth. Their rock paintings are still renewed today."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Wandjina (auch Wanjina) sind Wolken- und Regenwesen im Glauben der Worrorra, Ngarinyin und Wunambal im Nordwesten Australiens. Sie sind auf Felsbildern in der Kimberley-Region dargestellt.",
+        "origin_and_history": "Die Wandjina-Malereien sind sehr alt; ihr Stil wird auf etwa 3800 bis 4000 Jahre geschätzt, in eine Zeit, als nach langer Dürre wieder regelmäßig Monsunregen fiel. Gemalt werden sie in Schwarz, Rot und Gelb auf Weiß. Sie haben große Oberkörper und Köpfe und meist keinen Mund; Linien um den Kopf zeigen Blitze.",
+        "stories_and_traits": "Nach der Überlieferung schufen die Wandjina die Landschaft und ihre Menschen. Als sie ihr Ende nahen fühlten, malten sie sich selbst an Höhlenwände und gingen in ein Wasserloch. Wer das Gesetz bricht, den sollen sie mit Fluten, Blitzen und Wirbelstürmen strafen.",
+        "today": "Die Menschen der Gemeinschaft Mowanjum erneuern die Bilder. Man glaubt, dass das jährliche Nachmalen im Dezember oder Januar den Monsun bringt; an einer Stelle liegen mehr als 40 Farbschichten übereinander. 2016 projizierte der Künstler Donny Woolagoodja einen Wandjina auf das Opernhaus von Sydney. Die Bilder sollen mit Respekt behandelt werden.",
+        "think_about_it": "Die Wandjina-Bilder werden seit Tausenden von Jahren immer wieder neu gemalt. Was gibt es in deiner Familie oder deinem Ort, das man pflegt, damit es nicht verloren geht?"
+      },
+      "en": {
+        "summary": "The Wandjina (also Wanjina) are cloud and rain beings in the beliefs of the Worrorra, Ngarinyin and Wunambal peoples in north-western Australia. They are shown in rock paintings in the Kimberley region.",
+        "origin_and_history": "The Wandjina paintings are very old; their style is estimated at about 3,800 to 4,000 years, a time when regular monsoon rains returned after a long drought. They are painted in black, red and yellow on white. They have large upper bodies and heads and usually no mouth; lines around the head show lightning.",
+        "stories_and_traits": "According to tradition, the Wandjina created the landscape and its people. When they felt their end approaching, they painted themselves on cave walls and went into a waterhole. Those who break the law are said to be punished by them with floods, lightning and cyclones.",
+        "today": "The people of the Mowanjum community renew the paintings. It is believed that the yearly repainting in December or January brings the monsoon; at one site there are more than 40 layers of paint. In 2016 the artist Donny Woolagoodja projected a Wandjina onto the Sydney Opera House. The paintings are to be treated with respect.",
+        "think_about_it": "The Wandjina paintings have been repainted again and again for thousands of years. What is there in your family or town that people look after so that it is not lost?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Wandjina"],
+    "korrekturen": "Entwurf bestätigt (Kimberley, Regen und Schöpfung, kein Mund, Nachmalen). »Große Augen« steht nicht in der Quelle und wurde weggelassen. Ergänzt: Alter des Stils, Blitzlinien, Strafe für Gesetzesbrecher, 40 Farbschichten, Woolagoodja 2016. Heiliges Wesen: Das Gespräch führt eine Hüterin der Tradition. Hinweis fürs Spiel: Die Bilder sind heilig; eine Karten-Grafik sollte kein nachgemaltes Felsbild sein.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Was fehlt den Wandjina auf den Felsbildern meistens?", "en": "What do the Wandjina in the rock paintings usually lack?" },
+        "antworten": { "de": ["Der Mund", "Die Augen", "Die Hände"], "en": ["A mouth", "Eyes", "Hands"] }
+      },
+      {
+        "frage": { "de": "Was soll das jährliche Nachmalen der Bilder bringen?", "en": "What is the yearly repainting of the images believed to bring?" },
+        "antworten": { "de": ["Den Monsunregen", "Eine gute Ernte an Gold", "Den Frühling mit Schnee"], "en": ["The monsoon rain", "A good harvest of gold", "Spring with snow"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Künstlerin aus dem Norden erzählt, dass bald die Zeit kommt, in der ihre Familie die alten Regenbilder frisch malt.",
+      "en": "An artist from the north says the time is coming soon when her family repaints the old rain images."
+    },
+    "gruss": {
+      "de": "Willkommen auf unserem Land. Setz dich in den Schatten des Felsens und hör zu.",
+      "en": "Welcome to our country. Sit in the shade of the rock and listen."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        { "de": "Ich gehöre zu den Menschen, die für die Wandjina sorgen. Sie haben dieses Land und seine Menschen gemacht.", "en": "I belong to the people who care for the Wandjina. They made this country and its people." },
+        { "de": "Sie bringen die Wolken und den Regen. Wenn wir ihre Bilder im Felsen frisch malen, kommt der Monsun.", "en": "They bring the clouds and the rain. When we repaint their images in the rock, the monsoon comes." },
+        { "de": "Ihre Bilder sind keine gewöhnlichen Bilder. Darum bitten wir alle Gäste, sie mit Respekt zu behandeln.", "en": "Their images are not ordinary pictures. That is why we ask all visitors to treat them with respect." }
+      ],
+      "dank": {
+        "de": "Danke, dass du zugehört hast. Möge der Regen zur richtigen Zeit zu dir kommen.",
+        "en": "Thank you for listening. May the rain come to you at the right time."
+      }
+    }
+  },
+  "mngwa": {
+    "name": { "de": "Mngwa", "en": "Mngwa" },
+    "hintergrund": {
+      "de": "Riesige Katze aus Erzählungen Tansanias, wilder als ein Löwe und flinker als ein Leopard. Man nennt sie auch Nunda.",
+      "en": "Giant cat from tales of Tanzania, fiercer than a lion and nimbler than a leopard. It is also called the nunda."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Mngwa, auch Nunda genannt, ist eine riesige Raubkatze aus Volkserzählungen in Tansania. Sie soll nachts um die Dörfer schleichen.",
+        "origin_and_history": "Erzählungen über den Mngwa gibt es in Tansania schon lange. 1938 wurde dem britischen Beamten William Hitchens im damaligen Tanganjika berichtet, eine ungeheure Katze greife nachts Menschen an. Man fand riesige Pfotenabdrücke, größer als die jeder bekannten Großkatze.",
+        "stories_and_traits": "Der Mngwa soll wilder als ein Löwe und flinker als ein Leopard sein. Manche glauben, er sei ein Gestaltwandler, tagsüber ein Mensch und nachts eine Katze. Hitchens selbst hielt ihn für einen ungewöhnlich großen Löwen.",
+        "today": "Beweise für den Mngwa gibt es keine. Er gehört zu den vielen Geschichten von Werkatzen, die man auf der ganzen Welt erzählt, von Afrika über Asien bis nach Amerika.",
+        "think_about_it": "Ein großer Pfotenabdruck kann viele Geschichten auslösen. Wie könnte man herausfinden, welches Tier ihn wirklich hinterlassen hat?"
+      },
+      "en": {
+        "summary": "The mngwa, also called the nunda, is a giant big cat from folk tales in Tanzania. It is said to prowl around villages at night.",
+        "origin_and_history": "Tales of the mngwa have long been told in Tanzania. In 1938 the British official William Hitchens, in what was then Tanganyika, was told that a monstrous cat was attacking people at night. Huge paw prints were found, bigger than those of any known big cat.",
+        "stories_and_traits": "The mngwa is said to be fiercer than a lion and nimbler than a leopard. Some believe it is a shape-shifter, a human by day and a cat by night. Hitchens himself thought it was an unusually large lion.",
+        "today": "There is no proof of the mngwa. It belongs to the many stories of were-cats told all over the world, from Africa and Asia to the Americas.",
+        "think_about_it": "A big paw print can spark many stories. How could you find out which animal really left it?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Werecat"],
+    "korrekturen": "Korrigiert: Der Bericht stammt von 1938 (William Hitchens), nicht aus den 1920ern; Patrick Bowen wird in der Quelle nicht genannt. Die Bedeutung »der Seltsame«, die graue, gestromte Fellfarbe und »Küste« stehen nicht in der Quelle und wurden weggelassen. Dünne Quelle: nur ein kurzer Abschnitt im Wikipedia-Artikel »Werecat« (Mngwa leitet dorthin weiter).",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Welchen anderen Namen hat der Mngwa?", "en": "What other name does the mngwa have?" },
+        "antworten": { "de": ["Nunda", "Simba", "Chui"], "en": ["Nunda", "Simba", "Chui"] }
+      },
+      {
+        "frage": { "de": "Was hielt William Hitchens 1938 für die Ursache der Berichte?", "en": "What did William Hitchens think was behind the reports in 1938?" },
+        "antworten": { "de": ["Einen ungewöhnlich großen Löwen", "Einen entlaufenen Tiger", "Einen Bären"], "en": ["An unusually large lion", "An escaped tiger", "A bear"] }
+      }
+    ],
+    "spur": {
+      "de": "Die Dorfwache hat am Morgen Pfotenabdrücke gefunden, so groß wie ein Teller, und nachts ein Grollen gehört.",
+      "en": "The village guard found paw prints as big as a plate this morning and heard a growl in the night."
+    },
+    "gruss": {
+      "de": "Grrrrr … Zwei gelbe Augen leuchten im Gras, viel zu weit auseinander für einen Leoparden.",
+      "en": "Grrrrr ... Two yellow eyes glow in the grass, much too far apart for a leopard."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "nandi-bear-chemosit": {
+    "name": { "de": "Nandi-Bär (Chemosit)", "en": "Nandi Bear (Chemosit)" },
+    "hintergrund": {
+      "de": "Kräftiges Nachtraubtier aus Kenia mit abfallendem Rücken, das sich auf die Hinterbeine stellen soll. Die Nandi nennen es Kerit.",
+      "en": "Powerful night predator from Kenya with a sloping back that is said to rear up on its hind legs. The Nandi call it kerit."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Nandi-Bär ist ein rätselhaftes Tier, von dem in Ostafrika berichtet wird. Benannt ist er nach dem Volk der Nandi im Westen Kenias; andere Namen sind Chemosit und Kerit, der Name in der Sprache der Nandi.",
+        "origin_and_history": "Sichtungen wurden im 19. und frühen 20. Jahrhundert gemeldet. 1914 veröffentlichte der Brite C. W. Hobley die Zeichnung eines angeblichen Fußabdrucks. Echte Bären gibt es in Afrika südlich der Sahara nicht, deshalb war das Rätsel groß.",
+        "stories_and_traits": "Der Nandi-Bär soll ein wildes, sehr kräftiges Raubtier mit abfallendem Rücken sein, an der Schulter über 1,20 Meter hoch. Er sei nachts unterwegs, könne sich auf die Hinterbeine stellen und greife Menschen und Tiere an. Nach Erzählungen hat er rötliches Fell und lange Füße.",
+        "today": "Fachleute glauben nicht, dass es ihn gibt. Als Erklärung wurden Tüpfelhyänen vorgeschlagen, Honigdachse oder sogar ausgestorbene Tiere wie die Chalicotherien, deren Knochen man in Afrika fand. In Spielbüchern und Rollenspielen taucht der Chemosit als Ungeheuer auf.",
+        "think_about_it": "Forscher haben ganz verschiedene Tiere als Erklärung vorgeschlagen. Warum ist es so schwer, ein Tier nur nach Beschreibungen von Augenzeugen zu bestimmen?"
+      },
+      "en": {
+        "summary": "The Nandi bear is a mysterious animal reported in East Africa. It is named after the Nandi people of western Kenya; other names are chemosit and kerit, its name in the Nandi language.",
+        "origin_and_history": "Sightings were reported in the 19th and early 20th centuries. In 1914 the Briton C. W. Hobley published a drawing of a supposed footprint. There are no real bears in Africa south of the Sahara, so the puzzle was great.",
+        "stories_and_traits": "The Nandi bear is said to be a fierce, very powerful predator with a sloping back, over 1.2 metres tall at the shoulder. It supposedly comes out at night, can stand on its hind legs and attacks people and animals. According to tales it has reddish fur and long feet.",
+        "today": "Scientists do not believe it exists. Suggested explanations include spotted hyenas, honey badgers or even extinct animals such as chalicotheres, whose bones were found in Africa. The chemosit appears as a monster in gamebooks and role-playing games.",
+        "think_about_it": "Researchers have suggested very different animals as the explanation. Why is it so hard to identify an animal only from eyewitness descriptions?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Nandi_bear"],
+    "korrekturen": "Entwurf bestätigt (Nandi, Chemosit, Kerit, Erklärungen Hyäne und Honigdachs, Chalicotherium). »Geoffrey Williams 1905« steht nicht in der Quelle; 1905 stellte Meinertzhagen eine Vermutung an. Die Kurzschnauzenhyäne wird nicht genannt und wurde weggelassen. Grausame Einzelheiten (Skalpieren) weggelassen. Der Satz über fehlende Bären südlich der Sahara ist allgemeines Wissen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Nach welchem Volk ist der Nandi-Bär benannt?", "en": "Which people is the Nandi bear named after?" },
+        "antworten": { "de": ["Nach den Nandi im Westen Kenias", "Nach den Zulu in Südafrika", "Nach den Tuareg in der Sahara"], "en": ["The Nandi of western Kenya", "The Zulu of South Africa", "The Tuareg of the Sahara"] }
+      },
+      {
+        "frage": { "de": "Welches echte Tier wurde als Erklärung für den Nandi-Bären vorgeschlagen?", "en": "Which real animal has been suggested as an explanation for the Nandi bear?" },
+        "antworten": { "de": ["Die Tüpfelhyäne", "Der Gorilla", "Das Erdferkel"], "en": ["The spotted hyena", "The gorilla", "The aardvark"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Hirte erzählt, er habe nachts etwas Großes mit abfallendem Rücken am Gatter gesehen, das sich plötzlich aufrichtete.",
+      "en": "A herder says he saw something big with a sloping back at the gate one night, and it suddenly reared up."
+    },
+    "gruss": {
+      "de": "Ein schweres Schnauben in der Dunkelheit. Dann richtet sich ein zotteliger Schatten auf zwei Beine auf.",
+      "en": "A heavy snort in the dark. Then a shaggy shadow rears up on two legs."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "zimwi": {
+    "name": { "de": "Zimwi", "en": "Zimwi" },
+    "hintergrund": {
+      "de": "Gefräßiger Unhold aus ostafrikanischen Märchen. Er sperrt ein singendes Mädchen in eine Trommel, doch kluge Eltern überlisten ihn.",
+      "en": "Greedy ogre from East African fairy tales. He shuts a singing girl in a drum, but clever parents outwit him."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Zimwi (Mehrzahl Mazimwi) ist ein Unhold aus Märchen auf Swahili und anderen Bantusprachen in Ost- und Südafrika. Er ist eine Schreckgestalt, so wie der »schwarze Mann« in Europa.",
+        "origin_and_history": "Der Zimwi ist in vielen afrikanischen Volksmärchen der Inbegriff des Bösen. Er gilt als gierig und gefräßig, aber nicht besonders klug. Die Märchen wurden mündlich weitergegeben und später in Büchern nacherzählt.",
+        "stories_and_traits": "In einem bekannten Märchen fängt der Zimwi am Fluss ein Mädchen, Tselane, das wunderschön singen kann. Er sperrt sie in eine Trommel und zieht von Dorf zu Dorf; wenn die Trommel »singt«, bekommt er ein Festmahl. Ihre Eltern suchen sie überall und finden ihn schließlich. Sie lassen ihn essen und trinken, bis er einschläft, holen das Mädchen heraus und setzen stattdessen einen Bienenschwarm hinein. Als der Zimwi die Trommel öffnet, jagen ihn die Bienen für immer davon.",
+        "today": "Das Märchen gibt es in mehreren Bilderbüchern, etwa »When the Drum Sang« von Anne Rockwell (1970) oder »Little Sister and the Zimwi« von Verna Aardema (1969). Erzählerinnen und Erzähler tragen es bis heute vor.",
+        "think_about_it": "Die Eltern besiegen den Zimwi nicht mit Gewalt, sondern mit einer List. Kennst du andere Märchen, in denen Klugheit stärker ist als Kraft?"
+      },
+      "en": {
+        "summary": "The zimwi (plural mazimwi) is an ogre from fairy tales in Swahili and other Bantu languages in East and Southern Africa. It is a bogeyman, like the bogeyman in European stories.",
+        "origin_and_history": "In many African folk tales the zimwi is the very picture of evil. It is greedy and gluttonous, but not particularly clever. The tales were passed on by word of mouth and later retold in books.",
+        "stories_and_traits": "In a well-known tale the zimwi catches a girl, Tselane, by the river, who can sing beautifully. He shuts her in a drum and goes from village to village; when the drum 'sings', he is given a feast. Her parents search everywhere and finally find him. They let him eat and drink until he falls asleep, take the girl out and put a swarm of bees inside instead. When the zimwi opens the drum, the bees chase him away for good.",
+        "today": "The tale exists in several picture books, such as 'When the Drum Sang' by Anne Rockwell (1970) or 'Little Sister and the Zimwi' by Verna Aardema (1969). Storytellers still tell it today.",
+        "think_about_it": "The parents do not defeat the zimwi with force, but with a trick. Do you know other fairy tales in which cleverness is stronger than strength?"
+      }
+    },
+    "quellen": ["https://ils.unc.edu/~sturm/storytelling/cuecards/drumsang.html"],
+    "korrekturen": "Wikipedia-Seiten »Zimwi« und »Swahili mythology« gibt es nicht (404). Gelesen: eine Erzählkarte der University of North Carolina zu Anne Rockwells »When the Drum Sang«, die den Zimwi als gefräßigen Schreckmann beschreibt. Die Herkunft wird dort allgemein den Bantu zugeschrieben; der Name Tselane stammt aus dieser Fassung. Das Fressen von Kindern aus dem Entwurf wurde weggelassen. FSK von 12 auf null (Märchen mit gutem Ende). Dünne Quelle.",
+    "fsk": null,
+    "fsk_grund": "Märchen mit gutem Ende, ohne verstörende Einzelheiten.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Worin sperrt der Zimwi das singende Mädchen ein?", "en": "What does the zimwi shut the singing girl in?" },
+        "antworten": { "de": ["In eine Trommel", "In einen Kürbis", "In eine Truhe"], "en": ["A drum", "A pumpkin", "A chest"] }
+      },
+      {
+        "frage": { "de": "Was legen die Eltern statt des Mädchens in die Trommel?", "en": "What do the parents put into the drum instead of the girl?" },
+        "antworten": { "de": ["Einen Bienenschwarm", "Einen Stein", "Eine Schlange"], "en": ["A swarm of bees", "A stone", "A snake"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Mann zieht mit einer großen Trommel durch die Dörfer, und die Kinder sagen, die Trommel singe mit einer Mädchenstimme.",
+      "en": "A man travels through the villages with a big drum, and the children say the drum sings with a girl's voice."
+    },
+    "gruss": {
+      "de": "Hunger! Ich habe Hunger! Und du siehst aus, als hättest du etwas zu essen dabei!",
+      "en": "Hungry! I am hungry! And you look as if you have something to eat with you!"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "buda": {
+    "name": { "de": "Buda", "en": "Buda" },
+    "hintergrund": {
+      "de": "Volksglaube aus Äthiopien: Jemand mit dem bösen Blick werde nachts zur Hyäne. Der Glaube traf oft unschuldige Menschen.",
+      "en": "Folk belief from Ethiopia: someone with the evil eye turns into a hyena at night. The belief often struck innocent people."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Buda ist ein Volksglaube in Äthiopien und Eritrea. Er besagt, dass manche Menschen den »bösen Blick« haben, anderen damit schaden und sich in Hyänen verwandeln können.",
+        "origin_and_history": "Die Buda-Kraft wurde vor allem Menschen aus anderen gesellschaftlichen Gruppen zugeschrieben, besonders Schmieden und anderen Handwerkern sowie den Beta Israel, den äthiopischen Juden. Das amharische Wort für Handwerker wurde sogar gleichbedeutend mit »einer mit dem bösen Blick« gebraucht. Man glaubte, die Kraft entstehe aus Neid.",
+        "stories_and_traits": "Es hieß, ein Buda nehme die Gestalt einer Hyäne an, um jemandem zu schaden, ohne erkannt zu werden. Zum Schutz trug man Amulette, die Kitab genannt werden; sie werden von Debtera hergestellt, gelehrten Laien der Kirche. Auch orthodoxe Priester sprachen Gebete gegen den bösen Blick.",
+        "today": "Der Glaube ist in Äthiopien noch verbreitet und kommt auch im Sudan, in Tansania und in Marokko vor. Fachleute zeigen, wie er Handwerker und Minderheiten ausgrenzte: Menschen wurden verdächtigt, nur weil sie anders arbeiteten oder lebten.",
+        "think_about_it": "Der Buda-Glaube machte ganze Gruppen verdächtig. Wo erlebst du, dass Menschen wegen ihres Berufs, ihrer Herkunft oder ihres Glaubens vorschnell beurteilt werden?"
+      },
+      "en": {
+        "summary": "Buda is a folk belief in Ethiopia and Eritrea. It holds that some people have the 'evil eye', harm others with it and can turn into hyenas.",
+        "origin_and_history": "The buda power was attributed above all to people from other social groups, especially blacksmiths and other craftspeople and the Beta Israel, the Jews of Ethiopia. The Amharic word for craftsman was even used to mean 'one with the evil eye'. The power was thought to come from envy.",
+        "stories_and_traits": "It was said that a buda takes the shape of a hyena to harm someone without being recognised. For protection people wore amulets called kitab, made by debtera, learned lay members of the church. Orthodox priests also said prayers against the evil eye.",
+        "today": "The belief is still widespread in Ethiopia and is also found in Sudan, Tanzania and Morocco. Scholars show how it excluded craftspeople and minorities: people were suspected simply because they worked or lived differently.",
+        "think_about_it": "The buda belief made whole groups suspect. Where do you see people being judged too quickly because of their job, their origin or their faith?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Buda_(folklore)"],
+    "korrekturen": "Begegnung von by_alignment_roll auf riddle geändert: lebender Volksglaube, der echte Menschen (Handwerker, Beta Israel) als »Buda« verdächtigte; ein Kampf gegen sie wäre unpassend. Entwurf bestätigt; Töpfer und »nachts« stehen nicht in der Quelle. Korrigiert: Die Heiler sind laut Quelle Debtera (Kitab-Amulette) und Priester, nicht Zar-Heiler. Der Text betont die Ausgrenzung.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "In welches Tier soll sich ein Buda verwandeln?", "en": "Which animal is a buda said to turn into?" },
+        "antworten": { "de": ["In eine Hyäne", "In einen Geier", "In einen Schakal"], "en": ["A hyena", "A vulture", "A jackal"] }
+      },
+      {
+        "frage": { "de": "Wie heißen die Schutzamulette gegen den bösen Blick?", "en": "What are the protective amulets against the evil eye called?" },
+        "antworten": { "de": ["Kitab", "Ankh", "Hamsa"], "en": ["Kitab", "Ankh", "Hamsa"] }
+      }
+    ],
+    "spur": {
+      "de": "Am Markt tuscheln Leute über die Schmiedin, doch ein alter Mann sagt: Wer Böses über andere redet, hat selbst den bösen Blick.",
+      "en": "At the market people whisper about the blacksmith, but an old man says: whoever speaks ill of others has the evil eye himself."
+    },
+    "gruss": {
+      "de": "Hihihi … Eine Hyäne lacht in der Dunkelheit. Aber ist es wirklich nur eine Hyäne?",
+      "en": "Hee-hee-hee ... A hyena laughs in the dark. But is it really just a hyena?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was kann man brechen, ohne es je anzufassen?",
+        "en": "What can you break without ever touching it?"
+      },
+      "antworten": { "de": ["Ein Versprechen", "Ein Spiegel", "Ein Ei"], "en": ["A promise", "A mirror", "An egg"] },
+      "geloest": {
+        "de": "Ein Versprechen. Und Vertrauen bricht man genauso leicht, mit einem bösen Wort über andere. Denk daran.",
+        "en": "A promise. And trust breaks just as easily, with an unkind word about others. Remember that."
+      },
+      "falsch": {
+        "de": "Hihihi, nein. Das, was ich meine, kann man nicht in die Hand nehmen.",
+        "en": "Hee-hee, no. What I mean cannot be held in your hand."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "kaggen-the-mantis": {
+    "name": { "de": "/Kaggen, die Gottesanbeterin", "en": "/Kaggen the Mantis" },
+    "hintergrund": {
+      "de": "Schöpfer und Schelm der San im südlichen Afrika, meist eine Gottesanbeterin. Sein liebstes Tier ist die Elenantilope.",
+      "en": "Creator and trickster of the San of southern Africa, usually a praying mantis. His favourite animal is the eland."
+    },
+    "wiki": {
+      "de": {
+        "summary": "/Kaggen (gesprochen mit einem Klicklaut am Anfang) ist eine Schöpfer- und Heldenfigur der San, der Ureinwohner des südlichen Afrikas. Er ist zugleich ein Schelm, der seine Gestalt wechseln kann, und erscheint meist als Gottesanbeterin.",
+        "origin_and_history": "Viele Geschichten über /Kaggen wurden im 19. Jahrhundert von Angehörigen der /Xam, einer Gruppe der San, erzählt und von dem Sprachforscher Wilhelm Bleek aufgeschrieben. Er kann auch als Elenantilope, Laus, Schlange oder Raupe auftreten. Seine Frau Coti erscheint als Klippschliefer und gilt als Mutter der Bienen; ihre angenommene Tochter ist ein Stachelschwein.",
+        "stories_and_traits": "Die Elenantilope ist /Kaggens Lieblingstier. In einer Geschichte töten seine Söhne die Antilope zu früh. Aus ihrem Blut, das er in einen Topf gibt, werden zuerst Schlangen, dann Kuhantilopen; erst als seine Frau es mit Fett verrührt, entsteht eine große Herde Elenantilopen. So, heißt es, kam das Fleisch zu den Menschen, und darum ist die Elenantilope bis heute scheu.",
+        "today": "Felsbilder der San zeigen oft Elenantilopen, und Forscher wie David Lewis-Williams deuten sie mit Hilfe dieser Geschichten. Die Überlieferungen sind ein wertvolles Erbe der San, die heute in Südafrika, Namibia und Botswana leben.",
+        "think_about_it": "/Kaggen ist Schöpfer und Schelm zugleich, er macht Gutes und auch Fehler. Warum könnte es wichtig sein, dass auch große Helden Fehler machen?"
+      },
+      "en": {
+        "summary": "/Kaggen (spoken with a click sound at the start) is a creator and hero figure of the San, the first peoples of southern Africa. He is also a trickster who can change his shape, and usually appears as a praying mantis.",
+        "origin_and_history": "Many stories about /Kaggen were told in the 19th century by members of the /Xam, a San group, and written down by the linguist Wilhelm Bleek. He can also appear as an eland, a louse, a snake or a caterpillar. His wife Coti appears as a rock hyrax and is called the mother of bees; their adopted daughter is a porcupine.",
+        "stories_and_traits": "The eland is /Kaggen's favourite animal. In one story his sons kill the eland too early. Its blood, which he puts in a pot, turns first into snakes, then into hartebeest; only when his wife stirs it with fat does a great herd of eland appear. That, it is said, is how meat came to people, and why the eland is shy to this day.",
+        "today": "San rock paintings often show eland, and researchers such as David Lewis-Williams interpret them with the help of these stories. The traditions are a precious heritage of the San, who live today in South Africa, Namibia and Botswana.",
+        "think_about_it": "/Kaggen is both creator and trickster; he does good things and also makes mistakes. Why might it matter that even great heroes make mistakes?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/%C7%80Kaggen"],
+    "korrekturen": "Entwurf bestätigt (Gottesanbeterin, Schöpfer und Schelm, Elenantilope, Bleek). Lucy Lloyd und »Träumen« stehen nicht in der Quelle und wurden weggelassen; ebenso der Mond aus dem Schuh. Ergänzt: Familie, Elenantilopen-Geschichte. Die heutigen Wohnländer der San sind allgemeines Wissen. Das Gespräch führt ein Erzähler der San.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Welches Tier ist /Kaggens Lieblingstier?", "en": "Which animal is /Kaggen's favourite?" },
+        "antworten": { "de": ["Die Elenantilope", "Der Elefant", "Das Zebra"], "en": ["The eland", "The elephant", "The zebra"] }
+      },
+      {
+        "frage": { "de": "Als welches Tier erscheint /Kaggens Frau Coti?", "en": "As which animal does /Kaggen's wife Coti appear?" },
+        "antworten": { "de": ["Als Klippschliefer", "Als Strauß", "Als Erdmännchen"], "en": ["As a rock hyrax", "As an ostrich", "As a meerkat"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Junge zeigt auf eine grüne Gottesanbeterin am Zaun und sagt, sein Großvater grüße sie immer höflich.",
+      "en": "A boy points at a green praying mantis on the fence and says his grandfather always greets it politely."
+    },
+    "gruss": {
+      "de": "Komm ans Feuer, die Nacht ist lang. Ich erzähle dir von dem Kleinen mit den gefalteten Armen.",
+      "en": "Come to the fire, the night is long. I will tell you about the little one with folded arms."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        { "de": "Meine Großeltern erzählten von /Kaggen. Er ist klein wie eine Gottesanbeterin, aber er hat vieles in der Welt gemacht.", "en": "My grandparents told of /Kaggen. He is small like a praying mantis, but he made many things in the world." },
+        { "de": "Er liebt die Elenantilope mehr als alles andere. Als sie zu früh getötet wurde, schuf er aus ihrem Blut eine ganze Herde.", "en": "He loves the eland more than anything. When it was killed too early, he made a whole herd from its blood." },
+        { "de": "Manchmal ist er auch ein Schelm und macht Dummheiten. Darum lachen wir viel, wenn wir von ihm erzählen.", "en": "Sometimes he is also a trickster and does foolish things. That is why we laugh a lot when we tell of him." }
+      ],
+      "dank": {
+        "de": "Du hast gut zugehört. Wenn du eine Gottesanbeterin siehst, denk an unsere Geschichten.",
+        "en": "You listened well. When you see a praying mantis, think of our stories."
+      }
+    }
+  },
+  "aisha-qandisha": {
+    "name": { "de": "Aisha Qandisha", "en": "Aisha Qandisha" },
+    "hintergrund": {
+      "de": "Dschinniya aus Marokko, die als schöne Frau mit Ziegen- oder Kamelbeinen am nebligen Wasser erscheint. Sie fürchtet Stahl.",
+      "en": "Jinniyya from Morocco who appears by misty water as a beautiful woman with goat or camel legs. She fears steel."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Aisha Qandisha (auch Aicha Kandicha) ist eine Gestalt aus der marokkanischen Volksüberlieferung. Sie gilt als Dschinniya, also als weiblicher Dschinn, der seine Gestalt wechseln kann.",
+        "origin_and_history": "Über ihre Herkunft gibt es verschiedene Ideen. Der Forscher Edvard Westermarck vermutete 1926 eine Verbindung zu alten Göttinnen wie Astarte; das gilt heute als überholt. Eine andere Erzählung sagt, sie sei eine Frau aus El Jadida gewesen, die im 16. Jahrhundert gegen die Portugiesen kämpfte.",
+        "stories_and_traits": "Meist erscheint sie als schöne junge Frau mit den Beinen einer Ziege oder eines Kamels, und zwar in der Nähe von nebligem Wasser: am Meer bei Tanger, am Fluss Sebou oder an einem Kanal in Fès. Es heißt, sie führe Männer in die Irre und fürchte Messer und Nadeln aus Stahl. Ihr männlicher Begleiter heißt Hammu Qayyu.",
+        "today": "Bruderschaften wie die Hamadsha halten bis heute Rituale mit Musik und Trance ab, in denen sie und andere Dschinn eine Rolle spielen. Das Gnawa-Musikstück »Lalla Aicha« ist nach ihr benannt, und 2020 erschien ein französischer Horrorfilm über sie.",
+        "think_about_it": "Viele Geschichten über gefährliche Wesen spielen am Wasser. Warum könnten Menschen gerade Flüsse und Nebel unheimlich finden?"
+      },
+      "en": {
+        "summary": "Aisha Qandisha (also Aicha Kandicha) is a figure from Moroccan folk tradition. She is thought of as a jinniyya, a female jinn who can change her shape.",
+        "origin_and_history": "There are several ideas about her origin. In 1926 the scholar Edvard Westermarck suggested a link to ancient goddesses such as Astarte; this is now seen as outdated. Another story says she was a woman from El Jadida who fought against the Portuguese in the 16th century.",
+        "stories_and_traits": "She usually appears as a beautiful young woman with the legs of a goat or a camel, near misty water: by the sea at Tangier, on the Sebou river or at a canal in Fez. She is said to lead men astray and to fear knives and needles made of steel. Her male companion is called Hammu Qayyu.",
+        "today": "Brotherhoods such as the Hamadsha still hold rituals with music and trance in which she and other jinn play a role. The Gnawa song 'Lalla Aicha' is named after her, and in 2020 a French horror film about her was released.",
+        "think_about_it": "Many stories about dangerous beings take place near water. Why might people find rivers and mist especially eerie?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Aisha_Qandicha"],
+    "korrekturen": "Begegnung von duel auf riddle geändert: Dschinniya aus heute gelebtem Volksislam, Rituale der Hamadsha bestehen weiter (Ausnahme der Anleitung). FSK von 16 auf 12: Verführung und Besessenheit werden nur angedeutet (»führt Männer in die Irre«, »Rituale mit Trance«). Korrigiert: Die Verbindung zu Astarte (Westermarck 1926) gilt laut Quelle als überholt. Heilung durch Rituale steht nicht in der Quelle.",
+    "fsk": 12,
+    "fsk_grund": "Dschinniya, die Männer in die Irre führt; Besessenheitsrituale werden angedeutet.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Welche Beine hat Aisha Qandisha in den Erzählungen?", "en": "What legs does Aisha Qandisha have in the stories?" },
+        "antworten": { "de": ["Ziegen- oder Kamelbeine", "Vogelbeine", "Fischschwanz statt Beinen"], "en": ["Goat or camel legs", "Bird legs", "A fish tail instead of legs"] }
+      },
+      {
+        "frage": { "de": "Wovor soll sich Aisha Qandisha fürchten?", "en": "What is Aisha Qandisha said to fear?" },
+        "antworten": { "de": ["Vor Messern und Nadeln aus Stahl", "Vor Feuer", "Vor Hunden"], "en": ["Knives and needles made of steel", "Fire", "Dogs"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Wäscherin am Fluss steckt sich eine Nähnadel ans Kleid und sagt, im Nebel sei man besser vorsichtig.",
+      "en": "A washerwoman at the river pins a sewing needle to her dress and says it is better to be careful in the mist."
+    },
+    "gruss": {
+      "de": "Der Nebel ist schön heute, nicht wahr? Bleib ein Weilchen. Aber nur, wenn du mein Rätsel löst.",
+      "en": "The mist is lovely today, isn't it? Stay a while. But only if you solve my riddle."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich laufe und habe keine Beine. Ich habe ein Bett und schlafe nie. Ich habe einen Mund und spreche nicht. Was bin ich?",
+        "en": "I run but have no legs. I have a bed but never sleep. I have a mouth but never speak. What am I?"
+      },
+      "antworten": { "de": ["Ein Fluss", "Eine Uhr", "Ein Kamel"], "en": ["A river", "A clock", "A camel"] },
+      "geloest": {
+        "de": "Ein Fluss … Du bist klüger als die meisten, die hier entlanggehen. Geh weiter, bevor der Nebel dichter wird.",
+        "en": "A river ... You are cleverer than most who walk along here. Go on before the mist grows thicker."
+      },
+      "falsch": {
+        "de": "Falsch. Hör doch, wie es neben dir rauscht.",
+        "en": "Wrong. Just listen to what is rushing beside you."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "ammit": {
+    "name": { "de": "Ammit", "en": "Ammit" },
+    "hintergrund": {
+      "de": "Ägyptische Fresserin der Toten: Krokodilkopf, Löwenleib, Nilpferdhinterteil. Sie wartet beim Wiegen des Herzens.",
+      "en": "Egyptian devourer of the dead: crocodile head, lion's body, hippo hindquarters. She waits at the weighing of the heart."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ammit ist eine Gestalt aus dem alten Ägypten. Ihr Name bedeutet »Fresserin der Toten«, und sie spielt beim Totengericht eine wichtige Rolle.",
+        "origin_and_history": "Sie hat den Kopf eines Krokodils, den Vorderleib eines Löwen und das Hinterteil eines Nilpferds, also Teile der drei gefährlichsten Tiere, die die Ägypter kannten. Sie wurde nicht verehrt, sondern gefürchtet. Man findet sie ab dem Neuen Reich in Totenbüchern, etwa im berühmten Papyrus des Ani (um 1250 v. Chr.).",
+        "stories_and_traits": "Nach ägyptischem Glauben wurde nach dem Tod das Herz eines Menschen auf eine Waage gelegt, gegen die Feder der Göttin Maat, die für Wahrheit und Gerechtigkeit steht. Anubis führte die Toten, Thot schrieb das Ergebnis auf, und Osiris saß dem Gericht vor. War das Herz schwerer als die Feder, verschlang es Ammit, und der Mensch durfte nicht ins Jenseits. Kapitel 125 des Totenbuchs beschreibt dieses Gericht.",
+        "today": "Ammit taucht in Büchern, Zeichentrickserien und der Fernsehserie »Moon Knight« (2022) auf. In Museen kann man Papyri mit dem Totengericht sehen.",
+        "think_about_it": "Im Totengericht zählte, ob jemand ehrlich und gerecht gelebt hatte. Was würde auf deiner Waage für ein leichtes Herz sorgen?"
+      },
+      "en": {
+        "summary": "Ammit is a figure from ancient Egypt. Her name means 'devourer of the dead', and she plays an important part in the judgement of the dead.",
+        "origin_and_history": "She has the head of a crocodile, the front of a lion and the hindquarters of a hippopotamus, parts of the three most dangerous animals the Egyptians knew. She was not worshipped but feared. She is found from the New Kingdom onwards in books of the dead, such as the famous Papyrus of Ani (around 1250 BC).",
+        "stories_and_traits": "In Egyptian belief, after death a person's heart was placed on a scale against the feather of the goddess Maat, who stands for truth and justice. Anubis guided the dead, Thoth wrote down the result and Osiris presided over the court. If the heart was heavier than the feather, Ammit devoured it, and the person could not enter the afterlife. Chapter 125 of the Book of the Dead describes this judgement.",
+        "today": "Ammit appears in books, cartoon series and the TV series 'Moon Knight' (2022). Papyri showing the judgement of the dead can be seen in museums.",
+        "think_about_it": "In the judgement of the dead, what counted was whether someone had lived honestly and justly. What would make your heart light on the scale?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Ammit"],
+    "korrekturen": "Entwurf bestätigt. »Kapitel 125« statt »Spruch 125«. Totengericht, Anubis/Thot/Osiris, Papyrus des Ani und »nicht verehrt« stehen im nicht wörtlich gelesenen Teil der langen Seite, sind aber gut belegtes Grundwissen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Wogegen wurde das Herz beim Totengericht gewogen?", "en": "What was the heart weighed against at the judgement of the dead?" },
+        "antworten": { "de": ["Gegen die Feder der Maat", "Gegen einen Goldbarren", "Gegen einen Skarabäus"], "en": ["The feather of Maat", "A gold bar", "A scarab"] }
+      },
+      {
+        "frage": { "de": "Aus welchen drei Tieren besteht Ammit?", "en": "Which three animals is Ammit made of?" },
+        "antworten": { "de": ["Krokodil, Löwe und Nilpferd", "Schakal, Falke und Kobra", "Stier, Adler und Skorpion"], "en": ["Crocodile, lion and hippopotamus", "Jackal, falcon and cobra", "Bull, eagle and scorpion"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Schreiber flüstert, in der Halle des Gerichts sitze neben der großen Waage etwas mit Krokodilmaul und warte.",
+      "en": "A scribe whispers that in the hall of judgement, beside the great scale, something with a crocodile's jaws sits and waits."
+    },
+    "gruss": {
+      "de": "Ist dein Herz leicht wie eine Feder? Wir werden sehen …",
+      "en": "Is your heart as light as a feather? We shall see ..."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "bennu": {
+    "name": { "de": "Bennu", "en": "Bennu" },
+    "hintergrund": {
+      "de": "Göttlicher Reiher aus Heliopolis, verbunden mit Sonne, Schöpfung und Wiedergeburt. Sein Ruf soll die Welt geformt haben.",
+      "en": "Divine heron of Heliopolis, linked to the sun, creation and rebirth. His call is said to have shaped the world."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Bennu ist eine Gottheit des alten Ägypten, die mit der Sonne, der Schöpfung und der Wiedergeburt verbunden ist. Dargestellt wird er meist als großer Graureiher.",
+        "origin_and_history": "Sein wichtigster Kultort war Heliopolis. Sein Name hängt wohl mit dem ägyptischen Wort für »aufgehen, leuchten« zusammen. In den sehr alten Pyramidentexten war der Bennu vermutlich ein kleiner Singvogel; erst im Neuen Reich wurde er als riesiger Reiher gemalt, oft auf dem Benben-Stein oder in einer Weide sitzend.",
+        "stories_and_traits": "Der Bennu galt als selbst erschaffen und als »Ba«, die Seele, des Sonnengottes Ra. Er flog über das Urwasser Nun, ließ sich auf einem Felsen nieder, und sein Ruf brachte die Schöpfung in Gang. Einer seiner Titel war »Herr der Jubiläen«.",
+        "today": "Der Bennu war vielleicht ein Vorbild für den griechischen Phönix. Ein Asteroid wurde nach ihm benannt: 101955 Bennu. Die Raumsonde OSIRIS-REx brachte Proben von diesem Asteroiden zur Erde.",
+        "think_about_it": "Im ägyptischen Mythos beginnt die Welt mit einem Vogelruf. Wie würdest du dir den Anfang der Welt vorstellen?"
+      },
+      "en": {
+        "summary": "Bennu is a deity of ancient Egypt linked to the sun, creation and rebirth. He is usually shown as a large grey heron.",
+        "origin_and_history": "His most important cult centre was Heliopolis. His name is probably connected with the Egyptian word for 'to rise, to shine'. In the very old Pyramid Texts the bennu was probably a small songbird; only in the New Kingdom was he painted as a huge heron, often sitting on the benben stone or in a willow tree.",
+        "stories_and_traits": "The Bennu was thought to be self-created and to be the 'ba', the soul, of the sun god Ra. He flew over the primeval waters of Nun, landed on a rock, and his call set creation in motion. One of his titles was 'Lord of Jubilees'.",
+        "today": "The Bennu may have been a model for the Greek phoenix. An asteroid was named after him: 101955 Bennu. The OSIRIS-REx spacecraft brought samples from this asteroid back to Earth.",
+        "think_about_it": "In the Egyptian myth the world begins with a bird's call. How would you imagine the beginning of the world?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Bennu"],
+    "korrekturen": "Entwurf bestätigt (Reiher, Sonne, Schöpfung, Heliopolis, Benben, mögliches Vorbild des Phönix). Ergänzt: anfangs wohl ein kleiner Singvogel, Ba des Ra, Ruf als Beginn der Schöpfung, Asteroid. OSIRIS-REx nur im nicht wörtlich gelesenen Teil, aber allgemein bekannt. Die Gottheit wird heute nicht mehr verehrt; der Bennu spricht selbst.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Was war der wichtigste Kultort des Bennu?", "en": "What was the Bennu's most important cult centre?" },
+        "antworten": { "de": ["Heliopolis", "Theben", "Alexandria"], "en": ["Heliopolis", "Thebes", "Alexandria"] }
+      },
+      {
+        "frage": { "de": "Was brachte laut dem Mythos die Schöpfung in Gang?", "en": "According to the myth, what set creation in motion?" },
+        "antworten": { "de": ["Der Ruf des Bennu", "Ein Blitz des Zeus", "Ein Ei, das ins Meer fiel"], "en": ["The Bennu's call", "A lightning bolt from Zeus", "An egg that fell into the sea"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Fischer erzählt, bei Sonnenaufgang stehe auf dem spitzen Stein am Ufer ein Reiher, der golden glänze.",
+      "en": "A fisherman says that at sunrise a heron stands on the pointed stone on the shore, gleaming golden."
+    },
+    "gruss": {
+      "de": "Die Sonne geht auf, und ich rufe sie, wie ich es am ersten Morgen tat. Hör mir zu.",
+      "en": "The sun is rising, and I call it as I did on the first morning. Listen to me."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        { "de": "Ich bin der Bennu. Bevor es Land gab, flog ich über das dunkle Urwasser Nun.", "en": "I am the Bennu. Before there was land, I flew over the dark primeval waters of Nun." },
+        { "de": "Ich setzte mich auf den ersten Felsen und rief. Mit meinem Ruf begann die Welt.", "en": "I settled on the first rock and called out. With my call the world began." },
+        { "de": "Jeden Morgen, wenn die Sonne neu aufgeht, erinnere ich an diesen ersten Morgen.", "en": "Every morning, when the sun rises anew, I recall that first morning." }
+      ],
+      "dank": {
+        "de": "Du hast dem ersten Ruf gelauscht. Möge jeder Morgen dir einen neuen Anfang schenken.",
+        "en": "You have listened to the first call. May every morning give you a new beginning."
+      }
+    }
+  }
+}

@@ -1,0 +1,665 @@
+{
+  "dhegdheer": {
+    "name": { "de": "Dhegdheer", "en": "Dhegdheer" },
+    "hintergrund": {
+      "de": "Schreckgestalt aus somalischen Märchen: »die mit den langen Ohren«. Sie soll Kinder holen, die sich nachts verirren.",
+      "en": "Bogey figure from Somali tales: 'the one with long ears'. She is said to snatch children who wander off at night."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Dhegdheer ist eine unheimliche Frauengestalt aus der somalischen Volksüberlieferung. Ihr Name bedeutet »die mit den langen Ohren«.",
+        "origin_and_history": "Somalische Volksmärchen sind sehr alt und wurden mündlich weitergegeben; viele wurden Kindern erzählt, um ihnen Regeln beizubringen. Dhegdheer gehört zu diesen Geschichten: Es hieß, sie besuche nachts Kinder, die unartig waren.",
+        "stories_and_traits": "In den Erzählungen ist Dhegdheer eine gefährliche Dämonin, die in den Wäldern Somalias jagt. Ihre Opfer sind meist Kinder, die allein umherstreifen oder sich verlaufen haben. In einer Geschichte versucht ihr eigenes Kind, die Dorfbewohner vor ihr zu retten.",
+        "today": "Dhegdheer ist bis heute vielen Somalierinnen und Somaliern bekannt, ähnlich wie der »schwarze Mann« in Europa. Somalische Märchen werden heute auch in der Diaspora in Büchern und Schultheaterstücken weitererzählt.",
+        "think_about_it": "Eltern erzählen solche Geschichten, damit Kinder nachts nicht allein losziehen. Ist eine gruselige Geschichte eine gute Art, Kinder zu warnen?"
+      },
+      "en": {
+        "summary": "Dhegdheer is an eerie female figure from Somali folk tradition. Her name means 'the one with long ears'.",
+        "origin_and_history": "Somali folk tales are very old and were passed on by word of mouth; many were told to children to teach them rules. Dhegdheer belongs to these stories: it was said that she visited children at night who had been naughty.",
+        "stories_and_traits": "In the tales Dhegdheer is a dangerous demon who hunts in the forests of Somalia. Her victims are usually children who wander alone or have lost their way. In one story her own child tries to save the villagers from her.",
+        "today": "Dhegdheer is still known to many Somalis today, much like the bogeyman in Europe. Somali tales are now also retold in the diaspora in books and school plays.",
+        "think_about_it": "Parents tell such stories so that children do not go off alone at night. Is a scary story a good way to warn children?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Somali_mythology", "https://en.wikipedia.org/wiki/Somali_literature"],
+    "korrekturen": "Eigene Wikipedia-Seite gibt es nicht (leitet auf »Somali literature« weiter). Bestätigt: Name »die mit den langen Ohren«, Schreckgestalt für Kinder. Nicht belegt und weggelassen: Hören über weite Entfernungen, Überlisten, Ort Buur Ane. Das Menschenfressen nur als »holen« erzählt. FSK von 12 auf null. Dünne Quelle (kurze Einträge, Seiten mit Belegmängeln).",
+    "fsk": null,
+    "fsk_grund": "Warnmärchen für Kinder, ohne verstörende Einzelheiten erzählt.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet der Name Dhegdheer?", "en": "What does the name Dhegdheer mean?" },
+        "antworten": { "de": ["Die mit den langen Ohren", "Die mit den roten Augen", "Die mit den spitzen Zähnen"], "en": ["The one with long ears", "The one with red eyes", "The one with sharp teeth"] }
+      },
+      {
+        "frage": { "de": "Wozu wurden Kindern Geschichten wie die von Dhegdheer erzählt?", "en": "Why were stories like the one about Dhegdheer told to children?" },
+        "antworten": { "de": ["Um ihnen Regeln beizubringen", "Um sie in den Schlaf zu singen", "Um ihnen das Rechnen zu lehren"], "en": ["To teach them rules", "To sing them to sleep", "To teach them arithmetic"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Großmutter ruft die Kinder ins Haus: Wer nach Sonnenuntergang noch draußen spielt, den hört die mit den langen Ohren!",
+      "en": "A grandmother calls the children inside: whoever still plays outside after sunset will be heard by the one with long ears!"
+    },
+    "gruss": {
+      "de": "Ich habe dich gehört, schon von weit her. Deine Schritte, deinen Atem … Warum bist du nicht zu Hause?",
+      "en": "I heard you from far away. Your footsteps, your breath ... Why aren't you at home?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "bori-spirits": {
+    "name": { "de": "Bori-Geister", "en": "Bori Spirits" },
+    "hintergrund": {
+      "de": "Geister der alten Religion der Hausa in Westafrika. In Trance-Ritualen sollen sie in Menschen fahren, um zu heilen und zu raten.",
+      "en": "Spirits of the old religion of the Hausa in West Africa. In trance rituals they are said to enter people to heal and give advice."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Bori ist die alte, vorislamische Religion der Hausa in Westafrika, auch Maguzanci genannt. Ihre Geister heißen Bori, Iska (Mehrzahl Iskoki) oder Aljan; im Mittelpunkt stehen Rituale, in denen Geister von Menschen Besitz ergreifen.",
+        "origin_and_history": "In manchen Hausa-Königreichen vor der Kolonialzeit war Bori sogar Staatsreligion, geleitet von Priesterinnen; die königliche Priesterin trug den Titel Inna, »Mutter von uns allen«. Ihr Netzwerk bot im ganzen Reich Heilung und Wahrsagung an. Mit dem Islam, der sich ab etwa dem 11. Jahrhundert ausbreitete, und besonders nach dem Dschihad des Usman dan Fodio um 1800 traten viele Anhänger zum Islam über.",
+        "stories_and_traits": "Die Geister wohnen der Überlieferung nach in einer unsichtbaren Stadt namens Jangare, die der Sarkin Aljan regiert, und sind in zwölf »Häuser« eingeteilt. Wer in Trance von einem Geist »geritten« wird, gehört zu den Yan Bori, den »Kindern der Bori«. Jeder Geist hat seinen eigenen Charakter.",
+        "today": "Als eigene Religion ist Bori heute fast verschwunden. Doch Trance-Rituale leben weiter, vor allem auf dem Land in Nigeria und im Süden Nigers, etwa in Konni und Dogondutchi. Getragen werden sie meist von Frauen, oft auch in muslimischen Gemeinschaften.",
+        "think_about_it": "Alte Bräuche leben manchmal weiter, auch wenn sich der Glaube eines Volkes ändert. Kennst du Bräuche, die älter sind als der Glaube, zu dem sie heute gehören?"
+      },
+      "en": {
+        "summary": "Bori is the old, pre-Islamic religion of the Hausa in West Africa, also called Maguzanci. Its spirits are called bori, iska (plural iskoki) or aljan; at its centre are rituals in which spirits take possession of people.",
+        "origin_and_history": "In some Hausa kingdoms before colonial times Bori was even a state religion, led by priestesses; the royal priestess held the title Inna, 'Mother of us all'. Her network offered healing and divination throughout the kingdom. With Islam, which spread from about the 11th century, and especially after the jihad of Usman dan Fodio around 1800, many followers converted to Islam.",
+        "stories_and_traits": "According to tradition the spirits live in an invisible city called Jangare, ruled by the Sarkin Aljan, and are divided into twelve 'houses'. Those who are 'ridden' by a spirit in trance belong to the yan bori, the 'children of the bori'. Each spirit has its own character.",
+        "today": "As a separate religion Bori has almost disappeared today. But trance rituals live on, especially in rural Nigeria and in southern Niger, for example in Konni and Dogondutchi. They are mostly carried on by women, often within Muslim communities too.",
+        "think_about_it": "Old customs sometimes live on even when a people's faith changes. Do you know customs that are older than the faith they belong to today?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Hausa_animism"],
+    "korrekturen": "Entwurf bestätigt (Hausa, Iskoki, Besessenheit, Heilung und Wahrsagung, vorislamisch, Rückgang unter religiösem Druck). Die Seite »Bori (religion)« leitet auf »Hausa animism« weiter. Tunesien/Stambali nicht belegt, weggelassen. Ergänzt: Inna, Jangare, zwölf Häuser, Yan Bori, heutige Orte. Lebende Tradition: Das Gespräch führt eine Angehörige der Yan Bori.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Welchen Titel trug die königliche Bori-Priesterin?", "en": "What title did the royal Bori priestess hold?" },
+        "antworten": { "de": ["Inna, »Mutter von uns allen«", "Sarauniya, »Königin des Windes«", "Mama, »Hüterin des Feuers«"], "en": ["Inna, 'Mother of us all'", "Sarauniya, 'Queen of the wind'", "Mama, 'Keeper of the fire'"] }
+      },
+      {
+        "frage": { "de": "Wie heißt die unsichtbare Stadt, in der die Bori-Geister wohnen?", "en": "What is the invisible city where the Bori spirits live called?" },
+        "antworten": { "de": ["Jangare", "Timbuktu", "Kano"], "en": ["Jangare", "Timbuktu", "Kano"] }
+      }
+    ],
+    "spur": {
+      "de": "Auf dem Dorfplatz werden Trommeln und Lauten gestimmt; eine Frau sagt, heute Nacht kämen die Gäste aus Jangare.",
+      "en": "Drums and lutes are being tuned on the village square; a woman says the guests from Jangare will come tonight."
+    },
+    "gruss": {
+      "de": "Sannu, sei willkommen! Setz dich zu uns, die Musik beginnt gleich.",
+      "en": "Sannu, welcome! Sit with us, the music is about to begin."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        { "de": "Ich gehöre zu den Yan Bori, den Kindern der Bori. Schon meine Großmutter tanzte für die Geister.", "en": "I am one of the yan bori, the children of the bori. My grandmother already danced for the spirits." },
+        { "de": "Jeder Geist hat seine eigene Musik und seinen eigenen Charakter. Wenn er kommt, spricht er durch uns und gibt Rat oder hilft Kranken.", "en": "Each spirit has its own music and its own character. When it comes, it speaks through us and gives advice or helps the sick." },
+        { "de": "Früher war Bori die Religion von Königen. Heute halten vor allem wir Frauen die alten Rituale am Leben.", "en": "Long ago Bori was the religion of kings. Today it is mostly us women who keep the old rituals alive." }
+      ],
+      "dank": {
+        "de": "Du hast uns mit Achtung zugehört. Mögen die Geister dir wohlgesinnt sein.",
+        "en": "You listened to us with respect. May the spirits be kind to you."
+      }
+    }
+  },
+  "mhondoro": {
+    "name": { "de": "Mhondoro", "en": "Mhondoro" },
+    "hintergrund": {
+      "de": "Löwengeister der Shona in Simbabwe: Geister verstorbener Herrscher, die Regen bringen und durch Medien sprechen.",
+      "en": "Lion spirits of the Shona in Zimbabwe: spirits of departed rulers who bring rain and speak through mediums."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Mhondoro bedeutet auf Shona »Löwengeist«. So heißen in der traditionellen Religion der Shona in Simbabwe die Geister verstorbener Häuptlinge und Könige, die über ein Gebiet wachen.",
+        "origin_and_history": "Nach der Überlieferung geht der Geist eines verstorbenen Häuptlings zuerst in einen mähnenlosen Löwen und dann in ein Medium, einen Menschen, der Svikiro genannt wird. Die Mhondoro gelten als Vermittler zwischen Mwari, dem höchsten Gott, und den Menschen. Bekannte Mhondoro sind Chaminuka, Nehanda und Dzivaguru, ein Regenmacher, der eine Dürre beendet haben soll.",
+        "stories_and_traits": "Die Mhondoro sorgen für Regen und Fruchtbarkeit des Landes. Bei den Zezuru feiert man jedes Jahr die Rukoto-Zeremonie, um ihnen für den Regen zu danken, und bietet süßes Bier an. Das Medium von Nehanda führte Ende des 19. Jahrhunderts den Widerstand gegen die Kolonialherren an, den Ersten Chimurenga.",
+        "today": "Die Zeremonien für die Mhondoro werden in Simbabwe bis heute von vielen Menschen besucht. Auch im Befreiungskampf des 20. Jahrhunderts, dem Zweiten Chimurenga, spielten sie eine Rolle.",
+        "think_about_it": "Für die Shona wachen die Ahnen weiter über das Land. Was weißt du über deine Vorfahren, und was haben sie dir mitgegeben?"
+      },
+      "en": {
+        "summary": "Mhondoro means 'lion spirit' in Shona. In the traditional religion of the Shona in Zimbabwe, this is the name for the spirits of departed chiefs and kings who watch over a territory.",
+        "origin_and_history": "According to tradition, the spirit of a departed chief first enters a maneless lion and then a medium, a person called a svikiro. The mhondoro are seen as go-betweens between Mwari, the supreme God, and the people. Well-known mhondoro are Chaminuka, Nehanda and Dzivaguru, a rainmaker said to have ended a drought.",
+        "stories_and_traits": "The mhondoro look after rain and the fertility of the land. Among the Zezuru, the Rukoto ceremony is held every year to thank them for rain, and sweet beer is offered. The medium of Nehanda led the resistance against the colonial rulers at the end of the 19th century, the First Chimurenga.",
+        "today": "Ceremonies for the mhondoro are still attended by many people in Zimbabwe today. They also played a part in the 20th-century liberation struggle, the Second Chimurenga.",
+        "think_about_it": "For the Shona, the ancestors keep watching over the land. What do you know about your ancestors, and what have they passed on to you?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Mhondoro"],
+    "korrekturen": "Entwurf bestätigt (königliche Ahnengeister, Löwen, Medien, Nehanda im Ersten Chimurenga). Präzisiert: »Ende des 19. Jahrhunderts« statt 1896–97; Kaguvi und die Nehanda-Statue in Harare (2021) stehen nicht in der Quelle und wurden weggelassen. Lebende Religion: Das Gespräch führt ein Ältester.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet »Mhondoro«?", "en": "What does 'mhondoro' mean?" },
+        "antworten": { "de": ["Löwengeist", "Regenbogen", "Alter König"], "en": ["Lion spirit", "Rainbow", "Old king"] }
+      },
+      {
+        "frage": { "de": "Wie nennt man den Menschen, durch den ein Mhondoro spricht?", "en": "What is the person through whom a mhondoro speaks called?" },
+        "antworten": { "de": ["Svikiro", "Sangoma", "Griot"], "en": ["Svikiro", "Sangoma", "Griot"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Bauer erzählt, vor dem großen Regen habe man nachts einen Löwen ohne Mähne am Hügel brüllen hören.",
+      "en": "A farmer says that before the great rain, a lion without a mane was heard roaring on the hill at night."
+    },
+    "gruss": {
+      "de": "Mhoro, sei gegrüßt. Komm in den Schatten des Baumes, ich erzähle dir von den Hütern unseres Landes.",
+      "en": "Mhoro, greetings. Come into the shade of the tree, I will tell you about the guardians of our land."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        { "de": "Ich bin ein Ältester meines Dorfes. Wenn unsere Häuptlinge sterben, gehen sie nicht fort. Sie werden Mhondoro, Löwengeister.", "en": "I am an elder of my village. When our chiefs die, they do not leave. They become mhondoro, lion spirits." },
+        { "de": "Sie wachen über das Land und bitten Mwari um Regen für uns. Durch einen Svikiro sprechen sie mit uns.", "en": "They watch over the land and ask Mwari for rain for us. They speak to us through a svikiro." },
+        { "de": "Jedes Jahr danken wir ihnen mit Gesang und Opfergaben. Die Geschichte von Nehanda erzählen wir unseren Kindern bis heute.", "en": "Every year we thank them with songs and offerings. We still tell our children the story of Nehanda." }
+      ],
+      "dank": {
+        "de": "Du hast gut zugehört. Möge dein Land immer genug Regen haben.",
+        "en": "You listened well. May your land always have enough rain."
+      }
+    }
+  },
+  "coyote": {
+    "name": { "de": "Kojote", "en": "Coyote" },
+    "hintergrund": {
+      "de": "Schöpfer und Schelm in Erzählungen vieler indigener Völker Nordamerikas. Er stiehlt das Feuer und tappt doch in jede Falle.",
+      "en": "Creator and trickster in the stories of many Indigenous peoples of North America. He steals fire, yet falls into every trap."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Kojote ist eine Gestalt aus den Erzählungen vieler indigener Völker Nordamerikas, besonders im Westen des Kontinents. Meist ist er männlich und menschenähnlich, mit den Zügen eines Kojoten.",
+        "origin_and_history": "In manchen Geschichten ist er ein heiliges Wesen mit Schöpferkraft, in anderen ein listiger, oft komischer Schelm, und oft beides zugleich. In einem Mythos der Maidu singen der Erdmacher und Kojote gemeinsam die Welt herbei. Jedes Volk erzählt seine eigenen Geschichten über ihn.",
+        "stories_and_traits": "Kojote stiehlt in vielen Erzählungen das Feuer oder die Sonne von übernatürlichen Wesen und bringt es den Menschen. In einem Mythos der Shasta rettet er die Welt vor zehn bösen Monden, die ewigen Winter brachten. Bei den Navajo ist er Geist einer Heilungszeremonie. Doch oft führen ihn Gier und Übermut in die Irre, und aus seinen Fehlern lernen die Zuhörer.",
+        "today": "Kojote-Geschichten werden bis heute erzählt und in Sprach- und Kulturprojekten indigener Gemeinschaften weitergegeben. Die Schule »Sk'elep School of Excellence« in Kamloops in Kanada ist nach dem Kojoten der Secwepemc benannt.",
+        "think_about_it": "Kojote macht große Taten und große Fehler. Was kann man aus einer Geschichte lernen, in der der Held sich dumm anstellt?"
+      },
+      "en": {
+        "summary": "Coyote is a figure in the stories of many Indigenous peoples of North America, especially in the west of the continent. He is usually male and human-like, with the features of a coyote.",
+        "origin_and_history": "In some stories he is a sacred being with creative power, in others a sly, often comical trickster, and often both at once. In a Maidu myth Earth Maker and Coyote sing the world into being together. Each people tells its own stories about him.",
+        "stories_and_traits": "In many tales Coyote steals fire or the sun from supernatural beings and brings it to people. In a Shasta myth he saves the world from ten evil moons that brought endless winter. Among the Navajo he is the spirit of a healing ceremony. But greed and recklessness often lead him astray, and listeners learn from his mistakes.",
+        "today": "Coyote stories are still told today and passed on in the language and culture projects of Indigenous communities. The Sk'elep School of Excellence in Kamloops, Canada, is named after the Secwepemc coyote.",
+        "think_about_it": "Coyote does great deeds and makes great mistakes. What can you learn from a story in which the hero acts foolishly?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Coyote_(mythology)"],
+    "korrekturen": "Begegnung von by_alignment_roll auf riddle geändert: Figur lebender indigener Überlieferungen, teils heilig (wie Wendigo und Rabe). Entwurf bestätigt. Sterne setzen, Ursprung des Todes und Erzählen nur im Winter stehen nicht in der Quelle und wurden weggelassen. Ergänzt: Maidu-Schöpfung, Shasta-Monde, Navajo-Heilzeremonie, Sk'elep-Schule.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was bringt Kojote in vielen Erzählungen den Menschen?", "en": "What does Coyote bring to people in many stories?" },
+        "antworten": { "de": ["Das Feuer", "Das Salz", "Den Mais"], "en": ["Fire", "Salt", "Corn"] }
+      },
+      {
+        "frage": { "de": "Wovor rettet Kojote die Welt in einem Mythos der Shasta?", "en": "In a Shasta myth, what does Coyote save the world from?" },
+        "antworten": { "de": ["Vor zehn bösen Monden und ewigem Winter", "Vor einer großen Flut", "Vor einem Riesenadler"], "en": ["Ten evil moons and endless winter", "A great flood", "A giant eagle"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Erzählerin lacht: Wenn dir jemand einen allzu guten Handel anbietet und dabei grinst, sei vorsichtig, das ist vielleicht er.",
+      "en": "A storyteller laughs: if someone offers you a deal that is too good and grins while doing it, be careful, it might be him."
+    },
+    "gruss": {
+      "de": "Na, wen haben wir denn da? Ich wette, du hältst dich für schlau. Ich mich auch!",
+      "en": "Well, who do we have here? I bet you think you're clever. So do I!"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe Städte, aber keine Häuser. Ich habe Wälder, aber keine Bäume. Ich habe Flüsse, aber kein Wasser. Was bin ich?",
+        "en": "I have cities, but no houses. I have forests, but no trees. I have rivers, but no water. What am I?"
+      },
+      "antworten": { "de": ["Eine Landkarte", "Ein Traum", "Eine Wüste"], "en": ["A map", "A dream", "A desert"] },
+      "geloest": {
+        "de": "Eine Landkarte! Hm, du bist wirklich schlau. Fast so schlau wie ich. Fast.",
+        "en": "A map! Hm, you really are clever. Almost as clever as me. Almost."
+      },
+      "falsch": {
+        "de": "Ha! Reingefallen! Keine Sorge, mir passiert das auch ständig.",
+        "en": "Ha! Got you! Don't worry, it happens to me all the time."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "cactus-cat": {
+    "name": { "de": "Kaktuskatze", "en": "Cactus Cat" },
+    "hintergrund": {
+      "de": "Luchsartige Katze mit Dornen statt Fell aus Lügengeschichten des amerikanischen Südwestens. Sie ritzt Kakteen an und trinkt den Saft.",
+      "en": "Bobcat-like cat with thorns instead of fur from tall tales of the American Southwest. It slashes cacti and drinks the juice."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Kaktuskatze ist ein erfundenes Wesen aus den »Fearsome Critters«, den Schauergeschichten über angebliche Tiere, die sich Holzfäller und Siedler in Nordamerika erzählten. Sie soll im Südwesten der USA leben.",
+        "origin_and_history": "Beschrieben wurde sie 1910 in William T. Coxs Buch »Fearsome Creatures of the Lumberwoods«, das solche Fabeltiere mit erfundenen lateinischen Namen sammelte. Die Geschichten waren Spaß und Prahlerei am Lagerfeuer, um Neulinge zu necken.",
+        "stories_and_traits": "Die Kaktuskatze sieht aus wie ein Luchs, ist aber mit haarfeinen Dornen bedeckt, hat lange Stacheln an den Beinen und einen gepanzerten, verzweigten Schwanz. Nachts ritzt sie mit ihren Stacheln Kakteen an, damit der Saft herausläuft. In späteren Nächten kommt sie zurück und trinkt den inzwischen gegorenen Saft.",
+        "today": "Sie gehört zur Familie der amerikanischen Scherz-Tiere wie dem Jackalope, dem Hodag und dem Wampus Cat. Eine Band hat sogar ein Lied nach ihr benannt.",
+        "think_about_it": "Erwachsene erfanden die Kaktuskatze zum Spaß. Kennst du Scherzgeschichten, mit denen man Neue in einer Gruppe auf den Arm nimmt?"
+      },
+      "en": {
+        "summary": "The cactus cat is an invented creature from the 'fearsome critters', the tall tales about made-up animals that lumberjacks and settlers in North America told each other. It is said to live in the south-west of the USA.",
+        "origin_and_history": "It was described in 1910 in William T. Cox's book 'Fearsome Creatures of the Lumberwoods', which collected such fabulous beasts with made-up Latin names. The stories were campfire fun and boasting, meant to tease newcomers.",
+        "stories_and_traits": "The cactus cat looks like a bobcat but is covered in hair-like thorns, has long spines on its legs and an armoured, branching tail. At night it slashes cacti with its spines so the juice runs out. On later nights it comes back and drinks the juice, which has fermented by then.",
+        "today": "It belongs to the family of American joke animals like the jackalope, the hodag and the wampus cat. A band even named a song after it.",
+        "think_about_it": "Adults invented the cactus cat for fun. Do you know joke stories that people use to tease newcomers in a group?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Cactus_cat"],
+    "korrekturen": "Entwurf bestätigt (Luchs mit Dornen, verzweigter Schwanz, Kakteensaft, Cox 1910). »Stachelohren« und das Betrunkensein mit Jaulen stehen nicht in der Quelle und wurden weggelassen. Die Einordnung als Lagerfeuer-Scherz ist allgemeines Wissen über die Fearsome Critters. Kurze Quelle mit Belegmängeln.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was macht die Kaktuskatze nachts mit den Kakteen?", "en": "What does the cactus cat do to cacti at night?" },
+        "antworten": { "de": ["Sie ritzt sie an, damit der Saft herausläuft", "Sie gräbt sie aus", "Sie pflanzt neue"], "en": ["It slashes them so the juice runs out", "It digs them up", "It plants new ones"] }
+      },
+      {
+        "frage": { "de": "In welchem Jahr erschien das Buch, das die Kaktuskatze beschrieb?", "en": "In which year did the book describing the cactus cat appear?" },
+        "antworten": { "de": ["1910", "1810", "1990"], "en": ["1910", "1810", "1990"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Cowboy zeigt auf einen angeritzten Kaktus: Das war kein Messer, das war was mit Stacheln am Bein.",
+      "en": "A cowboy points at a slashed cactus: that wasn't a knife, that was something with spikes on its legs."
+    },
+    "gruss": {
+      "de": "Miaaau! Pass auf, wo du hinfasst, ich bin ganz schön stachelig!",
+      "en": "Meeeow! Watch where you put your hands, I'm awfully prickly!"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bin grün und stehe in der Wüste. Statt Blättern habe ich Stacheln, und in mir speichere ich Wasser. Was bin ich?",
+        "en": "I am green and stand in the desert. Instead of leaves I have spines, and I store water inside me. What am I?"
+      },
+      "antworten": { "de": ["Ein Kaktus", "Ein Igel", "Eine Palme"], "en": ["A cactus", "A hedgehog", "A palm tree"] },
+      "geloest": {
+        "de": "Ein Kaktus, natürlich! Mein Lieblingsgetränk wächst da drin. Miau!",
+        "en": "A cactus, of course! My favourite drink grows inside. Meow!"
+      },
+      "falsch": {
+        "de": "Fauch! Nein. Schau dich doch um, die Antwort steht überall herum.",
+        "en": "Hiss! No. Look around, the answer is standing everywhere."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "jackalope": {
+    "name": { "de": "Jackalope", "en": "Jackalope" },
+    "hintergrund": {
+      "de": "Hase mit Geweih aus dem Westen der USA, erfunden von Präparatoren in den 1930ern. Er soll Cowboylieder mitsingen.",
+      "en": "Antlered jackrabbit from the western USA, invented by taxidermists in the 1930s. It is said to sing along with cowboy songs."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Jackalope ist ein Fabeltier aus Nordamerika: ein Präriehase (»jackrabbit«) mit dem Geweih einer Antilope (»antelope«). Aus beiden Wörtern setzt sich sein Name zusammen.",
+        "origin_and_history": "In den 1930er-Jahren setzten die Brüder Douglas und Ralph Herrick, Jäger mit Ausbildung als Tierpräparatoren, einem Hasen ein Rehgeweih auf. Den ersten verkauften sie für 10 Dollar an ein Hotel in Douglas im Bundesstaat Wyoming. Hasen mit Hörnern gab es aber schon auf älteren Bildern, und in Bayern kennt man den ähnlichen Wolpertinger.",
+        "stories_and_traits": "Der Legende nach kann der Jackalope menschliche Stimmen nachahmen und singt nachts als Tenor mit, wenn Cowboys am Lagerfeuer singen. Er soll sich nur bei Gewitter fortpflanzen. Wahrscheinlich gibt es einen echten Hintergrund: Ein Virus, das Shope-Papillomvirus, kann bei Kaninchen horn- und geweihartige Wucherungen verursachen.",
+        "today": "Douglas hat eine große Jackalope-Statue und feiert jedes Jahr die »Jackalope Days«. In Läden gibt es scherzhaft »Jackalope-Milch« zu kaufen. Der Jackalope erscheint in Filmen und Videospielen.",
+        "think_about_it": "Ein Scherz von zwei Brüdern wurde zum Wahrzeichen einer ganzen Stadt. Warum lieben Menschen solche augenzwinkernden Fabeltiere?"
+      },
+      "en": {
+        "summary": "The jackalope is a mythical animal from North America: a jackrabbit with the horns of an antelope. Its name is made from both words.",
+        "origin_and_history": "In the 1930s the brothers Douglas and Ralph Herrick, hunters trained as taxidermists, fixed deer antlers onto a jackrabbit. They sold the first one for 10 dollars to a hotel in Douglas, Wyoming. But horned hares already appeared in older pictures, and in Bavaria people know the similar wolpertinger.",
+        "stories_and_traits": "According to legend the jackalope can imitate human voices and sings tenor at night when cowboys sing around the campfire. It is said to breed only during thunderstorms. There is probably a real background: a virus, the Shope papilloma virus, can cause horn- and antler-like growths on rabbits.",
+        "today": "Douglas has a big jackalope statue and celebrates 'Jackalope Days' every year. Shops sell 'jackalope milk' as a joke. The jackalope appears in films and video games.",
+        "think_about_it": "A joke by two brothers became the symbol of a whole town. Why do people love such tongue-in-cheek mythical animals?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Jackalope"],
+    "korrekturen": "Entwurf bestätigt (Douglas, Herrick-Brüder, 1930er, Shope-Papillomvirus als vermuteter Hintergrund). Präzisiert: Das Geweih der Präparate stammt von Rehen/Hirschen. Ergänzt: Verkauf für 10 Dollar, Gesang am Lagerfeuer, Wolpertinger, Jackalope Days. Den Vornamen Ralph nennt die Quelle nicht ausdrücklich; »Herrick-Brüder« ist belegt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "In welcher Stadt wurde der erste Jackalope verkauft?", "en": "In which town was the first jackalope sold?" },
+        "antworten": { "de": ["Douglas in Wyoming", "Las Vegas in Nevada", "Dallas in Texas"], "en": ["Douglas, Wyoming", "Las Vegas, Nevada", "Dallas, Texas"] }
+      },
+      {
+        "frage": { "de": "Was kann der Jackalope laut Legende?", "en": "What can the jackalope do, according to legend?" },
+        "antworten": { "de": ["Menschliche Stimmen nachahmen", "Feuer spucken", "Unsichtbar werden"], "en": ["Imitate human voices", "Breathe fire", "Become invisible"] }
+      }
+    ],
+    "spur": {
+      "de": "Am Lagerfeuer schwört ein Cowboy, gestern habe beim Singen eine zweite Stimme aus dem Gebüsch mitgesungen.",
+      "en": "At the campfire a cowboy swears that while singing last night, a second voice sang along from the bushes."
+    },
+    "gruss": {
+      "de": "Laaa-la-laaa! Oh, ein Zuhörer! Bevor ich weitersinge, hab ich ein Rätsel für dich.",
+      "en": "Laaa-la-laaa! Oh, a listener! Before I sing on, I have a riddle for you."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was hat ein Öhr, kann aber nicht hören?",
+        "en": "What has an eye but cannot see?"
+      },
+      "antworten": { "de": ["Eine Nähnadel", "Ein Knopf", "Ein Löffel"], "en": ["A needle", "A button", "A spoon"] },
+      "geloest": {
+        "de": "Eine Nadel! Ha, du bist ja fast so flink wie ich. Laaa-la!",
+        "en": "A needle! Ha, you're almost as quick as me. Laaa-la!"
+      },
+      "falsch": {
+        "de": "Nein, nein! Denk an etwas zum Nähen.",
+        "en": "No, no! Think of something for sewing."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "amazon": {
+    "name": { "de": "Amazonen", "en": "Amazons" },
+    "hintergrund": {
+      "de": "Volk von Kriegerinnen aus griechischen Sagen, Meisterinnen im Reiten und Bogenschießen. Vorbild waren vielleicht Reiterfrauen der Steppe.",
+      "en": "People of warrior women from Greek legend, masters of riding and archery. Women riders of the steppe may have been their model."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Amazonen waren in der griechischen Mythologie ein Volk von Kriegerinnen und Jägerinnen. Sie galten als hervorragende Bogenschützinnen und Reiterinnen.",
+        "origin_and_history": "Die Sagen verlegen ihre Heimat nach Pontos an der Südküste des Schwarzen Meeres, mit der Hauptstadt Themiskyra am Fluss Thermodon. Archäologen fanden zwischen Schwarzem Meer und Mongolei über tausend Gräber von Reiternomaden, in denen Frauen mit Waffen bestattet wurden, etwa skythische Kriegerinnen bei Woronesch (2019). Viele Fachleute glauben, dass diese Frauen den Mythos angeregt haben.",
+        "stories_and_traits": "Nach den Sagen lebten die Amazonen ohne Männer und zogen nur Töchter groß. Viele griechische Helden kämpften gegen sie: Bellerophon, Herakles bei einer seiner Aufgaben, bei der er den Gürtel der Königin Hippolyte holen sollte, und Achilles vor Troja, wo die Königin Penthesilea den Trojanern zu Hilfe kam. Griechische Künstler malten sie oft auf Vasen.",
+        "today": "Der Amazonas, der größte Fluss Südamerikas, ist nach ihnen benannt. Heldinnen in Comics und Filmen sind oft von den Amazonen inspiriert. Für die Griechen waren sie ein Gegenbild zu ihrer eigenen Gesellschaft, in der Frauen kaum Rechte hatten.",
+        "think_about_it": "Die Griechen erzählten von Kriegerinnen, obwohl Frauen bei ihnen selbst wenig zu sagen hatten. Warum erzählen Menschen gern von Gesellschaften, die ganz anders sind als ihre eigene?"
+      },
+      "en": {
+        "summary": "In Greek mythology the Amazons were a people of women warriors and hunters. They were thought to be outstanding archers and riders.",
+        "origin_and_history": "The legends place their home in Pontus on the southern coast of the Black Sea, with the capital Themiscyra on the river Thermodon. Archaeologists have found over a thousand graves of nomadic riders between the Black Sea and Mongolia in which women were buried with weapons, such as Scythian women warriors near Voronezh (2019). Many experts think these women inspired the myth.",
+        "stories_and_traits": "According to legend the Amazons lived without men and raised only daughters. Many Greek heroes fought them: Bellerophon; Heracles in one of his labours, when he was sent to fetch the belt of Queen Hippolyta; and Achilles at Troy, where Queen Penthesilea came to help the Trojans. Greek artists often painted them on vases.",
+        "today": "The Amazon, the largest river in South America, is named after them. Heroines in comics and films are often inspired by the Amazons. For the Greeks they were the opposite of their own society, in which women had few rights.",
+        "think_about_it": "The Greeks told of women warriors even though women had little say in their own society. Why do people like to tell stories about societies that are very different from their own?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Amazons"],
+    "korrekturen": "Entwurf bestätigt (Kriegerinnen, Schwarzes Meer, Themiskyra, Steppengräber). Hippolytes Gürtel, Penthesileas Kampf mit Achilles und die Benennung des Amazonas stehen im nicht wörtlich gelesenen Teil der langen Seite; sie sind gut bekanntes Sagenwissen. Die Brust-Geschichte wurde weggelassen (laut Quelle durch Kunstwerke nicht gestützt). FSK von 12 auf null.",
+    "fsk": null,
+    "fsk_grund": "Kämpfe nur erwähnt, ohne Einzelheiten.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "An welchem Meer lag nach den Sagen die Heimat der Amazonen?", "en": "By which sea was the homeland of the Amazons, according to legend?" },
+        "antworten": { "de": ["Am Schwarzen Meer", "An der Ostsee", "Am Roten Meer"], "en": ["The Black Sea", "The Baltic Sea", "The Red Sea"] }
+      },
+      {
+        "frage": { "de": "Was fanden Archäologen in Gräbern der Steppenvölker?", "en": "What did archaeologists find in graves of the steppe peoples?" },
+        "antworten": { "de": ["Frauen, die mit Waffen bestattet wurden", "Goldene Amazonenkronen", "Briefe der Königin Hippolyte"], "en": ["Women buried with weapons", "Golden Amazon crowns", "Letters from Queen Hippolyta"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Pferdehändler erzählt, eine Reiterin habe ihm im vollen Galopp den Hut vom Kopf geschossen, und dann gelacht.",
+      "en": "A horse trader says a rider shot the hat off his head at full gallop, and then laughed."
+    },
+    "gruss": {
+      "de": "Halt! Bevor du an unserem Lager vorbeiziehst, prüfen wir deinen Verstand, nicht deinen Bogen.",
+      "en": "Halt! Before you pass our camp, we will test your wits, not your bow."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich spanne einen Bogen über das ganze Land, doch einen Pfeil hatte ich nie. Ich komme nach dem Regen und gehe, wenn die Sonne verschwindet. Was bin ich?",
+        "en": "I stretch a bow across the whole land, yet I never had an arrow. I come after the rain and leave when the sun is gone. What am I?"
+      },
+      "antworten": { "de": ["Ein Regenbogen", "Eine Brücke", "Der Mond"], "en": ["A rainbow", "A bridge", "The moon"] },
+      "geloest": {
+        "de": "Ein Regenbogen. Gut gezielt! Du darfst passieren.",
+        "en": "A rainbow. Well aimed! You may pass."
+      },
+      "falsch": {
+        "de": "Daneben! Schau nach dem nächsten Regenschauer in den Himmel.",
+        "en": "Missed! Look at the sky after the next shower."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "hinn": {
+    "name": { "de": "Hinn", "en": "Hinn" },
+    "hintergrund": {
+      "de": "Wesen aus alter arabischer Überlieferung, verwandt mit den Dschinn. Sie sollen vor den Menschen gelebt haben und wilden Hunden gleichen.",
+      "en": "Beings from old Arabic tradition, related to the jinn. They are said to have lived before humans and to look like wild dogs."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Hinn (arabisch Ḥinn) sind übernatürliche Wesen aus der vorislamischen Überlieferung Arabiens, die zusammen mit den Dschinn genannt werden. Sie sollen die Gestalt wilder Hunde annehmen.",
+        "origin_and_history": "Schon vorislamische Gedichte nennen sie, etwa in dem Vers »Dschinn und Hinn tollen um mich herum«. Einige muslimische Gelehrte, etwa Ibn Kathir, zählten sie zu Wesen, die vor Adam, dem ersten Menschen, auf der Erde lebten. Auch die Drusen glauben an ihr Dasein.",
+        "stories_and_traits": "Wegen ihrer Verbindung zu Hunden nannte sie der Mystiker asch-Schibli »die Hunde der Dschinn«. Über ihre Macht sind sich die Schreiber nicht einig: Der Gelehrte al-Dschahiz hielt sie für eine schwache Art von Wesen, andere beschreiben sie als gewaltige Urwesen.",
+        "today": "Die Hinn sind heute kaum bekannt und tauchen fast nie in Büchern oder Spielen auf. Sie zeigen, wie vielfältig die Vorstellungen von unsichtbaren Wesen im alten Arabien waren.",
+        "think_about_it": "Manche Schreiber hielten die Hinn für schwach, andere für mächtig. Wie kann es sein, dass Menschen über dasselbe Wesen so Verschiedenes erzählen?"
+      },
+      "en": {
+        "summary": "The hinn (Arabic ḥinn) are supernatural beings from the pre-Islamic traditions of Arabia, named together with the jinn. They are said to take the shape of wild dogs.",
+        "origin_and_history": "Pre-Islamic poems already mention them, for example in the line 'jinn and hinn frolic around me'. Some Muslim scholars, such as Ibn Kathir, counted them among the beings who lived on earth before Adam, the first human. The Druze also believe they exist.",
+        "stories_and_traits": "Because of their link to dogs, the mystic al-Shibli called them 'the dogs of the jinn'. Writers disagree about their power: the scholar al-Jahiz thought them a weak kind of being, while others describe them as mighty primordial creatures.",
+        "today": "The hinn are hardly known today and almost never appear in books or games. They show how varied the ideas about invisible beings were in ancient Arabia.",
+        "think_about_it": "Some writers thought the hinn weak, others mighty. How can people tell such different things about the same being?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Hinn_(mythology)"],
+    "korrekturen": "Begegnung von by_alignment_roll auf riddle geändert: Wesen aus der Auslegung des heute gelebten Islam (wie die Dschinn), keine heiligen Wesen. Präzisiert: Die Quelle nennt sie »neben« den Dschinn, nicht als Art von Dschinn; al-Dschahiz hält sie für schwach, andere für mächtig. Ergänzt: Ibn Kathir, asch-Schibli, Drusen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "In welcher Gestalt sollen die Hinn erscheinen?", "en": "In what shape are the hinn said to appear?" },
+        "antworten": { "de": ["Als wilde Hunde", "Als Falken", "Als Rauchsäulen"], "en": ["As wild dogs", "As falcons", "As columns of smoke"] }
+      },
+      {
+        "frage": { "de": "Wann sollen die Hinn laut einigen Gelehrten auf der Erde gelebt haben?", "en": "When, according to some scholars, did the hinn live on earth?" },
+        "antworten": { "de": ["Vor den Menschen", "Erst nach dem Ende der Welt", "Nur im Mittelalter"], "en": ["Before humans", "Only after the end of the world", "Only in the Middle Ages"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Hirte erzählt, ein fremder Hund mit glühenden Augen sei um sein Lager geschlichen, ohne einmal zu bellen.",
+      "en": "A shepherd says a strange dog with glowing eyes crept around his camp without barking once."
+    },
+    "gruss": {
+      "de": "Wuff … Nein, ich bin kein gewöhnlicher Hund. Ich war schon hier, bevor es Menschen gab.",
+      "en": "Woof ... No, I am no ordinary dog. I was here before there were humans."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was läuft um das ganze Haus herum und bewegt sich doch nie?",
+        "en": "What runs all the way around the house but never moves?"
+      },
+      "antworten": { "de": ["Ein Zaun", "Ein Hund", "Der Wind"], "en": ["A fence", "A dog", "The wind"] },
+      "geloest": {
+        "de": "Ein Zaun. Klug. Dann lasse ich dich ziehen.",
+        "en": "A fence. Clever. Then I will let you go."
+      },
+      "falsch": {
+        "de": "Grrr, nein. Ein Hund bewegt sich doch!",
+        "en": "Grrr, no. A dog moves, doesn't it!"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "mummy": {
+    "name": { "de": "Mumie", "en": "Mummy" },
+    "hintergrund": {
+      "de": "Die wandelnde, verfluchte Mumie stammt nicht aus Ägypten, sondern aus Romanen und Filmen. Echte Mumien sind Menschen.",
+      "en": "The walking, cursed mummy does not come from Egypt but from novels and films. Real mummies are people."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die wandelnde Mumie ist ein Monster aus Horrorgeschichten, Filmen und Spielen: ein eingewickelter Toter, der wieder zum Leben erwacht. Sie ist fast immer mit dem alten Ägypten verbunden, wo man Tote einbalsamierte, um sie für ein gutes Leben nach dem Tod zu bewahren.",
+        "origin_and_history": "Die Mumie als Romanfigur entstand im 19. Jahrhundert, als europäische Länder Einfluss in Ägypten gewannen. Frühe Geschichten waren oft romantisch oder spöttisch, etwa Jane Loudons Roman »The Mummy!« (1827) oder Arthur Conan Doyles »The Ring of Thoth« (1890). Als gefährliches Monster kam die Mumie erst mit dem Film »Die Mumie« (1932) mit Boris Karloff.",
+        "stories_and_traits": "Nach der Öffnung des Grabes von Tutanchamun durch Howard Carter im November 1922 schrieben Zeitungen von einem »Fluch der Pharaonen«, besonders als der Geldgeber Lord Carnarvon im April 1923 an einer Blutvergiftung starb. Doch von 58 Menschen, die bei der Öffnung dabei waren, starben nur acht in den nächsten zwölf Jahren; Carter selbst lebte bis 1939.",
+        "today": "Mumien sind beliebte Monster in Filmen und Spielen. Museen fragen sich heute immer mehr, wie man mit Mumien als den Überresten echter Menschen respektvoll umgeht.",
+        "think_about_it": "Ein Zufall wurde in den Zeitungen zum Fluch. Wie kann man herausfinden, ob eine aufregende Nachricht wirklich stimmt?"
+      },
+      "en": {
+        "summary": "The walking mummy is a monster from horror stories, films and games: a wrapped-up dead body that comes back to life. It is almost always linked to ancient Egypt, where the dead were embalmed to preserve them for a good life after death.",
+        "origin_and_history": "The mummy as a story character arose in the 19th century, when European countries were gaining influence in Egypt. Early stories were often romantic or mocking, such as Jane Loudon's novel 'The Mummy!' (1827) or Arthur Conan Doyle's 'The Ring of Thoth' (1890). The mummy only became a dangerous monster with the film 'The Mummy' (1932), starring Boris Karloff.",
+        "stories_and_traits": "After Howard Carter opened Tutankhamun's tomb in November 1922, newspapers wrote of a 'curse of the pharaohs', especially when the sponsor Lord Carnarvon died of blood poisoning in April 1923. Yet of the 58 people present at the opening, only eight died within the next twelve years; Carter himself lived until 1939.",
+        "today": "Mummies are popular monsters in films and games. Museums are increasingly asking how to treat mummies respectfully as the remains of real people.",
+        "think_about_it": "A coincidence became a curse in the newspapers. How can you find out whether an exciting news story is really true?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Mummy_(undead)", "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs"],
+    "korrekturen": "Entwurf bestätigt (Erfindung des 19. Jahrhunderts, Fluch nach 1922, Film 1932). Präzisiert: Statt »Lebenserwartungsstudie« die Zählung von 58 Anwesenden, von denen acht binnen zwölf Jahren starben. Die vorige Quelle (worldhistory.org) wurde nicht gelesen und entfernt. Der Satz über Museen stammt aus dem Entwurf und ist allgemein bekannt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Wann wurde das Grab von Tutanchamun geöffnet?", "en": "When was Tutankhamun's tomb opened?" },
+        "antworten": { "de": ["1922", "1822", "1962"], "en": ["1922", "1822", "1962"] }
+      },
+      {
+        "frage": { "de": "Welcher Schauspieler spielte die Mumie im Film von 1932?", "en": "Which actor played the mummy in the 1932 film?" },
+        "antworten": { "de": ["Boris Karloff", "Charlie Chaplin", "Johnny Depp"], "en": ["Boris Karloff", "Charlie Chaplin", "Johnny Depp"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Zeitungsjunge ruft: »Fluch im Königsgrab!« Doch der alte Grabungsleiter daneben schüttelt nur den Kopf.",
+      "en": "A newspaper boy shouts: 'Curse in the royal tomb!' But the old excavation leader next to him just shakes his head."
+    },
+    "gruss": {
+      "de": "Mmmmh … Wer hat meine Ruhe gestört? Die Binden rascheln, und eine Gestalt erhebt sich aus dem Sarg.",
+      "en": "Mmmmh ... Who has disturbed my rest? The bandages rustle, and a figure rises from the coffin."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "orc": {
+    "name": { "de": "Ork", "en": "Orc" },
+    "hintergrund": {
+      "de": "Kriegerisches Wesen der Fantasy, berühmt durch Tolkien. Das Wort ist alt, aber das Volk der Orks ist eine Erfindung des 20. Jahrhunderts.",
+      "en": "Warlike fantasy creature, made famous by Tolkien. The word is old, but the orc people is a 20th-century invention."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Orks sind menschenähnliche Wesen der modernen Fantasy, meist als hässlich, grob und böse beschrieben. Bekannt wurden sie durch J. R. R. Tolkiens »Der Herr der Ringe«.",
+        "origin_and_history": "Das Wort ist sehr alt: Im Altenglischen bedeutete »orc« so etwas wie Kobold oder Höllenteufel, und im Heldenepos »Beowulf« erscheinen einmal »orcneas« in einer Liste von Ungeheuern. Es stammt wohl vom lateinischen »Orcus«, der Unterwelt. Tolkien nahm das Wort, weil es ihm gut klang; im »Hobbit« (1937) sagt er meist noch »Goblins«.",
+        "stories_and_traits": "In »Der Herr der Ringe« sind Orks grausame Fußsoldaten der dunklen Herrscher. Tolkien erklärte ihre Herkunft auf verschiedene, widersprüchliche Weisen, etwa als verdorbene Elben. Kritiker haben darauf hingewiesen, dass seine Beschreibungen an Vorurteile gegenüber Menschen erinnern.",
+        "today": "Viele Spiele übernahmen die Orks, etwa »Dungeons & Dragons«, »Magic: The Gathering« und »Warcraft«. In manchen davon sind Orks ein eigenes Volk, das man selbst spielen kann, nicht nur ein Gegner.",
+        "think_about_it": "In manchen Geschichten sind Orks einfach »die Bösen«, in anderen haben sie eine eigene Kultur. Was ändert sich, wenn man eine Geschichte aus der Sicht der »Anderen« erzählt?"
+      },
+      "en": {
+        "summary": "Orcs are human-like creatures of modern fantasy, usually described as ugly, brutish and evil. They became famous through J. R. R. Tolkien's 'The Lord of the Rings'.",
+        "origin_and_history": "The word is very old: in Old English 'orc' meant something like goblin or hell-devil, and in the epic 'Beowulf' 'orcneas' appear once in a list of monsters. It probably comes from the Latin 'Orcus', the underworld. Tolkien took the word because he liked its sound; in 'The Hobbit' (1937) he still mostly says 'goblins'.",
+        "stories_and_traits": "In 'The Lord of the Rings' orcs are cruel foot soldiers of the dark lords. Tolkien explained their origin in several contradictory ways, for example as corrupted elves. Critics have pointed out that his descriptions recall prejudices about people.",
+        "today": "Many games took over orcs, such as 'Dungeons & Dragons', 'Magic: The Gathering' and 'Warcraft'. In some of them orcs are a people of their own that you can play yourself, not just an enemy.",
+        "think_about_it": "In some stories orcs are simply 'the bad guys', in others they have a culture of their own. What changes when a story is told from the point of view of 'the others'?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Orc"],
+    "korrekturen": "Entwurf bestätigt (altenglisches Wort, Tolkien, widersprüchliche Herkunft). Ergänzt: Beowulf, Orcus, »Hobbit« mit Goblins, Kritik an Tolkiens Beschreibungen. Dass Spiele den Orks eigene Kulturen geben, steht im nicht wörtlich gelesenen Teil; »spielbares Volk« ist allgemein bekannt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": { "de": "In welchem alten Heldenepos kommen die »orcneas« vor?", "en": "In which old epic do the 'orcneas' appear?" },
+        "antworten": { "de": ["Im »Beowulf«", "In der »Odyssee«", "Im »Nibelungenlied«"], "en": ["'Beowulf'", "'The Odyssey'", "'The Song of the Nibelungs'"] }
+      },
+      {
+        "frage": { "de": "Welches Wort benutzte Tolkien im »Hobbit« meistens statt »Ork«?", "en": "Which word did Tolkien mostly use instead of 'orc' in 'The Hobbit'?" },
+        "antworten": { "de": ["Goblins", "Trolle", "Zwerge"], "en": ["Goblins", "Trolls", "Dwarves"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Händler erzählt, hinter den Dünen lagere ein Trupp grüner Gestalten, laut, aber zu seiner Überraschung recht höflich.",
+      "en": "A trader says a band of green figures is camped beyond the dunes, loud, but to his surprise quite polite."
+    },
+    "gruss": {
+      "de": "Grah! Halt, Kleiner! Willst du kämpfen, rätseln oder mir helfen? Ich habe Hunger.",
+      "en": "Grah! Stop, little one! Do you want to fight, solve riddles or help me? I'm hungry."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was wird immer nasser, je mehr es trocknet?",
+        "en": "What gets wetter the more it dries?"
+      },
+      "antworten": { "de": ["Ein Handtuch", "Ein Schwamm", "Ein Fluss"], "en": ["A towel", "A sponge", "A river"] },
+      "geloest": {
+        "de": "Grah! Ein Handtuch! Schlauer Zwerg … äh, Mensch. Geh weiter.",
+        "en": "Grah! A towel! Clever dwarf ... er, human. Move along."
+      },
+      "falsch": {
+        "de": "Haha! Falsch! Selbst ich weiß das. Na ja, fast.",
+        "en": "Haha! Wrong! Even I know that. Well, almost."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "brot",
+      "bitte": {
+        "de": "Wir marschieren seit Tagen durch den Sand, und unsere Vorräte sind leer. Hast du ein Brot für einen hungrigen Ork?",
+        "en": "We have been marching through the sand for days, and our supplies are empty. Do you have a loaf of bread for a hungry orc?"
+      },
+      "dank": {
+        "de": "Grah … danke. Nicht jeder teilt mit einem Ork. Das merke ich mir.",
+        "en": "Grah ... thanks. Not everyone shares with an orc. I won't forget that."
+      }
+    },
+    "gespraech": null
+  },
+  "thoth": {
+    "name": { "de": "Thot", "en": "Thoth" },
+    "hintergrund": {
+      "de": "Ägyptischer Gott des Mondes, der Schrift und der Weisheit, mit dem Kopf eines Ibis. Schutzherr aller Schreiber.",
+      "en": "Egyptian god of the moon, writing and wisdom, with the head of an ibis. Patron of all scribes."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Thot war im alten Ägypten der Gott des Mondes, der Gelehrsamkeit und der Schrift. Sein ägyptischer Name war Djehuti, und er galt als Schutzherr der Schreiber.",
+        "origin_and_history": "Sein wichtigstes Heiligtum lag in Hermopolis, das die Ägypter Chemenu nannten. Die Griechen setzten ihn mit ihrem Gott Hermes gleich, daher der Name der Stadt. Später verschmolz er in der Vorstellung zu »Hermes Trismegistos«, dem »dreimal größten Hermes«, dem man geheime Schriften zuschrieb.",
+        "stories_and_traits": "Thot wird meist als Mann mit dem Kopf eines Ibis gezeigt oder als Pavian, oft mit der Mondscheibe. Seine Zeichen sind Schriftrolle, Schreibbinse und Schreibpalette. Man glaubte, er habe den Menschen die Schrift gegeben. Beim Totengericht schrieb er auf, ob das Herz eines Verstorbenen leichter war als die Feder der Maat, die oft als seine Gefährtin gilt.",
+        "today": "Thot gehört zu den bekanntesten ägyptischen Göttern. In seinem Heiligtum fand man unzählige mumifizierte Ibisse, die ihm geweiht waren. Bis heute erscheint er in Büchern, Filmen und Spielen über das alte Ägypten.",
+        "think_about_it": "Die Ägypter hielten die Schrift für ein Geschenk eines Gottes. Was wäre anders auf der Welt, wenn niemand schreiben könnte?"
+      },
+      "en": {
+        "summary": "In ancient Egypt Thoth was the god of the moon, learning and writing. His Egyptian name was Djehuty, and he was the patron of scribes.",
+        "origin_and_history": "His most important sanctuary was at Hermopolis, which the Egyptians called Khemenu. The Greeks identified him with their god Hermes, hence the city's name. Later he merged in people's minds into 'Hermes Trismegistus', 'thrice-great Hermes', to whom secret writings were attributed.",
+        "stories_and_traits": "Thoth is usually shown as a man with the head of an ibis or as a baboon, often with the moon disc. His symbols are the scroll, the reed pen and the writing palette. People believed he had given writing to humankind. At the judgement of the dead he wrote down whether the heart of the deceased was lighter than the feather of Maat, who is often seen as his companion.",
+        "today": "Thoth is one of the best-known Egyptian gods. Countless mummified ibises dedicated to him were found at his sanctuary. He still appears in books, films and games about ancient Egypt.",
+        "think_about_it": "The Egyptians thought writing was a gift from a god. What would be different in the world if no one could write?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Thoth"],
+    "korrekturen": "Entwurf bestätigt (Schrift, Mond, Weisheit, Djehuti, Hermopolis, Ibis/Pavian, Hermes). Chemenu, das Totengericht, die Erfindung der Schrift, Hermes Trismegistos und die Ibis-Mumien stehen im nicht wörtlich gelesenen Teil der langen Seite; sie sind gut belegtes Grundwissen. Maat ist laut Quelle Gefährtin, Seschat wird teils als Gefährtin, teils als Tochter genannt (weggelassen). Die Quelle worldhistory.org wurde nicht gelesen und entfernt. Das Gespräch führt ein Tempelschreiber.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Mit dem Kopf welchen Vogels wird Thot meist gezeigt?", "en": "With the head of which bird is Thoth usually shown?" },
+        "antworten": { "de": ["Eines Ibis", "Eines Falken", "Eines Geiers"], "en": ["An ibis", "A falcon", "A vulture"] }
+      },
+      {
+        "frage": { "de": "Mit welchem griechischen Gott setzten die Griechen Thot gleich?", "en": "Which Greek god did the Greeks identify Thoth with?" },
+        "antworten": { "de": ["Hermes", "Apollon", "Poseidon"], "en": ["Hermes", "Apollo", "Poseidon"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Schreiberlehrling erzählt, im alten Tempel kratze nachts eine Binse über Papyrus, obwohl niemand dort sitze.",
+      "en": "An apprentice scribe says that at night in the old temple a reed pen scratches over papyrus, though no one sits there."
+    },
+    "gruss": {
+      "de": "Sei gegrüßt. Leg dein Gepäck ab, ich lese gerade die alten Rollen des Herrn der Schrift.",
+      "en": "Greetings. Put down your bags, I am just reading the old scrolls of the lord of writing."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        { "de": "Ich bin Schreiber im Haus des Thot. Er hat uns Menschen die Zeichen gegeben, mit denen wir Worte festhalten.", "en": "I am a scribe in the house of Thoth. He gave us humans the signs with which we hold on to words." },
+        { "de": "Er misst die Zeit mit dem Mond, und beim Gericht der Toten schreibt er auf, was die Waage zeigt.", "en": "He measures time by the moon, and at the judgement of the dead he writes down what the scale shows." },
+        { "de": "Wer schreibt, bittet ihn um eine ruhige Hand und klare Gedanken. Darum ist er der Herr aller Schreiber.", "en": "Whoever writes asks him for a steady hand and clear thoughts. That is why he is the lord of all scribes." }
+      ],
+      "dank": {
+        "de": "Du hast zugehört wie ein guter Schüler. Möge deine Schrift immer klar sein.",
+        "en": "You listened like a good pupil. May your writing always be clear."
+      }
+    }
+  }
+}
