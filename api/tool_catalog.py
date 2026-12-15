@@ -234,6 +234,17 @@ CATALOG: list[CatalogTool] = [
         "use": _cap(True, True),
         "host": _cap(True, False),
     }),
+    # Ball aus Fragen: Die Lehrkraft wickelt eine Frage aus, wer die passende
+    # Antwort hat, meldet sich und liest vor, die Klasse flaggt Falsches
+    # (routers/zettelbombe.py, Regeln in zettelbombe_spiel.py).
+    CatalogTool("zettelbombe", "💣 Zettelbombe", "💣", "aktivitaeten", {
+        "use": _cap(True, True),
+        "host": _cap(True, False),
+    }),
+    # Karteikarten-Builder: Werkzeug ohne Sitzung, alles im Browser (JSON, PDF, Word).
+    CatalogTool("karteikarten", "🗂️ Karteikarten-Builder", "🗂️", "aktivitaeten", {
+        "use": _cap(True, True),
+    }),
     CatalogTool("algo", "🔀 Algorithmen-Werkstatt", "🔀", "simulationen", {
         "use": _cap(True, True),
     }),
@@ -241,10 +252,6 @@ CATALOG: list[CatalogTool] = [
     # Küstendynamik: Querschnitt mit Erosion und Küstenschutz, Längsstrom
     # in der Draufsicht, Gezeiten — rechnet ganz im Browser.
     CatalogTool("kueste", "🌊 Küstendynamik", "🌊", "simulationen", {
-    # Karteikarten-Builder: Werkzeug ohne Sitzung, alles im Browser (JSON, PDF, Word).
-    CatalogTool("karteikarten", "🗂️ Karteikarten-Builder", "🗂️", "aktivitaeten", {
-        "use": _cap(True, True),
-    }),
         "use": _cap(True, True),
     }),
     # Aufbau der Erde: Keilschnitt, Tiefenprofil, Erdbebenwellen und

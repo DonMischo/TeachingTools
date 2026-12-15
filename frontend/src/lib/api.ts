@@ -2358,6 +2358,12 @@ export const api = {
     template: () => apiFetch<Record<string, unknown>>("knallduell/template"),
   },
 
+  // Zettelbombe: nur die KI-Vorlage; Sätze liegen als Datei vor (api/routers/zettelbombe.py)
+  zettelbombe: {
+    /** Beispiel samt KI-Anleitung */
+    template: () => apiFetch<Record<string, unknown>>("zettelbombe/template"),
+  },
+
   // Hochgeladenes Tippmaterial (siehe api/routers/tipptexte.py)
   tipptexte: {
     list: () => apiFetch<TippSammlungKurz[]>("tipptexte"),

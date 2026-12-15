@@ -134,6 +134,26 @@ aktivitaeten:
       - "Vorlage mit KI-Anleitung (Fragetypen und Werkzeuge wählbar)"
       - "Hauspunkte nach dem Anteil der richtig beantworteten Punktwerte; vorzeitig beenden zählt nur gespielte Felder"
       - "Eigener Name und eigenes Aussehen: das Format Kategorien × Werte ist frei, Name, Look und Musik bekannter TV-Quizshows werden nicht verwendet"
+  - id: zettelbombe
+    name: Zettelbombe
+    typ: Quiz
+    faehigkeiten: {use: [true, true], host: [true, false]}
+    kann:
+      - "Ball aus Fragen: Die Lehrkraft (oder wer zuletzt richtig war) wickelt die nächste Frage aus, wer die passende Antwort auf dem Zettel hat, meldet sich per Knopf und liest vor"
+      - "Wer sich fälschlich meldet, liest seine Antwort trotzdem vor; alle anderen flaggen sie mit »Falsch«, danach dürfen sich alle wieder melden"
+      - "Die Lehrkraft bestätigt »Richtig«, markiert Falsches, hebt ein Flag auf, ruft jemand anderen auf oder überspringt die Frage; der Server zeigt als Hinweis, ob die Antwort zur Frage passt"
+      - "Ende, wenn alle Fragen gelöst oder übersprungen sind; mehr Fragen als Lernende: nur so viele wie Zettel da sind; Spät-Einsteiger bekommen einen freien Zettel"
+      - "JSON-Vorlage: importieren (Datei oder eingefügt, alle Fehler auf einmal, nichts wird halb übernommen), exportieren und im Editor bearbeiten; Vorlage mit KI-Anleitung"
+      - "Dashboard: angenommene Antworten, als falsch markierte, Meldungen, gesetzte und aufgehobene Flags, Verlauf je Person"
+  - id: karteikarten
+    name: Karteikarten-Builder
+    faehigkeiten: {use: [true, true]}
+    kann:
+      - "Lernkarten mit Thema, Überschrift, Symbol und kurzen Fakten; Karten mit gleichem Thema haben dieselbe Farbe"
+      - "Editor mit Verschieben, Duplizieren und Löschen; der Satz bleibt im Browser gespeichert"
+      - "JSON-Import (Datei oder eingefügt, alle Fehler auf einmal, nichts wird halb übernommen), Export und Bearbeiten; Vorlage mit KI-Anleitung"
+      - "Lernen: Karten durchklicken, Fakten aufdecken, »Gewusst«/»Nochmal«, Themenfilter, Mischen, Tastatur und Wischen; als eine eigenständige HTML-Datei ladbar, die offline auf jedem Gerät läuft"
+      - "Vorschau der A4-Seiten; Druck als PDF und Word mit sechs Karten je Seite im TT-Druckdesign (wie die Digitalen Bilder)"
   - id: bingo
     name: Bingo
     faehigkeiten: {use: [true, true], host: [true, false], create: [true, true]}
@@ -145,15 +165,6 @@ aktivitaeten:
       - Zurücksetzen oder neu starten (alle Karten neu gemischt)
       - Auswertung je Karte: Treffer gegen auf der eigenen Karte Gerufenes
   - id: exitgame
-  - id: karteikarten
-    name: Karteikarten-Builder
-    faehigkeiten: {use: [true, true]}
-    kann:
-      - "Lernkarten mit Thema, Überschrift, Symbol und kurzen Fakten; Karten mit gleichem Thema haben dieselbe Farbe"
-      - "Editor mit Verschieben, Duplizieren und Löschen; der Satz bleibt im Browser gespeichert"
-      - "JSON-Import (Datei oder eingefügt, alle Fehler auf einmal, nichts wird halb übernommen), Export und Bearbeiten; Vorlage mit KI-Anleitung"
-      - "Lernen: Karten durchklicken, Fakten aufdecken, »Gewusst«/»Nochmal«, Themenfilter, Mischen, Tastatur und Wischen; als eine eigenständige HTML-Datei ladbar, die offline auf jedem Gerät läuft"
-      - "Vorschau der A4-Seiten; Druck als PDF und Word mit sechs Karten je Seite im TT-Druckdesign (wie die Digitalen Bilder)"
     name: TaskCrawler
     faehigkeiten: {use: [true, true], host: [true, false], upload: [true, true]}
     kann:

@@ -94,12 +94,12 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#f97316",
   },
   {
-    slug: "uebung",
-    href: "/simulationen/uebung",
-    icon: "📚",
-    title: "Übung",
-    description: "Aufgaben zum Trainieren: Thema auswählen, rechnen, prüfen lassen. Die Schwierigkeit passt sich automatisch dem Können an, der Fortschritt wird gezählt.",
-    color: "#0ea5e9",
+    slug: "zettelbombe",
+    href: "/aktivitaeten/zettelbombe",
+    icon: "💣",
+    title: "Zettelbombe",
+    description: "Ein Ball aus Fragen: eine Frage wird ausgewickelt, wer die passende Antwort auf dem Zettel hat, meldet sich und liest vor. Die Klasse flaggt Falsches, die Lehrkraft greift ein. Eigene Vorlagen mit JSON-Import, -Export und Editor — ein guter Stundeneinstieg.",
+    color: "#e11d48",
   },
   {
     slug: "karteikarten",
@@ -108,6 +108,14 @@ const ALL_CARDS: Werkzeug[] = [
     title: "Karteikarten-Builder",
     description: "Lernkarten mit Thema und Fakten bauen: im Editor oder per JSON (Import, Export, Bearbeiten), sechs Karten je A4-Seite als PDF oder Word zum Ausdrucken.",
     color: "#0891b2",
+  },
+  {
+    slug: "uebung",
+    href: "/simulationen/uebung",
+    icon: "📚",
+    title: "Übung",
+    description: "Aufgaben zum Trainieren: Thema auswählen, rechnen, prüfen lassen. Die Schwierigkeit passt sich automatisch dem Können an, der Fortschritt wird gezählt.",
+    color: "#0ea5e9",
   },
   {
     slug: "minenquiz",

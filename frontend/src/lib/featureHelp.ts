@@ -752,6 +752,29 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "📊 Dashboard", text: "Je Person Siege, Duelle, richtige Antworten, Anteil richtig, wie oft schneller (Power-ups), schnellste Antwort und Treffer, dazu der Verlauf jeder Frage." },
     ],
   },
+  zettelbombe: {
+    title: "Zettelbombe",
+    intro: "Alle Fragen sind zu einem Ball gewickelt, die Antworten liegen auf den Zetteln der Klasse. Eine Frage wird ausgewickelt und vorgelesen; wer die passende Antwort hat, meldet sich und liest sie vor. Gut als Einstieg in die Stunde.",
+    sections: [
+      { label: "▶ Start", text: "Vorlage wählen (»📂 Vorlagen« → »▶ In die Zettelbombe«), Sitzung für die Klasse öffnen und über »📱 Zum Mitmachen« einladen, dann »▶ Zettelbombe starten«. Jede Person bekommt zufällig eine Antwort; gibt es mehr Paare als Personen, werden nur so viele Fragen gestellt, wie Zettel da sind. Wer später dazukommt, bekommt einen freien Zettel, falls einer übrig ist." },
+      { label: "🙋 Melden und Vorlesen", text: "Die Lehrkraft wickelt die erste Frage aus, danach wickelt aus, wer zuletzt richtig war (die Lehrkraft kann auch selbst auswickeln). Wer seine Antwort passend findet, drückt »Melden«; die erste Meldung bekommt das Wort. Wer sich fälschlich meldet, liest seine Antwort trotzdem vor." },
+      { label: "🚩 Flaggen", text: "Während jemand vorliest, kann jede andere Person »Das ist falsch« drücken. Die Antwort gilt dann als falsch, die Frage ist wieder offen, und alle außer der Person mit der falschen Antwort dürfen sich neu melden." },
+      { label: "🧑‍🏫 Eingreifen", text: "Die Lehrkraft bestätigt mit »✓ Richtig« oder markiert »🚩 Falsch«, hebt ein Flag auf, das zu Unrecht kam, ruft eine andere Person aus der Reihe auf oder überspringt die Frage. Der Server zeigt als Hinweis, ob die vorgelesene Antwort zur Frage passt; eine Antwort, die zu einer anderen Frage gehört, lässt sich nicht als richtig bestätigen." },
+      { label: "📂 Vorlagen", text: "Eine Vorlage ist ein Satz aus Frage-Antwort-Paaren. Im Editor anlegen, bearbeiten und verschieben; »⬆ Importieren« oder »📋 JSON einfügen« prüft alles auf einmal und übernimmt nichts, solange ein Fehler offen ist; »⬇« sichert als Datei. »📄 Vorlage für die KI« lädt ein Beispiel mit Anleitung. Auf dem Server wird nichts gespeichert: Vorlagen liegen als Datei vor und in diesem Browser. Während eine Runde läuft, lässt sich nichts tauschen." },
+      { label: "📊 Dashboard", text: "Je Person angenommene Antworten, als falsch markierte, Meldungen, gesetzte und wieder aufgehobene Flags, dazu der Verlauf." },
+    ],
+  },
+  karteikarten: {
+    title: "Karteikarten-Builder",
+    intro: "Lernkarten bauen und ausdrucken. Jede Karte hat ein Thema (bestimmt die Farbe), eine optionale Überschrift und kurze Fakten. Sechs Karten passen auf eine A4-Seite.",
+    sections: [
+      { label: "✏️ Karten", text: "Titel und Fach oben eintragen, dann je Karte Symbol, Thema, Überschrift und die Fakten (ein Fakt pro Zeile). Karten mit gleichem Thema haben dieselbe Farbe. Mit ↑ ↓ verschieben, ⧉ duplizieren, ✕ löschen. Der Satz bleibt in diesem Browser gespeichert." },
+      { label: "👀 Vorschau", text: "Zeigt die A4-Seiten mit je sechs Karten, so wie sie gedruckt werden." },
+      { label: "🎓 Lernen", text: "Karten durchklicken: Vorderseite zeigt Thema und Überschrift, Tippen oder Leertaste deckt die Fakten auf. »Gewusst« (2) und »Nochmal« (1) sortieren, am Ende lassen sich die Nochmal-Karten wiederholen. Themen filtern, mischen, ←/→ blättern. »⬇ Lern-HTML« speichert dasselbe als eine Datei, die Lernende ohne Internet auf ihrem Gerät öffnen." },
+      { label: "{ } JSON", text: "»Übernehmen« prüft alles auf einmal und übernimmt nichts, solange ein Fehler offen ist. »Datei importieren« liest eine JSON-Datei, »Als JSON sichern« speichert den Satz, »Vorlage für die KI« lädt ein Beispiel mit Anleitung." },
+      { label: "⬇ PDF und Word", text: "Beide Knöpfe oben drucken dieselben Seiten (2 × 3 Karten). Das PDF passt die Schrift je Karte an; in Word lassen sich die Karten danach noch bearbeiten." },
+    ],
+  },
   stromkreis: {
     title: "Stromkreise",
     intro: "Schaltungen bauen und zusehen, wie der Strom fließt. Gerechnet wird wie in einem Schaltungssimulator (Knotenpotenzialverfahren), vereinfacht für die Schule: ideale Leitungen, Quellen mit Innenwiderstand, Trafo ohne Kernverluste. Vorbild ist der Circuit Simulator von Paul Falstad; alles läuft im Browser.",
@@ -764,17 +787,6 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "🔦 Ansicht", text: "»Schaltplan« zeigt Schaltzeichen nach DIN, »Realistisch« Bauteile wie im Experimentierkasten: Glühwendel im Glaskolben, Widerstand mit Farbringen, Motor mit Propeller, Glassicherung, Multimeter mit Anzeige." },
       { label: "💧 Wassermodell", text: "Der Stromkreis als Wasserkreislauf nach der alten Analogie aus dem Physikbuch: Fass auf dem Turm (Spannung = Höhe), weite Rohre (Leiter), Ventil als Engstelle (Widerstand), Rückrohr zur Pumpe (geschlossener Kreis). Höhe, Ventile und Rohrdicke lassen sich einstellen, ein, zwei in Reihe oder zwei parallel (Knotenregel). Manometer zeigen den Druck; der Regler »Wasser ↔ Strom« blendet die elektrische Bedeutung darüber: Batterie, Widerstände, Ströme, Potenziale, Spannungsfälle. Der Hahn im Rückrohr ist der Schalter. Die Karten unten markieren beim Darüberfahren, wo die Größe im Bild steckt. Maßstab: 1 m ≙ 1 V, 1 L/s ≙ 1 A." },
       { label: "📚 Beispiele und Dateien", text: "16 Beispiele vom ersten Stromkreis über Reihe/Parallel, UND/ODER und Wechselschaltung bis zu Kondensator, Spule, Schwingkreis, Trafo und Gleichrichtern — jedes mit einer Idee zum Ausprobieren. »Speichern« lädt die Schaltung als JSON-Datei herunter, »Öffnen« lädt eine wieder (sie wird dabei geprüft)." },
-  karteikarten: {
-    title: "Karteikarten-Builder",
-    intro: "Lernkarten bauen und ausdrucken. Jede Karte hat ein Thema (bestimmt die Farbe), eine optionale Überschrift und kurze Fakten. Sechs Karten passen auf eine A4-Seite.",
-    sections: [
-      { label: "✏️ Karten", text: "Titel und Fach oben eintragen, dann je Karte Symbol, Thema, Überschrift und die Fakten (ein Fakt pro Zeile). Karten mit gleichem Thema haben dieselbe Farbe. Mit ↑ ↓ verschieben, ⧉ duplizieren, ✕ löschen. Der Satz bleibt in diesem Browser gespeichert." },
-      { label: "👀 Vorschau", text: "Zeigt die A4-Seiten mit je sechs Karten, so wie sie gedruckt werden." },
-      { label: "🎓 Lernen", text: "Karten durchklicken: Vorderseite zeigt Thema und Überschrift, Tippen oder Leertaste deckt die Fakten auf. »Gewusst« (2) und »Nochmal« (1) sortieren, am Ende lassen sich die Nochmal-Karten wiederholen. Themen filtern, mischen, ←/→ blättern. »⬇ Lern-HTML« speichert dasselbe als eine Datei, die Lernende ohne Internet auf ihrem Gerät öffnen." },
-      { label: "{ } JSON", text: "»Übernehmen« prüft alles auf einmal und übernimmt nichts, solange ein Fehler offen ist. »Datei importieren« liest eine JSON-Datei, »Als JSON sichern« speichert den Satz, »Vorlage für die KI« lädt ein Beispiel mit Anleitung." },
-      { label: "⬇ PDF und Word", text: "Beide Knöpfe oben drucken dieselben Seiten (2 × 3 Karten). Das PDF passt die Schrift je Karte an; in Word lassen sich die Karten danach noch bearbeiten." },
-    ],
-  },
       { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet). Unter »Für die Klasse« geben Sie die aktuelle Schaltung samt Arbeitsauftrag an die Sitzung: Wer beitritt, startet damit und baut an einer eigenen Kopie weiter." },
     ],
   },
