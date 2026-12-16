@@ -1,0 +1,82 @@
+# Dorfhaus mit Fachwerk: 4,2 x 2,8 Felder, Vorderseite nach -y. Teile: wand (fest), dach (Farbe vom Spiel je Haus und Region), licht (leuchtet)
+def stein(m)=m | mat("sockel_mauer",color=(0.56,0.54,0.50))
+def putz(m)=m | mat("wand_putz",color=(0.93,0.87,0.72))
+def balken(m)=m | mat("balken_holz",color=(0.36,0.22,0.13))
+def tuer(m)=m | mat("tuer_holz",color=(0.55,0.33,0.17))
+def laden(m)=m | mat("laden_holz",color=(0.22,0.42,0.36))
+def kasten(m)=m | mat("kasten_holz",color=(0.50,0.30,0.16))
+def eisen(m)=m | mat("eisen",color=(0.18,0.17,0.20))
+def blatt(m)=m | mat("blatt",color=(0.28,0.55,0.24))
+def bluete(m)=m | mat("bluete",color=(0.86,0.24,0.28))
+def gelb(m)=m | mat("bluete_gelb",color=(0.98,0.80,0.24))
+def warm(m)=m | mat("fenster_glas",color=(1.0,0.80,0.45))
+def ziegel(m)=m | mat("ziegel",color=(0.95,0.95,0.95))
+def kamin(m)=m | mat("kamin_mauer",color=(0.60,0.36,0.28))
+
+# Sockel aus Steinen und Putzwände
+wand_sockel = stein(box(4.32,2.92,0.28,z0=0) | bevel(vertical,0.04))
+_quader = box(0.46,0.10,0.19,z0=0.03) | bevel(all,0.03)
+wand_quader = stein(add([_quader | move(-1.85+i*0.53,-1.47,0) for i in [0,1,2,5,6,7]]))
+wand_putz = putz(box(4.1,2.7,1.72,z0=0.26))
+_giebel = extrude2d([(-1.35,0),(1.35,0),(0,1.42)], 0, 0.1) | rot(90,0,90)
+wand_giebel = putz(add([_giebel | move(-2.05,0,1.96), _giebel | move(1.95,0,1.96)]))
+
+# Fachwerk vorn und an den Giebeln
+_pfosten = box(0.13,0.07,1.72,z0=0.26)
+wand_pfosten = balken(add([_pfosten | move(x,-1.37,0) for x in [-1.99,-0.62,0.62,1.99]]))
+wand_pfosten_h = balken(add([_pfosten | move(x,1.37,0) for x in [-1.99,-0.62,0.62,1.99]]))
+wand_riegel = balken(add([box(4.14,0.08,0.12,z0=z) | move(0,y,0) for (y,z) in [(-1.37,0.27),(-1.37,1.86),(1.37,0.27),(1.37,1.86)]]))
+_streb = box(0.10,0.05,1.0)
+wand_streben = balken(add([_streb | rot(0,38,0) | move(-1.72,-1.365,1.0), _streb | rot(0,-38,0) | move(1.72,-1.365,1.0)]))
+_gb = box(0.08,0.10,1.95)
+wand_sparren = balken(add([_gb | rot(a,0,0) | move(x,y,2.66) for (x,y,a) in [(-2.09,-0.67,-44),(-2.09,0.67,44),(2.09,-0.67,-44),(2.09,0.67,44)]]))
+wand_gsaeule = balken(add([box(0.08,0.12,1.3,z0=1.96) | move(x,0,0) for x in [-2.08,2.08]]))
+
+# Tür mit Rahmen, Stufe und Beschlägen
+wand_tuer = tuer(box(0.70,0.08,1.20,z0=0.14) | move(0,-1.37,0))
+wand_bretter = balken(add([box(0.018,0.02,1.12,z0=0.18) | move(x,-1.415,0) for x in [-0.17,0,0.17]]))
+wand_zarge = balken(add([box(0.10,0.14,1.30,z0=0.14) | move(-0.40,-1.38,0), box(0.10,0.14,1.30,z0=0.14) | move(0.40,-1.38,0), box(0.98,0.16,0.12,z0=1.38) | move(0,-1.39,0)]))
+wand_stufe = stein(box(1.05,0.36,0.14,z0=0) | bevel(vertical,0.05) | move(0,-1.62,0))
+wand_griff = eisen(sphere(0.035,segs=8) | move(0.22,-1.44,0.76))
+
+# Zwei Fenster mit Läden, Sims und Blumenkasten
+_glas = box(0.52,0.05,0.56,z0=0.82)
+licht_fenster = warm(add([_glas | move(x,-1.36,0) for x in [-1.3,1.3]]))
+_sprosse = add([box(0.035,0.04,0.56,z0=0.82), box(0.52,0.04,0.035,z0=1.08)])
+wand_sprossen = balken(add([_sprosse | move(x,-1.40,0) for x in [-1.3,1.3]]))
+_rahmen = add([box(0.64,0.10,0.08,z0=1.38), box(0.66,0.16,0.07,z0=0.75), box(0.06,0.09,0.60,z0=0.80) | move(-0.29,0,0), box(0.06,0.09,0.60,z0=0.80) | move(0.29,0,0)])
+wand_rahmen = balken(add([_rahmen | move(x,-1.39,0) for x in [-1.3,1.3]]))
+_laden = box(0.25,0.05,0.62,z0=0.79) | bevel(vertical,0.015)
+wand_laeden = laden(add([_laden | move(x,-1.40,0) for x in [-1.74,-0.86,0.86,1.74]]))
+wand_ladenband = eisen(add([box(0.20,0.02,0.035,z0=z) | move(x,-1.435,0) for (x,z) in [(-1.74,0.90),(-0.86,0.90),(0.86,0.90),(1.74,0.90),(-1.74,1.28),(-0.86,1.28),(0.86,1.28),(1.74,1.28)]]))
+_kiste = box(0.66,0.18,0.14,z0=0.60) | bevel(vertical,0.02)
+wand_blumenkasten = kasten(add([_kiste | move(x,-1.49,0) for x in [-1.3,1.3]]))
+_busch = add([icosphere(0.085,subdiv=1) | move(-0.21+i*0.14,0,0) for i in range(4)])
+wand_blaetter = blatt(add([_busch | move(x,-1.49,0.75) for x in [-1.3,1.3]]))
+wand_blueten = bluete(add([icosphere(0.045,subdiv=1) | move(-1.52,-1.55,0.82), icosphere(0.045,subdiv=1) | move(-1.20,-1.54,0.84), icosphere(0.045,subdiv=1) | move(1.14,-1.55,0.83), icosphere(0.045,subdiv=1) | move(1.45,-1.54,0.81)]))
+wand_gelb = gelb(add([icosphere(0.04,subdiv=1) | move(-1.36,-1.57,0.80), icosphere(0.04,subdiv=1) | move(1.30,-1.57,0.82)]))
+
+# Giebelfenster an beiden Seiten
+licht_giebel = warm(add([box(0.05,0.42,0.42,z0=2.3) | move(x,0,0) for x in [-2.07,2.07]]))
+wand_giebelrahmen = balken(add([box(0.09,0.54,0.07,z0=z) | move(x,0,0) for (x,z) in [(-2.07,2.24),(2.07,2.24),(-2.07,2.72),(2.07,2.72)]]))
+
+# Laterne neben der Tür
+wand_laterne_arm = eisen(box(0.04,0.18,0.04,z0=1.38) | move(0.56,-1.46,0))
+licht_laterne = warm(box(0.11,0.11,0.16,z0=1.18) | move(0.56,-1.54,0))
+wand_laterne_hut = eisen(cone(0.11,0.02,0.09,segs=4) | rot(0,0,45) | move(0.56,-1.54,1.385))
+
+# Dach: Ziegelreihen auf beiden Seiten, leicht überlappend (Teil dach: Farbe kommt vom Spiel)
+_reihe = box(4.62,0.36,0.075) | bevel(all,0.02)
+dach_vorn = ziegel(add([_reihe | rot(40,0,0) | move(0,-1.66+i*0.232,1.93+i*0.232) for i in range(8)]))
+dach_hinten = ziegel(add([_reihe | rot(-40,0,0) | move(0,1.66-i*0.232,1.93+i*0.232) for i in range(8)]))
+dach_first = ziegel(cyl(0.11,4.68,segs=8,axis=x) | move(0,0,3.66))
+
+# Schornstein mit Haube
+wand_schornstein = kamin(box(0.38,0.38,1.25,z0=2.6) | move(1.25,0.55,0))
+wand_haube = stein(box(0.50,0.50,0.10,z0=3.85) | move(1.25,0.55,0))
+wand_rohr = eisen(cyl(0.09,0.22,segs=8) | move(1.25,0.55,4.06))
+
+# Fachwerk an den Seitenwänden
+_sp = box(0.07,0.13,1.72,z0=0.26)
+wand_seitenpfosten = balken(add([_sp | move(x,y,0) for (x,y) in [(-2.06,-1.3),(-2.06,0),(-2.06,1.3),(2.06,-1.3),(2.06,0),(2.06,1.3)]]))
+wand_seitenriegel = balken(add([box(0.08,2.74,0.12,z0=z) | move(x,0,0) for (x,z) in [(-2.06,0.27),(-2.06,1.86),(2.06,0.27),(2.06,1.86)]]))

@@ -280,6 +280,15 @@ export const REGISTER: WerkzeugQuellen[] = [
         verwendung: "Entpacken der komprimierten Monster-Modelle (public/draco)" },
     ],
   },
+  {
+    slug: "bestiarium", name: "📖 Das zerstreute Bestiarium",
+    eintraege: [
+      { quelle: "Pixel FX Pack (OpenGameArt)", urheber: "CodeManu", lizenz: "CC0 1.0", url: "https://opengameart.org/content/pixel-fx-pack",
+        verwendung: "Effekte Star Burst (gewonnene Karte) und Spark Hit (gewonnene Duellrunde), public/bestiarium/effekte" },
+      { quelle: "Fire & Smoke Animations (OpenGameArt)", urheber: "Reactorcore", lizenz: "CC0 1.0", url: "https://opengameart.org/content/fire-smoke-animations",
+        verwendung: "Effekt Smoke Poof (Wesen zieht sich zurück), public/bestiarium/effekte" },
+    ],
+  },
 ];
 
 /** Lizenzen, die eine Namensnennung verlangen — Hinweis auf der Seite. */

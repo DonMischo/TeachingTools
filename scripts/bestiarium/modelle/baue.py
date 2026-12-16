@@ -1631,6 +1631,14 @@ def burgkram():
     modell("heu", sculta("heu", stoffe={"stroh": strohfarbe})["ding"])
     modell("kornfeld", sculta("kornfeld", hell={"krone": lambda co, n: 0.55 + 0.45 * min(1.0, co.z / 0.55)})["krone"])
     modell("kai", sculta("kai")["wand"])
+    # Dorfhäuser mit Fachwerk, Läden und Blumenkästen (sculta/dorfhaus_s.sculta, dorfhaus_s2.sculta)
+    for quelle, name in (("dorfhaus_s", "fachwerk1"), ("dorfhaus_s2", "fachwerk2")):
+        f = sculta(quelle, ziel=name, boden=False)
+        modell(name, f["wand"], f["dach"], f["licht"])
+    # Eigene Bauten der neuen Gebiete (sculta/gebiet_*.sculta): Die Karte nennt weiter turm, haus, hof und gruft, szene.ts wählt je Region
+    for name in ("wueste_turm", "meer_leuchtturm", "meer_mast", "eis_iglu", "eis_haus", "himmel_turm", "himmel_haus", "regen_tempel"):
+        f = sculta("gebiet_" + name, ziel=name)
+        modell(name, *f.values())
 
 
 VERSTECKE = ["uralt", "baumhoehle", "wurzelhoehle", "hohlstamm", "hoehleneingang", "felsnadel", "steinkreis", "pilzring", "quelle",

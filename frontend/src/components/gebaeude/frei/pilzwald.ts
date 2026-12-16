@@ -60,6 +60,8 @@ export interface WaldArt {
   baeume?: number;
   /** Bodenfarben dunkler (0) bis wie gemalt (1) */
   hell?: number;
+  /** Wege über die ganze Feldbreite, hell und deutlich vom dunkleren Gras abgesetzt (sonst nur ein schmaler Trampelpfad) */
+  pfade?: boolean;
 }
 
 export function pilzwaldLandschaft(e: FreiEbene, seed: number, art: WaldArt = {}): Landschaft | null {
@@ -77,15 +79,17 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number, art: WaldArt = {}
   // ── Boden: gemalt ──────────────────────────────────────────────────────
   const MOOS = [0x3f5a2a, 0x4a6530, 0x384f26, 0x50692f], LAUB = [0x5e4630, 0x6b5030, 0x4f3c28];
   const LICHT = [0x6f8f35, 0x7e9e3a, 0x8aa63e, 0x67853a, 0x95ac46], ERDE = [0x9a7446, 0xae8650, 0x8a6a40, 0xb8925a];
+  const PFAD = [0xc8a86e, 0xd5b87e, 0xba9a62, 0xdcc08a], GRAS = [0x55762c, 0x628432, 0x4c6c28, 0x6c8c38];
+  const weit = art.pfade === true;   // Wege deutlich: über die ganze Breite des Felds
   const BLUETEN = ["#a070e0", "#f0a040", "#ffffff", "#f2a0c0", "#ffd84a", "#7fd0f0"];
   if (mitHimmel) {
     g.add(himmel(STIMMUNG.himmelOben, STIMMUNG.himmelUnten));
     g.add(umland(e, 0x3f5a2a));
   }
   const grund = boden(e, (ctx, px) => {
-    striche(ctx, e, px, r, 6, (a, x, y) => (istWasser(x, y) ? [0x22424a, 0x2a4a52, 0x1f3a44] : a === WAND ? (r() < 0.25 ? LAUB : MOOS) : a === PLATZ ? LICHT : naheMitte(e, x, y) ? ERDE : LICHT));
+    striche(ctx, e, px, r, 6, (a, x, y) => (istWasser(x, y) ? [0x22424a, 0x2a4a52, 0x1f3a44] : a === WAND ? (r() < 0.25 ? LAUB : MOOS) : weit ? (a === WEG ? PFAD : GRAS) : a === PLATZ ? LICHT : naheMitte(e, x, y) ? ERDE : LICHT));
     // ausgetretene Erde in der Mitte der Pfade (deckend), darauf Trittsteine
-    striche(ctx, e, px, r, 5, (a, x, y) => (a === WEG && !istWasser(x, y) && naheMitte(e, x, y) ? ERDE : null), 0.9);
+    striche(ctx, e, px, r, 5, (a, x, y) => (a === WEG && !istWasser(x, y) && (weit || naheMitte(e, x, y)) ? (weit ? PFAD : ERDE) : null), 0.9);
     for (let y = 0; y < e.h; y++) for (let x = 0; x < e.b; x++) {
       const a = e.art[y * e.b + x];
       if (a === WEG && !istWasser(x, y) && naheMitte(e, x, y) && r() < 0.35) {
@@ -116,8 +120,44 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number, art: WaldArt = {}
   const hoch = new THREE.Vector3(0, 1, 0);
   const lichtOrte: { p: THREE.Vector3; f: number }[] = [];
   const auf = kitAufsteller(K, gelaende, FUSS), frei = auf.frei;
+  const UNTERHOLZ = /^(farn|moosstein|pilzchen|fliegenpilz|lilapilz|tuerkispilz|ockerpilz)/;
+  const fuesse = new Map<string, number>();
+  /** halbe Breite eines Modells dort, wo die Figur ist (Hüte und Kronen hängen über ihrem Kopf) */
+  const fussRadius = (modell: string) => {
+    let f = fuesse.get(modell);
+    if (f === undefined) {
+      f = 0;
+      for (const [k, teil] of Object.entries(K)) {
+        if (!k.startsWith(`${modell}_`)) continue;
+        teil.geo.computeBoundingBox();
+        const b = teil.geo.boundingBox!;
+        if (b.min.y < 1.2) f = Math.max(f, -b.min.x, b.max.x, -b.min.z, b.max.z);
+      }
+      fuesse.set(modell, f);
+    }
+    return f;
+  };
+  /** Abstand bis zur Mitte des nächsten begehbaren Felds (m) */
+  const abstandZumWeg = (x: number, z: number) => {
+    let d = Infinity;
+    const fx = Math.floor(x / Z), fz = Math.floor(z / Z);
+    for (let j = fz - 4; j <= fz + 4; j++) for (let i = fx - 4; i <= fx + 4; i++) {
+      if (i < 0 || j < 0 || i >= e.b || j >= e.h || e.art[j * e.b + i] === WAND || istWasser(i, j)) continue;
+      d = Math.min(d, Math.hypot((i + 0.5) * Z - x, (j + 0.5) * Z - z));
+    }
+    return d;
+  };
   /** ein Modell bei (x, z); leuchtende Riesenpilze bekommen ein Punktlicht */
   const setze = (modell: string, x: number, z: number, w: number, s = 1, y?: number) => {
+    // Bestiarium (pfade): Die Figur steht auf jedem Wegfeld mittig, auch am Rand. Unterholz und Pilzstiele reichen nicht bis dorthin:
+    // Sie werden kleiner, und wo auch das nicht reicht, entfallen sie
+    if (weit && UNTERHOLZ.test(modell)) {
+      const fuss = fussRadius(modell), platz = abstandZumWeg(x, z) - Z * 0.18;
+      if (fuss * s > platz) {
+        if (platz < fuss * s * 0.5) return false;
+        s = platz / fuss;
+      }
+    }
     if (!auf.setze(modell, x, z, w, s, y)) return false;
     if (/^(lilapilz|tuerkispilz)/.test(modell) && s > 0.8) lichtOrte.push({ p: new THREE.Vector3(x, 2.4, z), f: modell.startsWith("lila") ? 0x9a7bff : 0x6fe8f0 });
     return true;

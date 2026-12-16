@@ -12,9 +12,16 @@ import { KLASSEN, type Karte } from "@/lib/bestiarium/daten";
 import { kreaturBild, KREATUR_SEITE, zeilenBilder, ZEILEN_MS } from "@/lib/pixel/kreaturen";
 import BILDER from "@/lib/bestiarium/bilder.json";
 import FIGUREN from "@/lib/bestiarium/sprites.json";
+import PIXEL from "@/lib/bestiarium/pixelfiguren.json";
+import GRUSS from "@/lib/bestiarium/pixelgruss.json";
+import { usePixelLook } from "./pixelLook";
 
 /** Wesen mit durchgesehenem Kartenbild (scripts/bestiarium/wesen_bilder.py; erst nach der Durchsicht eintragen) */
 const MIT_BILD = new Set(BILDER as string[]);
+/** Wesen mit neuer Pixelfigur im dunklen Chibi-Stil (public/bestiarium/pixel/<id>.png, 128 × 128; scripts/bestiarium/pixelstil/, docs/bestiarium-stil.md) */
+const MIT_PIXEL = new Set(PIXEL as string[]);
+/** dazu eine Pose für die Begrüßung (zeile 2, wenn das Wesen spricht): pixel/gruss/<id>.png, scripts/bestiarium/pixelstil/gen_pose.py */
+const MIT_GRUSS = new Set(GRUSS as string[]);
 /** Wesen mit eigener Pixelfigur (public/bestiarium/sprites/<id>.png, 256 × 256, aus dem Kartenbild; scripts/bestiarium/figuren_aus_karten.py) */
 const MIT_FIGUR = new Set(FIGUREN as string[]);
 
@@ -23,6 +30,7 @@ export function WesenBild({ karte, groesse = 96, zeile = 0, schatten = false, sp
 }) {
   const filter = schatten ? "brightness(0) opacity(0.55)" : undefined;
   const k = KLASSEN[karte.klasse];
+  const look = usePixelLook();   // »klassisch« überspringt nur die neuen Chibi-Figuren; alles danach ist wie vorher
   // Sammelkarte: das Bild füllt den quadratischen Rahmen der Karte ganz (eingepasst, nichts abgeschnitten); keine Pixelfiguren mehr
   const kartenbild = art === "karte" ? (
     // eslint-disable-next-line @next/next/no-img-element
@@ -34,6 +42,15 @@ export function WesenBild({ karte, groesse = 96, zeile = 0, schatten = false, sp
       className="inline-block rounded-xl object-cover" style={{ width: groesse, height: groesse, filter, transform: spiegeln ? "scaleX(-1)" : undefined, boxShadow: `0 0 0 2px ${k.farbe}` }} />
   );
   if (art === "karte" && MIT_BILD.has(karte.id)) return kartenbild;
+  if (look === "neu" && MIT_PIXEL.has(karte.id) && art !== "karte") {
+    return (
+      <span className="inline-block" style={{ width: groesse, height: groesse, filter, transform: spiegeln ? "scaleX(-1)" : undefined }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/bestiarium/pixel/${zeile === 2 && MIT_GRUSS.has(karte.id) ? "gruss/" : ""}${karte.id}.png`} alt="" width={groesse} height={groesse} loading="lazy" draggable={false}
+          className="block object-contain be-pixel" style={{ width: groesse, height: groesse, imageRendering: groesse >= 128 ? "pixelated" : "auto" }} />   {/* verkleinert glätten: hart abgetastet verlöre das Sprite Pixel und wirkte gesprenkelt */}
+      </span>
+    );
+  }
   if (karte.sprite && art !== "karte") {
     const scale = groesse / KREATUR_SEITE;
     const frames = zeilenBilder(zeile);

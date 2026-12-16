@@ -14,6 +14,7 @@ import MOOR from "./karten/moor.json";
 import HOEHLEN from "./karten/caves.json";
 import GEBIRGE from "./karten/mountains.json";
 import UNTERWELT_KARTE from "./karten/underworld.json";
+import { HIMMELSTORE } from "./himmel";
 import WUESTE_KARTE from "./karten/desert.json";
 import MEER_KARTE from "./karten/sea.json";
 import REGENWALD_KARTE from "./karten/rainforest.json";
@@ -98,6 +99,9 @@ export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
   village_india: DORF_INDIA as unknown as RegionKarte,
   village_middle_east: DORF_MIDDLE_EAST as unknown as RegionKarte,
 };
+
+// Himmelstore (himmel.ts): Die Bögen kommen hier in die Karten, damit ein neu gerasterter Kartenstand sie nicht verliert
+for (const tor of HIMMELSTORE) KARTEN_DER_REGIONEN[tor.ort].objekte.push({ art: "ruinenbogen", x: tor.x, y: tor.y });
 
 /** Die Hauptstadt: Knotenpunkt aller Teleportsteine, kein eigenes Kapitel. */
 export const STADT = "city";

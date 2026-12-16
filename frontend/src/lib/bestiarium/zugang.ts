@@ -12,7 +12,7 @@
 import { REGIONEN, t, type Sprache, type Text } from "./daten";
 import { DINGE } from "./gegenstaende";
 import type { Stand } from "./stand";
-import { DORFLEUTE } from "./welt";
+import { DORFLEUTE, wegOffen } from "./welt";
 
 export interface Zugang {
   region: string;
@@ -91,6 +91,12 @@ export const hatDing = (s: Stand, id: string): boolean => s.tasche.includes(id) 
 export function zugangFehlt(s: Stand, ziel: string): Zugang | null {
   const z = zugangFuer(ziel);
   return z && !hatDing(s, z.ding) ? z : null;
+}
+
+/** Himmelstor (himmel.ts): dieselben Bedingungen wie ein Weg am Kartenrand. »zu«: der Hüter ist noch nicht besiegt. */
+export function torZustand(s: Stand, tor: { ort: string; ziel: string }): "offen" | "zu" | Zugang {
+  if (!wegOffen(s, tor.ort, tor.ziel)) return "zu";
+  return zugangFehlt(s, tor.ziel) ?? "offen";
 }
 
 /** »👢 Moorschuhe« */

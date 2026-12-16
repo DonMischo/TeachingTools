@@ -96,11 +96,11 @@ def hoehlen():
         for x in range(0, 2):
             if r.g[y][x] == ".":
                 r.g[y][x] = "T" if (x == 0 or rnd.random() < 0.6) else "."
-    # Minen: zwei Felder breite Stollen, Kammern an den Kreuzungen
+    # Minen: drei Felder breite Stollen (in 3D sonst sehr eng), Kammern an den Kreuzungen
     for y in (8, 19, 30):
-        grab(6, y, 22, y + 1)
+        grab(6, y, 22, y + 2)
     for x in (9, 17):
-        grab(x, 8, x + 1, 31)
+        grab(x, 8, x + 2, 31)
     grab(4, 19, 6, 20)
     for cx, cy in [(9, 8), (17, 8), (9, 30), (17, 30), (13, 19)]:
         grab(cx - 2, cy - 2, cx + 3, cy + 3)
@@ -119,7 +119,7 @@ def hoehlen():
     # Tiefe Höhlen: runde Hallen, unterirdischer See, Tropfsteine
     for cx, cy, rx, ry in [(30, 9, 6, 4), (29, 21, 5, 5), (33, 31, 5, 3), (25, 31, 2, 2)]:
         ellipse(r, cx, cy, rx, ry, "u", nur="V")
-    grab(22, 19, 26, 20); grab(30, 10, 31, 19); grab(32, 23, 33, 31); grab(25, 30, 30, 31); grab(22, 30, 25, 31); grab(22, 8, 26, 9)
+    grab(22, 19, 26, 21); grab(30, 10, 32, 19); grab(32, 23, 34, 31); grab(25, 30, 30, 32); grab(22, 30, 25, 32); grab(22, 8, 26, 10)
     ellipse(r, 31, 22, 2, 2, "~", nur="u")
     streuen(r, 23, 38, 1, H - 2, "O", 0.05, auf="u", ueberall=True)
     streuen(r, 5, 38, 1, H - 2, "y", 0.02, auf="u", ueberall=True)
@@ -142,7 +142,7 @@ def hoehlen():
         gesehen.add((ni, nj))
         stapel.append((ni, nj))
     grab(45, 16, 49, 20)                      # Mittelkammer
-    grab(34, 19, 41, 20)                      # Gang von den Höhlen ins Labyrinth
+    grab(34, 19, 41, 21)                      # Gang von den Höhlen ins Labyrinth
     for x, y in [(45, 16), (49, 16), (45, 20), (49, 20)]:
         r.objekt("statue" if x == 45 else "statue2", x, y)
     for x, y in LEUTE["caves"]:

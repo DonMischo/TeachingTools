@@ -1,0 +1,26 @@
+{
+ "stern": {
+  "breite": 100,
+  "hoehe": 100,
+  "spalten": 7,
+  "reihen": 7,
+  "bilder": 46,
+  "fps": 24
+ },
+ "rauch": {
+  "breite": 20,
+  "hoehe": 20,
+  "spalten": 9,
+  "reihen": 1,
+  "bilder": 9,
+  "fps": 12
+ },
+ "funke": {
+  "breite": 100,
+  "hoehe": 100,
+  "spalten": 9,
+  "reihen": 9,
+  "bilder": 73,
+  "fps": 24
+ }
+}

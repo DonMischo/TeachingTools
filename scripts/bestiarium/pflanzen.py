@@ -6,7 +6,7 @@ Farben, damit sie neben den Kacheln von ArMM1998 nicht fremd wirken. Fußpunkt i
 """
 import math
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 # Umriss, dunkel, mittel, Grundton, Licht
 FARBEN = {
@@ -25,6 +25,7 @@ FARBEN = {
     "schneetanne": ["#10202e", "#1d4a4a", "#2a7a6a", "#8cc0b8", "#f4fbff"],  # Eis: Tanne unter Schnee
     "wolke": ["#6a6a9a", "#b4b4dc", "#d4d4f0", "#eeeefc", "#ffffff"],       # Himmel: Wolkenbäume
     "dorn": ["#2a2218", "#6a5a30", "#8c7a3c", "#b0a050", "#d4c870"],   # Dornbusch der Trockengebiete
+    "kaktus": ["#1c2a22", "#2c6a44", "#3c8a52", "#56aa62", "#86cc7c"],
 }
 STAMM = ["#1c1d26", "#484744", "#6b5a4a"]
 BIRKENSTAMM = ["#3a3a40", "#c8c8c0", "#f0f0e8"]
@@ -175,6 +176,63 @@ def _toter_baum(groesse, rnd):
     return bild
 
 
+def _palme(groesse, rnd):
+    """Palme: gebogener, geringelter Stamm, darüber hängende Wedel und zwei Nüsse"""
+    hoehe = {"s": 18, "m": 26, "l": 34, "xl": 42}[groesse]
+    halb = {"s": 9, "m": 13, "l": 17, "xl": 21}[groesse]
+    pal = FARBEN["palme"]
+    b, h = 2 * halb + 8, hoehe + halb // 2 + 4
+    bild = Image.new("RGBA", (b, h), (0, 0, 0, 0))
+    px = bild.load()
+    d = ImageDraw.Draw(bild)
+    bug = rnd.choice((-1, 1)) * rnd.uniform(0.10, 0.18) * hoehe
+    fuss, kopf = (b // 2, h - 2), (b // 2 + int(bug), halb // 2 + 4)
+    stamm = [(fuss[0] + (kopf[0] - fuss[0]) * t * t, fuss[1] + (kopf[1] - fuss[1]) * t) for t in (i / 10 for i in range(11))]
+    d.line(stamm, fill=_rgb("#2a2018"), width=5 if groesse in ("l", "xl") else 4)
+    d.line(stamm, fill=_rgb("#9a7446"), width=3 if groesse in ("l", "xl") else 2)
+    for i in range(1, 10, 2):
+        x, y = stamm[i]
+        d.line((x - 1, y, x + 1, y), fill=_rgb("#6a4a2c"))
+    for n, w in enumerate((-170, -130, -92, -48, -10, 165, 15)):
+        lang = halb * rnd.uniform(0.85, 1.05)
+        r = math.radians(w)
+        punkte = [(kopf[0] + math.cos(r) * lang * t, kopf[1] + math.sin(r) * lang * t * 0.6 + lang * 0.55 * t * t) for t in (i / 8 for i in range(9))]
+        d.line(punkte, fill=_rgb(pal[0]), width=5)
+        d.line(punkte, fill=_rgb(pal[2 if n % 2 else 3]), width=3)
+        d.line(punkte[:6], fill=_rgb(pal[4 if n % 2 == 0 else 1]), width=1)
+    for dx in (-2, 2):
+        d.ellipse((kopf[0] + dx - 2, kopf[1], kopf[0] + dx + 2, kopf[1] + 4), fill=_rgb("#7a4a24"), outline=_rgb("#2a2018"))
+    return bild
+
+
+def _kaktus(groesse, rnd):
+    """Säulenkaktus mit ein, zwei Armen"""
+    hoehe = {"s": 14, "m": 20, "l": 26, "xl": 32}[groesse]
+    b, h = hoehe + 4, hoehe + 3
+    pal = FARBEN["kaktus"]
+    bild = Image.new("RGBA", (b, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(bild)
+    cx, unten = b // 2, h - 2
+
+    def saeule(punkte, breit):
+        d.line(punkte, fill=_rgb(pal[0]), width=breit + 2, joint="curve")
+        for x, y in (punkte[0], punkte[-1]):
+            d.ellipse((x - breit // 2 - 1, y - breit // 2 - 1, x + breit // 2 + 1, y + breit // 2 + 1), fill=_rgb(pal[0]))
+        d.line(punkte, fill=_rgb(pal[2]), width=breit, joint="curve")
+        d.ellipse((punkte[-1][0] - breit // 2, punkte[-1][1] - breit // 2, punkte[-1][0] + breit // 2, punkte[-1][1] + breit // 2), fill=_rgb(pal[2]))
+        d.line([(x - breit // 4, y) for x, y in punkte], fill=_rgb(pal[3]), width=1)
+
+    breit = 5 if groesse in ("l", "xl") else 4
+    for seite in rnd.sample((-1, 1), rnd.choice((1, 2, 2))):
+        y = unten - int(hoehe * rnd.uniform(0.35, 0.55))
+        aus = seite * max(4, hoehe // 4)
+        saeule([(cx, y), (cx + aus, y), (cx + aus, y - int(hoehe * rnd.uniform(0.22, 0.34)))], breit - 1)
+    saeule([(cx, unten), (cx, unten - hoehe + breit)], breit + 1)
+    if rnd.random() < 0.4:
+        d.ellipse((cx - 2, unten - hoehe - 1, cx + 2, unten - hoehe + 3), fill=_rgb("#e84a6a"))
+    return bild
+
+
 def baum(art, groesse, rnd):
     """Baum einer Art (eiche, linde, birke, tanne, dunkel, kirsche, herbst, weide, silber, tot) in s/m/l/xl."""
     if art in ("tanne", "dunkeltanne", "schneetanne"):
@@ -183,6 +241,10 @@ def baum(art, groesse, rnd):
         return _weide(groesse, rnd)
     if art == "tot":
         return _toter_baum(groesse, rnd)
+    if art == "palme":
+        return _palme(groesse, rnd)
+    if art == "kaktus":
+        return _kaktus(groesse, rnd)
     if art == "birke":
         return _laubbaum("birke", groesse, rnd, hoch=1.15, stammhoehe=RADIUS[groesse] // 2 + 5, stamm=BIRKENSTAMM)
     return _laubbaum(art, groesse, rnd)

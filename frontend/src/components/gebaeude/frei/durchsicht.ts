@@ -18,6 +18,8 @@ import * as THREE from "three";
 export const DURCHSICHT = {
   uDsSpieler: { value: new THREE.Vector3() },
   uDsAn: { value: 0 },
+  /** Schulterkamera (Bestiarium): nur, was zwischen Kamera und Figur steht, verschwindet (Sichtstrahl statt Kreis) */
+  uDsStrahl: { value: 0 },
   uDsRadius: { value: 11 },
   uDsHoehe: { value: 2.4 },
   /** Sicht je Feld (Rotkanal 0…1), über die Karte gespannt; ohne Karte überall hell */
@@ -60,7 +62,7 @@ export function durchsicht(mat: THREE.Material): void {
       .replace("#include <common>", `#include <common>
         varying vec3 vDsWelt;
         uniform vec3 uDsSpieler;
-        uniform float uDsAn, uDsRadius, uDsHoehe, uDsSichtAn;
+        uniform float uDsAn, uDsStrahl, uDsRadius, uDsHoehe, uDsSichtAn;
         uniform sampler2D uDsSicht;
         uniform vec2 uDsGroesse;
         uniform vec3 uDsKappe;`)
@@ -70,6 +72,13 @@ export function durchsicht(mat: THREE.Material): void {
           float dsRand = clamp( ( uDsRadius - dsD ) / 2.0, 0.0, 1.0 );
           float dsZufall = fract( sin( dot( floor( gl_FragCoord.xy ), vec2( 12.9898, 78.233 ) ) ) * 43758.5453 );
           if ( dsZufall < dsRand ) discard;
+        }
+        if ( uDsStrahl > 0.5 && vDsWelt.y > uDsHoehe && vDsWelt.y < cameraPosition.y + 0.8 ) {
+          vec2 dsAb = cameraPosition.xz - uDsSpieler.xz;
+          float dsT = dot( vDsWelt.xz - uDsSpieler.xz, dsAb ) / max( dot( dsAb, dsAb ), 0.0001 );
+          float dsQuer = length( vDsWelt.xz - uDsSpieler.xz - dsAb * clamp( dsT, 0.0, 1.0 ) );
+          float dsWeg = clamp( ( uDsRadius - dsQuer ) / ( uDsRadius * 0.5 ), 0.0, 0.88 );
+          if ( dsT > 0.1 && fract( sin( dot( floor( gl_FragCoord.xy ), vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ) < dsWeg ) discard;
         }${kappe ? "\n        if ( !gl_FrontFacing && uDsAn < 0.5 ) discard;" : ""}`);
     // Sicht: zuletzt, nach Nebel und Farbraum
     const sicht = `
@@ -83,7 +92,7 @@ export function durchsicht(mat: THREE.Material): void {
         if ( !gl_FrontFacing ) gl_FragColor = vec4( uDsKappe, gl_FragColor.a );` : "";
     shader.fragmentShader = shader.fragmentShader.replace(ende, `${ende}${krone}${sicht}`);
   };
-  mat.customProgramCacheKey = () => `${altSchluessel()}|ds3${kappe ? "k" : ""}`;
+  mat.customProgramCacheKey = () => `${altSchluessel()}|ds4${kappe ? "k" : ""}`;
   mat.needsUpdate = true;
 }
 

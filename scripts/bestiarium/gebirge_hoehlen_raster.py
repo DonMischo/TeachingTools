@@ -65,7 +65,7 @@ class Hoehle:
                 if self.innen(x, y) and d < 1.0 + self.rnd.uniform(-0.12, 0.12) and (nur is None or self.g[y][x] in nur):
                     self.g[y][x] = z
 
-    def gang(self, punkte, breit=2):
+    def gang(self, punkte, breit=3):
         """Gewundener Gang durch die Punkte, `breit` Felder stark"""
         for (x0, y0), (x1, y1) in zip(punkte, punkte[1:]):
             n = max(abs(x1 - x0), abs(y1 - y0), 1)

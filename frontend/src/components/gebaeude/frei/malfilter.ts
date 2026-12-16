@@ -38,7 +38,19 @@ uniform sampler2D tLeuchten;
 uniform float uLeuchten;
 uniform vec3 uSchatten;
 uniform vec3 uLicht;
+uniform sampler2D tTiefe;
+uniform vec2 uZ;          // Nah- und Fernebene der Kamera
+uniform float uTusche;    // Stärke der Tuschekanten (0 = aus)
+uniform vec3 uTuscheFarbe;
+uniform vec3 uDunstFarbe; // Dunst nach Entfernung (linear)
+uniform vec3 uDunst;      // x: ab, y: bis (Weltmaß), z: größte Stärke (0 = aus)
 varying vec2 vUv;
+
+// Sichttiefe in Weltmaß aus dem Tiefenpuffer (Zentralprojektion)
+float tiefe( vec2 uv ) {
+  float d = texture2D( tTiefe, uv ).r;
+  return uZ.x * uZ.y / ( uZ.y - d * ( uZ.y - uZ.x ) );
+}
 
 float zufall( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
 float rauschen( vec2 p ) {
@@ -89,7 +101,25 @@ void main() {
   #else
     vec3 c = hole( vUv );
   #endif
+  // Luftperspektive: je ferner, desto mehr Dunstfarbe (der Himmel selbst bleibt, wie er ist)
+  float z0 = 0.0, dunst = 0.0;
+  if ( uDunst.z > 0.0 || uTusche > 0.0 ) z0 = tiefe( vUv );
+  if ( uDunst.z > 0.0 && texture2D( tTiefe, vUv ).r < 0.99999 ) {
+    dunst = smoothstep( uDunst.x, uDunst.y, z0 ) * uDunst.z;
+    c = mix( c, uDunstFarbe / max( uBelichtung, 0.01 ), dunst );
+  }
   c = srgb( film( c * uBelichtung + texture2D( tLeuchten, vUv ).rgb * uLeuchten ) );
+  // Tuschekanten: ein Bildpunkt breit, wo die Sichttiefe springt (Umrisse gegen den Himmel eingeschlossen), nach hinten schwächer
+  if ( uTusche > 0.0 ) {
+    float e = 0.0;
+    vec2 s = uPx * 1.0;
+    e = max( e, abs( tiefe( vUv + vec2( s.x, 0.0 ) ) - z0 ) );
+    e = max( e, abs( tiefe( vUv - vec2( s.x, 0.0 ) ) - z0 ) );
+    e = max( e, abs( tiefe( vUv + vec2( 0.0, s.y ) ) - z0 ) );
+    e = max( e, abs( tiefe( vUv - vec2( 0.0, s.y ) ) - z0 ) );
+    float kante = smoothstep( 0.035, 0.11, e / max( z0, 1.0 ) ) * uTusche * ( 1.0 - dunst * 0.8 ) * ( 1.0 - 0.8 * smoothstep( 16.0, 50.0, z0 ) );
+    c = mix( c, uTuscheFarbe, kante );
+  }
   // Bildton: Schatten und Lichter getrennt eingefärbt
   float hell = dot( c, vec3( 0.299, 0.587, 0.114 ) );
   c *= mix( uSchatten, uLicht, smoothstep( 0.08, 0.8, hell ) );
@@ -164,6 +194,14 @@ export interface Bildton {
   leuchten?: number;
   /** ab dieser Helligkeit (linear, nach der Belichtung) leuchtet es */
   schwelle?: number;
+  /** Tuschekanten wie in Shadowbloom und Ravenmoor: Stärke 0 bis 1 (Vorgabe aus) */
+  tusche?: number;
+  /** Farbe der Tusche (Hex), Vorgabe fast schwarzes Blau */
+  tuscheFarbe?: number;
+  /** Luftperspektive: Dunstfarbe (Hex), ab welcher Entfernung (Weltmaß) bis zu welcher sie wächst, und die größte Stärke 0 bis 1 */
+  dunst?: { farbe: number; ab: number; bis: number; staerke: number };
+  /** Pinselradius (0 = ohne Pinsel, 1 bis 3 = feiner bis breiter); Vorgabe je Güte */
+  pinsel?: number;
 }
 const STUFEN = 5;
 
@@ -178,15 +216,22 @@ export interface Maler {
 }
 
 export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2): Maler {
-  let stufe = start, breite = 1, hoehe = 1;
+  let stufe = start, breite = 1, hoehe = 1, pinselUeber: number | undefined;
+  const radius = (g: Guete) => (g === 0 ? 0 : pinselUeber ?? STUFE[g].radius);
   const ziel = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: true });
+  // Tiefenbild für Tuschekanten und Luftperspektive
+  ziel.depthTexture = new THREE.DepthTexture(1, 1);
+  ziel.depthTexture.type = THREE.UnsignedIntType;
   const mat = new THREE.ShaderMaterial({
     vertexShader: ECKE, fragmentShader: PINSEL, depthTest: false, depthWrite: false,
-    defines: { RADIUS: STUFE[stufe].radius },
+    defines: { RADIUS: radius(stufe) },
     uniforms: {
       tBild: { value: ziel.texture }, uPx: { value: new THREE.Vector2(1, 1) }, uBelichtung: { value: 1 },
       tLeuchten: { value: null as THREE.Texture | null }, uLeuchten: { value: 0.6 },
       uSchatten: { value: new THREE.Vector3(1, 1, 1) }, uLicht: { value: new THREE.Vector3(1, 1, 1) },
+      tTiefe: { value: ziel.depthTexture }, uZ: { value: new THREE.Vector2(0.1, 100) },
+      uTusche: { value: 0 }, uTuscheFarbe: { value: new THREE.Color(0x070a14) },
+      uDunstFarbe: { value: new THREE.Color(0xffffff) }, uDunst: { value: new THREE.Vector3(0, 1, 0) },
     },
   });
   // Leuchten: Kette halbierter Bilder
@@ -245,6 +290,8 @@ export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2): Male
   return {
     groesse(b, h) { breite = Math.max(1, b); hoehe = Math.max(1, h); passe(); },
     male(szene, kamera) {
+      const pk = kamera as THREE.PerspectiveCamera;
+      if (pk.isPerspectiveCamera) mat.uniforms.uZ.value.set(pk.near, pk.far);
       renderer.setRenderTarget(ziel);
       renderer.render(szene, kamera);
       leuchte();
@@ -254,7 +301,7 @@ export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2): Male
     guete(g) {
       if (g === stufe) return;
       stufe = g;
-      mat.defines.RADIUS = STUFE[g].radius;
+      mat.defines.RADIUS = radius(g);
       mat.needsUpdate = true;
       passe();
     },
@@ -264,6 +311,12 @@ export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2): Male
       mat.uniforms.uLicht.value.set(...(t.licht ?? [1, 1, 1]));
       mat.uniforms.uLeuchten.value = t.leuchten ?? 0.6;
       hell.uniforms.uSchwelleSatt.value = t.schwelle ?? 1;
+      if (t.pinsel !== pinselUeber) { pinselUeber = t.pinsel; mat.defines.RADIUS = radius(stufe); mat.needsUpdate = true; }
+      mat.uniforms.uTusche.value = t.tusche ?? 0;
+      mat.uniforms.uTuscheFarbe.value.set(t.tuscheFarbe ?? 0x070a14);
+      const d = t.dunst;
+      mat.uniforms.uDunstFarbe.value.set(d?.farbe ?? 0xffffff);
+      mat.uniforms.uDunst.value.set(d?.ab ?? 0, d?.bis ?? 1, d?.staerke ?? 0);
     },
     entsorge() {
       ziel.dispose(); mat.dispose(); flaeche.geometry.dispose();

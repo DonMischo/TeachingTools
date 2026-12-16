@@ -68,7 +68,7 @@ TROCKENGRAS = {"desert": [(170, 150, 84), (150, 128, 70), (196, 176, 104)], "sea
                "ice": [(150, 170, 150), (176, 196, 184), (130, 150, 140)], "sky": [(196, 204, 240), (172, 180, 226), (220, 224, 250)]}
 # Büsche und Ersatzbaum (statt Weide abseits vom Wasser) der kahlen Landschaften
 BUSCH = {"desert": "dorn", "sea": "palme", "ice": "frost", "sky": "wolke"}
-BAUM_ERSATZ = {"desert": "herbst", "sea": "palme", "ice": "schneetanne", "sky": "wolke"}
+BAUM_ERSATZ = {"desert": "palme", "sea": "palme", "ice": "schneetanne", "sky": "wolke"}
 ERDE = {"grund": (128, 112, 100), "dunkel": (104, 90, 82), "hell": (152, 136, 118), "kiesel": (196, 190, 178), "glanz": (232, 228, 216),
         "halm": (176, 170, 96), "halm_hell": (214, 204, 124), "halm_dunkel": (112, 118, 70)}
 # Tönung auf Erdboden: feuchte Erde, ihr Rand, Weg (festgetreten, heller), Wegrand außen; Saum und Kiesel des Wegs als Farben
@@ -142,7 +142,7 @@ ARTEN = {
     "moor": ({"birke": 4, "eiche": 1, "herbst": 1, "tanne": 1}, {"tot": 4, "weide": 3, "birke": 2, "dunkel": 2}),
     "caves": ({"tanne": 3, "birke": 1}, {}),
     "mountains": ({"tanne": 5, "dunkeltanne": 2, "birke": 1}, {}),
-    "desert": ({"tot": 4, "herbst": 2, "weide": 2}, {}),
+    "desert": ({"tot": 2, "palme": 3, "kaktus": 3}, {}),
     "sea": ({"palme": 6, "linde": 1, "weide": 1}, {}),
     "ice": ({"schneetanne": 6, "tanne": 1, "birke": 1}, {}),
     "sky": ({"wolke": 5, "silber": 3}, {}),
@@ -174,6 +174,43 @@ OBJEKTE = {
 ERSATZBILD = {"berghuette": ("hof", 3, 2), "berghoehle": ("gruft", 3, 2), "stollen": ("gruft", 3, 2), "gipfel1": ("fels", 4, 4), "gipfel2": ("fels", 3, 3),
               "findling": ("fels", 2, 2), "steinmann": ("fels", 1, 1), "wegweiser": ("stumpf", 1, 1), "gipfelkreuz": ("grab2", 1, 1), "lagerfeuer": ("stumpf", 1, 1),
               "kristall": ("fels", 2, 2), "tropfstein": ("fels", 2, 2)}
+
+
+# Eigene Bauten der neuen Gebiete: Bilder aus denselben Modellen wie die 3D-Ansicht (pixel_bauten.py). Ursprung des Modells im Grundriss
+# in Feldern wie bei gebietsbau in components/bestiarium/drei/szene.ts
+PIXELBAUTEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pixelbauten")
+URSPRUNG = {"turm": (1.5, 2.5), "haus": (2.5, 2.3), "hof": (2.5, 2.2), "gruft": (1.0, 1.1)}
+# Pflasterhöfe je Gebiet getönt: Sandstein, Marmor, bemooster Tempel
+PFLASTERTON = {"desert": (1.16, 1.0, 0.72), "sky": (1.14, 1.12, 1.2), "rainforest": (0.76, 0.94, 0.7)}
+
+
+def gebietsbau(region, o, R):
+    art, x, y = o["art"], o["x"], o["y"]
+    if region == "desert" and art == "turm":
+        return "wueste_turm"
+    if region == "sea" and art == "turm":   # auf den Stegen ein Schiff, auf der Insel der Leuchtturm
+        return "meer_mast" if y + 4 < len(R) and R[y + 4][x + 1] == "b" else "meer_leuchtturm"
+    if region == "ice" and art in ("haus", "hof"):
+        return "eis_iglu" if art == "haus" else "eis_haus"
+    if region == "sky" and art in ("turm", "haus", "hof"):
+        return "himmel_turm" if art == "turm" else "himmel_haus"
+    if region == "rainforest" and art == "gruft":
+        return "regen_tempel"
+    return None
+
+
+def pixelbild(name):
+    """Gerendertes Bild: aufgehellt, mit 1 px dunklem Umriss, verdoppelt auf 32 px je Feld. Zurück: Bild und Ursprung darin."""
+    from PIL import ImageEnhance, ImageFilter
+    im = Image.open(os.path.join(PIXELBAUTEN, name + ".png")).convert("RGBA")
+    alpha = im.getchannel("A").point(lambda a: 255 if a > 110 else 0)
+    farbe = ImageEnhance.Color(ImageEnhance.Brightness(im.convert("RGB")).enhance(1.22)).enhance(1.12)
+    rand = alpha.filter(ImageFilter.MaxFilter(3))
+    bild = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    bild.paste((34, 26, 34, 255), mask=rand)
+    bild.paste(farbe, mask=alpha)
+    anker = json.load(open(os.path.join(PIXELBAUTEN, "anker.json"), encoding="utf-8"))[name]
+    return bild.resize((im.width * 2, im.height * 2), Image.NEAREST), (anker[0] * 2, anker[1] * 2)
 
 
 def erdkacheln(E=None):
@@ -517,8 +554,10 @@ class Maler:
         pflaster = self.weich(ist("s"), rund=3)
         if pflaster.any():
             bild = self.lege(bild, self.farbe((96, 110, 84)), self.aussen(pflaster, 2))
-            bild = self.lege(bild, self.fuelle(KACHELN["pflaster"]), pflaster)
-            bild = self.lege(bild, self.farbe((138, 142, 150)), self.innen(pflaster, 2))
+            stein = self.fuelle(KACHELN["pflaster"])
+            ton = PFLASTERTON.get(self.region)
+            bild = self.lege(bild, self.toene(stein, ton) if ton else stein, pflaster)
+            bild = self.lege(bild, self.farbe(tuple(min(255, int(c * f)) for c, f in zip((138, 142, 150), ton or (1, 1, 1)))), self.innen(pflaster, 2))
 
         wasserfelder = ist("~") | self.feldmaske(lambda x, y: R[y][x] == "b" and any(self.z(x + dx, y + dy, ".") in "~l" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
         wasser = self.weich(wasserfelder, rund=12, wackel=0.30, verzug=4, erweitern=0.06) & ~(self.trocken() > 0.45)
@@ -889,6 +928,15 @@ class Maler:
                 x0, y0 = o["x"] * S, (o["y"] - 1) * S
                 self.ds.ellipse((x0 + 2, y0 + b.height - 16, x0 + b.width + 8, y0 + b.height + 6), fill=(8, 30, 20, 70))
                 self.stuecke.append((y0 + b.height, b, (x0, y0)))
+                continue
+            eigen = gebietsbau(self.region, o, self.R)
+            if eigen:
+                b, (ax, ay) = pixelbild(eigen)
+                ux, uy = URSPRUNG[o["art"]]
+                x0, y0 = int((o["x"] + ux) * S) - ax, int((o["y"] + uy) * S) - ay
+                fuss = y0 + b.getbbox()[3]
+                self.ds.ellipse((x0 + 6, fuss - 20, x0 + b.width + 10, fuss + 6), fill=(8, 30, 20, 70))
+                self.stuecke.append((fuss, b, (x0, y0)))
                 continue
             (sx, sy, w, h), ueber, *quelle = OBJEKTE[o["art"]]
             b = self.ausschnitt(sx, sy, w, h, quelle[0] if quelle else "")

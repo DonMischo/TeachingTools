@@ -48,9 +48,11 @@ import { SteinReise } from "./SteinReise";
 import { KARTEN_CSS } from "./WesenKarte";
 import { KartenFeier } from "./KartenFeier";
 import { WeltKarte } from "./WeltKarte";
+import { kartenBild, setzePixelLook, type PixelLook } from "./pixelLook";
 import { aufdecken, mimikEntlarvt, sichten, SICHT } from "@/lib/bestiarium/weltkarte";
 import { mimikNimmt, mimikRang, TARNUNGEN, versteck3d } from "@/lib/bestiarium/mimik";
 import { RITUAL_STUFE, UNTERWELT, UNTERWELT_ANKUNFT } from "@/lib/bestiarium/unterwelt";
+import { HIMMELSTORE } from "@/lib/bestiarium/himmel";
 import DuellBrett, { GegnerStaerke } from "./DuellBrett";
 import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, hueterAusruestung, hueterMass, studiertVon, trainerGegnerAusruestung, trainerSchwere } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
@@ -61,7 +63,7 @@ import { ARENA_MEISTER, ARENA_PAUSE_MS, arenaPreis, arenaRuhtBis, DINGE, duellBo
 import { Schmiede } from "./Schmiede";
 import { auftauchenGeht, auslegen, EREIGNISSE, ereignisMit, istTat, freieWesen, fensterIstAuf, fensterUmschalten, gastDa, gastVermerken, istDunkel, istNacht, istSchlafraum, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken, wegGehen, type Ereignis } from "@/lib/bestiarium/ereignisse";
 import { KOEDER_REZEPTE } from "@/lib/bestiarium/gegenstaende";
-import { dingName, kundeErhalten, kundeVon, rufusHinweise, stoffAusQuelle, stoffErhalten, zugangFehlt } from "@/lib/bestiarium/zugang";
+import { dingName, kundeErhalten, kundeVon, rufusHinweise, stoffAusQuelle, stoffErhalten, torZustand, zugangFehlt } from "@/lib/bestiarium/zugang";
 import { Speicher } from "./Speicher";
 import { FigurWahl, STANDARD_FIGUR } from "./FigurWahl";
 import { Arena } from "./Arena";
@@ -149,6 +151,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const [stand, setStand] = useGemerkt<Stand>("hp_bestiarium", leererStand());
   const [sprache, setSprache] = useGemerkt<Sprache>("hp_bestiarium_sprache", "de");
   const [stil, setStil] = useGemerkt<Stil>("hp_bestiarium_stil", "3d");
+  const [pixelLook, setPixelLook] = useGemerkt<PixelLook>("hp_bestiarium_pixel", "neu");
+  useEffect(() => { setzePixelLook(pixelLook); }, [pixelLook]);
   const [figurId, setFigurId] = useGemerkt<string>("hp_bestiarium_figur2d", STANDARD_FIGUR);
   const [detail, setDetail] = useGemerkt<Detail>("hp_bestiarium_detail", 1);
   /** 3D-Kamera: hinter der Figur (Dritte Person) oder fest schräg von oben */
@@ -250,6 +254,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   // Das Lager gehört zur Region, in der es steht: Wer die Region verlässt, lässt es zurück
   useEffect(() => { if (stand.lager && regionVon(stand.lager.ort) !== regionVon(ortId)) setStand(s => ({ ...s, lager: undefined })); }, [ortId, stand.lager, setStand]);
   const karte = welt.orte[ortId];
+  // die Kachelansicht kann auch die alten Bilder zeigen; Raster und Objekte bleiben dieselben
+  const kachelKarte = useMemo(() => karte && { ...karte, bild: kartenBild(karte.bild, pixelLook) }, [karte, pixelLook]);
   const leute = welt.leute[ortId] ?? NIEMAND;
   // Nach dem Neuladen steht man wieder dort, wo man war (wenn das Feld auf dieser Karte noch begehbar ist)
   const gemerkt = stand.platz?.ort === ortId && karte && begehbar(karte, stand.platz.p) ? stand.platz.p : undefined;
@@ -605,8 +611,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       const ruht = (stand.gesucht?.[`${region}:${st.nr}`]?.zeit ?? 0) + SUCH_PAUSE_MS > jetzt;
       aus.push({ x: v.p[0] + BIOTOP[st.art].b / 2, y: v.p[1] + BIOTOP[st.art].t / 2, an: !ruht });
     }
+    for (const tor of HIMMELSTORE) {
+      if (tor.ort !== ortId) continue;
+      const [x, y] = imUmland(welt, ortId, [tor.x, tor.y]);
+      aus.push({ x: x + BIOTOP.ruinenbogen.b / 2, y: y + BIOTOP.ruinenbogen.t / 2, an: torZustand(stand, tor) === "offen" });
+    }
     return aus;
-  }, [stil, stellenHier, welt, region, stand.gesucht, jetzt]);
+  }, [stil, stellenHier, welt, region, ortId, stand, jetzt]);
 
   const objekte: WeltObjekt[] = useMemo(() => {
     const os: WeltObjekt[] = [];
@@ -671,6 +682,15 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       os.push({ id: "u:kreis", p: [o.x + 1, o.y + 1], art: "person", label: de ? "Ritualkreis" : "Ritual circle",
         render: nah => <span aria-hidden style={{ display: "block", width: 84, height: 60, borderRadius: "50%", transition: "box-shadow .2s",
           boxShadow: nah || bereit ? `0 0 ${nah ? 18 : 10}px ${nah ? 6 : 3}px ${bereit ? "rgba(255,120,60,.6)" : "rgba(200,190,180,.35)"}` : "none" }} /> });
+    }
+    // Himmelstor (himmel.ts): in 3D steht der Bogen als Modell da und die Szene zeichnet den Wirbel (wirbel3d), in Kacheln beides hier
+    for (const tor of HIMMELSTORE) {
+      if (tor.ort !== ortId) continue;
+      const offen = torZustand(stand, tor) === "offen";
+      os.push({ id: "g:tor", p: imUmland(welt, ortId, [tor.x + 1, tor.y]), art: "person", modell: stil === "3d", label: de ? "Himmelstor" : "Gate of heaven",
+        render: nah => stil === "3d"
+          ? <span aria-hidden style={{ display: "block", width: 56, height: 56, borderRadius: "40%", boxShadow: nah ? "0 0 16px 5px rgba(255,235,170,.55)" : "none", transition: "box-shadow .2s" }} />
+          : <span aria-hidden style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", width: 56, height: 62, border: "6px solid #e6b94f", borderBottom: "none", borderRadius: "28px 28px 0 0", boxShadow: offen || nah ? "0 0 0 2px #6b5220, 0 0 14px 5px rgba(255,205,80,.65)" : "0 0 0 2px #6b5220" }}><Nexus an={offen} bogen /></span> });
     }
     // Jagd: Der Jäger ist erst in Sichtweite zu sehen; Ansprechen stellt ihn
     if (jagd && pos && jagdAbstand(jagd.j.p, pos) <= SICHTWEITE) {
@@ -903,12 +923,35 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     melden.erkundet("Durch den Ritualkreis in die Unterwelt");
     setMeldung(de ? "🕯️ Die sieben Kerzen flammen auf, der Boden gibt nach … Du stehst am Ufer des Totenflusses." : "🕯️ The seven candles flare up, the ground gives way … You stand on the bank of the river of the dead.");
   };
+  /** Himmelstor: hinauf und wieder hinunter, mit denselben Bedingungen wie der Weg am Kartenrand (zugang.ts, torZustand) */
+  const himmelstor = () => {
+    const tor = HIMMELSTORE.find(x => x.ort === ortId);
+    if (!tor) return;
+    const zustand = torZustand(stand, tor);
+    const wer = de ? "🌤️ Himmelstor" : "🌤️ Gate of heaven";
+    if (zustand === "zu") {
+      setGespraech({ wer, zeilen: [de ? "Ein alter Bogen, hell wie Wolken. Dahinter siehst du nur die andere Seite des Steinrings." : "An old arch, bright as clouds. Behind it you only see the other side of the stone ring.",
+        de ? "Er öffnet sich erst, wenn der Hüter des Gebirges besiegt ist." : "It only opens once the keeper of the mountains has been beaten."] });
+      return;
+    }
+    if (zustand !== "offen") {
+      setGespraech({ wer, zeilen: [t(zustand.grund, sprache), `${de ? "Du brauchst" : "You need"}: ${dingName(zustand.ding, sprache)}. ${t(zustand.tipp, sprache)}`] });
+      return;
+    }
+    geheNach(tor.ziel, imUmland(welt, tor.ziel, tor.ankunft));
+    spiele("stein");
+    melden.erkundet("Durch das Himmelstor");
+    setMeldung(tor.ziel === "sky"
+      ? (de ? "🌤️ Der Bogen füllt sich mit Licht, der Wind hebt dich an … Du stehst im Wolkenreich." : "🌤️ The arch fills with light, the wind lifts you … You stand in the realm of clouds.")
+      : (de ? "🌳 Du trittst durch den Bogen und stehst wieder beim Steinring im Mythischen Wald." : "🌳 You step through the arch and stand by the stone ring in the mythic forest again."));
+  };
   const ansprechen = (id: string) => {
     const [art, rest] = [id.slice(0, 1), id.slice(2)];
     if (art === "e") { const e = ereignisMit(rest); if (e) ereignisAnsprechen(e); return; }
     if (art === "b") { bettMenue(); return; }
     if (art === "l") { lagerMenue(); return; }
     if (art === "u") { ritualkreis(); return; }
+    if (art === "g") { himmelstor(); return; }
     if (art === "j") { jagdStellen(); return; }
     if (art === "r") {
       if (!inStadt && !stand.steine?.includes(region)) {
@@ -1198,6 +1241,10 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               <button key={x} type="button" onClick={() => setStil(x)} aria-pressed={stil === x} className={`px-2 py-0.5 rounded-lg ${stil === x ? "bg-accent text-accent-fg" : ""}`}
                 title={x === "3d" ? (de ? "3D-Bühne im Bilderbuch-Stil" : "3D stage in storybook style") : de ? "Ruhige Kachelkarte: weniger Bewegung, alles auf einen Blick" : "Calm tile map: less motion, everything at a glance"}>{l}</button>
             ))}
+            <button type="button" onClick={() => setPixelLook(pixelLook === "neu" ? "klassisch" : "neu")} aria-pressed={pixelLook === "klassisch"} className="px-2 py-0.5 rounded-lg border-l border-line"
+              title={de ? "Pixelbilder: »neu« mit Chibi-Figuren und eigenen Bauten in den neuen Gebieten, »klassisch« wie vorher" : "Pixel art: “new” with chibi figures and their own buildings in the new regions, “classic” as before"}>
+              {pixelLook === "klassisch" ? (de ? "👾 klassisch" : "👾 classic") : de ? "👾 neu" : "👾 new"}
+            </button>
             {stil === "3d" && (
               <button type="button" onClick={() => setKamera(kamera === "hinter" ? "schraeg" : "hinter")} aria-pressed={kamera === "hinter"} className="px-2 py-0.5 rounded-lg border-l border-line"
                 title={de ? "Kamera (V): hinter der Figur wie im TaskCrawler (W/S laufen, A/D drehen, rechte Maustaste ziehen, Mausrad zoomt) oder von oben." : "Camera (V): behind the character like in TaskCrawler (W/S walk, A/D turn, right-drag, wheel zooms) or overhead."}>
@@ -1408,7 +1455,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           {stil === "3d" && webglDa()
             ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} steinAn={inStadt || !!stand.steine?.includes(region)} wirbel={wirbel3d} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={kamera} onKamera={setKamera} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
                 hinweis={{ laden: de ? "Die Welt wird aufgebaut …" : "Building the world …", fehler: de ? "Die 3D-Ansicht lässt sich hier nicht starten. Wähle oben »Kacheln«." : "The 3D view cannot start here. Choose “Tiles” above." }} />
-            : <Welt figur={figurId} nacht={dunkel} fackel={fackelAn(stand)} traegt={getragenSichtbar(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
+            : <Welt figur={figurId} nacht={dunkel} fackel={fackelAn(stand)} traegt={getragenSichtbar(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={kachelKarte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}
         </div>
       ) : (

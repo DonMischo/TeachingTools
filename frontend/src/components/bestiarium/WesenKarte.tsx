@@ -44,6 +44,9 @@ export const KARTEN_CSS = `
 .be-neigt .be-folie{opacity:var(--be-fo,.32)}
 .be-schweben{animation:be-schweben 3s ease-in-out infinite}
 .be-atmen{animation:be-atmen 2.6s ease-in-out infinite}
+/* Pixelfiguren (public/bestiarium/pixel): scharfe Pixel, zwei Bilder Wippen wie eine Ruhefigur */
+@keyframes be-wippen{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-3%)}}
+.be-pixel{image-rendering:pixelated;animation:be-wippen 1.1s steps(1,end) infinite}
 .be-funkeln{animation:be-funkeln 1.4s ease-in-out infinite}
 .be-karte{transition:transform .15s ease-out, box-shadow .2s}
 @keyframes be-dreh{to{transform:rotate(360deg)}}
@@ -101,7 +104,7 @@ export const KARTEN_CSS = `
 .be-verdeckt .be-inhalt *{animation:none !important}
 .be-anzeiger{display:none;width:16px;height:22px;border-radius:9px 9px 6px 6px;border:1.5px solid rgba(255,243,176,.85);background:rgba(20,16,30,.35);box-shadow:0 0 4px rgba(255,243,176,.45);margin-bottom:14px;position:absolute;bottom:0}
 .be-verdeckt.be-figur3d .be-anzeiger{display:block}
-@media (prefers-reduced-motion: reduce){.be-g,.be-g-kreis::before,.be-g-funke,.be-schein,.be-folie{animation:none !important;transition:none}.be-aufdecken,.be-glanz::after,.be-schweben,.be-atmen,.be-funkeln,.be-stein-an,.be-aura,.be-ding-glanz{animation:none}.be-ding-glanz{box-shadow:0 0 8px 2px var(--be-ding)}.be-stein-an{box-shadow:0 0 14px 5px rgba(104,192,255,.7)}.be-karte{transition:none}.be-nexus,.be-nexus>i,.be-nexus>b{animation:none}.be-nexus>b{display:none}}
+@media (prefers-reduced-motion: reduce){.be-g,.be-g-kreis::before,.be-g-funke,.be-schein,.be-folie{animation:none !important;transition:none}.be-aufdecken,.be-glanz::after,.be-schweben,.be-atmen,.be-pixel,.be-funkeln,.be-stein-an,.be-aura,.be-ding-glanz{animation:none}.be-ding-glanz{box-shadow:0 0 8px 2px var(--be-ding)}.be-stein-an{box-shadow:0 0 14px 5px rgba(104,192,255,.7)}.be-karte{transition:none}.be-nexus,.be-nexus>i,.be-nexus>b{animation:none}.be-nexus>b{display:none}}
 `;
 
 const GLUEHEN = ["puls", "kreis", "flacker", "schimmer", "funken"] as const;

@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { GEGENSTAENDE, KLASSEN, liste, t, type Frage, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
 import { mischen, type Art } from "@/lib/bestiarium/stand";
 import { WesenBild } from "./WesenBild";
+import { Effekt } from "./Effekt";
 import { WesenKarte } from "./WesenKarte";
 import { BuchIcon, buchText } from "./BuchIcon";
 import type { Stufe } from "@/lib/bestiarium/stand";
@@ -104,11 +105,11 @@ export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSch
       <>
         {satz && <Sprechblase karte={karte} text={satz} sprache={sprache} zeile={2} />}
         <p className="text-center font-bold text-lg">🎉 {tx(L.gewonnen, sprache)}</p>
-        <div className="flex justify-center"><WesenKarte karte={karte} stufe="getroffen" sprache={sprache} hintergrund={text.hintergrund} gross neu /></div>
+        <div className="relative flex justify-center"><WesenKarte karte={karte} stufe="getroffen" sprache={sprache} hintergrund={text.hintergrund} gross neu /><Effekt art="stern" groesse={340} /></div>
       </>
     );
   } else if (ende === "falsch") {
-    inhalt = <Sprechblase karte={karte} text={`${satz ? satz + " " : ""}${tx(L.falsch, sprache)}`} sprache={sprache} />;
+    inhalt = <div className="relative"><Sprechblase karte={karte} text={`${satz ? satz + " " : ""}${tx(L.falsch, sprache)}`} sprache={sprache} /><div className="pointer-events-none absolute left-0 top-0 h-full w-20"><Effekt art="rauch" groesse={120} /></div></div>;
   } else if (art === "help" && text.hilfe) {
     const h = text.hilfe;
     const g = GEGENSTAENDE[h.gegenstand];

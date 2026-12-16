@@ -5,38 +5,38 @@
   "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
   "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
   "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
-  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuuuuuuuuuuuVuuVV",
-  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuuuuuuuuuuuVuuVV",
-  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVuVVVVVVVVVVVVuuVVVVuuVuuVV",
-  "VVVVVVVXXuuuXVVuXuuXXVVVVVVuuuuuuuVVVVVVuuuuuVuuVuuuuuVV",
-  "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuuuVVVVuuuuuVuuVuuuuu,,",
-  "VVVVVVuuuuuuuuuuuuuuuXuuuuuuuuuuuuuuVVVVuuVVVVuuVVVVuuVV",
-  "VVVVVVuuuuuuuuuXuuuuuuuOuuyuuuuuuuuuuVVVuuVuuVuuuuuuuuVV",
-  "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuuuVVVVuuVuuVuuuuuuuuVV",
-  "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuOuVVVVuuVuuVuuVVVVVVVV",
-  "VVVVVVVVVyuVVVVVVuuVVVVVVVVuuuuOuuVVVVVVuuVuuVuuuuuuuuVV",
-  "VVVVVVVVVuuVVVVVVuuVVVVVVVVVVVuuVVVVVVVVuuVuuVuuuuuuuuVV",
-  "VVVVVVVVVuuVVVVVVuuVVVVVVVVVVVuuVVVVVVVVuuVuuVVVVVVVuuVV",
-  "VVV.VVVVVuuVVVVVVuuVVVVVVVVVVVuuVVVVVVVVuuVuuuuuuuuVuuVV",
-  "VV...VVVVuuVVVVVVuuVVVVVVVVVVuuuVVVVVVVVuuVuuXuuuXuVuuVV",
-  "VT....VVVuuuuuuuuuuVVVVVVVuuuuuuuVVVVVVVuuVuuuuuuuVVuuVV",
-  "VT....VVVuuuuuuuuuuVVVVVVuuuuuuuuuVVVVVVuuVuuuuuuuuuuuVV",
-  ",......uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuVuuuuuuuuuuuVV",
-  "VT....uuuuuuuuuuuuuuuuuuuuuuuuu~uuuuuuuuuuVuuXuuuXuVVVVV",
-  "V.....VVVuuXuuuuuuuVVVVVuuuuuy~~~uuVVVVVuuuuuuuuVuuuuuVV",
-  "VV...VVVVuuuuuuuuuuVVVVVVuuuu~~~~~VVVVVVuuuuuuuuVuuuuuVV",
-  "VVV.VVVVVuuVVVVVVyuVVVVVVuuuuu~~~uVVVVVVuuVVVVuuVVVVuuVV",
-  "VVVVVVVVVuuVVVVVVuuVVVVVVuOuuuu~uuVVVVVVuuuuuVuuuuuuuuVV",
-  "VVVVVVVVVuuVVVVVVuuVVVVVVVuuuuuuuuVVVVVVuuuuuVuuuuuuuuVV",
-  "VVVVVVVVVuuVVVVVVuuVVVVVVVVVVuVVuuVVVVVVVVVuuVVVVVVVVVVV",
-  "VVVVVVVVVuuVVVVVVuuVVVVVVVVVVVVVuuVVVVVVuuVuuVuuuuuuuuVV",
-  "VVVVVVVuuuuuuVVuyuuuuVVVVVVVVVVVuuVVVVVVuuVuuVuuuuuuuuVV",
-  "VVVVVVVuuuuuuVVuuuuuuVVVVuVVVVuuuuuuuVVVuuVuuVVVVuuVuuVV",
-  "VVVVVVuuuuuuuuuuuuuyuuuuuuuuuuuyuuuyuuVVuuVuuuuuVuuVuuVV",
-  "VVVVVVuuuuuuuuXuuuuuuuuuuuuuuuuuuuuuuuuVuuVuuuuuVuuVuuVV",
-  "VVVVVVVuuuyyuVVuuuuuuVVVuuuVVOuuuuuuuuVVuuVVVVuuVVVVuuVV",
-  "VVVVVVVXuuuuXVVXXuuXXVVVVuVVVVuuuuuuuVVVuuuuuuuuuuuuuuVV",
-  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuVVVVVVuuuuuuuuuuuuuuVV",
+  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuuuuuuuuVuuuuuVV",
+  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuuuuuuuuVuuuuuVV",
+  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVuVVVVVVVVVuuVVVVuuVVVVuuVV",
+  "VVVVVVVXXuuuXVVuXuuXXVVVVVVuuuuuuuVVVVVVuuuuuVuuuuuuuuVV",
+  "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuuuVVVVuuuuuVuuuuuuuu,,",
+  "VVVVVVuuuuuuuuuuuuuuuXuuuuuuuuuuuuuuVVVVuuVuuVVVVVVVuuVV",
+  "VVVVVVuuuuuuyuuXuuuuuuuOuuuuuuuuuuuuuVVVuuVuuuuuuuuVuuVV",
+  "VVVVVVuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuVVVVuuVuuuuuuuuVuuVV",
+  "VVVVVVVuuuyuuVVuuuuuuVVVVuuuuuuuOuuuVVVVuuVVVVVVVuuVuuVV",
+  "VVVVVVVVVuuuVVVVVuuuVVVVVVVuuOuuuuVVVVVVuuuuuVuuVuuVuuVV",
+  "VVVVVVVVVuuuVVVVVuuuVVVVVVVVVVuuuVVVVVVVuuuuuVuuVuuVuuVV",
+  "VVVVVVVVVuuuVVVVVuuuVVVVVVVVVVuuuVVVVVVVVVVuuVuuVuuVuuVV",
+  "VVV.VVVVVuuuVVVVVuuuVVVVVVVVVVuuuVVVVVVVuuuuuuuuVuuVuuVV",
+  "VV...VVVVuuuVVVVVuuuVVVVVVVVVuuuuVVVVVVVuuuuuXuuuXuVuuVV",
+  "VT....VVVuuuuuuuuuuuVVVVVVuuuuuuuVVVVVVVVVVVVuuuuuuVVVVV",
+  "VT....VVVuuuuuuuuuuuVVVVVuuuuuuuuuVVVVVVuuuuuuuuuuuuuuVV",
+  ",......uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuVV",
+  "VT....uuuuuuyuuuuuuuuuuuuuuuuuu~yuuuuuuuuuVVVXuuuXVVuuVV",
+  "V.....uuuuuXuuuuuuuuuuuuuuuuuu~~~uuuuuuuuuuuuVuuuuuVuuVV",
+  "VV...VVVVuuuuuuuuuuuVVVVVuuuu~~~~~VVVVVVuuuuuVuuuuuVuuVV",
+  "VVV.VVVVVuuuVVVVVuuuVVVVVOuuuy~~~uuVVVVVuuVuuVVVVuuVuuVV",
+  "VVVVVVVVVuuuVVVVVuuuVVVVVuuuuuu~uuuVVVVVuuVuuuuuVuuuuuVV",
+  "VVVVVVVVVuuuVVVVVuuuVVVVVVuuuuuuuuuVVVVVuuVuuuuuVuuuuuVV",
+  "VVVVVVVVVuuuVVVVVuuuVVVVVVVVVuVVyuuVVVVVuuVVVVVVVVVVuuVV",
+  "VVVVVVVVVuuuVVVVVuuuVVVVVVVVVVVVuuuVVVVVuuuuuuuuuuuVuuVV",
+  "VVVVVVVyuuuyuVVuuuuuuVVVVVVVVVVVuuuVVVVVuuuuuuuuuuuVuuVV",
+  "VVVVVVVuuuuuuVVuuuuuuVVVVuVVVVuuuuuuuVVVuuVVVVuuVuuVuuVV",
+  "VVVVVVuuuuuuuuyyuuuuuuuuuuuuuuuuuuuuuuVVuuuuuVuuVuuVuuVV",
+  "VVVVVVuuuuuuuuXuuuuuuuuuuuuuuOuuuuuuuuuVuuuuuVuuVuuVuuVV",
+  "VVVVVVuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuVVVVVuuVuuVVVVuuVV",
+  "VVVVVVVXuuuuXVVXXuuXXVVVVuVVVVuuuuuuuVVVuuuuuVuuuuuuuuVV",
+  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuVVVVVVuuuuuVuuuuuuuuVV",
   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
@@ -103,26 +103,6 @@
    "y": 8
   },
   {
-   "art": "statue",
-   "x": 45,
-   "y": 16
-  },
-  {
-   "art": "statue2",
-   "x": 49,
-   "y": 16
-  },
-  {
-   "art": "statue",
-   "x": 45,
-   "y": 20
-  },
-  {
-   "art": "statue2",
-   "x": 49,
-   "y": 20
-  },
-  {
    "art": "lore",
    "x": 15,
    "y": 9
@@ -161,15 +141,36 @@
    "art": "erzhaufen",
    "x": 19,
    "y": 33
+  },
+  {
+   "art": "statue",
+   "x": 45,
+   "y": 16
+  },
+  {
+   "art": "statue2",
+   "x": 49,
+   "y": 16
+  },
+  {
+   "art": "statue",
+   "x": 45,
+   "y": 20
+  },
+  {
+   "art": "statue2",
+   "x": 49,
+   "y": 20
   }
  ],
+ "start": [
+  2,
+  19
+ ],
+ "bild": "/bestiarium/karten/caves.png",
  "gleise": [
   [
    11,
-   9
-  ],
-  [
-   12,
    9
   ],
   [
@@ -481,15 +482,6 @@
    30
   ]
  ],
- "start": [
-  2,
-  19
- ],
- "bild": "/bestiarium/karten/caves.png",
- "stein": [
-  9,
-  10
- ],
  "ausgaenge": [
   {
    "p": [
@@ -524,6 +516,10 @@
     26
    ]
   }
+ ],
+ "stein": [
+  15,
+  20
  ],
  "tueren": []
 }

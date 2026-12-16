@@ -1,0 +1,25 @@
+# Eis: Iglu statt Dorfhaus (Grundriss 5 x 4 Felder, Eingang nach -y)
+def schnee(m)=m | mat("schnee_putz",color=(0.90,0.94,0.99))
+def schatten(m)=m | mat("fuge_putz",color=(0.68,0.78,0.90))
+def eis(m)=m | mat("eis",color=(0.70,0.86,0.96))
+def warm(m)=m | mat("fenster_glas",color=(1.0,0.72,0.34))
+def fell(m)=m | mat("fell_holz",color=(0.42,0.28,0.18))
+def block(w,z) = box(w,0.34,0.36) | bevel(all,0.05)
+
+wand_kern = schatten(sphere(1.52,segs=20) | move(0,0.15,0.02))
+_r1 = [block(0.58,0) | move(0,-1.66,0) | rot(0,0,a) for a in [40,60,80,100,120,140,160,180,200,220,240,260,280,300,320]]
+_r2 = [block(0.56,0) | rot(14,0,0) | move(0,-1.58,0) | rot(0,0,a) for a in [30,50,70,90,110,130,150,170,190,210,230,250,270,290,310,330]]
+_r3 = [block(0.56,0) | rot(30,0,0) | move(0,-1.38,0) | rot(0,0,i*22.5) for i in range(16)]
+_r4 = [block(0.54,0) | rot(46,0,0) | move(0,-1.10,0) | rot(0,0,12+i*30) for i in range(12)]
+_r5 = [block(0.52,0) | rot(64,0,0) | move(0,-0.70,0) | rot(0,0,i*45) for i in range(8)]
+wand_ring1 = schnee(add(_r1) | move(0,0.15,0.20))
+wand_ring2 = schnee(add(_r2) | move(0,0.15,0.58))
+wand_ring3 = schnee(add(_r3) | move(0,0.15,0.94))
+wand_ring4 = schnee(add(_r4) | move(0,0.15,1.26))
+wand_ring5 = schnee(add(_r5) | move(0,0.15,1.50))
+wand_kuppe = schnee(cyl(0.46,0.22,segs=12) | move(0,0.15,1.66))
+_bogen = [box(0.30,0.62,0.30) | bevel(all,0.05) | rot(0,90-a,0) | move(0.52*cos(a),0,0.52*sin(a)) for a in [0,36,72,108,144,180]]
+wand_eingang = schnee(add(_bogen) | move(0,-1.62,0.16))
+licht_tuer = warm(cyl(0.40,0.30,segs=16,axis=y) | move(0,-1.42,0.30))
+wand_fell = fell(box(0.34,0.05,0.56,z0=0) | move(-0.20,-1.60,0))
+wand_eisblock = eis(add([box(0.44,0.34,0.30,z0=0) | bevel(all,0.04) | move(x,y,0) for (x,y) in [(-1.90,-1.05),(1.86,-0.90),(1.66,-1.30)]]))

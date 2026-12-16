@@ -268,7 +268,7 @@ describe("3D-Ansicht und Klang", () => {
     "m_pult", "m_altar", "m_kirchenbank", "m_sarkophag", "m_muehlstein", "m_bogen", "m_kerze", "m_buecher", "m_geschirr", "m_leuchter", "m_treppe", "m_treppe_ab",
     // Verstecke im Umland, Truhen, Burgstadt
     "uralt", "baumhoehle", "wurzelhoehle", "hohlstamm", "hoehleneingang", "felsnadel", "steinkreis", "pilzring", "quelle", "dickicht", "ruinenbogen", "kristall", "tropfstein",
-    "truhe", "mimik", "burg", "wehrturm", "fahne", "laterne", "karren", "heu", "kornfeld", "kai",
+    "truhe", "mimik", "burg", "wehrturm", "fahne", "fachwerk1", "fachwerk2","wueste_turm","meer_leuchtturm","meer_mast","eis_iglu","eis_haus","himmel_turm","himmel_haus","regen_tempel", "laterne", "karren", "heu", "kornfeld", "kai",
     // Gebirge
     "gipfel1", "gipfel2", "findling", "berghoehle", "stollen", "berghuette", "steinmann", "wegweiser", "bergkiefer", "schneetanne", "gipfelkreuz", "lagerfeuer",
     // Handwerkshäuser der Hauptstadt: entstehen im Browser (drei/handwerk3d.ts), nicht im Bausatz
@@ -282,7 +282,7 @@ describe("3D-Ansicht und Klang", () => {
       expect(liste.length, ort).toBeGreaterThan(0);
       for (const p of liste) {
         expect(BAUSATZ.has(p.modell) || /^kb_/.test(p.modell), `${ort}: ${p.modell}`).toBe(true);   // kb_: Bauformen der Kulturdörfer (drei/kultur3d.ts)
-        if (/^(rund|schlank|weide|tanne|tot|fw|hw_|jp_(minka|schrein|teehaus|pagode)|kb_(rundhaus|speicher|stelzenhaus|flachhaus|moschee|tempelturm|jurte|blockhaus|tipi|langhaus|hofhaus|baobab)|scheune|muehle|steinhaus|turm|m_)/.test(p.modell) && !/^m_(bogen|kerze|buecher|geschirr|leuchter|treppe)/.test(p.modell)) {
+        if (/^(rund|schlank|weide|tanne|tot|fachwerk|fw|hw_|jp_(minka|schrein|teehaus|pagode)|kb_(rundhaus|speicher|stelzenhaus|flachhaus|moschee|tempelturm|jurte|blockhaus|tipi|langhaus|hofhaus|baobab)|scheune|muehle|steinhaus|turm|wueste_|meer_|eis_|himmel_|regen_|m_)/.test(p.modell) && !/^m_(bogen|kerze|buecher|geschirr|leuchter|treppe)/.test(p.modell)) {
           expect(begehbar(k, [Math.floor(p.x), Math.floor(p.z)]), `${ort}: ${p.modell} bei ${p.x},${p.z}`).toBe(false);
         }
       }

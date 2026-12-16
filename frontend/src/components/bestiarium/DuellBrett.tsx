@@ -15,6 +15,7 @@ import { stufeFuerKarten, stufeNr, type StufeNr } from "@/lib/bestiarium/stufen"
 import { fokusText } from "@/lib/bestiarium/gegner";
 import { zugAnwenden, type FernZug } from "@/lib/bestiarium/spielerduell";
 import { WesenBild } from "./WesenBild";
+import { Effekt } from "./Effekt";
 import KartenZiehen from "./KartenZiehen";
 
 /**
@@ -551,7 +552,8 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
 
       {/* Rundenende: Erklärung und Weiter-Knopf; das Brett darüber zeigt den Endstand der Runde */}
       {rueckblick && (
-        <div className="card p-3 flex flex-wrap items-center gap-3" role="status">
+        <div className="card relative p-3 flex flex-wrap items-center gap-3" role="status">
+          {rueckblick.sieger === 0 && <Effekt art="funke" groesse={220} />}
           <div className="flex-1 min-w-[220px]">
             <p className="text-lg font-black">
               {rueckblick.sieger === 0 ? `🏅 ${tx(L.rundeDu, sprache)}` : rueckblick.sieger === 1 ? `${tx(L.rundeEr, sprache)} ${gegnerName}.` : tx(L.rundeBeide, sprache)}
