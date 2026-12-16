@@ -3,6 +3,7 @@
  *
  * Eine Karte hat ein Thema (Kopf, bestimmt die Farbe), optional eine Überschrift
  * und eine kurze Liste Fakten. Sechs Karten passen auf einen A4-Bogen (2 × 3).
+ * Überschrift und Fakten dürfen LaTeX-Formeln enthalten (siehe formel.ts).
  * Auf dem Server wird nichts gespeichert: Sätze liegen als Datei vor und im Browser.
  */
 export const VERSION = 1;
@@ -18,8 +19,11 @@ export type Karte = { id: string; thema: string; titel: string; fakten: string[]
 export type Kartensatz = { titel: string; fach: string; karten: Karte[] };
 export type Pruefung = { satz: Kartensatz | null; fehler: string[] };
 
+/** Auf die Höchstlänge kürzen. Mit Formeln das Doppelte: LaTeX-Quelltext ist viel länger als das Gesetzte. */
+export const kuerzen = (s: string, max: number) => s.slice(0, s.includes("$") ? 2 * max : max);
+
 const text = (v: unknown, max: number): string =>
-  v == null ? "" : String(v).split(/\s+/).filter(Boolean).join(" ").slice(0, max);
+  v == null ? "" : kuerzen(String(v).split(/\s+/).filter(Boolean).join(" "), max);
 
 const istObjekt = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
@@ -60,9 +64,22 @@ export function pruefeSatz(daten: unknown): Pruefung {
   return { satz: { titel, fach: text(daten.fach, 60), karten }, fehler: [] };
 }
 
+/**
+ * KI-Dateien schreiben oft `"$\frac{1}{2}$"` mit einfachem Backslash. JSON liest `\f` dann als
+ * Seitenvorschub (die Formel ist still kaputt) oder bricht bei `\s` ganz ab. Deshalb werden
+ * einzelne Backslashes innerhalb von Formeln vor dem Lesen verdoppelt; richtige Dateien bleiben gleich.
+ */
+export function formelnRetten(json: string): string {
+  // Ein schon verdoppelter Backslash, \" , \/ und \u00e4 (Python schreibt Umlaute so) bleiben, jeder andere wird verdoppelt.
+  const verdoppeln = (s: string) => s.replace(/\\([\\"/]|u[0-9a-fA-F]{4})|\\/g, (m, paar) => (paar ? m : "\\\\"));
+  return json.replace(/"(?:[^"\\]|\\.)*"/g, literal => (!literal.includes("$") ? literal : literal
+    .replace(/\\\\|\\\$/g, m => (m === "\\$" ? "\\\\$" : m))
+    .replace(/\$\$[^$]+?\$\$|\$(?!\s)(?:\\.|[^$\\])+?\$/g, verdoppeln)));
+}
+
 export function ausText(json: string): Pruefung {
   let daten: unknown;
-  try { daten = JSON.parse(json); } catch { return { satz: null, fehler: ["Das ist kein gültiges JSON."] }; }
+  try { daten = JSON.parse(formelnRetten(json)); } catch { return { satz: null, fehler: ["Das ist kein gültiges JSON."] }; }
   return pruefeSatz(daten);
 }
 
@@ -132,7 +149,7 @@ export const BEISPIEL: Kartensatz = {
     { id: "k2", thema: "Vulkane", titel: "Schichtvulkan", icon: "🌋", fakten: ["Steiler Kegel aus Lava und Asche.", "Zähflüssige Lava, oft heftige Ausbrüche.", "Beispiel: Vesuv in Italien."] },
     { id: "k3", thema: "Vulkane", titel: "Magma und Lava", icon: "🔥", fakten: ["Magma ist die Schmelze unter der Erde.", "Lava heißt sie, wenn sie austritt."] },
     { id: "k4", thema: "Erdbeben", titel: "Wie entsteht ein Beben?", icon: "🫨", fakten: ["Platten verhaken sich und lösen sich ruckartig.", "Der Herd liegt unter der Erde, das Epizentrum darüber."] },
-    { id: "k5", thema: "Erdbeben", titel: "Richter-Skala", icon: "📈", fakten: ["Misst die Stärke eines Bebens.", "Ein Schritt höher bedeutet etwa 32-mal mehr Energie."] },
+    { id: "k5", thema: "Erdbeben", titel: "Richter-Skala", icon: "📈", fakten: ["Misst die Stärke eines Bebens.", "Ein Schritt höher bedeutet etwa 32-mal mehr Energie.", "Energie: $E \\sim 10^{1{,}5 \\cdot M}$ (M ist die Stärke)."] },
     { id: "k6", thema: "Platten", titel: "Plattengrenzen", icon: "🧩", fakten: ["Platten driften auseinander, aufeinander zu oder aneinander vorbei.", "Dort entstehen die meisten Vulkane und Beben."] },
   ],
 };
@@ -145,6 +162,8 @@ export function kiVorlage() {
       `'thema' (höchstens ${MAX_THEMA} Zeichen) ist der Kopf der Karte; Karten mit gleichem Thema bekommen dieselbe Farbe.`,
       `'titel' ist eine optionale Überschrift (höchstens ${MAX_UEBERSCHRIFT} Zeichen), 'icon' ein optionales Emoji.`,
       `'fakten' sind 1 bis ${MAX_FAKTEN} kurze, kindgerechte Sätze (höchstens ${MAX_FAKT} Zeichen). Eher 2 bis 4 Fakten, damit die Karte lesbar bleibt.`,
+      "Formeln in 'titel' und 'fakten' als LaTeX zwischen $…$, zum Beispiel $a^2 + b^2 = c^2$ oder $\\frac{1}{2}$; eine Formel in eigener Zeile zwischen $$…$$. In 'thema' keine Formeln.",
+      "Im JSON jeden Backslash doppelt schreiben (so wie hier). Ein echtes Dollarzeichen (Währung) als \\$ schreiben.",
       `Höchstens ${MAX_KARTEN} Karten; sechs davon passen auf eine A4-Seite. Antworte nur mit dem JSON, ohne '_anleitung'.`,
     ],
     ...zumExport(BEISPIEL),

@@ -11,14 +11,18 @@ export type DocxBlock =
   | { art: "bild"; png: Uint8Array; breite: number; hoehe: number }
   | { art: "tabelle"; kopf: string[]; zeilen: string[][] }
   | { art: "umbruch" }
-  | { art: "kartenraster"; karten: DocxKarte[]; umbruch?: boolean };
+  | { art: "kartenraster"; karten: DocxKarte[]; umbruch?: boolean; lauf?: DocxLauf };
+
+export type DocxFormat = { fett?: boolean; groesse?: number; grau?: boolean; mono?: boolean; weiss?: boolean; farbe?: string };
+/** Eigener Satz für Kartentexte (Überschrift, Fakten), z. B. mit Formeln; liefert den Inhalt eines Absatzes. */
+export type DocxLauf = (text: string, format: DocxFormat) => string;
 
 /** Eine Karteikarte im Raster: Themenband in `farbe` (Hex ohne #), Überschrift, Fakten als Liste. */
 export type DocxKarte = { thema: string; titel: string; fakten: string[]; farbe: string; fuss?: string };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function lauf(text: string, f: { fett?: boolean; groesse?: number; grau?: boolean; mono?: boolean; weiss?: boolean; farbe?: string } = {}) {
+export function lauf(text: string, f: DocxFormat = {}) {
   const rpr = [
     f.mono ? '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>' : "",
     f.fett ? "<w:b/>" : "",
@@ -42,14 +46,14 @@ function tabelleXml(kopf: string[], zeilen: string[][]) {
 }
 
 /** 2 Spalten × 3 Zeilen feste Karten (A4, 2-cm-Rand: 17 × 8,2 cm je Zeile). Leere Felder bleiben leer. */
-function kartenrasterXml(karten: DocxKarte[], umbruch: boolean) {
+function kartenrasterXml(karten: DocxKarte[], umbruch: boolean, satz: DocxLauf = lauf) {
   const spalte = 4819, hoehe = 4649; // Twips: 8,5 cm breit, 8,2 cm hoch
   const zelle = (k?: DocxKarte) => {
     const rand = k ? ["top", "left", "bottom", "right"].map(r => `<w:${r} w:val="single" w:sz="8" w:space="0" w:color="${k.farbe}"/>`).join("") : "";
     const inhalt = k
       ? `<w:p><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="${k.farbe}"/><w:spacing w:before="0" w:after="120"/></w:pPr>${lauf(` ${k.thema.toUpperCase()}`, { fett: true, groesse: 18, weiss: true })}</w:p>`
-        + (k.titel ? absatz(lauf(k.titel, { fett: true, groesse: 26 }), 100) : "")
-        + k.fakten.map(f => `<w:p><w:pPr><w:spacing w:before="0" w:after="60"/><w:ind w:left="284" w:hanging="284"/></w:pPr>${lauf("•  ", { fett: true, farbe: k.farbe })}${lauf(f, { groesse: 21 })}</w:p>`).join("")
+        + (k.titel ? absatz(satz(k.titel, { fett: true, groesse: 26 }), 100) : "")
+        + k.fakten.map(f => `<w:p><w:pPr><w:spacing w:before="0" w:after="60"/><w:ind w:left="284" w:hanging="284"/></w:pPr>${lauf("•  ", { fett: true, farbe: k.farbe })}${satz(f, { groesse: 21 })}</w:p>`).join("")
         + (k.fuss ? absatz(lauf(k.fuss, { grau: true, groesse: 14 }), 0, 60) : "")
       : absatz("", 0);
     return `<w:tc><w:tcPr><w:tcW w:w="${spalte}" w:type="dxa"/><w:tcBorders>${rand}</w:tcBorders><w:tcMar><w:left w:w="140" w:type="dxa"/><w:right w:w="140" w:type="dxa"/></w:tcMar></w:tcPr>${inhalt}</w:tc>`;
@@ -86,7 +90,7 @@ export async function baueDocx(bloecke: DocxBlock[]): Promise<Blob> {
       case "text": return absatz(lauf(b.text, { fett: b.fett, grau: b.grau, mono: b.mono, groesse: b.klein ? 18 : undefined }));
       case "linie": return absatz(lauf(`${b.text} ________________________`), 160, 80);
       case "tabelle": return tabelleXml(b.kopf, b.zeilen);
-      case "kartenraster": return kartenrasterXml(b.karten, !!b.umbruch);
+      case "kartenraster": return kartenrasterXml(b.karten, !!b.umbruch, b.lauf);
       case "umbruch": return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
       case "bild": {
         const n = bilder.length + 1, rel = `rIdBild${n}`;
@@ -115,7 +119,8 @@ ${bilder.map(b => `<Relationship Id="${b.rel}" Type="http://schemas.openxmlforma
   zip.file("word/document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
  xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
- xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+ xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+ xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
 <w:body>
 ${koerper}
 <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>

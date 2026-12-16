@@ -6,10 +6,12 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { SimKopf } from "@/components/SimKopf";
+import { Tex } from "@/components/Tex";
+import { teile } from "@/lib/karteikarten/formel";
 import { herunterladen } from "@/lib/docx";
 import {
   BEISPIEL, MAX_FAKT, MAX_FAKTEN, MAX_THEMA, MAX_UEBERSCHRIFT, alsText, ausText, bereinigt, dateiname, farbe,
-  kiVorlage, neueKarte, pruefeEditor, seiten, themenFarben, type Karte, type Kartensatz,
+  kiVorlage, kuerzen, neueKarte, pruefeEditor, seiten, themenFarben, type Karte, type Kartensatz,
 } from "@/lib/karteikarten/satz";
 
 const SCHLUESSEL = "tt-karteikarten-satz";
@@ -61,7 +63,7 @@ export default function Karteikarten({ action }: { action?: ReactNode }) {
   return (
     <div className="max-w-seite mx-auto p-4 space-y-4">
       <SimKopf titel="🗂️ Karteikarten-Builder" action={action}>
-        Karten mit Thema und Fakten zum Lernen bauen, als JSON importieren oder exportieren und ausdrucken: sechs Karten je A4-Seite, als PDF oder Word.
+        Karten mit Thema und Fakten zum Lernen bauen, als JSON importieren oder exportieren und ausdrucken: sechs Karten je A4-Seite, als PDF oder Word. Formeln in LaTeX zwischen $…$.
       </SimKopf>
 
       <div className="card p-3 flex flex-wrap items-end gap-3">
@@ -139,9 +141,9 @@ function Editor({ satz, fehler, aendern }: { satz: Kartensatz; fehler: Record<nu
                   <button className="btn-danger px-2" title="Löschen" aria-label="Löschen" onClick={() => loeschen(i)}>✕</button>
                 </div>
               </div>
-              <input className="input w-full" aria-label="Überschrift" placeholder="Überschrift (optional)" maxLength={MAX_UEBERSCHRIFT} value={k.titel} onChange={e => setKarte(i, { titel: e.target.value })} />
-              <textarea className="input w-full min-h-24" aria-label="Fakten" placeholder={`Ein Fakt pro Zeile (höchstens ${MAX_FAKTEN}, je ${MAX_FAKT} Zeichen)`}
-                value={k.fakten.join("\n")} onChange={e => setKarte(i, { fakten: e.target.value.split("\n").slice(0, MAX_FAKTEN).map(f => f.slice(0, MAX_FAKT)) })} />
+              <input className="input w-full" aria-label="Überschrift" placeholder="Überschrift (optional)" value={k.titel} onChange={e => setKarte(i, { titel: kuerzen(e.target.value, MAX_UEBERSCHRIFT) })} />
+              <textarea className="input w-full min-h-24" aria-label="Fakten" placeholder={`Ein Fakt pro Zeile (höchstens ${MAX_FAKTEN}, je ${MAX_FAKT} Zeichen). Formeln: $x^2$`}
+                value={k.fakten.join("\n")} onChange={e => setKarte(i, { fakten: e.target.value.split("\n").slice(0, MAX_FAKTEN).map(f => kuerzen(f, MAX_FAKT)) })} />
               {fehler[i] && <p className="text-xs font-bold text-bad">{fehler[i]}</p>}
             </div>
           );
@@ -154,6 +156,11 @@ function Editor({ satz, fehler, aendern }: { satz: Kartensatz; fehler: Record<nu
 
 // ── Vorschau ─────────────────────────────────────────────────────────────────
 
+/** Kartentext mit LaTeX zwischen $…$. `normal-case`, damit Versalien keine Formel verändern. */
+function Formeltext({ text }: { text: string }) {
+  return <>{teile(text).map((t, i) => ("text" in t ? t.text : <Tex key={i} tex={t.tex} display={t.block} className="normal-case" />))}</>;
+}
+
 function KartenAnsicht({ k, c, nr, gesamt, satzTitel }: { k: Karte; c: number[]; nr: number; gesamt: number; satzTitel: string }) {
   return (
     <div className="rounded-xl border border-line bg-white text-slate-800 overflow-hidden flex flex-col h-full text-[0.62rem] leading-snug shadow-sm">
@@ -162,10 +169,10 @@ function KartenAnsicht({ k, c, nr, gesamt, satzTitel }: { k: Karte; c: number[];
         <span className="truncate">{k.thema || "Thema"}</span>
       </div>
       <div className="px-2.5 pt-2 flex-1 overflow-hidden">
-        {k.titel && <><h3 className="font-black text-[0.8rem] text-[#1a3060]">{k.titel}</h3><div className="h-0.5 w-6 my-1" style={{ background: rgb(c) }} /></>}
+        {k.titel && <><h3 className="font-black text-[0.8rem] text-[#1a3060]"><Formeltext text={k.titel} /></h3><div className="h-0.5 w-6 my-1" style={{ background: rgb(c) }} /></>}
         <ul className="space-y-0.5">
           {k.fakten.filter(f => f.trim()).map((f, i) => (
-            <li key={i} className="flex gap-1.5"><span className="mt-1 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: rgb(c) }} /><span>{f}</span></li>
+            <li key={i} className="flex gap-1.5"><span className="mt-1 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: rgb(c) }} /><span className="flex-1 min-w-0"><Formeltext text={f} /></span></li>
           ))}
         </ul>
       </div>

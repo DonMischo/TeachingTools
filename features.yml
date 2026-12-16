@@ -178,6 +178,7 @@ aktivitaeten:
     faehigkeiten: {use: [true, true]}
     kann:
       - "Lernkarten mit Thema, Überschrift, Symbol und kurzen Fakten; Karten mit gleichem Thema haben dieselbe Farbe"
+      - "LaTeX-Formeln in Überschrift und Fakten ($…$), gesetzt in Vorschau, Lern-HTML, PDF und als Word-Formel; die KI-Vorlage erklärt die Schreibweise"
       - "Editor mit Verschieben, Duplizieren und Löschen; der Satz bleibt im Browser gespeichert"
       - "JSON-Import (Datei oder eingefügt, alle Fehler auf einmal, nichts wird halb übernommen), Export und Bearbeiten; Vorlage mit KI-Anleitung"
       - "Lernen: Karten durchklicken, Fakten aufdecken, »Gewusst«/»Nochmal«, Themenfilter, Mischen, Tastatur und Wischen; als eine eigenständige HTML-Datei ladbar, die offline auf jedem Gerät läuft"
