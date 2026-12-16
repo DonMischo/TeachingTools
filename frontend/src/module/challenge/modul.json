@@ -1,0 +1,25 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "challenge",
+  "titel": "Challenge",
+  "icon": "⚔️",
+  "bereich": "aktivitaeten",
+  "pfad": "/aktivitaeten/challenge",
+  "beschreibung": "Leistungsüberprüfung als Minispiel: Fakten den passenden Aufgaben zuordnen, Kombos, Stufen",
+  "farbe": "#e11d48",
+  "reihenfolge": 50,
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    },
+    "host": {
+      "teacher": true,
+      "student": false
+    },
+    "upload": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "zettelbombe",
+  "titel": "Zettelbombe",
+  "icon": "💣",
+  "bereich": "aktivitaeten",
+  "pfad": "/aktivitaeten/zettelbombe",
+  "beschreibung": "Ein Ball aus Fragen: eine Frage wird ausgewickelt, wer die passende Antwort auf dem Zettel hat, meldet sich und liest vor. Die Klasse flaggt Falsches, die Lehrkraft greift ein. Eigene Vorlagen mit JSON-Import, -Export und Editor — ein guter Stundeneinstieg.",
+  "farbe": "#e11d48",
+  "reihenfolge": 120,
+  "faecher": [
+    "Mathematik",
+    "Deutsch",
+    "Geografie",
+    "Biologie",
+    "Sozialkunde",
+    "Informatik"
+  ],
+  "komponente": "@/components/zettelbombe/Zettelbombe",
+  "ansicht": "@/lib/zettelbombe/sitzung#zettelbombeAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    },
+    "host": {
+      "teacher": true,
+      "student": false
+    }
+  }
+}

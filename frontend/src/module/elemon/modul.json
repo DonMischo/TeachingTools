@@ -1,0 +1,22 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "elemon",
+  "titel": "Elemon",
+  "icon": "🐾",
+  "bereich": "aktivitaeten",
+  "pfad": "/aktivitaeten/elemon",
+  "beschreibung": "Monster-Sammelspiel aus Klikk als eigenes Spiel: Elemon im Käfig fangen, Arenen besiegen, die Klasse zum Duell fordern — per Liste oder QR-Code. Gedruckte QR-Karten verstecken wilde Elemon im Schulhaus. Energie, Werbevideos und Kaufangebote zeigen, wie solche Spiele zurückholen.",
+  "farbe": "#16a34a",
+  "reihenfolge": 90,
+  "faecher": [
+    "Informatik",
+    "Sozialkunde"
+  ],
+  "komponente": "@/components/elemon/ElemonSpiel",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

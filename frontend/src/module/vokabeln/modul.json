@@ -1,0 +1,27 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "vokabeln",
+  "titel": "Vokabeltrainer",
+  "icon": "🔤",
+  "bereich": "aktivitaeten",
+  "pfad": "/aktivitaeten/vokabeln",
+  "beschreibung": "Wörter und Sätze mit Lücken üben, kapitelweise nach Lehrwerk. Was schwerfällt, kommt öfter dran, was sitzt, seltener; das Wörterbuch wächst mit. Mit Klassenübersicht, Import, Export und KI-Wörterbuch.",
+  "farbe": "#0d9488",
+  "reihenfolge": 130,
+  "faecher": [
+    "Englisch",
+    "Französisch",
+    "Spanisch",
+    "Deutsch"
+  ],
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    },
+    "host": {
+      "teacher": true,
+      "student": false
+    }
+  }
+}

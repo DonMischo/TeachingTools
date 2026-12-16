@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "geometrie",
+  "titel": "Geometrie",
+  "icon": "📏",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/geometrie",
+  "beschreibung": "Grundbegriffe für Klasse 5–7: Winkel messen und zeichnen mit Winkelmesser und Geodreieck, Winkelarten; Punkt, Strecke, Strahl, Gerade, parallel und senkrecht, Abstand; Neben-, Scheitel-, Stufen- und Wechselwinkel farbig gekoppelt; Achsen-, Punkt- und Drehsymmetrie auf Kästchenpapier und Spiegeln im Koordinatensystem. Dazu Übungen und Sachaufgaben mit Word-Export und das Spiel Winkel-Billard.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 40,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/grundbegriffe/Geometrie",
+  "ansicht": "@/lib/geometrie/sitzung#geometrieAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "winkel|lage|saetze|symmetrie|koordinaten|uebungen|anwendungen|spiel"
+    },
+    "objekt": "tafel",
+    "vorlagenName": "Geometrie (Grundbegriffe)"
+  }
+}

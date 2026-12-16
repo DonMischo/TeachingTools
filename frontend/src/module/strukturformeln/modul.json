@@ -1,0 +1,28 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "strukturformeln",
+  "titel": "Strukturformeln",
+  "icon": "⬡",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/strukturformeln",
+  "beschreibung": "IUPAC-Namen eintippen und die Strukturformel entsteht beim Tippen: Skelett- oder Valenzstrichformel, alle H-Atome, freie Elektronenpaare, drehen und spiegeln — dazu Summenformel und molare Masse.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 290,
+  "faecher": [
+    "Chemie"
+  ],
+  "komponente": "@/components/struktur/Strukturformeln",
+  "ansicht": "@/lib/struktur/sitzung#strukturAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "name?": "IUPAC-Name, z. B. Ethanol"
+    },
+    "objekt": "tafel"
+  }
+}

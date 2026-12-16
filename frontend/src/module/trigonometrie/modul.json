@@ -1,0 +1,30 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "trigonometrie",
+  "titel": "Trigonometrie",
+  "icon": "🔺",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/trigonometrie",
+  "beschreibung": "sin, cos, tan (und cot, sec, csc) am Einheitskreis, der Graph wächst beim Drehen mit; die Sinusfunktion mit a, b, c, d und »Welle treffen«. Gegenkathete, Ankathete, Hypotenuse zum Anfassen, Dreiecke berechnen nach Fall (SSS, SWS, WSW, SsW mit 0, 1 oder 2 Lösungen) mit Tipps und eigenem Rechner, Sachaufgaben vom Turm bis zum Triangulieren und das Spiel Küstenwache.",
+  "farbe": "#ef4444",
+  "reihenfolge": 400,
+  "faecher": [
+    "Mathematik",
+    "Physik",
+    "Geografie"
+  ],
+  "komponente": "@/components/trigonometrie/Trigonometrie",
+  "ansicht": "@/lib/trigonometrie/sitzung#trigonometrieAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "kreis|welle|recht|dreieck|aufgaben|anwendung|spiel"
+    },
+    "objekt": "teleskop"
+  }
+}

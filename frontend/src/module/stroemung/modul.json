@@ -1,0 +1,28 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "stroemung",
+  "titel": "Druck & Strömung",
+  "icon": "💧",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/stroemung",
+  "beschreibung": "Wasser und Luft in Behältern, Rohren und Zylindern: Schweredruck, Wasserturm, hydraulische Presse, Luftdruck, Rohrreibung, Venturi — bis zu Heizkreis, Hausanschluss und Druckluft. Rechnet wie ein Stromkreis, den man darüberblenden kann.",
+  "farbe": "#0369a1",
+  "reihenfolge": 240,
+  "faecher": [
+    "Physik",
+    "Technik"
+  ],
+  "komponente": "@/components/stroemung/Stroemung",
+  "ansicht": "@/lib/stroemung/sitzung#stroemungAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "tauchen|roehren|hydraulik|luftdruck|rohrnetz|venturi|heizung|hausanschluss|druckluft|baukasten"
+    }
+  }
+}

@@ -72,6 +72,10 @@ function prepareServerDir() {
   fs.cpSync(path.join(tpl, "api"), path.join(SERVER, "api"), { recursive: true });
   fs.cpSync(path.join(tpl, "data"), path.join(SERVER, "data"), { recursive: true, force: false, errorOnExist: false });
   fs.copyFileSync(path.join(tpl, "features.yml"), path.join(SERVER, "features.yml"));
+  // Modul-Manifeste (api/module.py): mit jedem Build ersetzt, wie api/
+  const module = path.join("frontend", "src", "module");
+  fs.rmSync(path.join(SERVER, module), { recursive: true, force: true });
+  fs.cpSync(path.join(tpl, module), path.join(SERVER, module), { recursive: true });
   fs.writeFileSync(stamp, build);
 }
 

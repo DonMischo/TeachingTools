@@ -1,0 +1,30 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "atommodelle",
+  "titel": "Atommodelle",
+  "icon": "⚛️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/atommodelle",
+  "beschreibung": "Wie stellt man sich ein Atom vor? Fünf Modelle vom Teilchenmodell bis zu den Orbitalen, dazu das Bindungslabor, ein Lewis-Labor (Symbole zusammenschieben, die Elektronen binden wie Magnete) und das Teilchenmodell mit Temperaturregler: fest, flüssig, gasförmig, Mischen, Lösen und Reaktionen.",
+  "farbe": "#8b5cf6",
+  "reihenfolge": 280,
+  "faecher": [
+    "Chemie",
+    "Physik"
+  ],
+  "komponente": "@/components/atome/Atomwerkstatt",
+  "ansicht": "@/lib/atome/sitzung#atomAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "element?": "Symbol oder Name, z. B. B oder Bor"
+    },
+    "objekt": "mikroskop",
+    "komponente": "@/components/pse/Periodensystem"
+  }
+}

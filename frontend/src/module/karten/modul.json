@@ -1,0 +1,36 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "karten",
+  "titel": "Karten",
+  "icon": "🗺️",
+  "bereich": "aktivitaeten",
+  "pfad": "/aktivitaeten/karten",
+  "beschreibung": "Atlas für Deutschland, Europa und die Welt: politisch, topographisch, Wirtschaft — Objekte nummerieren, Arbeitsblätter exportieren, Kartenquiz per Code.",
+  "farbe": "#0d9488",
+  "reihenfolge": 70,
+  "faecher": [
+    "Geografie",
+    "Geschichte",
+    "Sozialkunde",
+    "Wirtschaft und Recht"
+  ],
+  "komponente": "@/components/karten/Karten",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    },
+    "host": {
+      "teacher": true,
+      "student": false
+    },
+    "create": {
+      "teacher": true,
+      "student": false
+    },
+    "upload": {
+      "teacher": true,
+      "student": false
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "schriftlich",
+  "titel": "Schriftliche Rechenverfahren",
+  "icon": "✏️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/schriftlich",
+  "beschreibung": "Schriftlich addieren, subtrahieren (Borgen mit »−1« oder Ergänzen mit Übertrag), multiplizieren und dividieren — jeder Schritt sichtbar auf Karopapier in den Farben der Stellenwerttafel. Unter jeder Spalte dreht eine Walze wie im Zählwerk: Läuft sie über die 9, fliegt der Übertrag in die nächste Spalte; beim Entbündeln fliegt der Zehner herüber. Üben auf Karopapier mit Übertragskreisen und das Spiel Fehlerdetektiv.",
+  "farbe": "#0d9488",
+  "reihenfolge": 490,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/schriftlich/Schriftlich",
+  "ansicht": "@/lib/schriftlich/sitzung#schriftlichAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "sonnensystem",
+  "titel": "Sonnensystem",
+  "icon": "🪐",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/sonnensystem",
+  "beschreibung": "Planeten und Monde auf echten Bahnen in 3D, maßstabsgetreue Größen und Entfernungen, Bilder von Hubble, Webb und Raumsonden — und ein Flugmodus mit Pulsantrieb, Scanner und Forschungsaufträgen.",
+  "farbe": "#38bdf8",
+  "reihenfolge": 70,
+  "faecher": [
+    "Physik",
+    "Astronomie",
+    "Geografie"
+  ],
+  "komponente": "@/components/sonnensystem/Sonnensystem",
+  "ansicht": "@/lib/sonnensystem/sitzung#sonnensystemAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "uebersicht|flug|groessen|entfernungen|kepler|galerie|kodex"
+    },
+    "objekt": "teleskop"
+  }
+}

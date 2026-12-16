@@ -1,0 +1,28 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "pcbau",
+  "titel": "PC-Werkstatt",
+  "icon": "🪛",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/pcbau",
+  "beschreibung": "Gaming-PC, 386er von 1990 und Raspberry Pi zusammenschrauben — Netzteil, Kabel, Wärmeleitpaste und alles. Einschalten zeigt Piepcodes und Fehler; dazu realistische Ansicht und Schaltplan, ein Teile-Quiz fürs Smartphone und »Damals & heute«.",
+  "farbe": "#38bdf8",
+  "reihenfolge": 550,
+  "faecher": [
+    "Informatik"
+  ],
+  "komponente": "@/components/pcbau/PcWerkstatt",
+  "ansicht": "@/lib/pcbau/sitzung#pcbauAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "bauen|erkennen|vergleich"
+    },
+    "objekt": "computer"
+  }
+}

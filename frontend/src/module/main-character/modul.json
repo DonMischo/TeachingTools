@@ -1,0 +1,18 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "main-character",
+  "titel": "Main Character",
+  "icon": "👑",
+  "bereich": "tools",
+  "pfad": "/tools/main-character",
+  "beschreibung": "Lebenssimulation bis zum Abschluss: Fragebogen, Charakterbogen, Wochenplan, Zeugnis als PDF — per QR mit anonymer Klassenübersicht.",
+  "farbe": "#a259ec",
+  "reihenfolge": 150,
+  "komponente": "@/components/mainCharacter/MainCharacter",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

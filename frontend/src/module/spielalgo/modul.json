@@ -1,0 +1,23 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "spielalgo",
+  "titel": "Spielalgorithmen",
+  "icon": "🎲",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/spielalgo",
+  "beschreibung": "Wie Spiele ihre Welten selbst bauen: vier Labyrinth-Erzeuger im Vergleich, BSP-Räume, Zellautomat-Höhlen, Poisson-Disc und Voronoi, Gelände aus Rauschen, A*/Dijkstra/Greedy samt Flowfield und ein Ablauf-Graph mit Schlüssel und Schloss, aus dem eine Karte wird — alles Schritt für Schritt. Dazu Parallax-Scrolling und Sprünge mit Coyote-Zeit zum Selberspielen und Nachbauen in Scratch.",
+  "farbe": "#7c3aed",
+  "reihenfolge": 180,
+  "faecher": [
+    "Informatik",
+    "Mathematik"
+  ],
+  "komponente": "@/components/spielalgo/Spielalgorithmen",
+  "ansicht": "@/lib/spielalgo/sitzung#spielalgoAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

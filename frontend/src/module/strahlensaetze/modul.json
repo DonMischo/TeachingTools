@@ -1,0 +1,23 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "strahlensaetze",
+  "titel": "Strahlensätze",
+  "icon": "📏",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/strahlensaetze",
+  "beschreibung": "V- und X-Figur zum Ziehen: Zentrum, Strahlen und Parallele verschieben, Bögen zeigen die Strecken, die Verhältnisse des 1. und 2. Strahlensatzes werden live gemessen. Parallele lösen zeigt die Umkehrung. Vorgeführt an Baumschatten, Daumensprung und Lochkamera als Bruchgleichung Schritt für Schritt; Übungen mit Skizze und Rechenweg.",
+  "farbe": "#0d9488",
+  "reihenfolge": 480,
+  "faecher": [
+    "Mathematik",
+    "Physik"
+  ],
+  "komponente": "@/components/strahlensaetze/Strahlensaetze",
+  "ansicht": "@/lib/strahlensaetze/sitzung#strahlensaetzeAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

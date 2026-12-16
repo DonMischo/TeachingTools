@@ -1,0 +1,22 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "brueche",
+  "titel": "Brüche",
+  "icon": "🍕",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/brueche",
+  "beschreibung": "Brüche als Pizza, runde Torte, Blechkuchen, Schokolade und Band: Teile antippen, vergleichen, erweitern (feiner schneiden) und kürzen am Bild, gleichnamig machen. Rechnen mit allen vier Grundrechenarten Schritt für Schritt mit Bild (Streifen, Flächenmodell), Regeln und Üben in drei Stufen. Bruchteile von Größen vorwärts und rückwärts, Umwandeln Bruch ↔ Dezimalzahl über Zehntel/Hundertstel/Tausendstel und die Stellenwerttafel, wichtige Brüche und Bruch-Memory.",
+  "farbe": "#f59e0b",
+  "reihenfolge": 450,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/brueche/Brueche",
+  "ansicht": "@/lib/brueche/sitzung#bruecheAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

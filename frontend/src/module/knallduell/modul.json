@@ -1,0 +1,30 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "knallduell",
+  "titel": "Knall-Duell",
+  "icon": "💥",
+  "bereich": "aktivitaeten",
+  "pfad": "/aktivitaeten/knallduell",
+  "beschreibung": "Zu zweit auf dem Spielfeld Knaller legen und Kisten sprengen — alle 20 Sekunden eine Frage der Lehrkraft, wer zuerst richtig antwortet, bekommt ein Power-up. Eigene Fragensätze, JSON-Import/-Export, Caputh übernehmen.",
+  "farbe": "#f97316",
+  "reihenfolge": 110,
+  "faecher": [
+    "Mathematik",
+    "Geografie",
+    "Biologie",
+    "Informatik",
+    "Sozialkunde"
+  ],
+  "komponente": "@/components/knallduell/KnallDuell",
+  "ansicht": "@/lib/knallduell/sitzung#knallduellAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    },
+    "host": {
+      "teacher": true,
+      "student": false
+    }
+  }
+}

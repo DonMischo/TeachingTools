@@ -1,0 +1,31 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "leviathan",
+  "titel": "Leviathan – Kunst des Regierens",
+  "icon": "🐋",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/leviathan",
+  "beschreibung": "Regiere ein erfundenes Land durch Krisen, Wahlen und Rückkopplungen: Bildung, Vertrauen, Desinformation, Klima und Bevölkerung hängen zusammen. Neun Ländertypen, rund 70 Schocks, die Leviathan-Anzeige — und jede Regel mit Quelle.",
+  "farbe": "#0f766e",
+  "reihenfolge": 100,
+  "faecher": [
+    "Sozialkunde",
+    "Wirtschaft und Recht",
+    "Geografie"
+  ],
+  "komponente": "@/components/leviathan/Leviathan",
+  "ansicht": "@/lib/leviathan/sitzung#leviathanAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {},
+    "hinweis": "Spielstand nur in diesem Browser, Standard-Einstellungen.",
+    "objekt": "zeitung",
+    "name": "Leviathan",
+    "vorlagenName": "Leviathan"
+  }
+}

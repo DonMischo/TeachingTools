@@ -1,0 +1,27 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "stochastik",
+  "titel": "Daten und Stochastik",
+  "icon": "🎲",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/stochastik",
+  "beschreibung": "Aufsteigend für Kl. 5–10 nach dem Thüringer Lehrplan 2026, mit Klasse und Niveau (H/R/G) an jeder Lektion: Ur- und Strichlisten, Häufigkeiten, Säulen-, Balken-, Kreis- und Piktogramm-Diagramme, Kenngrößen am Punktstrahl, Quartile und Boxplot, eigene Umfragen (auch aus einer TT-Umfrage übernommen), Würfel, Münze, Glücksrad und Urne mit Baumdiagramm, Gesetz der großen Zahlen live, Laplace, Pfadregeln, Venn, Vierfeldertafel mit bedingter Wahrscheinlichkeit, Kombinatorik und Erwartungswert. Dazu Übungen mit Lösungsweg, fünf Spiele und Erfolge.",
+  "farbe": "#7c3aed",
+  "reihenfolge": 410,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/stochastik/Stochastik",
+  "ansicht": "@/lib/stochastik/sitzung#stochastikAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "erfassen|diagramme|kenngroessen|umfrage|experimente|labor|laplace|baum|venn|vierfelder|kombinatorik|zufallsgroessen|ueben|spiel|erfolge"
+    }
+  }
+}

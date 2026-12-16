@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "dreiecke",
+  "titel": "Dreiecke",
+  "icon": "△",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/dreiecke",
+  "beschreibung": "Für Klasse 5–8: Ecken ziehen und zusehen, wie sich die Einordnung ändert — unregelmäßig, gleichschenklig, gleichseitig; spitz-, recht-, stumpfwinklig; mit Schenkel, Basis, Katheten und Hypotenuse. Innenwinkelsumme zum Abreißen, Außenwinkel, Basiswinkel und Thales; Höhen, Seitenhalbierende, Umkreis und Inkreis; Fläche durch Ergänzen und die Kongruenzsätze. Dazu gewürfelte Übungen und Sachaufgaben mit Word-Export und das Spiel Dreiecks-Blitz.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 390,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/dreiecke/Dreiecke",
+  "ansicht": "@/lib/dreiecke/sitzung#dreieckeAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "arten|saetze|linien|flaeche",
+      "winkel?": "Startdreieck als Winkel, z.B. {\"alpha\": 50, \"beta\": 60}"
+    },
+    "objekt": "tafel"
+  }
+}

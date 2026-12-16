@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "schichten",
+  "titel": "Schichtenmodell",
+  "icon": "📶",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/schichten",
+  "beschreibung": "Ein Katzenfoto reist von Erfurt nach Tokio: durch alle OSI- bzw. TCP/IP-Schichten hinunter, über Router und Seekabel, und wieder hinauf — mit echten Bytes, Prüfsummen und Verschlüsselung. Dazu eine Mission (Wort → ASCII → Bits → DNS → Routing) und Fehlersuche.",
+  "farbe": "#6366f1",
+  "reihenfolge": 150,
+  "faecher": [
+    "Informatik"
+  ],
+  "komponente": "@/components/schichten/Schichtenmodell",
+  "ansicht": "@/lib/schichten/sitzung#schichtenAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "reise|weg|pakete|wissen|mission|fehler",
+      "modell?": "osi|tcpip"
+    },
+    "objekt": "computer"
+  }
+}

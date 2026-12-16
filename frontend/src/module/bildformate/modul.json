@@ -1,0 +1,30 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "bildformate",
+  "titel": "Digitale Bilder",
+  "icon": "🖼️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/bilder",
+  "beschreibung": "Alles zum MBI-Lernbereich »Bilder bearbeiten«: Pixel und Bits (PBM/PGM/PPM), Farben (RGB, CMYK, HSV, Hex, Farbmischer), Auflösung und Farbtiefe mit Speicherbedarf, Bilder als Bitfolge codieren, BMP/PNG/GIF/JPG/WebP mit echten Dateigrößen und Kompression zum Zusehen, Zoom bis zum Pixel, IrfanView-Training und »Echt oder bearbeitet?«. Dazu das Spiel Bildfunk: Mit der Sonde Pixi Bilder vom Mond funken.",
+  "farbe": "#f97316",
+  "reihenfolge": 20,
+  "faecher": [
+    "Informatik",
+    "Kunst",
+    "Physik"
+  ],
+  "komponente": "@/components/bilder/DigitaleBilder",
+  "ansicht": "@/lib/bilder/sitzung#bilderAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "pixel|farben|aufloesung|codieren|formate|bearbeiten|bildfunk|merkblatt|P1|P2|P3"
+    },
+    "objekt": "grafiktablett"
+  }
+}

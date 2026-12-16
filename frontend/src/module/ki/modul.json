@@ -1,0 +1,28 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "ki",
+  "titel": "KI-Werkstatt",
+  "icon": "🤖",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/ki",
+  "beschreibung": "Wie ein Sprachmodell schreibt: Satz zerlegen, im Wortnetz Wort für Wort wählen, den eigenen Text mit der Klasse vergleichen. Dazu der Bilder-Reiter — ein Bild verrauschen und zusehen, wie eines aus Rauschen entsteht.",
+  "farbe": "#6366f1",
+  "reihenfolge": 60,
+  "faecher": [
+    "Informatik"
+  ],
+  "komponente": "@/components/ki/KiWerkstatt",
+  "ansicht": "@/lib/ki/sitzung#kiAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "sprache|bilder|lernen|echt"
+    },
+    "objekt": "kikern"
+  }
+}

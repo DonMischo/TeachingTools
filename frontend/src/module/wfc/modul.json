@@ -1,0 +1,32 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "wfc",
+  "titel": "Wellenfunktionskollaps",
+  "icon": "🧩",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/wfc",
+  "beschreibung": "Wave Function Collapse: Aus Nachbarschaftsregeln wächst ein Bild, das überall passt — mit Kacheln (Landschaft, Straßen & Flüsse, Rohre) oder aus einer selbst gemalten Vorlage. Zellen vorab festlegen, und WFC füllt den Rest.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 140,
+  "faecher": [
+    "Informatik",
+    "Mathematik"
+  ],
+  "komponente": "@/components/wfc/Wellenkollaps",
+  "ansicht": "@/lib/wfc/sitzung#wfcAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "kacheln|vorlage|textur|erklaerung",
+      "satz?": "bei kacheln: landschaft|strassen|rohre",
+      "vorlage?": "bei vorlage: hoehlen|mauer|wege|insel|stadt",
+      "probe?": "bei textur: fels|erde|sand|eis|marmor|stein|holz|parkett|teppich|fachwerk|metall|tapete|beton|putz oder eine Vorlage (hoehlen|mauer|wege|insel|stadt)"
+    },
+    "objekt": "computer"
+  }
+}

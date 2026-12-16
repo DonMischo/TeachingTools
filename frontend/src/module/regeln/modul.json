@@ -1,0 +1,32 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "regeln",
+  "titel": "Regel-Labor",
+  "icon": "🧬",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/regeln",
+  "beschreibung": "Ein paar Ersetzungsregeln auf einem Raster — und daraus wachsen Labyrinthe, Muster und Grundrisse. Lehrgang in fünf Stationen, Rätsel mit Regel-Limit und freies Labor.",
+  "farbe": "#e11d48",
+  "reihenfolge": 310,
+  "faecher": [
+    "Informatik",
+    "Mathematik"
+  ],
+  "komponente": "@/components/regeln/RegelLabor",
+  "ansicht": "@/lib/regeln/sitzung#regelnAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "lehrgang|raetsel|labor|beispiele|labyrinthe|gebaeude",
+      "station?": "bei lehrgang: lauf|wachsen|backtracker|bloecke|grundriss",
+      "raetsel?": "bei raetsel: alles|punkte|schach|labyrinth|rundwege"
+    },
+    "objekt": "computer",
+    "vorlagenName": "Regel-Labor (MarkovJunior)"
+  }
+}

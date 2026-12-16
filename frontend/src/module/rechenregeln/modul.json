@@ -1,0 +1,33 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "rechenregeln",
+  "titel": "Rechenregeln",
+  "icon": "🍎",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/rechenregeln",
+  "beschreibung": "Punkt vor Strich zum Ansehen: »3 · 4« sind drei Körbe mit je vier Äpfeln, Klammern sind Kisten. Dazu der Rechenzug zum Vertauschen und die Stufenzahl-Rutsche — mal wie geteilt, auch mit Komma. Eigenes Ergebnis eintippen, prüfen lassen, Treffer zählen.",
+  "farbe": "#e11d48",
+  "reihenfolge": 500,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/simulationen/Rechenregeln",
+  "ansicht": "@/lib/rechenregeln/sitzung#rechenregelnAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "term": "Term für Obstkorb oder Rechenzug, z.B. '2 + 3 · (4 − 1)'",
+      "reiter?": "korb|zug|stufen (Standard: korb bzw. stufen bei a/b)",
+      "a": "Stufenzahlen: Zahl, z.B. 3.5",
+      "b": "Stufenzahlen: Stufenzahl, z.B. 100",
+      "art?": "Stufenzahlen: '*' oder ':'"
+    },
+    "hinweis": "Entweder term oder a + b.",
+    "objekt": "abakus"
+  }
+}

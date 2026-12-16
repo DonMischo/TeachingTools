@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "klikk",
+  "titel": "Klikk",
+  "icon": "📱",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/klikk",
+  "beschreibung": "Eine Schulwoche mit einer Social-Media-App: Feed, Streaks, Likes, Challenges und ein Klassenchat, in dem es kippt. Am Ende zeigt der Datenspiegel, was die App (und die »anderen« Apps mit demselben Werbe-SDK) über dich gelernt hat — mit Belegen.",
+  "farbe": "#f43f5e",
+  "reihenfolge": 570,
+  "faecher": [
+    "Informatik",
+    "Sozialkunde"
+  ],
+  "komponente": "@/components/klikk/Klikk",
+  "ansicht": "@/lib/klikk/sitzung#klikkAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {},
+    "hinweis": "Spielstand nur in diesem Browser.",
+    "objekt": "smartphone",
+    "vorlagenName": "Klikk (Social Media)"
+  }
+}

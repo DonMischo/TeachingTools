@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "prozent",
+  "titel": "Prozent- und Zinsrechnung",
+  "icon": "💯",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/prozent",
+  "beschreibung": "Prozente als Kreis, Prozentstreifen, Hunderterfeld und gezählte Dinge; der Dreisatz Schritt für Schritt (W, G oder p gesucht); Denkwege wie Merkprozente, Zerlegen und Faktor samt typischer Fallen; Monats-, Tages- und Zinseszinsen. Dazu Sachaufgaben in drei Stufen mit Lösungsweg, ein Übungsblatt zum Drucken und vier Spiele: Prozent-Blitz, Saftbar (mischen), Handy-Check (Ratenkauf, Vertrag) und Mein Kiosk (Kalkulation mit MwSt).",
+  "farbe": "#f97316",
+  "reihenfolge": 360,
+  "faecher": [
+    "Mathematik",
+    "Wirtschaft und Recht"
+  ],
+  "komponente": "@/components/prozent/Prozent",
+  "ansicht": "@/lib/prozent/sitzung#prozentAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "anschauen|dreisatz|denkwege|zinsen|ueben|spiel"
+    },
+    "objekt": "tresor"
+  }
+}

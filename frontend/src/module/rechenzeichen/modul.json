@@ -1,0 +1,28 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "rechenzeichen",
+  "titel": "Rechenzeichen",
+  "icon": "➗",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/rechenzeichen",
+  "beschreibung": "Was heißen + − · : ² ³ √ < > ≤ ≥ — und ∫ und f′? Äpfel dazulegen und wegnehmen, Reihen legen, auf Teller verteilen, Quadrate und Würfel aus Kästchen, der Zahlenstrahl, Streifen unter der Kurve und die Tangente.",
+  "farbe": "#f43f5e",
+  "reihenfolge": 350,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/rechenzeichen/Rechenzeichen",
+  "ansicht": "@/lib/rechenzeichen/sitzung#rechenzeichenAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "plus|minus|mal|geteilt|quadrat|hoch3|wurzel|vergleich|zahlenstrahl|integral|ableitung"
+    },
+    "objekt": "tafel"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "uebung",
+  "titel": "Übung",
+  "icon": "📚",
+  "bereich": "aktivitaeten",
+  "pfad": "/simulationen/uebung",
+  "beschreibung": "Aufgaben zum Trainieren: Thema auswählen, rechnen, prüfen lassen. Die Schwierigkeit passt sich automatisch dem Können an, der Fortschritt wird gezählt.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 150,
+  "komponente": "@/components/simulationen/Uebung",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

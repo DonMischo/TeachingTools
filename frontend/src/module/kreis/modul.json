@@ -1,0 +1,30 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "kreis",
+  "titel": "Kreis",
+  "icon": "⭕",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/kreis",
+  "beschreibung": "Radius, Durchmesser, Umfang und Fläche live mit Rechenweg, den Radius am Rand ziehen; π herleiten durch Abrollen und Zerlegen in Sektoren. Sekante mit Sehne, Tangente (rastet senkrecht am Berührradius ein) und Passante mit d gegen r. Kreisausschnitt, Bogen, Abschnitt, Ring, Halb- und Viertelkreis. Gewürfelte Übungen und Sachaufgaben (Pizza, Fahrrad, Uhr, Laufbahn, Brunnen, Torte) mit Word-Export und das Spiel Rad-Rollen.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 380,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/kreis/Kreis",
+  "ansicht": "@/lib/kreis/sitzung#kreisAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "labor|geraden|teile|uebungen|anwendungen|spiel",
+      "r?": "Radius im Kreis-Labor, 0.5 bis 10"
+    },
+    "hinweis": "Das Kreis-Labor zeigt u und A mit Rechenweg — als Kontrolle nutzen oder einen anderen Reiter wählen.",
+    "objekt": "tafel"
+  }
+}

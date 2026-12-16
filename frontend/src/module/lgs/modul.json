@@ -1,0 +1,23 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "lgs",
+  "titel": "Lineare Gleichungssysteme",
+  "icon": "🔀",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/lgs",
+  "beschreibung": "Zwei Gleichungen, zwei Unbekannte: grafisch als Schnittpunkt (eine, keine oder unendlich viele Lösungen), dann Additions-, Gleichsetzungs- und Einsetzungsverfahren langsam Schritt für Schritt — Zeilen schweben aufeinander, Terme werden per Ziehen eingesetzt, umgeformt wird auf beiden Seiten wie an der Gleichungswaage. Übungen in drei Stufen, Sachaufgaben mit echten Preisen und das Spiel Tarif-Check (Handy, Strom, E-Scooter, Fitnessstudio, Taxi).",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 460,
+  "faecher": [
+    "Mathematik",
+    "Wirtschaft und Recht"
+  ],
+  "komponente": "@/components/lgs/Lgs",
+  "ansicht": "@/lib/lgs/sitzung#lgsAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

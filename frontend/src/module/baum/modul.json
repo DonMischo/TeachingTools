@@ -1,0 +1,28 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "baum",
+  "titel": "Baumleben",
+  "icon": "🌳",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/baum",
+  "beschreibung": "Ein Baum vom Samen bis zum Humus: wachsen lassen, Wasser- und Nährstoffhaushalt, Bewohner und Jahresringe; Stoffströme und Fotosynthese mit Reaktionsgleichungen; 30 Bäume mit Foto und Blattschema bestimmen — und »Sei ein Baum« als Spiel.",
+  "farbe": "#4d7c0f",
+  "reihenfolge": 250,
+  "faecher": [
+    "Biologie",
+    "Chemie",
+    "Geografie"
+  ],
+  "komponente": "@/components/baum/Baumleben",
+  "ansicht": "@/lib/baum/sitzung#baumAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {},
+    "objekt": "mikroskop"
+  }
+}

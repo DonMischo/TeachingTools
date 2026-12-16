@@ -1,0 +1,31 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "vierecke",
+  "titel": "Vierecke",
+  "icon": "📐",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/vierecke",
+  "beschreibung": "Sechs Vierecke mit Formeln und Eigenschaften — dazu zwei Aufgaben zum Anfassen: die Weide einzäunen (Umfang) und die Fläche mit Einheitsquadraten auslegen.",
+  "farbe": "#8b5cf6",
+  "reihenfolge": 30,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/simulationen/Vierecke",
+  "ansicht": "@/lib/vierecke/sitzung#viereckeAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "form": "quadrat|rechteck|parallelogramm|trapez|raute|drachen",
+      "masse": "Maße als Zahlen, z.B. {\"a\": 8, \"c\": 4, \"h\": 3}",
+      "blatt?": "formen|umfang|flaeche",
+      "rechnung?": "true = Umfang und Fläche werden angezeigt (sonst verborgen)"
+    },
+    "objekt": "tafel"
+  }
+}

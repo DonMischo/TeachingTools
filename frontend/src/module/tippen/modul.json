@@ -1,0 +1,38 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "tippen",
+  "titel": "Tippen",
+  "icon": "⌨️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/tippen",
+  "beschreibung": "Zehnfingersystem üben: Lektionen mit Fingeranzeige, Wortregen und Tastenjagd — dazu das Klassenrennen »Wettschreiben« über Code/QR.",
+  "farbe": "#38bdf8",
+  "reihenfolge": 510,
+  "faecher": [
+    "Informatik"
+  ],
+  "komponente": "@/components/tippen/Tippen",
+  "ansicht": "@/lib/tippen/sitzung#tippenAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    },
+    "host": {
+      "teacher": true,
+      "student": false
+    },
+    "upload": {
+      "teacher": true,
+      "student": false
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "lektionen|wortregen|tastenjagd"
+    },
+    "objekt": "computer",
+    "name": "10-Finger-Trainer",
+    "vorlagenName": "10-Finger-Trainer"
+  }
+}

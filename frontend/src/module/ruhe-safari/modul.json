@@ -1,0 +1,17 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "ruhe-safari",
+  "titel": "Ruhe-Safari",
+  "icon": "🦒",
+  "bereich": "tools",
+  "pfad": "/tools/ruhe-safari",
+  "beschreibung": "Lautstärke-Begleiter für den Beamer: Bleibt die Klasse leise, zeigen sich scheue Tiere. Misst nur im Browser.",
+  "farbe": "#d9a43c",
+  "reihenfolge": 70,
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": false
+    }
+  }
+}

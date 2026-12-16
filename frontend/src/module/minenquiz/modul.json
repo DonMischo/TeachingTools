@@ -1,0 +1,19 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "minenquiz",
+  "titel": "Minen-Quiz",
+  "icon": "💣",
+  "bereich": "aktivitaeten",
+  "pfad": "/simulationen/minenquiz",
+  "beschreibung": "Minesweeper mit Fragen: Jede Mine wird mit einer richtigen Antwort entschärft, wer auf eine tritt, fängt von vorn an. Die Fragenauswahl passt sich an, das Feld legt die Lehrkraft fest. Auch als schlichtes Textquiz.",
+  "farbe": "#dc2626",
+  "reihenfolge": 160,
+  "komponente": "@/components/minenquiz/Minenquiz",
+  "ansicht": "@/lib/minenquiz/sitzung#minenquizAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

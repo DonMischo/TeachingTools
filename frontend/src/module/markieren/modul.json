@@ -1,0 +1,27 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "markieren",
+  "titel": "Markieren & Bearbeiten",
+  "icon": "🖍️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/markieren",
+  "beschreibung": "Der nächste Schritt nach dem Maus-Führerschein: Doppel- und Dreifachklick, Umschalt + Klick, Pos1/Ende, Strg + Umschalt + Pfeile, Strg + C/X/V/Z und Löschen — erst Technik für Technik, dann als Challenge auf Zeit mit Bestenliste und Profi-Tipps. Dazu Quellen fürs Referat: Zitat und Literaturangabe aus Buch oder Webseite kopieren.",
+  "farbe": "#facc15",
+  "reihenfolge": 540,
+  "faecher": [
+    "Informatik"
+  ],
+  "komponente": "@/components/markieren/Markieren",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "techniken|challenge|quellen|beste|spick"
+    },
+    "objekt": "computer"
+  }
+}

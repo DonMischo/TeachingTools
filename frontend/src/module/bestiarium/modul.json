@@ -1,0 +1,25 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "bestiarium",
+  "titel": "Das zerstreute Bestiarium",
+  "icon": "📖",
+  "bereich": "aktivitaeten",
+  "pfad": "/aktivitaeten/bestiarium",
+  "beschreibung": "Fabelwesen aus aller Welt auf einer Pixelkarte treffen: helfen, Rätsel lösen, zuhören. Jede Begegnung bringt eine animierte Karte, Studieren holt die geprüfte Wiki-Seite (mit Quellen) zurück. Deutsch und Englisch.",
+  "farbe": "#7c3aed",
+  "reihenfolge": 100,
+  "faecher": [
+    "Deutsch",
+    "Geschichte",
+    "Ethik",
+    "Englisch"
+  ],
+  "komponente": "@/components/bestiarium/Bestiarium",
+  "ansicht": "@/lib/bestiarium/sitzung#bestiariumAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

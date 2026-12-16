@@ -1,0 +1,27 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "diagramme",
+  "titel": "Diagramm-Werkstatt",
+  "icon": "🔀",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/diagramme",
+  "beschreibung": "Ablaufdiagramme und Mindmaps: Knoten zusammenklicken, verbinden und einfärben — oder in D2 selbst schreiben. Farbthemen, Handzeichnungs-Stil, Export als PNG, SVG und .d2.",
+  "farbe": "#7c3aed",
+  "reihenfolge": 260,
+  "faecher": [
+    "Informatik"
+  ],
+  "komponente": "@/components/diagramme/DiagrammWerkstatt",
+  "ansicht": "@/lib/diagramme/sitzung#diagrammeAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {},
+    "objekt": "tafel",
+    "vorlagenName": "Diagramm-Werkstatt (D2)"
+  }
+}

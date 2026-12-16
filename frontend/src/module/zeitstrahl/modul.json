@@ -1,0 +1,25 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "zeitstrahl",
+  "titel": "Zeitstrahl",
+  "icon": "📏",
+  "bereich": "aktivitaeten",
+  "pfad": "/aktivitaeten/zeitstrahl",
+  "beschreibung": "Zeitleisten mit parallelen Spuren und Zahlenstrahlen — anzeigen, einsortieren, Fehler finden.",
+  "farbe": "#f472b6",
+  "reihenfolge": 80,
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    },
+    "create": {
+      "teacher": true,
+      "student": true
+    },
+    "upload": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

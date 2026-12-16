@@ -1,0 +1,30 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "stadt",
+  "titel": "Stadtentwicklung",
+  "icon": "🏘️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/stadt",
+  "beschreibung": "Römerstadt, mittelalterliche Marktstadt, amerikanische Eisenbahnstadt: Epoche für Epoche auf einem Zufallsgelände wachsen lassen, selbst gründen und vom Regelwerk prüfen lassen — mit Quiz, Sandkasten, Erosion und 3D-Flug.",
+  "farbe": "#c2410c",
+  "reihenfolge": 200,
+  "faecher": [
+    "Geografie",
+    "Geschichte"
+  ],
+  "komponente": "@/components/stadt/Stadtentwicklung",
+  "ansicht": "@/lib/stadt/sitzung#stadtAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "wachstum|planen|sandkasten|erklaerung",
+      "stil?": "roemisch|europaeisch|amerikanisch|residenz|festung|sozialistisch|lateinamerika|orientalisch"
+    },
+    "objekt": "globus"
+  }
+}

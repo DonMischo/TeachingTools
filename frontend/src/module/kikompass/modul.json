@@ -1,0 +1,28 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "kikompass",
+  "titel": "KI-Kompass",
+  "icon": "🧭",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/kikompass",
+  "beschreibung": "Gemeinsam in KI hineinwachsen: Kompetenzraster mit Spinne für Lernende und Lehrkräfte, KI-Führerschein mit 14 Stationen (Stufe 0 bis I) samt AIS.chat-Aufträgen, Portfolio und Klassenübersicht.",
+  "farbe": "#1f6fb5",
+  "reihenfolge": 530,
+  "faecher": [
+    "Informatik",
+    "Sozialkunde"
+  ],
+  "komponente": "@/components/kikompass/KiKompass",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "start|raster|fuehrerschein|portfolio|projekte|workflows"
+    },
+    "objekt": "laptop"
+  }
+}

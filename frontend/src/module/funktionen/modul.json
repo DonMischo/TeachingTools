@@ -1,0 +1,35 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "funktionen",
+  "titel": "Funktionen und Koordinatensystem",
+  "icon": "📈",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/funktionen",
+  "beschreibung": "f(x) eingeben — von der Geraden bis Sinus, Wertetabelle und Graph hängen zusammen. Dazu der Koordinaten-Lauf: Punkte, Figuren, Spiegelbilder und Geraden im Jump'n'Run setzen.",
+  "farbe": "#22c55e",
+  "reihenfolge": 50,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/simulationen/FunktionenWerkzeug",
+  "ansicht": "@/lib/funktionen/sitzung#funktionenAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "term": "Funktionsterm, z.B. 'x^2 - 4'",
+      "von?": "linker Rand der Wertetabelle (Zahl)",
+      "bis?": "rechter Rand (Zahl)",
+      "schritt?": "Schrittweite (Zahl)",
+      "pi?": "true = Achse in Vielfachen von π"
+    },
+    "objekt": "tafel",
+    "name": "Funktionen",
+    "komponente": "@/components/simulationen/Funktionen",
+    "vorlagenName": "Funktionen (Graph + Wertetabelle)"
+  }
+}

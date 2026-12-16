@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "farbmodelle",
+  "titel": "Farbmodelle (jetzt Blatt in Digitale Bilder)",
+  "icon": "🎨",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/farbmodelle",
+  "faecher": [
+    "Informatik",
+    "Kunst",
+    "Physik"
+  ],
+  "komponente": "@/components/bilder/DigitaleBilder",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "modelle|hexdez|spiel"
+    },
+    "objekt": "grafiktablett",
+    "name": "Farbmodelle",
+    "komponente": "@/components/bilder/FarbenStation",
+    "vorlagenName": "Farbmodelle (Blatt Farben in Digitale Bilder)"
+  }
+}

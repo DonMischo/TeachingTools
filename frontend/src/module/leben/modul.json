@@ -1,0 +1,22 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "leben",
+  "titel": "Rock your Life",
+  "icon": "🎸",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/leben",
+  "beschreibung": "Fünf Jahre nach der 10. Klasse in Erfurt: bewerben, Ausbildung, eigene Wohnung, Lohnabrechnung, Steuern, Einkauf, Verträge, Anträge — und was am Monatsende übrig bleibt.",
+  "farbe": "#e11d48",
+  "reihenfolge": 90,
+  "faecher": [
+    "Wirtschaft und Recht",
+    "Sozialkunde"
+  ],
+  "komponente": "@/components/leben/RockYourLife",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

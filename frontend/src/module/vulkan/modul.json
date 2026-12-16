@@ -1,0 +1,31 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "vulkan",
+  "titel": "Vulkane",
+  "icon": "🌋",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/vulkan",
+  "beschreibung": "Schildvulkan, Schichtvulkan oder Hotspot wie Hawaii? Kieselsäure und Gas des Magmas einstellen und den Berg Ausbruch für Ausbruch wachsen sehen: Aschesäule, fließende Lava, Glutlawinen, Caldera, Inselkette — mit Querschnitt durch alle Schichten, 3D-Flug und Fotos echter Vulkane.",
+  "farbe": "#b91c1c",
+  "reihenfolge": 220,
+  "faecher": [
+    "Geografie",
+    "Chemie",
+    "Physik"
+  ],
+  "komponente": "@/components/vulkan/Vulkan",
+  "ansicht": "@/lib/vulkan/sitzung#vulkanAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "typ?": "schild|schicht|hotspot",
+      "untergrund?": "land|meer"
+    },
+    "objekt": "globus"
+  }
+}

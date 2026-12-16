@@ -1,0 +1,23 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "pixel",
+  "titel": "Pixel-Studio",
+  "icon": "👾",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/pixel",
+  "beschreibung": "Sprites, Figuren und Kacheln Pixel für Pixel: Stift, Füllen, Formen, Spiegeln und Dither, Ebenen, eigene Paletten, Animation mit Zwiebelhaut und Tags, Kachel-Nahtprüfung — Export als PNG, GIF und Sprite-Sheet. Projekte liegen am Konto, Lehrkräfte teilen Vorlagen.",
+  "farbe": "#db2777",
+  "reihenfolge": 190,
+  "faecher": [
+    "Informatik",
+    "Kunst"
+  ],
+  "komponente": "@/components/pixel/PixelStudio",
+  "ansicht": "@/lib/pixel/sitzung#pixelAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

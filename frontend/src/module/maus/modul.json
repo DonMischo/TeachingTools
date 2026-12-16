@@ -1,0 +1,27 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "maus",
+  "titel": "Maus-Führerschein",
+  "icon": "🐭",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/maus",
+  "beschreibung": "Grundkurs am Computer: Klicken, Doppelklick, Rechtsklick, Ziehen, Markieren, Kopieren und Speichern — in sieben Stufen mit Vorführung und Bestenliste.",
+  "farbe": "#fb7185",
+  "reihenfolge": 520,
+  "faecher": [
+    "Informatik"
+  ],
+  "komponente": "@/components/maus/MausFuehrerschein",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "klick|doppelklick|rechtsklick|ziehen|markieren|kopieren|scrollen|tastatur|explorer|fenster|screenshot|suche|apps|aussehen|bedienhilfe|taskleiste|profil"
+    },
+    "objekt": "computer"
+  }
+}

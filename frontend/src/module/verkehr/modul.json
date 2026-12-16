@@ -1,0 +1,22 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "verkehr",
+  "titel": "GTA – Ganztagsaufmerksamkeit im Verkehr – zu Fuß",
+  "icon": "🚦",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/verkehr",
+  "beschreibung": "Zu Fuß durchs echte Viertel um die Schule — Ampel, Zebrastreifen, Radweg, Bus und Bahn. Draufsicht wie in einem Spiel, mit Pfeiltasten oder WASD.",
+  "farbe": "#f59e0b",
+  "reihenfolge": 320,
+  "faecher": [
+    "Verkehrserziehung"
+  ],
+  "komponente": "@/components/verkehr/Verkehr",
+  "ansicht": "@/lib/verkehr/sitzung#verkehrAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

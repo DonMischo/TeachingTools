@@ -1,0 +1,27 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "stromkreis",
+  "titel": "Stromkreise",
+  "icon": "💡",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/stromkreis",
+  "beschreibung": "Schaltungen bauen und zusehen, wie der Strom fließt: Batterie, Lämpchen, Schalter, LED, Motor, Messgeräte, Kondensator, Spule und Trafo — als Schaltplan oder wie im Experimentierkasten, mit Oszilloskop und 16 Beispielen.",
+  "farbe": "#ca8a04",
+  "reihenfolge": 230,
+  "faecher": [
+    "Physik"
+  ],
+  "komponente": "@/components/stromkreis/Stromkreis",
+  "ansicht": "@/lib/stromkreis/sitzung#stromkreisAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {},
+    "hinweis": "Öffnet frei mit Batterie, Schalter und Lämpchen.",
+    "objekt": "laborbank"
+  }
+}

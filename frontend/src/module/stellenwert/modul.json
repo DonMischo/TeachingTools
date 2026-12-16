@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "stellenwert",
+  "titel": "Stellenwerttafeln",
+  "icon": "🔢",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/stellenwert",
+  "beschreibung": "Zehner-, Zweier- und Sechzehnersystem in einer farbigen Stellenwerttafel: Plättchen legen, bündeln und entbündeln, große Zahlen bis Milliarden und Kommazahlen bis Tausendstel, dieselbe Zahl in allen drei Systemen. Umrechnen Schritt für Schritt (Stellenwerte abziehen, Division mit Rest), Vierer-Päckchen zwischen Binär und Hex, Übungen in drei Stufen und drei Spiele: Bit-Fall, Zählwerk-Rennen und Geheimbotschaft (ASCII).",
+  "farbe": "#a855f7",
+  "reihenfolge": 430,
+  "faecher": [
+    "Mathematik",
+    "Informatik"
+  ],
+  "komponente": "@/components/stellenwert/Stellenwert",
+  "ansicht": "@/lib/stellenwert/sitzung#stellenwertAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "tafel|verstehen|ueben|spiele"
+    },
+    "objekt": "abakus"
+  }
+}

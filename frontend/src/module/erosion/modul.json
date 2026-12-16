@@ -1,0 +1,32 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "erosion",
+  "titel": "Erosion",
+  "icon": "🌧️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/erosion",
+  "beschreibung": "Regen formt Gelände: Wasser sammelt sich, gräbt Täler, lagert Schlamm ab, Hänge rutschen. Regen, Lösekraft und Verdunstung drehen, Abtrag und Ablagerung farbig sehen, im 3D-Flug drüberfliegen.",
+  "farbe": "#0284c7",
+  "reihenfolge": 210,
+  "faecher": [
+    "Geografie",
+    "Physik"
+  ],
+  "komponente": "@/components/erosion/Erosion",
+  "ansicht": "@/lib/erosion/sitzung#erosionAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "modus?": "fluss|kueste|gestein",
+      "ansicht?": "gelaende|wasser|aenderung|vorher",
+      "kueste?": "steil|flach|deich",
+      "gestein?": "granit|sandstein|kalk|gips|schiefer|basalt|loess|ton|sand"
+    },
+    "objekt": "globus"
+  }
+}

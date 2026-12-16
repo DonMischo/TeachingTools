@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "erdaufbau",
+  "titel": "Aufbau der Erde",
+  "icon": "🌍",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/erdaufbau",
+  "beschreibung": "Die Erde im Keilschnitt: Schalen abziehen, Temperatur, Druck, Dichte und Zähigkeit bis zum Kern, Erdbebenwellen mit Schattenzonen und ein echter Löser für die Mantelkonvektion.",
+  "farbe": "#ea580c",
+  "reihenfolge": 120,
+  "faecher": [
+    "Geografie",
+    "Physik"
+  ],
+  "komponente": "@/components/erde/ErdAufbau",
+  "ansicht": "@/lib/erdaufbau/sitzung#erdaufbauAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "keil|profil|wellen|konvektion|wissen"
+    },
+    "objekt": "globus"
+  }
+}

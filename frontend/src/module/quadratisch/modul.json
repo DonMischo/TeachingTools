@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "quadratisch",
+  "titel": "Quadratische Funktionen",
+  "icon": "⛲",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/quadratisch",
+  "beschreibung": "Eine ganze Unterrichtseinheit Schritt für Schritt: Normalparabel, verschieben mit e und d, Faktor a, Scheitelpunktform y = a(x + d)² + e wie im Tafelwerk, Klammern quadrieren mit vier Bögen und binomische Formeln am Flächenbild, Umformen, p-q-Formel und Schnittpunkte. Übungen nach Thema und Stufe, Prüfungsaufgaben mit Word-Export und die Spiele Korbwurf (mit Ballphysik und springenden Verteidigern) und Feuerwehr (Löschstrahl mit Druck und Hitze-Abstand).",
+  "farbe": "#0891b2",
+  "reihenfolge": 420,
+  "faecher": [
+    "Mathematik",
+    "Physik",
+    "Wirtschaft und Recht"
+  ],
+  "komponente": "@/components/quadratisch/Quadratisch",
+  "ansicht": "@/lib/quadratisch/sitzung#quadratischAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "normal|verschieben|strecken|scheitel|binome|umformen|nullstellen|schnitt|ueben|pruefung|spiel|feuerwehr"
+    }
+  }
+}

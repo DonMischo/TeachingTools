@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Modul-Manifest (modul.json)",
+  "description": "Ein Werkzeug mit Beitritts-Sitzung: alles, was die Register wissen müssen. Gelesen von api/module.py und frontend/src/module/daten.gen.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "titel", "icon", "bereich", "pfad", "rechte"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "slug": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Gleich dem Ordnernamen; Kennung in Sitzung, Verfügbarkeit und Hilfe." },
+    "titel": { "type": "string" },
+    "icon": { "type": "string" },
+    "bereich": { "type": "string", "enum": ["aktivitaeten", "simulationen", "tools"] },
+    "pfad": { "type": "string", "pattern": "^/[a-z0-9/-]+$", "description": "Adresse der Seite; weicht bei einzelnen vom Slug ab (bildformate → /simulationen/bilder)." },
+    "beschreibung": { "type": "string", "description": "Text der Karte. Ohne beschreibung und farbe gibt es keine Karte." },
+    "farbe": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "reihenfolge": { "type": "number", "description": "Platz in der Übersicht; ohne Angabe hinten, nach Titel." },
+    "faecher": { "type": "array", "items": { "type": "string" } },
+    "komponente": { "type": "string", "pattern": "^@/", "description": "Import-Pfad der Hauptkomponente (Standardexport)." },
+    "ansicht": { "type": "string", "pattern": "^@/[^#]+#[A-Za-z0-9_]+$", "description": "Funktion ohne Argumente, die die SitzungAnsicht liefert: \"@/lib/<slug>/sitzung#name\"." },
+    "rechte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["use"],
+      "properties": {
+        "use": { "$ref": "#/$defs/recht" },
+        "host": { "$ref": "#/$defs/recht" },
+        "create": { "$ref": "#/$defs/recht" },
+        "upload": { "$ref": "#/$defs/recht" }
+      }
+    },
+    "station": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["config"],
+      "description": "Werkzeug an einer TaskCrawler-Station. Ohne diesen Block gibt es keine.",
+      "properties": {
+        "config": { "type": "object", "description": "Erlaubte Vorgaben: Schlüssel mit »?« sind optional, »a|b« heißt genau einer." },
+        "hinweis": { "type": "string" },
+        "objekt": { "type": "string", "description": "Objekt im Gebäude, siehe lib/gebaeude/objekte.ts." },
+        "name": { "type": "string", "description": "Name auf dem Stations-Knopf, falls er vom Titel abweicht." },
+        "vorlagenName": { "type": "string", "description": "Name in der KI-Vorlage, falls er vom Titel abweicht." },
+        "komponente": { "type": "string", "pattern": "^@/", "description": "Eigene Komponente für die Station, falls nicht die Hauptkomponente." }
+      }
+    },
+    "standalone": { "type": "boolean", "description": "Läuft ohne Server und gehört in die Offline-Datei." },
+    "speicher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxKB"],
+      "description": "Spielstand je Konto auf dem Server (/api/speicher/<slug>). Ohne diesen Block wird nichts gespeichert.",
+      "properties": { "maxKB": { "type": "integer", "minimum": 1, "maximum": 1024 } }
+    },
+    "hilfe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intro", "sections"],
+      "description": "Kurzhilfe hinter dem (?) und bei Lexi.",
+      "properties": {
+        "title": { "type": "string" },
+        "intro": { "type": "string" },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "text"],
+            "properties": { "label": { "type": "string" }, "text": { "type": "string" } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "recht": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["teacher", "student"],
+      "properties": { "teacher": { "type": "boolean" }, "student": { "type": "boolean" } }
+    }
+  }
+}

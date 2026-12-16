@@ -1,0 +1,23 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "aehnlichkeit",
+  "titel": "Ähnlichkeit und Maßstab",
+  "icon": "🔍",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/aehnlichkeit",
+  "beschreibung": "Zentrische Streckung zum Ziehen: Zentrum und Faktor k verändern, Strahlen zeigen die Bildecken, Längen mal |k|, Fläche mal k², Winkel bleiben. Ähnlichkeitssätze und ein Dreieck zum Selberbauen, Maßstab umrechnen (Karte, Bauplan, Modellbahn, Mikroskop) mit eigenem Beispielbild je Maßstab zum Nachmessen (Bauplan, Modellbahn, Lageplan, Atlas, Mikroskop …). Übungen mit Rechenweg und das Spiel Zoom-Treffer.",
+  "farbe": "#7c3aed",
+  "reihenfolge": 470,
+  "faecher": [
+    "Mathematik",
+    "Geografie"
+  ],
+  "komponente": "@/components/aehnlichkeit/Aehnlichkeit",
+  "ansicht": "@/lib/aehnlichkeit/sitzung#aehnlichkeitAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  }
+}

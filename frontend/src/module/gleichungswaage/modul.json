@@ -1,0 +1,35 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "gleichungswaage",
+  "titel": "Gleichungswaage",
+  "icon": "⚖️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/gleichungswaage",
+  "beschreibung": "Äquivalenzumformung zum Zusehen — mit x und Klammern, zum Umstellen physikalischer Formeln oder zum Ausgleichen von Reaktionsgleichungen, Atom für Atom.",
+  "farbe": "#14b8a6",
+  "reihenfolge": 10,
+  "faecher": [
+    "Mathematik",
+    "Physik",
+    "Chemie"
+  ],
+  "komponente": "@/components/waage/Gleichungswaage",
+  "ansicht": "@/lib/gleichungswaage/sitzung#gleichungswaageAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "gleichung": "Zahlen: eine Gleichung, z.B. '3x + 4 = 19'",
+      "formel": "Variablen: eine Formel, z.B. 'E = m·g·h' (dazu 'nach' und 'werte')",
+      "nach": "Variablen: nach welcher Größe umgestellt wird, z.B. 'h'",
+      "werte": "Variablen: bekannte Werte, z.B. {\"E\": 60, \"m\": 2, \"g\": 10} — der gesuchte bleibt verdeckt, bis die Größe allein steht",
+      "reaktion": "Chemie: eine Reaktion zum Ausgleichen, z.B. 'H2 + O2 -> H2O'"
+    },
+    "hinweis": "Genau eines von gleichung, formel oder reaktion angeben.",
+    "objekt": "waage"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "abacus",
+  "titel": "Abakus",
+  "icon": "🧮",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/abacus",
+  "beschreibung": "Rechenrahmen zum Schieben — dieselben Kugeln im Modus »Alle gleich« (bis 100) oder nach Stellenwert. Zeigt den Wert in Ziffern.",
+  "farbe": "#ef4444",
+  "reihenfolge": 330,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/simulationen/Abakus",
+  "ansicht": "@/lib/abacus/sitzung#abakusAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "single|place"
+    },
+    "objekt": "abakus"
+  }
+}

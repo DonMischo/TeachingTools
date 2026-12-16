@@ -1,0 +1,33 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "playalong",
+  "titel": "Play-Along",
+  "icon": "🥁",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/playalong",
+  "beschreibung": "Klassenmusizieren im gemeinsamen Takt: der Beamer zeigt alle Stimmen als Neon-Spuren und macht den Ton, jedes Handy zeigt die eigene Stimme groß. Bodypercussion, Boomwhacker, Becher, Rhythmusinstrumente, Akkorde — mit Editor für eigene Arrangements.",
+  "farbe": "#a855f7",
+  "reihenfolge": 80,
+  "faecher": [
+    "Musik"
+  ],
+  "komponente": "@/components/playalong/PlayAlong",
+  "ansicht": "@/lib/playalong/sitzung#playalongAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    },
+    "host": {
+      "teacher": true,
+      "student": false
+    }
+  },
+  "station": {
+    "config": {
+      "stueck?": "stomp-clap|bruder-jakob|ode|rondo|becher|pachelbel|walzer"
+    },
+    "hinweis": "Öffnet das Üben mit genau diesem eingebauten Stück (Ton aus dem eigenen Gerät); ohne Stück frei wählbar.",
+    "objekt": "kopfhoerer"
+  }
+}

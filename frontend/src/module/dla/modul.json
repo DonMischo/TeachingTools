@@ -1,0 +1,32 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "dla",
+  "titel": "Fraktales Wachstum",
+  "icon": "🪸",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/dla",
+  "beschreibung": "Wandern, dann haften: Aus zufällig umherirrenden Teilchen wachsen Äste wie bei Korallen, Eisblumen und Blitzen — in 2D und 3D mit bis zu 500 000 Teilchen, Haftwahrscheinlichkeit zum Drehen und fraktaler Dimension live gemessen.",
+  "farbe": "#14b8a6",
+  "reihenfolge": 170,
+  "faecher": [
+    "Physik",
+    "Chemie",
+    "Mathematik",
+    "Biologie",
+    "Informatik"
+  ],
+  "komponente": "@/components/dla/Wachstum",
+  "ansicht": "@/lib/dla/sitzung#dlaAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "flaeche|raum|erklaerung"
+    },
+    "objekt": "mikroskop"
+  }
+}

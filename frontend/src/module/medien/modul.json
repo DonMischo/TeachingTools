@@ -1,0 +1,32 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "medien",
+  "titel": "Geschichte der Medien",
+  "icon": "📜",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/medien",
+  "beschreibung": "Zeitreise in 81 Stationen von der Höhlenmalerei bis zum KI-Chatbot — immer mit der Frage, wie Information weiter, schneller und zu mehr Menschen kommt. Mit Mitmach-Demos (Morsetaste, Wählscheibe, Setzkasten, SMS-Tastatur …), Flop-Museum, Kuriosem und einer Fotogalerie, die sich Station für Station freischaltet.",
+  "farbe": "#ca8a04",
+  "reihenfolge": 560,
+  "faecher": [
+    "Geschichte",
+    "Informatik",
+    "Deutsch"
+  ],
+  "komponente": "@/components/medien/Medien",
+  "ansicht": "@/lib/medien/sitzung#medienAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "zeitreise|vergleich|flops|galerie|eilbote|sortieren",
+      "station?": "Station der Zeitreise, die sich öffnet (auch gesperrt), z. B. telegraf"
+    },
+    "hinweis": "Fortschritt der Zeitreise nur in diesem Browser. Nachrichten (Morse, Fax, Anruf, Pager, SMS) und Höhlenwand gehen an alle aus derselben TaskCrawler-Sitzung.",
+    "objekt": "druckerpresse"
+  }
+}

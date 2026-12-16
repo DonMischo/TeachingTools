@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "groessen",
+  "titel": "Größen & Einheiten",
+  "icon": "🪜",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/groessen",
+  "beschreibung": "Länge, Fläche, Volumen, Gewicht, Zeit, Euro und Dollar umrechnen — Einheitenleiter wie auf dem Merkblatt, ein Tipp auf eine Einheit zeigt alle Wege. Dazu Alltagsbeispiele (wie lang ist 1 km?) und warum aus · 10 bei Flächen · 100 und bei Körpern · 1 000 wird.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 340,
+  "faecher": [
+    "Mathematik",
+    "Physik"
+  ],
+  "komponente": "@/components/groessen/Groessen",
+  "ansicht": "@/lib/groessen/sitzung#groessenAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "umrechnen|dimensionen"
+    },
+    "objekt": "waage"
+  }
+}

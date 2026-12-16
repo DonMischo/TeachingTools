@@ -1,0 +1,29 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "wilson",
+  "titel": "Wilson-Zyklus",
+  "icon": "🌋",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/wilson",
+  "beschreibung": "Ein Superkontinent zerbricht, ein Ozean öffnet sich mit Magnetstreifen, wird verschluckt und endet als Gebirge — ein ganzer Zyklus im Zeitraffer, mit Quiz.",
+  "farbe": "#7c3aed",
+  "reihenfolge": 130,
+  "faecher": [
+    "Geografie"
+  ],
+  "komponente": "@/components/wilson/WilsonZyklus",
+  "ansicht": "@/lib/wilson/sitzung#wilsonAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "schnitt|quiz|wissen",
+      "phase?": "ruhe|graben|jung|ozean|subduktion|schliessen|kollision|abtragung"
+    },
+    "objekt": "globus"
+  }
+}
