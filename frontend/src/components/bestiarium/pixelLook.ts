@@ -18,7 +18,7 @@ export function setzePixelLook(l: PixelLook) {
 const abonnieren = (h: () => void) => { hoerer.add(h); return () => { hoerer.delete(h); }; };
 export const usePixelLook = () => useSyncExternalStore(abonnieren, () => aktuell, (): PixelLook => "neu");
 
-/** Nur diese Gebiete wurden neu gemalt; ihre alten Kacheln liegen unter karten/klassisch/ (Stand 47fdff02). */
-const NEU_GEMALT = /\/karten\/(desert|rainforest|sea|ice|sky)\.png$/;
+/** Nur diese Gebiete wurden neu gemalt; ihre alten Kacheln liegen unter karten/klassisch/ (Stand 47fdff02). Der Himmel nicht: Er hat seither eine ganz neue Karte (schwebende Wege), das alte Bild passte nicht mehr zu ihr. */
+const NEU_GEMALT = /\/karten\/(desert|rainforest|sea|ice)\.png$/;
 export const kartenBild = (bild: string, look: PixelLook) =>
   look === "klassisch" ? bild.replace(NEU_GEMALT, "/karten/klassisch/$1.png") : bild;

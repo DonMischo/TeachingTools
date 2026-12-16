@@ -12,7 +12,7 @@
 import { REGIONEN, t, type Sprache, type Text } from "./daten";
 import { DINGE } from "./gegenstaende";
 import type { Stand } from "./stand";
-import { DORFLEUTE, wegOffen } from "./welt";
+import { DORFLEUTE } from "./welt";
 
 export interface Zugang {
   region: string;
@@ -93,9 +93,9 @@ export function zugangFehlt(s: Stand, ziel: string): Zugang | null {
   return z && !hatDing(s, z.ding) ? z : null;
 }
 
-/** Himmelstor (himmel.ts): dieselben Bedingungen wie ein Weg am Kartenrand. »zu«: der Hüter ist noch nicht besiegt. */
-export function torZustand(s: Stand, tor: { ort: string; ziel: string }): "offen" | "zu" | Zugang {
-  if (!wegOffen(s, tor.ort, tor.ziel)) return "zu";
+/** Himmelstor (himmel.ts): Hüter des Gebirges besiegt und das Passende fürs Ziel dabei. »zu«: der Hüter ist noch nicht besiegt. */
+export function torZustand(s: Stand, tor: { ziel: string }): "offen" | "zu" | Zugang {
+  if (!(s.hueter ?? []).includes("mountains")) return "zu";
   return zugangFehlt(s, tor.ziel) ?? "offen";
 }
 

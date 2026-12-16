@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BIOTOP, erweitere } from "@/lib/bestiarium/umland";
 import { ORTE } from "@/lib/bestiarium/welt";
 
-const GEHT = new Set([".", ",", "b", "f", ":", "*", "s", "x", "y", "u"]);
+const GEHT = new Set([".", ",", "b", "f", ":", "*", "s", "x", "y", "u", "/"]);
 const REGIONEN = ["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "mountains", "caves"];
 
 describe("Umland ist überall begehbar", () => {

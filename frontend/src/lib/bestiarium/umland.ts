@@ -7,7 +7,7 @@
  *
  * Gerechnet wird nur mit ganzen Zahlen und +, −, ·: So kommt auf jedem Gerät dieselbe Karte heraus.
  */
-import type { Ausgang, Punkt, RegionKarte } from "./welt";
+import { erreichbar, OHNE_WEG, type Ausgang, type Punkt, type RegionKarte } from "./welt";
 
 /** So viele Felder Umland liegen auf jeder Seite um den Kern */
 export const RAND = 18;
@@ -120,7 +120,7 @@ function zufall(s: number): () => number {
 
 /** Abstand ohne Math.hypot (dessen letzte Stelle je Browser abweichen darf) */
 const weite = (a: number, b: number) => Math.sqrt(a * a + b * b);
-const GEHT = new Set([".", ",", "b", "f", ":", "*", "s", "x", "y", "u"]);
+const GEHT = new Set([".", ",", "b", "f", ":", "*", "s", "x", "y", "u", "/"]);
 
 /**
  * Baut die Landschaft um eine Regionskarte. `kern` bleibt unverändert in der Mitte; alle Punkte der neuen Karte
@@ -390,6 +390,39 @@ export function erweitere(kern: RegionKarte, region: string, saat: string): Umla
   }
 
   const schiebe = (p: Punkt): Punkt => [p[0] + dx, p[1] + dy];
+  // Geschlossene Wege (OHNE_WEG): Hinter dem Rundweg wäre der Pfad eine Sackgasse, dieses Stück wächst zu. Erst hier am Ende,
+  // damit Wege, Verstecke und Truhen oben wie zuvor gewürfelt werden; spätere Plätze würfeln auf platzRaster (welt.ts platzKarte).
+  const zu = Object.keys(pfade).filter(ziel => OHNE_WEG.has(region) || OHNE_WEG.has(ziel));
+  const platzRaster = zu.length ? R.map(z => z.join("")) : undefined;
+  /** Wie viele Felder man vom Start aus zu Fuß erreicht */
+  const zuFuss = () => erreichbar({ breite: B, hoehe: H, raster: R.map(z => z.join("")), start: schiebe(kern.start) } as RegionKarte)
+    .reduce((n, da) => n + da, 0);
+  for (const pfad of zu.map(ziel => pfade[ziel])) {
+    const eigen = new Set(pfad.map(p => p.join()));
+    let vorher = zuFuss();
+    for (let i = pfad.length - 1; i >= 0; i--) {
+      const [x, y] = pfad[i];
+      const nebenan: Punkt[] = [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]];
+      if (nebenan.some(([a, b]) => R[b]?.[a] === "," && !eigen.has(`${a},${b}`))) break;   // hier kreuzt der Rundweg
+      // quer zum Weg: steht dort beidseits Wand, wächst sie zusammen, sonst wird es offener Boden
+      const [vx] = pfad[i - 1] ?? pfad[i + 1];
+      const [qx, qy] = vx === x ? [1, 0] : [0, 1];
+      const alt = R[y][x], wand = R[y - qy]?.[x - qx] === "T" && R[y + qy]?.[x + qx] === "T";
+      setze(x, y, wand ? "T" : P.grund);
+      // Hängt an diesem Stück noch etwas anderes (Lücke im Rundweg, Trampelpfad zu einem Versteck), führt der Weg dorthin: er bleibt
+      const jetzt = zuFuss();
+      if (jetzt < vorher - (wand ? 1 : 0)) { setze(x, y, alt); break; }
+      vorher = jetzt;
+    }
+  }
+  // Himmel: Im Osten liegt der Kern über der sternklaren Leere (karte_malen.py LEERE_AB), dort ist der Ring ums Himmelreich gepflastert
+  // statt Wolke. Nur Optik: »s« ist wie ».« Stellplatz und begehbar, Wesen, Truhen und Wege bleiben, wo sie sind.
+  if (region === "sky") {
+    for (let y = 0; y < H; y++) {
+      const ab = dx + 31 + ((y * 7) % 5) - 2;   // die Grenze springt je Zeile um bis zu zwei Felder
+      for (let x = Math.max(0, ab); x < B; x++) if (R[y][x] === ".") setze(x, y, "s");
+    }
+  }
   const karte: RegionKarte = {
     ...kern,
     breite: B, hoehe: H,
@@ -400,7 +433,11 @@ export function erweitere(kern: RegionKarte, region: string, saat: string): Umla
     stein: kern.stein && schiebe(kern.stein),
     tueren: kern.tueren?.map(t => ({ ...t, p: schiebe(t.p) })),
     ausgaenge,
+    platzRaster,
     kern: [dx, dy, kern.breite, kern.hoehe],
+    // Höhenstufen: Das Umland liegt auf Stufe 0 (der Rand des Kerns auch, topografie.py)
+    stufen: kern.stufen && Array.from({ length: H }, (_, y) => y >= dy && y < dy + kern.hoehe ? "0".repeat(dx) + kern.stufen![y - dy] + "0".repeat(B - dx - kern.breite) : "0".repeat(B)),
+    raster_eben: undefined,
   };
   return { karte, dx, dy, verstecke, truhen, pfade };
 }

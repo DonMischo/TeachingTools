@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { DINGE, KOEDER_REZEPTE, rezeptFuer, schmieden, verkaufen } from "@/lib/bestiarium/gegenstaende";
+import { HIMMELSTORE } from "@/lib/bestiarium/himmel";
 import { leererStand, type Stand } from "@/lib/bestiarium/stand";
 import { SPIELBARE_REGIONEN } from "@/lib/bestiarium/daten";
 import { DORFLEUTE, KARTEN_DER_REGIONEN, NACHBARN, STADT, wegOffen } from "@/lib/bestiarium/welt";
 import { gebietStufe } from "@/lib/bestiarium/stufen";
-import { KUNDE, ZUGAENGE, kundeErhalten, kundeVon, zugangFehlt, zugangFuer } from "@/lib/bestiarium/zugang";
+import { KUNDE, ZUGAENGE, kundeErhalten, kundeVon, torZustand, zugangFehlt, zugangFuer } from "@/lib/bestiarium/zugang";
 
 const mit = (extra: Partial<Stand>): Stand => ({ ...leererStand(), ...extra });
 
@@ -36,7 +37,7 @@ describe("Zugang zu den höheren Gebieten", () => {
     expect(zugangFehlt(s, "moor")).not.toBeNull();
   });
 
-  it("jedes Gebiet ist über die Wege am Kartenrand erreichbar, nur die Unterwelt nicht", () => {
+  it("jedes Gebiet ist über die Wege am Kartenrand und das Himmelstor erreichbar, nur die Unterwelt nicht", () => {
     // vom Dorf aus: in jedem erreichten Gebiet den Hüter besiegen und durch jeden offenen Ausgang weiter
     const da = new Set<string>(["village"]);
     for (let neu = true; neu;) {
@@ -44,6 +45,7 @@ describe("Zugang zu den höheren Gebieten", () => {
       const s = mit({ hueter: [...da] });
       for (const hier of da) for (const a of KARTEN_DER_REGIONEN[hier].ausgaenge ?? [])
         if (a.ziel !== STADT && !da.has(a.ziel) && wegOffen(s, hier, a.ziel)) { da.add(a.ziel); neu = true; }
+      for (const tor of HIMMELSTORE) if (da.has(tor.ort) && !da.has(tor.ziel) && torZustand(s, tor) !== "zu") { da.add(tor.ziel); neu = true; }
     }
     expect(SPIELBARE_REGIONEN.filter(r => !da.has(r))).toEqual(["underworld"]);
   });

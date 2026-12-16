@@ -12,19 +12,23 @@ export const UNTERWELT = "underworld";
 /** Die Region, aus der die Wesen kommen und in der der Ritualkreis liegt */
 export const UNTERWELT_VON = "graveyard";
 
-/** Wesen der Unterwelt und ihr Gebiet dort */
+/**
+ * Wesen der Unterwelt und ihr Gebiet dort. Die Gebiete sind drei Unterwelten, die ineinander übergehen (unterwelt_raster.py):
+ * »styx« im Westen die griechische (Hades), »gericht« in der Mitte die nordische (Hel), »abgrund« im Osten die christliche Hölle.
+ * Die Schlüssel sind älter als diese Aufteilung und bleiben, weil Spielstände und Karten sie nennen.
+ */
 export const UNTERWELT_WESEN: Record<string, "styx" | "gericht" | "abgrund"> = {
-  garm: "styx", "meng-po": "styx", "heibai-wuchang": "styx", "jeoseung-saja": "styx", cerberos: "styx",
-  erlik: "gericht", death: "gericht", "baron-samedi": "gericht", lilith: "gericht",
-  nidhoggr: "abgrund", "apep-apophis": "abgrund", abaddon: "abgrund", belial: "abgrund", demon: "abgrund", devil: "abgrund", iblis: "abgrund",
+  cerberos: "styx", death: "styx", "meng-po": "styx", "heibai-wuchang": "styx", "jeoseung-saja": "styx",
+  garm: "gericht", nidhoggr: "gericht", erlik: "gericht", "baron-samedi": "gericht",
+  "apep-apophis": "abgrund", abaddon: "abgrund", belial: "abgrund", demon: "abgrund", devil: "abgrund", iblis: "abgrund", lilith: "abgrund",
 };
 
 export const UNTERWELT_REGION: Region = {
   name: { de: "Unterwelt", en: "Underworld" },
   gebiete: {
-    styx: { de: "Ufer des Totenflusses", en: "Banks of the river of the dead" },
-    gericht: { de: "Hallen des Gerichts", en: "Halls of judgement" },
-    abgrund: { de: "Abgrund", en: "The abyss" },
+    styx: { de: "Ufer des Styx", en: "Banks of the Styx" },
+    gericht: { de: "Hels Nebelhallen", en: "Hel's halls of mist" },
+    abgrund: { de: "Höllenschlund", en: "The maw of hell" },
   },
 };
 /** Der Friedhof ohne seine Unterwelt: Im Osten liegt jetzt nur noch die Höhle mit dem Ritualkreis */

@@ -398,8 +398,8 @@ export function allein(e: FreiEbene, x: number, y: number): boolean {
   return true;
 }
 
-/** Der Boden als gemaltes Bild: `male` setzt die Pinselstriche; mit `hoehe` (Welt x, z → y) wird er zum Gelände */
-export function boden(e: FreiEbene, male: (ctx: CanvasRenderingContext2D, px: number) => void, grund: number, hoehe?: (x: number, z: number) => number): THREE.Mesh {
+/** Der Boden als gemaltes Bild: `male` setzt die Pinselstriche; mit `hoehe` (Welt x, z → y) wird er zum Gelände, `teilung` Ecken je Feld */
+export function boden(e: FreiEbene, male: (ctx: CanvasRenderingContext2D, px: number) => void, grund: number, hoehe?: (x: number, z: number) => number, teilung = 2): THREE.Mesh {
   const px = Math.max(8, Math.min(20, Math.floor(2048 / e.b)));
   const c = typeof document !== "undefined" ? document.createElement("canvas") : null;
   const ctx = c?.getContext("2d");
@@ -414,7 +414,7 @@ export function boden(e: FreiEbene, male: (ctx: CanvasRenderingContext2D, px: nu
     tex.anisotropy = 4;
     mat.map = tex;
   }
-  const g = hoehe ? new THREE.PlaneGeometry(e.b * ZELLE, e.h * ZELLE, e.b * 2, e.h * 2) : new THREE.PlaneGeometry(e.b * ZELLE, e.h * ZELLE);
+  const g = hoehe ? new THREE.PlaneGeometry(e.b * ZELLE, e.h * ZELLE, e.b * teilung, e.h * teilung) : new THREE.PlaneGeometry(e.b * ZELLE, e.h * ZELLE);
   g.rotateX(-Math.PI / 2);
   if (hoehe) {
     const p = g.attributes.position as THREE.BufferAttribute, mx = (e.b * ZELLE) / 2, mz = (e.h * ZELLE) / 2;

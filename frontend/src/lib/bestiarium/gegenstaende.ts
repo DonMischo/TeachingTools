@@ -9,7 +9,7 @@ import { gebietStufe, stufeVon } from "./stufen";
 import type { OrtArt } from "./duell";
 import type { WahlBonus } from "./ortwahl";
 import type { Stand } from "./stand";
-import { DORFLEUTE, erreichbar, streue, zufallAus, type Punkt, type RegionKarte } from "./welt";
+import { DORFLEUTE, erreichbar, streue, zufallAus, type Punkt, type RegionKarte, platzKarte } from "./welt";
 
 export type Seltenheit = "gewoehnlich" | "ungewoehnlich" | "magisch" | "episch" | "legendaer";
 export const SELTENHEITEN: Seltenheit[] = ["gewoehnlich", "ungewoehnlich", "magisch", "episch", "legendaer"];
@@ -463,7 +463,8 @@ const HOLZ_OBJEKTE = ["stumpf", "stamm"];
  * findet nach HOLZ_MS wieder welches (anders als Fundstücke, die nur einmal daliegen). Karten ohne Bäume haben keine. Gebraucht wird
  * es fürs Feuer-Ritual an den Verstecken und für Fackel und Schirm.
  */
-export function holzStellen(ort: string, k: RegionKarte, belegt: Punkt[], leute: Punkt[] = (DORFLEUTE[ort] ?? []).map(n => n.p)): { schluessel: string; gegenstand: string; p: Punkt }[] {
+export function holzStellen(ort: string, karte: RegionKarte, belegt: Punkt[], leute: Punkt[] = (DORFLEUTE[ort] ?? []).map(n => n.p)): { schluessel: string; gegenstand: string; p: Punkt }[] {
+  const k = platzKarte(karte);
   if (k.innen) return [];
   const da = erreichbar(k);
   const frei: Punkt[] = [];
@@ -501,7 +502,8 @@ export function holzHolen<S extends Pick<Stand, "holz" | "tasche">>(s: S, schlue
  * Fundstücke einer Karte: wenige feste Stellen, an denen etwas liegt (einmal aufhebbar). Welche Seltenheit, würfelt
  * die Karte fest aus — seltene Stücke glänzen, gewöhnliche liegen still.
  */
-export function fundstuecke(ort: string, k: RegionKarte, belegt: Punkt[], leute: Punkt[] = (DORFLEUTE[ort] ?? []).map(n => n.p)): { schluessel: string; gegenstand: string; p: Punkt }[] {
+export function fundstuecke(ort: string, karte: RegionKarte, belegt: Punkt[], leute: Punkt[] = (DORFLEUTE[ort] ?? []).map(n => n.p)): { schluessel: string; gegenstand: string; p: Punkt }[] {
+  const k = platzKarte(karte);
   const rnd = zufallAus(ort + ":funde");
   const frei: Punkt[] = [];
   const da = erreichbar(k);

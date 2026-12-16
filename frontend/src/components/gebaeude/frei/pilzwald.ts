@@ -62,6 +62,8 @@ export interface WaldArt {
   hell?: number;
   /** Wege über die ganze Feldbreite, hell und deutlich vom dunkleren Gras abgesetzt (sonst nur ein schmaler Trampelpfad) */
   pfade?: boolean;
+  /** Zusätzliche Höhe des Bodens in Feldern an der Stelle (x, z) in Feldern (Höhenstufen des Bestiariums); der Boden wird dafür feiner geteilt */
+  hebung?: (x: number, z: number) => number;
 }
 
 export function pilzwaldLandschaft(e: FreiEbene, seed: number, art: WaldArt = {}): Landschaft | null {
@@ -74,7 +76,9 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number, art: WaldArt = {}
   const Z = ZELLE, RAND = 8;
   const { t, B } = tiefen(e, RAND, 9);
   const wasser = e.wasser;
-  const { gelaende, wTiefe, istWasser } = bachGelaende(e, t, B, RAND, seed, mitWasser ? BETT : 0, mitWasser ? 0.55 : 0);
+  const bach = bachGelaende(e, t, B, RAND, seed, mitWasser ? BETT : 0, mitWasser ? 0.55 : 0), { wTiefe, istWasser } = bach;
+  const hebung = art.hebung;
+  const gelaende = hebung ? (wx: number, wz: number) => bach.gelaende(wx, wz) + hebung(wx / Z, wz / Z) * Z : bach.gelaende;
 
   // ── Boden: gemalt ──────────────────────────────────────────────────────
   const MOOS = [0x3f5a2a, 0x4a6530, 0x384f26, 0x50692f], LAUB = [0x5e4630, 0x6b5030, 0x4f3c28];
@@ -108,7 +112,7 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number, art: WaldArt = {}
         }
       }
     }
-  }, 0x4f6b2e, gelaende);
+  }, 0x4f6b2e, gelaende, hebung ? 5 : 2);
   if (hell < 1) (grund.material as THREE.MeshLambertMaterial).color.multiplyScalar(hell);
   g.add(grund);
 

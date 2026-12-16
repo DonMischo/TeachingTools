@@ -10,7 +10,7 @@
 import ATLAS from "@/lib/bestiarium/karten/atlas.json";
 import { KULTURDOERFER } from "@/lib/bestiarium/kulturdaten";
 import { BIOTOP, rausch, type BiotopArt } from "@/lib/bestiarium/umland";
-import type { RegionKarte } from "@/lib/bestiarium/welt";
+import { erreichbar, type RegionKarte } from "@/lib/bestiarium/welt";
 
 type Sprite = { x: number; y: number; w: number; h: number; fx: number; fy: number };
 const KACHELN = (ATLAS as unknown as { kacheln: Record<string, [number, number][]> }).kacheln ?? {};
@@ -53,7 +53,7 @@ const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = 
   rainforest: [{}, { dschungel: 6, linde: 3, dunkel: 2, weide: 1 }],
 };
 
-function saatZahl(text: string): number {
+export function saatZahl(text: string): number {
   let a = 2166136261;
   for (let i = 0; i < text.length; i++) a = Math.imul(a ^ text.charCodeAt(i), 16777619);
   return a >>> 0;
@@ -109,12 +109,69 @@ function brueckeUeberWasser(k: RegionKarte, x: number, y: number): "quer" | "lae
 }
 
 /** Bodenklasse je Pixel (16 je Feld) mit ausgefransten Rändern: Das Raster wird an leicht verschobenen Stellen gelesen. */
+/** Himmel: ab dieser Spalte des Kerns wird der Taghimmel zur sternklaren Leere (wie LEERE_AB, LEERE_BREIT in karte_malen.py) */
+const LEERE_AB = 25, LEERE_BREIT = 13;
+/**
+ * Himmel: die Luft rund um die schwebenden Wege (wie himmel_luft in karte_malen.py). Im Westen Taghimmel mit Wolkenschleiern, nach Osten
+ * die Leere mit Nebel und Sternen. `fx` ist die Spalte in Feldern des Kerns (links davon negativ).
+ */
+export function himmelLuft(x: number, y: number, fx: number, S: number): RGB {
+  let t = (fx + (rausch(x, y, 96, S + 801) - 0.5) * 3 - LEERE_AB) / LEERE_BREIT;
+  t = Math.max(0, Math.min(1, t)); t = t * t * (3 - 2 * t);
+  const sch = Math.max(0, Math.min(1, (rausch(x, y, 32, S + 802) - 0.45) * 2.6)), hell = 0.92 + rausch(x, y, 16, S + 803) * 0.12;
+  const tag: RGB = [(122 + (236 - 122) * sch) * hell, (170 + (242 - 170) * sch) * hell, (232 + (255 - 232) * sch) * hell];
+  const n1 = Math.max(0, rausch(x, y, 48, S + 804) - 0.5), n2 = Math.max(0, rausch(x, y, 32, S + 805) - 0.55);
+  let nr = 8 + n1 * 90 + n2 * 30, ng = 8 + n1 * 40 + n2 * 70, nb = 26 + n1 * 120 + n2 * 140;
+  const st = streu(x, y, S + 806);
+  if (st > 0.9965) { const w = streu(x, y, S + 807) * 0.7 + 0.3; nr += (230 - nr) * w; ng += (236 - ng) * w; nb += (255 - nb) * w; }
+  return [tag[0] * (1 - t) + nr * t, tag[1] * (1 - t) + ng * t, tag[2] * (1 - t) + nb * t];
+}
+
+/**
+ * Unterwelt: die Farbe des Höhlenbodens im Reich der Spalte `fx` (Feld im Kern, gewellt), wie unterwelt_toenen in karte_malen.py: im Westen
+ * aschgrau (griechisch), in der Mitte frostblau (Hel), im Osten rotes Basalt (Hölle), mit Säumen von drei Feldern.
+ */
+export function unterweltTon(r: number, g: number, b: number, fx: number, [helAb, glutAb]: [number, number]): RGB {
+  const stufe = (ab: number) => Math.max(0, Math.min(1, (fx - ab + 1.5) / 3));
+  const hel = stufe(helAb), glut = stufe(glutAb), wGlut = glut, wHel = hel * (1 - glut), wGr = 1 - hel;
+  const grau = r * 0.3 + g * 0.59 + b * 0.11, ent = wGr * 0.7 + wHel * 0.75;
+  r += (grau - r) * ent; g += (grau - g) * ent; b += (grau - b) * ent;
+  return [r * (wGr * 0.84 + wHel * 0.7 + wGlut * 0.86), g * (wGr * 0.84 + wHel * 0.82 + wGlut * 0.58), b * (wGr * 0.8 + wHel * 1.02 + wGlut * 0.56)];
+}
+
+/**
+ * Himmel: welche Felder Land sind (1) und welche Luft (0). Im Kern ist alles außer »T« Land, wie in den Bildern. Im Umland ist Land, was man
+ * zu Fuß erreicht (Rundweg und Wiesen mit den Truhen), dazu die Hindernisse »T« direkt daneben (dort stehen Wolkenbüsche); alles andere ist Luft.
+ */
+/** Himmel: Hindernis neben gepflastertem Ring (Osten, umland.ts): dort steht ein Fels statt eines Wolkenbuschs */
+export function amPflaster(k: RegionKarte, x: number, y: number): boolean {
+  for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (k.raster[y + j]?.[x + i] === "s") return true;
+  return false;
+}
+
+export function himmelLand(k: RegionKarte): Uint8Array {
+  const [kx, ky, kb, kh] = k.kern ?? [0, 0, k.breite, k.hoehe];
+  const da = erreichbar(k), land = new Uint8Array(k.breite * k.hoehe);
+  const imKern = (x: number, y: number) => x >= kx && y >= ky && x < kx + kb && y < ky + kh;
+  for (let y = 0; y < k.hoehe; y++) for (let x = 0; x < k.breite; x++) {
+    const i = y * k.breite + x;
+    if (imKern(x, y)) { land[i] = k.raster[y][x] !== "T" ? 1 : 0; continue; }
+    if (da[i]) { land[i] = 1; continue; }
+    if (k.raster[y][x] !== "T") continue;
+    for (let j = -1; j <= 1 && !land[i]; j++) for (let h = -1; h <= 1; h++) {
+      const a = x + h, b = y + j;
+      if (a >= 0 && b >= 0 && a < k.breite && b < k.hoehe && !imKern(a, b) && da[b * k.breite + a]) { land[i] = 1; break; }
+    }
+  }
+  return land;
+}
+
 function klassen(k: RegionKarte, region: string, S: number): { C: Uint8Array; B: number; H: number } {
   const B = k.breite * P, H = k.hoehe * P;
   const hoehle = region === "caves";
   const klasse = (z: string): number => {
     switch (z) {
-      case ",": case "b": return WEG;
+      case ",": case "b": case "/": return WEG;
       case "f": return FELD;
       case "~": case "l": return WASSER;
       case "V": return FELS;
@@ -128,7 +185,7 @@ function klassen(k: RegionKarte, region: string, S: number): { C: Uint8Array; B:
   // Brücken des Umlands liegen über einem Fluss: darunter fließt das Wasser weiter, die Bohlen malt maleKacheln darüber
   for (let y = 0; y < k.hoehe; y++) for (let x = 0; x < k.breite; x++) if (brueckeUeberWasser(k, x, y)) zelle[y * k.breite + x] = WASSER;
   // Wegfelder, die sich nur an der Ecke berühren, werden verbunden (wie in karte_malen.py: diagonalen_schliessen)
-  const begehbar = (x: number, y: number) => ".,bf:*sxyu".includes(k.raster[y][x]);
+  const begehbar = (x: number, y: number) => ".,bf:*sxyu/".includes(k.raster[y][x]);
   for (let y = 0; y < k.hoehe - 1; y++) for (let x = 0; x < k.breite; x++) {
     if (zelle[y * k.breite + x] !== WEG) continue;
     for (const dx of [-1, 1]) {
@@ -404,10 +461,35 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
   const bild = u.createImageData(B, H);
   const D = bild.data;
   const kernX0 = kx * P, kernY0 = ky * P, kernX1 = (kx + kb) * P, kernY1 = (ky + kh) * P;
+  // Himmel: Um die schwebenden Wege ist Luft. Nur was man zu Fuß erreicht (ein Wegstumpf am Rand), bleibt Wolke.
+  const himmel = region === "sky", land = himmel ? himmelLand(k) : null;
+  /** Himmel: Land am Pixel, weich zwischen den Feldmitten gemischt und verrauscht, so sind die Kanten rund statt Feldtreppen */
+  const landAnteil = (x: number, y: number): number => {
+    const gx = x / P - 0.5, gy = y / P - 0.5, x0 = Math.floor(gx), y0 = Math.floor(gy), tx = gx - x0, ty = gy - y0;
+    const l = (a: number, b: number) => (a < 0 || b < 0 || a >= k.breite || b >= k.hoehe ? 0 : land![b * k.breite + a]);
+    return (l(x0, y0) * (1 - tx) + l(x0 + 1, y0) * tx) * (1 - ty) + (l(x0, y0 + 1) * (1 - tx) + l(x0 + 1, y0 + 1) * tx) * ty + (rausch(x, y, 12, S + 812) - 0.5) * 0.4;
+  };
+  const uk = k as RegionKarte & { hel_ab?: number; glut_ab?: number };
+  const reiche: [number, number] | null = region === "underworld" && uk.hel_ab !== undefined && uk.glut_ab !== undefined ? [uk.hel_ab, uk.glut_ab] : null;
   for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
     const i = (y * B + x) * 4;
     D[i + 3] = 255;
     if (x >= kernX0 + FEDER + 16 && x < kernX1 - FEDER - 16 && y >= kernY0 + FEDER + 16 && y < kernY1 - FEDER - 16) continue;   // unter dem Kernbild
+    if (land && landAnteil(x, y) < 0.5) {
+      let [r, g, b] = himmelLuft(x, y, x / P - kx, S);
+      // Unterseite der Insel darüber: Wolkenbausch im Westen, Fels im Osten (wie himmel_luft in karte_malen.py)
+      for (let d = 2; d <= 14; d += 2) {
+        if (landAnteil(x, y - d) < 0.5) continue;
+        const f = d / 14;
+        let o = (x / P - kx - LEERE_AB) / LEERE_BREIT; o = Math.max(0, Math.min(1, o));
+        const u: RGB = [236 - 68 * f + (126 - 82 * f - 236 + 68 * f) * o, 238 - 58 * f + (112 - 76 * f - 238 + 58 * f) * o, 250 - 28 * f + (118 - 60 * f - 250 + 28 * f) * o];
+        const a = 1 - f * 0.5;
+        r = r * (1 - a) + u[0] * a; g = g * (1 - a) + u[1] * a; b = b * (1 - a) + u[2] * a;
+        break;
+      }
+      D[i] = r; D[i + 1] = g; D[i + 2] = b;
+      continue;
+    }
     const c = C[y * B + x];
     const zx = x >> 4, zy = y >> 4;
     // Hell oder dunkel: Ecken des 16-px-Rasters entscheiden, gemischte Felder bekommen eine Übergangskachel (Stufen + Saum)
@@ -460,6 +542,7 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     } else if (dunkel && c !== WASSER) { r *= 0.8; g *= 0.8; b *= 0.8; }
     if (c !== WASSER) { boden(x, y, ton); r *= ton[0]; g *= ton[1]; b *= ton[2]; }
     if (nacht) { r *= nacht[0]; g *= nacht[1]; b *= nacht[2]; }
+    if (reiche) [r, g, b] = unterweltTon(r, g, b, x / P - kx + (rausch(x, y, 96, S + 811) - 0.5) * 7, reiche);
     D[i] = r; D[i + 1] = g; D[i + 2] = b;
   }
   // Der Kern in Umlandgröße (16 Pixel je Feld), als Pixel: für den Farbabgleich und die ausgefranste Maske
@@ -474,7 +557,8 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
   // Beide Seiten werden ohne Waldboden verglichen (geteilt durch dessen Faktor): Er liegt auf beiden Seiten schon gleich, und sonst
   // hellte der Abgleich den dunklen Boden am Waldrand des Umlands wieder auf. Verglichen wird nur Wiese mit Wiese: Höhlenboden im Kern
   // gegen Gras im Umland färbte die Wiese vor den Bergen lila; Fels ist auf beiden Seiten dieselbe Kachel und bleibt, wie er ist.
-  {
+  // Himmel: Luft auf beiden Seiten, gemalt mit demselben Verlauf; da gibt es nichts anzugleichen.
+  if (!himmel) {
     const wb = [1, 1, 1];
     const BL = 32, LAENGE = [kb * P, kb * P, kh * P, kh * P];
     const ANZ = LAENGE.map(l => Math.ceil(l / BL));
@@ -696,10 +780,12 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
         ganzOben = imKern(x, y);
         stammFrei = !(istWald(x - 1, y + 1) || istWald(x, y + 1) || istWald(x + 1, y + 1));
         const z = k.raster[y][x];
+        if (land && !land[y * k.breite + x]) continue;   // Himmel: in der Luft wächst nichts
         const cx = x * P + 8 + Math.round((streu(x, y, S + 130) - 0.5) * 7), fy = (y + 1) * P + Math.round((streu(x, y, S + 131) - 0.5) * 3);
         // dunkel oder hell: nach Wahrscheinlichkeit, die zum Dunkelanteil passt (weicher Übergang statt einer Kante)
         const dunkel = ab !== undefined && streu(x, y, S + 160) < dunkelAnteil(x + 0.5, y + 0.5);
-        if (z === "T" || z === "D") {
+        if (land && z === "T" && amPflaster(k, x, y)) stempel("fels", x * P + 8, y * P + 16, 1, streu(x, y, S + 134));   // Himmel, Osten: Fels statt Wolkenbusch
+        else if (z === "T" || z === "D") {
           let rundum = 0;
           for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (istWald(x + i, y + j)) rundum++;
           const w = streu(x, y, S + 132);
@@ -715,6 +801,7 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
       for (const ob of k.objekte) {
         const bio = BIOTOP[ob.art as BiotopArt];
         if (imKern(ob.x, ob.y) || !bio || !SPRITES[ob.art] || ob.y + bio.t - 1 !== y) continue;
+        if (land && !land[ob.y * k.breite + ob.x]) continue;
         // Flaches wie der Pilzring liegt ganz am Boden (unten): die Figur geht darüber, nicht dahinter
         stempel(ob.art, ob.x * P + (bio.b * P) / 2, (ob.y + bio.t) * P, bio.mitte ? 99 : bio.t, 0);
       }
@@ -862,7 +949,7 @@ export function maleBoden3D(k: RegionKarte, region: string, saat: string): { bod
 // 1. Im Speicher: Wer ein Gebiet noch einmal betritt (Tür, Reise, Neuzeichnen), bekommt sofort dieselben Leinwände.
 // 2. Im Browser (IndexedDB): Auch nach dem Neuladen wird das Gebiet nur noch entpackt statt neu gemalt. Die Version im Schlüssel
 //    sorgt dafür, dass ein geänderter Maler keine alten Bilder liefert; sie ist bei jeder Änderung an maleKacheln() zu erhöhen.
-const MAL_VERSION = 31;   // 31: Gebietsbauten in Wüste, Regenwald, Meer, Eis und Himmel. 30: Türen an den Türmen der Burg (Wachstube). 29: Flüsse laufen ins Umland weiter (mit Brücken), Wald mit Übergangskacheln, Stadttor, Übergang durch Baumreihen (Standmaske), Waldboden im Umland wie im Kern, Schatten über die Kernkante, Fels der Berge läuft ins Umland, Umlandschatten nur auf den Boden
+const MAL_VERSION = 37;   // 37: runde Klippen (Topografie, Wald). 33: Himmel mit schwebenden Wegen über Luft und Sternen, Unterwelt in drei Reichen. 32: die Sackgassen zwischen Gebirge und Himmel sind zugewachsen. 31: Gebietsbauten in Wüste, Regenwald, Meer, Eis und Himmel. 30: Türen an den Türmen der Burg (Wachstube). 29: Flüsse laufen ins Umland weiter (mit Brücken), Wald mit Übergangskacheln, Stadttor, Übergang durch Baumreihen (Standmaske), Waldboden im Umland wie im Kern, Schatten über die Kernkante, Fels der Berge läuft ins Umland, Umlandschatten nur auf den Boden
 const IM_SPEICHER = new Map<string, Promise<{ unten: HTMLCanvasElement; oben: HTMLCanvasElement }>>();
 const SPEICHER_MAX = 4;
 const DB = "bestiarium-kacheln";

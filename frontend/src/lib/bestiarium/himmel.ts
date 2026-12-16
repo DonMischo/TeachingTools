@@ -1,10 +1,8 @@
 /**
  * Himmelstor: Ein Ruinenbogen im Steinring beim Sternenseher im Mythischen Wald (Stufe 4) führt hinauf in den Himmel, sein
- * Gegenstück dort wieder hinunter. Es ist ein zweiter Weg neben dem vom Gipfel des Gebirges und verlangt dasselbe: den Hüter des
- * Gebirges und die Federschwingen (zugang.ts, torZustand).
- *
- * Der Bogen steht nicht in den Kartendateien: welt.ts setzt ihn beim Laden als Objekt »ruinenbogen« ein (3D: das Modell aus dem
- * Bausatz). Den Wirbel darin zeichnet Bestiarium.tsx, in der Kachelansicht samt Bogen.
+ * Gegenstück dort wieder hinunter. Es ist der einzige Weg dorthin (außer den Teleportsteinen) und verlangt den Hüter des
+ * Gebirges und die Federschwingen (zugang.ts torZustand). Der Bogen wird in welt.ts in die Karten gesetzt, er steht nicht in
+ * den Kartendateien.
  */
 export interface Himmelstor {
   ort: string;

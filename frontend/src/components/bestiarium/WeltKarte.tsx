@@ -5,7 +5,8 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { REGIONEN, t, type Sprache } from "@/lib/bestiarium/daten";
-import { NACHBARN, STADT, STADT_NAME, type Punkt } from "@/lib/bestiarium/welt";
+import { HIMMELSTORE } from "@/lib/bestiarium/himmel";
+import { STADT, STADT_NAME, WEGE, type Punkt } from "@/lib/bestiarium/welt";
 import type { Welt } from "@/lib/bestiarium/weltbau";
 import type { Stand } from "@/lib/bestiarium/stand";
 import { kacheln } from "./umlandBild";
@@ -217,7 +218,7 @@ export function WeltKarte({ welt, stand, sprache, ort, pos, onGehe }: { welt: We
   // Beim Öffnen (M) steht gleich der Teil da, in dem man ist; »Zur Kartenauswahl« führt zurück zu allen Regionen
   const [offen, setOffen] = useState<string | null>(region in layout ? region : null);
   // Nachbarschaft in beide Richtungen; unter dem Zeiger leuchten die Länder, zu denen Wege führen
-  const nachbarn = (r: string) => Object.keys(layout).filter(x => x !== r && (NACHBARN[r]?.includes(x) || NACHBARN[x]?.includes(r)));
+  const nachbarn = (r: string) => Object.keys(layout).filter(x => x !== r && (WEGE[r]?.includes(x) || HIMMELSTORE.some(tor => tor.ort === r && tor.ziel === x)));
   const [zeigt, setZeigt] = useState<string | null>(null);
   const bekannt = (r: string) => aufgedeckt(stand, welt, r) > 0 || nachbarn(r).some(n => aufgedeckt(stand, welt, n) > 0);
   const landName = (r: string) => (r === STADT ? t(STADT_NAME, sprache) : t(REGIONEN[r]?.name, sprache));

@@ -51,14 +51,14 @@ Die Gruft (`graveyard-gruft0`) hat zwei Sarkophage. Drei Wesen kommen nur noch a
 - Auf dem Friedhof liegt ein Ritualkreis (neues Objekt `ritualkreis`, 2D-Kachel und Sculta-Modell). Er öffnet den Weg in die Unterwelt,
   wenn man Stufe 5 erreicht hat und **Totenkerzen** dabeihat (Rufus fertigt sie; Stoff: **Grabwachs** aus dem Verlies des Gebirges).
 - Neue Region `underworld` (Stufe 5), drei Gebiete:
-  - **Styx-Ufer**: Garm, Meng Po (Suppe des Vergessens an der Brücke), Heibai Wuchang, Jeoseung Saja, Charon-artige Fährstelle
-  - **Hallen des Gerichts**: Erlik, Tod (death), Baron Samedi, Lilith
-  - **Abgrund**: Nidhöggr, Apep, Abaddon, Belial, Dämon, Teufel, Iblis
+  - **Ufer des Styx** (`styx`, griechisch): Kerberos, Tod (death), Meng Po (Suppe des Vergessens an der Brücke), Heibai Wuchang, Jeoseung Saja, Charon-artige Fährstelle
+  - **Hels Nebelhallen** (`gericht`, nordisch): Garm, Nidhöggr, Erlik, Baron Samedi
+  - **Höllenschlund** (`abgrund`, christliche Hölle): Apep, Abaddon, Belial, Dämon, Teufel, Iblis, Lilith
 - Diese Wesen ziehen vom Friedhof in die Unterwelt; der Friedhof behält Gräber und Wege (63 Wesen).
 - **Kerberos-Ereignis**: Kerberos bewacht das Tor zur Halle. Er schläft nur bei Musik (Leier/Flöte von Rufus) oder lässt sich mit Honigkuchen
   ablenken (wie bei Orpheus und Psyche). Wer ihn weckt, muss ihn im Duell schlagen (legendär); wer ihn einschläfert, kommt an ihm vorbei
   und bekommt seine Karte erst, wenn er ihn später besiegt.
-- Hüter der Unterwelt, zwei Trainer, ein Händler (Totenfährmann). Tileset: Basaltboden, Lava- und Styxwasser, Knochenstaub, glühende Risse.
+- Hüter der Unterwelt, zwei Trainer, ein Händler (Totenfährmann). Drei Unterwelten gehen von West nach Ost ineinander über (`unterwelt_raster.py`, `hel_ab`, `glut_ab`; gemalt in `karte_malen.py unterwelt_toenen`, 3D in `hoehlenwelt.ts`): griechisch (aschgrauer Fels, Styx, Säulen, Asphodelos; Kerberos, Thanatos), nordisch (Hel: frostblauer Fels, gefrorene Seen, Nebel; Garm, Nidhöggr) und die christliche Hölle (rotes Basalt, Lavaseen, Schwefel; Teufel und Dämonen).
 
 **Umgesetzt** (Stand 2026-12-15):
 
@@ -174,8 +174,8 @@ Jede Landschaft folgt der Checkliste in `bestiarium-kulturdoerfer.md` (Karte, Bi
 | `desert` Wüste | 4 | Tempel, Dünen, Savanne | Orient, Afrika | Schleier + Wasserschlauch |
 | `rainforest` Regenwald | 4 | Dschungel, Blätterdach | Südostasien, Amerika | Machete (Stahl vom Schmied) |
 | `ice` Eis | 5 | Gletscher, Schnee, Tundra | Gebirge, Steppe | Pelzmantel (Wolfspelz aus dem Verlies im Gebirge) |
-| `sky` Himmel | 5 | Wolken, Himmelszelt | Gipfel des Gebirges | Greifenfeder vom Hüter des Mythischen Walds |
-| `underworld` Unterwelt | 5 | Styx, Gericht, Abgrund | Ritualkreis auf dem Friedhof | Totenkerzen |
+| `sky` Himmel | 5 | Wolkenfelder am Taghimmel, dann schwebende Steinwege über der sternklaren Leere (`T` ist dort Luft) | Himmelstor im Mythischen Wald (kein Weg am Kartenrand) | Greifenfeder vom Hüter des Mythischen Walds |
+| `underworld` Unterwelt | 5 | Styx (griechisch), Hel (nordisch), Höllenschlund | Ritualkreis auf dem Friedhof | Totenkerzen |
 
 **Stufen als Tabelle** (statt aus der Reihenfolge): 1 Dorf, Wald, Gewässer · 2 Finsterwald, Burg, Friedhof · 3 Moor, Höhlen, Gebirge ·
 4 Mythischer Wald, Meer, Wüste, Regenwald · 5 Eis, Himmel, Unterwelt. Der Aufstieg bleibt »je drei Hüter eine Stufe«.
@@ -197,7 +197,7 @@ mit Quellen und lässt sich gut parallel in eigenen Sitzungen erledigen. Ohne Te
 | `rainforest` | 4 | Dschungel mit Fluss und Lianenbrücken, im Osten Baumkronen mit Riesenbäumen und einer Ruine | Dörfer in Südostasien und Amerika | Machete; Klingenstahl von Ritterin Adelheid auf der Burg |
 | `sea` | 4 | Festland mit Hafen, Stegen und zwei Schiffen, im Osten Inseln, ringsum ein Strand | Gewässer (Norden) und Dorf in Ozeanien | Boot; Teer von Moorhexe Gesche |
 | `ice` | 5 | Tundra, Schneefelder, im Osten ein Gletscher mit See | Gebirge und Jurtenlager der Steppe | Pelzmantel; Wolfspelz von Bergführer Kaspar |
-| `sky` | 5 | Wolkenfelder mit Teichen, im Osten der Tempelhof des Himmelreichs | Gipfel des Gebirges | Federschwingen; Greifenfeder von Sternenseher Liran im Mythischen Wald |
+| `sky` | 5 | Wolkenfelder mit Teichen, im Osten der Tempelhof des Himmelreichs | Himmelstor im Mythischen Wald (kein Weg am Kartenrand) | Federschwingen; Greifenfeder von Sternenseher Liran im Mythischen Wald |
 
 Je Region fünf Leute (Händler, drei Trainer, Hüter; die Hüterfiguren mit `hueter_umfaerben.py`), die Texte der 50 / 39 / 22 / 27 Wesen sind geprüft. Die Zugangsstoffe liegen in leichteren Gebieten als das Ziel (Prüfung `bestiariumReisestoffe`).
 

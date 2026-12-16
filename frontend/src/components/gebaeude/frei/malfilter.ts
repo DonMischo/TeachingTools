@@ -41,6 +41,9 @@ uniform vec3 uLicht;
 uniform sampler2D tTiefe;
 uniform vec2 uZ;          // Nah- und Fernebene der Kamera
 uniform float uTusche;    // Stärke der Tuschekanten (0 = aus)
+uniform float uKorn;      // Leinwandkorn (0 = aus)
+uniform float uPixel;     // Pixelbild: Farbstufen je Kanal (0 = aus), gestreut mit einem Bayer-Raster
+uniform float uTuscheMass; // Tuschekanten: Maßstab der Tiefe (1; kleiner für eine ferne Kamera mit engem Blickwinkel)
 uniform vec3 uTuscheFarbe;
 uniform vec3 uDunstFarbe; // Dunst nach Entfernung (linear)
 uniform vec3 uDunst;      // x: ab, y: bis (Weltmaß), z: größte Stärke (0 = aus)
@@ -117,7 +120,8 @@ void main() {
     e = max( e, abs( tiefe( vUv - vec2( s.x, 0.0 ) ) - z0 ) );
     e = max( e, abs( tiefe( vUv + vec2( 0.0, s.y ) ) - z0 ) );
     e = max( e, abs( tiefe( vUv - vec2( 0.0, s.y ) ) - z0 ) );
-    float kante = smoothstep( 0.035, 0.11, e / max( z0, 1.0 ) ) * uTusche * ( 1.0 - dunst * 0.8 ) * ( 1.0 - 0.8 * smoothstep( 16.0, 50.0, z0 ) );
+    float zm = z0 * uTuscheMass;
+    float kante = smoothstep( 0.035, 0.11, e / max( zm, 1.0 ) ) * uTusche * ( 1.0 - dunst * 0.8 ) * ( 1.0 - 0.8 * smoothstep( 16.0, 50.0, zm ) );
     c = mix( c, uTuscheFarbe, kante );
   }
   // Bildton: Schatten und Lichter getrennt eingefärbt
@@ -128,10 +132,17 @@ void main() {
   c = mix( vec3( grau ), c, 1.22 );
   // Leinwand: grobes und feines Korn
   float korn = rauschen( feld / 2.5 ) * 0.6 + rauschen( feld * vec2( 0.9, 0.25 ) ) * 0.4;
-  c *= 0.94 + 0.1 * korn;
+  c *= 1.0 + uKorn * ( 0.1 * korn - 0.06 );
   // dunkler Rand
   vec2 r = vUv - 0.5;
   c *= 1.0 - dot( r, r ) * 0.55;
+  // Pixelbild: wenige Farbstufen, gestreut (wie eine Palette mit 256 Farben)
+  if ( uPixel > 0.0 ) {
+    vec2 q = mod( floor( feld ), 4.0 );
+    vec2 q0 = mod( q, 2.0 ), q1 = floor( q / 2.0 );
+    float b = 4.0 * mod( 2.0 * q0.x + 3.0 * q0.y, 4.0 ) + mod( 2.0 * q1.x + 3.0 * q1.y, 4.0 ) + 0.5;   // Bayer-Raster 4 × 4
+    c = floor( clamp( c, 0.0, 1.0 ) * uPixel + b / 16.0 ) / uPixel;
+  }
   gl_FragColor = vec4( clamp( c, 0.0, 1.0 ), 1.0 );
 }`;
 
@@ -196,6 +207,10 @@ export interface Bildton {
   schwelle?: number;
   /** Tuschekanten wie in Shadowbloom und Ravenmoor: Stärke 0 bis 1 (Vorgabe aus) */
   tusche?: number;
+  /** Leinwandkorn 0 bis 1 (Vorgabe 1) */
+  korn?: number;
+  /** Maßstab der Tiefe für die Tuschekanten (Vorgabe 1) */
+  tuscheMass?: number;
   /** Farbe der Tusche (Hex), Vorgabe fast schwarzes Blau */
   tuscheFarbe?: number;
   /** Luftperspektive: Dunstfarbe (Hex), ab welcher Entfernung (Weltmaß) bis zu welcher sie wächst, und die größte Stärke 0 bis 1 */
@@ -210,15 +225,18 @@ export interface Maler {
   groesse(b: number, h: number): void;
   male(szene: THREE.Scene, kamera: THREE.Camera): void;
   guete(g: Guete): void;
+  /** Pixelbild: etwa so viele Zeilen (ganzzahlig vergrößert, scharfe Pixel, keine Kantenglättung) und Farbstufen je Kanal; 0 = aus */
+  pixel(zeilen: number, stufen?: number): void;
   belichtung(b: number): void;
   bildton(t?: Bildton): void;
   entsorge(): void;
 }
 
-export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2): Maler {
-  let stufe = start, breite = 1, hoehe = 1, pinselUeber: number | undefined;
-  const radius = (g: Guete) => (g === 0 ? 0 : pinselUeber ?? STUFE[g].radius);
-  const ziel = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: true });
+/** scharf: volle Auflösung (bis 1440 Zeilen) und Kantenglättung, ohne Pinsel und Leinwand: klare Umrisse statt gemalt */
+export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2, scharf = false): Maler {
+  let stufe = start, breite = 1, hoehe = 1, pinselUeber: number | undefined, pixelZeilen = 0;
+  const radius = (g: Guete) => (g === 0 || scharf ? 0 : pinselUeber ?? STUFE[g].radius);
+  const ziel = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: true, samples: scharf ? 4 : 0 });
   // Tiefenbild für Tuschekanten und Luftperspektive
   ziel.depthTexture = new THREE.DepthTexture(1, 1);
   ziel.depthTexture.type = THREE.UnsignedIntType;
@@ -230,7 +248,7 @@ export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2): Male
       tLeuchten: { value: null as THREE.Texture | null }, uLeuchten: { value: 0.6 },
       uSchatten: { value: new THREE.Vector3(1, 1, 1) }, uLicht: { value: new THREE.Vector3(1, 1, 1) },
       tTiefe: { value: ziel.depthTexture }, uZ: { value: new THREE.Vector2(0.1, 100) },
-      uTusche: { value: 0 }, uTuscheFarbe: { value: new THREE.Color(0x070a14) },
+      uTusche: { value: 0 }, uKorn: { value: 1 }, uPixel: { value: 0 }, uTuscheMass: { value: 1 }, uTuscheFarbe: { value: new THREE.Color(0x070a14) },
       uDunstFarbe: { value: new THREE.Color(0xffffff) }, uDunst: { value: new THREE.Vector3(0, 1, 0) },
     },
   });
@@ -278,8 +296,10 @@ export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2): Male
 
   const passe = () => {
     // nie mehr Pixel als die Fläche hat; sonst die Höhe der Stufe
-    const h = Math.max(1, Math.round(Math.min(STUFE[stufe].hoehe, hoehe * Math.min(2, window.devicePixelRatio || 1))));
+    let h = Math.max(1, Math.round(Math.min(scharf ? 1440 : STUFE[stufe].hoehe, hoehe * Math.min(2, window.devicePixelRatio || 1))));
+    if (pixelZeilen) h = Math.max(1, Math.round(hoehe / Math.max(2, Math.round(hoehe / pixelZeilen))));   // ganzzahlig vergrößert, mindestens doppelt
     const b = Math.max(1, Math.round((h * breite) / hoehe));
+    renderer.domElement.style.imageRendering = pixelZeilen ? "pixelated" : "";
     renderer.setPixelRatio(1);
     renderer.setSize(b, h, false);
     ziel.setSize(b, h);
@@ -298,6 +318,15 @@ export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2): Male
       renderer.setRenderTarget(null);
       renderer.render(buehne, auge);
     },
+    pixel(zeilen, stufen = 14) {
+      mat.uniforms.uPixel.value = zeilen ? stufen : 0;
+      if (zeilen === pixelZeilen) return;
+      pixelZeilen = zeilen;
+      // Kantenglättung nur ohne Pixelbild (sonst verschwimmen die Pixelkanten)
+      const proben = scharf && !zeilen ? 4 : 0;
+      if (ziel.samples !== proben) { ziel.samples = proben; ziel.dispose(); }
+      passe();
+    },
     guete(g) {
       if (g === stufe) return;
       stufe = g;
@@ -313,6 +342,8 @@ export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2): Male
       hell.uniforms.uSchwelleSatt.value = t.schwelle ?? 1;
       if (t.pinsel !== pinselUeber) { pinselUeber = t.pinsel; mat.defines.RADIUS = radius(stufe); mat.needsUpdate = true; }
       mat.uniforms.uTusche.value = t.tusche ?? 0;
+      mat.uniforms.uKorn.value = scharf ? 0 : t.korn ?? 1;
+      mat.uniforms.uTuscheMass.value = t.tuscheMass ?? 1;
       mat.uniforms.uTuscheFarbe.value.set(t.tuscheFarbe ?? 0x070a14);
       const d = t.dunst;
       mat.uniforms.uDunstFarbe.value.set(d?.farbe ?? 0xffffff);

@@ -20,7 +20,7 @@ import { mimikMoeglich, tarnungVon, versteckTaler, type Tarnung } from "./mimik"
 import type { Karte, Klasse, Sprache } from "./daten";
 import { RITUAL_PAUSE_MS, SUCH_PAUSE_MS, type Stand } from "./stand";
 import { BIOTOP, erweitere, type BiotopArt, type Umland } from "./umland";
-import { begehbar, DORFLEUTE, erreichbar, gebietVon, KARTEN_DER_REGIONEN, ORTE, plaetze, STADT, streue, zufallAus, type Punkt, type RegionKarte } from "./welt";
+import { begehbar, DORFLEUTE, erreichbar, gebietVon, KARTEN_DER_REGIONEN, OHNE_WEG, ORTE, plaetze, STADT, streue, zufallAus, type Punkt, type RegionKarte } from "./welt";
 
 export const STANDARD_SAAT = "aldermark";
 
@@ -55,6 +55,8 @@ export function weltFuer(saat: string = STANDARD_SAAT): Welt {
     else if (id === STADT) orte[id] = { ...k, ausgaenge: k.ausgaenge?.map(a => ({ ...a, an: ankunft(id, a.ziel, a.an) })) };
     else orte[id] = { ...k, tueren: k.tueren?.map(t => { const z = umland[t.ziel]; return z && t.an ? { ...t, an: [t.an[0] + z.dx, t.an[1] + z.dy] as Punkt } : t; }) };
   }
+  // Geschlossene Wege (OHNE_WEG): Ihr Ausgang fällt weg (die Sackgasse dahinter ist in umland.ts schon zugewachsen)
+  for (const [id, o] of Object.entries(orte)) if (o.ausgaenge) orte[id] = { ...o, ausgaenge: o.ausgaenge.filter(a => !OHNE_WEG.has(id) && !OHNE_WEG.has(a.ziel)) };
   const leute: typeof DORFLEUTE = {};
   for (const [ort, liste] of Object.entries(DORFLEUTE)) {
     const u = umland[ort];
