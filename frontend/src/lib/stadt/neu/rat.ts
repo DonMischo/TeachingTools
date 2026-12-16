@@ -23,7 +23,7 @@ export function rat(w: Welt): string[] {
   // Waren, die ausgehen
   const will = bedarf(ew);
   for (const ware of Object.keys(will) as Ware[]) if (will[ware] > 0 && w.versorgung[ware] < 0.9) aus.push(`${WARE_NAME[ware][1]} reicht nicht.`);
-  if (bes.offen >= 3) aus.push(`${Math.round(bes.offen)} Stellen sind unbesetzt: erst mehr Häuser, dann mehr Betriebe.`);
+  if (!w.sandkasten && bes.offen >= 3) aus.push(`${Math.round(bes.offen)} Stellen sind unbesetzt: erst mehr Häuser, dann mehr Betriebe.`);
   // was der nächste Stand braucht
   const hoechster = ew.reduce((a, x, k) => (x > 0 ? k : a), 0), nx = STAENDE[hoechster + 1];
   if (nx && ew[hoechster] > 40) {
@@ -31,7 +31,7 @@ export function rat(w: Welt): string[] {
     const waren = (Object.keys(nx.waren) as Ware[]).filter(x => !STAENDE[hoechster].waren[x] && w.lager[x] < 5);
     if (dienst.length || waren.length) aus.push(`Damit ${nx.name} entstehen: ${[...dienst.map(d => DIENST_NAME[d]), ...waren.map(x => WARE_NAME[x][1])].join(", ")}.`);
   }
-  if (!aus.length) {
+  if (!aus.length && !w.sandkasten) {
     const z = naechsteZiele(w);
     if (z.length) aus.push(`Lass die Stadt wachsen: ab ${z[0].ab.ew} ${STAENDE[z[0].ab.stand].name} gibt es ${z.map(x => bau(x.art).name).join(", ")}.`);
     else if (!w.bauten.some(b => b.art === "dom")) aus.push("Alles ist frei: Zeit für den Dom.");

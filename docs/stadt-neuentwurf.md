@@ -156,6 +156,21 @@ node scripts/stadt/sculta/bauen.mjs <zwischenordner>
 Straßen sind kein Modell: aus den Straßenfeldern entsteht ein Abstandsfeld, mit dem das Gelände ein zweites Mal
 gezeichnet wird (`components/stadt/neu/strassen.ts`). So liegen sie ohne Stufen auf dem Boden, Knicke sind Bögen.
 
+## Planen und Sandkasten (seit 2026-12-16)
+
+Beide Reiter haben denselben Umschalter wie der Aufbau. »klassisch« ist der bisherige Zeichen-Editor mit allen
+Stadttypen; eine TaskCrawler-Station, die Planen oder Sandkasten fest vorgibt, öffnet ihn. Der frühere Reiter
+»Bauen« (2D) ist entfernt; seine Lageregeln leben in `lib/stadt/bauen.ts` für den klassischen Aufbau weiter.
+
+- **Sandkasten** (`Welt.sandkasten`): alles frei und kostenlos, Lager immer voll, Zuzug ohne Grenze (drei Häuser je
+  Takt). Dienste, Zufriedenheit und die Stände-Pyramide gelten weiter.
+- **Planen** (`lib/stadt/neu/auftraege.ts`): fünf Aufträge mit je 3–5 Zielen, normale Wirtschaft, eigener Spielstand
+  je Auftrag. Die Sterne zählen mit den klassischen Aufträgen im Dashboard.
+
+Lösbarkeit mit dem Testspieler (Flusstal Seed 12 und Ebene Seed 4, Spielsekunden bei 1×, ab leerem Land):
+Marktflecken 120, Tuchmacher 210, Rathaus 480, Domstadt 1530. »Kurze Wege« braucht zusätzlich einen zweiten Markt
+und nachverdichtete Dienste. Ein Mensch braucht länger; im Unterricht hat noch niemand die Aufträge gespielt.
+
 ## 7. Schwächen und offene Punkte
 
 - **Kein Mensch hat eine ganze Partie gespielt.** Die Zeiten oben stammen von Testspielern.

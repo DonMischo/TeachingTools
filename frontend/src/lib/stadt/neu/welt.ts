@@ -13,6 +13,8 @@ export interface Haus { stand: number; ew: number; zufrieden: number; mangel: nu
 export interface Welt {
   g: Gelaende;
   seed: number;
+  /** freies Bauen: alles sofort und umsonst, Waren und Siedler gehen nie aus — die Dienste zählen weiter */
+  sandkasten: boolean;
   taler: number;
   lager: Record<Ware, number>;
   bauten: Gebaeude[];
@@ -124,14 +126,21 @@ export function guete(g: Gelaende, art: BauArt, b: Kasten): number {
 
 const nullVorrat = () => Object.fromEntries(Object.keys(WAREN).map(w => [w, 0])) as Record<Ware, number>;
 
-export function neueWelt(g: Gelaende, seed: number): Welt {
+export function neueWelt(g: Gelaende, seed: number, sandkasten = false): Welt {
   const w: Welt = {
-    g, seed, taler: START_TALER, lager: { ...nullVorrat(), ...START_LAGER }, bauten: [], haeuser: new Map(), obdachlos: [],
+    g, seed, sandkasten, taler: START_TALER, lager: { ...nullVorrat(), ...START_LAGER }, bauten: [], haeuser: new Map(), obdachlos: [],
     frei: new Set(), tick: 0, naechste: 1, rang: -1, keinBauland: false, nahrungKnapp: false, versorgung: Object.fromEntries(Object.keys(WAREN).map(x => [x, 1])) as Record<Ware, number>,
     ereignisse: [], plan: null, planAb: null, strasse: new Uint8Array(g.n * g.n), parzellen: [], nachId: new Map(), weg: new Int32Array(g.n * g.n), erreicht: new Map(),
   };
+  // im Sandkasten ist alles von Anfang an frei, ohne Meldungen
+  if (sandkasten) { for (const art of Object.keys(BAUTEN) as BauArt[]) w.frei.add(art); fuelle(w); }
   freischalten(w);
   return w;
+}
+
+function fuelle(w: Welt) {
+  w.taler = START_TALER;
+  for (const x of Object.keys(WAREN) as Ware[]) { w.lager[x] = LAGER_MAX; w.versorgung[x] = 1; }
 }
 
 const PLAN_RADIUS = 130;
@@ -221,7 +230,8 @@ export function pruefe(w: Welt, art: BauArt, i: number, j: number): Pruefung {
   const g = w.g, a = bau(art), k0: Kasten = { i, j, w: a.w, h: a.h };
   let zukauf = 0;
   for (const [ware, x] of Object.entries(a.stoffe) as [Ware, number][]) zukauf += Math.max(0, x - w.lager[ware]) * WAREN[ware].preis * ZUKAUF;
-  const aus: Pruefung = { ok: false, guete: 0, taler: a.taler + Math.ceil(zukauf), zukauf: Math.ceil(zukauf), verdraengt: 0 };
+  if (w.sandkasten) zukauf = 0;
+  const aus: Pruefung = { ok: false, guete: 0, taler: w.sandkasten ? 0 : a.taler + Math.ceil(zukauf), zukauf: Math.ceil(zukauf), verdraengt: 0 };
   if (!w.frei.has(art)) return { ...aus, grund: "noch nicht freigeschaltet" };
   if (art !== "markt" && !w.bauten.some(b => b.art === "markt")) return { ...aus, grund: "erst der Marktplatz" };
   if (i < 2 || j < 2 || i + a.w >= g.n - 2 || j + a.h >= g.n - 2) return { ...aus, grund: "zu nah am Kartenrand" };
@@ -246,7 +256,7 @@ export function baue(w: Welt, art: BauArt, i: number, j: number): Gebaeude | nul
   if (!pr.ok) return null;
   const a = bau(art);
   w.taler -= pr.taler;
-  for (const [ware, x] of Object.entries(a.stoffe) as [Ware, number][]) w.lager[ware] = Math.max(0, w.lager[ware] - x);
+  if (!w.sandkasten) for (const [ware, x] of Object.entries(a.stoffe) as [Ware, number][]) w.lager[ware] = Math.max(0, w.lager[ware] - x);
   const neu: Gebaeude = { id: w.naechste++, art, i, j, w: a.w, h: a.h, guete: pr.guete };
   w.bauten.push(neu);
   if (art === "markt" && !w.plan) legePlan(w, i - 1, j - 1);
@@ -353,6 +363,7 @@ export function naechsteZiele(w: Welt) {
 
 export function schritt(w: Welt) {
   w.tick++;
+  if (w.sandkasten) fuelle(w);
   const ew = bewohner(w), bes = besetzung(w, ew);
   // Erzeugung (Rohstoffe stehen in der Liste vor den Verarbeitern)
   const reihe = Object.keys(BAUTEN);
@@ -409,16 +420,17 @@ export function schritt(w: Welt) {
     const fang = w.bauten.reduce((a, b) => a + (bau(b.art).aus?.fisch ?? 0) * b.guete, 0);
     const oben = ew.reduce((a, x, k) => a + (k ? x * (STAENDE[k].waren.fisch ?? 0) / 100 : 0), 0);
     const satt = Math.max(ZUZUG.ohneFischer, Math.max(0, fang * ZUZUG.nahrung - oben) / STAENDE[0].waren.fisch! * 100);
-    const wollen = Math.min(satt, ZUZUG.sockel + bes.stellen * ZUZUG.jeStelle + ew.reduce((a, x, k) => a + x * ZUZUG.jeOberem[k], 0));
+    const wollen = w.sandkasten ? Infinity : Math.min(satt, ZUZUG.sockel + bes.stellen * ZUZUG.jeStelle + ew.reduce((a, x, k) => a + x * ZUZUG.jeOberem[k], 0));
     const hungrig = ew[0] > 30 && w.versorgung.fisch < 0.6;
-    w.nahrungKnapp = hungrig || (wollen === satt && ew[0] >= satt - STAENDE[0].plaetze);
+    w.nahrungKnapp = !w.sandkasten && (hungrig || (wollen === satt && ew[0] >= satt - STAENDE[0].plaetze));
     // Plätze in halbleeren Häusern zählen mit, damit nicht Häuser auf Vorrat entstehen
     let kommend = 0;
     for (const h of w.haeuser.values()) if (h.stand === 0) kommend += Math.max(0, STAENDE[0].plaetze - h.ew);
     if (!hungrig && ew[0] + kommend * 0.6 < wollen) {
-      const p = freiePlaetze(w, 1)[0];
-      if (p) w.haeuser.set(p.id, { stand: 0, ew: 2, zufrieden: 1, mangel: 0, fehlt: [] });
-      w.keinBauland = !p;
+      // im Sandkasten wachsen mehrere Häuser zugleich, damit man schnell sieht, was ein Plan bewirkt
+      const neu = freiePlaetze(w, w.sandkasten ? 3 : 1);
+      for (const p of neu) w.haeuser.set(p.id, { stand: 0, ew: 2, zufrieden: 1, mangel: 0, fehlt: [] });
+      w.keinBauland = !neu.length;
     } else w.keinBauland = false;
   }
   // Geld: Steuern, Unterhalt; volle Lager werden nach außen verkauft
@@ -463,7 +475,7 @@ function aufsteigen(w: Welt, bes: ReturnType<typeof besetzung>) {
     for (let k = 0; k <= h.stand; k++) unten += ew[k] * ERWERB;
     let noetig = 0;
     for (const b of w.bauten) { const a = bau(b.art).arbeit; if (a && a.stand <= h.stand) noetig += a.n; }
-    if (bes.offen < 1 && h.stand === 0 && unten - h.ew * ERWERB < noetig) continue;
+    if (!w.sandkasten && bes.offen < 1 && h.stand === 0 && unten - h.ew * ERWERB < noetig) continue;
     for (const [ware, x] of Object.entries(nx.ausbau) as [Ware, number][]) w.lager[ware] -= x;
     h.stand++;
     if (ew[h.stand] === 0) w.ereignisse.push({ t: w.tick, was: `erster ${nx.name}-Haushalt` });

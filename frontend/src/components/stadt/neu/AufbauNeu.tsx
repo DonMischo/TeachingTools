@@ -3,8 +3,9 @@
  * Reiter »Aufbau«, Fassung »neu«: Man setzt Marktplatz, Dienste und Betriebe; Häuser mit Gärten und Straßen
  * wachsen darum herum, steigen in Ständen auf und brauchen dafür Warenketten (lib/stadt/neu).
  * 1 Schritt = 1 Sekunde bei Tempo 1. Spielstand im Browser je Spieler und Gelände.
+ * Dieselbe Karte trägt auch »Sandkasten« (alles frei) und die Aufträge in »Planen« (NeuPlanen.tsx).
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Tipp } from "@/components/begleiterin/Tipp";
 import * as THREE from "three";
 import type { Gelaende } from "@/lib/gelaende/gelaende";
@@ -25,17 +26,25 @@ const chip = (an: boolean) => `px-2.5 py-1 rounded-lg text-sm font-bold transiti
 const zahl = (n: number) => Math.floor(n).toLocaleString("de-DE");
 const kasten = "rounded-xl border border-line bg-surface/95 shadow-lg backdrop-blur-sm";
 
-const speicherplatz = (wer: string, g: Gelaende) =>
-  `hp_aufbau_neu_${wer}_${g.wahl.art}_${g.wahl.seed}_${g.wahl.relief}_${g.wahl.fluss ? 1 : 0}_${(g.wahl.merkmale ?? []).join("+")}`;
+const speicherplatz = (wer: string, g: Gelaende, zusatz: string) =>
+  `hp_aufbau_neu_${wer}_${g.wahl.art}_${g.wahl.seed}_${g.wahl.relief}_${g.wahl.fluss ? 1 : 0}_${(g.wahl.merkmale ?? []).join("+")}${zusatz && `_${zusatz}`}`;
 
 interface Ziel { art: BauArt; i: number; j: number; pr: Pruefung; x: number; y: number }
 type Auswahl = { bau: number } | { haus: number } | null;
 
-export default function AufbauNeu({ g, speicherSchluessel = "geraet", melde }: { g: Gelaende; speicherSchluessel?: string; melde?: (text: string) => void }) {
+export default function AufbauNeu({ g, speicherSchluessel = "geraet", melde, sandkasten = false, platzZusatz = "", tafel }: {
+  g: Gelaende; speicherSchluessel?: string; melde?: (text: string) => void;
+  /** alles frei und umsonst */
+  sandkasten?: boolean;
+  /** eigener Spielstand neben dem Aufbau; bei Wechsel die Komponente neu einhängen (key) */
+  platzZusatz?: string;
+  /** Spalte neben der Karte, bekommt die laufende Stadt */
+  tafel?: (welt: Welt) => ReactNode;
+}) {
   const huelle = useRef<HTMLDivElement>(null);
   const karte = useRef<HTMLDivElement>(null);
-  const welt = useRef<Welt>(neueWelt(g, g.wahl.seed));
-  const platz = useRef(speicherplatz(speicherSchluessel, g));
+  const welt = useRef<Welt>(neueWelt(g, g.wahl.seed, sandkasten));
+  const platz = useRef(speicherplatz(speicherSchluessel, g, platzZusatz));
   const drei = useRef<{ szene: NeuSzene; st: Steuerung } | null>(null);
   const signatur = useRef("");
   const bilanz = useRef({ steuern: 0, unterhalt: 0, verkauf: 0 });
@@ -90,18 +99,18 @@ export default function AufbauNeu({ g, speicherSchluessel = "geraet", melde }: {
 
   // Welt bei neuem Gelände oder Spieler: Spielstand laden, sonst neu
   useEffect(() => {
-    const p = speicherplatz(speicherSchluessel, g);
+    const p = speicherplatz(speicherSchluessel, g, platzZusatz);
     let text: string | null = null;
     try { text = localStorage.getItem(p); } catch { /* kein Speicher */ }
     const geladen = text ? ausText(text, g) : null;
-    welt.current = geladen ?? neueWelt(g, g.wahl.seed);
+    welt.current = geladen ?? neueWelt(g, g.wahl.seed, sandkasten);
     platz.current = p;
     gesehen.current = welt.current.ereignisse.length;
     signatur.current = "";
     setWahl(null); setZiel(null); setAuswahl(null);
     setNeues(geladen ? ["💾 Spielstand geladen"] : []);
     neuZeichnen();
-  }, [g, speicherSchluessel]);
+  }, [g, speicherSchluessel, platzZusatz, sandkasten]);
 
   // ── Renderer, Kamera, Schleife ──
   useEffect(() => {
@@ -288,7 +297,7 @@ export default function AufbauNeu({ g, speicherSchluessel = "geraet", melde }: {
   const neuAnfangen = () => {
     if (!window.confirm("Die Stadt auf diesem Gelände löschen und neu anfangen?")) return;
     try { localStorage.removeItem(platz.current); } catch { /* egal */ }
-    welt.current = neueWelt(g, g.wahl.seed);
+    welt.current = neueWelt(g, g.wahl.seed, sandkasten);
     gesehen.current = 0;
     signatur.current = "";
     setWahl(null); setAuswahl(null); setNeues([]);
@@ -323,13 +332,15 @@ export default function AufbauNeu({ g, speicherSchluessel = "geraet", melde }: {
     <div ref={huelle} className="flex flex-col gap-2 bg-page">
       {/* Kennzahlen */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-        <span className="font-bold" title="Taler — darunter: Veränderung je Minute">🪙 {zahl(w.taler)} <span className={netto < 0 ? "text-bad" : "text-muted"}>({netto >= 0 ? "+" : ""}{zahl(netto)}/min)</span></span>
+        {sandkasten
+          ? <span className="font-bold" title="Alles ist frei und kostet nichts; Waren und Siedler gehen nie aus">🧱 Sandkasten</span>
+          : <span className="font-bold" title="Taler — darunter: Veränderung je Minute">🪙 {zahl(w.taler)} <span className={netto < 0 ? "text-bad" : "text-muted"}>({netto >= 0 ? "+" : ""}{zahl(netto)}/min)</span></span>}
         {STAENDE.map((s, k) => (k === 0 || ew[k] > 0) && (
           <span key={s.name} className="flex items-center gap-1" title={`Bewohner: ${s.name}`}>
             <span className="inline-block h-3 w-3 rounded-sm" style={{ background: STAND_FARBE[k] }} /> <b>{zahl(ew[k])}</b> <span className="text-muted">{s.name}</span>
           </span>
         ))}
-        <span title="Stellen ohne Arbeiter" className={bes.offen >= 3 ? "font-bold text-bad" : "text-muted"}>👷 {Math.round(bes.offen)} offen</span>
+        {!sandkasten && <span title="Stellen ohne Arbeiter" className={bes.offen >= 3 ? "font-bold text-bad" : "text-muted"}>👷 {Math.round(bes.offen)} offen</span>}
         <span className="text-muted">🏅 {w.rang >= 0 ? RAENGE[w.rang].name : "Siedlung"}{RAENGE[w.rang + 1] ? ` · ${RAENGE[w.rang + 1].name} ab ${RAENGE[w.rang + 1].ew} (${zahl(alle)})` : ""}</span>
         <span className="ml-auto inline-flex items-center rounded-xl border border-line bg-surface p-0.5">
           {[[0, "⏸"], [1, "1×"], [2, "2×"], [4, "4×"]].map(([t, label]) => <button key={t} onClick={() => setTempo(t as number)} className={chip(tempo === t)} aria-pressed={tempo === t}>{label}</button>)}
@@ -338,16 +349,17 @@ export default function AufbauNeu({ g, speicherSchluessel = "geraet", melde }: {
         <button className="btn-secondary py-1" onClick={neuAnfangen} title="Stadt löschen und neu anfangen">🗑️</button>
       </div>
       {/* Warenleiste */}
-      <div className="flex flex-wrap gap-1.5 text-sm min-h-7">
+      {!sandkasten && <div className="flex flex-wrap gap-1.5 text-sm min-h-7">
         {waren.map(x => (
           <span key={x} className={`rounded-lg border px-2 py-0.5 ${will[x] > 0 && w.versorgung[x] < 0.9 ? "border-bad text-bad font-bold" : "border-line"}`}
             title={`${WARE_NAME[x][1]}: im Lager ${zahl(w.lager[x])}${will[x] > 0 ? `, Verbrauch ${(will[x] * 60).toFixed(0)}/min` : ""}`}>
             {WARE_NAME[x][0]} {zahl(w.lager[x])}
           </span>
         ))}
-      </div>
+      </div>}
 
       {/* Karte */}
+      <div className={tafel ? "grid gap-2 lg:grid-cols-[minmax(0,1fr)_320px]" : ""}>
       <div className="relative h-[68vh] min-h-[420px] overflow-hidden rounded-xl border border-line">
         <div ref={karte} className="absolute inset-0" />
         {status !== "bereit" && <div className="absolute inset-0 grid place-items-center text-muted">{status === "laedt" ? "Modelle werden geladen …" : status === "ohneWebGL" ? "Dieser Browser kann kein 3D (WebGL)." : "Die Modelle konnten nicht geladen werden."}</div>}
@@ -376,7 +388,7 @@ export default function AufbauNeu({ g, speicherSchluessel = "geraet", melde }: {
               {bau(gewaehlt.art).aus && (Object.entries(bau(gewaehlt.art).aus!) as [Ware, number][]).map(([x, n]) => <p key={x}>{WARE_NAME[x][0]} {(n * gewaehlt.guete * (bes.quote.get(gewaehlt.id) ?? 1) * 60).toFixed(0)} {WARE_NAME[x][1]}/min</p>)}
               {bau(gewaehlt.art).lage && <p>📍 Lage {Math.round(gewaehlt.guete * 100)} %</p>}
               {gewaehlt.art === "dom" && <p>🏗️ {(gewaehlt.fort ?? 0) >= 1 ? "Vollendet" : `Baufortschritt ${Math.round((gewaehlt.fort ?? 0) * 100)} % — braucht Ziegel, Stein, Werkzeug und ${DOMBAU.lohn * 60} 🪙/min`}</p>}
-              <p className="text-muted">Unterhalt {(bau(gewaehlt.art).unterhalt * 60).toFixed(0)} 🪙/min</p>
+              {!sandkasten && <p className="text-muted">Unterhalt {(bau(gewaehlt.art).unterhalt * 60).toFixed(0)} 🪙/min</p>}
               <button className="btn-danger w-full py-1" disabled={!abreissbar(w, gewaehlt)} onClick={() => abreissen(gewaehlt.id)}>Abreißen (Entf)</button>
             </>}
             {haus && info && <>
@@ -392,7 +404,7 @@ export default function AufbauNeu({ g, speicherSchluessel = "geraet", melde }: {
         {ziel && wahl && wahl !== "abriss" && (
           <div className={`${kasten} pointer-events-none absolute z-10 max-w-60 p-2 text-sm`} style={{ left: Math.max(4, ziel.x + 16), top: Math.max(4, ziel.y + 16) }}>
             <p className="font-bold">{bau(ziel.art).name}</p>
-            <p>🪙 {bau(ziel.art).taler} {stoffe(ziel.art)}</p>
+            {!sandkasten && <p>🪙 {bau(ziel.art).taler} {stoffe(ziel.art)}</p>}
             {ziel.pr.zukauf > 0 && <p className="text-bad">Baustoffe fehlen: Zukauf +{ziel.pr.zukauf} 🪙</p>}
             {ziel.pr.ok && bau(ziel.art).lage && <p>📍 Lage {Math.round(ziel.pr.guete * 100)} %</p>}
             {ziel.pr.verdraengt > 0 && <p className="text-muted">{ziel.pr.verdraengt} Leute ziehen um</p>}
@@ -402,6 +414,9 @@ export default function AufbauNeu({ g, speicherSchluessel = "geraet", melde }: {
         {ziel && touch.current && ziel.pr.ok && (
           <button className="btn-primary absolute bottom-2 left-1/2 -translate-x-1/2" onClick={() => setze(ziel.art, ziel.i, ziel.j)}>✔ Hier bauen</button>
         )}
+      </div>
+
+      {tafel?.(w)}
       </div>
 
       {/* Baumenü */}
@@ -423,7 +438,7 @@ export default function AufbauNeu({ g, speicherSchluessel = "geraet", melde }: {
                 title={`${a.name} — ${wozu(art)}${a.lage ? ` (${LAGE_TEXT[a.lage]})` : ""}`}
                 className={`flex w-36 flex-col items-start rounded-lg border p-1.5 text-left text-sm ${wahl === art ? "border-line-active bg-surface-hover" : "border-line hover:bg-surface-hover"} disabled:opacity-45`}>
                 <span className="font-bold">{BAU_ZEICHEN[art]} {a.name}</span>
-                <span className="text-xs text-muted">{frei ? <>🪙 {a.taler} {stoffe(art)}</> : <>🔒 ab {a.ab!.ew} {STAENDE[a.ab!.stand].name}</>}</span>
+                <span className="text-xs text-muted">{sandkasten ? "frei" : frei ? <>🪙 {a.taler} {stoffe(art)}</> : <>🔒 ab {a.ab!.ew} {STAENDE[a.ab!.stand].name}</>}</span>
               </button>
             );
           })}

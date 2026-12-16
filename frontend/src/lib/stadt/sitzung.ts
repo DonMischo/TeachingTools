@@ -2,6 +2,7 @@
 import { liste, objekt, type Daten, type LogEintrag, type SitzungAnsicht } from "@/lib/sitzung/typen";
 import { mitLog, type MitLog } from "@/hooks/useSimStand";
 import { AUFTRAEGE, sterne } from "./regeln";
+import { NEU_AUFTRAEGE } from "./neu/auftraege";
 
 export type AuftragStand = { sterne: number; ok: number; von: number; versuche: number };
 export type StadtStand = MitLog & {
@@ -31,23 +32,26 @@ export function stadtQuiz(s: StadtStand, frage: string, ok: boolean): StadtStand
 }
 
 const auftrag = (d: Daten, id: string) => objekt(objekt(d, "auftraege"), id) as Partial<AuftragStand>;
-const sterneGesamt = (d: Daten) => AUFTRAEGE.reduce((n, a) => n + (auftrag(d, a.id).sterne ?? 0), 0);
+/** klassische Zeichen-Aufträge und die im neuen Aufbauspiel */
+const ALLE = [...AUFTRAEGE, ...NEU_AUFTRAEGE].map(a => ({ id: a.id, titel: a.titel, icon: a.icon }));
+const sterneGesamt = (d: Daten) => ALLE.reduce((n, a) => n + (auftrag(d, a.id).sterne ?? 0), 0);
 const quiz = (d: Daten) => objekt(d, "quiz") as { richtig?: number; gefragt?: number };
 
 export function stadtAnsicht(): SitzungAnsicht {
   return {
     spalten: [
       { id: "sterne", titel: "Sterne aus Aufträgen", icon: "⭐", art: "zahl", wert: sterneGesamt },
-      { id: "auftraege", titel: "Aufträge mit 3 Sternen", icon: "📐", art: "anteil", max: AUFTRAEGE.length,
-        wert: d => AUFTRAEGE.filter(a => auftrag(d, a.id).sterne === 3).length },
+      { id: "auftraege", titel: "Aufträge mit 3 Sternen", icon: "📐", art: "anteil", max: ALLE.length,
+        wert: d => ALLE.filter(a => auftrag(d, a.id).sterne === 3).length },
       { id: "quiz", titel: "Quiz richtig", icon: "❓", art: "text",
         wert: d => (quiz(d).gefragt ? `${quiz(d).richtig ?? 0}/${quiz(d).gefragt}` : null) },
       { id: "sandkasten", titel: "Prüfungen im Sandkasten", icon: "🧱", art: "zahl",
         wert: d => (typeof d.sandkasten === "number" ? d.sandkasten : null) },
     ],
-    aufgaben: AUFTRAEGE.map(a => ({ id: a.id, titel: a.titel, icon: a.icon })),
+    aufgaben: ALLE,
     geschafft: (d, id) => (auftrag(d, id).sterne ?? 0) >= 2,
-    fortschritt: d => sterneGesamt(d) / (3 * AUFTRAEGE.length),
+    // voll ab so vielen Sternen wie die klassischen Aufträge hergeben, egal aus welcher Art: ältere Stände sinken nicht
+    fortschritt: d => Math.min(1, sterneGesamt(d) / (3 * AUFTRAEGE.length)),
     rang: { titel: "Sterne aus Aufträgen", art: "zahl", richtung: "max", wert: sterneGesamt },
     log: d => liste(d, "log") as LogEintrag[],
   };

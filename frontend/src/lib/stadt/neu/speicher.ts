@@ -10,7 +10,7 @@ import { legePlan, neueWelt, neuOrdnen, type Gebaeude, type Haus, type Welt } fr
 export const VERSION = 1;
 
 interface Stand {
-  v: number; seed: number; taler: number; tick: number; naechste: number; rang: number;
+  v: number; sandkasten?: boolean; seed: number; taler: number; tick: number; naechste: number; rang: number;
   planAb: [number, number] | null;
   lager: Record<string, number>; versorgung: Record<string, number>;
   bauten: Gebaeude[]; haeuser: [number, Haus][]; obdachlos: Haus[]; frei: string[];
@@ -19,7 +19,7 @@ interface Stand {
 
 export function alsText(w: Welt): string {
   const s: Stand = {
-    v: VERSION, seed: w.seed, taler: w.taler, tick: w.tick, naechste: w.naechste, rang: w.rang, planAb: w.planAb,
+    v: VERSION, sandkasten: w.sandkasten || undefined, seed: w.seed, taler: w.taler, tick: w.tick, naechste: w.naechste, rang: w.rang, planAb: w.planAb,
     lager: w.lager, versorgung: w.versorgung, bauten: w.bauten, haeuser: [...w.haeuser], obdachlos: w.obdachlos,
     frei: [...w.frei], ereignisse: w.ereignisse.slice(-30),
   };
@@ -31,7 +31,7 @@ export function ausText(text: string, g: Gelaende): Welt | null {
     const s = JSON.parse(text) as Stand;
     if (s.v !== VERSION || !Array.isArray(s.bauten) || !Array.isArray(s.haeuser)) return null;
     if (s.bauten.some(b => !(b.art in BAUTEN) || b.i < 0 || b.j < 0 || b.i + b.w > g.n || b.j + b.h > g.n)) return null;
-    const w = neueWelt(g, s.seed);
+    const w = neueWelt(g, s.seed, !!s.sandkasten);
     Object.assign(w, { taler: s.taler, tick: s.tick, naechste: s.naechste, rang: s.rang, bauten: s.bauten, ereignisse: s.ereignisse ?? [] });
     for (const k of Object.keys(w.lager) as Ware[]) { w.lager[k] = s.lager[k] ?? 0; w.versorgung[k] = s.versorgung[k] ?? 1; }
     w.frei = new Set(s.frei.filter(a => a in BAUTEN)) as Welt["frei"];
