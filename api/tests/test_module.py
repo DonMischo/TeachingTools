@@ -6,7 +6,6 @@ import pytest
 
 from api import exitgame_katalog, tool_catalog
 from api.module import MODUL_ORDNER, MODULE, lade
-from api.routers.tool_sessions import SESSION_TOOLS
 
 SCHEMA = json.loads((MODUL_ORDNER / "modul.schema.json").read_text(encoding="utf-8"))
 
@@ -60,21 +59,12 @@ def test_leerer_ordner_ist_ein_fehler(tmp_path):
         lade(tmp_path)
 
 
-def test_jedes_sitzungswerkzeug_hat_ein_manifest():
-    assert set(MODULE) == set(SESSION_TOOLS)
+def test_kein_werkzeug_steht_doppelt_im_katalog():
+    slugs = [t.slug for t in tool_catalog.CATALOG]
+    assert len(slugs) == len(set(slugs)), "doppelt (von Hand und als Modul)"
 
 
-@pytest.mark.parametrize("slug", sorted(MODULE))
-def test_manifest_gleicht_den_registern(slug):
-    """Tag 1: die Manifeste sind Abschriften. Fällt in Tag 3 weg."""
-    modul = MODULE[slug]
-    eintrag = tool_catalog.BY_SLUG[slug]
-    assert eintrag.surface == modul["bereich"]
-    assert eintrag.capabilities == modul["rechte"]
-    station = modul.get("station")
-    werkzeug = exitgame_katalog.WERKZEUGE.get(slug)
-    assert bool(station) == bool(werkzeug)
-    if station:
-        assert werkzeug["config"] == station["config"]
-        assert werkzeug.get("hinweis") == station.get("hinweis")
-        assert werkzeug["name"] == station.get("vorlagenName", modul["titel"])
+def test_jede_station_nennt_ein_objekt_das_es_gibt():
+    for slug, modul in MODULE.items():
+        objekt = modul.get("station", {}).get("objekt")
+        assert objekt is None or objekt in exitgame_katalog.OBJEKTE, f"{slug}: {objekt}"

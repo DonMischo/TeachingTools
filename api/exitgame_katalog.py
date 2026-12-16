@@ -9,6 +9,8 @@ Muss zum Frontend passen — ein Test dort vergleicht die Schlüssel:
   werkzeuge  → SIM_STATIONEN in frontend/src/components/exitgame/SimStation.tsx
 """
 
+from .module import MODULE
+
 ANSICHTEN = {
     "folien": "Klassisch Folie für Folie.",
     "gebaeude": "Haus: jeder Abschnitt ein Stockwerk, die Tür wird die Treppe hinauf.",
@@ -121,159 +123,19 @@ OBJEKTE = {
 
 # Jedes Werkzeug: was es ist und welche Schlüssel "config" kennt. Ein "?" am
 # Schlüssel heißt optional; "a|b|c" heißt: genau einer dieser Werte.
+# Module nennen das unter "station" in ihrer modul.json; hier steht nur, was
+# kein Modul ist.
+def _station(m: dict) -> dict:
+    st = m["station"]
+    eintrag = {"name": st.get("vorlagenName", m["titel"]), "config": st["config"]}
+    if st.get("hinweis"):
+        eintrag["hinweis"] = st["hinweis"]
+    return eintrag
+
+
 WERKZEUGE = {
-    "gleichungswaage": {
-        "name": "Gleichungswaage",
-        "config": {
-            "gleichung": "Zahlen: eine Gleichung, z.B. '3x + 4 = 19'",
-            "formel": "Variablen: eine Formel, z.B. 'E = m·g·h' (dazu 'nach' und 'werte')",
-            "nach": "Variablen: nach welcher Größe umgestellt wird, z.B. 'h'",
-            "werte": "Variablen: bekannte Werte, z.B. {\"E\": 60, \"m\": 2, \"g\": 10} — der gesuchte bleibt verdeckt, bis die Größe allein steht",
-            "reaktion": "Chemie: eine Reaktion zum Ausgleichen, z.B. 'H2 + O2 -> H2O'",
-        },
-        "hinweis": "Genau eines von gleichung, formel oder reaktion angeben.",
-    },
-    "funktionen": {
-        "name": "Funktionen (Graph + Wertetabelle)",
-        "config": {
-            "term": "Funktionsterm, z.B. 'x^2 - 4'",
-            "von?": "linker Rand der Wertetabelle (Zahl)",
-            "bis?": "rechter Rand (Zahl)",
-            "schritt?": "Schrittweite (Zahl)",
-            "pi?": "true = Achse in Vielfachen von π",
-        },
-    },
-    "vierecke": {
-        "name": "Vierecke",
-        "config": {
-            "form": "quadrat|rechteck|parallelogramm|trapez|raute|drachen",
-            "masse": "Maße als Zahlen, z.B. {\"a\": 8, \"c\": 4, \"h\": 3}",
-            "blatt?": "formen|umfang|flaeche",
-            "rechnung?": "true = Umfang und Fläche werden angezeigt (sonst verborgen)",
-        },
-    },
-    "dreiecke": {
-        "name": "Dreiecke",
-        "config": {
-            "reiter?": "arten|saetze|linien|flaeche",
-            "winkel?": "Startdreieck als Winkel, z.B. {\"alpha\": 50, \"beta\": 60}",
-        },
-    },
-    "geometrie": {
-        "name": "Geometrie (Grundbegriffe)",
-        "config": {
-            "reiter?": "winkel|lage|saetze|symmetrie|koordinaten|uebungen|anwendungen|spiel",
-        },
-    },
-    "kreis": {
-        "name": "Kreis",
-        "config": {
-            "reiter?": "labor|geraden|teile|uebungen|anwendungen|spiel",
-            "r?": "Radius im Kreis-Labor, 0.5 bis 10",
-        },
-        "hinweis": "Das Kreis-Labor zeigt u und A mit Rechenweg — als Kontrolle nutzen oder einen anderen Reiter wählen.",
-    },
-    "koerper": {
-        "name": "Körper",
-        "config": {
-            "reiter?": "labor|netz|linien|zusammen|uebungen|anwendungen|spiel|renovieren|fuellen",
-            "koerper?": "wuerfel|quader|prisma3|prisma6|zylinder|pyramide4|pyramide_r|kegel|kugel|halbkugel|pstumpf|kstumpf",
-            "masse?": "Maße in cm, z.B. beim Quader {\"a\": 4, \"b\": 3, \"c\": 6} (nur mit koerper; werden auf die Reglergrenzen geklemmt)",
-            "zusammen?": "bei reiter zusammen: haus|silo|turm|werkstueck|eistuete",
-        },
-        "hinweis": "Das Labor zeigt V und O mit Rechenweg — für Rechenaufgaben netz oder linien wählen oder das Labor als Kontrolle nutzen.",
-    },
-    "groessen": {"name": "Größen & Einheiten", "config": {"reiter?": "umrechnen|dimensionen"}},
-    "rechenzeichen": {
-        "name": "Rechenzeichen",
-        "config": {"reiter?": "plus|minus|mal|geteilt|quadrat|hoch3|wurzel|vergleich|zahlenstrahl|integral|ableitung"},
-    },
-    "prozent": {"name": "Prozent- und Zinsrechnung", "config": {"reiter?": "anschauen|dreisatz|denkwege|zinsen|ueben|spiel"}},
-    "trigonometrie": {"name": "Trigonometrie", "config": {"reiter?": "kreis|welle|recht|dreieck|aufgaben|anwendung|spiel"}},
-    "stellenwert": {"name": "Stellenwerttafeln", "config": {"reiter?": "tafel|verstehen|ueben|spiele"}},
-    "rechenregeln": {
-        "name": "Rechenregeln",
-        "config": {
-            "term": "Term für Obstkorb oder Rechenzug, z.B. '2 + 3 · (4 − 1)'",
-            "reiter?": "korb|zug|stufen (Standard: korb bzw. stufen bei a/b)",
-            "a": "Stufenzahlen: Zahl, z.B. 3.5",
-            "b": "Stufenzahlen: Stufenzahl, z.B. 100",
-            "art?": "Stufenzahlen: '*' oder ':'",
-        },
-        "hinweis": "Entweder term oder a + b.",
-    },
     "binaerrechner": {"name": "Binär-Rechner", "config": {"zahl": "Startzahl 0-255"}},
-    "abacus": {"name": "Abakus", "config": {"reiter": "single|place"}},
-    "bildformate": {"name": "Digitale Bilder", "config": {"reiter?": "pixel|farben|aufloesung|codieren|formate|bearbeiten|bildfunk|merkblatt|P1|P2|P3"}},
-    "tippen": {"name": "10-Finger-Trainer", "config": {"reiter": "lektionen|wortregen|tastenjagd"}},
-    "maus": {
-        "name": "Maus-Führerschein",
-        "config": {"reiter": "klick|doppelklick|rechtsklick|ziehen|markieren|kopieren|scrollen|tastatur|"
-                             "explorer|fenster|screenshot|suche|apps|aussehen|bedienhilfe|taskleiste|profil"},
-    },
-    "ki": {"name": "KI-Werkstatt", "config": {"reiter": "sprache|bilder|lernen|echt"}},
-    "sonnensystem": {
-        "name": "Sonnensystem",
-        "config": {"reiter": "uebersicht|flug|groessen|entfernungen|kepler|galerie|kodex"},
-    },
-    "kueste": {"name": "Küstendynamik", "config": {"reiter": "profil|draufsicht|gezeiten|galerie|wissen"}},
-    "erdaufbau": {"name": "Aufbau der Erde", "config": {"reiter": "keil|profil|wellen|konvektion|wissen"}},
-    "wilson": {
-        "name": "Wilson-Zyklus",
-        "config": {
-            "reiter": "schnitt|quiz|wissen",
-            "phase?": "ruhe|graben|jung|ozean|subduktion|schliessen|kollision|abtragung",
-        },
-    },
-    "regeln": {
-        "name": "Regel-Labor (MarkovJunior)",
-        "config": {
-            "reiter": "lehrgang|raetsel|labor|beispiele|labyrinthe|gebaeude",
-            "station?": "bei lehrgang: lauf|wachsen|backtracker|bloecke|grundriss",
-            "raetsel?": "bei raetsel: alles|punkte|schach|labyrinth|rundwege",
-        },
-    },
-    "farbmodelle": {"name": "Farbmodelle (Blatt Farben in Digitale Bilder)", "config": {"reiter?": "modelle|hexdez|spiel"}},
-    "markieren": {"name": "Markieren & Bearbeiten", "config": {"reiter?": "techniken|challenge|quellen|beste|spick"}},
-    "pcbau": {"name": "PC-Werkstatt", "config": {"reiter?": "bauen|erkennen|vergleich"}},
-    "algo": {"name": "Algorithmen-Werkstatt", "config": {"reiter?": "automat|fluss|abenteuer"}},
-    "stromkreis": {"name": "Stromkreise", "config": {}, "hinweis": "Öffnet frei mit Batterie, Schalter und Lämpchen."},
-    "stochastik": {"name": "Daten und Stochastik",
-                   "config": {"reiter?": "erfassen|diagramme|kenngroessen|umfrage|experimente|labor|laplace|baum|venn|vierfelder|kombinatorik|zufallsgroessen|ueben|spiel|erfolge"}},
-    "quadratisch": {"name": "Quadratische Funktionen",
-                    "config": {"reiter?": "normal|verschieben|strecken|scheitel|binome|umformen|nullstellen|schnitt|ueben|pruefung|spiel|feuerwehr"}},
-    "stroemung": {"name": "Druck & Strömung",
-                  "config": {"reiter?": "tauchen|roehren|hydraulik|luftdruck|rohrnetz|venturi|heizung|hausanschluss|druckluft|baukasten"}},
-    "diagramme": {"name": "Diagramm-Werkstatt (D2)", "config": {}},
-    "baum": {"name": "Baumleben", "config": {}},
-    "klikk": {"name": "Klikk (Social Media)", "config": {}, "hinweis": "Spielstand nur in diesem Browser."},
-    "medien": {"name": "Geschichte der Medien", "config": {"reiter?": "zeitreise|vergleich|flops|galerie|eilbote|sortieren", "station?": "Station der Zeitreise, die sich öffnet (auch gesperrt), z. B. telegraf"}, "hinweis": "Fortschritt der Zeitreise nur in diesem Browser. Nachrichten (Morse, Fax, Anruf, Pager, SMS) und Höhlenwand gehen an alle aus derselben TaskCrawler-Sitzung."},
-    "leviathan": {"name": "Leviathan", "config": {}, "hinweis": "Spielstand nur in diesem Browser, Standard-Einstellungen."},
-    "playalong": {"name": "Play-Along", "config": {"stueck?": "stomp-clap|bruder-jakob|ode|rondo|becher|pachelbel|walzer"},
-                  "hinweis": "Öffnet das Üben mit genau diesem eingebauten Stück (Ton aus dem eigenen Gerät); ohne Stück frei wählbar."},
-    "kikompass": {"name": "KI-Kompass", "config": {"reiter?": "start|raster|fuehrerschein|portfolio|projekte|workflows"}},
-    "schichten": {
-        "name": "Schichtenmodell",
-        "config": {"reiter": "reise|weg|pakete|wissen|mission|fehler", "modell?": "osi|tcpip"},
-    },
-    "hacking": {"name": "Cyberspace – Hacking-Spiele", "config": {"spiel?": "breach|terminal|knoten|rohre|ice|anruf|schloss|segmente|nadel|abgleich|datenstrom|schaltkreis|quickhack|serverlauf|konsole|assembler|chiffre|bits|gatter|phishing|login|passwort|digipick|glyphen|frequenz|strom|wette|labyrinth"}},
-    "dla": {"name": "Fraktales Wachstum", "config": {"reiter": "flaeche|raum|erklaerung"}},
-    "stadt": {"name": "Stadtentwicklung", "config": {"reiter": "wachstum|planen|sandkasten|erklaerung", "stil?": "roemisch|europaeisch|amerikanisch|residenz|festung|sozialistisch|lateinamerika|orientalisch"}},
-    "erosion": {"name": "Erosion", "config": {"modus?": "fluss|kueste|gestein", "ansicht?": "gelaende|wasser|aenderung|vorher", "kueste?": "steil|flach|deich", "gestein?": "granit|sandstein|kalk|gips|schiefer|basalt|loess|ton|sand"}},
-    "vulkan": {"name": "Vulkane", "config": {"typ?": "schild|schicht|hotspot", "untergrund?": "land|meer"}},
-    "pse": {"name": "Periodensystem", "config": {"element?": "Symbol oder Name, z. B. Fe oder Eisen"}},
-    "atommodelle": {"name": "Atommodelle", "config": {"element?": "Symbol oder Name, z. B. B oder Bor"}},
-    "strukturformeln": {"name": "Strukturformeln", "config": {"name?": "IUPAC-Name, z. B. Ethanol"}},
-    "wfc": {
-        "name": "Wellenfunktionskollaps",
-        "config": {
-            "reiter": "kacheln|vorlage|textur|erklaerung",
-            "satz?": "bei kacheln: landschaft|strassen|rohre",
-            "vorlage?": "bei vorlage: hoehlen|mauer|wege|insel|stadt",
-            "probe?": "bei textur: fels|erde|sand|eis|marmor|stein|holz|parkett|teppich|fachwerk|metall|tapete|beton|putz "
-                      "oder eine Vorlage (hoehlen|mauer|wege|insel|stadt)",
-        },
-    },
+    **{slug: _station(m) for slug, m in MODULE.items() if m.get("station")},
 }
 
 KATALOG = {
