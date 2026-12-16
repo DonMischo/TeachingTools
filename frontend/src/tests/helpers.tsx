@@ -21,11 +21,7 @@ export function makeTeacher(overrides: Partial<TeacherOut> = {}): TeacherOut {
     teacher_role: null,
     klasse: null,
     klasse_id: null,
-    assignments: [],
-    korrektur: 0,
-    notiz: null,
-    av_stunden: null,
-    total_ws: 0,
+    zwei_faktor: false,
     ...overrides,
   };
 }

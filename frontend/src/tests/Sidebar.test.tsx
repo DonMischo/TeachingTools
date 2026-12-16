@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor, act } from "@testing-library/react";
+import { render, screen, waitFor, act, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Sidebar } from "@/components/Sidebar";
@@ -20,7 +20,7 @@ const mockStudent: apiModule.StudentOut = {
   klasse: "5a",
   class_id: 1,
   jahrgang: 5,
-  geschlecht: "m",
+ 
   geburtsdatum: null,
   username: "ben",
   active: true,
@@ -43,6 +43,10 @@ function renderSidebar() {
 /** Ohne Anmeldung steht statt der Leiste nur dieser Knopf in der Ecke. */
 function anmeldeKnopf() {
   return screen.getByRole("button", { name: /anmelden/i });
+}
+
+function absendeKnopf() {
+  return within(screen.getByRole("form", { name: "Mit Zugang anmelden" })).getByRole("button", { name: "Anmelden" });
 }
 
 /** Angemeldet als Lehrkraft — sonst gibt es gar keine Leiste zu prüfen. */
@@ -162,7 +166,7 @@ describe("Sidebar — login flyout", () => {
     await userEvent.type(screen.getByPlaceholderText(/benutzername/i), "anna");
     await userEvent.type(screen.getByPlaceholderText(/passwort/i), "secret");
     await act(async () => {
-      await userEvent.click(screen.getByRole("button", { name: /einloggen/i }));
+      await userEvent.click(absendeKnopf());
     });
 
     await waitFor(() => expect(screen.getByTitle(/Anna Müller/i)).toBeInTheDocument());
@@ -175,9 +179,9 @@ describe("Sidebar — login flyout", () => {
     await userEvent.type(screen.getByPlaceholderText(/benutzername/i), "nobody");
     await userEvent.type(screen.getByPlaceholderText(/passwort/i), "wrong");
     await act(async () => {
-      await userEvent.click(screen.getByRole("button", { name: /einloggen/i }));
+      await userEvent.click(absendeKnopf());
     });
-    await waitFor(() => expect(screen.getByText(/fehlgeschlagen/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
   });
 
   it("logs out and clears session", async () => {

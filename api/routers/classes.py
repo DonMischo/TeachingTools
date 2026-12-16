@@ -53,8 +53,6 @@ class RosterEntry(BaseModel):
     # Kurzform (»Anna B.«), ausser fuer die Klassenleitung dieser Klasse.
     vorname: str
     nachname: str
-    # Nur mit dem schulweiten Schalter »Geschlecht anzeigen« (Admin).
-    geschlecht: str | None = None
     alias: str | None = None
     # Nachteilsausgleich — ausschliesslich fuer die Klassenleitung. Ein
     # Klassensprecher bekommt hier immer eine leere Liste: das sind
@@ -67,14 +65,14 @@ class RosterEntry(BaseModel):
 
 @router.get("/{class_id}/roster", response_model=list[RosterEntry])
 def class_roster(class_id: int, db: Session = Depends(get_db), current=Depends(get_current_user)):
-    """Minimal roster of a class's active students (name + Geschlecht) — enough
+    """Minimal roster of a class's active students (name) — enough
     for a granted Klassensprecher to assign Klassendienste and lay out a Sitzplan
     without the full teacher-only student list."""
     require_class_manager(db, current, class_id)
     rows = (
         db.query(Student)
         .filter(Student.class_id == class_id, Student.active == True)  # noqa: E712
-        .order_by(Student.nachname, Student.vorname)
+        .order_by(Student.vorname, Student.nachname)
         .all()
     )
     scope = NameScope(db, current)
@@ -83,7 +81,6 @@ def class_roster(class_id: int, db: Session = Depends(get_db), current=Depends(g
             id=s.id,
             vorname=s.vorname if scope.full(s) else (s.alias or s.vorname or ""),
             nachname=(s.nachname or "") if scope.full(s) else kurz_nachname(s.nachname),
-            geschlecht=scope.geschlecht(s),
             alias=s.alias,
             nta=list(s.nta or []) if scope.klassenleitung(s) else [],
             geburtstag=scope.birthday(s),

@@ -10,69 +10,26 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..models import Teacher, TeacherAssignment, TeacherRole, Class, StudentGroup, SubjectWochenstunden
-from ..schemas import (
-    TeacherOut, TeacherAssignmentOut, TeacherPreviewResponse, TeacherApplyRequest,
-    TeacherCredentialRow, WochenstundenOut, WochenstundenSet, TeacherKorrekturIn,
-)
+from ..models import Teacher, TeacherRole, Class
+from ..schemas import TeacherOut, TeacherPreviewResponse, TeacherApplyRequest, TeacherCredentialRow
 from ..auth import get_current_teacher, get_current_user, hash_password, require_admin, verify_password
 from ..admin_access import require_admin_feature
 from ..audit import audit
-from .twofa import require_totp
+from .twofa import has_totp, require_totp, switch_off
 from ..password_gen import generate_password
 from ..pw_crypto import encrypt as _pw_encrypt, display_password as _display_password
-from ..seed import GRADES as _KNOWN_GRADES
 
 router = APIRouter(prefix="/api/teachers", tags=["teachers"])
 
 _TRUTHY = {"1", "true", "ja", "yes"}
-# Kurs assignments (Klasse 9/10 Kurssystem) and Wahlpflicht groups aren't tied
-# to one grade — use this as the representative grade for Wochenstunden lookup.
-_GROUP_ASSIGNMENT_GRADE = 9
-
-
-def _extract_grade(code: str) -> int | None:
-    m = re.match(r'^(\d+)', code or "")
-    return int(m.group(1)) if m else None
-
-
-def _ws_lookup(db: Session) -> dict[tuple[str, int], int]:
-    return {(w.subject, w.grade): w.hours for w in db.query(SubjectWochenstunden).all()}
-
-
-def _assignment_out(a: TeacherAssignment) -> TeacherAssignmentOut:
-    if a.group_id and a.group:
-        # Kurs/Wahlpflicht: "Ma I" (group named after the level)
-        label = f"{a.subject} {a.group.name}"
-        return TeacherAssignmentOut(
-            id=a.id, subject=a.subject, group_id=a.group_id,
-            group_name=a.group.name, group_type=a.group.group_type, label=label,
-        )
-    return TeacherAssignmentOut(
-        id=a.id, subject=a.subject, class_id=a.class_id,
-        class_code=a.class_.code if a.class_ else None,
-        label=f"{a.class_.code if a.class_ else '?'} · {a.subject}",
-    )
-
-
-def _assignment_hours(a: TeacherAssignment, ws: dict[tuple[str, int], int]) -> int:
-    if a.group_id:
-        return ws.get((a.subject, _GROUP_ASSIGNMENT_GRADE), 0)
-    grade = _extract_grade(a.class_.code) if a.class_ else None
-    return ws.get((a.subject, grade), 0) if grade is not None else 0
-
-
-def _teacher_out(t: Teacher, ws: dict[tuple[str, int], int] | None = None) -> TeacherOut:
-    ws = ws if ws is not None else {}
-    total_ws = sum(_assignment_hours(a, ws) for a in t.assignments) + t.korrektur
+def _teacher_out(t: Teacher) -> TeacherOut:
     return TeacherOut(
         id=t.id, first_name=t.first_name, last_name=t.last_name, active=t.active, role=t.role,
         username=t.username, nummer=t.nummer, email=t.email,
         teacher_role=t.teacher_role.name if t.teacher_role else None,
         klasse=t.klasse.code if t.klasse else None,
         klasse_id=t.klasse_id,
-        assignments=[_assignment_out(a) for a in t.assignments],
-        korrektur=t.korrektur, notiz=t.notiz, av_stunden=t.av_stunden, total_ws=total_ws,
+        zwei_faktor=has_totp(t),
     )
 
 
@@ -151,25 +108,16 @@ def encrypt_seed_passwords_teachers(db: Session) -> int:
     return migrated
 
 
-def _ohne_deputat(out: TeacherOut) -> TeacherOut:
-    """Dieselbe Lehrkraft ohne ihre Arbeitszeitdaten.
+def _ohne_interna(out: TeacherOut) -> TeacherOut:
+    """Dieselbe Lehrkraft ohne ihre internen Kennungen.
 
-    Name, Fach, Klasse und Mailadresse stehen auf der Schulhomepage — die
-    duerfen bleiben. ``korrektur``, ``notiz`` und ``av_stunden`` (Stunden nach
-    Arbeitsvertrag) stehen dort nicht: das ist die Deputatsrechnung aus der
-    Lehrerdatenverwaltung, also Beschaeftigtendaten, und die gehen Schueler
-    nichts an. ``total_ws`` faellt mit, weil es die Summe daraus ist —
-    andernfalls liesse sich ``korrektur`` daraus zurueckrechnen.
-
-    Die Personalnummer und der Anmeldename gehen ebenfalls nicht raus: beides
-    sind interne Kennungen, keine Kontaktdaten.
+    Name, Klasse und Mailadresse stehen auf der Schulhomepage — die duerfen
+    bleiben. Personalnummer, Anmeldename und der Stand der Zwei-Faktor-
+    Einrichtung gehen Schueler nichts an.
     """
-    out.korrektur = 0
-    out.notiz = None
-    out.av_stunden = None
-    out.total_ws = 0
     out.nummer = None
     out.username = None
+    out.zwei_faktor = False
     return out
 
 
@@ -177,52 +125,10 @@ def _ohne_deputat(out: TeacherOut) -> TeacherOut:
 def list_teachers(db: Session = Depends(get_db), viewer=Depends(get_current_user)):
     """Das Kollegium. Der einzige Weg, auf dem eine TeacherOut bei jemandem
     landen kann, der selbst keine Lehrkraft ist — alle anderen Routen mit
-    diesem Schema haengen an get_current_teacher oder am Recht »Lehrerdaten«."""
+    diesem Schema haengen an get_current_teacher oder am Recht »teachers«."""
     teachers = db.query(Teacher).filter(Teacher.active == True).order_by(Teacher.last_name, Teacher.first_name).all()
-    ws = _ws_lookup(db)
     voll = isinstance(viewer, Teacher)
-    return [_teacher_out(t, ws) if voll else _ohne_deputat(_teacher_out(t, ws))
-            for t in teachers]
-
-
-# ---------------------------------------------------------------------------
-# Wochenstunden config (admin only)
-# ---------------------------------------------------------------------------
-
-@router.get("/wochenstunden", response_model=list[WochenstundenOut])
-def get_wochenstunden(db: Session = Depends(get_db), _: object = Depends(require_admin_feature("teachers"))):
-    return db.query(SubjectWochenstunden).all()
-
-
-@router.put("/wochenstunden", response_model=list[WochenstundenOut])
-def set_wochenstunden(body: list[WochenstundenSet], db: Session = Depends(get_db), _: object = Depends(require_admin_feature("teachers"))):
-    for item in body:
-        row = db.query(SubjectWochenstunden).filter_by(subject=item.subject, grade=item.grade).first()
-        if row:
-            row.hours = item.hours
-        else:
-            db.add(SubjectWochenstunden(subject=item.subject, grade=item.grade, hours=item.hours))
-    db.commit()
-    return db.query(SubjectWochenstunden).all()
-
-
-@router.patch("/{teacher_id}/korrektur", response_model=TeacherOut)
-def set_korrektur(
-    teacher_id: int,
-    body: TeacherKorrekturIn,
-    db: Session = Depends(get_db),
-    _: object = Depends(require_admin_feature("teachers")),
-):
-    t = db.get(Teacher, teacher_id)
-    if not t:
-        raise HTTPException(404, "Teacher not found")
-    t.korrektur = body.korrektur
-    t.notiz = (body.notiz or "").strip() or None
-    if body.av_stunden is not None or body.clear_av_stunden:
-        t.av_stunden = None if body.clear_av_stunden else body.av_stunden
-    db.commit()
-    db.refresh(t)
-    return _teacher_out(t, _ws_lookup(db))
+    return [_teacher_out(t) if voll else _ohne_interna(_teacher_out(t)) for t in teachers]
 
 
 @router.post("/import", response_model=list[TeacherOut])
@@ -263,8 +169,9 @@ def set_password(
     db: Session = Depends(get_db),
     current: Teacher = Depends(get_current_teacher),
 ):
-    # Teachers can set their own password; admins can set any
-    if current.id != teacher_id and current.role != "admin":
+    # Das eigene Passwort aendert man unter »Mein Konto« (POST /api/auth/password,
+    # mit dem bisherigen Passwort). Hier setzt nur ein Admin fremde Passwoerter.
+    if current.role != "admin":
         raise HTTPException(status_code=403, detail="Forbidden")
     teacher = db.get(Teacher, teacher_id)
     if not teacher:
@@ -406,6 +313,24 @@ def reset_password(teacher_id: int, db: Session = Depends(get_db), _: object = D
     )
 
 
+@router.post("/{teacher_id}/reset-2fa", status_code=204)
+def reset_two_factor(
+    teacher_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+    admin: Teacher = Depends(require_admin),
+):
+    """Admin: Zwei-Faktor einer Lehrkraft abschalten (Telefon und
+    Wiederherstellungscodes weg). Nicht delegierbar — sonst koennte, wer
+    Passwoerter zuruecksetzen darf, ein Admin-Konto uebernehmen."""
+    teacher = db.get(Teacher, teacher_id)
+    if not teacher:
+        raise HTTPException(404, "Teacher not found")
+    switch_off(teacher)
+    db.commit()
+    audit("2fa.reset", admin, target=teacher.username or str(teacher.id), request=request, db=db)
+
+
 class UsernameUpdate(BaseModel):
     username: str
 
@@ -444,21 +369,15 @@ def set_teacher_username(teacher_id: int, body: UsernameUpdate, db: Session = De
     teacher.username = username
     db.commit()
     db.refresh(teacher)
-    return _teacher_out(teacher, _ws_lookup(db))
+    return _teacher_out(teacher)
 
 
 # ---------------------------------------------------------------------------
-# Teacher management (admin): Klassenlehrer + teaching assignments
+# Teacher management (admin): Klassenlehrer
 # ---------------------------------------------------------------------------
 
 class KlasseUpdate(BaseModel):
     klasse_id: int | None = None
-
-
-class AssignmentIn(BaseModel):
-    subject: str
-    class_id: int | None = None   # Klasse+Fach
-    group_id: int | None = None   # Klasse 9/10 Kurssystem / Wahlpflicht: Kurs-Gruppe
 
 
 @router.patch("/{teacher_id}/klasse", response_model=TeacherOut)
@@ -477,61 +396,11 @@ def set_klassenlehrer(
     t.klasse_id = body.klasse_id
     db.commit()
     db.refresh(t)
-    return _teacher_out(t, _ws_lookup(db))
-
-
-@router.post("/{teacher_id}/assignments", response_model=TeacherOut, status_code=201)
-def add_assignment(
-    teacher_id: int,
-    body: AssignmentIn,
-    db: Session = Depends(get_db),
-    _: object = Depends(require_admin_feature("teachers")),
-):
-    t = db.get(Teacher, teacher_id)
-    if not t:
-        raise HTTPException(404, "Teacher not found")
-    subject = body.subject.strip()
-    if not subject:
-        raise HTTPException(422, "Fach fehlt")
-    if bool(body.class_id) == bool(body.group_id):
-        raise HTTPException(422, "Entweder Klasse ODER Kurs/Wahlpflicht-Gruppe angeben")
-    if body.class_id and not db.get(Class, body.class_id):
-        raise HTTPException(404, "Class not found")
-    if body.group_id:
-        group = db.get(StudentGroup, body.group_id)
-        if not group:
-            raise HTTPException(404, "Gruppe nicht gefunden")
-        if group.group_type not in ("kurs", "wahlpflicht"):
-            raise HTTPException(422, "Nur Kurs- oder Wahlpflicht-Gruppen zuweisbar")
-
-    exists = db.query(TeacherAssignment).filter_by(
-        teacher_id=teacher_id, class_id=body.class_id, group_id=body.group_id, subject=subject
-    ).first()
-    if not exists:
-        db.add(TeacherAssignment(
-            teacher_id=teacher_id, subject=subject,
-            class_id=body.class_id, group_id=body.group_id,
-        ))
-        db.commit()
-    db.refresh(t)
-    return _teacher_out(t, _ws_lookup(db))
-
-
-@router.delete("/assignments/{assignment_id}", status_code=204)
-def delete_assignment(
-    assignment_id: int,
-    db: Session = Depends(get_db),
-    _: object = Depends(require_admin_feature("teachers")),
-):
-    a = db.get(TeacherAssignment, assignment_id)
-    if not a:
-        raise HTTPException(404)
-    db.delete(a)
-    db.commit()
+    return _teacher_out(t)
 
 
 # ---------------------------------------------------------------------------
-# Lehrerdaten — richer CSV import (number, name, email, Klasse, role) with a
+# Lehrkräfte — richer CSV import (number, name, email, Klasse, role) with a
 # preview/apply diff, mirroring the Schülerdaten import in api/routers/students.py.
 # ---------------------------------------------------------------------------
 

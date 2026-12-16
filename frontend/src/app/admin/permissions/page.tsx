@@ -1,6 +1,5 @@
 "use client";
 import { useEffect } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/AuthContext";
@@ -60,8 +59,7 @@ export default function AdminPermissionsPage() {
   return (
     <div className="page">
       <div>
-        <Link href="/admin" className="text-xs text-muted hover:text-fg">← Admin</Link>
-        <h1 className="text-2xl font-black tracking-tight mt-1">🔑 Berechtigungen</h1>
+        <h1 className="text-2xl font-black tracking-tight">🔑 Berechtigungen</h1>
         <p className="text-muted text-sm mt-1">
           Gib einzelne Admin-Bereiche für Lehrergruppen oder namentlich ausgewählte Lehrkräfte frei.
           Administratoren haben stets vollen Zugriff.

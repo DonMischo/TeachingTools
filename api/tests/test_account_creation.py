@@ -123,7 +123,7 @@ def test_create_teacher_requires_admin(client, teacher_token):
 
 def test_create_student_manually_returns_working_credentials(client, klass, admin, admin_token):
     r = client.post("/api/students",
-                    json={"vorname": "Max", "nachname": "Mustermann", "klasse": "5a", "geschlecht": "m"},
+                    json={"vorname": "Max", "nachname": "Mustermann", "klasse": "5a"},
                     headers=_auth(admin_token))
     assert r.status_code == 201
     row = r.json()
@@ -133,24 +133,19 @@ def test_create_student_manually_returns_working_credentials(client, klass, admi
     assert login.status_code == 200
 
 
-def test_create_student_links_class_and_gender(client, db, klass, admin, admin_token):
-    client.post("/api/students",
-                json={"vorname": "Mia", "nachname": "Lang", "klasse": "5a", "geschlecht": "w"},
-                headers=_auth(admin_token))
-    s = db.query(Student).filter(Student.nachname == "Lang").first()
-    assert s.class_id == klass.id and s.geschlecht == "weiblich"
-
-
-def test_create_student_rejects_invalid_gender(client, klass, admin, admin_token):
+def test_create_student_stores_initial_only(client, db, klass, admin, admin_token):
     r = client.post("/api/students",
-                    json={"vorname": "X", "nachname": "Y", "klasse": "5a", "geschlecht": "?"},
+                    json={"vorname": "Mia", "nachname": "Lang", "klasse": "5a"},
                     headers=_auth(admin_token))
-    assert r.status_code == 422
+    assert r.status_code == 201
+    s = db.query(Student).filter(Student.vorname == "Mia").one()
+    assert s.class_id == klass.id and s.nachname == "L." and s.geschlecht is None
+    assert s.username.startswith(s.ak_code) and len(s.username) == len(s.ak_code) + 2
 
 
 def test_create_student_requires_admin(client, klass, teacher_token):
     r = client.post("/api/students",
-                    json={"vorname": "No", "nachname": "Access", "klasse": "5a", "geschlecht": "m"},
+                    json={"vorname": "No", "nachname": "Access", "klasse": "5a"},
                     headers=_auth(teacher_token))
     assert r.status_code == 403
 
@@ -177,7 +172,7 @@ def test_reset_teacher_password_issues_new_working_password(client, db, admin, a
 
 def test_reset_student_password_issues_new_working_password(client, db, klass, admin, admin_token):
     create = client.post("/api/students",
-                         json={"vorname": "Tom", "nachname": "Turner", "klasse": "5a", "geschlecht": "m"},
+                         json={"vorname": "Tom", "nachname": "Turner", "klasse": "5a"},
                          headers=_auth(admin_token)).json()
     old_pw = create["password"]
 

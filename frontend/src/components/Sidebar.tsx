@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { useBegleiterin } from "@/contexts/BegleiterinContext";
 import { Gesicht } from "@/components/begleiterin/Sprite";
 import { useAuth } from "@/contexts/AuthContext";
+import { KontoAnmelden } from "@/components/KontoAnmelden";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, ClassOut, TransactionOut, StudentGroupOut, GroupType } from "@/lib/api";
 import { useSelectedClass } from "@/contexts/SelectedClassContext";
@@ -128,13 +129,10 @@ function ClassIcon({ cls, size }: { cls: ClassOut; size: string }) {
 }
 
 export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
-  const { auth, ready, login, logout: authLogout } = useAuth();
+  const { auth, ready, logout: authLogout } = useAuth();
   const { selectedClass, setSelectedClass } = useSelectedClass();
   const pathname = usePathname();
   const [loginOpen, setLoginOpen] = useState(false);
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [loginError, setLoginError] = useState("");
 
   const { setPanelOpen } = useSidebarPanel();
   const [pointsOpen, setPointsOpen] = useState(false);
@@ -236,17 +234,6 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
       groupAwardMut.mutate({ id: awardTarget.groupId, points });
     } else {
       txMut.mutate({ class_id: classId, points });
-    }
-  }
-
-  async function handleLogin(e: React.FormEvent) {
-    e.preventDefault();
-    setLoginError("");
-    try {
-      await login(username, password);
-      setLoginOpen(false);
-    } catch {
-      setLoginError("Login fehlgeschlagen");
     }
   }
 
@@ -593,12 +580,7 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
         </div>
         <div className="flex flex-col gap-4 p-4">
           {!auth ? (
-            <form onSubmit={handleLogin} className="flex flex-col gap-3">
-              <input className="input" placeholder="Benutzername" value={username} onChange={(e) => setUsername(e.target.value)} />
-              <input className="input" type="password" placeholder="Passwort" value={password} onChange={(e) => setPassword(e.target.value)} />
-              {loginError && <p className="text-red-400 text-xs">{loginError}</p>}
-              <button type="submit" className="btn-primary w-full">Einloggen</button>
-            </form>
+            <KontoAnmelden onAngemeldet={() => setLoginOpen(false)} />
           ) : (
             <>
               <div className="flex flex-col gap-1">
@@ -621,6 +603,9 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
                   🧩 Verfügbarkeit ({auth.teacher.klasse})
                 </Link>
               )}
+              <Link href="/konto" onClick={() => setLoginOpen(false)} className="btn-secondary text-sm text-center w-full">
+                ⚙️ Mein Konto
+              </Link>
               <button onClick={() => { authLogout(); setLoginOpen(false); }} className="btn-secondary text-sm w-full">Logout</button>
             </>
           )}

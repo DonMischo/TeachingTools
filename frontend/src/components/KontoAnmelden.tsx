@@ -17,7 +17,7 @@ function fehlerText(e: unknown): string {
   const msg = e instanceof Error ? e.message : "";
   try {
     const detail = JSON.parse(msg)?.detail;
-    if (typeof detail === "string" && /zu viele|too many|gesperrt/i.test(detail)) return detail;
+    if (typeof detail === "string" && /zu viele|too many|gesperrt|code/i.test(detail)) return detail;
   } catch { /* kein JSON */ }
   if (/429/.test(msg)) return "Zu viele Versuche. Bitte warte kurz.";
   return "Benutzername oder Passwort stimmt nicht.";
@@ -35,19 +35,27 @@ export function KontoAnmelden({ dunkel = false, autoFocus = true, onAngemeldet }
   const [zeigen, setZeigen] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
+  /** Das Konto hat Zwei-Faktor und dieser Rechner ist (noch) nicht gemerkt. */
+  const [codeNoetig, setCodeNoetig] = useState(false);
+  const [code, setCode] = useState("");
+  const [merken, setMerken] = useState(true);
 
   async function anmelden(e: React.FormEvent) {
     e.preventDefault();
     const name = benutzer.trim();
-    if (!name || !passwort || laeuft) return;
+    if (!name || !passwort || laeuft || (codeNoetig && !code.trim())) return;
     setLaeuft(true);
     setFehler(null);
     try {
-      await login(name, passwort);
+      if (codeNoetig) await login(name, passwort, { code: code.trim(), remember: merken });
+      else await login(name, passwort);
       setPasswort("");
+      setCode("");
+      setCodeNoetig(false);
       onAngemeldet?.();
     } catch (err) {
-      setFehler(fehlerText(err));
+      if (err instanceof Error && err.message.includes("totp_required")) setCodeNoetig(true);
+      else setFehler(fehlerText(err));
     } finally {
       setLaeuft(false);
     }
@@ -69,7 +77,7 @@ export function KontoAnmelden({ dunkel = false, autoFocus = true, onAngemeldet }
         autoCorrect="off"
         spellCheck={false}
         value={benutzer}
-        onChange={e => setBenutzer(e.target.value)}
+        onChange={e => { setBenutzer(e.target.value); setCodeNoetig(false); setCode(""); }}
       />
       <div className="relative">
         <input
@@ -91,12 +99,33 @@ export function KontoAnmelden({ dunkel = false, autoFocus = true, onAngemeldet }
           {zeigen ? "🙈" : "👁"}
         </button>
       </div>
+      {codeNoetig && (
+        <>
+          <input
+            className={`${feld} font-mono`}
+            placeholder="Code aus der App"
+            aria-label="Code aus der App"
+            autoFocus
+            autoComplete="one-time-code"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            value={code}
+            onChange={e => setCode(e.target.value)}
+          />
+          <label className={`flex items-center justify-center gap-2 text-sm ${dunkel ? "text-white/70" : "text-muted"}`}>
+            <input type="checkbox" checked={merken} onChange={e => setMerken(e.target.checked)}
+              className="accent-accent w-4 h-4" />
+            Diesen Rechner 4 Wochen merken
+          </label>
+        </>
+      )}
       {fehler && (
         <p role="alert" className={dunkel
           ? "text-red-300 text-sm text-center bg-red-400/10 rounded-xl px-3 py-2"
           : "text-bad text-sm text-center"}>{fehler}</p>
       )}
-      <button type="submit" disabled={!benutzer.trim() || !passwort || laeuft}
+      <button type="submit" disabled={!benutzer.trim() || !passwort || laeuft || (codeNoetig && !code.trim())}
         className={dunkel
           ? "w-full py-3 rounded-xl font-bold text-white disabled:opacity-40 transition-opacity hover:opacity-90"
           : "btn-primary w-full py-2.5"}

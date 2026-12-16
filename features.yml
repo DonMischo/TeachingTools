@@ -1528,21 +1528,22 @@ verwaltung:
       - Warnungen bei kaputten oder überlappenden Einträgen
 
 admin:
-  - {id: schuelerdaten, name: Schülerdaten, kann: [CSV-Import mit Diff, Zugänge generieren, Export, "Klasse mit anonymen Zugängen anlegen (Kürzel + zwei Buchstaben, z. B. 5bgt), Liste als CSV oder Kärtchen", "Benutzerliste mit Suche, Filtern und Mehrfachauswahl", "Alle Schülerdaten löschen (nur Admin, mit Bestätigung)"]}
-  - {id: lehrerdaten, name: Lehrerdaten, kann: [Konten und Lehrerrollen verwalten]}
-  - {id: schuelerkarten, name: Schülerkarten, kann: [Felder und Klassen wählen, Drucklayout, PDF-Export, "Dieselben Karten als »Kärtchen drucken« für neue Zugänge in der Benutzerverwaltung (Felder wählbar, Anleitung zum Anmelden als Fußzeile)"]}
+  - {id: admin_oberflaeche, name: Admin-Oberfläche, kann: ["Bereiche links nach Themen (Personen, Darstellung, Angebot, Schule), rechts der gewählte Bereich"]}
+  - {id: schuelerdaten, name: Schülerdaten, kann: ["Gespeichert werden nur Vorname, abgekürzter Nachname und Klasse (Abschlussklasse)", CSV-Import mit Diff, Zugänge generieren, Export, "Klasse mit anonymen Zugängen anlegen (Abschlussklasse + zwei Buchstaben, z. B. AK2032bgt), Liste als CSV oder Kärtchen", "Kärtchen drucken für neue Zugänge (Felder wählbar, Anleitung zum Anmelden als Fußzeile)", "Benutzerliste mit Suche, Filtern und Mehrfachauswahl", "Alle Schülerdaten löschen (nur Admin, mit Bestätigung)"]}
+  - {id: lehrkraefte, name: Lehrkräfte-Konten, kann: [Konten und Lehrerrollen verwalten, CSV-Import, Klassenleitung setzen, "Verlorenes Zwei-Faktor zurücksetzen (nur Admin)"]}
   - {id: module, name: Module, kann: ["Jede Simulation, Aktivität und jedes Werkzeug schulweit mit einem Schalter aus- oder einschalten (nur Admin); Aus steht über allen Klassen- und Gruppenregeln", Sehen, welche Module voneinander abhängen]}
   - {id: freigaben, name: Werkzeug-Freigaben, kann: [Je Werkzeug, Fähigkeit und Zielgruppe erlauben oder sperren, "Ausgeschaltete Simulationen verschwinden auch aus TaskCrawler-Stationen, Erfolgen und für Gäste"]}
   - {id: admin_rechte, name: Admin-Rechte, kann: [Admin-Bereiche an Lehrerrollen oder einzelne Lehrkräfte vergeben]}
   - {id: generatoren, name: Aufgaben-Generatoren, kann: [Eigene Übungsthemen deklarativ anlegen]}
   - {id: darstellung, name: Darstellung, kann: [Farbschema, Icon-Stil Fantasy/Cyberpunk/Emoji, Hell/Dunkel]}
   - {id: style_pack, name: Style Pack, kann: [ZIP mit Logo, Icons und Farben]}
-  - {id: schuleinstellungen, name: Schuleinstellungen, kann: [Dauer des Gastzugangs, Anzeige von Schülerdaten]}
+  - {id: schuleinstellungen, name: Schuleinstellungen, kann: [Dauer des Gastzugangs, Bundesland für die Ferientermine]}
   - {id: quellen, name: Quellen und Lizenzen, kann: [Quellen nach Werkzeug, npm-Lizenzen aus node_modules, ungeklärte Rechte markiert]}
 
 datenschutz_sicherheit:
-  - Schülernamen außerhalb von Klassenleitung und Datenverwaltung nur als »Vorname N.«
-  - Zwei-Faktor (TOTP) für Lehrkraft-Passwörter und Zugangsdaten-Export
+  - Von Schüler:innen werden nur Vorname, abgekürzter Nachname und Klasse gespeichert
+  - Jedes Konto ändert unter »Mein Konto« sein Passwort selbst
+  - Zwei-Faktor (TOTP) für Lehrkräfte bei der Anmeldung (Rechner 4 Wochen merkbar), für Lehrkraft-Passwörter und Zugangsdaten-Export
   - bcrypt für Logins, Fernet-Verschlüsselung für druckbare Zugangsdaten
   - Login-Drossel gegen Passwort-Raten - höchstens 10 Fehlversuche je Benutzername in 10 Minuten
   - Audit-Log für sicherheitsrelevante Zugriffe, zehn Schuljahre aufbewahrt

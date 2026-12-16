@@ -40,6 +40,7 @@ import { KlasseAnlegen } from "@/components/admin/benutzer/KlasseAnlegen";
 import { AlleSchuelerLoeschen } from "@/components/admin/benutzer/AlleSchuelerLoeschen";
 import { zeilenAus, filtere } from "@/components/admin/benutzer/BenutzerTabelle";
 import type { ClassOut, StudentOut, TeacherOut } from "@/lib/api";
+import { akCode } from "@/lib/schoolyear";
 
 function mitQuery(ui: React.ReactNode) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -51,7 +52,7 @@ const klasse = (code: string, id = 1) => ({ id, code, display_name: `Klasse ${co
 function schueler(over: Partial<StudentOut>): StudentOut {
   return {
     id: 1, nummer: null, nachname: "Muster", vorname: "Anna", klasse: "5a", class_id: 1, jahrgang: 5,
-    geschlecht: null, display_name: "Anna M.", geburtsdatum: null, username: "a.muster12", active: true,
+    display_name: "Anna M.", geburtsdatum: null, username: "a.muster12", active: true,
     alias: null, nta: [], has_credentials: true, ...over,
   };
 }
@@ -110,7 +111,7 @@ describe("Tabelle", () => {
   it("sortiert nach Klasse, erkennt Klassenkonten und trennt Admins", () => {
     const z = zeilenAus(students, teachers);
     // Klassenkonten (ohne Nachnamen) stehen in ihrer Klasse vorn
-    expect(z.student.map(r => r.name)).toEqual(["5bgt", "Abel, Ali", "Zander, Zoe"]);
+    expect(z.student.map(r => r.name)).toEqual(["5bgt", "Ali Abel", "Zoe Zander"]);
     expect(z.student[0].anonym).toBe(true);
     expect(z.admin.map(r => r.name)).toEqual(["Admin, Ada"]);
     expect(z.teacher.map(r => [r.name, r.klasse, r.zugang])).toEqual([["Lehrer, Lea", "5b", false]]);
@@ -141,7 +142,7 @@ describe("Klasse anlegen", () => {
     const anzahl = screen.getByLabelText("Anzahl Schüler:innen");
     await userEvent.clear(anzahl);
     await userEvent.type(anzahl, "2");
-    expect(screen.getByText(/5bgt/)).toBeInTheDocument(); // Vorschau
+    expect(screen.getByText(`${akCode("5b")}gt`)).toBeInTheDocument(); // Vorschau
     await userEvent.click(screen.getByRole("button", { name: "2 Zugänge für 5b anlegen" }));
 
     expect(createClassAccounts).toHaveBeenCalledWith("5b", 2);

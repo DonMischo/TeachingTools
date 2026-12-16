@@ -1,3 +1,4 @@
+import hashlib
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -40,6 +41,39 @@ def create_access_token(data: dict) -> str:
     payload = {**data, "exp": expire, "jti": jti}
     # Enforce HS256 — never accept algorithm substitution
     return jwt.encode(payload, settings.secret_key, algorithm="HS256")
+
+
+# ── Gemerkter Rechner (Zwei-Faktor) ─────────────────────────────────────────
+# Eigener Schluessel: so kann dieses Token nie als Anmeldung durchgehen
+# (get_current_user haelt jeden unbekannten "type" fuer eine Lehrkraft).
+
+DEVICE_TRUST_DAYS = 28
+
+
+def _device_key() -> str:
+    return settings.secret_key + "|trusted-device"
+
+
+def _device_fingerprint(teacher: Teacher) -> str:
+    """Neues Passwort oder neu eingerichteter Faktor entwerten gemerkte Rechner."""
+    raw = f"{teacher.totp_secret}|{teacher.password_hash}"
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def create_device_token(teacher: Teacher) -> str:
+    expire = datetime.now(timezone.utc) + timedelta(days=DEVICE_TRUST_DAYS)
+    payload = {"sub": str(teacher.id), "fp": _device_fingerprint(teacher), "exp": expire}
+    return jwt.encode(payload, _device_key(), algorithm="HS256")
+
+
+def device_is_trusted(token: str | None, teacher: Teacher) -> bool:
+    if not token:
+        return False
+    try:
+        payload = jwt.decode(token, _device_key(), algorithms=["HS256"])
+    except JWTError:
+        return False
+    return payload.get("sub") == str(teacher.id) and payload.get("fp") == _device_fingerprint(teacher)
 
 
 # Grenzen fuer die einstellbare Fensterlaenge: kuerzer als eine Viertelstunde

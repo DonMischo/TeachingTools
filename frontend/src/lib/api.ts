@@ -26,6 +26,7 @@ export type ClassOut = {
   symbol_emoji: string | null;
   symbol_image: string | null;
   total_points: number;
+  ak_code?: string | null;
   ksprecher_can_edit?: boolean;
 };
 
@@ -37,7 +38,6 @@ export type StudentOut = {
   klasse: string;
   class_id: number | null;
   jahrgang: number | null;
-  geschlecht: string | null;
   /** Immer die Kurzform »Anna B.« — was angezeigt werden darf, egal wer fragt. */
   display_name: string;
   /** Nur für die Klassenleitung, und nur wenn er ansteht (±5 Tage). Sonst null. */
@@ -48,6 +48,9 @@ export type StudentOut = {
   nta: number[];
   has_credentials: boolean;
 };
+
+/** Beim Anmelden mit Zwei-Faktor: Code aus der App, und ob dieser Rechner 4 Wochen gemerkt wird. */
+export type ZweiterFaktor = { code: string; remember: boolean };
 
 export type StudentCredentialRow = {
   id: number;
@@ -72,54 +75,27 @@ export type MeOut = {
   student?: StudentOut;
 };
 
-export type StudentCardData = {
-  id: number;
-  nachname: string;
-  vorname: string;
-  klasse: string;
-  username: string | null;
-  fields: Record<string, string>;
-};
-
 export type StudentDiffRow = {
   key: string;
   action: "new" | "update" | "unchanged";
   csv_data: Record<string, string>;
   db_data: Record<string, string> | null;
   changed_fields: string[];
+  /** Warnung zu dieser Zeile, etwa bei uneindeutiger Zuordnung. */
+  hinweis?: string | null;
 };
 
 export type StudentAbsentRow = { id: number; nachname: string; vorname: string; klasse: string };
-export type StudentCandidate = { id: number; nachname: string; vorname: string; klasse: string };
-export type StudentFieldConflict = { field: string; db_val: string; csv_val: string };
-export type StudentEnrichRow = {
-  key: string;
-  status: "matched" | "ambiguous" | "unmatched";
-  csv_data: Record<string, string>;
-  match: StudentCandidate | null;
-  candidates: StudentCandidate[];
-  extra_writes: Record<string, string>;
-  conflicts: StudentFieldConflict[];
-  outdated: boolean;
-};
-
 export type StudentPreviewResponse = {
-  mode: "roster" | "enrichment";
   diff: StudentDiffRow[];
   absent: StudentAbsentRow[];
-  enrich: StudentEnrichRow[];
-  extra_columns: string[];
-  names_swapped: boolean;
   summary: Record<string, number>;
 };
 
-export type StudentResolution = { key: string; student_id: number; take_fields: string[] };
 export type StudentApplyBody = {
-  mode: "roster" | "enrichment";
   selected_keys?: string[];
   csv_data?: Record<string, Record<string, string>>;
   delete_ids?: number[];
-  resolutions?: StudentResolution[];
 };
 
 export type SportfestDiscipline = {
@@ -356,17 +332,6 @@ export type BarometerPublicResults = {
   })[];
 };
 
-export type TeacherAssignmentOut = {
-  id: number;
-  subject: string;
-  class_id: number | null;
-  class_code: string | null;
-  group_id: number | null;
-  group_name: string | null;
-  group_type: "kurs" | "wahlpflicht" | null;
-  label: string;
-};
-
 export type TeacherOut = {
   id: number;
   first_name: string;
@@ -379,11 +344,7 @@ export type TeacherOut = {
   teacher_role: string | null;
   klasse: string | null;
   klasse_id: number | null;
-  assignments: TeacherAssignmentOut[];
-  korrektur: number;
-  notiz: string | null;
-  av_stunden: number | null;
-  total_ws: number;
+  zwei_faktor: boolean;
 };
 
 export type TeacherCredentialRow = {
@@ -393,12 +354,6 @@ export type TeacherCredentialRow = {
   role: string;
   username: string;
   password: string | null;
-};
-
-export type WochenstundenOut = {
-  subject: string;
-  grade: number;
-  hours: number;
 };
 
 export type CalendarEntryOut = {
@@ -425,12 +380,6 @@ export type CalendarMeta = {
   categories: string[];
   tags: CalendarTagOut[];
   bundeslaender: Record<string, string>;
-};
-
-/** Schulweite Schalter dafür, welche Schülerdaten das Backend herausgibt.
- *  Lesen darf jede:r Angemeldete, setzen nur ein Admin. */
-export type DisplaySettingsOut = {
-  show_geschlecht: boolean;
 };
 
 export type SchoolSettingsOut = {
@@ -2618,28 +2567,13 @@ export const api = {
     setKsprecherEdit: (id: number, enabled: boolean) =>
       apiFetch<ClassOut>(`classes/${id}/ksprecher-edit`, { method: "PATCH", body: JSON.stringify({ enabled }) }),
     myManagement: () => apiFetch<{ class_id: number | null }>("classes/my-management"),
-    roster: (id: number) => apiFetch<{ id: number; vorname: string; nachname: string; geschlecht: string | null; alias: string | null; nta: number[]; geburtstag: string | null }[]>(`classes/${id}/roster`),
+    roster: (id: number) => apiFetch<{ id: number; vorname: string; nachname: string; alias: string | null; nta: number[]; geburtstag: string | null }[]>(`classes/${id}/roster`),
   },
   teachers: {
     list: () => apiFetch<TeacherOut[]>("teachers"),
     setKlasse: (teacherId: number, klasse_id: number | null) =>
       apiFetch<TeacherOut>(`teachers/${teacherId}/klasse`, {
         method: "PATCH", body: JSON.stringify({ klasse_id }),
-      }),
-    addAssignment: (teacherId: number, body: { subject: string; class_id?: number | null; group_id?: number | null }) =>
-      apiFetch<TeacherOut>(`teachers/${teacherId}/assignments`, {
-        method: "POST", body: JSON.stringify(body),
-      }),
-    deleteAssignment: (assignmentId: number) =>
-      apiFetch<void>(`teachers/assignments/${assignmentId}`, { method: "DELETE" }),
-    setKorrektur: (teacherId: number, body: { korrektur: number; notiz?: string | null; av_stunden?: number; clear_av_stunden?: boolean }) =>
-      apiFetch<TeacherOut>(`teachers/${teacherId}/korrektur`, {
-        method: "PATCH", body: JSON.stringify(body),
-      }),
-    getWochenstunden: () => apiFetch<WochenstundenOut[]>("teachers/wochenstunden"),
-    setWochenstunden: (rows: WochenstundenOut[]) =>
-      apiFetch<WochenstundenOut[]>("teachers/wochenstunden", {
-        method: "PUT", body: JSON.stringify(rows),
       }),
     preview: (file: File) => {
       const fd = new FormData();
@@ -2663,6 +2597,9 @@ export const api = {
       apiFetch<TeacherCredentialRow>("teachers", { method: "POST", body: JSON.stringify(body) }),
     resetPassword: (teacherId: number) =>
       apiFetch<TeacherCredentialRow>(`teachers/${teacherId}/reset-password`, { method: "POST" }),
+    /** Zwei-Faktor einer Lehrkraft abschalten, wenn das Telefon weg ist. Nur Admins. */
+    reset2fa: (teacherId: number) =>
+      apiFetch<void>(`teachers/${teacherId}/reset-2fa`, { method: "POST" }),
     setUsername: (teacherId: number, username: string) =>
       apiFetch<TeacherOut>(`teachers/${teacherId}/username`, { method: "PATCH", body: JSON.stringify({ username }) }),
     delete: (teacherId: number) =>
@@ -2750,8 +2687,11 @@ export const api = {
       }),
   },
   auth: {
-    login: (username: string, password: string) =>
-      apiFetch<TokenOut>("auth/login", { method: "POST", body: JSON.stringify({ username, password }) }),
+    login: (username: string, password: string, zweiterFaktor?: ZweiterFaktor) =>
+      apiFetch<TokenOut>("auth/login", { method: "POST", body: JSON.stringify({ username, password, ...zweiterFaktor }) }),
+    /** Das eigene Passwort ändern. */
+    changePassword: (current: string, neu: string) =>
+      apiFetch<void>("auth/password", { method: "POST", body: JSON.stringify({ current, new: neu }) }),
     logout: () => apiFetch<void>("auth/logout", { method: "POST" }),
     me: () => apiFetch<MeOut>("auth/me"),
   },
@@ -2767,11 +2707,6 @@ export const api = {
   },
 
   school: {
-    displaySettings: () => apiFetch<DisplaySettingsOut>("school/display-settings"),
-    setDisplaySettings: (show_geschlecht: boolean) =>
-      apiFetch<DisplaySettingsOut>("school/display-settings", {
-        method: "PUT", body: JSON.stringify({ show_geschlecht }),
-      }),
     toolFaecher: () => apiFetch<ToolFaecherOut>("school/tool-faecher"),
     /** null = zurück zur Voreinstellung. Nur Admins. */
     setToolFaecher: (slug: string, faecher: string[] | null) =>
@@ -2799,17 +2734,12 @@ export const api = {
       return fetch("/api/students/import", { method: "POST", credentials: "include", body: fd })
         .then(async r => { if (!r.ok) throw new Error(await r.text()); return r.json(); });
     },
-    generateCredentials: (body?: { username_field?: string | null; password_field?: string | null }) =>
-      apiFetch<{ rows: StudentCredentialRow[]; errors: string[] }>("students/generate-credentials", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body ?? {}),
-      }),
-    fieldKeys: () => apiFetch<string[]>("students/field-keys"),
-    deleteField: (key: string) =>
-      apiFetch<{ removed: number }>(`students/fields?key=${encodeURIComponent(key)}`, { method: "DELETE" }),
+    generateCredentials: () =>
+      apiFetch<{ rows: StudentCredentialRow[]; errors: string[] }>("students/generate-credentials", { method: "POST" }),
     downloadCredentials: (klasse?: string) =>
       fetch(`/api/students/credentials/download${klasse ? `?klasse=${encodeURIComponent(klasse)}` : ""}`,
             { credentials: "include" }),
-    create: (body: { vorname: string; nachname: string; klasse: string; geschlecht: string }) =>
+    create: (body: { vorname: string; nachname: string; klasse: string }) =>
       apiFetch<StudentCredentialRow>("students", { method: "POST", body: JSON.stringify(body) }),
     resetPassword: (studentId: number) =>
       apiFetch<StudentCredentialRow>(`students/${studentId}/reset-password`, { method: "POST" }),
@@ -2825,11 +2755,9 @@ export const api = {
     /** Nur Admins: alle Schülerkonten samt Daten löschen. `confirm` muss »LÖSCHEN« sein. */
     deleteAll: (confirm: string) =>
       apiFetch<{ deleted: number }>("students/delete-all", { method: "POST", body: JSON.stringify({ confirm }) }),
-    preview: (file: File, mode: "roster" | "enrichment" = "roster", listYear = 0) => {
+    preview: (file: File) => {
       const fd = new FormData();
       fd.append("file", file);
-      fd.append("mode", mode);
-      fd.append("list_year", String(listYear));
       return fetch("/api/students/preview", { method: "POST", credentials: "include", body: fd })
         .then(async r => { if (!r.ok) throw new Error(await r.text()); return r.json() as Promise<StudentPreviewResponse>; });
     },
@@ -2839,10 +2767,6 @@ export const api = {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       }),
-    cardData: (klasse?: string) => {
-      const q = klasse ? `?klasse=${encodeURIComponent(klasse)}` : "";
-      return apiFetch<StudentCardData[]>(`students/card-data${q}`);
-    },
   },
   sportfest: {
     disciplines: {

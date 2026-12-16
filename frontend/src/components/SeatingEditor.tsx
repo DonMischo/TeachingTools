@@ -79,16 +79,6 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-function interleave<T>(a: T[], b: T[]): T[] {
-  const out: T[] = [];
-  const n = Math.max(a.length, b.length);
-  for (let i = 0; i < n; i++) {
-    if (i < a.length) out.push(a[i]);
-    if (i < b.length) out.push(b[i]);
-  }
-  return out;
-}
-
 // Preferred display name: the alias if set, otherwise the first name (no surname).
 function baseDisplayName(s: StudentOut): string {
   return (s.alias?.trim() || s.vorname || "").trim();
@@ -100,11 +90,14 @@ function capName(name: string, max = 13): string {
   return name.length > max ? name.slice(0, max - 1).trimEnd() + "…" : name;
 }
 
+// Gespeichert ist nur noch die Abkürzung (»M.«, bei Gleichstand »Me.«).
+const initial = (nachname: string) => nachname.endsWith(".") ? nachname : `${nachname[0]}.`;
+
 // Alias/first name + abbreviated surname (e.g. "Lena B.") — used in the seat
 // assignment dropdown so teachers can always tell students apart.
 function dropdownName(s: StudentOut): string {
   const base = baseDisplayName(s);
-  return s.nachname ? `${base} ${s.nachname[0]}.` : base;
+  return s.nachname ? `${base} ${initial(s.nachname)}` : base;
 }
 
 // Dynamic font (mm): shrink `baseMm` just enough that the longest word fits
@@ -184,17 +177,10 @@ export function SeatingEditor({ scope }: { scope: SeatingScope }) {
     queryKey: ["roster", classId], queryFn: () => api.classes.roster(classId!),
     enabled: !!cls && grantedHere,
   });
-  // Ohne den schulweiten Schalter liefert das Backend gar kein Geschlecht —
-  // dann gibt es auch nichts abwechselnd zu setzen.
-  const { data: display } = useQuery({
-    queryKey: ["display-settings"], queryFn: api.school.displaySettings,
-    staleTime: 5 * 60_000,
-  });
-  const geschlechtNutzbar = display?.show_geschlecht ?? false;
   const students: StudentOut[] = useMemo(() => isTeacher ? teacherStudents : roster.map(r => ({
     id: r.id, nummer: null, nachname: r.nachname, vorname: r.vorname,
     display_name: `${r.alias || r.vorname} ${r.nachname}`.trim(), klasse: cls?.code ?? "",
-    class_id: classId!, jahrgang: null, geschlecht: r.geschlecht, geburtsdatum: r.geburtstag,
+    class_id: classId!, jahrgang: null, geburtsdatum: r.geburtstag,
     username: null, active: true, alias: r.alias, nta: r.nta, has_credentials: false,
   })), [isTeacher, teacherStudents, roster, cls?.code, classId]);
   // Seat label per student: alias/first name, disambiguated with the surname
@@ -209,7 +195,7 @@ export function SeatingEditor({ scope }: { scope: SeatingScope }) {
     for (const s of students) {
       const b = baseDisplayName(s);
       const dup = (counts.get(b.toLowerCase()) ?? 0) > 1;
-      m.set(s.id, dup && s.nachname ? `${capName(b)} ${s.nachname[0]}.` : capName(b));
+      m.set(s.id, dup && s.nachname ? `${capName(b)} ${initial(s.nachname)}` : capName(b));
     }
     return m;
   }, [students]);
@@ -257,7 +243,6 @@ export function SeatingEditor({ scope }: { scope: SeatingScope }) {
     setZoom(neu);
     try { localStorage.setItem(ZOOM_KEY, String(neu)); } catch { /* not persisted */ }
   };
-  const [alternate, setAlternate] = useState(false);
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const savedRef = useRef<string>("");
 
@@ -404,15 +389,7 @@ export function SeatingEditor({ scope }: { scope: SeatingScope }) {
     slots.sort((a, b) => a.y - b.y || a.x - b.x);
 
     const available = students.filter(s => !fixedStudentIds.has(s.id));
-    let pool: StudentOut[];
-    if (alternate && geschlechtNutzbar) {
-      const boys = shuffle(available.filter(s => s.geschlecht === "männlich"));
-      const girls = shuffle(available.filter(s => s.geschlecht === "weiblich"));
-      const others = shuffle(available.filter(s => s.geschlecht !== "männlich" && s.geschlecht !== "weiblich"));
-      pool = interleave(boys, girls).concat(others);
-    } else {
-      pool = shuffle(available);
-    }
+    const pool = shuffle(available);
 
     const assign = new Map<string, number | null>();
     slots.forEach((slot, i) => assign.set(`${slot.itemId}:${slot.seatId}`, pool[i]?.id ?? null));
@@ -642,12 +619,6 @@ export function SeatingEditor({ scope }: { scope: SeatingScope }) {
             title="Alle nicht gesperrten Plätze leeren (gesperrte bleiben)"
             className="text-sm px-4 py-2 rounded-xl border border-line text-muted hover:bg-surface-hover"
           >🧹 Plätze leeren</button>
-          {geschlechtNutzbar && (
-            <label className="flex items-center gap-2 text-sm text-muted">
-              <input type="checkbox" checked={alternate} onChange={e => setAlternate(e.target.checked)} className="accent-accent w-4 h-4" />
-              Junge/Mädchen abwechselnd
-            </label>
-          )}
         </div>
       )}
       </div>

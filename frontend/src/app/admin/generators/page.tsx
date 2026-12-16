@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, GeneratorDefOut } from "@/lib/api";
@@ -76,7 +75,6 @@ export default function AdminGeneratorsPage() {
 
   return (
     <div className="page">
-      <Link href="/admin" className="text-xs text-muted hover:text-fg">← Zurück</Link>
       <div>
         <h1 className="text-2xl font-black tracking-tight">🧮 Aufgaben-Generatoren</h1>
         <p className="text-muted text-sm mt-1">

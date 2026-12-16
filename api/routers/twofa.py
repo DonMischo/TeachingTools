@@ -1,16 +1,14 @@
-"""Zwei-Faktor fuer Lehrkraftkonten — Einrichtung und Step-up.
+"""Zwei-Faktor fuer Lehrkraftkonten — Einrichtung, Anmeldung und Step-up.
 
-Angemeldet bleibt man hier wie bisher mit Benutzername und Passwort: der zweite
-Faktor haengt nicht am Login, sondern an zwei einzelnen Handgriffen, bei denen
-ein Klarpasswort ueber die Leitung geht.
+Ist Zwei-Faktor eingerichtet, wirkt er an drei Stellen:
 
+  * **Anmeldung** — ``check_login_code``: nach dem Passwort ein Code. Ein Rechner,
+    den man dabei merken laesst, fragt vier Wochen lang nicht mehr
+    (api/auth.py, ``create_device_token``).
   * **Step-up** — ``require_totp``: das Passwort einer Lehrkraft ansehen. Bei
-    *jedem* Abruf ein frischer Code. Eine uebernommene Sitzung reicht dann
-    nicht mehr, es braucht auch das Telefon.
+    *jedem* Abruf ein frischer Code.
   * **Voraussetzung** — ``has_totp``: eine Klassenleitung, die die Zugangsdaten
-    ihrer Klasse exportieren will, muss Zwei-Faktor eingerichtet haben. Hier
-    genuegt die eingerichtete Einrichtung; einen Code pro Abruf zu verlangen
-    waere fuer eine Liste, die man am Elternabend austeilt, unverhaeltnismaessig.
+    ihrer Klasse exportieren will, muss Zwei-Faktor eingerichtet haben.
 
 Die Kryptografie steckt in api/totp.py (aus dem Werkstatt-Tool uebernommen).
 """
@@ -69,7 +67,7 @@ def require_totp(db: Session, user: Teacher, code: str | None) -> None:
     if not has_totp(user):
         raise HTTPException(
             403,
-            "Dafür braucht dein Konto Zwei-Faktor. Einzurichten unter »Konto → Zwei-Faktor«.",
+            "Dafür braucht dein Konto Zwei-Faktor. Einzurichten unter »Mein Konto«.",
         )
     _bremse(user.id)
     counter = totp_lib.verify(user.totp_secret, code or "", user.totp_last_counter)
@@ -79,6 +77,34 @@ def require_totp(db: Session, user: Teacher, code: str | None) -> None:
     _FEHLVERSUCHE.pop(user.id, None)   # gelungen: Zaehler zurueck auf null
     user.totp_last_counter = counter
     db.commit()
+
+
+def switch_off(user: Teacher) -> None:
+    """Zwei-Faktor komplett abschalten (ohne Commit)."""
+    user.totp_secret = None
+    user.totp_confirmed = False
+    user.totp_last_counter = 0
+    user.recovery_codes = "[]"
+
+
+def check_login_code(db: Session, user: Teacher, code: str, request: Request) -> None:
+    """Der zweite Faktor beim Anmelden: Code aus der App oder ein
+    Wiederherstellungscode. Letzterer schaltet Zwei-Faktor ab (Telefon weg)."""
+    _bremse(user.id)
+    counter = totp_lib.verify(user.totp_secret, code, user.totp_last_counter)
+    if counter is not None:
+        _FEHLVERSUCHE.pop(user.id, None)
+        user.totp_last_counter = counter
+        db.commit()
+        return
+    if totp_lib.consume_recovery_code(user.recovery_codes, code) is not None:
+        _FEHLVERSUCHE.pop(user.id, None)
+        switch_off(user)
+        db.commit()
+        audit("2fa.recovery.used", user, target=user.username or str(user.id), request=request, db=db)
+        return
+    _FEHLVERSUCHE.setdefault(user.id, []).append(time.time())
+    raise HTTPException(401, "Der Code stimmt nicht (oder wurde schon benutzt).")
 
 
 # ── Schemas ────────────────────────────────────────────────────────────────
@@ -173,10 +199,7 @@ def disable(
     """
     if not current.password_hash or not verify_password(body.password, current.password_hash):
         raise HTTPException(403, "Passwort stimmt nicht.")
-    current.totp_secret = None
-    current.totp_confirmed = False
-    current.totp_last_counter = 0
-    current.recovery_codes = "[]"
+    switch_off(current)
     db.commit()
     audit("2fa.disable", current, target=current.username or str(current.id),
           request=request, db=db)

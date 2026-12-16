@@ -171,13 +171,14 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **[Kalender](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#kalender)** — Schuljahreskalender mit Zielgruppen, Ferien und ICS
 - **[Fragmente](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#fragmente)** — Pinnwände für Material und Recherche mit Zugriffsrechten
 - **[Startseiten-Slideshow](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#startseiten-slideshow)** — Kiosk-Ansicht für den Bildschirm im Schulflur
-- **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Schüler- und Lehrerdaten (Klassen mit Zugängen anlegen), Freigaben, Module schulweit ein- und ausschalten (aus gilt auch für Klassen mit eigener Regel; eine ausgeschaltete Simulation ist auch als Station, in den Erfolgen und für Gäste weg), Darstellung, Quellen
+- **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Bereiche nach Themen in einer Seitenliste; Konten von Schüler:innen und Lehrkräften (Klassen mit Zugängen anlegen, Klassenleitung), Freigaben, Module schulweit ein- und ausschalten (aus gilt auch für Klassen mit eigener Regel; eine ausgeschaltete Simulation ist auch als Station, in den Erfolgen und für Gäste weg), Darstellung, Quellen
 
 ### 🔒 Rollen und Datenschutz
 
 - Rollen: Admin, Lehrkraft, Klassenlehrkraft, Schüler, Gast
-- Schülernamen außerhalb der Klassenleitung nur als »Vorname N.«
-- 2FA für Lehrkräfte, verschlüsselte Zugangsdaten, Audit-Log, Login-Drossel gegen Passwort-Raten
+- Von Schüler:innen werden nur Vorname, abgekürzter Nachname und Klasse gespeichert; Klassenzugänge heißen nach der Abschlussklasse (z. B. AK2032bgt)
+- Unter »Mein Konto« ändert jedes Konto sein Passwort; Lehrkräfte und Admins schalten dort 2FA ein (Code bei der Anmeldung, Rechner 4 Wochen merkbar)
+- Verschlüsselte Zugangsdaten, Audit-Log, Login-Drossel gegen Passwort-Raten
 - Keine KI in der App: KI-Funktionen erzeugen nur Prompts, Schülerdaten bleiben auf dem Server
 - Ruhe-Safari: Die Lautstärke wird nur auf dem Gerät gemessen, nichts wird aufgenommen, gespeichert oder verschickt
 - Details: [Wiki → Rollen und Datenschutz](https://github.com/DonMischo/TeachingTools/wiki/Rollen-und-Datenschutz)

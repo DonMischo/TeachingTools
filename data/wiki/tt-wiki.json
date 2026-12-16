@@ -574,19 +574,7 @@
    "titel": "Schülerdaten",
    "kategorie": "Verwaltung und Admin",
    "feature": "schuelerdaten",
-   "inhalt": "## Was es kann\n\n- CSV-Import mit Diff\n- Zugänge generieren\n- Export\n"
-  },
-  {
-   "titel": "Lehrerdaten",
-   "kategorie": "Verwaltung und Admin",
-   "feature": "lehrerdaten",
-   "inhalt": "## Was es kann\n\n- Konten und Lehrerrollen verwalten\n"
-  },
-  {
-   "titel": "Schülerkarten",
-   "kategorie": "Verwaltung und Admin",
-   "feature": "schuelerkarten",
-   "inhalt": "## Was es kann\n\n- Felder und Klassen wählen\n- Drucklayout\n- PDF-Export\n"
+   "inhalt": "## Was es kann\n\n- Gespeichert werden nur Vorname, abgekürzter Nachname und Klasse\n- CSV-Import mit Diff\n- Zugänge generieren (Abschlussklasse + zwei Buchstaben)\n- Export und Kärtchen drucken\n"
   },
   {
    "titel": "Werkzeug-Freigaben",
@@ -622,7 +610,7 @@
    "titel": "Schuleinstellungen",
    "kategorie": "Verwaltung und Admin",
    "feature": "schuleinstellungen",
-   "inhalt": "## Was es kann\n\n- Dauer des Gastzugangs\n- Anzeige von Schülerdaten\n"
+   "inhalt": "## Was es kann\n\n- Dauer des Gastzugangs\n- Bundesland für die Ferientermine\n"
   },
   {
    "titel": "Quellen und Lizenzen",

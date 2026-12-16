@@ -115,7 +115,7 @@ def test_granted_klassensprecher_reads_roster(client, db, klass):
     client.cookies.clear()
     r = client.get(f"/api/classes/{klass.id}/roster", headers=auth(tok))
     assert r.status_code == 200
-    assert r.json() and all("geschlecht" in e for e in r.json())
+    assert r.json() and all("geschlecht" not in e for e in r.json())
 
 
 def test_ungranted_student_cannot_read_roster(client, db, klass):

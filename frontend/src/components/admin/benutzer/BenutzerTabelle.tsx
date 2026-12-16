@@ -3,7 +3,8 @@
  * Die Liste aller Konten: Reiter je Rolle, Suche, Klassenfilter, »ohne
  * Zugang«, Mehrfachauswahl für Passwort-Reset und Löschen. Benutzernamen
  * lassen sich in der Zeile ändern; Lehrer-Passwörter sieht ein Admin nur mit
- * frischem Zwei-Faktor-Code.
+ * frischem Zwei-Faktor-Code. Bei Lehrkräften wird hier die Klassenleitung
+ * gesetzt, und ein Admin kann ein verlorenes Zwei-Faktor zurücksetzen.
  */
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -19,7 +20,7 @@ export type Zeile = {
   id: number;
   art: Art;
   rolle: UserType;
-  /** »Müller, Anna«, bei anonymen Klassenkonten das Kürzel bzw. der Rufname */
+  /** Schüler:innen »Anna M.«, Lehrkräfte »Müller, Anna«, bei anonymen Klassenkonten das Kürzel bzw. der Rufname */
   name: string;
   /** Klassenkonto ohne Klarnamen (»5bgt«) */
   anonym: boolean;
@@ -27,17 +28,20 @@ export type Zeile = {
   klasse: string | null;
   username: string | null;
   zugang: boolean;
+  /** Nur Lehrkräfte */
+  klasseId?: number | null;
+  zweiFaktor?: boolean;
 };
 
 export function zeilenAus(students: StudentOut[], teachers: TeacherOut[]): Record<UserType, Zeile[]> {
   const schueler = [...students]
     .sort((a, b) => a.klasse.localeCompare(b.klasse, "de", { numeric: true })
-      || a.nachname.localeCompare(b.nachname, "de") || a.vorname.localeCompare(b.vorname, "de"))
+      || a.vorname.localeCompare(b.vorname, "de") || a.nachname.localeCompare(b.nachname, "de"))
     .map<Zeile>(s => {
       const anonym = !s.nachname.trim();
       return {
         id: s.id, art: "student", rolle: "student",
-        name: anonym ? (s.alias || s.vorname || s.username || "—") : `${s.nachname}, ${s.vorname}`,
+        name: anonym ? (s.alias || s.vorname || s.username || "—") : `${s.vorname} ${s.nachname}`,
         anonym, klasse: s.klasse, username: s.username, zugang: s.has_credentials,
       };
     });
@@ -48,6 +52,7 @@ export function zeilenAus(students: StudentOut[], teachers: TeacherOut[]): Recor
       id: t.id, art: "teacher", rolle,
       name: `${t.last_name}, ${t.first_name}`, anonym: false,
       klasse: t.klasse, username: t.username, zugang: Boolean(t.username),
+      klasseId: t.klasse_id, zweiFaktor: t.zwei_faktor,
     }));
   return { student: schueler, teacher: lehr("teacher"), admin: lehr("admin") };
 }
@@ -63,7 +68,10 @@ export function filtere(zeilen: Zeile[], { suche, klasse, ohneZugang }: { suche:
 
 function initialen(name: string): string {
   const teile = name.replace(",", " ").split(/\s+/).filter(Boolean);
-  if (teile.length >= 2) return (teile[1][0] + teile[0][0]).toUpperCase();
+  if (teile.length >= 2) {
+    const [a, b] = name.includes(",") ? [teile[1], teile[0]] : [teile[0], teile[1]];
+    return (a[0] + b[0]).toUpperCase();
+  }
   return name.slice(0, 2).toUpperCase();
 }
 
@@ -146,11 +154,13 @@ function ZugangPille({ an }: { an: boolean }) {
     : <span className="text-xs px-2 py-0.5 rounded-full border border-line text-muted">kein Zugang</span>;
 }
 
-export function BenutzerTabelle({ students, teachers, classes, isAdmin, laedt, onZugaenge, onKlasseAnlegen }: {
+export function BenutzerTabelle({ students, teachers, classes, isAdmin, darfKlassenleitung, laedt, onZugaenge, onKlasseAnlegen }: {
   students: StudentOut[];
   teachers: TeacherOut[];
   classes: ClassOut[];
   isAdmin: boolean;
+  /** Darf die Klassenleitung setzen (Admin oder Recht »Lehrkräfte-Konten«) */
+  darfKlassenleitung?: boolean;
   laedt?: boolean;
   /** Frisch ausgegebene Passwörter an die Seite melden (Liste oben) */
   onZugaenge: (z: Zugang[]) => void;
@@ -188,6 +198,17 @@ export function BenutzerTabelle({ students, teachers, classes, isAdmin, laedt, o
     mutationFn: ({ z, username }: { z: Zeile; username: string }): Promise<unknown> =>
       z.art === "student" ? api.students.setUsername(z.id, username) : api.teachers.setUsername(z.id, username),
     onSuccess: () => { invalidate(); toast("Benutzername geändert", "success"); },
+    onError: (e) => toast(apiErr(e), "error"),
+  });
+
+  const setKlasseMut = useMutation({
+    mutationFn: ({ id, klasseId }: { id: number; klasseId: number | null }) => api.teachers.setKlasse(id, klasseId),
+    onSuccess: () => { invalidate(); toast("Klassenleitung gespeichert", "success"); },
+    onError: (e) => toast(apiErr(e), "error"),
+  });
+  const reset2faMut = useMutation({
+    mutationFn: (id: number) => api.teachers.reset2fa(id),
+    onSuccess: () => { invalidate(); toast("Zwei-Faktor zurückgesetzt", "success"); },
     onError: (e) => toast(apiErr(e), "error"),
   });
 
@@ -302,7 +323,14 @@ export function BenutzerTabelle({ students, teachers, classes, isAdmin, laedt, o
                   </span>
                 </td>
                 <td className="py-2 px-3">
-                  {z.klasse ? <span className="text-xs px-2 py-0.5 rounded-full bg-page text-muted font-mono">{z.klasse}</span> : <span className="text-muted">—</span>}
+                  {z.art === "teacher" && darfKlassenleitung ? (
+                    <select className="input py-1 px-2 w-auto font-mono text-xs" aria-label={`Klassenleitung von ${z.name}`}
+                      value={z.klasseId ?? ""} disabled={setKlasseMut.isPending}
+                      onChange={e => setKlasseMut.mutate({ id: z.id, klasseId: e.target.value ? Number(e.target.value) : null })}>
+                      <option value="">—</option>
+                      {classes.map(c => <option key={c.id} value={c.id}>{c.code}</option>)}
+                    </select>
+                  ) : z.klasse ? <span className="text-xs px-2 py-0.5 rounded-full bg-page text-muted font-mono">{z.klasse}</span> : <span className="text-muted">—</span>}
                 </td>
                 <td className="py-2 px-3">
                   <UsernameCell value={z.username} onSave={username => setUsernameMut.mutateAsync({ z, username })} />
@@ -313,6 +341,12 @@ export function BenutzerTabelle({ students, teachers, classes, isAdmin, laedt, o
                     <SitzungAktion onClick={() => passwoerterNeu([z])} disabled={busy}
                       title="Neues Zufallspasswort; das alte gilt dann nicht mehr">{z.zugang ? "🔁 Passwort neu" : "🔑 Zugang erzeugen"}</SitzungAktion>
                     {z.art === "teacher" && isAdmin && z.zugang && <RevealPassword teacherId={z.id} name={z.name} />}
+                    {z.zweiFaktor && isAdmin && (
+                      <SitzungAktion disabled={reset2faMut.isPending} title="Wenn das Telefon weg ist"
+                        onClick={() => { if (window.confirm(`Zwei-Faktor von „${z.name}" abschalten?`)) reset2faMut.mutate(z.id); }}>
+                        2FA zurücksetzen
+                      </SitzungAktion>
+                    )}
                     <SitzungAktion art="gefahr" onClick={() => loeschen([z])} disabled={busy}>Löschen</SitzungAktion>
                   </span>
                 </td>

@@ -126,7 +126,6 @@ export default function SportfestErgebnissePage() {
               <tr className="border-b border-line text-xs text-muted">
                 <th className="text-left px-3 py-2">Nr</th>
                 <th className="text-left px-3 py-2">Name</th>
-                <th className="text-left px-3 py-2">Geschl.</th>
                 {enabledDisc.map(d => (
                   <th key={d.id} className="text-left px-3 py-2 whitespace-nowrap">{DISC_LABELS[d.id] ?? d.name}</th>
                 ))}
@@ -137,11 +136,6 @@ export default function SportfestErgebnissePage() {
                 <tr key={s.id} className="border-b border-line/50">
                   <td className="px-3 py-1.5 text-muted">{s.nummer ?? ""}</td>
                   <td className="px-3 py-1.5 font-medium whitespace-nowrap">{s.nachname}, {s.vorname}</td>
-                  <td className="px-3 py-1.5 text-muted">
-                    {/* Ohne den Schalter »Geschlecht anzeigen« liefert das
-                        Backend hier null — dann »—« statt fälschlich »w«. */}
-                    {s.geschlecht === "männlich" ? "m" : s.geschlecht === "weiblich" ? "w" : "—"}
-                  </td>
                   {enabledDisc.map(d => (
                     <td key={d.id} className="px-3 py-1">
                       <ResultCell

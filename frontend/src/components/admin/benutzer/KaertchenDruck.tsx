@@ -1,10 +1,9 @@
 "use client";
 /**
- * »Kärtchen drucken« für frisch ausgegebene Zugänge: dieselben Karten wie die
- * Seite »Schülerkarten«, Felder wählbar (Vorauswahl Benutzername + Passwort),
+ * »Kärtchen drucken« für frisch ausgegebene Zugänge: ein Kärtchen je Person,
+ * Felder wählbar (Vorauswahl Benutzername + Passwort),
  * auf Wunsch mit der Anleitung zum Anmelden als Fußzeile.
  */
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useToast } from "@/contexts/ToastContext";
 import { ANLEITUNG, feldSchluessel, kartenDrucken, zugangsFelder, zugangsKarten } from "@/lib/benutzer/karten";
@@ -41,12 +40,6 @@ export function KaertchenDruck({ zeilen, titel, onClose }: { zeilen: Zugang[]; t
             <input type="checkbox" className="accent-accent" checked={anleitung} onChange={e => setAnleitung(e.target.checked)} />
             Anleitung zum Anmelden unten auf das Kärtchen
           </label>
-          {mitSchuelern && (
-            <p className="text-xs text-muted">
-              Weitere Felder aus der Datenbank (Nummer, Geburtsdatum, Zusatzfelder) gibt es unter{" "}
-              <Link href="/admin/cards" className="underline hover:text-fg">Schülerkarten</Link>.
-            </p>
-          )}
         </div>
 
         <div className="flex flex-col gap-2">

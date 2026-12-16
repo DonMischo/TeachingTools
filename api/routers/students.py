@@ -2,10 +2,9 @@ import csv
 import io
 import random
 import re
-from datetime import date
 
 import chardet
-from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile, File, Form
+from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile, File
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -14,18 +13,18 @@ from ..database import get_db
 from ..models import Student, Class, StudentGroupMember, Teacher
 from ..schemas import (
     StudentOut, StudentCredentialRow, StudentCredsResult, StudentPreviewResponse,
-    StudentApplyRequest, StudentCardData, StudentEnrichRow, StudentCandidate,
-    StudentFieldConflict, StudentAbsentRow,
+    StudentApplyRequest, StudentAbsentRow,
 )
 from ..auth import hash_password, verify_password, get_current_teacher, require_admin
 from ..display_names import NameScope, student_out
+from ..student_names import abkuerzen, passt, stamm
 from ..audit import audit
 from .twofa import has_totp
 from ..admin_access import require_admin_feature
 from .classes import assert_class_editor
 from ..password_gen import generate_password
-from ..schoolyear import klasse_to_ak_code, get_school_year_start
-from ..pw_crypto import encrypt as _pw_encrypt, encrypt_sensitive, decrypt_extra, display_password as _display_password
+from ..schoolyear import klasse_to_ak_code
+from ..pw_crypto import encrypt as _pw_encrypt, display_password as _display_password
 
 router = APIRouter(prefix="/api/students", tags=["students"])
 
@@ -33,40 +32,13 @@ router = APIRouter(prefix="/api/students", tags=["students"])
 # CSV parsing helpers
 # ---------------------------------------------------------------------------
 
+# Nur diese Spalten werden gelesen. Alles andere in der Datei (Geschlecht,
+# Geburtsdatum, Nummer, Zusatzspalten) wird verworfen und nie gespeichert.
 _COL_ALIASES: dict[str, str] = {
-    "#": "nummer", "nummer": "nummer", "nr": "nummer",
     "nachname": "nachname", "name": "nachname",
     "vorname": "vorname",
     "klasse": "klasse", "class": "klasse",
-    "geschlecht": "geschlecht", "sex": "geschlecht", "gender": "geschlecht",
-    "geburtsdatum": "geburtsdatum", "birthday": "geburtsdatum",
-    "geburtstag": "geburtsdatum", "dob": "geburtsdatum",
 }
-
-_MALE = {"m", "männlich", "maennlich", "male", "junge"}
-_FEMALE = {"w", "weiblich", "female", "mädchen", "maedchen", "f"}
-
-
-def _norm_geschlecht(s: str) -> str:
-    v = s.strip().lower()
-    if v in _MALE:
-        return "männlich"
-    if v in _FEMALE:
-        return "weiblich"
-    raise ValueError(f"Unbekanntes Geschlecht: {s!r}")
-
-
-def _parse_date(s: str) -> date | None:
-    s = s.strip()
-    if not s:
-        return None
-    m = re.match(r"^(\d{1,2})\.(\d{1,2})\.(\d{4})$", s)
-    if m:
-        return date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
-    try:
-        return date.fromisoformat(s)
-    except ValueError:
-        return None
 
 
 def _extract_jahrgang(klasse: str) -> int | None:
@@ -102,30 +74,7 @@ def _resolve_class(db: Session, klasse: str, ak_code: str | None) -> Class | Non
     return cls
 
 
-def _parse_csv(raw: bytes) -> list[dict]:
-    encoding = chardet.detect(raw)["encoding"] or "utf-8"
-    text = raw.decode(encoding)
-    sample = text[:4096]
-    dialect = csv.Sniffer().sniff(sample, delimiters=",;\t")
-    reader = csv.DictReader(io.StringIO(text), dialect=dialect)
-    rows = []
-    for i, row in enumerate(reader, start=2):
-        mapped: dict[str, str] = {}
-        for key, val in row.items():
-            if key is None:
-                continue
-            norm_key = _COL_ALIASES.get(key.strip().lower(), "")
-            if norm_key:
-                mapped[norm_key] = (val or "").strip()
-        rows.append(mapped)
-    return rows
-
-
-_KNOWN_FIELDS = {"nummer", "nachname", "vorname", "klasse", "geschlecht", "geburtsdatum"}
-
-
-def _parse_csv_extended(raw: bytes) -> list[dict[str, str]]:
-    """Like _parse_csv but keeps unknown columns with their original header name."""
+def _parse_csv(raw: bytes) -> list[dict[str, str]]:
     encoding = chardet.detect(raw)["encoding"] or "utf-8"
     text = raw.decode(encoding)
     sample = text[:4096]
@@ -137,26 +86,11 @@ def _parse_csv_extended(raw: bytes) -> list[dict[str, str]]:
         for key, val in row.items():
             if key is None:
                 continue
-            k = key.strip()
-            canonical = _COL_ALIASES.get(k.lower(), "")
-            if canonical:
-                mapped[canonical] = (val or "").strip()
-            elif k:
-                mapped[k] = (val or "").strip()
+            norm_key = _COL_ALIASES.get(key.strip().lower(), "")
+            if norm_key:
+                mapped[norm_key] = (val or "").strip()
         rows.append(mapped)
     return rows
-
-
-def _student_to_dict(s: Student) -> dict[str, str]:
-    return {
-        "nummer": str(s.nummer) if s.nummer is not None else "",
-        "nachname": s.nachname or "",
-        "vorname": s.vorname or "",
-        "klasse": s.klasse or "",
-        "geschlecht": s.geschlecht or "",
-        "geburtsdatum": s.geburtsdatum.strftime("%d.%m.%Y") if s.geburtsdatum else "",
-        **decrypt_extra(s.extra_fields or {}),
-    }
 
 
 def encrypt_seed_passwords(db: Session) -> int:
@@ -181,102 +115,63 @@ def encrypt_seed_passwords(db: Session) -> int:
 
 
 # ---------------------------------------------------------------------------
-# Enrichment-mode fuzzy matching
+# Benutzernamen: Abschlussklasse + zwei Buchstaben (»AK2032bgt«)
 # ---------------------------------------------------------------------------
 
-# Known fields whose CSV value may differ from the DB and is surfaced as a
-# keep-DB / keep-CSV conflict (never nachname/vorname/klasse — those are locked).
-_CONFLICT_FIELDS = ("nummer", "geschlecht", "geburtsdatum")
+# Buchstaben fuer die Kontokuerzel: ohne i/j/l/o/q, die Kinder beim Abtippen
+# mit 1/0/g verwechseln.
+_KUERZEL_BUCHSTABEN = "abcdefghkmnprstuvwxyz"
 
 
-def _name_tokens(vorname: str) -> set[str]:
-    """Normalized set of given-name tokens ('Anna Maria' -> {'anna', 'maria'})."""
-    return {t for t in (_normalize_name_part(p) for p in vorname.split()) if t}
+def _konto_praefix(klasse: str, ak_code: str | None) -> str:
+    """Der bleibende Teil des Benutzernamens. Der AK-Code wandert nicht mit dem
+    Schuljahr, »5b« schon. Klassen ohne Stufe + Buchstabe haben keinen."""
+    return ak_code or _derive_ak_code(klasse) or re.sub(r"[^a-z0-9]", "", klasse.lower()) or "konto"
 
 
-def _enrich_candidates(students: list[Student], nachname: str, vorname: str,
-                       klasse: str, target_ak: str | None) -> list[Student]:
-    """Existing students a file row could refer to: exact normalized nachname +
-    token-subset vorname (file given-names ⊆ DB given-names). The class narrows
-    the set only when it doesn't empty it (a stale class never blocks a match):
-    a candidate matches the class by its year-invariant AK-code (`target_ak`,
-    derived from the list's school year) or by the literal klasse label."""
-    nk = _normalize_name_part(nachname)
-    file_tokens = _name_tokens(vorname)
-    cands = [
-        s for s in students
-        if _normalize_name_part(s.nachname or "") == nk
-        and (not file_tokens or file_tokens.issubset(_name_tokens(s.vorname or "")))
+def _vergebene_namen(db: Session) -> set[str]:
+    """Alle Benutzernamen, klein geschrieben: die Anmeldung der Kinder nimmt
+    Gross- und Kleinschreibung nicht genau."""
+    taken = {u.lower() for (u,) in db.query(Student.username).filter(Student.username.isnot(None)).all()}
+    taken |= {u.lower() for (u,) in db.query(Teacher.username).filter(Teacher.username.isnot(None)).all()}
+    return taken
+
+
+def _konto_kuerzel(prefix: str, taken: set[str]) -> str:
+    """»AK2032b« -> »AK2032bgt«: Praefix plus zwei Buchstaben, noch nicht vergeben."""
+    frei = [
+        f"{prefix}{a}{b}"
+        for a in _KUERZEL_BUCHSTABEN for b in _KUERZEL_BUCHSTABEN
+        if f"{prefix}{a}{b}".lower() not in taken
     ]
-    if len(cands) > 1 and (target_ak or klasse):
-        narrowed = [
-            s for s in cands
-            if (target_ak and s.ak_code == target_ak)
-            or (klasse and (s.klasse or "").lower() == klasse.lower())
-        ]
-        if narrowed:
-            cands = narrowed
-    return cands
-
-
-def _known_conflict(field: str, csv_val: str, s: Student) -> StudentFieldConflict | None:
-    """A differing non-empty known field on `s`, normalized so 'm' vs 'männlich'
-    or date-format differences aren't reported as conflicts. None if no conflict."""
-    csv_val = csv_val.strip()
-    if not csv_val:
-        return None
-    if field == "geschlecht":
-        try:
-            cv = _norm_geschlecht(csv_val)
-        except ValueError:
-            return None
-        dv = s.geschlecht or ""
-        if cv != dv:
-            return StudentFieldConflict(field=field, db_val=dv, csv_val=cv)
-    elif field == "geburtsdatum":
-        cv = _parse_date(csv_val)
-        if cv and cv != s.geburtsdatum:
-            return StudentFieldConflict(
-                field=field,
-                db_val=s.geburtsdatum.strftime("%d.%m.%Y") if s.geburtsdatum else "",
-                csv_val=cv.strftime("%d.%m.%Y"),
-            )
-    elif field == "nummer" and csv_val.isdigit():
-        cv = int(csv_val)
-        if cv != s.nummer:
-            return StudentFieldConflict(
-                field=field, db_val=str(s.nummer) if s.nummer is not None else "",
-                csv_val=str(cv),
-            )
-    return None
-
-
-def _candidate(s: Student) -> StudentCandidate:
-    return StudentCandidate(id=s.id, nachname=s.nachname, vorname=s.vorname, klasse=s.klasse)
+    if not frei:
+        raise HTTPException(409, f"Für {prefix} sind keine freien Kürzel mehr übrig.")
+    return random.choice(frei)
 
 
 # ---------------------------------------------------------------------------
-# Username generation
+# Wiedererkennen: gleiche Klasse, gleicher Vorname, passender Nachname
 # ---------------------------------------------------------------------------
 
-_UMLAUT = str.maketrans({"ä": "a", "ö": "o", "ü": "u", "Ä": "a", "Ö": "o", "Ü": "u", "ß": "ss"})
+def _gleiche_gruppe(pool: list[Student], vorname: str, klasse: str, ak_code: str | None) -> list[Student]:
+    """Kinder dieser Klasse (ueber den Jahrgangswechsel per AK-Code) mit diesem Vornamen."""
+    v = vorname.casefold()
+    return [
+        s for s in pool
+        if (s.vorname or "").casefold() == v
+        and ((ak_code and s.ak_code == ak_code) or (s.klasse or "").casefold() == klasse.casefold())
+    ]
 
 
-def _normalize_name_part(s: str) -> str:
-    s = s.lower().translate(_UMLAUT)
-    return re.sub(r"[^a-z0-9]", "", s)
+def _exakt(kandidaten: list[Student], nachname: str) -> Student | None:
+    n = stamm(nachname).casefold()
+    return next((s for s in kandidaten if stamm(s.nachname).casefold() == n), None)
 
 
-def _make_username(vorname: str, nachname: str, existing: set[str]) -> str:
-    initial = _normalize_name_part(vorname)[:1] or "x"
-    last = _normalize_name_part(nachname) or "student"
-    base = f"{initial}.{last}"
-    for _ in range(200):
-        suffix = random.randint(10, 99)
-        username = f"{base}{suffix}"
-        if username not in existing:
-            return username
-    raise RuntimeError(f"Cannot generate unique username for {vorname} {nachname}")
+def _ungefaehr(kandidaten: list[Student], nachname: str) -> Student | None:
+    """»M.« passt zu »Müller«. Bei mehreren gewinnt die laengste Uebereinstimmung."""
+    treffer = [s for s in kandidaten if passt(s.nachname, nachname)]
+    return max(treffer, key=lambda s: len(stamm(s.nachname)), default=None)
 
 
 # ---------------------------------------------------------------------------
@@ -286,185 +181,103 @@ def _make_username(vorname: str, nachname: str, existing: set[str]) -> str:
 @router.post("/preview", response_model=StudentPreviewResponse)
 def preview_import(
     file: UploadFile = File(...),
-    mode: str = Form("roster"),
-    list_year: int = Form(0),
     db: Session = Depends(get_db),
     _: object = Depends(require_admin_feature("students")),
 ):
     """Parse CSV and return a diff against the current DB — no writes.
 
-    mode="roster": name+klasse (AK-code fallback) upsert diff, plus the students
-    in the file's classes that are *absent* from the file (deletion candidates).
-    mode="enrichment": fuzzy name-match existing students and surface only the
-    extra columns to add, with known-field differences flagged as conflicts.
-    `list_year` is the start year of the school year the enrichment list's Klasse
-    column refers to (0 = current), used to convert a stale Klasse to a stable
-    AK-code for disambiguation.
+    Die Vorschau zeigt die Namen schon so, wie sie gespeichert wuerden
+    (»Anna«, »M.«), dazu die Kinder der in der Datei genannten Klassen, die
+    *nicht* in der Liste stehen (Loeschkandidaten).
     """
     raw = file.file.read()
     try:
-        rows = _parse_csv_extended(raw)
+        rows = _parse_csv(raw)
     except Exception as exc:
         raise HTTPException(400, f"CSV-Parsing fehlgeschlagen: {exc}")
 
-    if mode == "enrichment":
-        return _preview_enrichment(db, rows, list_year)
-    return _preview_roster(db, rows)
-
-
-def _preview_roster(db: Session, rows: list[dict[str, str]]) -> dict:
-    all_students = db.query(Student).all()
-    existing: dict[tuple, Student] = {
-        (s.nachname.lower(), s.vorname.lower(), s.klasse.lower()): s
-        for s in all_students
-    }
-    # Stable match across the yearly grade bump ("7a" -> "8a"): keyed by name + AK-code
-    # instead of name + current klasse label. Only populated once a student has been
-    # imported at least once since the ak_code column was introduced.
-    existing_by_ak: dict[tuple, Student] = {
-        (s.nachname.lower(), s.vorname.lower(), s.ak_code): s
-        for s in all_students if s.ak_code
-    }
-
-    extra_cols: set[str] = set()
-    diff: list[dict] = []
-    file_classes: set[str] = set()
-    matched_ids: set[int] = set()
-
+    eintraege: list[dict] = []
     for row in rows:
-        nachname = row.get("nachname", "").strip()
-        vorname = row.get("vorname", "").strip()
-        klasse = row.get("klasse", "").strip()
-        if not nachname or not klasse:
+        vorname = row.get("vorname", "")
+        nachname = row.get("nachname", "")
+        klasse = row.get("klasse", "")
+        if not vorname or not klasse:
             continue
-        file_classes.add(klasse.lower())
+        eintraege.append({"vorname": vorname, "nachname": nachname, "klasse": klasse,
+                          "ak_code": _derive_ak_code(klasse), "db": None})
 
-        extra = {k: v for k, v in row.items() if k not in _KNOWN_FIELDS and v}
-        extra_cols.update(extra.keys())
+    all_students = db.query(Student).all()
+    frei = list(all_students)
+    # Erst die eindeutigen Treffer, dann die abgekuerzten: sonst nimmt »Meier«
+    # das »M.« weg, das zu »Müller« gehoert, obwohl »Müller« noch kommt.
+    nach_name = sorted(eintraege, key=lambda e: e["nachname"].casefold())
+    for finde in (_exakt, _ungefaehr):
+        for e in nach_name:
+            if e["db"] is None:
+                s = finde(_gleiche_gruppe(frei, e["vorname"], e["klasse"], e["ak_code"]), e["nachname"])
+                if s is not None:
+                    e["db"] = s
+                    frei.remove(s)
 
-        ak_code = _derive_ak_code(klasse)
-        key = f"{nachname}|{vorname}|{klasse}"
-        db_student = None
-        if ak_code:
-            db_student = existing_by_ak.get((nachname.lower(), vorname.lower(), ak_code))
-        if db_student is None:
-            db_student = existing.get((nachname.lower(), vorname.lower(), klasse.lower()))
+    unsicher: set[int] = set()
+    for e in eintraege:
+        s = e["db"]
+        if s is None or not (s.nachname or "").endswith("."):
+            continue
+        auch = [
+            x for x in eintraege
+            if x["db"] is None and x["vorname"].casefold() == e["vorname"].casefold()
+            and x["klasse"].casefold() == e["klasse"].casefold() and passt(s.nachname, x["nachname"])
+        ]
+        if auch:
+            unsicher.update(id(x) for x in (e, *auch))
 
-        if db_student is None:
-            diff.append({"key": key, "action": "new", "csv_data": row, "db_data": None,
-                         "changed_fields": [k for k, v in row.items() if v]})
+    diff: list[dict] = []
+    matched_ids: set[int] = set()
+    for i, e in enumerate(eintraege):
+        s: Student | None = e["db"]
+        andere = [
+            x["nachname"] for x in eintraege
+            if x is not e and x["vorname"].casefold() == e["vorname"].casefold()
+            and x["klasse"].casefold() == e["klasse"].casefold()
+        ]
+        andere += [x.nachname for x in _gleiche_gruppe(all_students, e["vorname"], e["klasse"], e["ak_code"])
+                   if x is not s]
+        if s is not None and (s.nachname or "").endswith("."):
+            kurz = s.nachname          # schon abgekuerzt: nicht bei jedem Import umschreiben
         else:
-            matched_ids.add(db_student.id)
-            db_data = _student_to_dict(db_student)
-            changed: list[str] = []
-            for field in _KNOWN_FIELDS - {"nachname", "vorname"}:
-                csv_val = row.get(field, "").strip()
-                db_val = str(db_data.get(field, "") or "")
-                if csv_val and csv_val != db_val:
-                    changed.append(field)
-            db_extra = decrypt_extra(db_student.extra_fields or {})
-            for k, v in extra.items():
-                if db_extra.get(k, "") != v:
-                    changed.append(k)
-            action = "update" if changed else "unchanged"
-            diff.append({"key": key, "action": action, "csv_data": row,
-                         "db_data": db_data, "changed_fields": changed})
+            kurz = abkuerzen(e["nachname"] or (s.nachname if s else ""), andere)
+        csv_data = {"vorname": e["vorname"], "nachname": kurz, "klasse": e["klasse"]}
+        key = f"{kurz}|{e['vorname']}|{e['klasse']}|{i}"
+        hinweis = ("Zuordnung nicht eindeutig: prüfe, wer das bisherige Konto behält."
+                   if id(e) in unsicher else None)
+        if s is None:
+            diff.append({"key": key, "action": "new", "csv_data": csv_data, "db_data": None,
+                         "changed_fields": [k for k, v in csv_data.items() if v], "hinweis": hinweis})
+            continue
+        matched_ids.add(s.id)
+        db_data = {"vorname": s.vorname or "", "nachname": s.nachname or "", "klasse": s.klasse or ""}
+        changed = [f for f in ("nachname", "klasse") if csv_data[f] and csv_data[f] != db_data[f]]
+        diff.append({"key": key, "action": "update" if changed else "unchanged",
+                     "csv_data": {**csv_data, "_id": str(s.id)}, "db_data": db_data,
+                     "changed_fields": changed, "hinweis": hinweis})
 
     # Absent = active students in one of the file's classes but not in the file.
+    file_classes = {e["klasse"].casefold() for e in eintraege}
     absent = [
         StudentAbsentRow(id=s.id, nachname=s.nachname, vorname=s.vorname, klasse=s.klasse)
         for s in all_students
-        if s.active and (s.klasse or "").lower() in file_classes and s.id not in matched_ids
+        if s.active and (s.klasse or "").casefold() in file_classes and s.id not in matched_ids
     ]
 
     return {
-        "mode": "roster",
         "diff": diff,
         "absent": absent,
-        "extra_columns": sorted(extra_cols),
         "summary": {
             "new": sum(1 for d in diff if d["action"] == "new"),
             "update": sum(1 for d in diff if d["action"] == "update"),
             "unchanged": sum(1 for d in diff if d["action"] == "unchanged"),
             "absent": len(absent),
-        },
-    }
-
-
-def _detect_names_swapped(all_students: list[Student], rows: list[dict[str, str]]) -> bool:
-    """Some exports label the columns 'Vorname, Nachname' but actually list the
-    surname first. Detect that by asking which orientation puts more values into
-    the column of known DB surnames — the labelled one or the swap."""
-    db_surnames = {_normalize_name_part(s.nachname or "") for s in all_students if s.nachname}
-    db_surnames.discard("")
-    if not db_surnames:
-        return False
-    as_is = sum(1 for r in rows if _normalize_name_part(r.get("nachname", "").strip()) in db_surnames)
-    swapped = sum(1 for r in rows if _normalize_name_part(r.get("vorname", "").strip()) in db_surnames)
-    return swapped > as_is
-
-
-def _preview_enrichment(db: Session, rows: list[dict[str, str]], list_year: int) -> dict:
-    all_students = db.query(Student).all()
-    extra_cols: set[str] = set()
-    enrich: list[StudentEnrichRow] = []
-    # A date in the list's school year, so a stale Klasse ("7a" two years ago)
-    # converts to the same AK-code the student carries now ("9a").
-    year_date = date(list_year, 9, 1) if list_year else None
-    names_swapped = _detect_names_swapped(all_students, rows)
-
-    for i, row in enumerate(rows):
-        if names_swapped:
-            row["nachname"], row["vorname"] = row.get("vorname", ""), row.get("nachname", "")
-        nachname = row.get("nachname", "").strip()
-        vorname = row.get("vorname", "").strip()
-        klasse = row.get("klasse", "").strip()
-        if not nachname:
-            continue
-
-        extra = {k: v for k, v in row.items() if k not in _KNOWN_FIELDS and v}
-        extra_cols.update(extra.keys())
-        # Row keys collide on name alone here, so disambiguate by row index.
-        key = f"{nachname}|{vorname}|{klasse}|{i}"
-
-        target_ak = None
-        if klasse:
-            try:
-                target_ak = klasse_to_ak_code(klasse, today=year_date)
-            except ValueError:
-                target_ak = None
-
-        cands = _enrich_candidates(all_students, nachname, vorname, klasse, target_ak)
-        if len(cands) == 1:
-            s = cands[0]
-            db_extra = decrypt_extra(s.extra_fields or {})
-            extra_writes = {k: v for k, v in extra.items() if db_extra.get(k, "") != v}
-            conflicts = [
-                c for c in (_known_conflict(f, row.get(f, ""), s) for f in _CONFLICT_FIELDS)
-                if c is not None
-            ]
-            outdated = bool(klasse) and (s.klasse or "").lower() != klasse.lower()
-            enrich.append(StudentEnrichRow(
-                key=key, status="matched", csv_data=row, match=_candidate(s),
-                extra_writes=extra_writes, conflicts=conflicts, outdated=outdated,
-            ))
-        elif len(cands) > 1:
-            enrich.append(StudentEnrichRow(
-                key=key, status="ambiguous", csv_data=row,
-                candidates=[_candidate(s) for s in cands],
-            ))
-        else:
-            enrich.append(StudentEnrichRow(key=key, status="unmatched", csv_data=row))
-
-    return {
-        "mode": "enrichment",
-        "enrich": enrich,
-        "extra_columns": sorted(extra_cols),
-        "names_swapped": names_swapped,
-        "summary": {
-            "matched": sum(1 for e in enrich if e.status == "matched"),
-            "ambiguous": sum(1 for e in enrich if e.status == "ambiguous"),
-            "unmatched": sum(1 for e in enrich if e.status == "unmatched"),
         },
     }
 
@@ -475,28 +288,11 @@ def apply_import(
     db: Session = Depends(get_db),
     _: object = Depends(require_admin_feature("students")),
 ):
-    """Apply the reviewed diff.
-
-    roster mode: upsert the selected rows (matched by AK-code when available, so a
-    student is recognized across the "7a"->"8a" grade bump instead of duplicated —
-    see api/schoolyear.py) and delete the students in `delete_ids`.
-    enrichment mode: for each resolution, write only the extra columns (and the
-    conflict fields listed in `take_fields`) onto the chosen student; name and
-    klasse are never touched.
-    """
-    if body.mode == "enrichment":
-        return _apply_enrichment(db, body)
-
-    all_students = db.query(Student).all()
-    existing: dict[tuple, Student] = {
-        (s.nachname.lower(), s.vorname.lower(), s.klasse.lower()): s
-        for s in all_students
-    }
-    existing_by_ak: dict[tuple, Student] = {
-        (s.nachname.lower(), s.vorname.lower(), s.ak_code): s
-        for s in all_students if s.ak_code
-    }
-
+    """Apply the reviewed diff: upsert the selected rows (matched by the preview's
+    `_id`, so a student is recognized across the "7a"->"8a" grade bump instead of
+    duplicated) and delete the students in `delete_ids`. Gespeichert werden nur
+    Vorname, abgekuerzter Nachname und Klasse/AK-Code — was sonst noch in der
+    Anfrage steht, wird ignoriert."""
     applied = 0
     errors: list[str] = []
 
@@ -506,61 +302,39 @@ def apply_import(
             errors.append(f"Keine Daten für Schlüssel: {key}")
             continue
 
-        nachname = row.get("nachname", "").strip()
         vorname = row.get("vorname", "").strip()
+        nachname = row.get("nachname", "").strip()
         klasse = row.get("klasse", "").strip()
-        if not nachname or not klasse:
+        if not vorname or not klasse:
             errors.append(f"Pflichtfelder fehlen: {key}")
             continue
 
         ak_code = _derive_ak_code(klasse)
-        extra = {k: v for k, v in row.items() if k not in _KNOWN_FIELDS and v}
         cls = _resolve_class(db, klasse, ak_code)
 
         db_student = None
-        if ak_code:
-            db_student = existing_by_ak.get((nachname.lower(), vorname.lower(), ak_code))
-        if db_student is None:
-            db_student = existing.get((nachname.lower(), vorname.lower(), klasse.lower()))
+        sid = row.get("_id", "")
+        if sid.isdigit():
+            db_student = db.get(Student, int(sid))
+            if db_student and (db_student.vorname or "").casefold() != vorname.casefold():
+                db_student = None
 
+        gruppe = _gleiche_gruppe(db.query(Student).all(), vorname, klasse, ak_code)
+        kurz = abkuerzen(nachname, [s.nachname for s in gruppe if s is not db_student])
         if db_student:
+            db_student.nachname = kurz or db_student.nachname
             db_student.klasse = klasse
             db_student.class_id = cls.id if cls else db_student.class_id
             db_student.jahrgang = _extract_jahrgang(klasse)
             if ak_code:
                 db_student.ak_code = ak_code
-            if row.get("nummer") and row["nummer"].isdigit():
-                db_student.nummer = int(row["nummer"])
-            if row.get("geschlecht"):
-                try:
-                    db_student.geschlecht = _norm_geschlecht(row["geschlecht"])
-                except ValueError:
-                    pass
-            if row.get("geburtsdatum"):
-                db_student.geburtsdatum = _parse_date(row["geburtsdatum"])
-            if extra:
-                db_student.extra_fields = {**(db_student.extra_fields or {}), **encrypt_sensitive(extra)}
         else:
-            geschlecht = None
-            if row.get("geschlecht"):
-                try:
-                    geschlecht = _norm_geschlecht(row["geschlecht"])
-                except ValueError as e:
-                    errors.append(str(e))
-            nummer_raw = row.get("nummer", "")
             db.add(Student(
-                nummer=int(nummer_raw) if nummer_raw.isdigit() else None,
-                nachname=nachname,
-                vorname=vorname,
-                klasse=klasse,
+                nachname=kurz, vorname=vorname, klasse=klasse,
                 class_id=cls.id if cls else None,
-                jahrgang=_extract_jahrgang(klasse),
-                ak_code=ak_code,
-                geschlecht=geschlecht,
-                geburtsdatum=_parse_date(row.get("geburtsdatum", "")),
-                extra_fields=encrypt_sensitive(extra),
+                jahrgang=_extract_jahrgang(klasse), ak_code=ak_code,
             ))
-
+        db.flush()
         applied += 1
 
     deleted = 0
@@ -573,38 +347,6 @@ def apply_import(
 
     db.commit()
     return {"applied": applied, "deleted": deleted, "errors": errors}
-
-
-def _apply_enrichment(db: Session, body: StudentApplyRequest) -> dict:
-    applied = 0
-    errors: list[str] = []
-    for res in body.resolutions:
-        s = db.get(Student, res.student_id)
-        if not s:
-            errors.append(f"Schüler nicht gefunden: {res.student_id}")
-            continue
-        row = body.csv_data.get(res.key, {})
-        # Extra/unknown columns are always merged in; name & klasse are never touched.
-        extra = {k: v for k, v in row.items() if k not in _KNOWN_FIELDS and v}
-        if extra:
-            s.extra_fields = {**(s.extra_fields or {}), **encrypt_sensitive(extra)}
-        for field in res.take_fields:
-            val = row.get(field, "").strip()
-            if not val:
-                continue
-            if field == "geschlecht":
-                try:
-                    s.geschlecht = _norm_geschlecht(val)
-                except ValueError as e:
-                    errors.append(str(e))
-            elif field == "geburtsdatum":
-                s.geburtsdatum = _parse_date(val)
-            elif field == "nummer" and val.isdigit():
-                s.nummer = int(val)
-        applied += 1
-
-    db.commit()
-    return {"applied": applied, "deleted": 0, "errors": errors}
 
 
 @router.post("/import", status_code=201)
@@ -629,39 +371,30 @@ def import_students(
     }
 
     errors: list[str] = []
-    added = 0
+    gueltig: list[dict[str, str]] = []
     for i, row in enumerate(rows, start=2):
-        nachname = row.get("nachname", "").strip()
-        klasse = row.get("klasse", "").strip()
-        geschlecht_raw = row.get("geschlecht", "").strip()
-
-        if not nachname or not klasse or not geschlecht_raw:
-            errors.append(f"Zeile {i}: Pflichtfelder fehlen (Nachname/Klasse/Geschlecht)")
+        if not row.get("vorname") or not row.get("klasse"):
+            errors.append(f"Zeile {i}: Pflichtfelder fehlen (Vorname/Klasse)")
             continue
+        gueltig.append(row)
 
-        try:
-            geschlecht = _norm_geschlecht(geschlecht_raw)
-        except ValueError as e:
-            errors.append(f"Zeile {i}: {e}")
-            continue
-
-        nummer_raw = row.get("nummer", "")
-        nummer = int(nummer_raw) if nummer_raw.isdigit() else None
-
+    for row in gueltig:
+        andere = [
+            x.get("nachname", "") for x in gueltig
+            if x is not row and x["vorname"].casefold() == row["vorname"].casefold()
+            and x["klasse"] == row["klasse"]
+        ]
         db.add(Student(
-            nummer=nummer,
-            nachname=nachname,
-            vorname=row.get("vorname", ""),
-            klasse=klasse,
-            class_id=class_map.get(klasse),
-            jahrgang=_extract_jahrgang(klasse),
-            geschlecht=geschlecht,
-            geburtsdatum=_parse_date(row.get("geburtsdatum", "")),
+            nachname=abkuerzen(row.get("nachname", ""), andere),
+            vorname=row["vorname"],
+            klasse=row["klasse"],
+            class_id=class_map.get(row["klasse"]),
+            jahrgang=_extract_jahrgang(row["klasse"]),
+            ak_code=_derive_ak_code(row["klasse"]),
         ))
-        added += 1
 
     db.commit()
-    result: dict = {"imported": added}
+    result: dict = {"imported": len(gueltig)}
     if errors:
         result["errors"] = errors
     return result
@@ -671,7 +404,6 @@ def import_students(
 def list_students(
     klasse: str | None = None,
     jahrgang: int | None = None,
-    geschlecht: str | None = None,
     group_id: int | None = None,
     db: Session = Depends(get_db),
     viewer: Teacher = Depends(get_current_teacher),
@@ -681,10 +413,8 @@ def list_students(
     Bewusst **nicht** auf die eigenen Klassen eingegrenzt: Klassenlisten, Kurse
     und WPF muessen jeder Lehrkraft offenstehen, sonst steht eine Vertretung
     ohne Liste da. Der Datenschutz sitzt stattdessen im Inhalt — ueber
-    ``student_out`` gehen nur Kurznamen hinaus (»Anna B.«), kein Geburtsdatum,
-    kein Nachteilsausgleich und kein Geschlecht. Den vollen Datensatz sieht
-    weiterhin nur die Klassenleitung ihrer eigenen Klasse und die
-    Schuelerdatenverwaltung.
+    ``student_out`` gehen nur Kurznamen hinaus (»Anna B.«), kein Geburtsdatum
+    und kein Nachteilsausgleich.
     """
     q = db.query(Student)
     if klasse:
@@ -696,9 +426,7 @@ def list_students(
         )
     if jahrgang is not None:
         q = q.filter(Student.jahrgang == jahrgang)
-    if geschlecht:
-        q = q.filter(Student.geschlecht == geschlecht)
-    students = q.order_by(Student.klasse, Student.nachname, Student.vorname).all()
+    students = q.order_by(Student.klasse, Student.vorname, Student.nachname).all()
     scope = NameScope(db, viewer)
     return [student_out(s, scope) for s in students]
 
@@ -717,7 +445,6 @@ class StudentCreate(BaseModel):
     vorname: str
     nachname: str
     klasse: str
-    geschlecht: str
 
 
 @router.post("", response_model=StudentCredentialRow, status_code=201)
@@ -730,22 +457,18 @@ def create_student(
     vorname = body.vorname.strip()
     nachname = body.nachname.strip()
     klasse = body.klasse.strip()
-    if not nachname or not klasse:
-        raise HTTPException(422, "Nachname und Klasse erforderlich")
-    try:
-        geschlecht = _norm_geschlecht(body.geschlecht)
-    except ValueError as e:
-        raise HTTPException(422, str(e))
+    if not vorname or not klasse:
+        raise HTTPException(422, "Vorname und Klasse erforderlich")
 
     ak_code = _derive_ak_code(klasse)
     cls = _resolve_class(db, klasse, ak_code)
+    gruppe = _gleiche_gruppe(db.query(Student).all(), vorname, klasse, ak_code)
 
-    existing = {u for (u,) in db.query(Student.username).filter(Student.username.isnot(None)).all()}
     student = Student(
-        nachname=nachname, vorname=vorname, klasse=klasse,
+        nachname=abkuerzen(nachname, [s.nachname for s in gruppe]), vorname=vorname, klasse=klasse,
         class_id=cls.id if cls else None, jahrgang=_extract_jahrgang(klasse),
-        ak_code=ak_code, geschlecht=geschlecht,
-        username=_make_username(vorname, nachname, existing),
+        ak_code=ak_code,
+        username=_konto_kuerzel(_konto_praefix(klasse, ak_code), _vergebene_namen(db)),
     )
     plain = _new_student_password(student)
     db.add(student)
@@ -761,9 +484,6 @@ def create_student(
 # Klasse mit anonymen Zugängen anlegen
 # ---------------------------------------------------------------------------
 
-# Buchstaben fuer die Kontokuerzel: ohne i/j/l/o/q, die Kinder beim Abtippen
-# mit 1/0/g verwechseln.
-_KUERZEL_BUCHSTABEN = "abcdefghkmnprstuvwxyz"
 _KLASSEN_CODE = re.compile(r"^[A-Za-z0-9]{1,8}$")
 MAX_KLASSEN_KONTEN = 60
 
@@ -786,18 +506,6 @@ class ClassAccountsOut(BaseModel):
     rows: list[ClassAccountRow]
 
 
-def _konto_kuerzel(prefix: str, taken: set[str]) -> str:
-    """»5b« -> »5bgt«: Klassenkuerzel plus zwei Buchstaben, noch nicht vergeben."""
-    frei = [
-        f"{prefix}{a}{b}"
-        for a in _KUERZEL_BUCHSTABEN for b in _KUERZEL_BUCHSTABEN
-        if f"{prefix}{a}{b}" not in taken
-    ]
-    if not frei:
-        raise HTTPException(409, f"Für {prefix} sind keine freien Kürzel mehr übrig.")
-    return random.choice(frei)
-
-
 @router.post("/class-accounts", response_model=ClassAccountsOut, status_code=201)
 def create_class_accounts(
     body: ClassAccountsIn,
@@ -807,7 +515,8 @@ def create_class_accounts(
 ):
     """Eine Klasse mit `anzahl` anonymen Schuelerkonten anlegen.
 
-    Jedes Konto heisst wie die Klasse plus zwei Buchstaben (»5b« -> »5bgt«) und
+    Jedes Konto heisst wie die Abschlussklasse plus zwei Buchstaben (»5b« ->
+    »AK2032bgt«) und
     bekommt ein Zufallspasswort (Farbe + Tier + Zahl). Namen gibt es keine: das
     Kuerzel ist zugleich Anzeigename, die Klassenleitung kann spaeter einen
     Rufnamen (alias) setzen. Damit kommen Kinder ueber den QR einer Sitzung mit
@@ -828,14 +537,13 @@ def create_class_accounts(
         db.add(cls)
         db.flush()
 
-    taken = {u.lower() for (u,) in db.query(Student.username).filter(Student.username.isnot(None)).all()}
-    taken |= {u.lower() for (u,) in db.query(Teacher.username).filter(Teacher.username.isnot(None)).all()}
-    prefix = klasse.lower()
+    taken = _vergebene_namen(db)
+    prefix = _konto_praefix(cls.code, cls.ak_code or ak_code)
 
     neue: list[tuple[Student, str]] = []
     for _ in range(body.anzahl):
         username = _konto_kuerzel(prefix, taken)
-        taken.add(username)
+        taken.add(username.lower())
         s = Student(
             nachname="", vorname=username, klasse=cls.code, class_id=cls.id,
             jahrgang=_extract_jahrgang(cls.code), ak_code=ak_code, username=username,
@@ -897,10 +605,8 @@ def reset_student_password(
         raise HTTPException(404, "Student not found")
     _assert_credential_scope(db, user, student.klasse)
     if not student.username:
-        existing = {u for (u,) in db.query(Student.username).filter(
-            Student.username.isnot(None), Student.id != student_id
-        ).all()}
-        student.username = _make_username(student.vorname, student.nachname, existing)
+        student.username = _konto_kuerzel(
+            _konto_praefix(student.klasse, student.ak_code), _vergebene_namen(db))
     plain = _new_student_password(student)
     db.commit()
     db.refresh(student)
@@ -971,24 +677,6 @@ def set_student_username(
     return student_out(student, NameScope(db, admin))
 
 
-@router.delete("/fields")
-def delete_student_field(
-    key: str,
-    db: Session = Depends(get_db),
-    _: object = Depends(require_admin_feature("students")),
-):
-    """Remove a custom (extra_fields) column from every student. Declared before
-    the /{student_id} route so 'fields' isn't parsed as a student id."""
-    removed = 0
-    for s in db.query(Student).all():
-        ef = s.extra_fields or {}
-        if key in ef:
-            s.extra_fields = {k: v for k, v in ef.items() if k != key}
-            removed += 1
-    db.commit()
-    return {"removed": removed}
-
-
 @router.delete("/{student_id}", status_code=204)
 def delete_student(
     student_id: int,
@@ -1004,107 +692,45 @@ def delete_student(
     db.commit()
 
 
-class GenerateCredsRequest(BaseModel):
-    # extra_fields key to reuse as the login username / password; empty/None =
-    # generate with our own rules (only filling in what's missing).
-    username_field: str | None = None
-    password_field: str | None = None
-
-
-@router.get("/field-keys", response_model=list[str])
-def student_field_keys(
-    db: Session = Depends(get_db),
-    _: object = Depends(require_admin_feature("students")),
-):
-    """Distinct extra_fields column names across students — options for the
-    'reuse as username/password' dropdowns."""
-    keys: set[str] = set()
-    for (ef,) in db.query(Student.extra_fields).all():
-        if ef:
-            keys.update(ef.keys())
-    return sorted(keys)
-
-
 @router.post("/generate-credentials", response_model=StudentCredsResult)
 def generate_credentials(
-    body: GenerateCredsRequest | None = None,
     request: Request = None,  # noqa: RUF013 — nur fuer die IP im Protokoll
     db: Session = Depends(get_db),
     user: Teacher = Depends(require_admin_feature("students")),
 ):
-    """Issue login credentials for all active students.
+    """Issue login credentials for all active students that lack them.
 
-    username_field/password_field name an extra_fields column to REUSE (e.g. the
-    imported Office credentials); an empty column value or no field falls back to
-    our generated rules. Reused usernames must stay unique — a clash is skipped
-    and reported. Login passwords are stored bcrypt-hashed (for verification) and
+    Login passwords are stored bcrypt-hashed (for verification) and
     Fernet-encrypted (for re-display); see api/pw_crypto.py."""
-    body = body or GenerateCredsRequest()
-    username_field = (body.username_field or "").strip()
-    password_field = (body.password_field or "").strip()
-
     students = db.query(Student).filter(Student.active == True).order_by(
-        Student.klasse, Student.nachname, Student.vorname
+        Student.klasse, Student.vorname, Student.nachname
     ).all()
 
-    # username -> owning student id, to detect clashes when reusing external names.
-    taken: dict[str, int] = {s.username: s.id for s in students if s.username}
+    taken = _vergebene_namen(db)
     result: list[StudentCredentialRow] = []
-    errors: list[str] = []
 
     for student in students:
-        extra = decrypt_extra(student.extra_fields or {})
+        if not student.username:
+            student.username = _konto_kuerzel(_konto_praefix(student.klasse, student.ak_code), taken)
+            taken.add(student.username.lower())
 
-        # --- Username ---
-        desired_user = (extra.get(username_field) or "").strip() if username_field else ""
-        if desired_user:
-            owner = taken.get(desired_user)
-            if owner is not None and owner != student.id:
-                errors.append(
-                    f"Benutzername „{desired_user}“ doppelt — übersprungen für "
-                    f"{student.nachname}, {student.vorname}"
-                )
-            else:
-                if student.username in taken:
-                    del taken[student.username]
-                student.username = desired_user
-                taken[desired_user] = student.id
-        elif not student.username:
-            student.username = _make_username(student.vorname, student.nachname, set(taken))
-            taken[student.username] = student.id
-
-        # --- Password ---
-        desired_pw = (extra.get(password_field) or "").strip() if password_field else ""
-        if desired_pw:
-            # Only re-hash when it actually changed — bcrypt is ~0.2s, so hashing
-            # every student on every run would block for a minute+ (proxy reset).
-            if _display_password(student) != desired_pw:
-                student.password_hash = hash_password(desired_pw)
-                student.password_enc = _pw_encrypt(desired_pw)
-                student.password_seed = None
-            plain_pw = desired_pw
+        # (Re)issue when there is no hash, or the seed-derived plaintext no
+        # longer matches the hash (drift from an older generator). A row with a
+        # hash but no seed is externally or self set — keep it.
+        if not student.password_hash:
+            needs_password = True
+        elif student.password_seed:
+            needs_password = not verify_password(
+                generate_password(student.password_seed), student.password_hash)
         else:
-            # (Re)issue when there is no hash, or the seed-derived plaintext no
-            # longer matches the hash (drift from an older generator). A row with
-            # a hash but no seed is externally set — keep it.
-            if not student.password_hash:
-                needs_password = True
-            elif student.password_seed:
-                needs_password = not verify_password(
-                    generate_password(student.password_seed), student.password_hash)
-            else:
-                needs_password = False
+            needs_password = False
 
-            if needs_password:
-                seed = random.randint(1, 999_999)
-                plain_pw = generate_password(seed)
-                student.password_seed = seed
-                student.password_hash = hash_password(plain_pw)
-                student.password_enc = _pw_encrypt(plain_pw)
-            else:
-                plain_pw = _display_password(student)
-                if not student.password_enc and plain_pw:
-                    student.password_enc = _pw_encrypt(plain_pw)  # backfill legacy rows
+        if needs_password:
+            plain_pw = _new_student_password(student)
+        else:
+            plain_pw = _display_password(student)
+            if not student.password_enc and plain_pw:
+                student.password_enc = _pw_encrypt(plain_pw)  # backfill legacy rows
 
         result.append(StudentCredentialRow(
             id=student.id,
@@ -1118,7 +744,7 @@ def generate_credentials(
     db.commit()
     audit("students.credentials.generate", user, target="alle Klassen",
           detail=f"{len(result)} Zugänge", request=request, db=db)
-    return {"rows": result, "errors": errors}
+    return {"rows": result, "errors": []}
 
 
 # ---------------------------------------------------------------------------
@@ -1156,43 +782,6 @@ def _assert_credential_scope(db: Session, user, klasse: str | None) -> str | Non
             "Einzurichten unter »Konto → Zwei-Faktor«.",
         )
     return cls.code
-
-
-@router.get("/card-data", response_model=list[StudentCardData])
-def student_card_data(
-    klasse: str | None = None,
-    request: Request = None,  # noqa: RUF013 — nur fuer die IP im Protokoll
-    db: Session = Depends(get_db),
-    user: Teacher = Depends(get_current_teacher),
-):
-    """All student fields (incl. extra_fields) for card generation.
-
-    Enthaelt das Klarpasswort — siehe _assert_credential_scope."""
-    klasse = _assert_credential_scope(db, user, klasse)
-    q = db.query(Student).filter(Student.active == True)
-    if klasse:
-        q = q.filter(Student.klasse == klasse)
-    students = q.order_by(Student.klasse, Student.nachname, Student.vorname).all()
-    result = []
-    for s in students:
-        base = _student_to_dict(s)
-        fields = {k: v for k, v in base.items() if v and k not in ("nachname", "vorname", "klasse")}
-        if s.username:
-            fields["username"] = s.username
-        pw = _display_password(s)
-        if pw:
-            fields["password"] = pw
-        result.append(StudentCardData(
-            id=s.id,
-            nachname=s.nachname,
-            vorname=s.vorname,
-            klasse=s.klasse,
-            username=s.username,
-            fields=fields,
-        ))
-    audit("students.card_data", user, target=klasse or "alle Klassen",
-          detail=f"{len(result)} Karten", request=request, db=db)
-    return result
 
 
 @router.get("/credentials/download")

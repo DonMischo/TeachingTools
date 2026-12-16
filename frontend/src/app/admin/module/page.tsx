@@ -75,8 +75,7 @@ export default function ModulSeite() {
   return (
     <div className="page">
       <div>
-        <Link href="/admin" className="text-xs text-muted hover:text-fg">← Admin</Link>
-        <h1 className="text-2xl font-black tracking-tight mt-1">🔌 Module</h1>
+        <h1 className="text-2xl font-black tracking-tight">🔌 Module</h1>
         <p className="text-muted text-sm mt-1 max-w-3xl">
           Schaltet ein Modul für die ganze Schule aus oder ein. Ausgeschaltet fehlt es in den Übersichten,
           unter seiner Adresse, als Station, in den Erfolgen und für Gäste, auch dort, wo eine Klasse es

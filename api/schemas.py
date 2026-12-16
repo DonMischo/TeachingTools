@@ -2,20 +2,6 @@ from datetime import datetime, date
 from pydantic import BaseModel
 
 
-class TeacherAssignmentOut(BaseModel):
-    id: int
-    subject: str
-    # Exactly one of the two targets is set:
-    class_id: int | None = None      # normal Klasse+Fach assignment
-    class_code: str | None = None
-    group_id: int | None = None      # Kurs/Wahlpflicht group (Kurssystem Kl. 9/10)
-    group_name: str | None = None
-    group_type: str | None = None    # "kurs" | "wahlpflicht"
-    label: str                       # display, e.g. "7a · Ma" or "Ma I"
-
-    model_config = {"from_attributes": True}
-
-
 class TeacherOut(BaseModel):
     id: int
     first_name: str
@@ -28,11 +14,7 @@ class TeacherOut(BaseModel):
     teacher_role: str | None = None  # e.g. "Lehrer" / "SPF" — professional role, not auth level
     klasse: str | None = None  # set => Klassenlehrer of this class
     klasse_id: int | None = None
-    assignments: list[TeacherAssignmentOut] = []
-    korrektur: int = 0
-    notiz: str | None = None
-    av_stunden: int | None = None  # Stunden nach Arbeitsvertrag (AvSt), null = not set
-    total_ws: float = 0  # sum of assignment hours (via Wochenstunden table) + korrektur
+    zwei_faktor: bool = False  # Zwei-Faktor eingerichtet
 
     model_config = {"from_attributes": True}
 
@@ -46,29 +28,6 @@ class TeacherCredentialRow(BaseModel):
     # None when the teacher already had a manually-set (non-generated) password,
     # whose plaintext we can't recover.
     password: str | None = None
-
-
-class WochenstundenOut(BaseModel):
-    subject: str
-    grade: int
-    hours: int
-
-    model_config = {"from_attributes": True}
-
-
-class WochenstundenSet(BaseModel):
-    subject: str
-    grade: int
-    hours: int
-
-
-class TeacherKorrekturIn(BaseModel):
-    korrektur: int = 0
-    notiz: str | None = None
-    # AvSt (Stunden nach Arbeitsvertrag): omit to leave unchanged, set
-    # clear_av_stunden=true to unset.
-    av_stunden: int | None = None
-    clear_av_stunden: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -277,6 +236,14 @@ class SessionOut(BaseModel):
 class LoginRequest(BaseModel):
     username: str
     password: str
+    # Zweiter Faktor, erst wenn der Server »totp_required« gemeldet hat.
+    code: str | None = None
+    remember: bool = True   # diesen Rechner vier Wochen merken
+
+
+class PasswordChange(BaseModel):
+    current: str
+    new: str
 
 
 class TokenOut(BaseModel):
@@ -310,7 +277,6 @@ class StudentOut(BaseModel):
     class_id: int | None
     jahrgang: int | None
     ak_code: str | None = None
-    geschlecht: str | None = None
     # Nur fuer die Klassenleitung, und nur im Fenster von ±5 Tagen um den Tag
     # herum — sonst immer None. Gesetzt heisst also: Geburtstag steht an.
     geburtsdatum: date | None
@@ -343,6 +309,7 @@ class StudentDiffRow(BaseModel):
     csv_data: dict[str, str]
     db_data: dict[str, str] | None
     changed_fields: list[str]
+    hinweis: str | None = None
 
 
 class StudentAbsentRow(BaseModel):
@@ -354,68 +321,16 @@ class StudentAbsentRow(BaseModel):
     klasse: str
 
 
-class StudentCandidate(BaseModel):
-    """Enrichment mode: an existing student a file row could refer to."""
-    id: int
-    nachname: str
-    vorname: str
-    klasse: str
-
-
-class StudentFieldConflict(BaseModel):
-    """Enrichment mode: a known field whose CSV value differs from the DB.
-    Surfaced for a keep-DB / keep-CSV choice. Never covers nachname/vorname/klasse."""
-    field: str
-    db_val: str
-    csv_val: str
-
-
-class StudentEnrichRow(BaseModel):
-    key: str
-    status: str  # "matched" | "ambiguous" | "unmatched"
-    csv_data: dict[str, str]
-    match: StudentCandidate | None = None       # the single match (status == "matched")
-    candidates: list[StudentCandidate] = []     # options (status == "ambiguous")
-    extra_writes: dict[str, str] = {}           # new/changed extra columns to write
-    conflicts: list[StudentFieldConflict] = []  # differing known fields (keep-DB/CSV)
-    outdated: bool = False                       # list's Klasse differs from the student's current one
-
-
 class StudentPreviewResponse(BaseModel):
-    mode: str = "roster"
-    diff: list[StudentDiffRow] = []             # roster
-    absent: list[StudentAbsentRow] = []         # roster: not-in-list students
-    enrich: list[StudentEnrichRow] = []         # enrichment
-    extra_columns: list[str] = []
-    names_swapped: bool = False                  # enrichment: Vorname/Nachname columns auto-swapped
+    diff: list[StudentDiffRow] = []
+    absent: list[StudentAbsentRow] = []         # not-in-list students
     summary: dict[str, int]
 
 
-class StudentResolution(BaseModel):
-    """Enrichment apply: one file row resolved to a target student, with the set
-    of conflict fields to overwrite from the CSV (all others keep the DB value)."""
-    key: str
-    student_id: int
-    take_fields: list[str] = []
-
-
 class StudentApplyRequest(BaseModel):
-    mode: str = "roster"
-    # roster:
     selected_keys: list[str] = []
     csv_data: dict[str, dict[str, str]] = {}
     delete_ids: list[int] = []                  # absent students to delete
-    # enrichment:
-    resolutions: list[StudentResolution] = []
-
-
-class StudentCardData(BaseModel):
-    id: int
-    nachname: str
-    vorname: str
-    klasse: str
-    username: str | None
-    fields: dict[str, str]  # all non-empty fields incl. extra_fields
 
 
 # ---------------------------------------------------------------------------

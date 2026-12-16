@@ -7,11 +7,12 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import Teacher, Student
-from ..schemas import LoginRequest, TokenOut, TeacherOut, StudentOut, MeOut
+from ..schemas import LoginRequest, PasswordChange, TokenOut, TeacherOut, StudentOut, MeOut
 from ..auth import (
-    verify_password, create_access_token, get_current_user,
-    revoke_token_from_request
+    verify_password, hash_password, create_access_token, get_current_user,
+    revoke_token_from_request, create_device_token, device_is_trusted, DEVICE_TRUST_DAYS,
 )
+from ..audit import audit
 from ..config import settings
 from ..display_names import NameScope, student_out
 # _teacher_out flattens the ORM relationships (teacher_role -> name, klasse ->
@@ -19,10 +20,12 @@ from ..display_names import NameScope, student_out
 # TeacherOut.model_validate() directly raises a ValidationError whenever
 # teacher_role/klasse is set, so reuse the canonical serializer here.
 from .teachers import _teacher_out
+from .twofa import has_totp, check_login_code
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 _COOKIE_NAME = "hp_session"
+_DEVICE_COOKIE = "hp_device"
 
 # ---------------------------------------------------------------------------
 # Drossel gegen Passwort-Raten
@@ -103,7 +106,7 @@ def _set_auth_cookie(response: Response, token: str) -> None:
 
 
 @router.post("/login", response_model=TokenOut)
-def login(body: LoginRequest, response: Response, db: Session = Depends(get_db)):
+def login(body: LoginRequest, request: Request, response: Response, db: Session = Depends(get_db)):
     _pruefe_drossel(body.username)
     teacher = _find_teacher(body.username, db)
     if teacher:
@@ -111,6 +114,8 @@ def login(body: LoginRequest, response: Response, db: Session = Depends(get_db))
             _merke_fehler(body.username)
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
         _vergiss_fehler(body.username)
+        if has_totp(teacher):
+            _zweiter_faktor(db, teacher, body, request, response)
         token = create_access_token({"sub": str(teacher.id), "type": "teacher"})
         _set_auth_cookie(response, token)
         return TokenOut(access_token=token, teacher=_teacher_out(teacher))
@@ -147,6 +152,53 @@ def login(body: LoginRequest, response: Response, db: Session = Depends(get_db))
 
     _merke_fehler(body.username)
     raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+
+
+def _zweiter_faktor(db: Session, teacher: Teacher, body: LoginRequest,
+                    request: Request, response: Response) -> None:
+    """Code verlangen, ausser dieser Rechner ist noch gemerkt."""
+    cookie = f"{_DEVICE_COOKIE}_{teacher.id}"
+    if device_is_trusted(request.cookies.get(cookie), teacher):
+        return
+    if not body.code:
+        # Feste Zeichenkette: daran erkennt das Anmeldeformular, dass es fragen muss.
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="totp_required")
+    check_login_code(db, teacher, body.code, request)
+    # Nach einem Wiederherstellungscode ist der Faktor aus — nichts zu merken.
+    if body.remember and has_totp(teacher):
+        response.set_cookie(
+            key=cookie, value=create_device_token(teacher), httponly=True,
+            samesite="lax", max_age=DEVICE_TRUST_DAYS * 24 * 3600,
+        )
+
+
+MIN_PASSWORT = 6
+
+
+@router.post("/password", status_code=204)
+def change_password(body: PasswordChange, request: Request, db: Session = Depends(get_db),
+                    user=Depends(get_current_user)):
+    """Das eigene Passwort aendern — fuer Lehrkraefte wie fuer Schueler.
+
+    Ein selbst gewaehltes Passwort wird nur als Hash gespeichert: es steht
+    danach weder auf Kaertchen noch im Export."""
+    schluessel = f"pw:{type(user).__name__}:{user.id}"
+    _pruefe_drossel(schluessel)
+    # 403 statt 401: die Sitzung ist gueltig, nur das alte Passwort nicht.
+    if not user.password_hash or not verify_password(body.current, user.password_hash):
+        _merke_fehler(schluessel)
+        raise HTTPException(status_code=403, detail="Das bisherige Passwort stimmt nicht.")
+    if len(body.new) < MIN_PASSWORT:
+        raise HTTPException(status_code=422, detail=f"Mindestens {MIN_PASSWORT} Zeichen.")
+    if len(body.new.encode()) > 72:   # Grenze von bcrypt
+        raise HTTPException(status_code=422, detail="Das Passwort ist zu lang (höchstens 72 Zeichen).")
+    _vergiss_fehler(schluessel)
+    user.password_hash = hash_password(body.new)
+    user.password_seed = None
+    user.password_enc = None
+    db.commit()
+    ziel = user.username or str(user.id)
+    audit("auth.password.change", user, target=ziel, request=request, db=db)
 
 
 @router.post("/logout", status_code=204)
