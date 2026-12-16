@@ -29,7 +29,7 @@ PAAR = tf.STYLE.replace("single character", "two characters side by side") + " B
 EIGEN.update({
     "aswang": S + "a mysterious shape-shifter as a large shaggy black dog with glowing amber eyes and pointed ears, sitting, a little cute rather than scary",
     "yara-me-yha-who": S + "a small round red-skinned man-like creature with a very big head, a very wide closed toothless mouth, large eyes, long fingers and toes ending in big round suction cups like an octopus, wearing a leaf skirt and leaf vest",
-    "aisha-qandisha": S + "a mysterious woman with long black hair in a green Moroccan kaftan that ends at the knees and a headscarf, instead of feet she has two brown goat hooves and furry goat shins clearly visible, calm face",
+    "aisha-qandisha": S + "a woman with long black hair and a headscarf in a green Moroccan dress that stops at the knees, below the dress two goat legs with brown fur ending in black split goat hooves",   # --seed 83
     "wandjina": ORB + "a single dark blue-grey monsoon rain cloud with one small yellow lightning fork and a few falling raindrops, no face",
     "lares": S + "one young Roman household spirit boy in a short belted white tunic with a wreath on his head, dancing and holding a drinking horn",
     "shedim": S + "one spirit being in a long dark robe with feathery wings and calm eyes, softly glowing pale blue",
@@ -51,9 +51,9 @@ EIGEN.update({
     "qalupalik": S + "a green-skinned sea woman with long dark hair, wearing a long thick fur parka coat with a big hood that reaches her knees, fur boots, calm mysterious face",
     "golem": S + "a big heavy golem of grey-brown clay, an adult giant with broad square shoulders, huge clay hands, a long rough clay-coloured smock, a broad stern calm face and a small glowing Hebrew letter on the forehead",
     "tsuchigumo": S + "a tsuchigumo, a huge dark brown spider with eight long striped legs, a round hairy body and a calm stylised face with sharp eyes on its head, a few web threads, a spider only, no human body",
-    "saci": S + "Saci, a boy who has only one single leg in the middle, hopping on it, a pointed red cap, a pipe in his mouth, a white shirt and short red trousers, a mischievous grin, inside a small whirlwind",
+    "saci": S + "Saci, a dark-skinned Black Brazilian boy with deep brown skin, a one-legged folklore hero: below his red shorts there is exactly ONE leg with one foot, in the middle under his body, no second leg; pointed red cap, pipe in his mouth, white shirt",   # --seed 57
     "viy": S + "Viy, a squat heavy earth spirit with a rough iron-grey face, enormously long eyelids like two heavy curtains hanging from his eyes down to his feet, shaggy dark hair and long thick arms",
-    "karakondzhul": S + "a black shaggy goblin with goat ears, glowing red eyes, a cheeky grin and long arms, comic style, holding a small wooden-handled carpenter saw with jagged teeth",
+    "karakondzhul": S + "a black shaggy goblin with goat ears, glowing red eyes, a cheeky grin and long arms, holding up a small wooden bow saw with a thin metal blade, comic style",   # --seed 83
 })
 
 ORDER = ["brief_1_a", "brief_1_b", "brief_1_c", "brief_2_a", "brief_2_b", "brief_2_c", "brief_3_a", "brief_3_b", "brief_3_c", "brief_4_a",

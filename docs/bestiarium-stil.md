@@ -12,7 +12,9 @@ Skripte in `scripts/bestiarium/pixelstil/` (FLUX 3 Klein über das eigene ComfyU
 3. `pixeln.py`: BiRefNet-Freisteller, 128 × 128, 24 Farben (mit Akzentfarben für Augen und Glühen), 1 px Umriss.
 4. `sheet_px.py`: Kontaktbögen zum Prüfen. `deploy.py <tag>`: kopiert nach `frontend/public/bestiarium/pixel/` (`gruss/` für die Posen) und schreibt `pixelfiguren.json` und `pixelgruss.json`. Durchgefallene Posen stehen in `pose_aus.txt` (nur die Pose entfällt, das Sprite bleibt). Typische Fehler: Flügel oder Begleiter verschwinden, Wesen ohne Hände bekommen eine.
 
-Stand: 632 Wesen erzeugt (ohne die zurückgehaltene FSK-Liste), 462 davon mit Begrüßungspose; 170 Posen stehen in `pose_aus.txt` (alle Paare durchgesehen am 2026-12-16). Rohbilder unter `D:\outputs\comfy\bestiarium_pixelstil\v1\`.
+Stand: alle 671 Wesen haben eine Figur (dazu wechselbalg und wisp ohne Karte), 483 mit Begrüßungspose; 187 Posen stehen in `pose_aus.txt` (alle Paare durchgesehen am 2026-12-16). Die FSK-Liste ist mit ausdrücklicher Kleidung nachgezeichnet (`EIGEN` in `gen_all.py`).
+
+**Heilige Wesen** werden nicht erzeugt (`data/bestiarium/design-plan.md`): Dirawong und Kachina sind die verpixelten Kartenfotos (Nachweise in `lib/bestiarium/nachweise.json`; das Dirawong-Foto steht unter CC BY-SA 3.0, die Figur damit auch), Wandjina ist eine Regenwolke als Zeichen. Alle drei ohne Begrüßungspose. Rohbilder unter `D:\outputs\comfy\bestiarium_pixelstil\v1\`.
 ComfyUI: Start per Hand mit dem Desktop-venv (`%USERPROFILE%\Documents\ComfyUI\.venv`), der MCP-Start nimmt ein CPU-Torch. Eingabeordner ist `%USERPROFILE%\Documents\ComfyUI\input` (`COMFY_INPUT`).
 
 **Umschalten:** Der Knopf »👾 neu / klassisch« neben 3D und Kacheln (`pixelLook.ts`, gemerkt unter `hp_bestiarium_pixel`) zeigt die früheren Figuren (`sprites/`, Ruhe-Safari-Bögen) und für Wüste, Regenwald, Meer, Eis und Himmel die früheren Kachelbilder aus `karten/klassisch/`. Höhlen und Eishöhle bleiben in beiden Fassungen neu, weil ihre Gänge breiter sind. In 3D ändert der Knopf nur die Wesenbilder.
