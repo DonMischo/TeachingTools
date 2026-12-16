@@ -15,8 +15,9 @@ import { useAuth } from "@/contexts/AuthContext";
  */
 export function useAvailability() {
   const { auth } = useAuth();
-  const { data, isLoading, isError } = useQuery<AvailabilityMap>({
-    queryKey: ["availability-me"],
+  const { data, isLoading, isError, isFetching } = useQuery<AvailabilityMap>({
+    // Je Konto: sonst gälte nach dem Ummelden kurz die Antwort der Person davor.
+    queryKey: ["availability-me", auth?.user_type, auth?.teacher?.id ?? auth?.student?.id],
     queryFn: api.availability.me,
     enabled: !!auth,
     staleTime: 5 * 60 * 1000,
@@ -29,5 +30,5 @@ export function useAvailability() {
     return data[slug]?.[capability] ?? false;
   }
 
-  return { can, ready, map: data, fehler: isError };
+  return { can, ready, map: data, fehler: isError, laedtNeu: isFetching };
 }

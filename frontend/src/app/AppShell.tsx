@@ -11,11 +11,16 @@ import { LehrkraftLeiste } from "@/components/LehrkraftSpielt";
 import { SimSitzungAuto } from "@/contexts/SimSitzungContext";
 import { Begleiterin } from "@/components/begleiterin/Begleiterin";
 import { SeitenTor } from "@/components/unterricht/SeitenTor";
+import { StundeProvider, StundeTor } from "@/components/unterricht/Stunde";
 
 // Pages that use the full screen — only icon strip shown
 const FULLSCREEN = ["/aktivitaeten/caputh/host/", "/play/"];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  return <StundeProvider><Rahmen>{children}</Rahmen></StundeProvider>;
+}
+
+function Rahmen({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isFullscreen = FULLSCREEN.some((p) => pathname.startsWith(p));
   // Caputh-Spielerseite (/play/<CODE>): Lernende haben dort Zeitdruck, Lexi lenkt nur ab.
@@ -35,7 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex app-viewport overflow-hidden">
         {showStrip && <Sidebar iconOnly />}
-        <main className={`flex-1 min-h-0 h-full overflow-hidden transition-[margin-right] duration-200 ease-out ${lessonMarginRight}`}><SeitenTor>{children}</SeitenTor></main>
+        <main className={`flex-1 min-h-0 h-full overflow-hidden transition-[margin-right] duration-200 ease-out ${lessonMarginRight}`}><StundeTor><SeitenTor>{children}</SeitenTor></StundeTor></main>
         <LessonGuideSidebar />
         <MaterialViewerOverlay />
         <LehrkraftLeiste />
@@ -48,7 +53,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex app-viewport overflow-hidden">
       <Sidebar />
       <main className={`flex-1 min-h-0 h-full app-scroll flex flex-col transition-[margin-left,margin-right] duration-200 ease-out ${panelOpen ? "ml-72" : ""} ${lessonMarginRight}`}>
-        <SeitenTor><SimSitzungAuto>{children}</SimSitzungAuto></SeitenTor>
+        <StundeTor><SeitenTor><SimSitzungAuto>{children}</SimSitzungAuto></SeitenTor></StundeTor>
       </main>
       <LessonGuideSidebar />
       <MaterialViewerOverlay />

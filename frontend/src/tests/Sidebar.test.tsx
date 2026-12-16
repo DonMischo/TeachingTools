@@ -4,10 +4,12 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Sidebar } from "@/components/Sidebar";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { StundeProvider } from "@/components/unterricht/Stunde";
+import { stundeApi } from "@/lib/unterricht/api";
 import * as apiModule from "@/lib/api";
 import { makeTeacher } from "./helpers";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
 
 const mockTeacher = makeTeacher();
 
@@ -192,5 +194,27 @@ describe("Sidebar — login flyout", () => {
     // Nach dem Abmelden bleibt vom Sidebar nur der Knopf in der Ecke.
     await waitFor(() => expect(anmeldeKnopf()).toBeInTheDocument());
     expect(screen.queryByTitle("Aktivitäten")).not.toBeInTheDocument();
+  });
+});
+
+describe("Sidebar in einer gebundenen Stunde", () => {
+  it("zeigt Lernenden nur die Werkzeuge der Stunde und den Abmeldeknopf", async () => {
+    vi.spyOn(apiModule.api.auth, "me").mockResolvedValue({ user_type: "student", student: mockStudent });
+    vi.spyOn(stundeApi, "mein").mockResolvedValue({
+      lehrkraft: "Anna Test", bis: new Date(Date.now() + 600_000).toISOString(), rest_sekunden: 600,
+      werkzeuge: [{ slug: "pixel", label: "Pixel-Studio", icon: "👾", bereich: "simulationen", code: "PIX123", join_url: "/play/simulation/PIX123" }],
+      aktiv: "pixel", gerufen: "2026-01-01T10:00:00+00:00", schwarz: false, schwarz_text: "",
+    });
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={qc}>
+        <AuthProvider><StundeProvider><Sidebar /></StundeProvider></AuthProvider>
+      </QueryClientProvider>
+    );
+    const werkzeug = await screen.findByRole("link", { name: /pixel-studio/i });
+    expect(werkzeug).toHaveAttribute("href", "/play/simulation/PIX123");
+    expect(screen.queryByTitle("Simulationen")).toBeNull();
+    expect(screen.queryByTitle("Wiki")).toBeNull();
+    expect(screen.getByTitle("Ben Schmidt")).toBeInTheDocument();
   });
 });

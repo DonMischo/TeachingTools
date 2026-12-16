@@ -15,6 +15,9 @@ import { AppLogo } from "@/components/AppLogo";
 import { useSidebarPanel } from "@/contexts/SidebarPanelContext";
 import { useAdminAccess } from "@/hooks/useAdminAccess";
 import { useAvailability } from "@/hooks/useAvailability";
+import { useMeineStunde } from "@/components/unterricht/Stunde";
+import { zielDer } from "@/lib/unterricht/tor";
+import { slugZumPfad } from "@/lib/unterricht/pfade";
 
 const NAV_MAIN: { tab: string; label: string; href: string }[] = [
   { tab: "home",           label: "News",              href: "/" },
@@ -165,6 +168,8 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
   const canSeeAdmin = isAdmin || hasAdminFeature;
   const { can: canUse, ready: availReady } = useAvailability();
   const begleiterin = useBegleiterin();
+  // In einer gebundenen Stunde führt die Leiste nur zu ihren Werkzeugen.
+  const { stunde } = useMeineStunde();
 
   const { data: classes = [] } = useQuery<ClassOut[]>({
     queryKey: ["classes"],
@@ -265,8 +270,15 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
       </div>
       <div className="w-7 h-px bg-line mb-1" />
 
-      <div className="flex flex-col items-center gap-1">
-        {NAV_MAIN
+      <div className="flex flex-col items-center gap-1 min-h-0 overflow-y-auto">
+        {stunde?.werkzeuge.map(w => (
+          <Link key={w.slug} href={zielDer(w)} title={w.label} aria-label={w.label}
+            className={`w-9 h-9 shrink-0 rounded-lg flex items-center justify-center text-lg transition-colors
+              ${slugZumPfad(pathname) === w.slug || pathname === zielDer(w) ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>
+            {w.icon}
+          </Link>
+        ))}
+        {!stunde && NAV_MAIN
           .filter(({ tab }) => {
             // Tools stays teacher/admin-only; Klassenverwaltung also shows for a
             // granted Klassensprecher (canSeeKlassen).
@@ -289,7 +301,7 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
 
       <div className="mt-auto flex flex-col items-center gap-1 mb-1">
         {/* Admin — real admins, plus teachers granted any admin feature */}
-        {canSeeAdmin && (
+        {canSeeAdmin && !stunde && (
           <Link href="/admin" title="Admin"
             className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors
               ${isActive("/admin")
@@ -305,7 +317,7 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
           <Gesicht className={begleiterin.an ? "" : "grayscale opacity-50"} />
         </button>
         {/* Wiki und Tickets — für alle Konten */}
-        {auth && ([["wiki", "Wiki", "/wiki"], ["tickets", "Tickets", "/tickets"]] as const).map(([name, label, href]) => (
+        {auth && !stunde && ([["wiki", "Wiki", "/wiki"], ["tickets", "Tickets", "/tickets"]] as const).map(([name, label, href]) => (
           <Link key={name} href={href} title={label}
             className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors
               ${isActive(href)
