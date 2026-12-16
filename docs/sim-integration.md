@@ -130,7 +130,7 @@ Lückentext-Lücken (`gap.sim`).
 
 | Datei | Wann |
 |---|---|
-| `app/<bereich>/<slug>/page.tsx` | die Seite braucht mehr als Anmeldung und Sitzungsleiste (geht `[slug]` vor; Aktivitäten und Werkzeuge haben immer eine eigene) |
+| `app/<bereich>/<slug>/page.tsx` | die Seite braucht mehr als Anmeldung und Sitzungsleiste (geht `[slug]` vor; für `aktivitaeten` und `tools` gibt es kein `[slug]`) |
 | `app/play/simulation/[code]/sonderfaelle.tsx` | die Spielansicht muss Code, Token o. Ä. als Props geben |
 | `frontend/src/lib/quellen/register.ts` | fremde Daten, Bilder, Vorbilder: Quelle, Urheber, Lizenz |
 | `frontend/src/lib/erfolge/register.ts` | die Sim hat Erfolge → `/erfolge` liest sie je Person (Schlüssel über `kontoSchluessel`, `lib/person.ts`) |
