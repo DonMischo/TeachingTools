@@ -10,7 +10,7 @@
  *   Gebäude  — aus einer Wachstumsregel wird ein Haus mit Stockwerken (three.js)
  */
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { FARBEN, type Start } from "@/lib/regeln/maschine";
+import { FARBEN, type Start } from "@/lib/bausteine/regeln/maschine";
 import { RAETSEL, STATIONEN } from "@/lib/regeln/lehrgang";
 import { wahl as vorWahl, type Vorgabe } from "@/lib/vorgabe";
 import Werkbank from "./Werkbank";

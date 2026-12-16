@@ -1,6 +1,6 @@
 /**
  * Skizze: eine kleine Beschreibungssprache für Geometrie-Bilder in Einheiten
- * (y zeigt nach unten wie im SVG). `components/geometrie/Skizze.tsx` skaliert
+ * (y zeigt nach unten wie im SVG). `components/bausteine/geometrie/Skizze.tsx` skaliert
  * sie ins Bild, beschriftet Strecken außen und malt Winkelbögen und
  * Rechter-Winkel-Zeichen. Gedacht für alle Geometrie-Sims; wer mehr braucht
  * (Kreisbögen, Körper), ergänzt hier einen Teil.

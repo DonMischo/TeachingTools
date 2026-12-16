@@ -47,7 +47,7 @@ const SONDERFAELLE: Record<string, LazyExoticComponent<SimKomponente>> = {
  * Manifest, dazu der Binär-Rechner (ohne Sitzung, deshalb kein Modul).
  */
 export const SIM_STATIONEN: Record<string, { name: string; icon: string; Komponente: LazyExoticComponent<SimKomponente> }> = {
-  binaerrechner: { name: "Binär-Rechner", icon: "◈", Komponente: laden(() => import("@/components/simulationen/Binaerrechner")) },
+  binaerrechner: { name: "Binär-Rechner", icon: "◈", Komponente: laden(() => import("@/components/bausteine/Binaerrechner")) },
   ...Object.fromEntries(MODULE.filter(m => m.station).map(m => [m.slug, {
     name: m.station!.name ?? m.titel,
     icon: m.icon,

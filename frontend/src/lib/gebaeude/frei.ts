@@ -16,7 +16,7 @@
  * Reine Rechnung ohne Zeichnen — dazu Bewegung (Kreis gegen Felder), Wegsuche
  * und »wo stehe ich?«.
  */
-import { laufeDurch, programm, starte } from "@/lib/regeln/maschine";
+import { laufeDurch, programm, starte } from "@/lib/bausteine/regeln/maschine";
 import { lichtungsEbene, type Bruecke } from "./lichtung";
 import { hoehlenEbene } from "./hoehlenkarte";
 import { saalEbene } from "./saalkarte";

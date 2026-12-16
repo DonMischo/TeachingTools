@@ -10,10 +10,10 @@
 import { StrictMode, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
-import { WaageStyles } from "@/components/waage/Balance";
+import { WaageStyles } from "@/components/bausteine/Balance";
 import { MODULE } from "@/module/register";
 import { STANDALONE_KOMPONENTEN } from "@/module/standalone.gen";
-import Binaerrechner from "@/components/simulationen/Binaerrechner";
+import Binaerrechner from "@/components/bausteine/Binaerrechner";
 
 const TOOLS: { id: string; icon: string; label: string; node: ReactNode }[] = MODULE
   .filter(m => m.standalone)

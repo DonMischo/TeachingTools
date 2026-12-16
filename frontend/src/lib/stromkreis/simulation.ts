@@ -18,7 +18,7 @@
  * hat ihren Pluspol bei `b`; liefert sie, ist P < 0. Wer »abgegeben« anzeigen
  * will, dreht das Zeichen — das tut die Anzeige, nicht die Rechnung.
  */
-import { Knotenzaehler, loeseLGS } from "./lgs";
+import { Knotenzaehler, loeseLGS } from "@/lib/bausteine/lgs";
 import { anschluesse, schluessel, type Bauteil, type Punkt, type Schaltung } from "./modell";
 import { TEILE, TRAFO_L_JE_WINDUNG2 } from "./teile";
 

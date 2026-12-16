@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { zufall } from "@/lib/regeln/maschine";
-import { durch, erzeuge, entferneWaende, neuesLab, type Erzeuger } from "@/lib/regeln/labyrinth";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
+import { durch, erzeuge, entferneWaende, neuesLab, type Erzeuger } from "@/lib/bausteine/regeln/labyrinth";
 import { labyrinthMasse } from "@/lib/spielalgo/labyrinthMasse";
-import { BSP_STANDARD, bspRaster, erzeugeBsp, neuerBsp, ZELLE } from "@/lib/spielalgo/bsp";
-import { HOEHLE_STANDARD, erzeugeHoehle, felsNachbarn, neueHoehle, regionen, runde, type Hoehle } from "@/lib/spielalgo/hoehle";
-import { lloyd, minAbstand, neuerPoisson, poisson, voronoi, zufallsPunkte } from "@/lib/spielalgo/verteilen";
-import { GELAENDE_STANDARD, fbm, gelaende, gradientRauschen } from "@/lib/spielalgo/rauschen";
-import { flowfield, folge, neueSuche, suche, type Feld, type Suche } from "@/lib/spielalgo/wege";
-import { KZ, ZYKLEN, erzeugeAblauf, karte, kartenErreichbar, neuerAblauf, pruefe, type Zyklus } from "@/lib/spielalgo/zyklisch";
+import { BSP_STANDARD, bspRaster, erzeugeBsp, neuerBsp, ZELLE } from "@/lib/bausteine/welt/bsp";
+import { HOEHLE_STANDARD, erzeugeHoehle, felsNachbarn, neueHoehle, regionen, runde, type Hoehle } from "@/lib/bausteine/welt/hoehle";
+import { lloyd, minAbstand, neuerPoisson, poisson, voronoi, zufallsPunkte } from "@/lib/bausteine/welt/verteilen";
+import { GELAENDE_STANDARD, fbm, gelaende, gradientRauschen } from "@/lib/bausteine/welt/rauschen";
+import { flowfield, folge, neueSuche, suche, type Feld, type Suche } from "@/lib/bausteine/welt/wege";
+import { KZ, ZYKLEN, erzeugeAblauf, karte, kartenErreichbar, neuerAblauf, pruefe, type Zyklus } from "@/lib/bausteine/welt/zyklisch";
 
 /** Generator bis zum Ende laufen lassen, Notizen sammeln. */
 function alle<T>(g: Generator<string, T>): string[] {

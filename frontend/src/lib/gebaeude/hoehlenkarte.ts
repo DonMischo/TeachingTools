@@ -13,7 +13,7 @@
  *  6. Tropfsteinsäulen in großen Hallen, das Ziel als Steintor in der Wand (3 Felder breit, 4 Felder Fels dahinter).
  */
 import type { FreiEbene } from "./frei";
-import { nurGroesste, regionen, runde, type Hoehle } from "@/lib/spielalgo/hoehle";
+import { nurGroesste, regionen, runde, type Hoehle } from "@/lib/bausteine/welt/hoehle";
 import { type Quelle, PLATZ, WAND, WEG, abstaende, ausduennen, chaikin, oeffnen, planeAblauf, scheibe, suchWeg, wandDickeBei, zufall, type Tor } from "./karte";
 import { fleckSaele, legeAblauf, legeBach, rauschKosten, stationenNachWeg, ziehePfade, alleErreichbar, type Bruecke } from "./lichtung";
 

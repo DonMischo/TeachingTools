@@ -17,6 +17,7 @@
     "reihenfolge": { "type": "number", "description": "Platz in der Übersicht; ohne Angabe hinten, nach Titel." },
     "faecher": { "type": "array", "items": { "type": "string" } },
     "komponente": { "type": "string", "pattern": "^@/", "description": "Import-Pfad der Hauptkomponente (Standardexport)." },
+    "braucht": { "type": "array", "items": { "type": "string" }, "description": "Andere Module, aus deren Ordnern diese Sim importiert: Ohne sie baut sie nicht. Ein Test hält die Liste genau." },
     "ansicht": { "type": "string", "pattern": "^@/[^#]+#[A-Za-z0-9_]+$", "description": "Funktion ohne Argumente, die die SitzungAnsicht liefert: \"@/lib/<slug>/sitzung#name\"." },
     "rechte": {
       "type": "object",

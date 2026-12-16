@@ -13,7 +13,7 @@
  * Ergebnis ist ein gewöhnliches `Stockwerk` — das Gebäude zeichnet es wie
  * jedes andere, die Säle nur größer (`flaeche`).
  */
-import { zufall } from "@/lib/regeln/maschine";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
 import type { Punkt, Raum, Stockwerk } from "./plan";
 
 const KANTEN: Punkt[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];

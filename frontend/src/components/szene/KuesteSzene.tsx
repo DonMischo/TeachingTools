@@ -12,7 +12,7 @@ import { neuesProfil, wasserstand, wellen, wellenhoehe, type Profil, type Wetter
 import { begriffe as profilBegriffe, type Begriff } from "@/lib/kueste/begriffe";
 import { AUSSCHNITT, X, Z, trefferBei, zeichne, type Ausschnitt } from "@/components/kueste/zeichnen";
 import { zeichneKliff } from "@/components/kueste/kliffZeichnen";
-import type { SkizzenZiele, ZielZustand } from "@/components/geometrie/Skizze";
+import type { SkizzenZiele, ZielZustand } from "@/components/bausteine/geometrie/Skizze";
 
 export type KuestenTyp = KliffTyp | "flach" | "marsch";
 export const KUESTEN_TYPEN: { id: KuestenTyp; name: string }[] = [

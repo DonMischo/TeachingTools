@@ -62,6 +62,6 @@ export function matheAnsicht({ aufgaben, spiele = [], rang }: { aufgaben: Aufgab
   };
 }
 
-/** Matrix-Zeilen für ein Aufgabenblatt (components/geometrie/Aufgabenblatt mit `bereich`). */
+/** Matrix-Zeilen für ein Aufgabenblatt (components/bausteine/geometrie/Aufgabenblatt mit `bereich`). */
 export const blattAufgaben = (bereich: string, vor: string, arten: readonly { id: string; icon: string; label: string }[]): Aufgabe[] =>
   arten.map(a => ({ id: `${bereich}-${a.id}`, titel: `${vor}: ${a.label}`, icon: a.icon }));

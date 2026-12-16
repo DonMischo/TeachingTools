@@ -8,7 +8,7 @@
  */
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { cosG, exakt, normiere, quadrant, sinG, tanG } from "@/lib/trigonometrie";
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import { LANGNAME } from "./Sinusfunktion";
 
 const W = 940, H = 380, CX = 180, CY = 190, R = 140;

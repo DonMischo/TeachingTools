@@ -13,7 +13,7 @@ import {
   ansichtVon, gleicheAnsicht, leererBau, rissPoly, rissRund, schraegbildBau, wuerfelZahl, zufallsBau,
   type Bau, type P2, type Raster, type Riss, type Strich,
 } from "@/lib/koerper-risse";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { useMelden } from "@/components/mathe/MatheStand";
 
 const de = (x: number, s = 1) => x.toLocaleString("de-DE", { maximumFractionDigits: s });

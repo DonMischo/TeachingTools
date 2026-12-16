@@ -2,11 +2,11 @@
  * Gewürfelte Aufgaben zum Kreis: Übungen (Umfang, Fläche, rückwärts,
  * Kreisteile, Ring, Halb-/Viertelkreis, Lage einer Geraden) und Sachaufgaben
  * (Pizza, Fahrrad, Uhr, Laufbahn, Brunnen, Torte, Rasensprenger). Reine
- * Rechnung; die Skizzen sind Daten (lib/geometrie/skizze.ts).
+ * Rechnung; die Skizzen sind Daten (lib/bausteine/geometrie/skizze.ts).
  */
-import { z } from "@/lib/prozent";
-import { auswahl, eins, ganz, gesucht, type Art, type Sachaufgabe, type Zufall } from "@/lib/geometrie/aufgabe";
-import { P, bogenPunkt, type Skizze } from "@/lib/geometrie/skizze";
+import { z } from "@/lib/bausteine/zahlen";
+import { auswahl, eins, ganz, gesucht, type Art, type Sachaufgabe, type Zufall } from "@/lib/bausteine/geometrie/aufgabe";
+import { P, bogenPunkt, type Skizze } from "@/lib/bausteine/geometrie/skizze";
 import { LAGE_NAME, bogen, flaeche, lage, ring, sektor, umfang } from "@/lib/kreis";
 
 export type UebungsArt = "umfang" | "flaeche" | "rueckwaerts" | "teile" | "ring" | "halbkreis" | "lage";

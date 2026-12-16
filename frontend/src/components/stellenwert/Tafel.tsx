@@ -11,7 +11,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { BASEN, INDEX, dez, lies, nachkommaVon, schreibe, spalte, ziffernVon, type Basis } from "@/lib/stellenwert";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { DreiSysteme, TafelAnsicht, type FruehereZeile } from "./teile";
 
 const GROESSEN: Record<Basis, readonly { id: string; label: string; maxExp: number }[]> = {

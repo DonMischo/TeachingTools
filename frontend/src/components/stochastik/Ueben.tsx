@@ -7,7 +7,7 @@
 import { useContext, useEffect, useState } from "react";
 import { erzeuge, loesungText, stimmt, UEB_LEKTIONEN, type Aufgabe, type Stufe } from "@/lib/stochastik/aufgaben";
 import { lektion, lage, type LektionId, type Stufe as KlStufe } from "@/lib/stochastik/lektionen";
-import { LEER, zaehle } from "@/components/prozent/ui";
+import { LEER, zaehle } from "@/components/bausteine/ui";
 import { Felder } from "@/components/quadratisch/Ueben";
 import { REIHE } from "@/lib/stochastik/zufall";
 import { Diagramm, TafelAnsicht, Urne, Rad } from "./diagramme";

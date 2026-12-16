@@ -8,9 +8,9 @@
  *   Thales            C auf dem Halbkreis: immer 90°; abseits davon nicht
  */
 import { useEffect, useRef, useState } from "react";
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import { abstand, innenwinkel, mitte, type Dreieck } from "@/lib/dreiecke";
-import type { Pt } from "@/lib/geometrie/skizze";
+import type { Pt } from "@/lib/bausteine/geometrie/skizze";
 import Zeichenblatt, { FARBE, Gerade, K, Keil, Linie, Marke, Punkt, RechterWinkel, T, Txt } from "./Zeichenblatt";
 
 type Ansicht = "summe" | "aussen" | "basis" | "thales";

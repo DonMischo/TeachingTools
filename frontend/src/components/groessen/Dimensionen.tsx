@@ -10,7 +10,7 @@
  */
 import { useState } from "react";
 import { zahl } from "@/lib/groessen";
-import { AbspielKnopf, Regler, Wuerfel, useZaehler, wuerfelMass } from "./bausteine";
+import { AbspielKnopf, Regler, Wuerfel, useZaehler, wuerfelMass } from "@/components/bausteine/regler";
 
 const PAARE = [
   { gross: "m", klein: "dm" },

@@ -7,8 +7,8 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 import { SZENARIO_ARTEN, cosG, erzeugeSzenario, sinG, tanG, type Szenario, type SzenarioArt } from "@/lib/trigonometrie";
-import { leseZahl, z } from "@/lib/prozent";
-import { LEER, zaehle } from "@/components/prozent/ui";
+import { leseZahl, z } from "@/lib/bausteine/zahlen";
+import { LEER, zaehle } from "@/components/bausteine/ui";
 import { baueDocx, herunterladen, svgZuPng, type DocxBlock } from "@/lib/docx";
 import { useMelden } from "@/components/mathe/MatheStand";
 

@@ -9,7 +9,7 @@ import { describe, it, expect } from "vitest";
 import {
   FORMEN, ALLE_PUNKTE, alphaQuer, rauschwolke, verrausche, entrauscheSchritt, aehnlichkeit,
 } from "@/lib/ki/punktdiffusion";
-import { rng } from "@/lib/ki/rng";
+import { rng } from "@/lib/bausteine/rng";
 
 const SCHRITTE = 30;
 

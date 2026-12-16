@@ -8,12 +8,12 @@
  *   Drehen         — eine Kopie drehen, bis sie passt; kleinsten Drehwinkel angeben
  */
 import { useMemo, useState, type ReactNode } from "react";
-import { leseZahl, z } from "@/lib/prozent";
+import { leseZahl, z } from "@/lib/bausteine/zahlen";
 import {
   ACHSEN_TYPEN, drehfigur, halbeFigur, kandidaten, punktsymmetrisch, schluessel, symmetrieAchsen, symmetrischeFigur,
   type AchsenTyp, type Drehfigur, type GitterAchse, type Gruppe, type Pt, type Zelle,
 } from "@/lib/grundbegriffe";
-import { LEER, zaehle } from "@/components/prozent/ui";
+import { LEER, zaehle } from "@/components/bausteine/ui";
 import { useMelden } from "@/components/mathe/MatheStand";
 
 type Modus = "achse" | "punkt" | "finden" | "drehen";

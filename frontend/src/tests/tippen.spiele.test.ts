@@ -7,7 +7,7 @@ import {
   starteJagd, jagdStart, jagdTreffer, jagdVorbei, jagdZiel, langsamste, schnitt, zieleFuer,
 } from "@/lib/tippen/tastenjagd";
 import { woerterFuer, silbeFuer, nachschub, GROSS_KLEIN_WOERTER } from "@/lib/tippen/woerter";
-import { zeichenZuTaste } from "@/lib/tippen/layout";
+import { zeichenZuTaste } from "@/lib/bausteine/tastaturLayout";
 import { zeichenBis, LEKTIONEN } from "@/lib/tippen/lektionen";
 
 /** Zufall mit fester Folge — damit die Tests nicht würfeln. */

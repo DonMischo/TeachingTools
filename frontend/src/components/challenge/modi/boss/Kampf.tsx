@@ -9,7 +9,7 @@ import type { ChallengeFakt } from "@/lib/api";
 import type { ThemeDef } from "@/lib/challenge/themes";
 import { Sprite, type Frame } from "@/components/challenge/pixel/Sprite";
 import { Inhalt } from "../teile";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { Szene, type Anim, type Zahl } from "./Szene";
 import { LebensBalken } from "@/components/challenge/LebensBalken";
 import { EP_SIEG, epBalken, levelVon } from "@/lib/challenge/bossKarte";

@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import Vierecke from "@/components/simulationen/Vierecke";
-import { stimmt, ergebnis } from "@/lib/geometrie/aufgabe";
+import { stimmt, ergebnis } from "@/lib/bausteine/geometrie/aufgabe";
 import { z } from "@/lib/prozent";
 import {
   ANWENDUNG_ARTEN, STECKBRIEFE, UEBUNG_ARTEN, duellPaar, erzeugeAnwendung, erzeugeUebung, flaecheVieleck, gitterViereck,

@@ -6,7 +6,7 @@
  * besonderen Punkte gerade liegen und warum.
  */
 import { useState } from "react";
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import {
   abstand, hoehenschnitt, inkreis, lotfuss, mitte, nachSeiten, nachWinkeln, schwerpunktD, umkreis, winkelhalbierendeFuss,
   einrasten, type Dreieck,

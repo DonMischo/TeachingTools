@@ -12,6 +12,7 @@
     "Mathematik"
   ],
   "komponente": "@/components/stochastik/Stochastik",
+  "braucht": ["quadratisch"],
   "ansicht": "@/lib/stochastik/sitzung#stochastikAnsicht",
   "rechte": {
     "use": {

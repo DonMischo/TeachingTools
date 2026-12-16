@@ -8,7 +8,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { HEX_FARBEN, INDEX, schreibe, spalte, uebertragsSchritte, ziffer, zuDezimalWeg, type Basis } from "@/lib/stellenwert";
 import { zehnerSchritt } from "@/lib/stellenwertSpiele";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { ZaehlwerkAnzeige } from "../teile";
 
 export function Erklaerung({ titel, children }: { titel: string; children: ReactNode }) {

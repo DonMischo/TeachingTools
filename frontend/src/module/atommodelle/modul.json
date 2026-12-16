@@ -13,6 +13,7 @@
     "Physik"
   ],
   "komponente": "@/components/atome/Atomwerkstatt",
+  "braucht": ["pse"],
   "ansicht": "@/lib/atome/sitzung#atomAnsicht",
   "rechte": {
     "use": {

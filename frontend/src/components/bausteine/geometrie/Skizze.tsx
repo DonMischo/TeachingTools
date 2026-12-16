@@ -1,6 +1,6 @@
 "use client";
 /**
- * Zeichnet eine `Skizze` (lib/geometrie/skizze.ts) maßstabsgetreu in ein SVG:
+ * Zeichnet eine `Skizze` (lib/bausteine/geometrie/skizze.ts) maßstabsgetreu in ein SVG:
  * Flächen, Strecken mit Beschriftung außen, Winkelbögen, rechte Winkel,
  * Kreise, Eckpunktnamen und auf Wunsch ein Kästchenraster. `skizzeAlsPng`
  * liefert dasselbe Bild für den Word-Export.
@@ -10,7 +10,7 @@
  */
 import type { ReactNode } from "react";
 import { svgZuPng } from "@/lib/docx";
-import { allePunkte, aussen, bogenPunkt, rahmen, schwerpunkt, type Pt, type Skizze } from "@/lib/geometrie/skizze";
+import { allePunkte, aussen, bogenPunkt, rahmen, schwerpunkt, type Pt, type Skizze } from "@/lib/bausteine/geometrie/skizze";
 
 export const SKIZZE_W = 560, SKIZZE_H = 320;
 const RAND = 44;

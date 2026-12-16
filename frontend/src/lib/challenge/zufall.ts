@@ -1,5 +1,5 @@
 /** Zufall und Fingerabdruck der Challenge-Spiele, wiederholbar aus einem Startwert. */
-export { rng } from "@/lib/ki/rng";
+export { rng } from "@/lib/bausteine/rng";
 
 /** Mischt eine Kopie der Liste (Fisher-Yates) mit dem Zufall rnd. */
 export function mische<T>(liste: readonly T[], rnd: () => number): T[] {

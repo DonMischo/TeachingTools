@@ -23,7 +23,7 @@ import { useSimMelden } from "@/hooks/useSimStand";
 import {
   Balance, bestLayout, flowLayout, GAP, Konfetti, Piece, Protokoll, tiltFor,
   useExitingItems, useWobble, type PanContent, type Placed,
-} from "./Balance";
+} from "@/components/bausteine/Balance";
 import { Tex } from "@/components/Tex";
 import { MOTIV_DEFS, MOTIVE, MotivShape, motivSize, type MotivId } from "./Motive";
 

@@ -4,7 +4,7 @@
  * Bei reduzierter Bewegung läuft die Animation nur kurz nach Änderungen; im versteckten Tab steht sie still.
  */
 import { useEffect, useRef, useState } from "react";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { FRAG, VERT } from "./shader";
 
 type Rgb = [number, number, number];

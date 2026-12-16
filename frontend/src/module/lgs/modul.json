@@ -13,6 +13,7 @@
     "Wirtschaft und Recht"
   ],
   "komponente": "@/components/lgs/Lgs",
+  "braucht": ["brueche"],
   "ansicht": "@/lib/lgs/sitzung#lgsAnsicht",
   "rechte": {
     "use": {

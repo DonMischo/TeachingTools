@@ -9,8 +9,8 @@ import { useSimMelden } from "@/hooks/useSimStand";
 import {
   K, START, entferneWaende, erzeuge, loese, neuesLab, ziel,
   type Erzeuger, type Lab, type Loeser, type Loesung,
-} from "@/lib/regeln/labyrinth";
-import { zufall } from "@/lib/regeln/maschine";
+} from "@/lib/bausteine/regeln/labyrinth";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
 
 const ERZEUGER: Record<Erzeuger, { name: string; liste: string; text: string }> = {
   backtracker: {

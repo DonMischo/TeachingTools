@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { MUSTER_NAME, MUSTER_SYNTHESE, musterProbe, type Muster } from "@/lib/gebaeude/muster";
 import { VORLAGEN } from "@/lib/wfc/ueberlappend";
-import { FARBEN } from "@/lib/regeln/maschine";
+import { FARBEN } from "@/lib/bausteine/regeln/maschine";
 import { GEBAEUDE_SYNTHESE, farbenAus, resynthese, schreibePixel, type Bild } from "@/lib/wfc/textur";
 
 const auswahl = "rounded-lg border border-line bg-surface px-2 py-1";

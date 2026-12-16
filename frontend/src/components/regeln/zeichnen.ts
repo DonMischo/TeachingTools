@@ -1,4 +1,4 @@
-import { FARBEN, type Raster, type Treffer } from "@/lib/regeln/maschine";
+import { FARBEN, type Raster, type Treffer } from "@/lib/bausteine/regeln/maschine";
 
 /** Zellgröße, damit das Raster in `max` Pixel passt. */
 export function zellPx(r: Raster, max = 640): number {

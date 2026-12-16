@@ -11,9 +11,9 @@
  * Schenkel ziehen).
  */
 import { useState } from "react";
-import { leseZahl } from "@/lib/prozent";
+import { leseZahl } from "@/lib/bausteine/zahlen";
 import { GRIECHISCH, WINKELARTEN, norm, polar, richtung, winkelArt } from "@/lib/grundbegriffe";
-import { LEER, zaehle } from "@/components/prozent/ui";
+import { LEER, zaehle } from "@/components/bausteine/ui";
 import { useZiehen } from "./ziehen";
 import { useMelden } from "@/components/mathe/MatheStand";
 

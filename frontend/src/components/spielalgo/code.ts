@@ -9,7 +9,7 @@ export interface Schnipsel { name: string; text: string; datei: string }
 
 export const CODE_LABYRINTH: Schnipsel[] = [
   {
-    name: "Backtracker", datei: "lib/regeln/labyrinth.ts",
+    name: "Backtracker", datei: "lib/bausteine/regeln/labyrinth.ts",
     text: `const stapel = [start];
 besucht[start] = true;
 while (stapel.length > 0) {
@@ -26,7 +26,7 @@ while (stapel.length > 0) {
 }`,
   },
   {
-    name: "Prim", datei: "lib/regeln/labyrinth.ts",
+    name: "Prim", datei: "lib/bausteine/regeln/labyrinth.ts",
     text: `nimm(start);                       // start gehört dazu, Nachbarn kommen in den Rand
 while (rand.length > 0) {
   const zelle = zieheZufaellig(rand); // irgendeine Randzelle, nicht die neueste
@@ -36,7 +36,7 @@ while (rand.length > 0) {
 }`,
   },
   {
-    name: "Kruskal", datei: "lib/regeln/labyrinth.ts",
+    name: "Kruskal", datei: "lib/bausteine/regeln/labyrinth.ts",
     text: `// jede Zelle ist eine eigene Insel
 for (const zelle of alleZellen) insel[zelle] = zelle;
 
@@ -49,7 +49,7 @@ for (const wand of gemischt(alleWaende)) {
 }`,
   },
   {
-    name: "Wilson", datei: "lib/regeln/labyrinth.ts",
+    name: "Wilson", datei: "lib/bausteine/regeln/labyrinth.ts",
     text: `imLabyrinth[zufallsZelle()] = true;
 while (nochZellenDraussen()) {
   let pfad = [zufallsZelleDraussen()];
@@ -85,7 +85,7 @@ while (liste.length > 0) {
 ];
 
 export const CODE_BSP: Schnipsel[] = [{
-  name: "Teilen, füllen, verbinden", datei: "lib/spielalgo/bsp.ts",
+  name: "Teilen, füllen, verbinden", datei: "lib/bausteine/welt/bsp.ts",
   text: `// 1. Teilen (Ebene für Ebene)
 for (const stueck of warteschlange) {
   if (stueck.tiefe >= maxTiefe || zuKlein(stueck)) continue;
@@ -108,7 +108,7 @@ for (let i = 0; i < rundgaenge; i++) gaenge.push(gang(...naechstesFreiesPaar()))
 }];
 
 export const CODE_HOEHLE: Schnipsel[] = [{
-  name: "Eine Runde", datei: "lib/spielalgo/hoehle.ts",
+  name: "Eine Runde", datei: "lib/bausteine/welt/hoehle.ts",
   text: `function runde(feld, geburt, ueberleben) {
   const neu = new Feld();               // alle gleichzeitig: erst lesen, dann schreiben
   for (const zelle of feld) {
@@ -126,7 +126,7 @@ for (const zelle of freieZellen)
 
 export const CODE_VERTEILEN: Schnipsel[] = [
   {
-    name: "Poisson-Disc (Bridson)", datei: "lib/spielalgo/verteilen.ts",
+    name: "Poisson-Disc (Bridson)", datei: "lib/bausteine/welt/verteilen.ts",
     text: `setze(zufallsPunkt());                     // auch: aktiv.push(...)
 while (aktiv.length > 0) {
   const mitte = zufaellig(aktiv);
@@ -146,7 +146,7 @@ function genugPlatz(p) {
 }`,
   },
   {
-    name: "Voronoi und Lloyd", datei: "lib/spielalgo/verteilen.ts",
+    name: "Voronoi und Lloyd", datei: "lib/bausteine/welt/verteilen.ts",
     text: `// Voronoi: jedes Pixel gehört dem nächsten Punkt
 for (const pixel of bild)
   besitzer[pixel] = minIndex(punkte, p => abstand(p, pixel)); // euklid, manhattan, ...
@@ -159,7 +159,7 @@ punkte = summe.map(s => ({ x: s.x / s.n, y: s.y / s.n }));`,
 ];
 
 export const CODE_GELAENDE: Schnipsel[] = [{
-  name: "Oktaven und Warping", datei: "lib/spielalgo/rauschen.ts",
+  name: "Oktaven und Warping", datei: "lib/bausteine/welt/rauschen.ts",
   text: `function fbm(x, y) {
   let summe = 0, staerke = 1, feinheit = 1, norm = 0;
   for (let o = 0; o < oktaven; o++) {
@@ -185,7 +185,7 @@ function hoehe(x, y) {
 
 export const CODE_WEGE: Schnipsel[] = [
   {
-    name: "A* (Dijkstra, Greedy)", datei: "lib/spielalgo/wege.ts",
+    name: "A* (Dijkstra, Greedy)", datei: "lib/bausteine/welt/wege.ts",
     text: `g[start] = 0;
 offen.rein(start, prio(start));
 while (offen.laenge > 0) {
@@ -206,7 +206,7 @@ const prio = feld =>
   : g[feld] + gewicht * h(feld);    // A*: gewicht 1 = klassisch`,
   },
   {
-    name: "Flowfield", datei: "lib/spielalgo/wege.ts",
+    name: "Flowfield", datei: "lib/bausteine/welt/wege.ts",
     text: `// 1. Dijkstra rückwärts: vom Ziel aus über das ganze Feld
 abstand.fill(Infinity);
 abstand[ziel] = 0;
@@ -223,7 +223,7 @@ figur.position += richtung(pfeil[feldUnter(figur)]) * tempo / kosten;`,
 
 export const CODE_ZYKLUS: Schnipsel[] = [
   {
-    name: "Regeln als Ersetzungen", datei: "lib/spielalgo/zyklisch.ts",
+    name: "Regeln als Ersetzungen", datei: "lib/bausteine/welt/zyklisch.ts",
     text: `// Graph-Grammatik: jede Regel ersetzt ein Muster durch ein größeres
 Regel 1:  (leer)        →  Start      Ziel
 Regel 2:  Start  Ziel   →  Start ─ A ─ Ziel        (langer Bogen)
@@ -238,7 +238,7 @@ const mit  = erreichbar(start, { tuerOffen: true });
 lösbar = ohne.has(ziel) || (ohne.has(schluessel) && mit.has(ziel));`,
   },
   {
-    name: "Graph → Karte", datei: "lib/spielalgo/zyklisch.ts",
+    name: "Graph → Karte", datei: "lib/bausteine/welt/zyklisch.ts",
     text: `// 1. Knoten auf das Raster legen, Räume nicht überlappen lassen
 for (const knoten of graph.knoten) {
   let raum = rechteckUm(rasterLage(knoten), groesse);

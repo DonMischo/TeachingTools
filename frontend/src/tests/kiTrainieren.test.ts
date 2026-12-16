@@ -8,7 +8,7 @@ import { woerterAus, trainiere, wegeAnzahl, zahlwort } from "@/lib/ki/trainieren
 import { KORPORA } from "@/lib/ki/korpora";
 import { fortsetzungen, kandidaten, maschinenwahl, schluessel, textAus, type Wort } from "@/lib/ki/wortnetz";
 import { netzMit } from "@/lib/ki/netze";
-import { rng } from "@/lib/ki/rng";
+import { rng } from "@/lib/bausteine/rng";
 
 const text = "Die Katze schläft. Die Katze frisst. Der Hund schläft.";
 

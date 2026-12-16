@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BLITZ, blitzWertung, erzeugeRunde, type Runde } from "@/lib/prozent";
 import { FARBE, HunderterBild, KreisBild } from "./bilder";
-import { Chips } from "./ui";
+import { Chips } from "@/components/bausteine/ui";
 import { useSimMelden } from "@/hooks/useSimStand";
 
 const DAUER = 60, STRAFE = 3;

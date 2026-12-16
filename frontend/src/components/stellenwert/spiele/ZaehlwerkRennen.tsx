@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { BASEN, INDEX, geaenderteStellen, schreibe, spalte, ziffer, ziffernVon, type Basis } from "@/lib/stellenwert";
 import { DEZ_BEREICHE, zaehlRunde, zaehlZiel, zehnerSchritt, type ZaehlRunde } from "@/lib/stellenwertSpiele";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { DrehZaehlwerk } from "../DrehZaehlwerk";
 import { ZaehlwerkErklaerung } from "./Erklaerung";
 

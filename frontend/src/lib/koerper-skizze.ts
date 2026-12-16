@@ -1,5 +1,5 @@
 /**
- * Schrägbilder und Netze der Körper als `Skizze` (lib/geometrie/skizze.ts) —
+ * Schrägbilder und Netze der Körper als `Skizze` (lib/bausteine/geometrie/skizze.ts) —
  * für Übungen, Anwendungen, Word-Export und das Spiel.
  *
  * Ecken-Körper: Kavalierperspektive (Tiefe unter 45° auf die Hälfte
@@ -8,7 +8,7 @@
  */
 import { KOERPER, dot, kantenVon, normale, type KoerperKey, type Masse, type Polyeder, type Rund, type V3 } from "@/lib/koerper";
 import { faltePolyeder, rolleRund } from "@/lib/koerper-netz";
-import type { Flaeche, Pt, Skizze, Strecke, Zug } from "@/lib/geometrie/skizze";
+import type { Flaeche, Pt, Skizze, Strecke, Zug } from "@/lib/bausteine/geometrie/skizze";
 
 /** Eine beschriftete Linie im Bild: »kante« = nur Beschriftung an einer Kante, »hilfe« orange gestrichelt, »gesucht« rot. */
 export type Mass = { von: V3; bis: V3; text?: string; art: "kante" | "hilfe" | "gesucht" };

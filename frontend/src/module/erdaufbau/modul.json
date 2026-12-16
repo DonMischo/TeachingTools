@@ -13,6 +13,7 @@
     "Physik"
   ],
   "komponente": "@/components/erde/ErdAufbau",
+  "braucht": ["sonnensystem"],
   "ansicht": "@/lib/erdaufbau/sitzung#erdaufbauAnsicht",
   "rechte": {
     "use": {

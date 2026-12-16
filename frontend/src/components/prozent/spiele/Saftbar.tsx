@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { ZUTATEN, bewerte, erzeugeBestellung, mischung, rechenweg, type Bestellung, type Stufe, type Urteil, type ZutatId } from "@/lib/saftbar";
-import { euro, z } from "@/lib/prozent";
+import { euro, z } from "@/lib/bausteine/zahlen";
 import { useSimMelden } from "@/hooks/useSimStand";
 
 const GAESTE = 6;

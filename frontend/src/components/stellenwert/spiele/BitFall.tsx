@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { HEX_FARBEN, INDEX, lies, schreibe } from "@/lib/stellenwert";
 import { FALL_HOEHE, ausBits, bitsVon, fallPunkte, fallStufe, fallTakt, neueZeile, type FallZeile } from "@/lib/stellenwertSpiele";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 
 const SCHLUESSEL = "hp_stellenwert_bitfall_best";
 const liesBest = (): number => { try { return Number(localStorage.getItem(SCHLUESSEL)) || 0; } catch { return 0; } };

@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { MarkierStand } from "@/lib/markieren/speicher";
 import { AUFGABEN_JE_LEKTION, LEKTIONEN, lektionsAufgaben, zufall } from "@/lib/markieren/aufgaben";
-import { mitTasten } from "@/components/maus/Taste";
+import { mitTasten } from "@/components/bausteine/Taste";
 import { Textfeld } from "./Textfeld";
 
 /** Im Training steht »Geschafft« länger als in der Challenge — man soll sehen, was passiert ist. */

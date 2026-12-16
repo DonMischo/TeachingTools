@@ -3,7 +3,7 @@
  * https://github.com/mxgmn/MarkovJunior — automatisch übertragen von
  * scripts/mj-beispiele.py. Nicht von Hand ändern, sondern das Skript neu laufen lassen.
  */
-import type { Start } from "./maschine";
+import type { Start } from "@/lib/bausteine/regeln/maschine";
 
 export interface MjBeispiel { id: string; programm: string; start: Start }
 

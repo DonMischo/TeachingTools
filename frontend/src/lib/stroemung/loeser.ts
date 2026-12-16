@@ -13,7 +13,7 @@
  * Bei Luft zählt Q als Normvolumenstrom (bei Luftdruck gemessen), damit die
  * Knotenregel trotz Verdichtung gilt.
  */
-import { loeseLGS } from "../stromkreis/lgs";
+import { loeseLGS } from "@/lib/bausteine/lgs";
 import { G, MEDIEN, P_LUFT, querschnitt, type Netz, type Teil } from "./modell";
 
 /** Hält Knoten ohne Verbindung auf Luftdruck, ohne messbar zu stören. */

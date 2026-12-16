@@ -12,6 +12,7 @@
     "Mathematik"
   ],
   "komponente": "@/components/brueche/Brueche",
+  "braucht": ["schriftlich", "stellenwert"],
   "ansicht": "@/lib/brueche/sitzung#bruecheAnsicht",
   "rechte": {
     "use": {

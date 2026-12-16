@@ -9,7 +9,7 @@ import Spiel from "./Spiel";
 import Saftbar from "./spiele/Saftbar";
 import HandyCheck from "./spiele/HandyCheck";
 import Kiosk from "./spiele/Kiosk";
-import { Chips } from "./ui";
+import { Chips } from "@/components/bausteine/ui";
 
 const SPIELE = [
   { id: "blitz", label: "⚡ Prozent-Blitz" },

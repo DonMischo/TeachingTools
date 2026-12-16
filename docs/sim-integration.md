@@ -43,6 +43,7 @@ erzeugten `*.gen.ts` werden mit eingecheckt.
 | `beschreibung`, `farbe` | Karte in der Übersicht (ohne beides keine Karte) |
 | `reihenfolge` | Platz in der Übersicht und in der Offline-Datei |
 | `faecher` | Fächerfilter (Admins überschreiben schulweit) |
+| `braucht` | andere Module, aus deren Ordnern die Sim importiert (Abschnitt 9) |
 | `komponente` | Import-Pfad der Komponente (Default-Export) |
 | `ansicht` | `"@/lib/<slug>/sitzung#<name>"`: Dashboard und Auswertung |
 | `rechte` | wer öffnen/hosten/erstellen darf; Verfügbarkeit lässt sich danach sperren |
@@ -164,6 +165,21 @@ Module; sie stehen von Hand in `api/tool_catalog.py` (`_EIGENE`) und
 - **Keine echten Daten** (Namen, Logins) in Tests, Beispielen oder Commits.
 - **Commits:** nur gezielt stagen (`git add <datei>`), nie ganze Ordner —
   oft arbeiten mehrere Sitzungen im selben Checkout.
+
+## 9. Bausteine und Herausnehmen
+
+- Was mehr als eine Sim braucht, liegt in `components/bausteine/` und
+  `lib/bausteine/` (Zahlen, Regler, Geometrie-Skizze, Tastatur, Regelmaschine,
+  Zufall, Welt-Generatoren …), nicht im Ordner einer Sim. Bausteine
+  importieren aus keiner Sim.
+- Zeigt eine Sim absichtlich eine andere (Klikk → Elemon), steht das im
+  Manifest: `"braucht": ["elemon"]`. `module.bausteine` prüft, dass die Liste
+  genau stimmt.
+- **Herausnehmen:** Nennt kein Manifest die Sim unter `braucht`, kann ihr
+  Ordner weg. Übrig bleiben die zentralen Stellen, die `npx tsc --noEmit`
+  zeigt: Sonderfälle der Spielansicht, Erfolge, Quellen, `lib/api.ts`,
+  TaskCrawler-Station, Szenen und `standalone/`.
+- Nur ausblenden statt löschen: Verfügbarkeit je Schule oder Klasse.
 
 ## Checkliste
 

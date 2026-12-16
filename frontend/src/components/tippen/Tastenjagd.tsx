@@ -13,9 +13,9 @@ import {
   starteJagd, jagdStart, jagdZiel, jagdTreffer, jagdVorbei, langsamste, schnitt, zieleFuer,
   type Jagd,
 } from "@/lib/tippen/tastenjagd";
-import { zeichenZuTaste } from "@/lib/tippen/layout";
+import { zeichenZuTaste } from "@/lib/bausteine/tastaturLayout";
 import { useTippEingabe } from "@/hooks/useTippEingabe";
-import { Tastatur } from "@/components/tippen/Tastatur";
+import { Tastatur } from "@/components/bausteine/Tastatur";
 import { Wert, Klickhinweis } from "@/components/tippen/Wert";
 
 const RUNDE = 20;

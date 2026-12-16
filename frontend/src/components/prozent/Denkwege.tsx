@@ -7,7 +7,7 @@
 import { useState, type ReactNode } from "react";
 import { euro, merkweg, z } from "@/lib/prozent";
 import { KreisBild } from "./bilder";
-import { Zahlfeld } from "./ui";
+import { Zahlfeld } from "@/components/bausteine/ui";
 
 const MERK = [
   { p: 100, bruch: "1", weg: "alles" },

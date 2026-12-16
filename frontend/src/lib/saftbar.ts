@@ -6,7 +6,7 @@
  * Stufe 1: Saft + Wasser.  Stufe 2: mit Nektar.  Stufe 3: ein Glas steht schon
  * da und soll verdünnt oder verstärkt werden — der Grundwert ändert sich.
  */
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 
 export type ZutatId = "saft" | "nektar" | "wasser";
 export const ZUTATEN: Record<ZutatId, { name: string; anteil: number; farbe: string; emoji: string }> = {

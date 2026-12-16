@@ -5,8 +5,8 @@
  * geschieht. Am Ende steht, wie viel man kaufen muss, und der günstigste
  * Einkauf. Reine Rechnung; das Spiel steht in components/koerper/Renovieren.tsx.
  */
-import { z } from "@/lib/prozent";
-import { ganz, eins, type Zufall } from "@/lib/geometrie/aufgabe";
+import { z } from "@/lib/bausteine/zahlen";
+import { ganz, eins, type Zufall } from "@/lib/bausteine/geometrie/aufgabe";
 import { ist } from "@/lib/koerper";
 
 export type Wand = "nord" | "ost" | "sued" | "west";

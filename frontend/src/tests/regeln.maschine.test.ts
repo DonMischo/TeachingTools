@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   drehungen, istBaum, laufeDurch, programm, programmText, regel, regelText,
   schritt, starte, zaehle, zelle, zusammenhaengend,
-} from "@/lib/regeln/maschine";
+} from "@/lib/bausteine/regeln/maschine";
 import { RAETSEL, STATIONEN, rundwege } from "@/lib/regeln/lehrgang";
 
 const bild = (l: { raster: { z: string[] } }) => l.raster.z.join("");

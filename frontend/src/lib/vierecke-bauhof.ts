@@ -11,7 +11,7 @@
  *                     das weder Fenster noch Gestrichenes überdeckt. Am Ende
  *                     ist die Wandfläche die Summe der Teilrechtecke.
  */
-import { eins, ganz, type Zufall } from "@/lib/geometrie/aufgabe";
+import { eins, ganz, type Zufall } from "@/lib/bausteine/geometrie/aufgabe";
 
 /** Rechteck in Kästchen: linke obere Zelle (x, y), Breite b, Höhe h. */
 export type Rechteck = { x: number; y: number; b: number; h: number };

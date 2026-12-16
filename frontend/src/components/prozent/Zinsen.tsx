@@ -5,9 +5,9 @@
  * und Zinsen auf die Zinsen getrennt gefärbt.
  */
 import { useState } from "react";
-import { Regler } from "@/components/groessen/bausteine";
+import { Regler } from "@/components/bausteine/regler";
 import { euro, verdopplung, z, zinsen, zinseszins } from "@/lib/prozent";
-import { Chips, Erklaerung, Zahlfeld } from "./ui";
+import { Chips, Erklaerung, Zahlfeld } from "@/components/bausteine/ui";
 
 const MODI = [
   { id: "zeit", label: "⏱️ Zinsen für eine Zeit" },

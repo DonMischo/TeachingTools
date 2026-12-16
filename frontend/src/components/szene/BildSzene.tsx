@@ -6,7 +6,7 @@
  * Für die Lernenden sind die Flächen unsichtbar, bis sie gewählt oder
  * aufgelöst sind; im Formular (`zeigeFlaechen`) sieht man alle.
  */
-import { ZIEL_FARBE, type SkizzenZiele } from "@/components/geometrie/Skizze";
+import { ZIEL_FARBE, type SkizzenZiele } from "@/components/bausteine/geometrie/Skizze";
 
 export type BildFlaeche =
   | { id: string; form: "rechteck"; x: number; y: number; w: number; h: number }

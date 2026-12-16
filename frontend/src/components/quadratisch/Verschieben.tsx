@@ -7,7 +7,7 @@
  */
 import { useState } from "react";
 import { scheitel, spfStuecke, spfWert, zahl, type SPF } from "@/lib/quadratisch";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { F, FARBE, Graph, Kasten, Pfeil, Regler, Term } from "./teile";
 
 type Stufe = "e" | "d" | "de";

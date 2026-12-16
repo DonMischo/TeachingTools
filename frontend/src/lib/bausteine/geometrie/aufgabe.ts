@@ -2,11 +2,11 @@
  * Gemeinsames Gerüst für gewürfelte Geometrie-Aufgaben (Vierecke, Dreiecke,
  * Kreis, Geometrie, Körper): eine Aufgabe hat Text, gesuchte Größen mit
  * Toleranz, Tipps, Lösungsweg und eine Skizze. Das Blatt
- * `components/geometrie/Aufgabenblatt.tsx` zeigt sie an, prüft und exportiert
+ * `components/bausteine/geometrie/Aufgabenblatt.tsx` zeigt sie an, prüft und exportiert
  * sie als Word-Arbeitsblatt.
  */
-import { leseZahl, runde, z } from "@/lib/prozent";
-import type { Skizze } from "./skizze";
+import { leseZahl, runde, z } from "@/lib/bausteine/zahlen";
+import type { Skizze } from "@/lib/bausteine/geometrie/skizze";
 
 export type Zufall = () => number;
 

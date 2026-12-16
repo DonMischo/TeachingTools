@@ -5,24 +5,11 @@
  * (der Anteil), Prozentsatz p (in %). Zinsen sind dieselbe Rechnung mit Zeit:
  * Kapital K = G, Zinssatz p, Zinsen Z = W.
  */
-import { zahl } from "@/lib/groessen";
+import { euro, leseZahl, runde, z } from "@/lib/bausteine/zahlen";
+export { euro, leseZahl, runde, z };
+
 
 export type Gesucht = "W" | "G" | "p";
-
-export const runde = (x: number, stellen = 2) => {
-  const f = 10 ** stellen;
-  return Math.round((x + Number.EPSILON) * f) / f;
-};
-
-/** Zahl auf Deutsch, höchstens `nk` Nachkommastellen, ohne Rechenrauschen. */
-export const z = (x: number, nk = 2) => zahl(runde(x, nk));
-
-/** Geldbetrag immer mit zwei Nachkommastellen. */
-export function euro(x: number): string {
-  const r = runde(x, 2);
-  const [g, n] = Math.abs(r).toFixed(2).split(".");
-  return (r < 0 ? "−" : "") + zahl(Number(g)) + "," + n + " €";
-}
 
 /** Die dritte Größe aus zweien. */
 export function loese(gesucht: Gesucht, w: { G: number; W: number; p: number }): number {
@@ -88,13 +75,6 @@ export function zinseszins(K0: number, p: number, n: number): number[] {
 export const verdopplung = (p: number) => (p > 0 ? Math.ceil(Math.log(2) / Math.log(1 + p / 100)) : Infinity);
 
 /* ───────────────────────────────────────────────────────── Eingaben ── */
-
-/** »12,5«, »12.5«, »1 200«, »48 €«, »15 %« → Zahl; sonst null. */
-export function leseZahl(s: string): number | null {
-  const t = s.replace(/[€%\s]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
-  if (!/^-?\d*\.?\d+$/.test(t)) return null;
-  return Number(t);
-}
 
 /* ─────────────────────────────────────────────────────────── Aufgaben ── */
 

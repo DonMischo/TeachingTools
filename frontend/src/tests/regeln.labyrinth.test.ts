@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { K, durch, entferneWaende, erzeuge, loese, neuesLab, type Erzeuger, type Lab, type Loesung } from "@/lib/regeln/labyrinth";
-import { istBaum, zufall, type Raster } from "@/lib/regeln/maschine";
+import { K, durch, entferneWaende, erzeuge, loese, neuesLab, type Erzeuger, type Lab, type Loesung } from "@/lib/bausteine/regeln/labyrinth";
+import { istBaum, zufall, type Raster } from "@/lib/bausteine/regeln/maschine";
 
 const alsRaster = (l: Lab): Raster => ({ b: l.R, h: l.R, z: [...l.k].map(k => (k === K.WAND ? "B" : "W")) });
 const ERZEUGER: Erzeuger[] = ["backtracker", "prim", "kruskal", "wilson"];

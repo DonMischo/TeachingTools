@@ -9,7 +9,7 @@ export type Technik =
   | "pos1ende" | "umschaltPos1Ende" | "strgPfeil" | "strgUmschaltPfeil" | "umschaltPfeil"
   | "strgA" | "kopieren" | "ausschneiden" | "einfuegen" | "rueckgaengig" | "loeschen" | "tippen";
 
-/** Name und Tasten (»[[Strg]]« wird zur Tastenkappe, siehe maus/Taste.tsx). */
+/** Name und Tasten (»[[Strg]]« wird zur Tastenkappe, siehe bausteine/Taste.tsx). */
 export const TECHNIKEN: Record<Technik, { name: string; tasten: string }> = {
   doppelklick: { name: "Doppelklick", tasten: "Doppelklick" },
   dreifachklick: { name: "Dreifachklick", tasten: "Dreifachklick" },

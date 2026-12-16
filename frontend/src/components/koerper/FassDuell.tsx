@@ -8,9 +8,9 @@
 import { useEffect, useRef, useState } from "react";
 import { fassPaar, type Gefaess } from "@/lib/koerper-aufgaben";
 import { KOERPER } from "@/lib/koerper";
-import { rahmen, type Skizze } from "@/lib/geometrie/skizze";
-import { z } from "@/lib/prozent";
-import { SkizzenInhalt } from "@/components/geometrie/Skizze";
+import { rahmen, type Skizze } from "@/lib/bausteine/geometrie/skizze";
+import { z } from "@/lib/bausteine/zahlen";
+import { SkizzenInhalt } from "@/components/bausteine/geometrie/Skizze";
 import { useMelden } from "@/components/mathe/MatheStand";
 
 const DAUER = 60, STRAFE = 3, SCHLUESSEL = "hp_koerper_fass_best";

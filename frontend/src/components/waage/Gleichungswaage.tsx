@@ -9,7 +9,7 @@
  * Der Rahmen (Ständer, Balken, Schalen, Neigung) steckt in components/waage.
  */
 import { useEffect, useState, type ReactNode } from "react";
-import { WaageStyles } from "./Balance";
+import { WaageStyles } from "@/components/bausteine/Balance";
 import ZahlenModus from "./ZahlenModus";
 import VariablenModus from "./VariablenModus";
 import ChemieModus from "./ChemieModus";

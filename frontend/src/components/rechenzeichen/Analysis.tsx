@@ -5,7 +5,7 @@
  * sich ihr nähert, wenn h klein wird.
  */
 import { useState } from "react";
-import { Regler } from "@/components/groessen/bausteine";
+import { Regler } from "@/components/bausteine/regler";
 
 export type Fn = { id: string; name: string; f: (x: number) => number; F: (x: number) => number; d: (x: number) => number };
 

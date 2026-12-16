@@ -8,7 +8,7 @@ import { useMemo } from "react";
 import { GERAETE } from "@/lib/pcbau/geraete";
 import { inSchicht, komplett } from "@/lib/pcbau/logik";
 import { Realansicht } from "@/components/pcbau/Ansichten";
-import type { SkizzenZiele } from "@/components/geometrie/Skizze";
+import type { SkizzenZiele } from "@/components/bausteine/geometrie/Skizze";
 
 export const PC_GERAETE = GERAETE.map(g => ({ id: g.id, name: g.name, schichten: g.schichten?.map(s => s.name) }));
 

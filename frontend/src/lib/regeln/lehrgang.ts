@@ -3,7 +3,7 @@
  * (Format siehe `programm()` in maschine.ts), damit man sie im Editor
  * genauso sieht, wie sie hier stehen.
  */
-import { istBaum, zaehle, zelle, zusammenhaengend, type Raster, type Start } from "./maschine";
+import { istBaum, zaehle, zelle, zusammenhaengend, type Raster, type Start } from "@/lib/bausteine/regeln/maschine";
 
 export interface Station {
   id: string;

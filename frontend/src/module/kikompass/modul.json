@@ -13,6 +13,7 @@
     "Sozialkunde"
   ],
   "komponente": "@/components/kikompass/KiKompass",
+  "braucht": ["ki", "maus"],
   "rechte": {
     "use": {
       "teacher": true,

@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, type PointerEvent as PEvent } from "react"
 import { useSimMelden } from "@/hooks/useSimStand";
 import { useBilderErfolg } from "@/components/bilder/Erfolge";
 import { sieht } from "@/lib/bilder/erfolge";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import {
   cmykZuRgb, grau, hexFarbe, hslZuRgb, hsvZuRgb, kurzHex, rgbZuCmyk, rgbZuHsl, rgbZuHsv, umkehren, ausHex, type Rgb,
 } from "@/lib/farbmodelle";

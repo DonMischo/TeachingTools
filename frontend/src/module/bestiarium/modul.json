@@ -15,6 +15,7 @@
     "Englisch"
   ],
   "komponente": "@/components/bestiarium/Bestiarium",
+  "braucht": ["challenge", "pixel"],
   "ansicht": "@/lib/bestiarium/sitzung#bestiariumAnsicht",
   "speicher": {
     "maxKB": 512,

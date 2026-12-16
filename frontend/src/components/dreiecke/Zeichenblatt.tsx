@@ -7,7 +7,7 @@
  * Dazu kleine SVG-Bausteine: Keil (Winkelbogen), Linie, Beschriftung.
  */
 import { useRef, useState, type ReactNode } from "react";
-import type { Pt } from "@/lib/geometrie/skizze";
+import type { Pt } from "@/lib/bausteine/geometrie/skizze";
 import type { Dreieck } from "@/lib/dreiecke";
 
 export const WELT = { x0: -1, y0: -0.5, b: 14, h: 9.5 };

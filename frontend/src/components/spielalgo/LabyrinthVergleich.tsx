@@ -3,13 +3,13 @@
  * Vier Labyrinth-Erzeuger gleichzeitig auf demselben Raster: Backtracker,
  * Prim, Kruskal und Wilson wachsen nebeneinander, danach vergleicht eine
  * Tabelle Sackgassen, Kreuzungen, Ganglänge und Lösungsweg. Die Erzeuger
- * selbst kommen aus dem Regel-Labor (`lib/regeln/labyrinth`).
+ * selbst kommen aus dem Regel-Labor (`lib/bausteine/regeln/labyrinth`).
  * In »Genauer hinschauen« läuft als fünfter ein Growing Tree mit Reglern.
  */
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { K, durch, erzeuge, loese, neuesLab, type Erzeuger, type Lab } from "@/lib/regeln/labyrinth";
-import { zufall } from "@/lib/regeln/maschine";
+import { K, durch, erzeuge, loese, neuesLab, type Erzeuger, type Lab } from "@/lib/bausteine/regeln/labyrinth";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
 import { labyrinthMasse, type LabMasse } from "@/lib/spielalgo/labyrinthMasse";
 import { BAUM_STANDARD, wachsenderBaum, type BaumOptionen } from "@/lib/spielalgo/wachsenderBaum";
 import { Buehne, Frage, Legende, Notiz, Rahmen, Regler, Steuerung, auswahl, useAblauf } from "./gemeinsam";

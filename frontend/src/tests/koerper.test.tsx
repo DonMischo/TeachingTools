@@ -8,7 +8,7 @@ import { KOERPER, KOERPER_REIHE, startMasse } from "@/lib/koerper";
 import { faltePolyeder } from "@/lib/koerper-netz";
 import { bastelbogen, innen } from "@/lib/koerper-bastelbogen";
 import { ANWENDUNG_ARTEN, UEBUNG_ARTEN, erzeugeAnwendung, erzeugeUebung, fassPaar } from "@/lib/koerper-aufgaben";
-import { stimmt } from "@/lib/geometrie/aufgabe";
+import { stimmt } from "@/lib/bausteine/geometrie/aufgabe";
 import { z } from "@/lib/prozent";
 
 function zufall(seed: number) {

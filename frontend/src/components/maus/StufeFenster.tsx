@@ -30,7 +30,7 @@ import { AppSymbol } from "./windows/AppSymbol";
 import { ExplorerInhalt } from "./windows/ExplorerInhalt";
 import { FensterKnoepfe, KnopfImText, useKnoepfeLinks } from "./windows/FensterSymbol";
 import { Stufenkopf } from "./Stufenkopf";
-import { Taste, mitTasten } from "./Taste";
+import { Taste, mitTasten } from "@/components/bausteine/Taste";
 import { DemoBuehne, mitte, useDemo, type DemoSchritt } from "./Demo";
 import { Hinweiszeile } from "./aufgabenStufe";
 

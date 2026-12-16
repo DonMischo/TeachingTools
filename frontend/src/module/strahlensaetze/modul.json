@@ -13,6 +13,7 @@
     "Physik"
   ],
   "komponente": "@/components/strahlensaetze/Strahlensaetze",
+  "braucht": ["aehnlichkeit"],
   "ansicht": "@/lib/strahlensaetze/sitzung#strahlensaetzeAnsicht",
   "rechte": {
     "use": {

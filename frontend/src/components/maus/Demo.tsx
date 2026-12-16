@@ -12,9 +12,9 @@
  * des Kindes soll nicht als Treffer zählen, solange die Maus es vormacht.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Tastatur } from "@/components/tippen/Tastatur";
+import { Tastatur } from "@/components/bausteine/Tastatur";
 import { MausBild, type MausTaste } from "./MausBild";
-import { brauchtBloecke } from "./Taste";
+import { brauchtBloecke } from "@/components/bausteine/Taste";
 
 export type Ort = { x: number; y: number };
 

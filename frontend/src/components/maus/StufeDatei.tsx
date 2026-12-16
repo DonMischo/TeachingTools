@@ -30,7 +30,7 @@ import { Startmenue, type EinAus } from "./windows/Startmenue";
 import { FensterKnoepfe, KnopfImText, useKnoepfeLinks } from "./windows/FensterSymbol";
 import { OrdnerSymbol } from "./windows/OrdnerSymbol";
 import { Stufenkopf } from "./Stufenkopf";
-import { mitTasten } from "./Taste";
+import { mitTasten } from "@/components/bausteine/Taste";
 import { DemoBuehne, mitte, useDemo, type DemoSchritt } from "./Demo";
 
 type AufgabeId = "schreiben" | "speichernUnter" | "schliessen" | "wiederfinden" | "usbFinden" | "aufStick" | "herunterfahren";

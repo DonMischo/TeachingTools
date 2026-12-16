@@ -13,7 +13,7 @@
  *  6. Antike: Die Ebene beginnt auf einem Vorplatz unter freiem Himmel (18 × 34 Felder) mit dem Tempel (18 × 40 m),
  *     die Freitreppe zur Ankunft; ein Gang führt vom Rand des Platzes zum Startsaal des Ablaufs.
  */
-import { erzeugeBsp, neuerBsp, type Rechteck } from "@/lib/spielalgo/bsp";
+import { erzeugeBsp, neuerBsp, type Rechteck } from "@/lib/bausteine/welt/bsp";
 import type { FreiEbene } from "./frei";
 import type { Punkt } from "./plan";
 import { PLATZ, WAND, WEG, knotenReihenfolge, knotenZiele, ordneZu, planeAblauf, zufall, type Durchgang, type Geplant, type Saal, type Vorplatz } from "./karte";

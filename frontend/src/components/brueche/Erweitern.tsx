@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 import { bt, erweitere, ggt, kgv, kuerzWeg } from "@/lib/brueche";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { BruchBild, BruchSatz, FORMEN, Rechenzeile, type Form } from "./bild";
 
 function Regler({ label, wert, setze, min, max }: { label: string; wert: number; setze: (n: number) => void; min: number; max: number }) {

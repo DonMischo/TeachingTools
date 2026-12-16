@@ -12,6 +12,7 @@
     "Informatik"
   ],
   "komponente": "@/components/markieren/Markieren",
+  "braucht": ["maus"],
   "rechte": {
     "use": {
       "teacher": true,

@@ -24,7 +24,7 @@
  * sondern: **immer wieder ein kleines Stück in die wahrscheinlichere Richtung
  * gehen.** Genau das sieht man hier.
  */
-import { rng } from "./rng";
+import { rng } from "@/lib/bausteine/rng";
 
 export type Punkt = { x: number; y: number };
 

@@ -11,7 +11,7 @@ import { PixelMatrix } from "../pixel/Matrix";
 import { BestenlisteKnopf } from "../Bestenliste";
 import { Ablage, FaktKarte, Herzen, Frage, Treffermeldung } from "./teile";
 import { useSpielwert } from "@/lib/challenge/useSpielwert";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { bauplaetze, laengsterPfad, markovKarte } from "@/lib/challenge/markovKarte";
 import {
   ausbauPreis, anfuehrerFaellt, kaufe, MAX_STUFE, neuerZustand, punkt, schritt, SPIELWERT_MAX, spielpunkte,

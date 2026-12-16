@@ -25,7 +25,7 @@ import { useEffect, useRef, useState } from "react";
 import { pruefe, type Aufgabe } from "@/lib/markieren/aufgaben";
 import { TECHNIKEN, technikAusTaste, zaehltAlsAktion, type Technik } from "@/lib/markieren/technik";
 import { vorfuehrung } from "@/lib/markieren/vorfuehren";
-import { mitTasten } from "@/components/maus/Taste";
+import { mitTasten } from "@/components/bausteine/Taste";
 import { DemoBuehne, useDemo, type Ort } from "@/components/maus/Demo";
 import { useHilfeAngebot } from "@/components/begleiterin/useHilfeAngebot";
 

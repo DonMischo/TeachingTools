@@ -6,9 +6,9 @@
  * wachsen alle Seiten, die Verhältnisse bleiben (ähnliche Dreiecke).
  */
 import { useState } from "react";
-import { Regler } from "@/components/groessen/bausteine";
+import { Regler } from "@/components/bausteine/regler";
 import { cosG, sinG, tanG } from "@/lib/trigonometrie";
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 
 const W = 640, H = 380;
 const FARBE = { gk: "#ef4444", ak: "#3b82f6", hy: "#a855f7" };

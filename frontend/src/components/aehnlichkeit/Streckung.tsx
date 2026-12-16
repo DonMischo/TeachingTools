@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 import { FIGUREN, flaeche, seiten, strecke, streckeFigur, streckText, umfang, winkel, type P } from "@/lib/aehnlichkeit";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { Blatt, FigurZeichnung, sx, sy } from "./Blatt";
 
 const de = (x: number, s = 2) => x.toLocaleString("de-DE", { maximumFractionDigits: s });

@@ -4,11 +4,11 @@
  * gestrichelt = falten, grau = Klebelasche. Ein 1-cm-Kästchen zum Prüfen,
  * ob der Drucker nicht skaliert hat.
  */
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import { KOERPER, type KoerperKey, type Masse } from "@/lib/koerper";
 import { bastelbogen, bogenRahmen } from "@/lib/koerper-bastelbogen";
 import { gegeben } from "@/lib/koerper-aufgaben";
-import type { Pt } from "@/lib/geometrie/skizze";
+import type { Pt } from "@/lib/bausteine/geometrie/skizze";
 
 const SEITE = { b: 210, h: 297 }, RAND = 12, KOPF = 26;
 const FUELLUNG: Record<string, [number, number, number]> = { G: [219, 234, 254], D: [209, 250, 229], M: [254, 243, 199] };

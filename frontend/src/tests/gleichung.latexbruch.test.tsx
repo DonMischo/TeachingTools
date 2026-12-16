@@ -10,7 +10,7 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
 import katex from "katex";
-import { Protokoll } from "@/components/waage/Balance";
+import { Protokoll } from "@/components/bausteine/Balance";
 import { equationToLatex, sideToLatex, type Side } from "@/lib/gleichung";
 
 const halfX: Side = [{ t: "x", n: 1 / 2 }, { t: "n", n: -7 }];

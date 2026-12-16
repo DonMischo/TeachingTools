@@ -1,7 +1,7 @@
 "use client";
 /** Kleine Bedienteile für die Prozent-Blätter. */
 import { useEffect, useState, type ReactNode } from "react";
-import { leseZahl, z } from "@/lib/prozent";
+import { leseZahl, z } from "@/lib/bausteine/zahlen";
 
 /** Zahlenfeld mit deutschem Komma; meldet nur gültige Zahlen im Bereich. */
 export function Zahlfeld({ label, wert, setze, min = 0, max = 1e9, einheit, breite = "w-28" }: {

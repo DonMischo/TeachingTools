@@ -17,7 +17,7 @@ import {
   REIHEN, REIHENBREITE, NAVIGATION, NAVIGATION_OBEN, NAVIGATIONSBREITE,
   ZIFFERNBLOCK, ZIFFERNBLOCKBREITE, FUNKTIONSREIHE, BLOCKABSTAND,
   FINGER_FARBEN, umschaltFuer, type Anschlag, type Reihe, type Taste,
-} from "@/lib/tippen/layout";
+} from "@/lib/bausteine/tastaturLayout";
 
 type Props = {
   /** Die als nächstes fällige Taste — undefined, wenn die Übung fertig ist. */

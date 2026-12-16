@@ -7,9 +7,9 @@
  */
 import { useEffect, useState } from "react";
 import { baueDocx, herunterladen, type DocxBlock } from "@/lib/docx";
-import { ergebnis, mischeArten, stimmt, type Art, type Sachaufgabe } from "@/lib/geometrie/aufgabe";
-import { LEER, zaehle } from "@/components/prozent/ui";
-import { SkizzenBild, skizzeAlsPng } from "./Skizze";
+import { ergebnis, mischeArten, stimmt, type Art, type Sachaufgabe } from "@/lib/bausteine/geometrie/aufgabe";
+import { LEER, zaehle } from "@/components/bausteine/ui";
+import { SkizzenBild, skizzeAlsPng } from "@/components/bausteine/geometrie/Skizze";
 import { useMelden } from "@/components/mathe/MatheStand";
 
 type Props<A extends string> = {

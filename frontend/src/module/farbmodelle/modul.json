@@ -11,6 +11,7 @@
     "Physik"
   ],
   "komponente": "@/components/bilder/DigitaleBilder",
+  "braucht": ["bildformate", "stellenwert"],
   "rechte": {
     "use": {
       "teacher": true,

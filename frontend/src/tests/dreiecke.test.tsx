@@ -7,7 +7,7 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import Dreiecke from "@/components/dreiecke/Dreiecke";
-import { ergebnis, stimmt } from "@/lib/geometrie/aufgabe";
+import { ergebnis, stimmt } from "@/lib/bausteine/geometrie/aufgabe";
 import { z } from "@/lib/prozent";
 import {
   abstand, ausSeiten, ausWinkeln, einrasten, flaeche, hoehenschnitt, inkreis, innenwinkel, nachSeiten, nachWinkeln, seitenLaengen, umkreis, type Dreieck,

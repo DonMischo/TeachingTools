@@ -16,7 +16,7 @@
  * Teile mit `id` sind Klickziele. Tragen die Antworten einer Auswahlfrage je
  * ein `ziel`, antworten die Lernenden mit einem Klick in die Szene.
  */
-import type { Skizze } from "@/lib/geometrie/skizze";
+import type { Skizze } from "@/lib/bausteine/geometrie/skizze";
 import type { DiagrammTyp, DiagrammWert } from "@/components/szene/DiagrammSzene";
 import type { BildFlaeche } from "@/components/szene/BildSzene";
 

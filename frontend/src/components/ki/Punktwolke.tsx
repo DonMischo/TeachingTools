@@ -17,7 +17,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   FORMEN, ALLE_PUNKTE, rauschwolke, entrauscheSchritt, aehnlichkeit, type Punkt,
 } from "@/lib/ki/punktdiffusion";
-import { rng, seedAusSignatur } from "@/lib/ki/rng";
+import { rng, seedAusSignatur } from "@/lib/bausteine/rng";
 import { Wissen } from "@/components/ki/Wissen";
 
 const GROESSE = 256;

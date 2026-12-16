@@ -17,7 +17,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { liesStand, schreibStand, speicherName, type MarkierStand } from "@/lib/markieren/speicher";
 import { api, type MausZugang } from "@/lib/api";
-import { mitTasten } from "@/components/maus/Taste";
+import { mitTasten } from "@/components/bausteine/Taste";
 import Lektionen from "./Lektionen";
 import Challenge from "./Challenge";
 import Bestenliste from "./Bestenliste";

@@ -6,7 +6,7 @@
  * die Dateiformate BMP und GIF (echte Bytes) und ein JPG-Nachbau (8×8-DCT mit
  * Quantisierung), an dem man sieht, was JPG weglässt.
  */
-import { lzw } from "@/lib/pixel/export";
+import { lzw } from "@/lib/bausteine/lzw";
 
 export type Raster = { w: number; h: number; d: Uint8ClampedArray };
 export type Rgb = [number, number, number];

@@ -19,7 +19,7 @@ import { Neuron } from "@/components/ki/Neuron";
 import { Neuron2 } from "@/components/ki/Neuron2";
 import { Netzbild } from "@/components/ki/Netzbild";
 import { Zeichnen } from "@/components/ki/Zeichnen";
-import { rng } from "@/lib/ki/rng";
+import { rng } from "@/lib/bausteine/rng";
 
 /** So lange üben, wie die Station es zulässt. */
 function trainiere(slug: string, maxSchritte = 400) {

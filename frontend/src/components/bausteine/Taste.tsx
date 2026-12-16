@@ -8,8 +8,8 @@
  * nicht weiß, wo Pos1 sitzt, sieht es beim Draufzeigen.
  */
 import { useState, type ReactNode } from "react";
-import { Tastatur } from "@/components/tippen/Tastatur";
-import { REIHEN } from "@/lib/tippen/layout";
+import { Tastatur } from "@/components/bausteine/Tastatur";
+import { REIHEN } from "@/lib/bausteine/tastaturLayout";
 
 /** Beschriftung → KeyboardEvent.code. Nicht jede Kappe braucht eine Lage (z. B. »Druck« fehlt nicht, »⊞« schon). */
 const CODES: Record<string, string> = {

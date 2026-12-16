@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   start, feed, werte, erwartet, schwacheZeichen, stehtAufFehler, NACHSCHLAG_MS,
 } from "@/lib/tippen/engine";
-import { zeichenZuTaste, umschaltFuer, REIHEN, REIHENBREITE } from "@/lib/tippen/layout";
+import { zeichenZuTaste, umschaltFuer, REIHEN, REIHENBREITE } from "@/lib/bausteine/tastaturLayout";
 import { LEKTIONEN } from "@/lib/tippen/lektionen";
 
 describe("Tipp-Engine", () => {

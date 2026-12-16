@@ -2,7 +2,7 @@
 /** Gelände aus Rauschen: Oktave für Oktave aufbauen, Domain Warping, Insel, Meeresspiegel. */
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { GELAENDE_STANDARD, gelaende, hoehenFarbe, oktave, type Form, type GelaendeOptionen } from "@/lib/spielalgo/rauschen";
+import { GELAENDE_STANDARD, gelaende, hoehenFarbe, oktave, type Form, type GelaendeOptionen } from "@/lib/bausteine/welt/rauschen";
 import { Buehne, Frage, Notiz, Rahmen, Regler, Steuerung, auswahl, useAblauf } from "./gemeinsam";
 import { Hinweis, Vertiefung, Wahl } from "./Vertiefung";
 import { CODE_GELAENDE } from "./code";

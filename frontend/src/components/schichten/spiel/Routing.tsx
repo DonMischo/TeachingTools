@@ -10,7 +10,7 @@ import {
   ROUTER, VERBINDUNGEN, begruendung, besterEintrag, ipBits, nachbarn, passt, router, zerlege, type Ziel,
 } from "@/lib/schichten/netz";
 import type { Niveau } from "../Bausteine";
-import Binaerrechner from "@/components/simulationen/Binaerrechner";
+import Binaerrechner from "@/components/bausteine/Binaerrechner";
 import { HILFE_PREIS } from "./Codierung";
 
 const KONTINENTE: [string, number, number][] = [

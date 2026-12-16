@@ -13,6 +13,7 @@
     "Technik"
   ],
   "komponente": "@/components/stroemung/Stroemung",
+  "braucht": ["stromkreis"],
   "ansicht": "@/lib/stroemung/sitzung#stroemungAnsicht",
   "rechte": {
     "use": {

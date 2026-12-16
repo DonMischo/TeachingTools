@@ -2,7 +2,7 @@
 /** Deck bauen wie im Booster: fünf verdeckte Karten aufdecken, beliebig viele nehmen; Abgelehntes kommt noch einmal. */
 import { useMemo, useState } from "react";
 import type { ChallengeBrett } from "@/lib/api";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import Karte, { Rueckseite } from "./Karte";
 import { hashText } from "@/lib/challenge/zufall";
 import { draftNimm, draftStart } from "./logik";

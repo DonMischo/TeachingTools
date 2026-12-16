@@ -12,6 +12,7 @@
     "Mathematik"
   ],
   "komponente": "@/components/schriftlich/Schriftlich",
+  "braucht": ["stellenwert"],
   "ansicht": "@/lib/schriftlich/sitzung#schriftlichAnsicht",
   "rechte": {
     "use": {

@@ -15,8 +15,8 @@
  */
 import type { FreiEbene, FreiRaum } from "./frei";
 import type { Punkt } from "./plan";
-import { neuerPoisson, poisson } from "@/lib/spielalgo/verteilen";
-import { fbm, gradientRauschen } from "@/lib/spielalgo/rauschen";
+import { neuerPoisson, poisson } from "@/lib/bausteine/welt/verteilen";
+import { fbm, gradientRauschen } from "@/lib/bausteine/welt/rauschen";
 import {
   PLATZ, WAND, WEG, abstaende, ausduennen, chaikin, fleckSaal, knotenReihenfolge, knotenZiele, kreuzen, ordneZu, planeAblauf,
   scheibe, suchWeg, zufall, type Geplant, type KartenAblauf, type Saal,

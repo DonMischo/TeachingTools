@@ -10,7 +10,7 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
-import { AbspielKnopf, Dinge, Regler, Wuerfel, feld, useZaehler, wuerfelMass } from "@/components/groessen/bausteine";
+import { AbspielKnopf, Dinge, Regler, Wuerfel, feld, useZaehler, wuerfelMass } from "@/components/bausteine/regler";
 import { Ableitung, Integral } from "./Analysis";
 import { SimKopf } from "@/components/SimKopf";
 import { useStandMelden } from "@/hooks/useSimStand";

@@ -8,10 +8,10 @@
  * (`lib/koordinaten/spiel.ts`).
  */
 import { useState, type ReactNode } from "react";
-import { leseZahl, z } from "@/lib/prozent";
+import { leseZahl, z } from "@/lib/bausteine/zahlen";
 import { spiegel, type Achse } from "@/lib/koordinaten/spiel";
 import { achsenName, spiegelRegel, zufallsAchse } from "@/lib/geometrie-aufgaben";
-import { LEER, zaehle } from "@/components/prozent/ui";
+import { LEER, zaehle } from "@/components/bausteine/ui";
 import type { Pt } from "@/lib/grundbegriffe";
 import { useMelden } from "@/components/mathe/MatheStand";
 

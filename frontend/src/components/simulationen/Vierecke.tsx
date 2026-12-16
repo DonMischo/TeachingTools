@@ -29,7 +29,7 @@ import {
   type ShapeKey, type Vals,
 } from "@/lib/vierecke";
 import Herleitung from "@/components/simulationen/Herleitung";
-import Aufgabenblatt from "@/components/geometrie/Aufgabenblatt";
+import Aufgabenblatt from "@/components/bausteine/geometrie/Aufgabenblatt";
 import FlaechenDuell from "@/components/vierecke/FlaechenDuell";
 import Bauhof from "@/components/vierecke/Bauhof";
 import { ANWENDUNG_ARTEN, UEBUNG_ARTEN, erzeugeAnwendung, erzeugeUebung } from "@/lib/vierecke-aufgaben";

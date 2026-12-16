@@ -19,7 +19,7 @@
  * echten Bildgeneratoren.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { rng, seedAusSignatur } from "@/lib/ki/rng";
+import { rng, seedAusSignatur } from "@/lib/bausteine/rng";
 import { Punktwolke } from "@/components/ki/Punktwolke";
 import { Wissen } from "@/components/ki/Wissen";
 

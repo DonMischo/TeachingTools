@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { MONATE, PREISFALL, SIM_ONLY, bestes, erzeugeFall, kontoVerlauf, warten, type Auswertung } from "@/lib/handy";
-import { euro, leseZahl, z } from "@/lib/prozent";
+import { euro, leseZahl, z } from "@/lib/bausteine/zahlen";
 
 const FAELLE = 5;
 type Fall = ReturnType<typeof erzeugeFall>;

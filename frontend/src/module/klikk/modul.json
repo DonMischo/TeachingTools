@@ -13,6 +13,7 @@
     "Sozialkunde"
   ],
   "komponente": "@/components/klikk/Klikk",
+  "braucht": ["elemon", "maus", "pcbau", "sonnensystem", "vulkan"],
   "ansicht": "@/lib/klikk/sitzung#klikkAnsicht",
   "rechte": {
     "use": {

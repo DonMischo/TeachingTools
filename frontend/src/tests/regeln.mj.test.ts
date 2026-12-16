@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FARBEN, laufeDurch, programm, starte } from "@/lib/regeln/maschine";
+import { FARBEN, laufeDurch, programm, starte } from "@/lib/bausteine/regeln/maschine";
 import { MJ_BEISPIELE } from "@/lib/regeln/mj-beispiele";
 
 describe("Beispiele aus MarkovJunior", () => {

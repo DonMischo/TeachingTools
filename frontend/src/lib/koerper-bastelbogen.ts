@@ -10,7 +10,7 @@
  */
 import { KOERPER, dot, type KoerperKey, type Masse, type V3 } from "@/lib/koerper";
 import { faltePolyeder, rolleRund } from "@/lib/koerper-netz";
-import type { Pt } from "@/lib/geometrie/skizze";
+import type { Pt } from "@/lib/bausteine/geometrie/skizze";
 
 export type Linie2 = [Pt, Pt];
 export type Bastelbogen = {

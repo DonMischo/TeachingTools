@@ -5,7 +5,7 @@
  * Linie, Niederschlag als Säulen) für Erdkunde. Klickziele sind Säulen,
  * Balken, Punkte oder Kreisstücke mit `id`.
  */
-import { ZIEL_FARBE, type SkizzenZiele } from "@/components/geometrie/Skizze";
+import { ZIEL_FARBE, type SkizzenZiele } from "@/components/bausteine/geometrie/Skizze";
 import { fmt } from "@/lib/funktionen";
 
 export type DiagrammTyp = "saeulen" | "balken" | "linie" | "kreis" | "klima";

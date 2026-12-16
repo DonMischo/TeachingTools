@@ -5,7 +5,7 @@
  * mit. Gleich lange Seiten bekommen Strichmarken, die Fachbegriffe (Schenkel,
  * Basis, Katheten, Hypotenuse) stehen an den Seiten.
  */
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import {
   ausWinkeln, innenwinkel, nachSeiten, nachWinkeln, seitenLaengen, einrasten,
   SEITEN_NAMEN, WINKEL_NAMEN, type Dreieck, type NachSeiten, type NachWinkeln,

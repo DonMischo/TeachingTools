@@ -57,7 +57,7 @@ import StufeBerechtigungen from "./mobil/StufeBerechtigungen";
 import StufePrivatsphaere from "./mobil/StufePrivatsphaere";
 import StufeRisiken from "./mobil/StufeRisiken";
 import { BETRIEBSSYSTEME, SYSTEME, echtesSystem, hinweisFremd, type Betriebssystem } from "@/lib/maus/system";
-import { mitTasten } from "./Taste";
+import { mitTasten } from "@/components/bausteine/Taste";
 import { WindowsKontext } from "./windows/WindowsKontext";
 import { STANDARD_AUSSEHEN, aussehenAus, type Aussehen } from "@/lib/maus/windows";
 import { benutzernameAus } from "@/lib/maus/dateisystem";

@@ -8,10 +8,10 @@
  * Konstruktions-Hinweis.
  */
 import { useEffect, useRef, useState } from "react";
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import { ausWinkeln, mitte, seitenLaengen, type Dreieck } from "@/lib/dreiecke";
-import type { Pt } from "@/lib/geometrie/skizze";
-import { SkizzenBild } from "@/components/geometrie/Skizze";
+import type { Pt } from "@/lib/bausteine/geometrie/skizze";
+import { SkizzenBild } from "@/components/bausteine/geometrie/Skizze";
 import { skizzeDreieck } from "@/lib/dreiecke-aufgaben";
 import Zeichenblatt, { FARBE, Linie, RechterWinkel, SeitenText, T, Txt } from "./Zeichenblatt";
 

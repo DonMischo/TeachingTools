@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { strFromU8, unzipSync } from "fflate";
 import { folgeSkript, kostuemNamen, sprite3 } from "@/lib/pixel/scratch";
-import { md5 } from "@/lib/pixel/md5";
+import { md5 } from "@/lib/bausteine/md5";
 
 describe("Scratch-Export", () => {
   it("Kostümnamen aus Tags, sonst »Bild n«, immer eindeutig", () => {

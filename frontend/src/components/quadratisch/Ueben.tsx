@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from "react";
 import { UEB_ARTEN, erzeugeUebung, feldLoesung, feldStimmt, nfZuSpf, scheitel, schnitt, pqFormel, type Feld, type Stufe, type UebAufgabe, type UebArt } from "@/lib/quadratisch";
-import { LEER, zaehle } from "@/components/prozent/ui";
+import { LEER, zaehle } from "@/components/bausteine/ui";
 import { AufgabenGraph, FARBE, Term } from "./teile";
 import { useMelden } from "@/components/mathe/MatheStand";
 

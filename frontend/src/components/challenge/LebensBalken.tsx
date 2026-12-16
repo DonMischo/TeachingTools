@@ -4,7 +4,7 @@
  * jeder Verlust blitzt und rüttelt, bei wenig Leben pulsiert der Balken rot. Mehrere schnelle Treffer sammeln sich im Geist.
  */
 import { useEffect, useRef, useState } from "react";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 
 /** So lange bleibt der Geisterbalken stehen, bevor er nachläuft (ms) */
 export const GEIST_HALTEN = 450;
