@@ -2455,6 +2455,8 @@ class WettschreibenTeilnehmer(Base):
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     student_id: Mapped[int | None] = mapped_column(ForeignKey("students.id", ondelete="SET NULL"), nullable=True)
     guest_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # Mitspielende Lehrkraft: ihr Platz zählt in keiner Rangliste und ist für die Klasse unsichtbar.
+    teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True)
     # Endstand, gefüllt wenn das Rennen für diesen Teilnehmer vorbei ist.
     pos: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     anschlaege: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")

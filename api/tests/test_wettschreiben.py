@@ -358,3 +358,108 @@ def test_wortregen_punkte_ueber_textlaenge_und_ende_erst_bei_vorbei(client, db, 
 
     t = db.query(WettschreibenSession).filter_by(code=code).first().teilnehmer[0]
     assert (t.pos, t.dauer_ms) == (60, 11000)
+
+
+# ── Die Lehrkraft spielt mit ───────────────────────────────────────────────
+
+def _lehrkraft_tritt_bei(client, code, token):
+    r = client.post(f"/api/wettschreiben/{code}/join", json={"name": "Frau Probe"}, headers=auth(token))
+    assert r.status_code == 200, r.text
+    return r.json()["teilnehmer_id"]
+
+
+def _lehrkraft_query(tid: int) -> bytes:
+    return f"role=student&teilnehmer_id={tid}".encode()
+
+
+class TestLehrkraftSpieltMit:
+    def test_verbindet_sich_und_sieht_den_stand(self, client, db, teacher, teacher_token):
+        code = _rennen(client, teacher_token)["code"]
+        tid = _lehrkraft_tritt_bei(client, code, teacher_token)
+
+        async def lauf():
+            async with connect_ws(app, _scope(code, bearer_headers(teacher.id, "teacher"),
+                                              _lehrkraft_query(tid))) as ws:
+                assert (await ws.receive_json())["typ"] == "status"
+                stand = await ws.receive_json()
+                assert [(d["id"], d["lehrkraft"]) for d in stand["teilnehmer"]] == [(tid, True)]
+
+        asyncio.run(lauf())
+
+    def test_neu_geladen_bleibt_es_ein_platz(self, client, db, teacher, teacher_token):
+        code = _rennen(client, teacher_token)["code"]
+        assert (_lehrkraft_tritt_bei(client, code, teacher_token)
+                == _lehrkraft_tritt_bei(client, code, teacher_token))
+
+    def test_taucht_bei_der_klasse_nirgends_auf(self, client, db, teacher, teacher_token):
+        code = _rennen(client, teacher_token)["code"]
+        tid = _lehrkraft_tritt_bei(client, code, teacher_token)
+        client.cookies.clear()
+        token = create_guest_token(code, "Bo")
+        bo = client.post(f"/api/wettschreiben/{code}/join", json={"name": "Bo"},
+                         headers=gast(token)).json()["teilnehmer_id"]
+        kopf = bearer_headers(teacher.id, "teacher")
+
+        def ids(nachricht):
+            assert nachricht["typ"] == "stand"
+            return [d["id"] for d in nachricht["teilnehmer"]]
+
+        async def lauf():
+            async with connect_ws(app, _scope(code, kopf, b"role=teacher")) as host:
+                await host.receive_json()  # status
+                assert ids(await host.receive_json()) == [bo]
+                async with connect_ws(app, _scope(code, [], spieler_query(bo, token))) as spieler:
+                    await spieler.receive_json()
+                    await spieler.receive_json()
+                    await host.receive_json()
+                    async with connect_ws(app, _scope(code, kopf, _lehrkraft_query(tid))) as lehrkraft:
+                        await lehrkraft.receive_json()
+                        await lehrkraft.receive_json()
+                        await host.receive_json()
+                        await spieler.receive_json()
+
+                        await lehrkraft.send_json({
+                            "typ": "fortschritt", "pos": len(TEXT),
+                            "anschlaege": len(TEXT), "fehler": 0, "dauer_ms": 1000,
+                        })
+                        assert ids(await host.receive_json()) == [bo]
+                        assert ids(await spieler.receive_json()) == [bo]
+                        eigen = await lehrkraft.receive_json()
+                        assert ids(eigen) == [bo, tid]
+                        assert eigen["teilnehmer"][-1]["pos"] == len(TEXT)
+                        assert eigen["teilnehmer"][-1]["wertung"] is None
+
+        asyncio.run(lauf())
+
+        r = client.get(f"/api/wettschreiben/{code}", headers=gast(token))
+        assert [t["id"] for t in r.json()["teilnehmer"]] == [bo]
+
+    def test_bleibt_auch_nach_einem_serverneustart_unsichtbar(self, client, db, teacher, teacher_token):
+        code = _rennen(client, teacher_token)["code"]
+        tid = _lehrkraft_tritt_bei(client, code, teacher_token)
+        wettschreiben._stand.clear()
+
+        async def lauf():
+            async with connect_ws(app, _scope(code, bearer_headers(teacher.id, "teacher"),
+                                              _lehrkraft_query(tid))) as ws:
+                await ws.receive_json()
+                await ws.receive_json()
+                await ws.send_json({"typ": "fortschritt", "pos": 3, "anschlaege": 3, "fehler": 0})
+                stand = await ws.receive_json()
+                assert stand["teilnehmer"][0]["lehrkraft"] is True
+
+        asyncio.run(lauf())
+        assert all(d["lehrkraft"] for d in wettschreiben._stand[code].values())
+
+    def test_fremde_lehrkraft_bekommt_den_platz_nicht(self, client, db, teacher, teacher_token, admin):
+        code = _rennen(client, teacher_token)["code"]
+        tid = _lehrkraft_tritt_bei(client, code, teacher_token)
+        client.cookies.clear()
+
+        async def lauf():
+            async with connect_ws(app, _scope(code, bearer_headers(admin.id, "teacher"),
+                                              _lehrkraft_query(tid))) as ws:
+                with pytest.raises(ConnectionError, match="4003"):
+                    await ws.receive_json()
+
+        asyncio.run(lauf())

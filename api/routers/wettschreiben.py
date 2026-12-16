@@ -38,6 +38,7 @@ router = APIRouter(prefix="/api/wettschreiben", tags=["wettschreiben"])
 mgr = RoomManager()
 
 # code → {teilnehmer_id: {"name", "pos", "anschlaege", "fehler", "dauer_ms"}}
+# Plätze mitspielender Lehrkräfte tragen zusätzlich "lehrkraft": True.
 _stand: dict[str, dict[int, dict]] = {}
 
 MAX_TEXT = 5000
@@ -115,6 +116,8 @@ def _to_out(s: WettschreibenSession) -> RennenOut:
     lauf = _stand.get(s.code, {})
     teilnehmer = []
     for t in s.teilnehmer:
+        if t.teacher_id is not None:
+            continue
         live = lauf.get(t.id)
         teilnehmer.append(TeilnehmerOut(
             id=t.id, name=t.name,
@@ -159,7 +162,13 @@ def _rangliste(code: str, modus: str = "text") -> list[dict]:
 
 
 async def _sende_stand(code: str, modus: str = "text") -> None:
-    await mgr.broadcast(code, {"typ": "stand", "teilnehmer": _rangliste(code, modus)})
+    """Die Klasse sieht keine Lehrkraft; wer als Lehrkraft mitspielt, sieht sich unten an, ohne Platz."""
+    alle = _rangliste(code, modus)
+    klasse = [d for d in alle if not d.get("lehrkraft")]
+    await mgr.send_teachers(code, {"typ": "stand", "teilnehmer": klasse})
+    for tid in mgr.student_keys(code):
+        eigen = [{**d, "wertung": None} for d in alle if d["id"] == tid and d.get("lehrkraft")]
+        await mgr.send_student(code, tid, {"typ": "stand", "teilnehmer": klasse + eigen})
 
 
 # ── REST ────────────────────────────────────────────────────────────────────
@@ -200,6 +209,7 @@ def beitreten(code: str, body: BeitrittIn, db: Session = Depends(get_db),
         raise HTTPException(409, "Dieses Rennen ist schon gelaufen.")
 
     student_id = spieler.id if isinstance(spieler, Student) else None
+    teacher_id = spieler.id if isinstance(spieler, Teacher) else None
     guest_id = spieler.id if isinstance(spieler, Guest) else None
 
     # Wer schon drin ist, kommt nicht doppelt hinein (Neuladen der Seite).
@@ -208,6 +218,8 @@ def beitreten(code: str, body: BeitrittIn, db: Session = Depends(get_db),
         vorhanden = next((t for t in s.teilnehmer if t.student_id == student_id), None)
     elif guest_id is not None:
         vorhanden = next((t for t in s.teilnehmer if t.guest_id == guest_id), None)
+    elif teacher_id is not None:
+        vorhanden = next((t for t in s.teilnehmer if t.teacher_id == teacher_id), None)
     if vorhanden:
         return BeitrittOut(teilnehmer_id=vorhanden.id, name=vorhanden.name)
 
@@ -215,13 +227,14 @@ def beitreten(code: str, body: BeitrittIn, db: Session = Depends(get_db),
     angezeigt = short_name(spieler) if isinstance(spieler, Student)         else abbreviate_stored(body.name)[:100]
     t = WettschreibenTeilnehmer(
         session_id=s.id, name=angezeigt,
-        student_id=student_id, guest_id=guest_id,
+        student_id=student_id, guest_id=guest_id, teacher_id=teacher_id,
     )
     db.add(t)
     db.commit()
     db.refresh(t)
     _stand.setdefault(s.code, {})[t.id] = {
         "name": t.name, "pos": 0, "anschlaege": 0, "fehler": 0, "dauer_ms": None,
+        **({"lehrkraft": True} if teacher_id is not None else {}),
     }
     return BeitrittOut(teilnehmer_id=t.id, name=t.name)
 
@@ -292,10 +305,13 @@ async def wettschreiben_ws(code: str, websocket: WebSocket, role: str = "student
         eigen = t is not None and t.session_id == s.id and (
             (guest is not None and t.guest_id == guest.id)
             or (identity is not None and identity[0] == "student" and t.student_id == identity[1])
+            or (identity is not None and identity[0] == "teacher" and t.teacher_id == identity[1])
         )
         if not eigen:
             await reject(websocket, 4003)
             return
+        # Aus der Zeile, nicht aus `_stand`: der ist nach einem Neustart leer.
+        lehrkraft = t.teacher_id is not None
 
     await websocket.accept()
 
@@ -322,6 +338,8 @@ async def wettschreiben_ws(code: str, websocket: WebSocket, role: str = "student
             eintrag["pos"] = max(0, min(int(nachricht.get("pos", 0)), obergrenze))
             eintrag["anschlaege"] = max(0, int(nachricht.get("anschlaege", 0)))
             eintrag["fehler"] = max(0, int(nachricht.get("fehler", 0)))
+            if lehrkraft:
+                eintrag["lehrkraft"] = True
             if not eintrag["name"]:
                 mitglied = db.get(WettschreibenTeilnehmer, teilnehmer_id)
                 eintrag["name"] = mitglied.name if mitglied else "?"
