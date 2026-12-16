@@ -3,6 +3,8 @@
 **For:** a Fable 5.2 session picking this up cold.
 **Written:** 2026-12-14 (Mon). Planned window: Mon 14 – Fri 18 Dec 2026, weekend as buffer.
 **Status:** planned, nothing implemented. Start with Day 1.
+**Updated 2026-12-16:** the user added server saves (decision 5, steps S1–S3).
+With them the plan no longer fits the 14–18 Dec window; spill into week 2.
 
 ## Goal
 
@@ -27,6 +29,9 @@ subject filter, help) **without touching any file outside its own folders**.
    Auction, Lückentext, Barometer, Exit-Ticket, Wettschreiben, Schreibraum,
    Fragmente, Curriculum). They are week 2: router/models/`JoinCodeTool`
    auto-discovery. Don't start it.
+5. **Added by the user 2026-12-16:** saves that outlast a session live in the
+   database, the Bestiarium gets server saves, and achievements persist. See
+   "Server saves" below.
 
 ## Read first
 
@@ -92,10 +97,13 @@ subject filter, help) **without touching any file outside its own folders**.
     "hinweis": null,
     "objekt": "mikroskop"
   },
-  "standalone": false
+  "standalone": false,
+  "speicher": { "maxKB": 64 }
 }
 ```
 
+- `speicher` is optional: omit it and nothing is saved per account (step S1).
+  Put it in the schema on Day 1.
 - `station` is optional (no TaskCrawler station = omit it).
 - `rechte` mirrors `CatalogTool.capabilities` exactly.
 - Write a JSON Schema at `frontend/src/module/modul.schema.json`, and validate
@@ -161,6 +169,64 @@ QR/play code, TaskCrawler station. Compare play page bundle size before and afte
 `test_tool_sessions.py::test_every_joinable_tool_can_open_a_session`. Then the
 admin availability grid and `/availability/me` in the browser.
 
+### Server saves (added 2026-12-16): after Day 3
+
+Today only session-bound state reaches the database (`sitzung_staende`, via
+`useSimStand`, 16 kB). It stays as it is. Everything below is new.
+
+#### S1: the store
+1. Table `modul_staende`: `slug`, `student_id` / `teacher_id` (cascade on
+   delete, unique with `slug`), `daten` (JSON), `version`, `aktualisiert_am`.
+   Accounts only: guests stay in the browser.
+2. `GET` / `PUT /api/speicher/{slug}`. Only slugs with `speicher` in the
+   manifest; size cap from `speicher.maxKB`; a `PUT` with an old `version` gets
+   409.
+3. Frontend: `localStorage` under `personSchluessel` stays the working copy and
+   is mirrored to the server (pull on login, push throttled after writes), so
+   synchronous readers keep working. `medien` already mirrors this way
+   (`hp_medien_spiegel:`). Offer it as `useModulSpeicher(slug, start)`.
+4. First sync: never push before the server has answered (same trap as in
+   `useSimStand`). Only a local save under the person key: upload it. Server
+   save exists and the local copy has no unsent changes: take the server's.
+   Both changed: ask the person. Never adopt a key without person suffix
+   silently; on a shared PC its owner is unknown.
+5. Retention: `retention.py` only walks `JOIN_CODE_TOOLS`, so add a separate
+   purge (proposed: untouched for 12 months), called from
+   `_purge_last_school_year`.
+**Check:** backend tests for cap, 409, account deletion and purge; a frontend
+test for two people on one browser.
+
+#### S2: Bestiarium
+1. Move the `hp_bestiarium` stand to the store. Language, style, camera and the
+   other `hp_bestiarium_*` settings stay on the device.
+2. Run a stand from the server through the cleanup in
+   `lib/bestiarium/speicher.ts` (`importiere`), and test that every `Stand`
+   field survives the round trip.
+3. 64 kB is a guess. `entdeckt`, `gesichtet` and `begegnet` grow and `platz`
+   changes while walking: measure a late-game save before setting the cap and
+   the push interval.
+4. No automatic merge (`tasche` and `taler` go down as well as up).
+**Check:** play on one browser profile, sign in on another, and the cards, bag
+and Bestiarium achievements are there. The session report to the dashboard
+still works.
+
+#### S3: achievements
+1. Bestiarium's own achievements are in `Stand.erfolge`, so S2 covers them. Add
+   the Bestiarium to `lib/erfolge/register.ts`, where it is missing.
+2. Before anything uploads, every store that `register.ts` reads must be per
+   person. Most use fixed keys today (for example `hp_pse_rallye`,
+   `hp_hacking_stand`, `hp_klikk_stand`), and `lies()` takes the best value
+   across all profiles on the device. Uploading that view would give one
+   pupil another's achievements.
+3. Table of reached achievements (person, tool, id, value, date). A `PUT` only
+   adds: highest value, earliest date. `/erfolge` shows server and local
+   together. Values come from the client, so they never award house points.
+4. This keeps the record on `/erfolge`. A tool's own progress screen only comes
+   back on another device once that tool's stand uses S1.
+5. Not covered: `ruhe-safari` (per device by design) and `taskcrawler` (week 2).
+**Check:** two accounts on one browser see only their own; the same account on a
+second browser sees its achievements.
+
 ### Day 4 (Thu): docs, help, extras
 1. Move `FEATURE_HELP` entries for modules into `"hilfe"` (by script). The
    lookup reads the manifest first, then `featureHelp.ts`.
@@ -185,7 +251,8 @@ in `data/wiki/tt-wiki.json`; `/erfolge` and Lexi help still show everything.
    §8 (pitfalls).
 4. **Pilot:** create a tiny new sim with the scaffolder alone. It must appear
    everywhere with zero edits outside its own files. If anything needs a
-   central edit, that's a bug in the framework; fix the framework.
+   central edit, that's a bug in the framework; fix the framework. Give it
+   `speicher` and check that its save follows the account to a second browser.
 **Check:** pilot visible in overview, QR/play, TaskCrawler station, availability
 grid, subject filter, Lexi help. Remove the pilot afterwards or keep it as the
 reference example; ask the user which.
