@@ -25,6 +25,7 @@ import { waldMaske } from "@/lib/gelaende/wald";
 import WachstumAnsicht from "./WachstumAnsicht";
 import BauModus from "./BauModus";
 import Aufbau from "./aufbau/Aufbau";
+import AufbauNeu from "./neu/AufbauNeu";
 import Planen from "./Planen";
 import Erklaerung from "./Erklaerung";
 import { SimKopf } from "@/components/SimKopf";
@@ -53,6 +54,10 @@ export default function Stadtentwicklung({ action, vorgabe, speicherSchluessel }
   // Gelände passend zum Stadttyp planen (Quellsee, Erzberg, Bucht …) oder frei wählen
   const [passend, setPassend] = useState(true);
   const [wahl, setWahl] = useState<GelaendeWahl>(() => passendeWahl(stil, 12));
+  // Aufbau: »neu« (Produktionsketten, nur europäisch) oder »klassisch«
+  const [fassung, setFassung] = useState<"neu" | "klassisch">("neu");
+  useEffect(() => { try { if (localStorage.getItem("hp_aufbau_fassung") === "klassisch") setFassung("klassisch"); } catch { /* kein Speicher */ } }, []);
+  const waehleFassung = (f: "neu" | "klassisch") => { setFassung(f); try { localStorage.setItem("hp_aufbau_fassung", f); } catch { /* egal */ } };
   const { aendern } = useSimStand("stadt", stadtLeer,
     `${REITER.find(r => r.id === reiter)!.label} · ${STILE.find(x => x.id === stil)?.label ?? stil}`);
   const geprueft = (p: Parameters<typeof stadtGeprueft>[1]) => aendern(s => stadtGeprueft(s, p));
@@ -100,7 +105,22 @@ export default function Stadtentwicklung({ action, vorgabe, speicherSchluessel }
           {/* Planen und Sandkasten bleiben eingehängt, damit Pläne beim Reiterwechsel erhalten bleiben */}
           <div hidden={reiter !== "wachstum"}>{reiter === "wachstum" && <WachstumAnsicht g={g} bild={bild} stil={stil} setStil={waehleStil} quizGemeldet={quizGemeldet} />}</div>
           <div hidden={reiter !== "bauen"}><BauModus g={g} bild={bild} stil={stil} setStil={waehleStil} aktiv={reiter === "bauen"} /></div>
-          {reiter === "aufbau" && <Aufbau g={g} stil={stil} setStil={waehleStil} speicherSchluessel={speicherSchluessel} />}
+          {reiter === "aufbau" && (
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <div className="inline-flex rounded-xl border border-line p-1 bg-surface">
+                  <button onClick={() => { waehleFassung("neu"); if (stil !== "europaeisch") waehleStil("europaeisch"); }} aria-pressed={fassung === "neu" && stil === "europaeisch"} className={chip(fassung === "neu" && stil === "europaeisch")}>✨ neu</button>
+                  <button onClick={() => waehleFassung("klassisch")} aria-pressed={fassung === "klassisch" || stil !== "europaeisch"} className={chip(fassung === "klassisch" || stil !== "europaeisch")}>🏛️ klassisch</button>
+                </div>
+                <span className="text-muted">{fassung === "neu" && stil === "europaeisch"
+                  ? "Europäische Stadt mit Warenketten: Du setzt Markt und Betriebe, die Häuser wachsen darum herum."
+                  : "Alle Stadttypen mit Dörfern, Berufen und Handel. »neu« gibt es für die europäische Stadt."}</span>
+              </div>
+              {fassung === "neu" && stil === "europaeisch"
+                ? <AufbauNeu g={g} speicherSchluessel={speicherSchluessel} melde={text => aendern(s => mitLog(s, text))} />
+                : <Aufbau g={g} stil={stil} setStil={waehleStil} speicherSchluessel={speicherSchluessel} />}
+            </div>
+          )}
           <div hidden={reiter !== "planen"}><Planen g={g} bild={bild} aktiv={reiter === "planen"} geprueft={geprueft} /></div>
           <div hidden={reiter !== "sandkasten"}><Planen g={g} bild={bild} sandkasten aktiv={reiter === "sandkasten"} geprueft={geprueft} /></div>
           {reiter === "erklaerung" && <Erklaerung />}

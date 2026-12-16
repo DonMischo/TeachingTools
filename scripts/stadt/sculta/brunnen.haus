@@ -1,0 +1,7 @@
+platz = pflaster(cyl(2.8,0.2,segs=12) | move(0,0,0.1))
+ring = fels(pipe(1.7,1.25,1.0,segs=12) | move(0,0,0.7))
+nass = wasser(cyl(1.25,0.6,segs=12) | move(0,0,0.5))
+saeulen = holz(add([box(0.22,0.22,2.6,z0=0.9) | move(x,0,0) for x in [-1.5,1.5]] + [box(3.2,0.16,0.16,z0=2.7)]))
+dach = dachrot(dachx(4.0,3.0,1.4,3.4))
+eimer = holz(box(0.45,0.45,0.45,z0=1.9))
+blumen = bluete(add([icosphere(0.28,subdiv=0) | move(x,y,0.45) for (x,y) in [(2.2,1.2),(2.4,0.6),(-2.2,-1.3),(-1.8,-1.8)]]))

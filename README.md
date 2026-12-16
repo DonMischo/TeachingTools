@@ -118,7 +118,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Vulkane** — Schild-, Schichtvulkan und Hotspot wachsen aus dem Magma
 - **Erosion** — Regen formt Gelände, Küsten und Verwitterung
 - **Küstendynamik** — Flach- und Steilküste, Gezeiten, Sturmfluten, Küstenschutz
-- **Stadtentwicklung** — zwölf Stadttypen aufbauen, wachsen lassen und planen
+- **Stadtentwicklung** — zwölf Stadttypen aufbauen, wachsen lassen und planen; im Aufbauspiel wächst die europäische Stadt mit Warenketten um die eigenen Gebäude
 
 **[Informatik](https://github.com/DonMischo/TeachingTools/wiki/Sim-Informatik)**
 

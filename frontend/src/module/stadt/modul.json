@@ -68,6 +68,10 @@
         "text": "Die Stadt als Voxel-Landschaft (2048² Pixel): W/A/S/D fliegen, Q/E Höhe, Maus ziehen schaut, »Rundflug« kreist von selbst. Häuser mit Satteldach und Fassade (Fenster ab vier Geschossen), Wälder, ebene Wasserflächen, Licht aus Südwesten."
       },
       {
+        "label": "🏰 Aufbau",
+        "text": "»neu« (europäische Stadt): Du setzt Marktplatz, Brunnen, Betriebe und öffentliche Gebäude, die Häuser und Wege entstehen darum herum. Waren laufen in Ketten (Schäferei → Weberei, Bauernhof → Mühle → Bäckerei, Lehmgrube → Ziegelei). Sind Dienste und Waren da, steigen die Häuser auf: Siedler, Handwerker, Bürger, Patrizier; die Dachfarbe zeigt den Stand, am Ende steht der Dom. Ein Klick auf ein Haus zeigt, was zum Aufstieg fehlt, ein Klick auf ein Gebäude Erzeugung und Einzugsbereich. Der Spielstand bleibt je Gelände auf dem Gerät. »klassisch« ist der bisherige Aufbau mit allen Stadttypen, Dörfern, Berufen und Handel. Tasten: Ziehen oder W/A/S/D verschiebt, rechte Maustaste oder Q/E dreht, Mausrad zoomt, Leertaste Pause, 1/2/3 Tempo, Entf reißt Gewähltes ab."
+      },
+      {
         "label": "📱 Mitmachen",
         "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet)."
       }
