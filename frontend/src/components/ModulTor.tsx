@@ -6,10 +6,12 @@
 import { usePathname } from "next/navigation";
 import { SimAusHinweis } from "@/components/SimAusHinweis";
 import { useSimAus } from "@/hooks/useSimAus";
-import { modulZuPfad } from "@/module/register";
+import { MODULE } from "@/module/register";
 
 export default function ModulTor({ children }: { children: React.ReactNode }) {
-  const modul = modulZuPfad(usePathname() ?? "");
+  const pfad = usePathname() ?? "";
+  // Auch Unterseiten (Übung, Editor) gehören zum Modul.
+  const modul = MODULE.find(m => pfad === m.pfad || pfad.startsWith(`${m.pfad}/`));
   const { aus, laedt } = useSimAus();
   // Übersichten filtern selbst; Seiten ohne Manifest sind kein Modul.
   if (!modul) return <>{children}</>;

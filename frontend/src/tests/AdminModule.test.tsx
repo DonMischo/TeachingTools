@@ -80,6 +80,12 @@ describe("direkte Adresse von Aktivitäten und Tools", () => {
     expect(screen.queryByText("Inhalt")).not.toBeInTheDocument();
   });
 
+  it("gilt auch für Unterseiten eines Moduls", async () => {
+    pfad.jetzt = "/aktivitaeten/karten/ueben/7";
+    zeigen(<AktivitaetenLayout><p>Inhalt</p></AktivitaetenLayout>);
+    expect(await screen.findByText(/ist ausgeschaltet/)).toBeInTheDocument();
+  });
+
   it("gilt auch unter /tools", async () => {
     pfad.jetzt = "/tools/ruhe-safari";
     zeigen(<ToolsLayout><p>Inhalt</p></ToolsLayout>);
