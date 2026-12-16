@@ -10,6 +10,7 @@ import { MaterialViewerOverlay } from "@/components/MaterialViewerOverlay";
 import { LehrkraftLeiste } from "@/components/LehrkraftSpielt";
 import { SimSitzungAuto } from "@/contexts/SimSitzungContext";
 import { Begleiterin } from "@/components/begleiterin/Begleiterin";
+import { SeitenTor } from "@/components/unterricht/SeitenTor";
 
 // Pages that use the full screen — only icon strip shown
 const FULLSCREEN = ["/aktivitaeten/caputh/host/", "/play/"];
@@ -34,7 +35,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex app-viewport overflow-hidden">
         {showStrip && <Sidebar iconOnly />}
-        <main className={`flex-1 min-h-0 h-full overflow-hidden transition-[margin-right] duration-200 ease-out ${lessonMarginRight}`}>{children}</main>
+        <main className={`flex-1 min-h-0 h-full overflow-hidden transition-[margin-right] duration-200 ease-out ${lessonMarginRight}`}><SeitenTor>{children}</SeitenTor></main>
         <LessonGuideSidebar />
         <MaterialViewerOverlay />
         <LehrkraftLeiste />
@@ -47,7 +48,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex app-viewport overflow-hidden">
       <Sidebar />
       <main className={`flex-1 min-h-0 h-full app-scroll flex flex-col transition-[margin-left,margin-right] duration-200 ease-out ${panelOpen ? "ml-72" : ""} ${lessonMarginRight}`}>
-        <SimSitzungAuto>{children}</SimSitzungAuto>
+        <SeitenTor><SimSitzungAuto>{children}</SimSitzungAuto></SeitenTor>
       </main>
       <LessonGuideSidebar />
       <MaterialViewerOverlay />
