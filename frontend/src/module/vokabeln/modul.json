@@ -23,5 +23,30 @@
       "teacher": true,
       "student": false
     }
+  },
+  "hilfe": {
+    "intro": "Wörter und Sätze mit Lücken üben. Das Programm merkt sich je Wort, wie sicher es sitzt: Falsches und Langsames kommt öfter, Sicheres seltener, dazwischen immer ein paar Erfolge.",
+    "sections": [
+      {
+        "label": "📚 Lehrwerk und Kapitel",
+        "text": "Links ein Lehrwerk anlegen (Sprache, Klassenstufe, optional ein Vorgänger-Band) und Kapitel einzeln ergänzen. Es muss nicht alles auf einmal fertig sein. Die Wörter aller Kapitel bis zum freigeschalteten Stand bilden das wachsende Wörterbuch."
+      },
+      {
+        "label": "✏️ Kapitel bearbeiten",
+        "text": "Wörter in der Tabelle, Sätze mit Lücken als Text mit [Lösung](Grundform), Grammatikthemen. Import aus Tabelle, Liste oder JSON; Hinweise zeigen Wörter, die im Satz noch nicht im Wörterbuch stehen."
+      },
+      {
+        "label": "▶ Sitzung",
+        "text": "Oben Sitzung starten und per QR einladen. In den Einstellungen legst du fest, bis zu welchem Kapitel die Klasse ist, wie lang eine Runde ist und ob ein Termin für die Arbeit ansteht."
+      },
+      {
+        "label": "📊 Klasse",
+        "text": "Zeigt Aufgaben mit vielen Fehlern, häufige Verwechslungen, Grammatik nach Thema und Kapitel. Lernende sehen nur ihren eigenen Stand, es gibt keine Rangliste."
+      },
+      {
+        "label": "⬇ Export für KI",
+        "text": "Wörterbuch bis Kapitel X (kumulativ) mit Grammatik und fertigem Prompt, ohne Namen oder Lernstände. Die Datei gibst du selbst an eine KI."
+      }
+    ]
   }
 }

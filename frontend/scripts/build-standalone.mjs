@@ -13,6 +13,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { schreibe } from "./module-index.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const frontend = resolve(here, "..");
@@ -22,6 +23,7 @@ const einzeln = process.argv[2];
 if (einzeln && !/^[a-z0-9-]+$/.test(einzeln)) { console.error(`Unbekannter Name: ${einzeln}`); process.exit(1); }
 const outFile = join(outDir, `${einzeln ?? "simulationen"}.html`);
 
+schreibe(); // Modul-Index, falls sich ein Manifest geändert hat
 console.log(einzeln ? `Baue ${einzeln} …` : "Baue die Simulationen …");
 execFileSync("npx", ["vite", "build", "--config", "vite.standalone.config.ts"], {
   cwd: frontend,

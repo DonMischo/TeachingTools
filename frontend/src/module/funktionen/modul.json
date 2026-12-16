@@ -31,5 +31,83 @@
     "name": "Funktionen",
     "komponente": "@/components/simulationen/Funktionen",
     "vorlagenName": "Funktionen (Graph + Wertetabelle)"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Zwei Reiter: »Graphen« zeigt einen Funktionsterm, seine Wertetabelle und seinen Graphen — und den Rechenweg dazwischen. Der »Koordinaten-Lauf« übt das Koordinatensystem selbst als Jump'n'Run, von den ersten Punkten bis zu y = mx + n.",
+    "sections": [
+      {
+        "label": "🏃 Koordinaten-Lauf",
+        "text": "Die Figur steht auf der x-Achse: ← und → laufen je eine Einheit (das ist x), ↑ und ↓ stellen die Sprunghöhe ein (das ist y), die Leertaste springt — wo die Füße oben ankommen, sitzt der Punkt. Unter der x-Achse ist Wasser: negative y heißen abtauchen. Auf der x-Achse steht die Figur auf einem Floß. In der Luft fliegt sie mit Lederkappe, Fliegerbrille und Doppel-Raketenrucksack: sie steigt wie bei einem Wurf, wird zum Scheitel hin langsamer und bremst vor der Landung mit einem Feuerstoß. Im Wasser taucht sie mit Maske, Atemregler, Flasche und Flossen — langsam, schaukelnd, mit aufsteigenden Luftblasen; seitwärts schwimmt sie flach. Auf dem Tablet gibt es dieselben Knöpfe unter dem Feld. Ein Fehlsprung zeigt ein rotes Kreuz und einen Hinweis, der den typischen Fehler benennt (x und y vertauscht, Vorzeichen, Originalpunkt statt Spiegelbild, Zähler und Nenner vertauscht)."
+      },
+      {
+        "label": "🗺️ Welten",
+        "text": "Fünf Welten mit 23 Leveln: 1. Quadrant (Edelsteine sammeln, Figuren wie Haus und Segelboot), alle vier Quadranten (nach links, abtauchen, Punkte auf den Achsen), Symmetrie (an y-Achse, x-Achse als Seeufer, an x = 2, am Ursprung), Steigung und lineare Funktionen. Gesperrt ist nichts; das nächste ungelöste Level ist hervorgehoben. Sterne: 3 ohne Fehlsprung, 2 bei bis zu zwei, sonst 1. Der Stand bleibt im Browser."
+      },
+      {
+        "label": "⛰️ Steigung",
+        "text": "In den Welten 4 und 5 läuft die Figur vom letzten Punkt aus weiter, auf dessen Höhe: der Nenner von m sagt, wie weit nach rechts, der Zähler, wie weit hoch oder runter. Laufweg (orange) und Sprung (grün) bleiben als Steigungsdreieck stehen; sind alle Punkte gesetzt, erscheint die ganze Gerade. Bei y = mx + n kommt zuerst der Punkt (0|n) auf der y-Achse."
+      },
+      {
+        "label": "ℹ️ Infohappen",
+        "text": "Jede Welt beginnt mit kurzen Infohappen (Koordinatensystem, erst laufen dann springen, negative Koordinaten, Punkte auf den Achsen, Achsen- und Punktsymmetrie, Steigung, y = mx + n). »▶ Vorführen« lässt die Figur ein Beispiel selbst lösen, Schritt für Schritt mit Satz. Im Level zeigt »▶ Vorführen« den Weg zum nächsten Punkt und stellt danach alles zurück — setzen muss man ihn selbst."
+      },
+      {
+        "label": "🔤 Formelsatz",
+        "text": "Getippt wird flacher Text (»x^2«, »1/x«, »sqrt(x)«), gesetzt erscheint die Formel wie im Heft: Potenzen hochgestellt, Brüche gestapelt, sin/cos/ln als Operatoren, π als Zeichen. Das gilt für die Formel über dem Eingabefeld, für die Spalten »Rechnung« und »Punkt« der Wertetabelle und für den Rechenweg hinter dem »?«. Das x und die eingesetzten Zahlen bleiben dabei farbig."
+      },
+      {
+        "label": "✏️ Term",
+        "text": "»f(x) =« davor darf stehen, muss aber nicht. Erlaubt sind Zahlen (Komma oder Punkt), x, Klammern, + − · / ^ sowie sin, cos, tan, sqrt, abs, ln, log, exp und π. Das Malzeichen darf fehlen: »2x«, »2(x+1)«, »3sin(x)«. Die Vorlagen reichen von der Ursprungsgeraden bis zur gedämpften Welle."
+      },
+      {
+        "label": "📍 Punkte",
+        "text": "Die Zeile »Punkt« schreibt jedes Wertepaar als P(x/y) — dieselbe Schreibweise wie am Graphen, damit Tabelle und Koordinatensystem als dasselbe erkennbar sind. Wo die Funktion nicht definiert ist, steht »—«: dort gibt es keinen Punkt."
+      },
+      {
+        "label": "⤢ Normalform und Scheitelpunktform",
+        "text": "Ist der Term quadratisch, erscheinen zwei Knöpfe: »Normalform« schreibt ihn als ax² + bx + c, »Scheitelpunktform« als a(x − d)² + e; daneben steht der Scheitelpunkt. Beide beschreiben dieselbe Parabel — der Graph ändert sich beim Umschalten nicht, nur die Schreibweise. Das greift auch bei selbst getippten Termen wie »x(x+1)«, nicht nur bei der Vorlage; bei allem anderen bleiben die Knöpfe weg."
+      },
+      {
+        "label": "🧮 Rechnung in der Tabelle",
+        "text": "Die Spalte »Rechnung« zeigt den Term mit eingesetztem x — bei f(x) = 2x + 3 und x = 5 also »2 · 5 + 3«. Die eingesetzte Zahl hat dieselbe Farbe wie die x-Spalte: es ist überall dasselbe x. Ausgerechnet wird dort nichts; den Weg bis zum Ergebnis zeigt weiterhin das »?«."
+      },
+      {
+        "label": "🔗 Tabelle und Graph",
+        "text": "Die Wertetabelle steht quer über dem Diagramm: eine Zeile je Größe (x, f(x), Rechnung), eine Spalte je Stelle. Bei vielen Stellen wird sie waagerecht gescrollt, die Beschriftung links bleibt stehen. Über eine Spalte fahren hebt den Punkt im Koordinatensystem hervor und zeigt seine Koordinaten; über den Graphen fahren zeigt umgekehrt das Wertepaar an der Stelle. Die Punkte der Tabelle sind im Graphen als Kreise eingezeichnet — sie sind die Brücke zwischen beiden Darstellungen. Nah an einem Tabellenpunkt rastet der Zeiger auf dem Graphen dort ein. Mit ▾ lässt sich die Wertetabelle einklappen, und »Rechenschritte« blendet die Zeilen Rechnung und ? aus."
+      },
+      {
+        "label": "❓ Rechenweg",
+        "text": "Das »?« in der Tabelle (oder ein Klick auf einen Punkt) öffnet den Rechenweg: erst die Formel mit violettem x, dann dasselbe mit dem eingesetzten Wert in Orange, dann Schritt für Schritt von innen nach außen bis zur Zahl, die in der Tabelle steht. Das ist die Antwort auf »woher kommt der Wert?«."
+      },
+      {
+        "label": "🔁 Vorlagen würfeln",
+        "text": "Jeder weitere Klick auf dieselbe Vorlage würfelt neue Zahlen: bei »Linear« neue m und n, bei »Parabel« neuer Scheitelpunkt, bei »Sinus« neue Amplitude und Streckung. Der Bereich passt sich dabei selbst an — die Parabel wird um ihren Scheitelpunkt gelegt, Sinus und Kosinus zeigen genau eine volle Periode."
+      },
+      {
+        "label": "π Winkelfunktionen",
+        "text": "Bei sin, cos und tan schaltet sich »in π rechnen« ein: von/bis/Schritt zählen dann in Vielfachen von π, und Tabelle wie x-Achse sind mit π/2, 3π/4 usw. beschriftet statt mit 1,571. Der Schalter lässt sich auch von Hand setzen."
+      },
+      {
+        "label": "✋ Verschieben",
+        "text": "Die Zeichenfläche lässt sich mit gedrückter Maus (oder dem Finger) verschieben — der Graph folgt der Bewegung. Ein Klick ohne Bewegung öffnet weiter den Rechenweg eines Punktes; erst wer wirklich zieht, verschiebt. »Passend« holt den automatischen Ausschnitt zurück."
+      },
+      {
+        "label": "🔍 Ansicht",
+        "text": "»＋« und »−« zoomen den Ausschnitt, das Mausrad über dem Bild ebenso. Daneben lassen sich x- und y-Achse getrennt dehnen und stauchen — nützlich, wenn eine Kurve flach liegt oder oben aus dem Bild läuft. »Passend« stellt die automatische Einpassung wieder her; sie greift auch von selbst, sobald ein neuer Term oder Bereich eingestellt wird."
+      },
+      {
+        "label": "▦ Raster",
+        "text": "Ungestreckt ist das Raster quadratisch — ein Schritt nach rechts ist so lang wie einer nach oben, wie auf Karopapier. Sobald eine Achse einzeln gedehnt wird, gilt das absichtlich nicht mehr; »Passend« stellt die Quadrate wieder her. Winkelfunktionen sind ausgenommen: dort ist ein x-Schritt ein Bruchteil von π und mit einem y-Schritt nicht vergleichbar. Die Achsen sind in Einer-Schritten geteilt, solange das lesbar bleibt — so lassen sich Kästchen zählen. Wird der Ausschnitt sehr weit, weicht die Teilung auf 2, 5, 10 … aus. Winkelfunktionen behalten auf der x-Achse ihre π-Teilung."
+      },
+      {
+        "label": "📐 Bereich",
+        "text": "»von«, »bis« und »Schritt« bestimmen die Wertetabelle; der Graph nimmt den gleichen Bereich mit etwas Luft und skaliert die y-Achse selbst. Halbe Schritte gehen auch. Wo eine Funktion nicht definiert ist (1/x bei 0, sqrt für negative x), steht in der Tabelle »—« und der Graph hat eine Lücke statt einer falschen Verbindungslinie."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)."
+      }
+    ]
   }
 }

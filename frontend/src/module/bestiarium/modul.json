@@ -25,5 +25,94 @@
       "teacher": true,
       "student": true
     }
+  },
+  "hilfe": {
+    "intro": "Ein Windstoß hat die Seiten aus Lexis großem Buch der Fabelwesen gerissen. Wer Wesen trifft, gewinnt ihre Karten und holt die Seiten zurück. Deutsch und Englisch (Schalter oben).",
+    "sections": [
+      {
+        "label": "🗺️ Welt",
+        "text": "Die Figur läuft frei: Pfeile/WASD in acht Richtungen, Maustaste halten (sie läuft dem Zeiger nach) oder kurz klicken (sie sucht den Weg selbst). Umschalt schleicht: langsamer, dafür lassen scheue Wesen einen näher heran. Enter/E spricht an, was in Reichweite steht. Steht ein Wesen oder jemand aus dem Dorf im Weg, einfach kurz dagegen laufen: Er tritt beiseite. Dorfleute erzählen Gerüchte über Wesen und wo sie sich zeigen. Es sind immer nur einige Wesen unterwegs; wer getroffen ist, macht Platz für das nächste. Scheue Wesen (Tarnung 8–9) funkeln nur, bis man nah herankommt. Gegenstände hebt man im Vorbeigehen auf."
+      },
+      {
+        "label": "🏰 Hauptstadt & Reisen",
+        "text": "Das Spiel beginnt bei Lexi in der Großen Bibliothek von Aldermark; durch das Südtor geht es ins Dorf. Jede Region ist ein Kapitel mit eigenem Hüter. Wer ihn im Duell schlägt, dem öffnen sich die Wege am Kartenrand in die Nachbarregionen (vom Dorf aus Wald, Burg, Friedhof sowie Flüsse und Seen; vom Wald aus Mythischer Wald, Finsterwald und Moor; vom Friedhof und Finsterwald aus die Höhlen); ein Pfeil zeigt jeden Ausgang, ein Schloss versperrte Wege. In jeder Region steht nahe dem Eingang ein blauer Teleportstein: Wer ihn berührt hat, springt von jedem anderen Stein dorthin, in die Hauptstadt geht es immer. Karten aus allen Regionen dürfen ins Deck."
+      },
+      {
+        "label": "⛏️ Höhlen und Minen",
+        "text": "Die Höhlen liegen ganz im Berg und gehören zur dritten Stufe (Meister). Der Eingang im Westen kommt vom Friedhof, der im Norden vom Finsterwald; der Teleportstein steht in der ersten Kammer der Minen im Nordwesten. Im Osten führt ein Gang hinauf zum Tempeldorf (dafür braucht man die Pilgerkarte von Runa). Im Westen liegen die Minen: Stollen mit Grubengleisen, Loren, Grubenlampen und Erzhaufen, dort arbeiten Steigerin Barbara und Hauer Jost. In der Mitte liegen die tiefen Höhlen mit dem unterirdischen See und Höhlenforscherin Runa, im Osten das Labyrinth. In seiner Mittelkammer zwischen den Standbildern wartet Berghüterin Skadi. Ohne Fackel ist es zu dunkel. In 3D ist es die Tropfsteinhöhle aus dem TaskCrawler mit leuchtenden Kristallen; die Decke sieht man nur, wenn die Kamera hinter der Figur steht."
+      },
+      {
+        "label": "🚪 Gebäude",
+        "text": "Ein kleiner Pfeil vor der Tür zeigt, welche Häuser offen sind: draufgehen, und man steht drinnen; über die rote Schwelle geht es wieder hinaus. Höhere Häuser haben Treppen und so viele Stockwerke, wie sie von außen hoch sind (Stube, Schlafkammer, Dachboden; im Turm Wachstube und Turmkammer). In Häusern, Scheunen, Türmen und Gruften wohnen Wesen des passenden Gebiets, etwa Hausgeister. Nennt ein Gerücht »Häuser«, lohnt der Blick hinein."
+      },
+      {
+        "label": "🎨 Darstellung",
+        "text": "Oben rechts wählt man »3D« (Bühne im Bilderbuch-Stil) oder »Kacheln« (ruhige Karte von oben, ohne Kamerafahrt und Lichteffekte). Beide spielen sich gleich, die Wahl bleibt gemerkt. In 3D stellt der Knopf daneben auf »sparsam« (ohne Schatten und Unschärfe, weniger Bäume) für Tablets und ältere Geräte. Steht etwas vor der Figur, öffnet sich um sie eine Durchsicht; Verdecktes weiter weg zeigt sich als dunkler Schemen mit feinem Umriss. Ohne WebGL erscheint von selbst die Kachelkarte."
+      },
+      {
+        "label": "🔊 Vorlesen & Musik",
+        "text": "Der Lautsprecher neben Gesprächen, Fragen und Wiki-Seiten liest den Text mit der Sprachausgabe des Browsers vor (ein zweiter Klick hält an). Die Note oben schaltet Musik und Klänge ein; zu Beginn ist alles still."
+      },
+      {
+        "label": "💾 Spielstand",
+        "text": "Mit eigenem Konto gehört der Spielstand zum Konto: An einem anderen Gerät geht es dort weiter, wo man war. Hat man an zwei Geräten Verschiedenes gespielt, fragt das Spiel, welcher Stand bleiben soll. Gäste behalten ihren Stand im Browser. Wird ein Stand zwölf Monate lang nicht geändert, löscht der Server seine Kopie. Unter »Tasche« lässt er sich außerdem als Datei sichern und laden."
+      },
+      {
+        "label": "🎒 Tasche, Händler, Ausrüstung",
+        "text": "Gegenstände haben fünf Seltenheiten: gewöhnlich (grau), ungewöhnlich (grün), magisch (blau), episch (violett), legendär (gold). Gewöhnliche liegen still, seltene glänzen. Die Tasche stapelt Gleiches und zeigt Seltenes zuerst. Taler gibt es für gewonnene Duelle (fünf je Stern des Gegners, dreißig für einen Hüter) und für verkaufte Fundstücke (halber Wert). Händler: Marktfrau Jorinde und Händler Kemal führen alle Gaben für Wesen, Rüstmeisterin Brunhild in der Schmiede der Hauptstadt ungewöhnliche und magische Ausrüstung, Gildenmeister Ortwin im Gildenhaus epische und das legendäre Lesezeichen. Bis zu drei Ausrüstungsstücke legt man in der Tasche an; jedes zählt im Kartenduell an seinem Ort dauerhaft +1 bis +3 zur eigenen Summe, sobald dort eine eigene Karte liegt (höchstens +3 je Ort)."
+      },
+      {
+        "label": "🌲 Umland und Verstecke",
+        "text": "Um jede Region liegt eine Landschaft, die das Spiel selbst erzeugt: Wiesen, Wälder, Teiche, Stollen. In einer Sitzung hängt sie am Sitzungscode, alle Spielerinnen und Spieler sehen also dieselbe Karte. Wesen zeigen sich an Verstecken (uralter Baum, Wurzelhöhle, Quelle, Steinkreis …), an jedem immer nur eines; draußen höchstens zwölf zugleich. Zwei- und Drei-Stern-Wesen erscheinen erst, wenn jemand im Dorf von ihnen erzählt hat; das Gerücht nennt Versteck und Himmelsrichtung. Nach einem Gerücht bleibt das Wesen an seinem Platz, bis man seine Karte hat. Nennt das Gerücht ein Versteck, zeigt es sich erst, wenn man die Stelle untersucht (die Marke neben dem Versteck ansprechen). Verstecke lassen sich auch ohne Gerücht durchsuchen: Manchmal stöbert man so ein scheues, seltenes Wesen auf; danach ruht die Stelle fünf Minuten. Scheue Wesen fliehen an ein anderes Versteck, wenn man ohne Schleichen näher als drei Felder kommt."
+      },
+      {
+        "label": "🔥 Rituale",
+        "text": "An manchen Verstecken ruft ein Ritual ein starkes Wesen herbei (drei Sterne oder legendär): im Steinkreis und an der Felsnadel ein Feuer aufschichten (kostet ein Feuerholz, wirkt immer), an Quelle und Kristallnest einen Stein hineinwerfen, am uralten Baum dreimal anklopfen (beides kostet nichts, wird aber nicht jedes Mal erhört). Das Wesen bleibt an der Stelle, bis man seine Karte gewonnen hat; danach wirkt dort eine Viertelstunde kein Ritual. Jede Region hat mindestens einen Feuerplatz."
+      },
+      {
+        "label": "🕳️ Verliese",
+        "text": "Höhleneingänge, Ruinenbögen und Tropfsteingrotten führen in ein Verlies (jede Region hat mindestens eines). Man geht mit einem Deck hinein, nicht mit der ganzen Sammlung: mit dem eigenen, mit einem, das das Spiel auf das Verlies abstimmt, oder mit einer gespeicherten Vorlage. Am Eingang stehen die beiden Werte, unter denen das Verlies steht, zum Beispiel Stärke und Magie. Der Kampfwert einer Karte ist ihr Hauptwert plus der halbe Nebenwert, studierte +1. Größe: In allen Begegnungen zusammen greifen so viele Karten an, wie zur eigenen Stufe passen, als Lehrling 8 (leicht) bis 18 (so viele wie das größte Deck der Stufe); wer weniger Karten hat, muss dann auch einmal drei Angreifer mit zwei Karten schlagen. Die Begegnungen werden schwerer, je tiefer man kommt: erst eine Karte, dann mehr (höchstens sechs), und stärkere. Man hält mit höchstens einer Karte mehr dagegen, Gleichstand reicht; jede eingesetzte Karte ist für die übrigen Begegnungen verbraucht. »Vorschlag« wählt die sparsamste Auswahl. Einstufung: Der Anspruch (Summe der Kampfwerte aller Angreifer) wird am Höchstwert gemessen, also an dem, was das beste denkbare Deck in der größten Größe der Stufe in diesen beiden Werten aufbrächte: unter 30 % normal, ab 30 % schwer, ab 41 % episch, ab 53 % legendär. Am Eingang steht zu jedem Deck, was es aufbringt und ob es reicht. Im Innersten wartet ein gewöhnliches Kartenduell mit dem ganzen Deck: bei normalen und schweren Verliesen auf der eigenen Stufe, bei epischen eine, bei legendären zwei Stufen darüber. Wer gewinnt, bekommt die Karte des Wesens, einen Schatz und Material (in schwereren Verliesen mehr und besseres); das Verlies ist dann zwanzig Minuten leer, danach zieht ein anderes Wesen ein. Etwa jedes dritte ist ein Spaß-Verlies: kleiner, leichter, mit wenig Material."
+      },
+      {
+        "label": "🧰 Truhen und Mimik",
+        "text": "Im Umland stehen Truhen mit Talern und manchmal einem Fundstück. In manchen sitzt eine Mimik: Das Duell beginnt sofort. Wer verliert, lässt Taler da (fünf plus ein Fünftel), die Mimik hortet sie; wer sie besiegt, bekommt den ganzen Hort und ihre Karte."
+      },
+      {
+        "label": "⚔️ Duell: Ortsregeln und Fortschritt",
+        "text": "Ein oder zwei der drei Orte haben je Duell eine eigene Regel: Rückenwind (ein zweiter Wert zählt zur Hälfte mit), Gegenwind (ein Drittel eines Werts wird abgezogen), Stille (keine Klassenfähigkeiten) oder Enge (Ein-Stern-Karten +1, Drei-Stern-Karten −2). Am Rundenende bleibt das Brett stehen, bis man weiterklickt. Studierte Karten zählen am Ort ihres höchsten Werts +1. Fortschritt: Innerhalb einer Stufe steigt das Kartenlimit an festen Schwellen: nach dem 1., 2., 4., 8., 12. und 16. besiegten Trainer dieser Stufe um je eine Karte (als Lehrling von 12 bis 18); Revanchen zählen nicht. Trainer spielen etwa so stark wie eine Spielerin ihrer Stufe, die stärkeren mit Drei-Stern-Karten bis zur Grenze der Stufe (Geselle: bis zu drei). Beim ersten Sieg gibt ein Trainer eine Karte seiner Region: die leichteren eine Ein-Stern-, die stärkeren eine Zwei-Stern-Karte. Je drei Gebiete gehören zu einer Stufe: Der Hüter des dritten Gebiets hebt auf die nächste (Geselle 18–24, Meister 24–30, Großmeister 30–36); dann darf man eine Karte mehr an jeden Ort legen. Sterne: zwei je Karte, dazu einer je drei studierten Karten und je drei Siegen über Wesen mit zwei oder drei Sternen (höchstens drei je Karte). In jeder Gegend stehen mindestens zwei Leute, die man zum Duell fordern kann. Sammelbuch und Deck lassen sich nach Name, Sternen, Gesamtstärke und jedem Wert sortieren und nach Klasse, Sternen und Deck filtern."
+      },
+      {
+        "label": "🧩 Rätsel",
+        "text": "Jedes Rätsel passt zu seinem Wesen. Rund die Hälfte sind überlieferte Rätsel aus der Kultur des Wesens; dann steht die Herkunft mit Quelle darunter."
+      },
+      {
+        "label": "🐾 Begleiter",
+        "text": "Im Sammelbuch lässt sich jedes gesammelte Wesen als Begleiter mitnehmen. Es läuft hinterher und holt Gegenstände in seiner Reichweite: ein Stern 2 Felder, zwei Sterne 3,2, drei Sterne 4,5, legendäre Wesen 6. Türen und Wege fasst es nicht an. Schwache, feinsinnige Wesen (Tiere oder Tarnung/Köpfchen ab 7, Stärke höchstens 4) wittern zusätzlich das nächste Wesen und zeigen oben die Richtung."
+      },
+      {
+        "label": "🤝 Begegnungen",
+        "text": "Gute Wesen bitten um Hilfe (den richtigen Gegenstand bringen), neutrale stellen ein Rätsel (je klüger, desto schwerer), heilige Wesen aus gelebten Traditionen gewinnt man durch Zuhören und zwei Fragen. Bei Wesen mit wechselnder Gesinnung wird gewürfelt, sobald sie sich zeigen: Wer ablehnt und sie noch einmal anspricht, bekommt dieselbe Begegnung. Falsche Antworten kosten nichts, man versucht es später wieder. Böse Wesen und Legenden fordern zum Kartenduell heraus; wer gewinnt, bekommt ihre Karte."
+      },
+      {
+        "label": "⚔️ Duell »Drei Orte«",
+        "text": "Drei von fünf Orten liegen aus (Arena = Stärke, Zauberkreis = Magie, Rätselstein = Köpfchen, Nebelpfad = Tarnung, Marktplatz = Charme). Abwechselnd legt man eine Karte an einen Ort (höchstens zwei je Seite) oder passt. Passen gibt nur den Zug ab; erst zwei Pässe direkt nacheinander beenden die Runde. Wer an mehr Orten die höhere Summe hat, gewinnt die Runde; zwei Runden gewinnen das Duell. Wer beginnt, zieht eine Karte mehr; nach einer Runde beginnt, wer sie verloren hat. Klassen: Bestie +2 je weiterer Bestie am Ort, Wildnis +2 am Heimatort, Göttlich +1 je weiterer göttlicher Karte, Schatten verflucht die stärkste Gegnerkarte am Ort (−2), Volk verschiebt beim Legen eine eigene Karte, Geist kehrt nach einem verlorenen Ort auf die Hand zurück. Legenden bekommen +2. Mit der Maus über einer Karte steht, was ihre Fähigkeit tut; gelegte Karten zeigen alle fünf Werte, beim Kniff steht am Zielort, was die Karte dort zählt."
+      },
+      {
+        "label": "🃏 Deck & Hüter",
+        "text": "Zum Start gibt es zwölf Ein-Stern-Karten. Ein Deck hat zwölf Karten bis zum Kartenlimit und zwei Sterne je Karte; »Automatisch« stellt die stärkste Mischung zusammen. Ein-Stern-Wesen spielen leicht, zwei Sterne mittel, drei Sterne und Legenden schwer. Vor jedem Duell wählt man seine Aufstellung: Für ein faires Duell treten beide Seiten mit gleich vielen Karten an (bringt der Gegner weniger mit als das eigene Deck, wählt man nur so viele; ein Gegner auf höherer Stufe hat zwei bis vier mehr). Erst mit dieser Auswahl zeigen fünf Rauten, wie stark der Gegner im Vergleich ist: Gezählt werden die Karten, die antreten (Schnitt der drei besten Werte je Karte, dazu studierte Karten und Ausrüstung), nicht die Sterne im Deck oder das Kartenlimit. Aufstellungen lassen sich unter einem Namen als Vorlage speichern und später laden. Der Dorfhüter Barnabas spielt mit dem besten Deck der Region; wer ihn schlägt, schließt das Kapitel ab."
+      },
+      {
+        "label": "📖 Sammelbuch",
+        "text": "Alle Karten nach Region: Rückseite (unbekannt), Umriss mit Gerücht, Karte mit Werten (Stärke, Magie, Köpfchen, Tarnung, Charme), Sternen und Klassenfähigkeit. »Studieren« zeigt die Wiki-Seite und stellt zwei Fragen; beide richtig gibt den goldenen Rahmen und die ganze Seite mit Quellen."
+      },
+      {
+        "label": "🔎 Inhalte",
+        "text": "Die Wesen des Dorfs sind gegen Wikipedia und volkskundliche Quellen geprüft, Unbelegtes ist gekennzeichnet oder weggelassen. Texte mit Gewalt oder Sexuellem sind entschärft, Wesen mit FSK 16 fehlen. Figuren gelebter Religionen werden nicht bekämpft, sondern mit Rätsel oder Gespräch getroffen."
+      },
+      {
+        "label": "🔒 Daten",
+        "text": "Der Sammelstand bleibt im Browser je Konto bzw. Gast. Mit Code gehen nur Zähler (Karten, Gerüchte, studiert) und der Verlauf an die Sitzung."
+      }
+    ]
   }
 }

@@ -1,6 +1,7 @@
 """Modul-Manifeste: Schema und Gleichstand mit den Registern."""
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -68,3 +69,32 @@ def test_jede_station_nennt_ein_objekt_das_es_gibt():
     for slug, modul in MODULE.items():
         objekt = modul.get("station", {}).get("objekt")
         assert objekt is None or objekt in exitgame_katalog.OBJEKTE, f"{slug}: {objekt}"
+
+
+def features_namen():
+    """id → name aller Einträge in features.yml (Wiki, »Was kann TT?«, Tickets)."""
+    yaml = pytest.importorskip("yaml")
+    datei = Path(__file__).resolve().parents[2] / "features.yml"
+    namen = {}
+
+    def lauf(x):
+        if isinstance(x, dict):
+            if "id" in x and "name" in x:
+                namen[x["id"]] = x["name"]
+            x = list(x.values())
+        if isinstance(x, list):
+            for wert in x:
+                lauf(wert)
+
+    lauf(yaml.safe_load(datei.read_text(encoding="utf-8")))
+    return namen
+
+
+def test_jedes_modul_steht_in_der_feature_liste():
+    namen = features_namen()
+    # Ein Zusatz in Klammern (»Tippen (10-Finger-Trainer)«) darf abweichen.
+    kurz = lambda t: t.split(" (")[0]
+    fehlt = [s for s in MODULE if s not in namen]
+    assert not fehlt, f"ohne Eintrag in features.yml (id: <slug>): {fehlt}"
+    anders = {s: (namen[s], m["titel"]) for s, m in MODULE.items() if kurz(namen[s]) != kurz(m["titel"])}
+    assert not anders, f"features.yml »name« passt nicht zum Titel: {anders}"

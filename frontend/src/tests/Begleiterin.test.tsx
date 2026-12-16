@@ -16,7 +16,7 @@ const zumFeature = vi.fn(async (f: string) => {
 });
 vi.mock("@/lib/api", () => ({ api: { wiki: { zumFeature: (f: string) => zumFeature(f), lesen: vi.fn() } } }));
 vi.mock("@/lib/featureHelp", () => ({
-  FEATURE_HELP: { vulkan: { title: "Vulkane", intro: "Schild oder Schicht?", sections: [{ label: "🌋 Ausbruch", text: "Gas und SiO₂ einstellen." }] } },
+  hilfeZu: (slug: string) => (slug === "vulkan" ? { title: "Vulkane", intro: "Schild oder Schicht?", sections: [{ label: "🌋 Ausbruch", text: "Gas und SiO₂ einstellen." }] } : undefined),
 }));
 
 import { LESEN_AB, SCHLAFEN_AB, SPRITE, UMSCHAUEN_AB, begleiterinSichtbar, blickZu, featureAusPfad, mitBlick } from "@/lib/begleiterin";

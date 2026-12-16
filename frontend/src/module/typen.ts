@@ -29,7 +29,9 @@ export interface Modul {
   ansicht?: string;
   rechte: { use: Recht; host?: Recht; create?: Recht; upload?: Recht };
   station?: Station;
+  /** In der Offline-Datei (standalone/main.tsx) */
   standalone?: boolean;
+  standaloneProps?: Record<string, unknown>;
   speicher?: { maxKB: number; basis?: string };
   hilfe?: { title?: string; intro: string; sections: { label: string; text: string }[] };
 }

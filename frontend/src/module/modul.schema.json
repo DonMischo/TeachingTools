@@ -43,7 +43,8 @@
         "komponente": { "type": "string", "pattern": "^@/", "description": "Eigene Komponente für die Station, falls nicht die Hauptkomponente." }
       }
     },
-    "standalone": { "type": "boolean", "description": "Läuft ohne Server und gehört in die Offline-Datei." },
+    "standalone": { "type": "boolean", "description": "Läuft ohne Server und Anmeldung und kommt in die Offline-Datei (npm run build:standalone)." },
+    "standaloneProps": { "type": "object", "description": "Props der Komponente in der Offline-Datei." },
     "speicher": {
       "type": "object",
       "additionalProperties": false,

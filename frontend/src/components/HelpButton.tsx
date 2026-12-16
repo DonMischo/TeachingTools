@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { HelpCircle } from "lucide-react";
-import { FEATURE_HELP } from "@/lib/featureHelp";
+import { hilfeZu } from "@/lib/featureHelp";
 import { useBegleiterin } from "@/contexts/BegleiterinContext";
 import { redeDauer } from "@/lib/begleiterin";
 import { LexiFigur } from "@/components/begleiterin/LexiFigur";
@@ -14,7 +14,7 @@ import { LexiFigur } from "@/components/begleiterin/LexiFigur";
  */
 export default function HelpButton({ slug, className = "" }: { slug: string; className?: string }) {
   const [open, setOpen] = useState(false);
-  const help = FEATURE_HELP[slug];
+  const help = hilfeZu(slug);
   const { an: begleiterin } = useBegleiterin();
 
   useEffect(() => {

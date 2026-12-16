@@ -100,6 +100,13 @@ kern:
       - "Play-Along: Lexi tanzt auf der Bühne (und klein auf den Handys) im Takt der gemeinsamen Uhr, Outfit und Tanz je Groove: Hard Rock (Lederjacke mit Nieten, Bandana, Headbangen mit Pommesgabel), Disco, Hip-Hop, Reggae, Latin, Marsch, Walzer, sonst Schuluniform mit Buch (scripts/begleiterin/musik.py)"
 
 aktivitaeten:
+  - id: knallduell
+    name: Knall-Duell
+    kann:
+      - "Duell zu zweit auf einem Raster: Knaller legen, Kisten sprengen; alle paar Sekunden dieselbe Frage für beide, wer zuerst richtig antwortet, bekommt ein Power-up"
+      - Der Server bildet die Paare, wer übrig ist, spielt gegen den Bot Robo; alle Felder laufen als kleine Ansichten live mit (Beamer)
+      - Eigene Fragensätze mit LaTeX, teilen, JSON-Import/-Export, Caputh übernehmen, Vorlage mit KI-Anleitung
+      - "Dashboard je Person: Siege, richtige Antworten, wie oft schneller, schnellste Antwort, Treffer und Verlauf"
   - id: caputh
     name: Caputh
     typ: Quiz

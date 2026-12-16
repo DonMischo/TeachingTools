@@ -27,5 +27,34 @@
       "teacher": true,
       "student": false
     }
+  },
+  "hilfe": {
+    "intro": "Alle Fragen sind zu einem Ball gewickelt, die Antworten liegen auf den Zetteln der Klasse. Eine Frage wird ausgewickelt und vorgelesen; wer die passende Antwort hat, meldet sich und liest sie vor. Gut als Einstieg in die Stunde.",
+    "sections": [
+      {
+        "label": "▶ Start",
+        "text": "Vorlage wählen (»📂 Vorlagen« → »▶ In die Zettelbombe«), Sitzung für die Klasse öffnen und über »📱 Zum Mitmachen« einladen, dann »▶ Zettelbombe starten«. Jede Person bekommt zufällig eine Antwort; gibt es mehr Paare als Personen, werden nur so viele Fragen gestellt, wie Zettel da sind. Wer später dazukommt, bekommt einen freien Zettel, falls einer übrig ist."
+      },
+      {
+        "label": "🙋 Melden und Vorlesen",
+        "text": "Die Lehrkraft wickelt die erste Frage aus, danach wickelt aus, wer zuletzt richtig war (die Lehrkraft kann auch selbst auswickeln). Wer seine Antwort passend findet, drückt »Melden«; die erste Meldung bekommt das Wort. Wer sich fälschlich meldet, liest seine Antwort trotzdem vor."
+      },
+      {
+        "label": "🚩 Flaggen",
+        "text": "Während jemand vorliest, kann jede andere Person »Das ist falsch« drücken. Die Antwort gilt dann als falsch, die Frage ist wieder offen, und alle außer der Person mit der falschen Antwort dürfen sich neu melden."
+      },
+      {
+        "label": "🧑‍🏫 Eingreifen",
+        "text": "Die Lehrkraft bestätigt mit »✓ Richtig« oder markiert »🚩 Falsch«, hebt ein Flag auf, das zu Unrecht kam, ruft eine andere Person aus der Reihe auf oder überspringt die Frage. Der Server zeigt als Hinweis, ob die vorgelesene Antwort zur Frage passt; eine Antwort, die zu einer anderen Frage gehört, lässt sich nicht als richtig bestätigen."
+      },
+      {
+        "label": "📂 Vorlagen",
+        "text": "Eine Vorlage ist ein Satz aus Frage-Antwort-Paaren. Im Editor anlegen, bearbeiten und verschieben; »⬆ Importieren« oder »📋 JSON einfügen« prüft alles auf einmal und übernimmt nichts, solange ein Fehler offen ist; »⬇« sichert als Datei. »📄 Vorlage für die KI« lädt ein Beispiel mit Anleitung. Auf dem Server wird nichts gespeichert: Vorlagen liegen als Datei vor und in diesem Browser. Während eine Runde läuft, lässt sich nichts tauschen."
+      },
+      {
+        "label": "📊 Dashboard",
+        "text": "Je Person angenommene Antworten, als falsch markierte, Meldungen, gesetzte und wieder aufgehobene Flags, dazu der Verlauf."
+      }
+    ]
   }
 }

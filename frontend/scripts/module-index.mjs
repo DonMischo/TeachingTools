@@ -1,12 +1,13 @@
 /**
- * Schreibt aus src/module/<slug>/modul.json zwei Dateien, die Turbopack
- * bündeln kann (zur Laufzeit lässt sich kein Ordner durchsuchen):
+ * Schreibt aus src/module/<slug>/modul.json drei Dateien, die ein Bündler
+ * lesen kann (zur Laufzeit lässt sich kein Ordner durchsuchen):
  *
  *   src/module/daten.gen.ts   nur die Manifeste (Karten, Fächer, Pfade)
  *   src/module/index.gen.ts   je Modul die Ladefunktion für Komponente und Ansicht
+ *   src/module/standalone.gen.ts  die Komponenten der Offline-Datei ("standalone": true)
  *
- * Beide sind eingecheckt; src/tests/module.index.test.ts fällt, wenn sie alt sind.
- * Läuft vor `next dev`/`next build`, von Hand: node scripts/module-index.mjs
+ * Alle sind eingecheckt; src/tests/module.index.test.ts fällt, wenn sie alt sind.
+ * Läuft vor `next dev`/`next build`/`build:standalone`, von Hand: node scripts/module-index.mjs
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -60,7 +61,16 @@ export function erzeuge(ordner = ORDNER) {
     + "export const STATION_LADEN: Record<string, Lade> = {\n" + laden(m => m.station?.komponente) + "};\n\n"
     + "export const ANSICHT_LADEN: Record<string, () => Promise<SitzungAnsicht>> = {\n" + ansichten + "};\n";
 
-  return { "daten.gen.ts": daten, "index.gen.ts": index };
+  const offline = module.filter(m => m.standalone);
+  const standalone = KOPF
+    + 'import type { ComponentType } from "react";\n'
+    + offline.map((m, i) => `import k${i} from ${s(m.komponente)};\n`).join("")
+    + "\n// eslint-disable-next-line @typescript-eslint/no-explicit-any\n"
+    + "export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {\n"
+    + offline.map((m, i) => `  ${s(m.slug)}: k${i},\n`).join("")
+    + "};\n";
+
+  return { "daten.gen.ts": daten, "index.gen.ts": index, "standalone.gen.ts": standalone };
 }
 
 export function schreibe(ordner = ORDNER) {

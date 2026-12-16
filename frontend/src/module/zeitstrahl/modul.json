@@ -21,5 +21,26 @@
       "teacher": true,
       "student": true
     }
+  },
+  "hilfe": {
+    "intro": "Zeitleisten mit parallelen Spuren und Zahlenstrahlen — anzeigen, einsortieren, Fehler finden.",
+    "sections": [
+      {
+        "label": "▶️ Nutzung",
+        "text": "Zeitleisten und Zahlenstrahlen aus der Bibliothek anzeigen und üben. Auch einbettbar in Caputh & TaskCrawler."
+      },
+      {
+        "label": "⬆️ Hochladen",
+        "text": "»+ Zeitstrahl hochladen« importiert eine .json-Datei."
+      },
+      {
+        "label": "📄 Vorlage & Beispiele",
+        "text": "»Vorlage« lädt eine leere Datei zum Ausfüllen. »🌍 Beispiele laden« importiert fertige Beispiel-Zeitleisten zum sofortigen Einsatz."
+      },
+      {
+        "label": "🧑‍🏫 Selbst mitspielen",
+        "text": "»▶ Selbst mitspielen« an der Steuerung öffnet dasselbe Spiel wie bei den Schülern. Über »← Steuerung« geht es zurück, der eigene Stand bleibt erhalten. Für die Klasse bist du unsichtbar: keine Rangliste, keine Lobby, keine Hauspunkte; nur in der eigenen Auswertung stehst du, markiert als »Lehrkraft«."
+      }
+    ]
   }
 }

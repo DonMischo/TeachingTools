@@ -24,5 +24,31 @@
       "reiter?": "plus|minus|mal|geteilt|quadrat|hoch3|wurzel|vergleich|zahlenstrahl|integral|ableitung"
     },
     "objekt": "tafel"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Zu jedem Rechenzeichen ein Bild zum Anfassen — von + bis zur Ableitung.",
+    "sections": [
+      {
+        "label": "➕ + − · :",
+        "text": "Plus legt zwei Häufchen Äpfel zusammen, Minus streicht welche durch, Mal legt gleiche Reihen (»Drehen« zeigt a · b = b · a), Geteilt verteilt reihum auf Teller — mit Rest, wenn es nicht aufgeht. ▶ verteilt Apfel für Apfel."
+      },
+      {
+        "label": "² ³ √",
+        "text": "n² ist ein Quadrat aus n Reihen mit je n Kästchen, n³ ein Würfel aus n Schichten zu je n · n Würfelchen (▶ füllt Reihe für Reihe bzw. Schicht für Schicht). Die Wurzel fragt rückwärts: welche Seite hat ein Quadrat mit so vielen Kästchen? Geht es nicht auf, liegen die übrigen Kästchen orange daneben, und das echte Quadrat ist gestrichelt."
+      },
+      {
+        "label": "< > ≤ ≥",
+        "text": "Zwei Zahlen als Säulen und auf dem Zahlenstrahl, das Zeichen dazwischen öffnet sich zur größeren. Bei ≤ und ≥ markiert der Zahlenstrahl alle passenden Zahlen; voller Kreis = die Grenze gehört dazu, offener Kreis = nicht."
+      },
+      {
+        "label": "∫ f′",
+        "text": "Integral: die Fläche unter dem Graphen als Summe von n Streifen — mit wachsendem n läuft die Streifensumme auf den genauen Wert zu. Ableitung: die Tangente an der Stelle x mit Steigungsdreieck, dazu die Sekante, die bei kleinem h zur Tangente wird; auf Wunsch zeichnet sich der Graph von f′ mit."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)."
+      }
+    ]
   }
 }
