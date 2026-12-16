@@ -75,6 +75,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 **[Mathematik](https://github.com/DonMischo/TeachingTools/wiki/Sim-Mathematik)**
 
 - **Gleichungswaage** — Äquivalenzumformungen an der Waage, von Äpfeln bis Reaktionsgleichungen
+- **Nachbarzahlen** — Vorgänger und Nachfolger ausprobieren und üben (zugleich das Muster für neue Simulationen)
 - **Abakus** — Rechenrahmen zum Schieben
 - **Rechenregeln** — Punkt vor Strich am Obstkorb
 - **Rechenzeichen** — ein Bild zu jedem Zeichen, von + bis ∫ und f′
