@@ -11,6 +11,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { stundeApi, type MeineStunde } from "@/lib/unterricht/api";
 import { erlaubtInStunde, zielDer } from "@/lib/unterricht/tor";
 import { Warten } from "@/components/unterricht/SeitenTor";
+import { Schwarzbild } from "@/components/unterricht/Schwarzbild";
 
 export const TAKT_MS = 3000;
 export const SCHWARZ_OHNE_SERVER_MS = 120_000;
@@ -92,7 +93,9 @@ export function StundeProvider({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider value={{ stunde, schwarz, laedt }}>
-      {children}
+      {/* contents: ändert das Layout nicht; inert nimmt Fokus und Klicks darunter weg */}
+      <div className="contents" inert={schwarz}>{children}</div>
+      {schwarz && <Schwarzbild text={stunde!.schwarz_text} />}
       {stunde && (
         <p role="status"
           className="fixed bottom-2 left-1/2 -translate-x-1/2 z-40 pointer-events-none whitespace-nowrap rounded-full border border-line bg-surface/90 px-3 py-1 text-xs text-muted shadow-lg">

@@ -217,3 +217,11 @@ useEffect(() => { if (geschafft) zeige("freuen"); }, [geschafft, zeige]);
 
 Aktionen: `AKTIONEN` in `lib/begleiterin.ts` (hallo, hiListen, blaettern, freuen, staunen, nicken, erklaeren, nachdenken, schwindelig, aufwachen, umschauen). Neue Bilder und Animationen entstehen in `scripts/begleiterin/zeichne.py`, nicht von Hand im Sheet.
 
+## 11. Unterrichtssperre: `components/unterricht/`
+
+Kein Werkzeug baut dafür etwas selbst.
+
+- **»🔒 Klasse binden«** (`KlasseBindenKnopf`, `BindenDialog`) steckt in `SitzungKopf` und im ☰ der `ToolSessionBar`. Ein Host mit eigenem Aufbau (Caputh) setzt den Knopf selbst.
+- **`StundeLeiste`** ist die Leiste der Lehrkraft; sie kommt aus der `AppShell` und steht über jeder Seite, solange eine Stunde läuft.
+- Bei Lernenden sorgen `StundeProvider` und `StundeTor` in der `AppShell` für Wächter, »alle hierher« und Schwarzbild.
+- **Neue Werkzeugseite mit Pfad ≠ Slug:** in `lib/unterricht/pfade.ts` eintragen, sonst greifen weder Verfügbarkeit noch Sperre richtig.

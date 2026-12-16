@@ -55,6 +55,15 @@ kern:
       - Lernende, die eine Sim direkt öffnen, landen ohne Code in der offenen Sitzung ihrer Klasse bzw. ihres Kurses (bei mehreren wählbar)
       - Verlauf je Person im Dashboard (aufklappbares Log mit ✓/✗), sobald eine Sim ihn meldet
       - Lehrkraft spielt selbst mit (alle Aktivitäten), setzt nach dem Dashboard fort, unsichtbar für die Klasse und ohne Hauspunkte
+  - id: unterrichtssperre
+    name: Unterrichtssperre (Klasse binden)
+    kann:
+      - "»🔒 Klasse binden« im Sitzungskopf (Host-Seiten und ☰-Menü der Sims): Klasse, A/B-Gruppe, Kurs oder WPF sieht nur noch die Werkzeuge der Stunde, auch nicht per Adresse"
+      - "Leiste auf jeder Lehrkraftseite: Werkzeuge dazu und weg, »Alle hierher«, Restzeit mit +15, Beenden, »24 von 28 verbunden«"
+      - "Bildschirm aus: schwarze Fläche mit einer Zeile Text über TT"
+      - "Endet von selbst nach 90 Minuten oder wenn die Sitzung schließt; ohne Server bleibt der Stand bis zum Ende, das Schwarzbild zwei Minuten"
+      - Zweite Lehrkraft wird vor dem Übernehmen gefragt; Admins können jede Stunde beenden
+      - "Grenzen: sperrt TT, nicht das Gerät (andere Tabs und Programme bleiben, Tab schließen beendet das Schwarzbild); Gäste ohne Konto und Abgemeldete sind nicht gebunden"
   - id: erfolge
     name: Erfolge (Übersicht)
     kann:
