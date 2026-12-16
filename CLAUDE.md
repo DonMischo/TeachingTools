@@ -4,7 +4,7 @@ Before building or changing any page, sim, game or activity UI, follow docs/styl
 
 ## Adding or changing a simulation
 
-Read docs/sim-integration.md first. It lists every place a sim must be registered (tool catalog, sessions/QR, play view, overview card, subject filter, help, TaskCrawler station, wiki, Lexi, README/features.yml), how a sim is structured, and known pitfalls.
+Read docs/sim-integration.md first. A sim is one folder and one manifest (`frontend/src/module/<slug>/modul.json`); start a new one with `npm run neu-sim <slug>` in frontend/. No central registry is edited. The doc also covers how a sim is structured and known pitfalls.
 
 ## graphify
 

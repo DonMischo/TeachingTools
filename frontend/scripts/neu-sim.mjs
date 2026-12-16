@@ -27,7 +27,7 @@ const { values: o, positionals } = parseArgs({
   options: { titel: { type: "string" }, icon: { type: "string" }, fach: { type: "string" }, farbe: { type: "string" } },
 });
 const slug = positionals[0];
-if (!slug || !/^[a-z][a-z0-9-]{1,39}$/.test(slug)) {
+if (!slug || !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(slug) || slug.length > 40) {
   abbruch('Aufruf: npm run neu-sim <slug> -- --titel "Titel"   (slug: Kleinbuchstaben, Ziffern, Bindestrich)');
 }
 

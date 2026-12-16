@@ -29,6 +29,8 @@ Auf dem Host braucht es nur Docker. Das Setup-Skript installiert es bei Bedarf, 
 
 **Windows-App** (Electron, ohne Docker, ohne Node/Python beim Nutzer): `build.bat` baut `desktop\dist\TT - Teaching Tools Setup *.exe` (Installation pro Benutzer, ohne Adminrechte) und `desktop\dist\win-unpacked\` zum Ausprobieren (`build.bat -NoInstaller` hört dort auf). Der Installer fragt nach dem Port (Standard 1339; ist er belegt, nimmt die App den nächsten freien). Die App startet PostgreSQL, API und Frontend selbst. Schüler·innen erreichen sie im selben Netz unter der Adresse im Fenstertitel. pandoc und die Arbeitsblatt-Schrift sind dabei, für PDF-Exporte nutzt sie ein installiertes LibreOffice (Menü TT zeigt, ob es gefunden wurde). Daten liegen in `%APPDATA%\TT - Teaching Tools`. Zum Bauen: Node.js 20+, git, uv (wird bei Bedarf installiert). `api/` und `data/` kommen aus dem letzten Commit, damit keine lokalen Schuldaten in den Installer geraten.
 
+**Neue Simulation** (für Entwickler·innen): in `frontend/` `npm run neu-sim <slug> -- --titel "Titel"`. Eine Sim ist ein Ordner mit einem Manifest, Aufbau in [docs/sim-integration.md](docs/sim-integration.md).
+
 **Release der Windows-App:** `release.bat` → [1] nur bauen (wie `build.bat`) oder [2] Release: Version in `desktop/package.json` erhöhen, optional lokal testbauen, committen, Tag `vX.Y.Z` pushen. GitHub Actions (`.github/workflows/desktop-release.yml`) baut dann den Installer und hängt ihn an ein GitHub-Release.
 
 Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github.com/DonMischo/TeachingTools/wiki/Setup)
