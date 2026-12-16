@@ -62,7 +62,8 @@ kern:
       - Fortschrittsbalken je Erfolg und Gesamtzahl; aufklappbar je Werkzeug
       - Sammelt die vorhandenen Erfolge ein (Sonnensystem, Schichtenmodell, Verkehr, Periodensystem)
       - Leitet Erfolge aus dem gespeicherten Fortschritt ab, wo ein Werkzeug keine führt (Algorithmen-Werkstatt, Koordinaten-Lauf, Regel-Labor)
-      - Liest nur, schreibt nie; fasst Stände mehrerer Profile eines Geräts zusammen (je Erfolg der beste Wert)
+      - "Mit Konto gehören die Erfolge zur Person und stehen auf jedem Gerät; am geteilten Rechner sieht jedes Konto nur seine (Ruhe-Safari und TaskCrawler-Minispiele zählen für das Gerät)"
+      - In die Speicher der Werkzeuge wird nie zurückgeschrieben; ohne Konto zählt, was keinem Konto gehört (je Erfolg der beste Wert)
   - id: tickets
     name: Tickets
     kann:

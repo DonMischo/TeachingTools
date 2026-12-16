@@ -11,6 +11,7 @@ import { EINGAENGE, SPIEL_BAUTEIL } from "./platine";
 import { EBENEN } from "./segmente";
 import { SPIELE, type SpielId } from "./spiele";
 import { STATIONEN } from "./strom";
+import { kontoSchluessel } from "@/lib/person";
 
 const BAUTEIL_ZAHL = Object.keys(EINGAENGE).length;
 const GATTER_ZAHL = GATTER_AUFGABEN.length;
@@ -47,9 +48,9 @@ export function sauber(roh: unknown): Stand {
   };
 }
 
-export function lade(): Stand {
+export function lade(schluessel = kontoSchluessel(SPEICHER)): Stand {
   try {
-    const roh = localStorage.getItem(SPEICHER);
+    const roh = localStorage.getItem(schluessel);
     return sauber(roh ? JSON.parse(roh) : null);
   } catch {
     return leer();
@@ -60,7 +61,7 @@ export function lade(): Stand {
 export function melde(aendern: (s: Stand) => Stand): Erfolg[] {
   const vorher = lade();
   const nachher = aendern(sauber(JSON.parse(JSON.stringify(vorher))));
-  try { localStorage.setItem(SPEICHER, JSON.stringify(nachher)); } catch { /* privates Fenster */ }
+  try { localStorage.setItem(kontoSchluessel(SPEICHER), JSON.stringify(nachher)); } catch { /* privates Fenster */ }
   const neu = ERFOLGE.filter(e => e.wert(vorher) < e.ziel && e.wert(nachher) >= e.ziel);
   if (neu.length && typeof window !== "undefined") window.dispatchEvent(new CustomEvent(EREIGNIS, { detail: neu }));
   return neu;

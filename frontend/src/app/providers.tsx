@@ -9,6 +9,7 @@ import { SidebarPanelProvider } from "@/contexts/SidebarPanelContext";
 import { ToastProvider } from "@/contexts/ToastContext";
 import { LessonSessionProvider } from "@/contexts/LessonSessionContext";
 import { BegleiterinProvider } from "@/contexts/BegleiterinContext";
+import ErfolgeAbgleich from "@/components/ErfolgeAbgleich";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 5_000 } } }));
@@ -16,6 +17,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AuthProvider>
+          <ErfolgeAbgleich />
           <ToastProvider><SidebarPanelProvider><SelectedClassProvider><LessonSessionProvider><BegleiterinProvider>{children}</BegleiterinProvider></LessonSessionProvider></SelectedClassProvider></SidebarPanelProvider></ToastProvider>
         </AuthProvider>
       </ThemeProvider>

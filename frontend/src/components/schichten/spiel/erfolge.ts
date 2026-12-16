@@ -7,13 +7,14 @@
  */
 import { useEffect, useState } from "react";
 import { LEER, ausSpeicher, type ErfolgsStand } from "@/lib/schichten/wertung";
+import { kontoSchluessel } from "@/lib/person";
 
 const SCHLUESSEL = "hp_schichten_erfolge";
 const EREIGNIS = "schichten-erfolge";
 
 export function ladeErfolge(): ErfolgsStand {
   try {
-    return ausSpeicher(JSON.parse(localStorage.getItem(SCHLUESSEL) ?? "null"));
+    return ausSpeicher(JSON.parse(localStorage.getItem(kontoSchluessel(SCHLUESSEL)) ?? "null"));
   } catch {
     return LEER;
   }
@@ -22,7 +23,7 @@ export function ladeErfolge(): ErfolgsStand {
 export function aendereErfolge<T extends { stand: ErfolgsStand }>(f: (alt: ErfolgsStand) => T): T {
   const r = f(ladeErfolge());
   try {
-    localStorage.setItem(SCHLUESSEL, JSON.stringify(r.stand));
+    localStorage.setItem(kontoSchluessel(SCHLUESSEL), JSON.stringify(r.stand));
   } catch {
     // privates Fenster o. Ä.: dann gilt der Stand nur bis zum Neuladen
   }

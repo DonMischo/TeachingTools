@@ -21,7 +21,8 @@ Sitzung, ein Loeschen der Sitzungszeile nimmt sie also mit.
 
 **Spielstände je Konto** (modul_staende) sind kein Stundenprotokoll, sondern
 das, was eine Person auf ein anderes Gerät mitnimmt. Sie verfallen, wenn sie
-zwölf Monate lang nicht geändert wurden, und gehen mit dem Konto.
+zwölf Monate lang nicht geändert wurden, und gehen mit dem Konto. **Erreichte
+Erfolge** (konto_erfolge) bleiben, solange es das Konto gibt.
 
 **Das Audit-Log hat eine eigene, lange Frist:** zehn Schuljahre. Es haelt
 keine Schuelerdaten, sondern belegt, wer wann auf welche Art von Daten

@@ -28,6 +28,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand, mitLog } from "@/hooks/useSimStand";
 import { leererMedienStand, medienTexte, mitFortschritt } from "@/lib/medien/sitzung";
+import { kontoSchluessel } from "@/lib/person";
 
 /** Lehrkraft: alles freischalten gilt nur für diese Browser-Sitzung (Tab), gespeichert wird nichts */
 const ALLES_FREI = "hp_medien_alles_frei";
@@ -92,7 +93,7 @@ export default function Medien({ action, vorgabe, speicher, live, sitzungFrei }:
   const [neuerErfolg, setNeuerErfolg] = useState<(typeof ERFOLGE)[number] | null>(null);
   const zeige = (neu: Fortschritt) => {
     aktuell.current = neu; setF(neu);
-    if (speicher !== undefined) { try { localStorage.setItem(SPIEGEL + schluessel, JSON.stringify(neu)); } catch { /* egal */ } }
+    if (speicher !== undefined) { try { localStorage.setItem(kontoSchluessel(SPIEGEL + schluessel), JSON.stringify(neu)); } catch { /* egal */ } }
   };
   // Laden: nur lesen. Geschrieben wird in aendere()/zuruecksetzen() — kein Speicher-Effekt.
   useEffect(() => {

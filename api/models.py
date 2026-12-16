@@ -3631,3 +3631,26 @@ class ModulStand(Base):
     daten: Mapped[dict] = mapped_column(JSON, nullable=False)
     version: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
     aktualisiert_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class KontoErfolg(Base):
+    """Ein erreichter Erfolg eines Kontos (api/routers/erfolge.py).
+
+    Werte meldet der Browser; daraus entstehen nie Hauspunkte. Bleibt, solange
+    es das Konto gibt.
+    """
+    __tablename__ = "konto_erfolge"
+    __table_args__ = (
+        UniqueConstraint("slug", "erfolg", "student_id", name="uq_konto_erfolg_student"),
+        UniqueConstraint("slug", "erfolg", "teacher_id", name="uq_konto_erfolg_teacher"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slug: Mapped[str] = mapped_column(String(64), nullable=False)
+    erfolg: Mapped[str] = mapped_column(String(80), nullable=False)
+    student_id: Mapped[int | None] = mapped_column(
+        ForeignKey("students.id", ondelete="CASCADE"), nullable=True, index=True)
+    teacher_id: Mapped[int | None] = mapped_column(
+        ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True, index=True)
+    wert: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+    erreicht_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())

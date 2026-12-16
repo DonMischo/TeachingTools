@@ -153,6 +153,8 @@ from .routers import wiki as wiki_router
 app.include_router(wiki_router.router)
 from .routers import speicher as speicher_router
 app.include_router(speicher_router.router)
+from .routers import erfolge as erfolge_router
+app.include_router(erfolge_router.router)
 
 HAUS_LOGO_DIR = Path(__file__).parent.parent / "data" / "haeuser"
 HAUS_LOGO_DIR.mkdir(parents=True, exist_ok=True)

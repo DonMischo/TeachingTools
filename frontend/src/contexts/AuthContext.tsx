@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
 import { api, TeacherOut, StudentOut } from "@/lib/api";
+import { personVon, setzeKonto } from "@/lib/person";
 
 export type AuthUser = {
   user_type: "teacher" | "student";
@@ -29,6 +30,9 @@ function _buildAuthUser(res: { user_type: string; teacher?: TeacherOut; student?
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [auth, setAuth] = useState<AuthUser | null>(null);
   const [ready, setReady] = useState(false);
+
+  // Vor den Kindern: Sims merken ihren Stand je Konto (lib/person.ts).
+  setzeKonto(personVon(auth));
 
   // Hydrate from server cookie via /me on mount
   useEffect(() => {
