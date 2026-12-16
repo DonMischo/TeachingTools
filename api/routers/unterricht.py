@@ -158,7 +158,7 @@ def _eintrag(db: Session, teacher: Teacher, body: WerkzeugIn, class_id: int | No
     if teacher.role != "admin" and not availability.is_allowed(db, teacher, slug, "use"):
         raise HTTPException(403, "Dieses Werkzeug ist für dich nicht freigegeben.")
     # Mit Code kommen Lernende über die Spielerseite hinein, ohne nur über die Verfügbarkeit.
-    if "code" not in eintrag and not availability.pool_darf(db, slug, class_id, group_id):
+    if "code" not in eintrag and slug not in availability.pool_erlaubt(db, class_id, group_id):
         raise HTTPException(422, f"»{tool.label}« ist für diese Klasse nicht freigeschaltet.")
     return eintrag
 
@@ -261,6 +261,17 @@ def mein(db: Session = Depends(get_db), user: Teacher | Student = Depends(get_cu
         gerufen=utc(haupt.gerufen_am).isoformat(),
         schwarz=bool(dunkel), schwarz_text=dunkel[-1].schwarz_text if dunkel else "",
     )
+
+
+@router.get("/{uid}/angebot", response_model=list[WerkzeugOut])
+def angebot(uid: int, db: Session = Depends(get_db), teacher: Teacher = Depends(get_current_teacher)):
+    """Was sich noch dazunehmen lässt: für die Klasse freigeschaltet und noch nicht dabei."""
+    u = _eigene(db, uid, teacher)
+    dabei = {w["slug"] for w in u.werkzeuge}
+    slugs = availability.pool_erlaubt(db, u.class_id, u.group_id) - dabei
+    if teacher.role != "admin":
+        slugs = {s for s in slugs if availability.is_allowed(db, teacher, s, "use")}
+    return sorted((_werkzeug({"slug": s}) for s in slugs), key=lambda w: w.label.lower())
 
 
 @router.post("/{uid}/werkzeuge", response_model=UnterrichtOut)

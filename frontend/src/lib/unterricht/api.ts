@@ -45,6 +45,7 @@ export const stundeApi = {
   mein: () => ruf<MeineStunde | null>("/mein"),
   liste: () => ruf<Stunde[]>(""),
   binden: (wer: Gruppe & WerkzeugWahl & { uebernehmen?: boolean }) => ruf<Stunde>("", "POST", wer),
+  angebot: (id: number) => ruf<StundeWerkzeug[]>(`/${id}/angebot`),
   dazu: (id: number, w: WerkzeugWahl) => ruf<Stunde>(`/${id}/werkzeuge`, "POST", w),
   weg: (id: number, slug: string) => ruf<Stunde>(`/${id}/werkzeuge/${encodeURIComponent(slug)}`, "DELETE"),
   alleHierher: (id: number, w: WerkzeugWahl) => ruf<Stunde>(`/${id}/aktiv`, "PUT", w),

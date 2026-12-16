@@ -15,6 +15,7 @@ import { TimelineBoard, TimelineSolution } from "@/components/timeline/types";
 import KartenBrett from "@/components/karten/KartenBrett";
 import type { KartenBrettDaten, KartenLoesung } from "@/lib/karten/quiz";
 import { SelbstSpielenKnopf } from "@/components/LehrkraftSpielt";
+import { KlasseBindenKnopf } from "@/components/unterricht/BindenDialog";
 import { SzeneBild, type ZielZustand } from "@/components/szene/SzeneBild";
 import { perKlick, type Szene } from "@/lib/szene";
 import dynamic from "next/dynamic";
@@ -675,6 +676,7 @@ export default function HostPage() {
             <GuestAccessToggle tool="caputh" code={code} className="text-sm text-fg hover:text-fg" />
             {/* in einem neuen Tab: dieser bleibt die Steuerung am Beamer */}
             <SelbstSpielenKnopf href={`/play/${code}`} neuerTab className="text-xs border border-line rounded-lg px-2 py-1 text-fg hover:border-accent" />
+            <KlasseBindenKnopf code={code} className="text-xs border border-line rounded-lg px-2 py-1 text-fg hover:border-accent" />
           </div>
 
           {/* Participants + start */}

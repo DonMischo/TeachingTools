@@ -117,14 +117,15 @@ def is_allowed(db: Session, user: Union[Teacher, Student], slug: str, capability
     return _resolve(overrides, slug, capability, audience, class_id, group_ids)
 
 
-def pool_darf(db: Session, slug: str, class_id: int | None, group_id: int | None) -> bool:
-    """Duerften Lernende dieser Klasse bzw. Gruppe das Werkzeug oeffnen?"""
+def pool_erlaubt(db: Session, class_id: int | None, group_id: int | None) -> set[str]:
+    """Die Werkzeuge, die Lernende dieser Klasse bzw. Gruppe oeffnen duerfen."""
     gruppen: list[int] = []
     if group_id is not None:
         gruppe = db.get(StudentGroup, group_id)
         class_id, gruppen = gruppe.class_id if gruppe else None, [group_id]
     overrides = _load_overrides(db, "student", class_id, gruppen)
-    return _resolve(overrides, slug, "use", "student", class_id, gruppen)
+    return {t.slug for t in tool_catalog.CATALOG
+            if "use" in t.capabilities and _resolve(overrides, t.slug, "use", "student", class_id, gruppen)}
 
 
 def require_capability(slug: str, capability: str):

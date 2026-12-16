@@ -26,8 +26,9 @@ import { SitzungTeilen } from "@/components/sitzung/SitzungTeilen";
 import type { SitzungAnsicht, SitzungQuelle } from "@/lib/sitzung/typen";
 import { WikiAnsicht } from "@/components/wiki/WikiAnsicht";
 import { TicketMelden } from "@/components/tickets/TicketMelden";
+import { BindenDialog } from "@/components/unterricht/BindenDialog";
 
-type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln" | "wiki" | "ticket" | "start" | "teilen";
+type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln" | "wiki" | "ticket" | "start" | "teilen" | "binden";
 
 export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht, wahl, menue, anzeige, anonym = false, quelle, onSitzung }: {
   tool: string;
@@ -150,6 +151,7 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
           {!anonym && <MenuePunkt onClick={() => oeffne("auswertung")} title="Kennzahlen, schwerste Aufgaben, Download">📊 Auswertung</MenuePunkt>}
           {w && <MenuePunkt onClick={() => setFenster("wechseln")}>🔄 Sitzung wechseln / neue Klasse</MenuePunkt>}
           <MenuePunkt onClick={() => oeffne("beitritt")}>📱 Code, QR und Gastzugang</MenuePunkt>
+          <MenuePunkt onClick={() => setFenster("binden")} title="Lernende einer Klasse auf die Werkzeuge der Stunde beschränken">🔒 Klasse binden</MenuePunkt>
           {session && !w?.geteilte.some(z => z.code === session.code) && (
             <MenuePunkt onClick={() => setFenster("teilen")} title="Mit einer Kollegin teilen, z. B. für eine Vertretung">👥 Mit Kolleg·in teilen</MenuePunkt>
           )}
@@ -178,6 +180,9 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
         <Schublade titel={`👥 ${title} teilen`} onClose={schliessen}>
           <SitzungTeilen tool="simulation" code={session.code} />
         </Schublade>
+      )}
+      {fenster === "binden" && (
+        <BindenDialog code={session?.code} slug={tool} vorwahl={session ?? undefined} onClose={schliessen} />
       )}
       {fenster === "wiki" && (
         <Schublade titel={`📖 Wiki · ${title}`} onClose={schliessen}>

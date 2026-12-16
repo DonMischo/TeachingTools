@@ -299,3 +299,12 @@ def test_admin_sieht_fremde_sperren(client, db, teacher, admin, klass):
     _binden(client, teacher, class_id=klass.id, slug="dla")
     fremd = client.get("/api/unterricht", headers=auth(_token(admin))).json()
     assert [(u["mein"], u["lehrkraft"]) for u in fremd] == [(False, "Anna Müller")]
+
+
+def test_angebot_zeigt_nur_was_dazupasst(client, db, teacher, klass):
+    db.add(ToolAvailability(tool_slug="ki", capability="use", audience="student", class_id=klass.id, allowed=False))
+    db.flush()
+    uid = _binden(client, teacher, class_id=klass.id, slug="dla").json()["id"]
+    slugs = {w["slug"] for w in client.get(f"/api/unterricht/{uid}/angebot", headers=auth(_token(teacher))).json()}
+    assert "pse" in slugs
+    assert not slugs & {"dla", "ki", "barometer"}

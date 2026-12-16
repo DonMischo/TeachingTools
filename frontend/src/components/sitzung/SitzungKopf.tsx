@@ -10,6 +10,7 @@ import { JoinQR } from "@/components/JoinQR";
 import { GuestAccessToggle } from "@/components/GuestAccessToggle";
 import { SelbstSpielenKnopf } from "@/components/LehrkraftSpielt";
 import { useLanUrl } from "@/hooks/useLanUrl";
+import { KlasseBindenKnopf } from "@/components/unterricht/BindenDialog";
 
 /** Einheitlicher Knopf in der Kopfzeile (CSV, Auswertung, PDF …) */
 export const KOPF_KNOPF = "text-sm border border-line rounded-lg px-3 py-1.5 hover:border-accent disabled:opacity-60";
@@ -46,7 +47,10 @@ export function SitzungKopf({ titel, code, pfad, gast, zurueck, untertitel, live
           {live !== undefined && <span>{live ? "🟢 live" : "🔴 getrennt"}</span>}
           {info?.map((t, i) => <span key={i}>{t}</span>)}
         </div>
-        {children && <div className="flex flex-wrap items-start gap-2 mt-3">{children}</div>}
+        <div className="flex flex-wrap items-start gap-2 mt-3">
+          {children}
+          <KlasseBindenKnopf code={code} className={KOPF_KNOPF} />
+        </div>
       </div>
       {joinUrl && (
         <div className="flex flex-col items-center gap-1">
