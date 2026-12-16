@@ -30,6 +30,8 @@ export interface Modul {
   rechte: { use: Recht; host?: Recht; create?: Recht; upload?: Recht };
   station?: Station;
   /** In der Offline-Datei (standalone/main.tsx) */
+  /** Andere Module, deren Code diese Sim absichtlich zeigt */
+  braucht?: string[];
   standalone?: boolean;
   standaloneProps?: Record<string, unknown>;
   speicher?: { maxKB: number; basis?: string };

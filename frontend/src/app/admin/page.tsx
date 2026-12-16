@@ -303,6 +303,13 @@ export default function AdminPage() {
           </Link>
         )}
         {isAdmin && (
+          <Link href="/admin/module" className={CARD}>
+            <div className="text-2xl mb-2">🔌</div>
+            <div className="font-semibold">Module</div>
+            <div className="text-xs text-muted mt-1">Simulationen, Aktivitäten und Werkzeuge schulweit ein- oder ausschalten</div>
+          </Link>
+        )}
+        {isAdmin && (
           <Link href="/admin/quellen" className={CARD}>
             <div className="text-2xl mb-2">📚</div>
             <div className="font-semibold">Quellen und Lizenzen</div>

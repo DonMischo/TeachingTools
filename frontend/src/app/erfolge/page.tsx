@@ -10,6 +10,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { useErfolge } from "@/hooks/useErfolge";
+import { useSimAus } from "@/hooks/useSimAus";
+import { modulZuPfad } from "@/module/register";
 import { NUR_DIESES_GERAET } from "@/lib/erfolge/konto";
 import type { SchauErfolg, WerkzeugSchau } from "@/lib/erfolge/register";
 
@@ -79,7 +81,14 @@ function Werkzeug({ w, offen, umschalten, hinweis }: {
 }
 
 export default function ErfolgeSeite() {
-  const { werkzeuge, erreicht, gesamt, geladen } = useErfolge();
+  const { werkzeuge: alle, geladen: gelesen } = useErfolge();
+  const { aus, laedt } = useSimAus();
+  // Ausgeschaltete Sims zählen nicht mit. Der Stand bleibt und ist nach dem Einschalten wieder da.
+  // Der Erfolgs-Name muss nicht der Modul-Name sein (»bilder« → »bildformate«), deshalb über den Pfad.
+  const werkzeuge = alle.filter(w => !aus(modulZuPfad(w.link ?? `/simulationen/${w.slug}`)?.slug ?? w.slug));
+  const erreicht = werkzeuge.reduce((a, w) => a + w.erreicht, 0);
+  const gesamt = werkzeuge.reduce((a, w) => a + w.gesamt, 0);
+  const geladen = gelesen && !laedt;
   const [offen, setOffen] = useState<string | null>(null);
   const konto = !!useAuth().auth;
   const bereiche = [...new Set(werkzeuge.map(w => w.bereich))];

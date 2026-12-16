@@ -21,7 +21,8 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..auth import create_guest_token, get_current_teacher, guest_id_to_resume, guest_minutes_left, guest_token_minutes
-from ..models import Teacher
+from ..models import Teacher, ToolSession
+from ..availability import gast_aus
 from ..join_codes import BY_KEY
 from ..freigabe import darf_leiten
 
@@ -136,6 +137,8 @@ def guest_join(body: GuestJoinIn, db: Session = Depends(get_db)):
     entry = BY_KEY[body.tool]
     if entry.closable and getattr(session, "status", None) == entry.closed_status:
         raise HTTPException(403, "Diese Sitzung ist geschlossen")
+    if isinstance(session, ToolSession) and session.tool_slug in gast_aus(db, session.class_id, session.group_id):
+        raise HTTPException(403, "Diese Simulation ist ausgeschaltet.")
 
     # Anonyme Umfrage: der Name, den der Browser schickt, zaehlt nicht.
     name = "Anonym" if getattr(session, "anonymous", False) else body.name.strip()[:100]

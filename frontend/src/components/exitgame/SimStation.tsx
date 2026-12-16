@@ -16,6 +16,8 @@ import type { ExitGameSim } from "@/lib/api";
 import { MathText } from "@/components/MathText";
 import { MODULE } from "@/module/register";
 import { STATIONS_KOMPONENTEN } from "@/module/komponenten";
+import { useParams } from "next/navigation";
+import { useSimAus } from "@/hooks/useSimAus";
 
 export type Vorgabe = Record<string, unknown>;
 
@@ -55,6 +57,13 @@ export const SIM_STATIONEN: Record<string, { name: string; icon: string; Kompone
   }])),
 };
 
+/** Ausgeschaltete Sims bietet keine Station an. Der Code der laufenden Sitzung zählt für Gäste. */
+export function useStationAus() {
+  const zugang = useContext(SimZugang);
+  const params = useParams<{ code?: string }>();
+  return useSimAus(zugang?.code ?? params?.code);
+}
+
 /**
  * Die Simulation im Vollbild über allem, mit einer Kopfzeile: Frage (oder Name)
  * und ein Knopf zurück. Escape schließt ebenfalls. Wer einen eigenen Auslöser
@@ -62,6 +71,7 @@ export const SIM_STATIONEN: Record<string, { name: string; icon: string; Kompone
  */
 export function SimVollbild({ sim, frage, zurueck = "✓ Zur Antwort", onClose }: { sim: ExitGameSim; frage?: string; zurueck?: string; onClose: () => void }) {
   const eintrag = SIM_STATIONEN[sim.tool];
+  const { aus, laedt } = useStationAus();
 
   useEffect(() => {
     const zu = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -69,7 +79,7 @@ export function SimVollbild({ sim, frage, zurueck = "✓ Zur Antwort", onClose }
     return () => window.removeEventListener("keydown", zu);
   }, [onClose]);
 
-  if (!eintrag) return null;
+  if (!eintrag || laedt || aus(sim.tool)) return null;
   const { Komponente } = eintrag;
   return createPortal(
     <div className="fixed inset-0 z-100 bg-page flex flex-col" role="dialog" aria-label={eintrag.name} data-sim-station={sim.tool}>
@@ -95,10 +105,12 @@ export function SimKnopf({ sim, frage, zurueck = "✓ Zur Antwort" }: { sim: Exi
   const [offen, setOffen] = useState(false);
   const schliessen = useCallback(() => setOffen(false), []);
   const eintrag = SIM_STATIONEN[sim.tool];
+  const { aus, laedt } = useStationAus();
 
   if (!eintrag) {
     return <p className="text-xs text-red-400">Das Werkzeug »{sim.tool}« gibt es nicht.</p>;
   }
+  if (laedt || aus(sim.tool)) return null;
   return (
     <>
       <button onClick={() => setOffen(true)}

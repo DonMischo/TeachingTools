@@ -12,7 +12,7 @@ import { useGuestSession } from "@/hooks/useGuestSession";
 import { useAuth } from "@/contexts/AuthContext";
 import { api, LueckentextBoard, LueckentextBoardGap } from "@/lib/api";
 import { krabbeln } from "@/lib/krabbler";
-import { SIM_STATIONEN, SimVollbild } from "@/components/exitgame/SimStation";
+import { SIM_STATIONEN, SimVollbild, useStationAus } from "@/components/exitgame/SimStation";
 import { satzUmLuecke } from "@/lib/lueckentext/satz";
 
 type Phase = "join" | "waiting" | "active" | "finished";
@@ -380,7 +380,8 @@ function WordChip({ index, word, selected, onClick }: { index: number; word: str
  *  the accent colour until the gap is solved, quieter afterwards. */
 function SimSymbol({ tool, solved, onOpen, onPress }: { tool: string; solved: boolean; onOpen: () => void; onPress: () => void }) {
   const eintrag = SIM_STATIONEN[tool];
-  if (!eintrag) return null;
+  const { aus, laedt } = useStationAus();
+  if (!eintrag || laedt || aus(tool)) return null;
   return (
     <button
       type="button"

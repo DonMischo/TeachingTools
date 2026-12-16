@@ -182,7 +182,13 @@ Module; sie stehen von Hand in `api/tool_catalog.py` (`_EIGENE`) und
   **Wirte** (Liste `WIRTE` in `module.bausteine`: Spielansicht, TaskCrawler,
   Szenen, Vorlagen, Erfolge, `lib/api.ts` …) und `standalone/`;
   `npx tsc --noEmit` nennt jede Stelle, auch in den Tests.
-- Nur ausblenden statt löschen: Verfügbarkeit je Schule oder Klasse.
+- **Ausschalten statt löschen:** schulweit unter Admin → Module, je Klasse
+  oder Gruppe unter Verfügbarkeit (Recht »Nutzen«). Dann fehlt die Sim in der Übersicht, unter ihrer
+  Adresse, als TaskCrawler-Station, in den Erfolgen und für Gäste; Stände und
+  Erfolge bleiben gespeichert. Neue Wirte fragen `useSimAus()` (nicht in der
+  Sim selbst: die Offline-Datei hat keinen Server). In der Offline-Datei
+  bleibt die Sim, und Querverweise aus anderen Sims führen auf den Hinweis
+  »ausgeschaltet«.
 
 ## Checkliste
 

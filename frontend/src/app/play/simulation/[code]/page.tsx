@@ -21,6 +21,8 @@ import { PlayerIdentityForm } from "@/components/PlayerIdentityForm";
 import { MODUL } from "@/module/register";
 import { KOMPONENTEN } from "@/module/komponenten";
 import { SONDERFAELLE } from "./sonderfaelle";
+import { SimAusHinweis } from "@/components/SimAusHinweis";
+import { useSimAus } from "@/hooks/useSimAus";
 
 /**
  * Der scrollende Rahmen um das Werkzeug.
@@ -56,6 +58,7 @@ export default function SimulationJoinPage() {
   const code = String(params.code ?? "").toUpperCase();
   const { auth, ready } = useAuth();
   const guest = useGuestSession(code);
+  const { aus, laedt } = useSimAus(code);
 
   const [mounted, setMounted] = useState(false);
   const [session, setSession] = useState<ToolSessionOut | null>(null);
@@ -87,7 +90,7 @@ export default function SimulationJoinPage() {
     }
   }
 
-  if (!mounted || !ready || (!session && !notFound)) {
+  if (!mounted || !ready || laedt || (!session && !notFound)) {
     return <Hinweis icon="⏳" title="Einen Moment" text="Der Code wird geprüft." />;
   }
   if (notFound || !session) {
@@ -102,6 +105,7 @@ export default function SimulationJoinPage() {
     return <Hinweis icon="🧩" title="Unbekanntes Werkzeug"
       text={`Für »${session.tool_slug}« habe ich keine Ansicht.`} />;
   }
+  if (aus(modul.slug)) return <SimAusHinweis titel={modul.titel} />;
   const icon = sonder?.icon ?? modul.icon;
   const body = sonder ? sonder.node({ code, auth, guest, session, lernend }) : <Standard />;
 

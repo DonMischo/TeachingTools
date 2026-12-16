@@ -21,7 +21,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from ..auth import Guest, get_current_teacher, get_player
-from ..availability import is_allowed
+from ..availability import gast_aus, is_allowed
 from ..database import get_db
 from ..models import SitzungStand, Student, Teacher, ToolSession
 from ..sitzung import anzeigename, teilnehmer
@@ -133,6 +133,8 @@ def stand_melden(
         admin = isinstance(spieler, Teacher) and spieler.role == "admin"
         if not admin and not is_allowed(db, spieler, session.tool_slug, "use"):
             raise HTTPException(403, f"Dieses Werkzeug ist für dich nicht freigeschaltet ({session.tool_slug}/use).")
+    elif session.tool_slug in gast_aus(db, session.class_id, session.group_id):
+        raise HTTPException(403, "Diese Simulation ist ausgeschaltet.")
     if len(json.dumps(body.daten, ensure_ascii=False).encode()) > MAX_DATEN_BYTES:
         raise HTTPException(400, "Stand zu groß.")
     if body.aktuell is not None and len(body.aktuell) > MAX_AKTUELL:

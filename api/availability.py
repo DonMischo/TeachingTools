@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 
 from .database import get_db
 from .auth import get_current_user
-from .models import Teacher, Student, ToolAvailability
+from .models import Teacher, Student, StudentGroup, ToolAvailability
 from . import tool_catalog
 
 
@@ -127,3 +127,21 @@ def require_capability(slug: str, capability: str):
             )
         return user
     return _guard
+
+
+def gast_aus(db: Session, class_id: int | None = None, group_id: int | None = None) -> list[str]:
+    """Werkzeuge, die fuer Gaeste ausgeschaltet sind.
+
+    Gaeste haben kein Konto, fuer sie gelten die Regeln der Lernenden im
+    Geltungsbereich der Sitzung (ohne Sitzung die globalen). Anders als bei
+    Konten zaehlt nur, was jemand im Gitter ausdruecklich ausgeschaltet hat —
+    nie die Katalog-Vorgabe.
+    """
+    gruppen: list[int] = []
+    if group_id is not None:
+        gruppe = db.get(StudentGroup, group_id)
+        class_id, gruppen = gruppe.class_id if gruppe else None, [group_id]
+    overrides = _load_overrides(db, "student", class_id, gruppen)
+    betroffen = {slug for slug, capability, _, _ in overrides if capability == "use"}
+    return sorted(s for s in betroffen
+                  if not _resolve(overrides, s, "use", "student", class_id, gruppen))

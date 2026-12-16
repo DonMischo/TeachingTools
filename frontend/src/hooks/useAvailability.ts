@@ -15,7 +15,7 @@ import { useAuth } from "@/contexts/AuthContext";
  */
 export function useAvailability() {
   const { auth } = useAuth();
-  const { data, isLoading } = useQuery<AvailabilityMap>({
+  const { data, isLoading, isError } = useQuery<AvailabilityMap>({
     queryKey: ["availability-me"],
     queryFn: api.availability.me,
     enabled: !!auth,
@@ -29,5 +29,5 @@ export function useAvailability() {
     return data[slug]?.[capability] ?? false;
   }
 
-  return { can, ready, map: data };
+  return { can, ready, map: data, fehler: isError };
 }

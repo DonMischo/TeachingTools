@@ -21,8 +21,20 @@ from ..database import get_db
 from ..auth import get_current_user, get_current_teacher
 from ..models import Teacher, Student, ToolAvailability, StudentGroup
 from .. import tool_catalog, availability
+from ..join_codes import find_sessions
 
 router = APIRouter(prefix="/api/availability", tags=["availability"])
+
+
+@router.get("/gast", response_model=list[str])
+def gast(code: str | None = None, db: Session = Depends(get_db)):
+    """Oeffentlich: was ist fuer Gaeste ausgeschaltet? Mit ``code`` gelten die
+    Regeln der Klasse bzw. Gruppe dieser Sitzung."""
+    for _tool, session in find_sessions(db, code.upper()) if code else []:
+        class_id, group_id = getattr(session, "class_id", None), getattr(session, "group_id", None)
+        if class_id is not None or group_id is not None:
+            return availability.gast_aus(db, class_id, group_id)
+    return availability.gast_aus(db)
 
 
 # ── schemas ─────────────────────────────────────────────────────────────────
