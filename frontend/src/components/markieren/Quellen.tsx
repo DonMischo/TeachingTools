@@ -14,7 +14,7 @@ import {
 } from "@/lib/markieren/quellen";
 import type { MarkierStand } from "@/lib/markieren/speicher";
 import { sek } from "./Challenge";
-import { mitTasten } from "@/components/maus/Taste";
+import { mitTasten } from "@/components/bausteine/Taste";
 
 
 const SERIF = { fontFamily: "Georgia, 'Times New Roman', serif" };

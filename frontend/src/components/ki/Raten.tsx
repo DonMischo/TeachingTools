@@ -20,7 +20,7 @@ import { useSimMelden } from "@/hooks/useSimStand";
 import { trainiere, woerterAus } from "@/lib/ki/trainieren";
 import { KORPORA } from "@/lib/ki/korpora";
 import { fortsetzungen, type Wort } from "@/lib/ki/wortnetz";
-import { rng } from "@/lib/ki/rng";
+import { rng } from "@/lib/bausteine/rng";
 import { Wissen } from "@/components/ki/Wissen";
 
 /** Wie viele Vorschläge zur Auswahl stehen — mehr wäre auf dem Telefon zu viel. */

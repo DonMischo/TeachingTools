@@ -5,11 +5,11 @@
  * es knallt oder passt. Reine Rechnung; das Spiel steht in
  * components/koerper/Fuellen.tsx.
  */
-import { z } from "@/lib/prozent";
-import { eins, ganz, type Zufall } from "@/lib/geometrie/aufgabe";
+import { z } from "@/lib/bausteine/zahlen";
+import { eins, ganz, type Zufall } from "@/lib/bausteine/geometrie/aufgabe";
 import { ist, liegendesPrisma, type V3 } from "@/lib/koerper";
 import { skizzeKoerper, skizzePoly } from "@/lib/koerper-skizze";
-import type { Skizze } from "@/lib/geometrie/skizze";
+import type { Skizze } from "@/lib/bausteine/geometrie/skizze";
 
 export type BehaelterArt = "pool" | "rundpool" | "sprungbecken" | "ballon" | "matratze";
 export const BEHAELTER_REIHE: BehaelterArt[] = ["pool", "rundpool", "sprungbecken", "ballon", "matratze"];

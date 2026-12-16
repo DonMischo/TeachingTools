@@ -25,7 +25,7 @@ from typing import Union
 from sqlalchemy.orm import Session
 
 from .admin_access import has_admin_feature
-from .models import SchoolSettings, Student, Teacher
+from .models import Student, Teacher
 
 # Wie weit vor und nach dem Tag ein Geburtstag der Klassenleitung angezeigt wird.
 BIRTHDAY_WINDOW_DAYS = 5
@@ -52,15 +52,19 @@ def abbreviate_parts(vorname: str, nachname: str) -> str:
     nachname = (nachname or "").strip()
     if not nachname:
         return vorname
-    if not vorname:
-        return f"{nachname[:1]}."
-    return f"{vorname} {nachname[:1]}."
+    kurz = kurz_nachname(nachname)
+    return f"{vorname} {kurz}" if vorname else kurz
 
 
 def kurz_nachname(nachname: str | None) -> str:
-    """»Bauer« -> »B.«; ohne Nachnamen (anonyme Klassenkonten) leer statt ».«."""
+    """»Bauer« -> »B.«; ohne Nachnamen (anonyme Klassenkonten) leer statt ».«.
+
+    Schon abgekuerzt Gespeichertes (»Me.«, siehe student_names) bleibt, sonst
+    waeren zwei gleichnamige Kinder einer Klasse nicht mehr zu unterscheiden."""
     n = (nachname or "").strip()
-    return f"{n[:1]}." if n else ""
+    if not n or (n.endswith(".") and len(n) <= 4):
+        return n
+    return f"{n[:1]}."
 
 
 def abbreviate_stored(name: str) -> str:
@@ -75,7 +79,7 @@ def abbreviate_stored(name: str) -> str:
     if len(teile) < 2:
         return (name or "").strip()
     letzter = teile[-1]
-    if len(letzter.rstrip(".")) <= 1:      # schon abgekuerzt
+    if letzter.endswith(".") or len(letzter) <= 1:      # schon abgekuerzt
         return " ".join(teile)
     return " ".join(teile[:-1] + [f"{letzter[:1]}."])
 
@@ -108,10 +112,6 @@ class NameScope:
     """
 
     def __init__(self, db: Session, viewer: Union[Teacher, Student, None]):
-        # Schulweiter Schalter, nicht personenbezogen: ist er aus, geht das
-        # Geschlecht an niemanden raus — auch nicht an die Klassenleitung.
-        einstellungen = db.get(SchoolSettings, 1)
-        self.geschlecht_sichtbar = bool(einstellungen and einstellungen.show_geschlecht)
         self.admin = isinstance(viewer, Teacher) and viewer.role == "admin"
         self.verwaltung = self.admin or (
             isinstance(viewer, Teacher) and has_admin_feature(db, viewer, "students")
@@ -135,18 +135,10 @@ class NameScope:
 
     def klassenleitung(self, s: Student | None) -> bool:
         """Enger als :meth:`full`: nur die Klassenleitung dieser Klasse und der
-        Admin. Das Recht »Schülerdaten« allein reicht hier *nicht* — wer
-        Geburtsdaten fuer Kartendruck oder Import braucht, holt sie ueber die
-        eigenen Endpunkte dafuer (``/api/students/card-data``)."""
+        Admin. Das Recht »Schülerdaten« allein reicht hier *nicht*."""
         if s is None:
             return False
         return self.admin or (self.klasse_id is not None and s.class_id == self.klasse_id)
-
-    def geschlecht(self, s: Student | None) -> str | None:
-        """Das Geschlecht — nur wenn die Schule den Schalter angemacht hat."""
-        if s is None or not self.geschlecht_sichtbar:
-            return None
-        return s.geschlecht
 
     def birthday(self, s: Student | None) -> date | None:
         """Das Geburtsdatum, wenn es dieser Aufrufer gerade sehen darf."""
@@ -170,7 +162,7 @@ def seat_labels(students) -> dict[int, str]:
     for s in students:
         ruf = rufname(s)
         doppelt = haeufig.get(ruf.lower(), 0) > 1
-        labels[s.id] = f"{ruf} {s.nachname[:1]}." if doppelt and s.nachname else ruf
+        labels[s.id] = f"{ruf} {kurz_nachname(s.nachname)}" if doppelt and s.nachname else ruf
     return labels
 
 
@@ -188,14 +180,12 @@ def student_out(s: Student, scope: "NameScope"):
     out.vorname = s.vorname if voll else rufname(s)
     out.nachname = (s.nachname or "") if voll else kurz_nachname(s.nachname)
     out.display_name = short_name(s)
-    out.geschlecht = scope.geschlecht(s)
     out.geburtsdatum = scope.birthday(s)
     # Nachteilsausgleich ist ein Gesundheitsdatum: nur die Klassenleitung, wie
     # im Klassen-Roster auch. Eine Vertretung braucht die Namensliste, nicht die.
     out.nta = list(s.nta or []) if scope.klassenleitung(s) else []
-    # Der Benutzername traegt den vollen Nachnamen (»a.mueller42«, siehe
-    # students._make_username) und haette die Abkuerzung eine Zeile weiter oben
-    # gleich wieder aufgehoben. `has_credentials` sagt weiterhin, *ob* es einen
+    # Aeltere Benutzernamen tragen den vollen Nachnamen (»a.mueller42«) und
+    # haetten die Abkuerzung eine Zeile weiter oben gleich wieder aufgehoben. `has_credentials` sagt weiterhin, *ob* es einen
     # Zugang gibt — dafuer muss man ihn nicht lesen koennen.
     out.username = s.username if voll else None
     # Stabiler Jahrgangsschluessel fuer den Abgleich ueber Schuljahre hinweg;

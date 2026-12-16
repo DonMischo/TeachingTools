@@ -1,0 +1,81 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "spielalgo",
+  "titel": "Spielalgorithmen",
+  "icon": "🎲",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/spielalgo",
+  "beschreibung": "Wie Spiele ihre Welten selbst bauen: vier Labyrinth-Erzeuger im Vergleich, BSP-Räume, Zellautomat-Höhlen, Poisson-Disc und Voronoi, Gelände aus Rauschen, A*/Dijkstra/Greedy samt Flowfield und ein Ablauf-Graph mit Schlüssel und Schloss, aus dem eine Karte wird — alles Schritt für Schritt. Dazu Parallax-Scrolling und Sprünge mit Coyote-Zeit zum Selberspielen und Nachbauen in Scratch.",
+  "farbe": "#7c3aed",
+  "reihenfolge": 180,
+  "faecher": [
+    "Informatik",
+    "Mathematik"
+  ],
+  "komponente": "@/components/spielalgo/Spielalgorithmen",
+  "ansicht": "@/lib/spielalgo/sitzung#spielalgoAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Wie Computerspiele ihre Welten selbst erzeugen (prozedurale Generierung) und warum sie sich gut anfühlen. Jeder Reiter erklärt ein Verfahren kurz und lässt es laufen: ▶ abspielen, ⏭ ein Schritt, ⏩ bis zum Ende, Tempo und Seed. Gleicher Seed = gleiche Welt. Parallax und Springen sind zum Selberspielen, mit Minimalbeispiel für Scratch. Rechnet ganz im Browser.",
+    "sections": [
+      {
+        "label": "🌀 Labyrinthe",
+        "text": "Backtracker, Prim, Kruskal und Wilson bauen gleichzeitig auf demselben Raster. Danach vergleicht eine Tabelle Sackgassen, Kreuzungen, Geraden, mittlere Ganglänge und Lösungsweg. Einzeln in Zeitlupe mit Lösern gibt es das im Regel-Labor."
+      },
+      {
+        "label": "🏢 BSP-Räume",
+        "text": "Die Fläche wird immer wieder geteilt, in jedes Endstück kommt ein Raum, dann verbinden Gänge die Geschwister. Daneben der Baum. Regler: kleinstes Stück, Tiefe, Raumgröße."
+      },
+      {
+        "label": "🕳️ Höhlen",
+        "text": "Zellautomat: Zufallsfels, dann Runde für Runde Nachbarn zählen. Geburt und Überleben sind als Zahlen 0–8 anklickbar, dazu Vorlagen (Höhle, labyrinthisch, Inseln, Game of Life). Zum Schluss Flutfüllung: getrennte Höhlen bunt, nur die größte bleibt."
+      },
+      {
+        "label": "🌳 Verteilen",
+        "text": "Reiner Zufall neben Poisson-Disc (Bridson) mit gleich vielen Punkten und dem kleinsten Abstand im Vergleich. Sichtbar: aktive Punkte, Suchring, passende und zu nahe Kandidaten. Dazu Voronoi-Regionen und Lloyd-Schritte."
+      },
+      {
+        "label": "🏔️ Gelände",
+        "text": "Gradientenrauschen mit Oktaven (abspielen legt sie nacheinander dazu), Persistenz, Lakunarität, Domain Warping, Inselmaske und Meeresspiegel. Die einzelnen Oktaven sind darunter als kleine Bilder zu sehen."
+      },
+      {
+        "label": "🧭 Wegsuche",
+        "text": "Dijkstra, A* und Greedy auf Gelände mit Wänden und Sumpf (kostet 5). Wände, Sumpf, Start und Ziel lassen sich mit der Maus malen. Eine Tabelle vergleicht untersuchte Felder, Kosten und Weglänge. Im Modus Flowfield zeigen Pfeile jedem Feld den Weg, 60 Figuren laufen mit."
+      },
+      {
+        "label": "🔁 Ablauf-Graph",
+        "text": "Zyklische Generierung nach Joris Dormans: Start und Ziel auf einer Schleife, Muster Schlüssel und Schloss, zwei Wege, versteckte Abkürzung oder gefährlicher Weg; dazu längere Wege, Nebenschleifen mit Aussicht und Tempo (Ruhe, Rätsel, Kampf). Eine Prüfung sagt, ob das Ziel erreichbar ist und ob man den Schlüssel braucht. Daneben wird der Graph zur Karte, die Gänge sucht A*, wahlweise in Höhlenform."
+      },
+      {
+        "label": "🏞️ Parallax",
+        "text": "Vier selbst gemalte Pixelszenen (Fachwerkdorf, Wald am Morgen, Stadt bei Nacht, Weltall) aus fünf bis sieben flachen Ebenen. Jede Ebene rückt um Kamera × Faktor, wie in echt ist Faktor = 1 ÷ Abstand: Himmel steht, Berge kriechen, der Vordergrund rast. Laufen mit ← → oder Ziehen im Bild, ⏸ hält den Lauf an. »🧊 Ebenen aufklappen« kippt die Szene zur Seite, sodass man die Ebenen hintereinander sieht. Die Faktor-Regel stellt auf »alle gleich schnell« (flach), »Hintergrund steht still« (alte Spiele) oder »verkehrt herum« um; Dunst legt Luftperspektive über ferne Ebenen. Die Tabelle zeigt Abstand, Faktor und Tempo jeder Ebene, ein Haken blendet sie aus."
+      },
+      {
+        "label": "🦘 Springen",
+        "text": "Eine kleine Strecke mit Lücken, Stachel-Decke, Säulen und Stufen, im Ziel wird die Fahne eingeholt. Beide Physiken schaffen sie: Unter der Stachel-Decke reicht modern ein kurzer Hüpfer, wie früher (feste Sprunghöhe) nur ein voller Sprung genau unter die Lücke in der Decke. Vorlage »wie früher« (reine Physik, steigen so lang wie fallen) oder »modern« mit den Hilfen heutiger Spiele, einzeln schaltbar: 🐺 Coyote-Zeit (kurz nach der Kante gilt der Sprung noch), 📥 Sprungpuffer (zu früh gedrückt wird gemerkt), ⬇️ Fallen schwerer (kurzer Scheitel, harte Landung) und 🎚️ Sprunghöhe steuern (früh loslassen = niedriger). ✨ Saft (Stauchen, Staub, Wackeln) ändert nur das Gefühl. Ein Geist läuft dieselben Tasten ohne Hilfen mit und zeigt, wo man sonst gescheitert wäre. Die Zeitleiste darunter zeigt die letzten 3 Sekunden: Taste, am Boden, Coyote-Zeit offen, Puffer läuft. Steuern mit ← → und Leertaste oder ↑, auf dem Tablet mit den Knöpfen."
+      },
+      {
+        "label": "🐱 In Scratch nachbauen",
+        "text": "Parallax und Springen haben ein Minimalbeispiel für Scratch: die Skripte als Scratch-Blöcke zum Abschreiben und ein fertiges Projekt (.sb3) zum Herunterladen und Öffnen in Scratch. Parallax: eine Variable scrollX, jede Ebene ist eine Figur mit Klon, x = (0 − scrollX) × Faktor mod 480. Springen »einfach« in wenigen Blöcken, »modern« mit zwei Zählern für Coyote-Zeit und Puffer und schwererem Fallen. Wichtig in beiden: Der eigene Block »aus dem Boden heraus« braucht das Häkchen »Ohne Bildschirmaktualisierung laufen lassen«, sonst kostet jeder Pixel ein ganzes Bild und der Held läuft auf dem Boden langsamer als in der Luft."
+      },
+      {
+        "label": "🔬 Genauer hinschauen",
+        "text": "Unter den Einstellungen jedes Reiters klappt ein Feld auf: gekürzter Code des Verfahrens (bei den Labyrinthen und der Wegsuche mehrere zum Umschalten), Hintergrund und Geschichte, dazu Stellschrauben für Parameter und Regeln. Labyrinthe: ein eigener Growing-Tree-Erzeuger als fünfte Spalte (neueste Zelle, geradeaus, waagrecht, Start). BSP: Schnittregel, Schnitt-Streuung, Gangform L/Z, Rundgänge. Höhlen: Nachbarschaft 4/8/24 (Regel wird anteilig umgerechnet), Rand als Fels. Verteilen: Versuche k, Suchring, Dichte aus Rauschen, Abstandsart für Voronoi. Gelände: Wert- oder Gradientenrauschen, Form glatt/Grat/Wolken, Inselform. Wegsuche: Gewicht für h, Schätzung, schräg gehen, Sumpfkosten. Ablauf-Graph: Aussicht-Anteil, Tempo-Regel, Raumgröße, Annag-Runden. Parallax: auf ganze Pixel runden, Schilder, Faktor jeder Ebene einzeln, Szene neu malen. Springen: Höhe, Zeit bis zum Scheitel, Fall-Faktor, Abbruch, Scheitel-Schweben, Höchsttempo beim Fallen, Coyote-Zeit, Puffer und Lauftempo, dazu die Sprungkurve als Bild."
+      },
+      {
+        "label": "➕ Mehr davon",
+        "text": "Verweise auf die verwandten Simulationen Regel-Labor, Wellenfunktionskollaps, Fraktales Wachstum, Algorithmen-Werkstatt, Erosion und Stadtentwicklung."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet)."
+      }
+    ]
+  }
+}

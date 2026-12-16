@@ -13,8 +13,8 @@ vi.mock("@/hooks/useAvailability", () => ({
 }));
 import Tippen from "@/components/tippen/Tippen";
 import Lektionen from "@/components/tippen/Lektionen";
-import { Tastatur } from "@/components/tippen/Tastatur";
-import { zeichenZuTaste, REIHENBREITE } from "@/lib/tippen/layout";
+import { Tastatur } from "@/components/bausteine/Tastatur";
+import { zeichenZuTaste, REIHENBREITE } from "@/lib/bausteine/tastaturLayout";
 import { LEKTIONEN } from "@/lib/tippen/lektionen";
 
 function taste(code: string) {

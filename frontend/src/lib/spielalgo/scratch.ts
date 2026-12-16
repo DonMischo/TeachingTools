@@ -5,7 +5,7 @@
  * Kostümen als PNG). So kann das Gezeigte nicht vom Download abweichen.
  */
 import { strToU8, zipSync } from "fflate";
-import { md5 } from "@/lib/pixel/md5";
+import { md5 } from "@/lib/bausteine/md5";
 import { pngAus } from "./png";
 import type { Bild } from "./pixelbild";
 

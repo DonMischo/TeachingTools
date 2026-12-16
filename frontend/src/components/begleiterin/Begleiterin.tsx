@@ -23,7 +23,7 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBegleiterin } from "@/contexts/BegleiterinContext";
-import { FEATURE_HELP } from "@/lib/featureHelp";
+import { hilfeZu } from "@/lib/featureHelp";
 import {
   LESEN_AB, SCHLAFEN_AB, UMSCHAUEN_AB, SCHWINDEL_KLICKS, SCHWINDEL_MS, blickZu, redeDauer,
   type AnimationName, type Aussehen, type BegleitAktion, type Blick,
@@ -70,7 +70,7 @@ export function Begleiterin() {
     if (redeMs > 0) setRedet(true);
   }
 
-  const hilfe = feature ? FEATURE_HELP[feature] : undefined;
+  const hilfe = feature ? hilfeZu(feature) : undefined;
   const { data: seite } = useQuery({
     queryKey: ["wiki-feature", feature],
     queryFn: () => api.wiki.zumFeature(feature!),

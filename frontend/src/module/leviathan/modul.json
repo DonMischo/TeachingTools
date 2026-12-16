@@ -1,0 +1,92 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "leviathan",
+  "titel": "Leviathan – Kunst des Regierens",
+  "icon": "🐋",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/leviathan",
+  "beschreibung": "Regiere ein erfundenes Land durch Krisen, Wahlen und Rückkopplungen: Bildung, Vertrauen, Desinformation, Klima und Bevölkerung hängen zusammen. Neun Ländertypen, rund 70 Schocks, die Leviathan-Anzeige — und jede Regel mit Quelle.",
+  "farbe": "#0f766e",
+  "reihenfolge": 100,
+  "faecher": [
+    "Sozialkunde",
+    "Wirtschaft und Recht",
+    "Geografie"
+  ],
+  "komponente": "@/components/leviathan/Leviathan",
+  "ansicht": "@/lib/leviathan/sitzung#leviathanAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {},
+    "hinweis": "Spielstand nur in diesem Browser, Standard-Einstellungen.",
+    "objekt": "zeitung",
+    "name": "Leviathan",
+    "vorlagenName": "Leviathan"
+  },
+  "standalone": true,
+  "standaloneProps": {
+    "speicherSchluessel": "standalone"
+  },
+  "hilfe": {
+    "intro": "Vernetzte Regierungssimulation: Ein erfundenes Land wird 16 bis 30 Jahre lang in Runden zu je zwei Jahren regiert. Jede Runde gehen Aktionspunkte in sechs Bereiche; acht weitere Größen, die Bevölkerung mit ihrer Altersstruktur und die Leviathan-Anzeige reagieren darauf. Inspiriert von Frederic Vesters Vernetztem Denken (Ökolopoly, 1980) — mit eigenen Regeln, auf den Stand der Forschung 2024–2026 gebracht.",
+    "sections": [
+      {
+        "label": "🌍 Ländertypen",
+        "text": "Neun Typen mit eigenen Startwerten und typischen Schocks: nordisches Vertrauensmodell, alternde Industrienation, polarisierte Großdemokratie, Wahlautokratie, aufstrebendes Schwellenland, Rohstoffstaat, autoritärer Entwicklungsstaat, junge fragile Gesellschaft, klimabedrohter Küstenstaat. Das Land ist immer erfunden; reale Länder stehen nur als belegte Beispiele dabei."
+      },
+      {
+        "label": "🎛️ Hebel",
+        "text": "Wirtschaft, Energiewende, Bildung & Medienkompetenz, Soziales & Gesundheit, Rechtsstaat & Transparenz, Familie & Integration. Jeder weitere Punkt bringt weniger, Bereiche verfallen ohne Pflege, Korruption und ein schwacher Staat fressen mit. Die Energiewende wird mit jeder Investition billiger (Lernkurve). Kredite geben mehr Punkte, kosten aber Zinsen."
+      },
+      {
+        "label": "🐋 Leviathan",
+        "text": "Nach Acemoglu & Robinson (The Narrow Corridor): Ist der Staat schwächer als die Gesellschaft, zerfällt er (abwesend); ist er stärker, wird er despotisch. Dazwischen liegt ein Korridor, der enger wird, je stärker beide Seiten sind. Im Korridor wachsen Wirtschaft und Vertrauen schneller."
+      },
+      {
+        "label": "⚡ Schocks und Wahlen",
+        "text": "Rund 70 Ereignisse in acht Gruppen (Politik, Informationsraum, Wirtschaft, Klima, Gesundheit, Demografie, Sicherheit, gute Nachrichten). Die meisten werden wahrscheinlicher, wenn das Land sie »vorbereitet« hat, und eine Größe federt sie ab. Alle vier Jahre wird gewählt: Wenig Vertrauen, Ungleichheit, Desinformation, eine Finanzkrise oder ein Deepfake machen einen autoritären Präsidenten wahrscheinlicher."
+      },
+      {
+        "label": "🕸️ Wirkungsnetz",
+        "text": "Alle Bereiche als Kreis, jede Regel als Pfeil – wie auf einem Spielbrett. »Jetzt« zeigt, wie stark und in welche Richtung jeder Pfeil gerade drückt (grün = gut, rot = schlecht, gestrichelt = wirkt erst nach Jahren), »Regeln« zeigt, was passiert, wenn die Quelle steigt. Wer Punkte verteilt, sieht die Bereiche mit ihren Folgen und den Folgen der Folgen aufleuchten; ein Tipp auf einen Bereich listet alle Pfeile mit Quelle. In der Nachbesprechung leuchtet die gewählte Rückkopplungsschleife im Netz auf."
+      },
+      {
+        "label": "🎯 Sofortwirkung",
+        "text": "Punkte wirken doppelt: Sie heben den Bereich selbst und setzen über Programme direkt an Folgegrößen an – Medienbildung und Prebunking senken die Desinformation, eine Antikorruptionsbehörde senkt die Korruption und stärkt Demokratie und Vertrauen, Grundsicherung hebt die Gleichheit, Kitas und Vereine den Zusammenhalt, neue Kraftwerke senken die Klimalast. Unter jedem Bereich steht vor dem Beenden, was netto (nach Verfall) und sofort herauskommt. Korruption lässt außerdem einen Teil des Haushalts versickern."
+      },
+      {
+        "label": "🎬 Zeitlupe",
+        "text": "Spielt die letzte Runde Takt für Takt ab: jede Investition mit ihren Programmen, jeder wirkende Bereich, die Eigendynamik, jedes Ereignis, die Wahl. Die Werte im Wirkungsnetz laufen sichtbar von alt nach neu, die gerade wirkenden Pfeile fließen. Tempo langsam, mittel oder schnell; mit »Jede Runde danach in Zeitlupe zeigen« startet sie nach jeder Runde von selbst. Im Wirkungsnetz lassen sich Punkte auch direkt über + und − an den Bereichen verteilen."
+      },
+      {
+        "label": "🧮 Rechenweg",
+        "text": "Nach jeder Runde lässt sich nachrechnen, wie jede Zahl zustande kam – in neun Schritten: Haushalt, deine Investitionen, Wirkungsgefüge, Eigendynamik, Trägheit und Grenzen, Bevölkerung, Ereignisse, Wahl, Lebensqualität. Zu jedem Schritt: welche Bereiche sich um wie viel verändert haben, jeder einzelne Beitrag mit Grund und Quelle, und im Wirkungsnetz leuchten die Pfeile, die gewirkt haben. »Eine Größe verfolgen« zeigt einen Bereich als Wasserfall: Startwert, jeder Sprung, Endwert. Startwert plus alle Beiträge ergibt immer genau den Endwert."
+      },
+      {
+        "label": "❓ Warum?",
+        "text": "Neben jeder Größe erklärt ein »?«, welche Bereiche auf sie wirken, mit welcher Verzögerung und nach welcher Studie. Umstrittene Befunde (etwa soziale Medien und psychische Gesundheit) sind gekennzeichnet."
+      },
+      {
+        "label": "🧑‍🏫 Krisenstufe",
+        "text": "Die Lehrkraft legt unter »Einstellungen für die Klasse« fest: Krisenstufe (ruhig, normal, stürmisch oder das Szenario »Zusammenbruch« mit fester Krisenkaskade), Rundenzahl, ob die Stufe sichtbar ist, welche heiklen Ereignisse (Krieg, Flucht, Putsch, Gewalt) ausbleiben, und ein Drehbuch mit festen Ereignissen je Runde. Scheitern darf gewollt sein: Nach einem Zusammenbruch geht es auf Wunsch im Wiederaufbau weiter."
+      },
+      {
+        "label": "📚 Quellen",
+        "text": "Der Knopf »Quellen« oben listet alle Belege nach Thema – mit vollständiger Literaturangabe, DOI-Link zum Aufsatz, dem Befund und wo die Quelle im Spiel wirkt (Regeln, Programme, Ereignisse, Schleifen). Dazu der Hintergrund: Vesters Ökolopoly als Vorbild der Spielidee, Hobbes als Namensgeber und eine zurückgezogene Klimastudie, die bewusst nicht verwendet wird."
+      },
+      {
+        "label": "🏁 Nachbesprechung",
+        "text": "Am Ende: Punkte, Verlauf von Lebensqualität und Leviathan, der Wendepunkt mit seinen Ereignissen und die Rückkopplungsschleifen, die das Land bewegt haben — jeweils mit Quelle. Der Verlauf lässt sich als JSON speichern."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt Code und QR; mit »Gäste erlauben« geht es auch ohne Konto. Jede Schülerin und jeder Schüler regiert ein eigenes Land; der Spielstand bleibt im Browser."
+      }
+    ]
+  }
+}

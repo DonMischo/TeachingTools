@@ -18,7 +18,7 @@
  * Genau daran ist die KI-Forschung in den 1960ern hängengeblieben — und genau
  * deshalb haben heutige Netze mehrere Schichten übereinander.
  */
-import { rng } from "./rng";
+import { rng } from "@/lib/bausteine/rng";
 
 export type Punkt2 = { x: number; y: number; klasse: 0 | 1 };
 export type Gewichte = { w1: number; w2: number; b: number };

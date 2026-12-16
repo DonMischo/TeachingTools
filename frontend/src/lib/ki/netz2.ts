@@ -22,7 +22,7 @@
  * (Sigmoid): Nur weil die Antwort sanft übergeht, lässt sich überhaupt sagen,
  * *wie sehr* ein Gewicht am Fehler schuld war.
  */
-import { rng } from "./rng";
+import { rng } from "@/lib/bausteine/rng";
 import type { Punkt2 } from "./perzeptron";
 
 /** Zwei verdeckte Neuronen (w, b) und das Ausgabeneuron (v, bo). */

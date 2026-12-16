@@ -20,7 +20,7 @@ import { useSimMelden } from "@/hooks/useSimStand";
 import {
   Balance, bestLayout, flowLayout, GAP, Konfetti, Piece, tiltFor, useExitingItems, useWobble,
   type PanContent, type Placed,
-} from "./Balance";
+} from "@/components/bausteine/Balance";
 
 const ATOM = 32; // Kästchen je Atom
 const CRATE_PAD = 8;

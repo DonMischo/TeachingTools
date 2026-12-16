@@ -10,7 +10,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { cosG, sinG, tanG } from "@/lib/trigonometrie";
-import { leseZahl, z } from "@/lib/prozent";
+import { leseZahl, z } from "@/lib/bausteine/zahlen";
 import { useMelden } from "@/components/mathe/MatheStand";
 
 const W = 820, H = 470, SC = 46, OX = 130, KY = 420; // 1 km = SC px, A bei OX, Küste bei KY

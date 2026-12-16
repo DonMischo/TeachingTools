@@ -8,7 +8,7 @@
  *   Abstand    — Lot von P auf g, Fußpunkt F und Länge d
  */
 import { useState, type ReactNode } from "react";
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import { abstand, lage, lotfuss, richteGerade, schnittpunkt, schnittwinkel, type Pt } from "@/lib/grundbegriffe";
 import { useZiehen } from "./ziehen";
 

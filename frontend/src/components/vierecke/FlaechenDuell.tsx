@@ -7,8 +7,8 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { duellPaar } from "@/lib/vierecke-aufgaben";
-import { z } from "@/lib/prozent";
-import { SkizzenInhalt } from "@/components/geometrie/Skizze";
+import { z } from "@/lib/bausteine/zahlen";
+import { SkizzenInhalt } from "@/components/bausteine/geometrie/Skizze";
 import { SHAPES } from "@/lib/vierecke";
 import { useMelden } from "@/components/mathe/MatheStand";
 

@@ -1,0 +1,45 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "schriftlich",
+  "titel": "Schriftliche Rechenverfahren",
+  "icon": "✏️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/schriftlich",
+  "beschreibung": "Schriftlich addieren, subtrahieren (Borgen mit »−1« oder Ergänzen mit Übertrag), multiplizieren und dividieren — jeder Schritt sichtbar auf Karopapier in den Farben der Stellenwerttafel. Unter jeder Spalte dreht eine Walze wie im Zählwerk: Läuft sie über die 9, fliegt der Übertrag in die nächste Spalte; beim Entbündeln fliegt der Zehner herüber. Üben auf Karopapier mit Übertragskreisen und das Spiel Fehlerdetektiv.",
+  "farbe": "#0d9488",
+  "reihenfolge": 490,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/schriftlich/Schriftlich",
+  "braucht": ["stellenwert"],
+  "ansicht": "@/lib/schriftlich/sitzung#schriftlichAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Die vier schriftlichen Rechenverfahren der Grundschule und Klasse 5, langsam Schritt für Schritt mit der Walzen-Mechanik der Stellenwerttafeln.",
+    "sections": [
+      {
+        "label": "🎬 Vorführen",
+        "text": "Rechenart wählen, zwei Zahlen eintippen oder würfeln. »Nächster Schritt« rechnet eine Spalte bzw. einen Teilschritt; jede Ziffer steht in ihrem Kästchen. Die Walze der Spalte dreht Ziffer für Ziffer, der Sprung 9 → 0 kommt in Zeitlupe — erst danach steht die Ziffer da, und der Übertrag fliegt als +1-Kreis in die nächste Spalte. Daneben die Rechenkette mit Bögen (wie beim Größen-Umrechnen) und die Zerlegung »13 = 1 Zehner → Übertrag + 3 Einer → schreiben«. Subtrahieren standardmäßig durch Abziehen mit Borgen: Reicht oben nicht (2 − 8), wird links ein Zehner geborgt, aus 2 wird 12, und in der Merkzeile unter dieser Stelle steht ein »−1«-Kreis (8 → 7), wie der Übertrag beim Addieren; die Walze dreht dabei rückwärts, über 0 hinaus auf 9. Wahlweise Ergänzen mit Übertrag (+1 unten bei der nächsten Stelle). Multiplizieren: je Stelle erst das Produkt, dann langsam den Übertrag dazu, dann zerlegen; zum Schluss die Teilprodukte addieren. Dividieren: wie oft passt es (: als Bogen), malnehmen, abziehen, herunterholen, am Ende die Probe mit Bögen. ⏯ spielt alles mit Lesepausen ab."
+      },
+      {
+        "label": "✍️ Üben",
+        "text": "Die Aufgabe steht auf Karopapier wie im Vorführen. Jede Ziffer kommt in ihr eigenes Kästchen (der Cursor springt nach links weiter), Überträge merkt man sich in den gestrichelten +#-Kreisen (antippen: +1, +2 …), beim Borgen in −#-Kreisen in derselben Merkzeile. Beim Multiplizieren gibt es Zeilen für die Teilprodukte, beim Dividieren für malnehmen, abziehen und herunterholen. »Prüfen« färbt jedes Kästchen grün oder rot, »Rechenweg Schritt für Schritt« führt die Aufgabe vor. Drei Stufen, vier Rechenarten."
+      },
+      {
+        "label": "🕵️ Fehlerdetektiv",
+        "text": "Spiel: Acht fertig gerechnete Aufgaben mit einem typischen Fehler (Übertrag vergessen, unten minus oben gerechnet). Die falsche Ziffer im Ergebnis antippen — 10 Punkte je Treffer, danach wird der Fehler erklärt. Rekord bleibt im Browser."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)."
+      }
+    ]
+  }
+}

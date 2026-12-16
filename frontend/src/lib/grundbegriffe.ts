@@ -7,7 +7,7 @@
  * Koordinaten: wo nicht anders gesagt, mathematisch (y nach oben, Winkel in
  * Grad gegen den Uhrzeigersinn, 0° = rechts).
  */
-import type { Zufall } from "@/lib/geometrie/aufgabe";
+import type { Zufall } from "@/lib/bausteine/geometrie/aufgabe";
 
 export type Pt = { x: number; y: number };
 

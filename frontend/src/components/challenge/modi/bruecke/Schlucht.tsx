@@ -1,7 +1,7 @@
 "use client";
 /** Seitenansicht: eine Brücke aus Segmenten (bis zu drei Schluchten hintereinander), die Kamera folgt der aktiven Brücke, ein Karren fährt zur Testfahrt vom Ufer bis zum letzten geprüften Segment. */
 import { memo, useEffect, useRef, useState } from "react";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { BODEN_Y, bruch, bruckeX, durchhang, HOEHE, kameraX, karren, SEG, segmentOrt, segmentX, SICHT, UFER, ueberfahrt, weltBreite, type Ausgang, type Material } from "@/lib/challenge/brueckeSpiel";
 
 /** teile = Material je gelegtem Fakt (Reihenfolge des Legens). */

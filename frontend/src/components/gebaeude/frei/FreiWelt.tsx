@@ -50,7 +50,7 @@ import { REZEPT } from "./bauwelt";
 import { THEMA, istStumm, setzeStumm, spieleThema, stoppeMusik } from "./musik";
 import { DREHEN, GEHEN, RENNEN, RUECKWAERTS, SICHTFELD, schwenkeHinter, stelleDraufsicht, stelleSchulter, zieheSchulter, zoomeSchulter } from "./schulter";
 import { Riss } from "@/lib/angriffe/riss";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 
 interface Props {
   plan: FreiPlan;

@@ -1,0 +1,35 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "uebung",
+  "titel": "Übung",
+  "icon": "📚",
+  "bereich": "aktivitaeten",
+  "pfad": "/simulationen/uebung",
+  "beschreibung": "Aufgaben zum Trainieren: Thema auswählen, rechnen, prüfen lassen. Die Schwierigkeit passt sich automatisch dem Können an, der Fortschritt wird gezählt.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 150,
+  "komponente": "@/components/simulationen/Uebung",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "hilfe": {
+    "intro": "Aufgaben zum eigenständigen Trainieren mit automatischem Fortschritt — seit Kurzem bei den Simulationen statt bei den Spielen.",
+    "sections": [
+      {
+        "label": "🎯 Nutzung",
+        "text": "Oben im Auswahlfeld ein Thema wählen — die Themen sind nach Fach gebündelt. Darunter erscheinen die Aufgaben und der Zählerstand: »Aufgabe holen«, Antwort eintippen, »Prüfen«, »Nächste Aufgabe«. Zu manchen Aufgaben gibt es einen Hinweis und einen Zahlenstrahl zum Setzen statt eines Eingabefelds."
+      },
+      {
+        "label": "⭐ Anpassung",
+        "text": "Die Schwierigkeit (die Sterne) steigt nach drei richtigen Antworten in Folge und sinkt nach zwei falschen. Gezählt werden gemachte und richtige Aufgaben je Thema — die Quote steht als Balken daneben. Gewürfelt und geprüft wird auf dem Server: die Lösung steht nie im Browser, bevor geantwortet wurde."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« kommt auch ohne Konto hinein, wer den Code scannt (befristet, Länge stellt der Admin ein). Der Fortschritt eines Gastes hängt an seinem Gast-Token und lebt genauso lange — wer ein Konto hat, behält seinen Zählerstand dauerhaft."
+      }
+    ]
+  }
+}

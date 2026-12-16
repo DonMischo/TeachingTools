@@ -1,0 +1,35 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "farbmodelle",
+  "titel": "Farbmodelle (jetzt Blatt in Digitale Bilder)",
+  "icon": "🎨",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/farbmodelle",
+  "faecher": [
+    "Informatik",
+    "Kunst",
+    "Physik"
+  ],
+  "komponente": "@/components/bilder/DigitaleBilder",
+  "braucht": ["bildformate", "stellenwert"],
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "modelle|hexdez|spiel"
+    },
+    "objekt": "grafiktablett",
+    "name": "Farbmodelle",
+    "komponente": "@/components/bilder/FarbenStation",
+    "vorlagenName": "Farbmodelle (Blatt Farben in Digitale Bilder)"
+  },
+  "hilfe": {
+    "title": "Farbmodelle → Digitale Bilder",
+    "intro": "Die Farbmodelle sind jetzt das Blatt »Farben« der Sim »Digitale Bilder« (RGB, CMYK, HSV, HSL, Hex ↔ Dez, Farbmischer). Alte Links und Codes führen dorthin.",
+    "sections": []
+  }
+}

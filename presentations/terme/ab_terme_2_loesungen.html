@@ -1,0 +1,94 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Rechnen mit Termen – Training: Lösungen</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #1a3060; font-family: system-ui, "Segoe UI", sans-serif; font-size: 11.5px; line-height: 1.35;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 11mm 13mm 8mm; display: flex; flex-direction: column; break-after: page; overflow: hidden; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; border-bottom: 3px solid #e07820; padding-bottom: 5px; margin-bottom: 8px; }
+.kicker { font-size: 9px; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; color: #e07820; }
+h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+.zeichen { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: #fff; font-size: 22px; line-height: 1; }
+.zeichen.punkt { font-size: 40px; font-weight: 900; }
+.kopf { font-size: 10px; color: #5a6880; white-space: nowrap; }
+h2 { font-size: 13.5px; font-weight: 900; margin: 10px 0 4px; }
+h2 .be { font-weight: 400; font-size: 10.5px; color: #5a6880; margin-left: 6px; }
+.m { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 14.5px; white-space: nowrap; }
+.kasten-regel { background: #faf8f4; border: 1px solid #ccc0a0; border-left: 6px solid; border-radius: 10px; padding: 7px 11px 8px; }
+.einl { margin: 0 0 6px; }
+.regeln { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 16px; }
+.regeln.k { grid-template-columns: 1fr; }
+.regel { display: flex; align-items: baseline; gap: 8px; border-bottom: 1px dotted #ddd; padding: 1px 0; }
+.regel .m { min-width: 150px; font-size: 15px; }
+.regel.breit .m { min-width: 260px; }
+.hinweis { font-size: 9.8px; color: #5a6880; }
+.ktitel { font-weight: 900; font-size: 11px; margin: 7px 0 2px; }
+.stufe { margin-top: 7px; }
+.st { font-size: 13px; font-weight: 900; margin-bottom: 2px; }
+.stt { font-size: 9.5px; font-weight: 400; color: #5a6880; }
+.raster { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+.aufg { display: flex; align-items: flex-end; gap: 5px; height: 21mm; border-bottom: 1px solid #e3e3e3; padding-bottom: 3px; }
+.nr { font-weight: 800; color: #e07820; }
+.linie { flex: 1; min-width: 40px; }
+footer { margin-top: auto; font-size: 8px; color: #5a6880; border-top: 1px solid #ccc0a0; padding-top: 3px; }
+.raster3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px 8px; }
+.loesung .weg { background: #faf8f4; border: 1px solid #ece6da; border-radius: 8px; padding: 4px 7px; font-family: "Cambria Math", Cambria, serif; font-size: 12px; line-height: 1.5; }
+.loesung .weg .m { font-size: 12.5px; }
+.loesung .weg .nr { font-family: system-ui, sans-serif; margin-right: 5px; }
+.g { font-family: system-ui, sans-serif; font-size: 8.3px; color: #5a6880; }
+.loesung h2 { font-size: 15px; margin: 6px 0 4px; }
+.badge { font-family: system-ui, sans-serif; font-size: 9.5px; font-weight: 800; border-radius: 5px; padding: 0 5px; white-space: nowrap; }
+.badge.w { background: #dcfce7; color: #15803d; }
+.badge.f { background: #fee2e2; color: #b91c1c; }
+.schritt { font-size: 10.8px; padding: 1px 0; }
+.aufg.gl { flex-direction: column; align-items: stretch; justify-content: space-between; height: 22mm; padding-top: 4px; }
+.aufg.gl .oben { display: flex; align-items: baseline; gap: 5px; }
+.ank { margin-left: auto; font-size: 10.5px; white-space: nowrap; color: #5a6880; }
+.lr { display: flex; align-items: flex-end; gap: 4px; font-size: 9.5px; color: #5a6880; }
+.strich { flex: 1; border-bottom: 1px dotted #aaa; height: 1px; }
+
+.tipp { background: #faf8f4; border: 1px solid #ccc0a0; border-left: 6px solid; border-radius: 10px; padding: 6px 11px; }
+.liste { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+.liste h2 { margin: 4px 0 0; }
+.karte { flex: 1; min-height: 0; position: relative; border: 1px solid #ccc0a0; border-radius: 8px; overflow: hidden; }
+.karte.s3 { flex-grow: 1.45; }
+.karo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frage { position: relative; display: flex; align-items: baseline; gap: 7px; padding: 4px 9px; }
+.karte > .frage > .m { background: #fff; padding: 0 5px; border-radius: 4px; font-size: 16px; }
+.sterne { margin-left: auto; font-size: 11px; background: #fff; padding: 0 4px; border-radius: 4px; }
+.box { display: inline-block; width: 46px; height: 20px; border: 1.3px solid #e07820; border-radius: 4px; vertical-align: -5px; background: #fff; }
+.fehler, .sach { display: flex; }
+.gedruckt { width: 43%; border-right: 1px solid #ccc0a0; background: #faf8f4; display: flex; flex-direction: column; min-height: 0; }
+.gedruckt .sterne { background: transparent; margin-left: 0; }
+.gedruckt > .m { padding: 0 9px 3px 26px; line-height: 1.3; }
+.platz { flex: 1; position: relative; }
+.ank { font-size: 10px; color: #5a6880; }
+.sach .gedruckt { width: 52%; }
+.sach .text { padding: 0 9px; font-size: 10.5px; }
+.skizze { flex: 1; min-height: 0; width: 100%; padding: 3px 0; }
+.raster2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; align-items: start; }
+.loesung .weg { align-self: stretch; }
+.loesung .weg b { font-family: Cambria, serif; }  /* Cambria Math hat keinen Fettschnitt */
+.voll { border: 1px solid #e07820; border-radius: 4px; padding: 0 3px; }
+.nr { font-family: system-ui, sans-serif; }
+</style></head><body>
+<svg width='0' height='0' style='position:absolute'><pattern id='karo' width='18.9' height='18.9' patternUnits='userSpaceOnUse'><path d='M18.9 0H0V18.9' fill='none' stroke='#dcdfe6' stroke-width='.8'/></pattern></svg><section class="page loesung">
+<header><div><div class="kicker">Lösungen mit Rechenweg</div><h1>Rechnen mit Termen · Training</h1></div></header>
+<h2 style='color:#db2777'>Teil 1 · Klammern auflösen</h2><div class='raster2'><div class='weg'><span class='nr' style='color:#db2777'>a)</span><span class='m'>7a − 4b − (3a − 9b) + 2a</span><div>= 7a − 4b − 3a + 9b + 2a</div><div>= <b>6a + 5b</b></div></div><div class='weg'><span class='nr' style='color:#db2777'>b)</span><span class='m'>(5x² − 3x + 2) − (2x² + 4x − 7)</span><div>= 5x² − 3x + 2 − 2x² − 4x + 7</div><div>= <b>3x² − 7x + 9</b></div></div><div class='weg'><span class='nr' style='color:#db2777'>c)</span><span class='m'>−(4x − 3y) + (2y − 5x) − (−x + y)</span><div>= −4x + 3y + 2y − 5x + x − y</div><div>= <b>−8x + 4y</b></div></div><div class='weg'><span class='nr' style='color:#db2777'>d)</span><span class='m'>3ab − 5a + (2a − 7ab) − (4a − ab)</span><div>= 3ab − 5a + 2a − 7ab − 4a + ab</div><div>= <b>−3ab − 7a</b></div></div><div class='weg'><span class='nr' style='color:#db2777'>e)</span><span class='m'>9x − (4y − (2x + 3y))</span><div>= 9x − (4y − 2x − 3y) <span class='g'>| innen zuerst</span></div><div>= 9x − (y − 2x)</div><div>= 9x − y + 2x</div><div>= <b>11x − y</b></div></div><div class='weg'><span class='nr' style='color:#db2777'>f)</span><span class='m'>2a − (3b − (a − (2b − 4a)))</span><div>= 2a − (3b − (5a − 2b)) <span class='g'>| innerste Klammer</span></div><div>= 2a − (5b − 5a)</div><div>= <b>7a − 5b</b></div></div><div class='weg'><span class='nr' style='color:#db2777'>g)</span><span class='m'>(x³ − 2x² + x) − (3x² − (4x − x³) + 5x)</span><div>= x³ − 2x² + x − (x³ + 3x² + x) <span class='g'>| rechte Klammer zuerst</span></div><div>= x³ − 2x² + x − x³ − 3x² − x</div><div>= <b>−5x²</b></div></div><div class='weg'><span class='nr' style='color:#db2777'>h)</span><span class='m'>−(2a² − ab − (b² − a²)) − (3ab − (2b² − ab) + a²)</span><div>= −(3a² − ab − b²) − (a² + 4ab − 2b²) <span class='g'>| innen zusammenfassen</span></div><div>= −3a² + ab + b² − a² − 4ab + 2b²</div><div>= <b>−4a² − 3ab + 3b²</b></div></div></div><h2 style='color:#2563eb'>Teil 2 · Ausmultiplizieren</h2><div class='raster2'><div class='weg'><span class='nr' style='color:#2563eb'>a)</span><span class='m'>3x · (4x − 2y + 5)</span><div>= <b>12x² − 6xy + 15x</b></div></div><div class='weg'><span class='nr' style='color:#2563eb'>b)</span><span class='m'>−2a² · (5a − 3b)</span><div>= <b>−10a³ + 6a²b</b></div></div><div class='weg'><span class='nr' style='color:#2563eb'>c)</span><span class='m'>(3x − 4) · (2x + 5)</span><div>= 6x² + 15x − 8x − 20</div><div>= <b>6x² + 7x − 20</b></div></div><div class='weg'><span class='nr' style='color:#2563eb'>d)</span><span class='m'>(4a − 3b) · (2a − 5b)</span><div>= 8a² − 20ab − 6ab + 15b²</div><div>= <b>8a² − 26ab + 15b²</b></div></div><div class='weg'><span class='nr' style='color:#2563eb'>e)</span><span class='m'>5x · (2x − 3) − 2x · (4x − 7)</span><div>= 10x² − 15x − (8x² − 14x)</div><div>= 10x² − 15x − 8x² + 14x</div><div>= <b>2x² − x</b></div></div><div class='weg'><span class='nr' style='color:#2563eb'>f)</span><span class='m'>(x + 4) · (x − 2) − (x + 3) · (x − 5)</span><div>= x² + 2x − 8 − (x² − 2x − 15)</div><div>= x² + 2x − 8 − x² + 2x + 15</div><div>= <b>4x + 7</b></div></div><div class='weg'><span class='nr' style='color:#2563eb'>g)</span><span class='m'>(x − 2) · (x² + 3x − 4)</span><div>= x³ + 3x² − 4x − 2x² − 6x + 8</div><div>= <b>x³ + x² − 10x + 8</b></div></div><div class='weg'><span class='nr' style='color:#2563eb'>h)</span><span class='m'>(a + 2) · (a − 3) · (a + 1)</span><div>= (a² − a − 6) · (a + 1) <span class='g'>| erst zwei Klammern</span></div><div>= a³ + a² − a² − a − 6a − 6</div><div>= <b>a³ − 7a − 6</b></div></div></div>
+<footer>TT – Teaching Tools · Rechnen mit Termen · Lösungen</footer>
+</section><section class="page loesung">
+<header><div><div class="kicker">Lösungen mit Rechenweg</div><h1>Rechnen mit Termen · Training</h1></div></header>
+<h2 style='color:#8b5cf6'>Teil 3 · Dividieren und mischen</h2><div class='raster2'><div class='weg'><span class='nr' style='color:#8b5cf6'>a)</span><span class='m'>48a³b² : (−6a²b)</span><div>= <b>−8ab</b></div></div><div class='weg'><span class='nr' style='color:#8b5cf6'>b)</span><span class='m'>(24x³ − 18x² + 6x) : 6x</span><div>= <b>4x² − 3x + 1</b></div></div><div class='weg'><span class='nr' style='color:#8b5cf6'>c)</span><span class='m'>(15a²b − 25ab² + 5ab) : (−5ab)</span><div>= <b>−3a + 5b − 1</b></div></div><div class='weg'><span class='nr' style='color:#8b5cf6'>d)</span><span class='m'>4x · 9xy : 12x²</span><div>= 36x²y : 12x² <span class='g'>| von links nach rechts</span></div><div>= <b>3y</b></div></div><div class='weg'><span class='nr' style='color:#8b5cf6'>e)</span><span class='m'>(12x² − 8x) : 4x − (15x − 20) : (−5)</span><div>= 3x − 2 − (−3x + 4)</div><div>= 3x − 2 + 3x − 4</div><div>= <b>6x − 6</b></div></div><div class='weg'><span class='nr' style='color:#8b5cf6'>f)</span><span class='m'>(18a²b − 12ab²) : 6ab + 2 · (a − 3b)</span><div>= 3a − 2b + 2a − 6b</div><div>= <b>5a − 8b</b></div></div><div class='weg'><span class='nr' style='color:#8b5cf6'>g)</span><span class='m'>(6x³y − 9x²y² + 3x²y) : (−3x²y)</span><div>= <b>−2x + 3y − 1</b></div></div><div class='weg'><span class='nr' style='color:#8b5cf6'>h)</span><span class='m'>(20x³ − 15x²) : 5x − x · (4x − 7)</span><div>= 4x² − 3x − (4x² − 7x)</div><div>= 4x² − 3x − 4x² + 7x</div><div>= <b>4x</b></div></div></div><h2 style='color:#ea580c'>Teil 4 · Binomische Formeln</h2><div class='raster2'><div class='weg'><span class='nr' style='color:#ea580c'>a)</span><span class='m'>(3x + 4)²</span><div>= <b>9x² + 24x + 16</b></div></div><div class='weg'><span class='nr' style='color:#ea580c'>b)</span><span class='m'>(5a − 2b)²</span><div>= <b>25a² − 20ab + 4b²</b></div></div><div class='weg'><span class='nr' style='color:#ea580c'>c)</span><span class='m'>(7x + 3y) · (7x − 3y)</span><div>= <b>49x² − 9y²</b></div></div><div class='weg'><span class='nr' style='color:#ea580c'>d)</span><span class='m'>−3 · (x − 5)² + 20</span><div>= −3 · (x² − 10x + 25) + 20</div><div>= −3x² + 30x − 75 + 20</div><div>= <b>−3x² + 30x − 55</b></div></div><div class='weg'><span class='nr' style='color:#ea580c'>e)</span><span class='m'>(x + 6)² − (x − 6)²</span><div>= x² + 12x + 36 − (x² − 12x + 36)</div><div>= x² + 12x + 36 − x² + 12x − 36</div><div>= <b>24x</b></div></div><div class='weg'><span class='nr' style='color:#ea580c'>f)</span><span class='m'>(2x − 3)² − (2x + 1) · (2x − 1)</span><div>= 4x² − 12x + 9 − (4x² − 1)</div><div>= 4x² − 12x + 9 − 4x² + 1</div><div>= <b>−12x + 10</b></div></div><div class='weg'><span class='nr' style='color:#ea580c'>g)</span><span class='m'>2 · (a + 3b)² − (a − 4b)²</span><div>= 2 · (a² + 6ab + 9b²) − (a² − 8ab + 16b²)</div><div>= 2a² + 12ab + 18b² − a² + 8ab − 16b²</div><div>= <b>a² + 20ab + 2b²</b></div></div><div class='weg'><span class='nr' style='color:#ea580c'>h)</span><span class='m'>(x + 2)³</span><div>= (x² + 4x + 4) · (x + 2) <span class='g'>| (x + 2)² · (x + 2)</span></div><div>= x³ + 2x² + 4x² + 8x + 4x + 8</div><div>= <b>x³ + 6x² + 12x + 8</b></div></div></div>
+<footer>TT – Teaching Tools · Rechnen mit Termen · Lösungen</footer>
+</section><section class="page loesung">
+<header><div><div class="kicker">Lösungen mit Rechenweg</div><h1>Rechnen mit Termen · Training</h1></div></header>
+<h2 style='color:#0891b2'>Teil 5 · Rückwärts denken</h2><div class='raster2'><div class='weg'><span class='nr' style='color:#0891b2'>a)</span><span class='m'>12x + 18</span><div>= <b>6 · (2x + 3)</b></div></div><div class='weg'><span class='nr' style='color:#0891b2'>b)</span><span class='m'>15a²b − 20ab²</span><div>= <b>5ab · (3a − 4b)</b></div></div><div class='weg'><span class='nr' style='color:#0891b2'>c)</span><span class='m'>−14x³ − 21x² + 7x</span><div>= <b>−7x · (2x² + 3x − 1)</b> <span class='g'>| auch richtig: 7x · (−2x² − 3x + 1)</span></div></div><div class='weg'><span class='nr' style='color:#0891b2'>d)</span><span class='m'>x² + 14x + 49</span><div>= <b>(x + 7)²</b></div></div><div class='weg'><span class='nr' style='color:#0891b2'>e)</span><span class='m'>9a² − 30ab + 25b²</span><div>= <b>(3a − 5b)²</b></div></div><div class='weg'><span class='nr' style='color:#0891b2'>f)</span><span class='m'>50x² − 18</span><div>= 2 · (25x² − 9) <span class='g'>| erst ausklammern</span></div><div>= <b>2 · (5x + 3) · (5x − 3)</b></div></div><div class='weg'><span class='nr' style='color:#0891b2'>g)</span><span class='m'>(x + <b class='voll'>9</b>)² = x² + <b class='voll'>18x</b> + 81</span></div><div class='weg'><span class='nr' style='color:#0891b2'>h)</span><span class='m'>(<b class='voll'>5x</b> − 4y)² = 25x² − <b class='voll'>40xy</b> + <b class='voll'>16y²</b></span></div></div><h2 style='color:#dc2626'>Teil 6 · Finde den Fehler</h2><div class='raster2'><div class='weg'><span class='nr' style='color:#dc2626'>a)</span><span class='m'>(x + 5)²</span><div>= <b>x² + 10x + 25</b></div><span class='badge f'>✗ falsch</span> <span class='g'>Mittelglied 2 · x · 5 = 10x fehlt</span></div><div class='weg'><span class='nr' style='color:#dc2626'>b)</span><span class='m'>8a − (3a − 2)</span><div>= <b>5a + 2</b></div><span class='badge f'>✗ falsch</span> <span class='g'>Minusklammer: aus − 2 wird + 2</span></div><div class='weg'><span class='nr' style='color:#dc2626'>c)</span><span class='m'>(x − 3) · (x + 7)</span><div>= <b>x² + 4x − 21</b></div><span class='badge w'>✓ richtig</span></div><div class='weg'><span class='nr' style='color:#dc2626'>d)</span><span class='m'>(12x² + 4x) : 4x</span><div>= <b>3x + 1</b></div><span class='badge f'>✗ falsch</span> <span class='g'>4x : 4x = 1, nicht 0</span></div><div class='weg'><span class='nr' style='color:#dc2626'>e)</span><span class='m'>5a² − (2a)²</span><div>= <b>a²</b></div><span class='badge f'>✗ falsch</span> <span class='g'>(2a)² = 4a²: die 2 wird mit quadriert</span></div><div class='weg'><span class='nr' style='color:#dc2626'>f)</span><span class='m'>−2 · (x − 4)²</span><div>= <b>−2x² + 16x − 32</b></div><span class='badge f'>✗ falsch</span> <span class='g'>erst quadrieren, dann mal −2</span></div><div class='weg'><span class='nr' style='color:#dc2626'>g)</span><span class='m'>4 · (2x − y) − (x − 4y)</span><div>= <b>7x</b></div><span class='badge w'>✓ richtig</span></div><div class='weg'><span class='nr' style='color:#dc2626'>h)</span><span class='m'>(2x − 1) · (2x + 1) − (x − 2)²</span><div>= <b>3x² + 4x − 5</b></div><span class='badge f'>✗ falsch</span> <span class='g'>das Minus vor dem Quadrat dreht alle Vorzeichen: − x² + 4x − 4</span></div></div>
+<footer>TT – Teaching Tools · Rechnen mit Termen · Lösungen</footer>
+</section><section class="page loesung">
+<header><div><div class="kicker">Lösungen mit Rechenweg</div><h1>Rechnen mit Termen · Training</h1></div></header>
+<h2 style='color:#16a34a'>Teil 7 · Terme anwenden</h2><div class='raster2'><div class='weg'><span class='nr' style='color:#16a34a'>a)</span><span class='m'>Ausschnitt</span><div class='g'>Fläche:</div><div>2x · (3x + 2) − x · x</div><div>= 6x² + 4x − x²</div><div>= <b>5x² + 4x</b></div><div class='g'>x = 4: 5 · 16 + 4 · 4 = 96 cm²</div></div><div class='weg'><span class='nr' style='color:#16a34a'>b)</span><span class='m'>Rahmen</span><div class='g'>Rahmen:</div><div>(x + 6)² − x²</div><div>= x² + 12x + 36 − x²</div><div>= <b>12x + 36</b></div><div class='g'>12x + 36 = 96 → x = 5 cm</div></div><div class='weg'><span class='nr' style='color:#16a34a'>c)</span><span class='m'>Weg um das Becken</span><div class='g'>Weg:</div><div>(2a + 2b) · (a + 2b) − 2a · a</div><div>= 2a² + 4ab + 2ab + 4b² − 2a²</div><div>= <b>6ab + 4b²</b></div></div><div class='weg'><span class='nr' style='color:#16a34a'>d)</span><span class='m'>Quader</span><div class='g'>Volumen:</div><div>x · (x + 2) · (x − 1)</div><div>= (x² + 2x) · (x − 1)</div><div>= <b>x³ + x² − 2x</b></div><div class='g'>Oberfläche:</div><div>2 · (x · (x + 2) + x · (x − 1) + (x + 2) · (x − 1))</div><div>= 2 · (3x² + 2x − 2)</div><div>= <b>6x² + 4x − 4</b></div></div><div class='weg'><span class='nr' style='color:#16a34a'>e)</span><span class='m'>Zahlentrick</span><div class='g'>Beweis:</div><div>(n + 3)² − (n − 3)²</div><div>= n² + 6n + 9 − (n² − 6n + 9)</div><div>= <b>12n</b></div><div class='g'>12n = 12 · n ist immer ein Vielfaches von 12</div></div></div>
+<footer>TT – Teaching Tools · Rechnen mit Termen · Lösungen</footer>
+</section>
+<script>const zu=(e)=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1;
+const bad=[...document.querySelectorAll('.page')].flatMap((p,i)=>[p,...p.querySelectorAll('.liste,.karte,.gedruckt,.weg')]
+.filter(zu).map(e=>[i+1,e.className,e.textContent.slice(0,30)]));
+document.body.setAttribute('data-overflow', JSON.stringify(bad));</script></body></html>

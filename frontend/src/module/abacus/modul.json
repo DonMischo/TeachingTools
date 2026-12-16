@@ -1,0 +1,46 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "abacus",
+  "titel": "Abakus",
+  "icon": "🧮",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/abacus",
+  "beschreibung": "Rechenrahmen zum Schieben — dieselben Kugeln im Modus »Alle gleich« (bis 100) oder nach Stellenwert. Zeigt den Wert in Ziffern.",
+  "farbe": "#ef4444",
+  "reihenfolge": 330,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/simulationen/Abakus",
+  "ansicht": "@/lib/abacus/sitzung#abakusAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "single|place"
+    },
+    "objekt": "abakus"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Rechenrahmen zum Schieben — für Zahlverständnis und Stellenwerte.",
+    "sections": [
+      {
+        "label": "🎯 Nutzung",
+        "text": "Kugeln mit dem Finger/der Maus schieben und den Wert in Ziffern ablesen."
+      },
+      {
+        "label": "🔀 Modus",
+        "text": "»Alle gleich« zählt alle Kugeln bis 100; »Stellenwert« gibt jeder Reihe einen Stellenwert (Einer, Zehner, …)."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)."
+      }
+    ]
+  }
+}

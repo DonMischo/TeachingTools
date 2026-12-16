@@ -13,7 +13,7 @@ import {
   anzahlAuswahl, ERLAUBT, NetzFehler, type NetzRoh, type Wort,
 } from "@/lib/ki/wortnetz";
 import { NETZE, netzMit } from "@/lib/ki/netze";
-import { rng, signatur, seedAusSignatur } from "@/lib/ki/rng";
+import { rng, signatur, seedAusSignatur } from "@/lib/bausteine/rng";
 
 const katze = netzMit("katze");
 

@@ -1,155 +1,147 @@
-# Eine Simulation einhängen: alle Stellen
+# Eine Simulation einhängen: ein Ordner, ein Manifest
 
-Dieses Dokument sagt, **wo eine Simulation angemeldet werden muss** und **wie sie
-gebaut ist**. Fehlt eine Stelle, läuft die Sim zwar, fehlt aber irgendwo
-(QR-Knopf ins Leere, keine Karte im Fächerfilter, kein Wiki, keine
-TaskCrawler-Station). Für das Aussehen gilt zusätzlich `docs/styleguide.md`.
+Eine Simulation meldet sich **an einer Stelle** an:
+`frontend/src/module/<slug>/modul.json`. Daraus lesen Übersicht, Seite,
+Beitritt per Code/QR, TaskCrawler-Station, Verfügbarkeit, Fächerfilter, Hilfe,
+Lexi und die Offline-Datei. Kein zentrales Register wird angefasst. Für das
+Aussehen gilt zusätzlich `docs/styleguide.md`.
 
-Beispiel zum Nachschlagen: `dla` (Fraktales Wachstum) ist klein und an allen
-Stellen eingetragen. `git grep -n '"dla"\|dla:'` zeigt jede Stelle.
-
-## 1. Aufbau einer Simulation
+## 1. Anlegen
 
 ```
-frontend/src/app/simulationen/<slug>/page.tsx   Seite (dünn)
-frontend/src/components/<slug>/<Haupt>.tsx      die Sim selbst (SimKopf + Reiter)
-frontend/src/lib/<slug>/…                       reine Rechnung, getestet, ohne React
-frontend/src/lib/<slug>/sitzung.ts              SitzungAnsicht fürs Dashboard
-frontend/src/tests/<slug>*.test.ts(x)           vitest
+cd frontend
+npm run neu-sim <slug> -- --titel "Nachbarzahlen" --icon 🔢 --fach Mathematik
 ```
 
-- **Rechnung gehört in `lib/<slug>/`**, nicht in die Komponente. Dort wird sie
+Das schreibt eine kleine, lauffähige Sim und erneuert den Modul-Index:
+
+```
+frontend/src/module/<slug>/modul.json        Manifest (einzige Anmeldung)
+frontend/src/components/<slug>/<Haupt>.tsx   die Sim (SimKopf + Reiter)
+frontend/src/lib/<slug>/sitzung.ts           SitzungAnsicht fürs Dashboard
+frontend/src/tests/<slug>.test.tsx           vitest
+features.yml                                 Eintrag unter »simulationen«
+```
+
+Danach: `npx vitest run src/tests/<slug> src/tests/module`, dann
+`docker restart hauspokal-api hauspokal-frontend` (die Manifeste werden beim
+Start gelesen, das Frontend baut neu). Zum Schluss Texte und Inhalt ersetzen
+und die `README.md` ergänzen.
+
+Vorbilder: `nachbarzahlen` (die kleinste lauffähige Sim, so wie das Gerüst sie
+schreibt; bleibt als Beispiel) und `dla` (Fraktales Wachstum, mit mehr Inhalt).
+
+## 2. Das Manifest
+
+Schema: `src/module/modul.schema.json`. Nach jeder Änderung an einem Manifest
+`node scripts/module-index.mjs` (läuft auch vor `dev` und `build`); die
+erzeugten `*.gen.ts` werden mit eingecheckt.
+
+| Feld | Wozu |
+|---|---|
+| `slug`, `titel`, `icon` | Kennung (= Ordnername, = `id` in `features.yml`), Name, Symbol |
+| `bereich`, `pfad` | `simulationen`, `aktivitaeten` oder `tools`; Adresse der Seite |
+| `beschreibung`, `farbe` | Karte in der Übersicht (ohne beides keine Karte) |
+| `reihenfolge` | Platz in der Übersicht und in der Offline-Datei |
+| `faecher` | Fächerfilter (Admins überschreiben schulweit) |
+| `braucht` | andere Module, aus deren Ordnern die Sim importiert (Abschnitt 9) |
+| `komponente` | Import-Pfad der Komponente (Default-Export) |
+| `ansicht` | `"@/lib/<slug>/sitzung#<name>"`: Dashboard und Auswertung |
+| `rechte` | wer öffnen/hosten/erstellen darf; Verfügbarkeit lässt sich danach sperren |
+| `station` | TaskCrawler-Station (Abschnitt 4); weglassen = keine |
+| `speicher` | Stand im Konto (Abschnitt 5); weglassen = nichts wird gespeichert |
+| `standalone`, `standaloneProps` | kommt in die Offline-Datei (`npm run build:standalone`) |
+| `hilfe` | Kurzhilfe hinter dem (?) und bei Lexi: `intro`, `sections` |
+
+## 3. Die Komponente und die Sitzung
+
+- **Rechnung gehört in `lib/<slug>/`**, nicht in die Komponente, und wird dort
   mit vitest getestet.
-- Die Seite ist nur ein Rahmen:
-  ```tsx
-  "use client";
-  import Wachstum from "@/components/dla/Wachstum";
-  import { ToolSessionBar } from "@/components/ToolSessionBar";
-  import { RequireAccount } from "@/components/RequireAccount";
-  import { dlaAnsicht } from "@/lib/dla/sitzung";
+- Die Komponente ist der Default-Export, beginnt mit
+  `<SimKopf titel action={action}>Beschreibung</SimKopf>`, darunter die Reiter.
+  Alle Props sind optional: Sie läuft auch in der Spielansicht (ohne Props), an
+  der Station (nur `vorgabe`) und offline.
+- Eine eigene Seite braucht sie nicht: `app/simulationen/[slug]/page.tsx` gibt
+  ihr Anmeldung und `ToolSessionBar` (als `action`).
+- Farben nur als Tokens (`bg-surface`, `text-muted`, `.card`, `.btn-primary`
+  aus `src/styles/theme.css`).
 
-  const ANSICHT = dlaAnsicht();
+Alle Werkzeuge teilen eine Sitzungsschicht. **Nie eigene Fortschritts- oder
+Übersichtstabellen bauen** (Details: `docs/styleguide.md` §3–§9).
 
-  export default function DlaPage() {
-    return (
-      <RequireAccount icon="🪸" title="Fraktales Wachstum">
-        <Wachstum action={<ToolSessionBar tool="dla" title="Fraktales Wachstum" ansicht={ANSICHT} />} />
-      </RequireAccount>
-    );
-  }
-  ```
-- Die Hauptkomponente beginnt mit `<SimKopf titel action={action}>Beschreibung</SimKopf>`,
-  darunter die Reiterleiste. Sie nimmt optional `vorgabe` an (für TaskCrawler,
-  siehe 4.) und läuft auch ohne Seite (Play-Ansicht, Standalone, Station).
-- Farben nur als Tailwind-Tokens (`bg-surface`, `text-muted`, `.card`,
-  `.btn-primary` aus `src/styles/theme.css`), Seitenbreite über
-  `max-w-[var(--seite-breite)]`.
-
-## 2. Pflichtstellen (jede neue Sim)
-
-| # | Datei | Eintrag | Wozu |
-|---|---|---|---|
-| 1 | `api/tool_catalog.py` | `CatalogTool("<slug>", "🪸 Name", "🪸", "simulationen", {"use": _cap(True, True)})` | Verfügbarkeit (Admin/Klassenleitung können sperren) |
-| 2 | `api/routers/tool_sessions.py` | Slug in `SESSION_TOOLS` | Sitzung, Code, QR |
-| 3 | `frontend/src/app/play/simulation/[code]/page.tsx` | Eintrag in der `TOOLS`-Map `{ title, icon, node }` | Spieleransicht nach Code/QR |
-| 4 | `frontend/src/app/simulationen/page.tsx` | Karte `{ slug, href, icon, title, description, color }` | Übersicht |
-| 5 | `frontend/src/app/simulationen/<slug>/page.tsx` | Seite mit `<ToolSessionBar tool="<slug>">` | Lehrkraft-/Schülerseite |
-| 6 | `frontend/src/lib/faecher.ts` | `STANDARD_FAECHER["<slug>"] = [...]` | Fächerfilter (Admins überschreiben schulweit) |
-| 7 | `frontend/src/lib/featureHelp.ts` | Schlüssel `<slug>`: `intro` + Abschnitte | Kurzhilfe, Lexi zeigt sie |
-| 8 | `README.md` + `features.yml` | Eintrag unter »simulationen«, `id: <slug>` | Feature-Übersicht; die `id` verbindet das Wiki |
-
-Wächter: `api/tests/test_tool_sessions.py::test_every_joinable_tool_can_open_a_session`
-(1+2), `frontend/src/tests/faecher.test.tsx` (jede Karte hat Fächer).
-
-## 3. Sitzung, Dashboard, Auswertung
-
-Alle Werkzeuge teilen eine Schicht. **Nie eigene Fortschritts- oder
-Übersichtstabellen bauen.** Details: `docs/styleguide.md` §3–§9.
-
-- `ToolSessionBar` macht für jede Sim: Klassen-/Kurswahl, Code + QR, das ☰-Menü
-  mit Dashboard, Auswertung (CSV/PDF/DOCX), Wiki und Ticket.
-- Lernende melden ihren Stand: `useSimStand(slug, leer, aktuell)`
-  (`hooks/useSimStand.ts`) oder direkt `useMeinStand(useSimZugang(), daten, aktuell)`
-  → `PUT /api/sitzungen/{code}/stand` (≤ 16 kB, `log` höchstens 50 Einträge).
-  Für Aufgaben/Spiele/Erkunden gibt es die fertige Form
-  `useStandMelden` + `simAnsicht` (`lib/simStand.ts`).
-- `lib/<slug>/sitzung.ts` beschreibt die `SitzungAnsicht` (`spalten`, optional
-  `aufgaben`/`geschafft` für die Matrix, `rang`, `log`). Beispiel:
-  `lib/dla/sitzung.ts`.
+- Lernende melden ihren Stand: `useStandMelden` mit `simAnsicht`
+  (`lib/simStand.ts`) für Aufgaben, Spiele und Erkunden; `useSimStand` oder
+  `useMeinStand` für eigene Formen (≤ 16 kB, `log` höchstens 50 Einträge).
+- Den Zugang zur Sitzung holen sie über `useSimZugang()`, nicht als Prop.
 - Optional prüft der Server den Stand: `_pruefe_<slug>` in `PRUEFUNGEN`,
   `api/routers/sitzungen.py`.
-- Einstellungen der Lehrkraft je Sitzung: `ToolSession.settings` (JSON),
-  `PUT /api/tool-sessions/{code}/settings`, Frontend
+- Einstellungen der Lehrkraft je Sitzung: `ToolSession.settings`,
   `api.toolSessions.einstellungen(code, obj)`.
-- Gäste (ohne Konto) kommen über `/play` mit einem Code; der Hub gibt
-  Name/Token weiter (`api/join_codes.py`, `lib/playIdentity.ts`). Eine Sim auf
-  `ToolSession` braucht dafür nichts Eigenes.
-- Live-Funktionen (alle sehen dasselbe): `useLiveSocket` im Frontend,
-  `reject`/`receive_json`/`remove_student(ws)` aus `api/ws_manager.py` im Backend.
-- Bestenlisten: eine Tabelle `bestenlisten`, Regeln in `api/bestenliste_regeln.py`,
+- Live-Funktionen: `useLiveSocket` im Frontend, `reject`/`receive_json`/
+  `remove_student(ws)` aus `api/ws_manager.py` im Backend.
+- Bestenlisten: Tabelle `bestenlisten`, Regeln `api/bestenliste_regeln.py`,
   Anzeige `components/Bestenliste.tsx`.
 
-## 4. TaskCrawler-Station (empfohlen)
+## 4. TaskCrawler-Station
 
-Eine TaskCrawler-Aufgabe kann eine Sim als Hilfsmittel öffnen
-(`task.sim = { tool, config }`). Drei Stellen, die zueinander passen müssen:
+```json
+"station": {
+  "config": { "reiter?": "ausprobieren|ueben" },
+  "objekt": "computer"
+}
+```
 
-| Datei | Eintrag |
-|---|---|
-| `api/exitgame_katalog.py` | `WERKZEUGE["<slug>"] = {"name", "config": {...}, "hinweis"?}` — `config` beschreibt die erlaubten Vorgaben (`"reiter?": "a\|b"`; `?` = optional). Die KI-Vorlage liest das. |
-| `frontend/src/components/exitgame/SimStation.tsx` | `SIM_STATIONEN.<slug> = { name, icon, Komponente: laden(() => import(...)) }` (lazy) |
-| `frontend/src/lib/gebaeude/exitgame.ts` | `OBJEKT_FUER_SIM.<slug>` — welches Objekt im Haus/Verlies dafür steht (`tafel`, `mikroskop`, `computer`, `globus`, …) |
+`config` beschreibt die erlaubten Vorgaben (`?` = optional; die KI-Vorlage
+liest das), `objekt` ist das Ding im Haus/Verlies dafür (`OBJEKTE` in
+`api/exitgame_katalog.py`). Die Komponente bekommt die Vorgabe als Prop
+`vorgabe` und entscheidet selbst, was sie festlegt; jeder Schlüssel aus
+`config` muss bei ihr vorkommen. Optional: `name`, `hinweis`, `vorlagenName`
+und `komponente` (eigene Komponente nur für die Station).
 
-Die Sim entscheidet selbst, was sie mit `vorgabe` macht (fester Reiter,
-feste Aufgabe, schreibgeschützte Felder). Wer `vorgabe` nicht kennt, öffnet frei.
-Wächter: `frontend/src/tests/SimVorgaben.test.tsx`, `vorlageDialog.test.tsx`.
+Dieselbe Liste nutzen Caputh-Fragen (`q.sim`), Fragmente-Clippings und
+Lückentext-Lücken (`gap.sim`).
 
-Dieselbe Liste nutzen auch Caputh-Fragen (`q.sim`), Fragmente-Clippings und
-Lückentext-Lücken (`gap.sim`, Symbol neben der Lücke). Eine Sim in
-`SIM_STATIONEN` + `WERKZEUGE` steht damit überall zur Wahl, ohne weiteren
-Eintrag. Editor: `components/vorlagen/SimFelder.tsx`; Vollbild:
-`SimKnopf` (mit eigenem Knopf) oder `SimVollbild` (eigener Auslöser);
-Prüfung: `exitgame_katalog.sim_fehler`.
+## 5. Speicher: der Stand wandert mit dem Konto
 
-## 5. Wiki
+```json
+"speicher": { "maxKB": 16 }
+```
 
-- Das ☰-Menü (»📖 Wiki«) und Lexi öffnen `GET /api/wiki/feature/<id>` — die
-  Seite, deren Feld `feature` gleich der `id` in `features.yml` ist (bei Sims =
-  Slug). Code: `api/routers/wiki.py`, `components/wiki/WikiAnsicht.tsx`.
-- Der Startinhalt liegt in `data/wiki/tt-wiki.json` (eine Seite je Feature),
-  erzeugt aus `features.yml` + GitHub-Wiki per `scripts/wiki/wiki_inhalt.py`.
-  Ablauf in `data/wiki/README.md`. Danach in `/wiki` als Lehrkraft hochladen.
-- Also: neue Sim → `features.yml` → JSON neu erzeugen → Seite hat `feature: <slug>`.
+- In der Komponente `const [stand, setStand, bereit] = useModulSpeicher("<slug>", start)`.
+  Gespeichert wird je Person im Browser und, mit Konto, auf dem Server
+  (`/api/speicher/<slug>`). Gäste bleiben im Browser.
+- Hat die Sim schon einen eigenen `localStorage`-Schlüssel, steht er als
+  `"basis"` im Block; sie ruft dann nach jedem Schreiben
+  `speicherGeaendert(schluessel)` (`lib/modulSpeicher.ts`).
+- Wurde auf zwei Geräten gespielt, fragt TT, welcher Stand gilt. Es wird nichts
+  zusammengemischt.
+- Nie Hauspunkte aus einem solchen Stand: Die Werte kommen aus dem Browser.
 
-## 6. Lexi (Begleiterin)
+## 6. Wiki und Lexi
 
-Lexi steht automatisch in jedem Werkzeug (aus der `AppShell`), kein Werkzeug
-baut sie ein. Im Code heißt sie `begleiterin`. Details: `docs/styleguide.md` §10.
-Soll ein Werkzeug ganz ohne Lexi laufen (wie die Umfrage `barometer`), kommt
-seine Feature-ID in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`).
+- Das ☰-Menü (»📖 Wiki«) und Lexi öffnen die Wiki-Seite, deren `feature` gleich
+  dem Slug ist. Der Startinhalt `data/wiki/tt-wiki.json` wird aus `features.yml`
+  und dem GitHub-Wiki erzeugt (`scripts/wiki/wiki_inhalt.py`, Ablauf in
+  `data/wiki/README.md`).
+- Lexi steht automatisch in jedem Werkzeug und zeigt `hilfe` aus dem Manifest.
+  Tipps der Sim gehen über `<Tipp>`, Angebote beim Festhängen über
+  `useHilfeAngebot` (`docs/styleguide.md` §10). Ganz ohne Lexi: Slug in
+  `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`).
 
-- Sie findet das Werkzeug über den Pfad `/<bereich>/<slug>`
-  (`featureAusPfad` in `lib/begleiterin.ts`) und zeigt `featureHelp[<slug>]`
-  plus den Wiki-Eintrag. **Der Schlüssel in `featureHelp.ts` muss der Slug sein.**
-- Seiten ohne Slug im Pfad (z. B. `/play/simulation/<code>`) setzen ihn mit
-  `useBegleiterFeature(slug)`.
-- Tipps der Sim gehen über `<Tipp text titel>…</Tipp>`
-  (`components/begleiterin/Tipp.tsx`): Lexi an → Sprechblase, Lexi aus →
-  `children` an Ort und Stelle.
-- Festhängen: `useHilfeAngebot({ wann, schluessel, text, ja, onJa })` — Lexi
-  fragt mit Ja/Nein, je Schlüssel einmal. Im Prüfungsmodus `wann` falsch lassen.
-- Optional: `zeige("freuen")` (aus `useBegleiterin()`), wenn eine Aufgabe gelöst
-  ist; weitere Aktionen in `AKTIONEN` (`lib/begleiterin.ts`).
-
-## 7. Optionale Stellen
+## 7. Sonderfälle (nur wenn nötig)
 
 | Datei | Wann |
 |---|---|
-| `frontend/standalone/main.tsx` | Sim soll in der Offline-Datei (ohne Server) laufen |
-| `frontend/src/lib/quellen/register.ts` | Fremde Daten, Bilder, Vorbilder: Quelle, Urheber, Lizenz, Verwendung |
-| `frontend/src/lib/erfolge/register.ts` | Sim hat Erfolge → `/erfolge` liest sie (nur lesen, nie schreiben) |
-| `api/challenge_*` | Sim soll Challenge-Minispiel werden (eigenes Thema) |
-| `api/szene.py` + `frontend/src/lib/szene.ts` + `components/szene/SzeneBild.tsx` | Sim soll als **Szene statt Bild** in Caputh/TaskCrawler auftauchen: neue `art` mit Prüfung (Server), Zeichnung mit `ziele` (Klickziele per `id`), Vorlage in `SZENEN_VORLAGEN` und Formular in `vorlagen/SzeneFeld.tsx`. Bisher: `skizze` (Geometrie-Sims), `graph` (Funktionen) `kueste` (Küstendynamik), `pse` (Periodensystem), `diagramm` (nach »Daten und Stochastik«), `pc` (PC-Werkstatt-Realansicht mit `zustaende`), `vulkan` (Schema mit den Sim-Begriffen; das Sim-Modell ist zu teuer für jedes Gerät) und `bild` (eigenes Bild mit Klickflächen in Prozent) — je eine Datei in `components/szene/` |
+| `app/<bereich>/<slug>/page.tsx` | die Seite braucht mehr als Anmeldung und Sitzungsleiste (geht `[slug]` vor; für `aktivitaeten` und `tools` gibt es kein `[slug]`) |
+| `app/play/simulation/[code]/sonderfaelle.tsx` | die Spielansicht muss Code, Token o. Ä. als Props geben |
+| `frontend/src/lib/quellen/register.ts` | fremde Daten, Bilder, Vorbilder: Quelle, Urheber, Lizenz |
+| `frontend/src/lib/erfolge/register.ts` | die Sim hat Erfolge → `/erfolge` liest sie je Person (Schlüssel über `kontoSchluessel`, `lib/person.ts`) |
+| `api/challenge_*` | die Sim soll Challenge-Minispiel werden |
+| `api/szene.py` + `lib/szene.ts` + `components/szene/` | die Sim soll als **Szene statt Bild** in Caputh/TaskCrawler auftauchen |
+
+Werkzeuge ohne Beitritts-Sitzung (Caputh, Bingo, TaskCrawler …) sind keine
+Module; sie stehen von Hand in `api/tool_catalog.py` (`_EIGENE`) und
+`lib/featureHelp.ts`.
 
 ## 8. Fallen, die schon passiert sind
 
@@ -159,11 +151,15 @@ seine Feature-ID in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`).
 - **Getippte `\u`-Escapes** landen als unsichtbare Zeichen in Dateien.
   Bytes mit `od -c` prüfen.
 - **StrictMode:** Laden und Speichern im selben `useEffect` löscht den Stand.
-  Laden im Effekt, Schreiben nur beim Ändern (so macht es `useSimStand`).
+  Laden im Effekt, Schreiben nur beim Ändern (so machen es `useSimStand` und
+  `useModulSpeicher`).
+- **Geteilter Rechner:** Ein fester `localStorage`-Schlüssel gehört allen. Was
+  zu einer Person gehört, bekommt ihre Kennung (`lib/person.ts`).
 - **Frontend im Docker ist ein Produktions-Build:** neue Routen geben 404 bis
-  `docker restart hauspokal-frontend` (baut neu, mehrere Minuten). Das Backend
-  lädt selbst neu. Bricht der Build mit »postcss … crashed« ab: Turbopack-Cache
-  im Volume `hauspokal_frontend-next` löschen.
+  `docker restart hauspokal-frontend` (baut neu). Das Backend lädt `.py`-Dateien
+  selbst neu, Manifeste aber erst beim Neustart. Bricht der Build mit
+  »postcss … crashed« ab: Turbopack-Cache im Volume `hauspokal_frontend-next`
+  löschen.
 - **Backend-Tests** nur im Container `hauspokal-api` laufen lassen
   (lokal fehlen Pakete). Einige vitest-Dateien sind unter Last unzuverlässig.
 - **SVG-Attribute** verstehen kein `var(--…)`; Farben dort per `style` setzen.
@@ -171,13 +167,36 @@ seine Feature-ID in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`).
 - **Commits:** nur gezielt stagen (`git add <datei>`), nie ganze Ordner —
   oft arbeiten mehrere Sitzungen im selben Checkout.
 
-## Checkliste zum Abhaken
+## 9. Bausteine und Herausnehmen
 
-- [ ] `lib/<slug>/` mit Tests, Komponente mit `SimKopf`, Seite mit `ToolSessionBar`
-- [ ] `tool_catalog.py`, `SESSION_TOOLS`, Play-`TOOLS`-Map, Karte, `faecher.ts`, `featureHelp.ts`
-- [ ] `lib/<slug>/sitzung.ts` + Stand melden
-- [ ] TaskCrawler: `exitgame_katalog.py`, `SIM_STATIONEN`, `OBJEKT_FUER_SIM`
+- Was mehr als eine Sim braucht, liegt in `components/bausteine/` und
+  `lib/bausteine/` (Zahlen, Regler, Geometrie-Skizze, Tastatur, Regelmaschine,
+  Zufall, Welt-Generatoren …), nicht im Ordner einer Sim. Bausteine
+  importieren aus keiner Sim.
+- Zeigt eine Sim absichtlich eine andere (Klikk → Elemon), steht das im
+  Manifest: `"braucht": ["elemon"]`. `module.bausteine` prüft, dass die Liste
+  genau stimmt.
+- **Herausnehmen:** Zuerst darf kein Manifest die Sim unter `braucht` nennen.
+  Dann weg mit ihren Ordnern, ihren Dateien `lib/<slug>*.ts`, ihrem Manifest
+  und ihrer Seite unter `app/`. Was sonst noch auf sie zeigt, sind die
+  **Wirte** (Liste `WIRTE` in `module.bausteine`: Spielansicht, TaskCrawler,
+  Szenen, Vorlagen, Erfolge, `lib/api.ts` …) und `standalone/`;
+  `npx tsc --noEmit` nennt jede Stelle, auch in den Tests.
+- **Ausschalten statt löschen:** schulweit unter Admin → Module (steht über
+  allen Regeln), je Klasse oder Gruppe unter Verfügbarkeit (Recht »Nutzen«). Dann fehlt die Sim in der Übersicht, unter ihrer
+  Adresse, als TaskCrawler-Station, in den Erfolgen und für Gäste; Stände und
+  Erfolge bleiben gespeichert. Neue Wirte fragen `useSimAus()` (nicht in der
+  Sim selbst: die Offline-Datei hat keinen Server). In der Offline-Datei
+  bleibt die Sim, und Querverweise aus anderen Sims führen auf den Hinweis
+  »ausgeschaltet«.
+
+## Checkliste
+
+- [ ] `npm run neu-sim`, Inhalt und Texte ersetzt
+- [ ] Rechnung in `lib/<slug>/` mit Tests
+- [ ] Stand gemeldet, `sitzung.ts` passt dazu
+- [ ] `station` und `vorgabe` passen zusammen (oder `station` entfernt)
+- [ ] `speicher` genutzt oder entfernt
 - [ ] `README.md`, `features.yml`, Wiki-JSON neu erzeugen
-- [ ] Tipps über `<Tipp>`, ggf. `useHilfeAngebot`
-- [ ] Quellen/Lizenzen, ggf. Standalone und Erfolge
-- [ ] Tests grün: `test_tool_sessions.py`, `faecher.test.tsx`, `SimVorgaben.test.tsx`, eigene
+- [ ] Quellen/Lizenzen, ggf. Offline-Datei und Erfolge
+- [ ] Tests grün: `module.konform`, `module.index`, eigene; im Container `test_module.py`

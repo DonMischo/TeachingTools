@@ -5,7 +5,7 @@ import { lektion, NIVEAU_NAME, type LektionId, type Niveau } from "@/lib/stochas
 import { melde, type Erfolg, type Stand } from "@/lib/stochastik/erfolge";
 
 export { Kasten } from "@/components/quadratisch/teile";
-export { Chips } from "@/components/prozent/ui";
+export { Chips } from "@/components/bausteine/ui";
 
 /** Springen zu einer anderen Lektion (für »kennst du aus …«) und das gewählte Niveau. */
 export const Navi = createContext<{ gehe: (id: LektionId) => void; niveau: Niveau | null }>({ gehe: () => {}, niveau: null });

@@ -1,0 +1,169 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Terme – Methoden wiederholen und üben</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #1a3060; font-family: system-ui, "Segoe UI", sans-serif; font-size: 11.5px; line-height: 1.35;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 11mm 13mm 8mm; display: flex; flex-direction: column; break-after: page; overflow: hidden; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; border-bottom: 3px solid #e07820; padding-bottom: 5px; margin-bottom: 8px; }
+.kicker { font-size: 9px; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; color: #e07820; }
+h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+.zeichen { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: #fff; font-size: 22px; line-height: 1; }
+.zeichen.punkt { font-size: 40px; font-weight: 900; }
+.kopf { font-size: 10px; color: #5a6880; white-space: nowrap; }
+h2 { font-size: 13.5px; font-weight: 900; margin: 10px 0 4px; }
+h2 .be { font-weight: 400; font-size: 10.5px; color: #5a6880; margin-left: 6px; }
+.m { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 14.5px; white-space: nowrap; }
+.kasten-regel { background: #faf8f4; border: 1px solid #ccc0a0; border-left: 6px solid; border-radius: 10px; padding: 7px 11px 8px; }
+.einl { margin: 0 0 6px; }
+.regeln { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 16px; }
+.regeln.k { grid-template-columns: 1fr; }
+.regel { display: flex; align-items: baseline; gap: 8px; border-bottom: 1px dotted #ddd; padding: 1px 0; }
+.regel .m { min-width: 150px; font-size: 15px; }
+.regel.breit .m { min-width: 260px; }
+.hinweis { font-size: 9.8px; color: #5a6880; }
+.ktitel { font-weight: 900; font-size: 11px; margin: 7px 0 2px; }
+.stufe { margin-top: 7px; }
+.st { font-size: 13px; font-weight: 900; margin-bottom: 2px; }
+.stt { font-size: 9.5px; font-weight: 400; color: #5a6880; }
+.raster { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+.aufg { display: flex; align-items: flex-end; gap: 5px; height: 21mm; border-bottom: 1px solid #e3e3e3; padding-bottom: 3px; }
+.nr { font-weight: 800; color: #e07820; }
+.linie { flex: 1; min-width: 40px; }
+footer { margin-top: auto; font-size: 8px; color: #5a6880; border-top: 1px solid #ccc0a0; padding-top: 3px; }
+.raster3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px 8px; }
+.loesung .weg { background: #faf8f4; border: 1px solid #ece6da; border-radius: 8px; padding: 4px 7px; font-family: "Cambria Math", Cambria, serif; font-size: 12px; line-height: 1.5; }
+.loesung .weg .m { font-size: 12.5px; }
+.loesung .weg .nr { font-family: system-ui, sans-serif; margin-right: 5px; }
+.g { font-family: system-ui, sans-serif; font-size: 8.3px; color: #5a6880; }
+.loesung h2 { font-size: 15px; margin: 6px 0 4px; }
+.badge { font-family: system-ui, sans-serif; font-size: 9.5px; font-weight: 800; border-radius: 5px; padding: 0 5px; white-space: nowrap; }
+.badge.w { background: #dcfce7; color: #15803d; }
+.badge.f { background: #fee2e2; color: #b91c1c; }
+.schritt { font-size: 10.8px; padding: 1px 0; }
+.aufg.gl { flex-direction: column; align-items: stretch; justify-content: space-between; height: 22mm; padding-top: 4px; }
+.aufg.gl .oben { display: flex; align-items: baseline; gap: 5px; }
+.ank { margin-left: auto; font-size: 10.5px; white-space: nowrap; color: #5a6880; }
+.lr { display: flex; align-items: flex-end; gap: 4px; font-size: 9.5px; color: #5a6880; }
+.strich { flex: 1; border-bottom: 1px dotted #aaa; height: 1px; }
+
+.tipp { background: #faf8f4; border: 1px solid #ccc0a0; border-left: 6px solid; border-radius: 10px; padding: 6px 11px; }
+.liste { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+.liste h2 { margin: 4px 0 0; }
+.karte { flex: 1; min-height: 0; position: relative; border: 1px solid #ccc0a0; border-radius: 8px; overflow: hidden; }
+.karte.s3 { flex-grow: 1.45; }
+.karo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frage { position: relative; display: flex; align-items: baseline; gap: 7px; padding: 4px 9px; }
+.karte > .frage > .m { background: #fff; padding: 0 5px; border-radius: 4px; font-size: 16px; }
+.sterne { margin-left: auto; font-size: 11px; background: #fff; padding: 0 4px; border-radius: 4px; }
+.box { display: inline-block; width: 46px; height: 20px; border: 1.3px solid #e07820; border-radius: 4px; vertical-align: -5px; background: #fff; }
+.fehler, .sach { display: flex; }
+.gedruckt { width: 43%; border-right: 1px solid #ccc0a0; background: #faf8f4; display: flex; flex-direction: column; min-height: 0; }
+.gedruckt .sterne { background: transparent; margin-left: 0; }
+.gedruckt > .m { padding: 0 9px 3px 26px; line-height: 1.3; }
+.platz { flex: 1; position: relative; }
+.ank { font-size: 10px; color: #5a6880; }
+.sach .gedruckt { width: 52%; }
+.sach .text { padding: 0 9px; font-size: 10.5px; }
+.skizze { flex: 1; min-height: 0; width: 100%; padding: 3px 0; }
+.raster2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; align-items: start; }
+.loesung .weg { align-self: stretch; }
+.loesung .weg b { font-family: Cambria, serif; }  /* Cambria Math hat keinen Fettschnitt */
+.voll { border: 1px solid #e07820; border-radius: 4px; padding: 0 3px; }
+.nr { font-family: system-ui, sans-serif; }
+</style></head><body>
+<svg width='0' height='0' style='position:absolute'><pattern id='karo' width='18.9' height='18.9' patternUnits='userSpaceOnUse'><path d='M18.9 0H0V18.9' fill='none' stroke='#dcdfe6' stroke-width='.8'/></pattern></svg><style>
+.muster { border: 1px solid #ccc0a0; border-left: 6px solid; border-radius: 10px; background: #faf8f4; padding: 6px 11px 8px; }
+.muster table { border-collapse: collapse; width: 100%; margin-top: 4px; }
+.muster td { padding: 2px 0; border-top: 1px dotted #d8d0bc; vertical-align: baseline; }
+.muster td.was { width: 45%; font-size: 10.5px; color: #5a6880; }
+.muster td.was b { color: #1a3060; margin-right: 4px; }
+.muster .m { font-size: 15.5px; }
+.luecke { border: 1px solid #ccc0a0; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
+.luecke .m { font-size: 16px; }
+.fach { display: inline-block; height: 21px; border: 1.3px solid #e07820; border-radius: 4px; vertical-align: -5px; margin: 0 2px; }
+.ueben { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 6px; margin-bottom: 6px; }
+.check { font-size: 10.5px; margin-bottom: 5px; }
+.wahl { position: absolute; right: 8px; bottom: 5px; white-space: nowrap; font-size: 10px; color: #5a6880; background: #fff; padding: 0 4px; }
+.produkt { margin-left: auto; font-size: 10.5px; font-weight: 800; background: #fff; padding: 0 4px; }
+.legende { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 12px; }
+</style><section class="page">
+<header><div><div class="kicker" style="color:#db2777">Terme · Wiederholen und üben · Teil 1 von 7</div>
+<h1><span class="zeichen" style="background:#db2777"><span>±</span></span> A · Klammern auflösen</h1></div>
+<div class="kopf">Name: ____________________ &nbsp; Klasse: ______ &nbsp; Datum: __________</div></header>
+
+<div class="muster" style="border-left-color:#db2777"><b style="color:#db2777">So geht's:</b> <b>Plus</b> vor der Klammer: Vorzeichen bleiben. <b>Minus</b> vor der Klammer: alle Vorzeichen in der Klammer drehen.<table><tr><td class='was'>Aufgabe</td><td><span class='m'>6a − (2a − 5b) + (a − 3b)</span></td></tr><tr><td class='was'><b>①</b>Klammern auflösen</td><td><span class='m'>= 6a − 2a + 5b + a − 3b</span></td></tr><tr><td class='was'><b>②</b>Gleichartige Glieder nebeneinander</td><td><span class='m'>= 6a − 2a + a + 5b − 3b</span></td></tr><tr><td class='was'><b>③</b>Zusammenfassen</td><td><span class='m'>= 5a + 2b</span></td></tr></table></div>
+<h2>1. Mit Hilfe <span class="be">Fülle die Kästchen aus.</span></h2><div class='luecke'><span class='m'>8x − (3x + 2y) = 8x <span class='fach' style='width:34px'></span> 3x <span class='fach' style='width:34px'></span> 2y = <span class='fach' style='width:79px'></span></span></div><div class='luecke'><span class='m'>4a − (a − 6) + (2a − 1) = 4a − a <span class='fach' style='width:34px'></span> 6 + 2a <span class='fach' style='width:34px'></span> 1 = <span class='fach' style='width:70px'></span></span></div>
+<h2>2. Jetzt du <span class="be">Rechne in Schritten wie im Muster.</span></h2>
+<div class="ueben"><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>a)</span><span class='m'>9x − (4x + 7) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>b)</span><span class='m'>5a + (3b − 2a) − b =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>c)</span><span class='m'>(7x − 2y) − (3x − 5y) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>d)</span><span class='m'>12 − (5a − 8) + 3a =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>e)</span><span class='m'>−(3x² + 2x) + (5x² − x) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>f)</span><span class='m'>4ab − (2a − ab) − (3ab + a) =</span></div></div></div>
+<div class="check"><b>Diese Methode kann ich:</b> &nbsp; ☐ sicher &nbsp; ☐ fast &nbsp; ☐ noch üben</div>
+<footer>TT – Teaching Tools · Terme wiederholen und üben · A · Klammern auflösen</footer>
+</section><section class="page">
+<header><div><div class="kicker" style="color:#2563eb">Terme · Wiederholen und üben · Teil 2 von 7</div>
+<h1><span class="zeichen punkt" style="background:#2563eb"><span>·</span></span> B · Faktor mal Klammer</h1></div>
+<div class="kopf">Name: ____________________ &nbsp; Klasse: ______ &nbsp; Datum: __________</div></header>
+
+<div class="muster" style="border-left-color:#2563eb"><b style="color:#2563eb">So geht's:</b> Der Faktor wird mit <b>jedem</b> Glied der Klammer malgenommen. Das Vorzeichen gehört zum Glied.<table><tr><td class='was'>Aufgabe</td><td><span class='m'>−3x · (2x − 4y + 5)</span></td></tr><tr><td class='was'><b>①</b>Faktor mal jedes Glied</td><td><span class='m'>= −3x · 2x − 3x · (−4y) − 3x · 5</span></td></tr><tr><td class='was'><b>②</b>Vorzeichen: minus mal minus = plus</td><td><span class='m'>= −6x² + 12xy − 15x</span></td></tr></table></div>
+<h2>1. Mit Hilfe <span class="be">Fülle die Kästchen aus.</span></h2><div class='luecke'><span class='m'>4 · (3a + 5) = 4 · 3a + 4 · <span class='fach' style='width:34px'></span> = <span class='fach' style='width:88px'></span></span></div><div class='luecke'><span class='m'>−2 · (x − 7) = −2 · x − 2 · (<span class='fach' style='width:34px'></span>) = <span class='fach' style='width:88px'></span></span></div>
+<h2>2. Jetzt du <span class="be">Rechne in Schritten wie im Muster.</span></h2>
+<div class="ueben"><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>a)</span><span class='m'>5 · (2x − 3y) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>b)</span><span class='m'>−4 · (3a + 2) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>c)</span><span class='m'>2x · (5x − 7) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>d)</span><span class='m'>−a · (4a − 3b + 1) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>e)</span><span class='m'>3 · (2x + 1) + 4 · (x − 2) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>f)</span><span class='m'>6 · (a − 2b) − 2 · (3a − 5b) =</span></div></div></div>
+<div class="check"><b>Diese Methode kann ich:</b> &nbsp; ☐ sicher &nbsp; ☐ fast &nbsp; ☐ noch üben</div>
+<footer>TT – Teaching Tools · Terme wiederholen und üben · B · Faktor mal Klammer</footer>
+</section><section class="page">
+<header><div><div class="kicker" style="color:#0f766e">Terme · Wiederholen und üben · Teil 3 von 7</div>
+<h1><span class="zeichen" style="background:#0f766e"><span>×</span></span> C · Klammer mal Klammer</h1></div>
+<div class="kopf">Name: ____________________ &nbsp; Klasse: ______ &nbsp; Datum: __________</div></header>
+
+<div class="muster" style="border-left-color:#0f766e"><b style="color:#0f766e">So geht's:</b> <b>Jedes mal jedes</b>: vorne · vorne, vorne · hinten, hinten · vorne, hinten · hinten – dann zusammenfassen.<table><tr><td class='was'>Aufgabe</td><td><span class='m'>(2x + 3) · (x − 4)</span></td></tr><tr><td class='was'><b>①</b>Jedes Glied mal jedes</td><td><span class='m'>= 2x · x − 2x · 4 + 3 · x − 3 · 4</span></td></tr><tr><td class='was'><b>②</b>Produkte ausrechnen</td><td><span class='m'>= 2x² − 8x + 3x − 12</span></td></tr><tr><td class='was'><b>③</b>Mitte zusammenfassen</td><td><span class='m'>= 2x² − 5x − 12</span></td></tr></table></div>
+<h2>1. Mit Hilfe <span class="be">Fülle die Kästchen aus.</span></h2><div class='luecke'><span class='m'>(x + 5) · (x + 2) = x² + <span class='fach' style='width:34px'></span>x + 5x + <span class='fach' style='width:34px'></span> = <span class='fach' style='width:124px'></span></span></div><div class='luecke'><span class='m'>(a − 3) · (a + 8) = a² + 8a − <span class='fach' style='width:34px'></span> − <span class='fach' style='width:34px'></span> = <span class='fach' style='width:124px'></span></span></div>
+<h2>2. Jetzt du <span class="be">Rechne in Schritten wie im Muster.</span></h2>
+<div class="ueben"><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>a)</span><span class='m'>(x + 4) · (x + 7) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>b)</span><span class='m'>(a − 5) · (a + 2) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>c)</span><span class='m'>(y − 6) · (y − 4) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>d)</span><span class='m'>(3x + 2) · (x − 5) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>e)</span><span class='m'>(2a + b) · (a + 4b) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>f)</span><span class='m'>(5x − 2) · (2x − 3) =</span></div></div></div>
+<div class="check"><b>Diese Methode kann ich:</b> &nbsp; ☐ sicher &nbsp; ☐ fast &nbsp; ☐ noch üben</div>
+<footer>TT – Teaching Tools · Terme wiederholen und üben · C · Klammer mal Klammer</footer>
+</section><section class="page">
+<header><div><div class="kicker" style="color:#8b5cf6">Terme · Wiederholen und üben · Teil 4 von 7</div>
+<h1><span class="zeichen" style="background:#8b5cf6"><span>:</span></span> D · Summe dividieren</h1></div>
+<div class="kopf">Name: ____________________ &nbsp; Klasse: ______ &nbsp; Datum: __________</div></header>
+
+<div class="muster" style="border-left-color:#8b5cf6"><b style="color:#8b5cf6">So geht's:</b> <b>Jedes Glied</b> der Klammer wird durch den Teiler geteilt: Zahl durch Zahl, Variablen kürzen.<table><tr><td class='was'>Aufgabe</td><td><span class='m'>(18x² − 12x) : 6x</span></td></tr><tr><td class='was'><b>①</b>Jedes Glied durch den Teiler</td><td><span class='m'>= 18x² : 6x − 12x : 6x</span></td></tr><tr><td class='was'><b>②</b>Zahlen teilen, Variablen kürzen</td><td><span class='m'>= 3x − 2</span></td></tr></table></div>
+<h2>1. Mit Hilfe <span class="be">Fülle die Kästchen aus.</span></h2><div class='luecke'><span class='m'>(20a + 35) : 5 = 20a : 5 + 35 : <span class='fach' style='width:34px'></span> = <span class='fach' style='width:70px'></span></span></div><div class='luecke'><span class='m'>(14x² − 21x) : (−7x) = 14x² : (−7x) − 21x : (<span class='fach' style='width:43px'></span>) = <span class='fach' style='width:79px'></span></span></div>
+<h2>2. Jetzt du <span class="be">Rechne in Schritten wie im Muster.</span></h2>
+<div class="ueben"><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>a)</span><span class='m'>(24a − 16b) : 8 =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>b)</span><span class='m'>(15x² + 10x) : 5x =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>c)</span><span class='m'>(27y² − 9y) : 9y =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>d)</span><span class='m'>(16a²b − 24ab) : (−8a) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>e)</span><span class='m'>(30x³ + 18x²) : 6x² =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>f)</span><span class='m'>(12xy − 8x + 4x²) : 4x =</span></div></div></div>
+<div class="check"><b>Diese Methode kann ich:</b> &nbsp; ☐ sicher &nbsp; ☐ fast &nbsp; ☐ noch üben</div>
+<footer>TT – Teaching Tools · Terme wiederholen und üben · D · Summe dividieren</footer>
+</section><section class="page">
+<header><div><div class="kicker" style="color:#ea580c">Terme · Wiederholen und üben · Teil 5 von 7</div>
+<h1><span class="zeichen" style="background:#ea580c"><span>²</span></span> E · Binomische Formeln</h1></div>
+<div class="kopf">Name: ____________________ &nbsp; Klasse: ______ &nbsp; Datum: __________</div></header>
+
+<div class="muster" style="border-left-color:#ea580c"><b style="color:#ea580c">So geht's:</b> (a + b)² = a² + 2ab + b² &nbsp;·&nbsp; (a − b)² = a² − 2ab + b² &nbsp;·&nbsp; (a + b)(a − b) = a² − b²<table><tr><td class='was'>Aufgabe</td><td><span class='m'>(3x − 5)²</span></td></tr><tr><td class='was'><b>①</b>2. Formel mit a = 3x und b = 5</td><td><span class='m'>= (3x)² − 2 · 3x · 5 + 5²</span></td></tr><tr><td class='was'><b>②</b>Ausrechnen – auch die 3 quadrieren</td><td><span class='m'>= 9x² − 30x + 25</span></td></tr></table></div>
+<h2>1. Mit Hilfe <span class="be">Fülle die Kästchen aus.</span></h2><div class='luecke'><span class='m'>(x + 8)² = x² + 2 · x · <span class='fach' style='width:34px'></span> + <span class='fach' style='width:34px'></span>² = <span class='fach' style='width:133px'></span></span></div><div class='luecke'><span class='m'>(2a − 3) · (2a + 3) = (<span class='fach' style='width:34px'></span>)² − 3² = <span class='fach' style='width:79px'></span></span></div>
+<h2>2. Jetzt du <span class="be">Rechne in Schritten wie im Muster.</span></h2>
+<div class="ueben"><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>a)</span><span class='m'>(x + 9)² =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>b)</span><span class='m'>(y − 7)² =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>c)</span><span class='m'>(a + 10) · (a − 10) =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>d)</span><span class='m'>(4x + 1)² =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>e)</span><span class='m'>(5a − 3b)² =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>f)</span><span class='m'>(6 + 2x) · (6 − 2x) =</span></div></div></div>
+<div class="check"><b>Diese Methode kann ich:</b> &nbsp; ☐ sicher &nbsp; ☐ fast &nbsp; ☐ noch üben</div>
+<footer>TT – Teaching Tools · Terme wiederholen und üben · E · Binomische Formeln</footer>
+</section><section class="page">
+<header><div><div class="kicker" style="color:#0891b2">Terme · Wiederholen und üben · Teil 6 von 7</div>
+<h1><span class="zeichen" style="background:#0891b2"><span style='font-size:15px'>( )</span></span> F · Ausklammern</h1></div>
+<div class="kopf">Name: ____________________ &nbsp; Klasse: ______ &nbsp; Datum: __________</div></header>
+
+<div class="muster" style="border-left-color:#0891b2"><b style="color:#0891b2">So geht's:</b> Suche den <b>größten gemeinsamen Faktor</b> (Zahl und Variable), schreibe ihn vor die Klammer. Probe: wieder ausmultiplizieren.<table><tr><td class='was'>Aufgabe</td><td><span class='m'>12x² − 18x</span></td></tr><tr><td class='was'><b>①</b>Gemeinsamer Faktor: Zahl 6, Variable x</td><td><span class='m'>= 6x · 2x − 6x · 3</span></td></tr><tr><td class='was'><b>②</b>Faktor vor die Klammer</td><td><span class='m'>= 6x · (2x − 3)</span></td></tr></table></div>
+<h2>1. Mit Hilfe <span class="be">Fülle die Kästchen aus.</span></h2><div class='luecke'><span class='m'>10a + 25 = 5 · (<span class='fach' style='width:34px'></span> + <span class='fach' style='width:34px'></span>)</span></div><div class='luecke'><span class='m'>9x² + 6x = <span class='fach' style='width:34px'></span> · (3x + <span class='fach' style='width:34px'></span>)</span></div>
+<h2>2. Jetzt du <span class="be">Klammere so viel wie möglich aus.</span></h2>
+<div class="ueben"><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>a)</span><span class='m'>14x − 21 =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>b)</span><span class='m'>8a² + 12a =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>c)</span><span class='m'>18xy − 24y =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>d)</span><span class='m'>5x³ − 15x² =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>e)</span><span class='m'>16a²b + 40ab² =</span></div></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>f)</span><span class='m'>−9x − 27 =</span></div></div></div>
+<div class="check"><b>Diese Methode kann ich:</b> &nbsp; ☐ sicher &nbsp; ☐ fast &nbsp; ☐ noch üben</div>
+<footer>TT – Teaching Tools · Terme wiederholen und üben · F · Ausklammern</footer>
+</section><section class="page">
+<header><div><div class="kicker" style="color:#dc2626">Terme · Wiederholen und üben · Teil 7 von 7</div>
+<h1><span class="zeichen" style="background:#dc2626"><span>?</span></span> Gemischt: Welche Methode?</h1></div>
+<div class="kopf">Name: ____________________ &nbsp; Klasse: ______ &nbsp; Datum: __________</div></header>
+
+<div class="muster" style="border-left-color:#dc2626"><b style="color:#dc2626">So gehst du vor:</b> Schau dir die Aufgabe an, entscheide dich
+<b>vor dem Rechnen</b> für die Methode (manchmal sind es mehrere) und trage die Buchstaben ein.<div class="legende" style="margin-top:5px"><div><b style='color:#db2777'>A</b> Klammern auflösen</div><div><b style='color:#2563eb'>B</b> Faktor mal Klammer</div><div><b style='color:#0f766e'>C</b> Klammer mal Klammer</div><div><b style='color:#8b5cf6'>D</b> Summe dividieren</div><div><b style='color:#ea580c'>E</b> Binomische Formeln</div><div><b style='color:#0891b2'>F</b> Ausklammern</div></div></div>
+<h2>Aufgaben <span class="be">Vereinfache – oder schreibe als Produkt, wenn es dabeisteht.</span></h2>
+<div class="ueben"><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>a)</span><span class='m'>(4x − 3)² =</span></div><span class='wahl'>Methode: ______</span></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>b)</span><span class='m'>7a − (2a − 9) =</span></div><span class='wahl'>Methode: ______</span></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>c)</span><span class='m'>−5x · (x − 2y) =</span></div><span class='wahl'>Methode: ______</span></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>d)</span><span class='m'>(x − 9) · (x + 3) =</span></div><span class='wahl'>Methode: ______</span></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>e)</span><span class='m'>(42a² − 28a) : 14a =</span></div><span class='wahl'>Methode: ______</span></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>f)</span><span class='m'>20x² − 30x =</span><span class='produkt'>als Produkt!</span></div><span class='wahl'>Methode: ______</span></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>g)</span><span class='m'>(7 − a) · (7 + a) =</span></div><span class='wahl'>Methode: ______</span></div><div class='karte'><svg class='karo'><rect width='100%' height='100%' fill='url(#karo)'/></svg><div class='frage'><span class='nr'>h)</span><span class='m'>3 · (x + 4) − (x − 2) · (x + 5) =</span></div><span class='wahl'>Methode: ______</span></div></div>
+<footer>TT – Teaching Tools · Terme wiederholen und üben · Gemischt: Welche Methode?</footer>
+</section>
+<script>const zu=(e)=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1;
+const bad=[...document.querySelectorAll('.page')].flatMap((p,i)=>[p,...p.querySelectorAll('.liste,.karte,.gedruckt,.weg')]
+.filter(zu).map(e=>[i+1,e.className,e.textContent.slice(0,30)]));
+document.body.setAttribute('data-overflow', JSON.stringify(bad));</script></body></html>

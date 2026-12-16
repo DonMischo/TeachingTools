@@ -14,6 +14,8 @@ export type Laeufer = {
   dauer_ms: number | null;
   /** Punkte im Ziel vom Server: A/min × (1 − Fehlerquote)² */
   wertung?: number | null;
+  /** Mitspielende Lehrkraft: kommt nur bei ihr selbst an, steht unten und bekommt keinen Platz. */
+  lehrkraft?: boolean;
 };
 
 function tempo(l: Laeufer): number | null {
@@ -56,7 +58,7 @@ export function Rennbahn({
           const selbst = ich != null && l.id === ich;
           return (
             <li key={l.id} data-laeufer={l.id} className="flex items-center gap-3">
-              <span className="w-6 text-sm tabular-nums text-muted text-right">{i + 1}.</span>
+              <span className="w-6 text-sm tabular-nums text-muted text-right">{l.lehrkraft ? "" : `${i + 1}.`}</span>
               <span className={"w-28 sm:w-36 truncate text-sm " + (selbst ? "font-black text-accent" : "")}>
                 {l.name}
               </span>
@@ -87,7 +89,7 @@ export function Rennbahn({
         return (
           <li key={l.id} data-laeufer={l.id} className="flex items-center gap-3">
             <span className="w-6 text-sm tabular-nums text-muted text-right">
-              {fertig ? `${i + 1}.` : ""}
+              {fertig && !l.lehrkraft ? `${i + 1}.` : ""}
             </span>
             <span className={"w-28 sm:w-36 truncate text-sm " + (selbst ? "font-black text-accent" : "")}>
               {l.name}

@@ -8,7 +8,7 @@
 import type { ReactNode } from "react";
 import { SzeneBild } from "@/components/szene/SzeneBild";
 import { SZENEN_VORLAGEN, zielIds, type GraphPunkt, type GraphTerm, type Szene } from "@/lib/szene";
-import type { Flaeche, Kreis, Marke, Pt, Skizze, Strecke, Winkel } from "@/lib/geometrie/skizze";
+import type { Flaeche, Kreis, Marke, Pt, Skizze, Strecke, Winkel } from "@/lib/bausteine/geometrie/skizze";
 import { Gruppe, ZeilenKnoepfe, move } from "./felder";
 import { BildFelder, DiagrammFelder, PcFelder, PseFelder, VulkanFelder, type Bilder } from "./SzeneFelderMehr";
 

@@ -9,7 +9,7 @@ import { useState, type ReactNode } from "react";
 import {
   BASEN, HEX_FARBEN, INDEX, abziehWeg, divisionsWeg, farbe, lies, paeckchen, schreibe, spalte, ziffer, zuDezimalWeg, type Basis,
 } from "@/lib/stellenwert";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { HexFarbig, ZaehlwerkAnzeige } from "./teile";
 
 function Karte({ titel, children, breit = false }: { titel: ReactNode; children: ReactNode; breit?: boolean }) {

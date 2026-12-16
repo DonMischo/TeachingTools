@@ -7,8 +7,8 @@
  * wandert mit, wenn man B oder r ändert.
  */
 import { useRef, useState } from "react";
-import { Regler } from "@/components/groessen/bausteine";
-import { z } from "@/lib/prozent";
+import { Regler } from "@/components/bausteine/regler";
+import { z } from "@/lib/bausteine/zahlen";
 import { LAGE_NAME, lage, sehneImAbstand, type Lage } from "@/lib/kreis";
 import { auf, svgPunkt, winkelVon } from "./ziehen";
 

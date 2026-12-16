@@ -11,7 +11,7 @@ import { Raten } from "@/components/ki/Raten";
 import { KORPORA } from "@/lib/ki/korpora";
 import { trainiere, woerterAus } from "@/lib/ki/trainieren";
 import { fortsetzungen, type Wort } from "@/lib/ki/wortnetz";
-import { rng } from "@/lib/ki/rng";
+import { rng } from "@/lib/bausteine/rng";
 
 /**
  * Wo die Station mit dem Grund-Seed anfängt.

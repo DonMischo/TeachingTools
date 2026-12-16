@@ -11,7 +11,7 @@
  */
 import { useState, type ReactNode } from "react";
 import { wahl, zahl, type Vorgabe } from "@/lib/vorgabe";
-import Aufgabenblatt from "@/components/geometrie/Aufgabenblatt";
+import Aufgabenblatt from "@/components/bausteine/geometrie/Aufgabenblatt";
 import { ANWENDUNG_ARTEN, UEBUNG_ARTEN, erzeugeAnwendung, erzeugeUebung } from "@/lib/kreis-aufgaben";
 import KreisLabor from "./KreisLabor";
 import Geraden from "./Geraden";

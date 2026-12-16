@@ -1,0 +1,64 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "erdaufbau",
+  "titel": "Aufbau der Erde",
+  "icon": "🌍",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/erdaufbau",
+  "beschreibung": "Die Erde im Keilschnitt: Schalen abziehen, Temperatur, Druck, Dichte und Zähigkeit bis zum Kern, Erdbebenwellen mit Schattenzonen und ein echter Löser für die Mantelkonvektion.",
+  "farbe": "#ea580c",
+  "reihenfolge": 120,
+  "faecher": [
+    "Geografie",
+    "Physik"
+  ],
+  "komponente": "@/components/erde/ErdAufbau",
+  "braucht": ["sonnensystem"],
+  "ansicht": "@/lib/erdaufbau/sitzung#erdaufbauAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "keil|profil|wellen|konvektion|wissen"
+    },
+    "objekt": "globus"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Der Schalenbau der Erde von der Kruste bis zum inneren Kern: Gesteine, Minerale, Zustand, Temperatur, Druck, Dichte und Zähigkeit — und wie man das mit Erdbebenwellen herausgefunden hat. Die Zahlen folgen dem Referenzmodell PREM; rechnet ganz im Browser.",
+    "sections": [
+      {
+        "label": "🌍 Keilschnitt",
+        "text": "Die Erde in 3D mit herausgeschnittenem Keil (Achtel oder Pol zu Pol, Öffnung 30–180°). Ziehen dreht, Mausrad zoomt. Eine Schicht antippen zeigt Tiefe, Dicke, Temperatur, Druck, Dichte, Wellengeschwindigkeit, Zähigkeit, Anteil an Volumen und Masse, Gesteine und Minerale. »Schale abziehen« hebt die äußerste Schicht ab, bis nur der innere Kern bleibt. Farben nach Schichten, Temperatur, Dichte oder fest/flüssig; »Außen dicker« überhöht die in Wahrheit hauchdünne Kruste. Das Quiz fragt nach einer Schicht, man tippt sie an."
+      },
+      {
+        "label": "🔥 Konvektion im Keil",
+        "text": "Auf den Schnittflächen des Mantels läuft eine echte Strömungsrechnung: Heißes Gestein steigt in Säulen auf, kaltes sinkt ab; die Punkte zeigen, wie der feste Mantel über Jahrmillionen fließt. Unten rechts stehen die vergangene Modellzeit und wie viele Millionen Jahre je Sekunde vergehen; der Regler »Tempo« (🐢–🐇) stellt den Zeitraffer ein, auch im Reiter »Mantelkonvektion«."
+      },
+      {
+        "label": "📉 Tiefenprofil",
+        "text": "Temperatur (mit Schmelzkurve), Druck, Dichte, P- und S-Wellen, Zähigkeit (logarithmisch, mit Wasser, Honig, Asphalt und Gletschereis zum Vergleich) und Schwere nebeneinander von 0 bis 6371 km oder nur die oberen 1000 km. Mit der Maus über das Bild fahren liest alle Werte einer Tiefe ab. Daran sieht man, warum die Asthenosphäre fließt und der innere Kern trotz 5400 °C fest ist."
+      },
+      {
+        "label": "〰️ Erdbebenwellen",
+        "text": "Ein Beben sendet P- und S-Wellen durch die Erde, gerechnet mit dem Brechungsgesetz für die Kugel. Sichtbar werden die gebogenen Bahnen, der S-Schatten ab 103° und der P-Schatten zwischen 103° und 142°. Drei Erdmodelle zeigen die Entdeckungsgeschichte: überall gleich (kein Schatten), mit flüssigem Kern (Oldham, Gutenberg) und mit festem Innenkern (Lehmann 1936)."
+      },
+      {
+        "label": "🔥 Mantelkonvektion",
+        "text": "Der Strömungslöser zum Ausprobieren: Zähigkeit (Rayleigh-Zahl) einstellen, Heizung durch den Kern und/oder Radioaktivität, ein Kontinent als Deckel, unter dem sich Wärme staut. Ins Bild tippen setzt einen heißen Fleck, mit Umschalt oder Rechtsklick einen kalten. Angezeigt werden Modellzeit, Strömung in cm/Jahr und wie viel mehr Wärme als durch reine Leitung transportiert wird."
+      },
+      {
+        "label": "📘 Wissen",
+        "text": "Zusammensetzung von Erde und Kruste, Woher wissen wir das, Wärmequellen, Geodynamo, alle Schichten als Tabelle und Quellen."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet)."
+      }
+    ]
+  }
+}

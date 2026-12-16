@@ -9,6 +9,7 @@
  */
 import { MEDIEN } from "./medien";
 import { ERPROBT_IDS, type ErprobtId } from "./erprobt";
+import { kontoSchluessel } from "@/lib/person";
 
 const SCHLUESSEL = "hp_medien_fortschritt";
 
@@ -30,11 +31,11 @@ export function sauber(roh: unknown): Fortschritt {
 }
 
 export function lies(): Fortschritt {
-  try { return sauber(JSON.parse(localStorage.getItem(SCHLUESSEL) ?? "null")); } catch { return leer(); }
+  try { return sauber(JSON.parse(localStorage.getItem(kontoSchluessel(SCHLUESSEL)) ?? "null")); } catch { return leer(); }
 }
 
 export function schreibe(f: Fortschritt): Fortschritt {
-  try { localStorage.setItem(SCHLUESSEL, JSON.stringify(f)); } catch { /* privates Fenster */ }
+  try { localStorage.setItem(kontoSchluessel(SCHLUESSEL), JSON.stringify(f)); } catch { /* privates Fenster */ }
   return f;
 }
 

@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react";
 import { ziffer } from "@/lib/stellenwert";
 import { farbAbstand, farbSterne, hexFarbe, zielFarbe, type Rgb } from "@/lib/farbmodelle";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { useSimMelden } from "@/hooks/useSimStand";
 
 const RUNDEN = 5;

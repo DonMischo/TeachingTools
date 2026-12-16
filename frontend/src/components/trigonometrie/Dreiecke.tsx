@@ -11,7 +11,7 @@ import {
   ECKE, FAELLE, GEGENUEBER, GROESSEN, SEITEN, WINKEL, ZEICHEN, cosG, ecken, istSeite, loese, loeseRechtwinklig,
   sinG, wert, type Dreieck, type Gegeben, type Groesse, type Loesung, type Punkt, type Winkel,
 } from "@/lib/trigonometrie";
-import { leseZahl } from "@/lib/prozent";
+import { leseZahl } from "@/lib/bausteine/zahlen";
 
 const BW = 620, BH = 360, RAND = 50;
 type Ecken = Record<"A" | "B" | "C", Punkt>;

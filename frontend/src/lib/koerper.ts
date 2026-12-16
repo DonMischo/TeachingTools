@@ -6,7 +6,7 @@
  * Koordinaten wie in three.js: x nach rechts, y nach oben, z zum Betrachter.
  * Jeder Körper steht auf der Ebene y = 0 (die Kugel liegt darauf).
  */
-import { runde, z } from "@/lib/prozent";
+import { runde, z } from "@/lib/bausteine/zahlen";
 
 export type V3 = [number, number, number];
 

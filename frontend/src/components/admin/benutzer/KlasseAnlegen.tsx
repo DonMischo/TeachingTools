@@ -1,7 +1,8 @@
 "use client";
 /**
- * Klasse mit anonymen Zugängen anlegen: Kürzel (»5b«) und Anzahl, der Server
- * hängt je Konto zwei Buchstaben an (»5bgt«) und vergibt Passwörter. Danach
+ * Klasse mit anonymen Zugängen anlegen: Kürzel (»5b«) und Anzahl. Der
+ * Benutzername ist die Abschlussklasse plus zwei Buchstaben (»AK2033bgt«) und
+ * bleibt damit über die Schuljahre gleich; dazu gibt es Passwörter. Danach
  * gibt es die Liste als CSV und als Kärtchen zum Ausschneiden.
  *
  * Wofür: Kinder treten über den QR einer Sitzung mit eigenem Zugang bei,
@@ -12,6 +13,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, type ClassAccountsOut, type ClassOut } from "@/lib/api";
 import { useToast } from "@/contexts/ToastContext";
 import type { Zugang } from "@/lib/benutzer/zugaenge";
+import { akCode } from "@/lib/schoolyear";
 import { apiErr, ZugangsListe } from "./gemeinsam";
 
 export const KLASSEN_KUERZEL = /^[A-Za-z0-9]{1,8}$/;
@@ -37,7 +39,7 @@ export function KlasseAnlegen({ classes, schuelerJeKlasse, onFertig }: {
   const kuerzelOk = KLASSEN_KUERZEL.test(kuerzel);
   const anzahlOk = Number.isInteger(anzahl) && anzahl >= 1 && anzahl <= MAX_KONTEN;
   const vorhanden = classes.find(c => c.code.toLowerCase() === kuerzel.toLowerCase());
-  const prefix = kuerzel.toLowerCase();
+  const prefix = vorhanden?.ak_code ?? akCode(kuerzel) ?? kuerzel.toLowerCase();
 
   const mut = useMutation({
     mutationFn: () => api.students.createClassAccounts(kuerzel, anzahl),

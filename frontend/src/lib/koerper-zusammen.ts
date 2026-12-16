@@ -4,10 +4,10 @@
  * fallen die Flächen weg, an denen die Teile aneinanderstoßen — die sind
  * verdeckt. Bausteine für die 3D-Ansicht und das Schrägbild gleich dazu.
  */
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import { ist, liegendesPrisma, masseIn, prismaAus, type Feld, type Masse, type Polyeder, type Rund, type V3 } from "@/lib/koerper";
 import { skizzePoly, skizzeStapel, schraeg, type Mass } from "@/lib/koerper-skizze";
-import type { Skizze, Zug } from "@/lib/geometrie/skizze";
+import type { Skizze, Zug } from "@/lib/bausteine/geometrie/skizze";
 
 export type ZKey = "haus" | "silo" | "turm" | "werkstueck" | "eistuete";
 export const Z_REIHE: ZKey[] = ["haus", "silo", "turm", "werkstueck", "eistuete"];

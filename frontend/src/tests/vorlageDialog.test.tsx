@@ -1,4 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
+// Ausgeschaltete Sims prüft SimAus.test; hier ist alles an.
+vi.mock("@/hooks/useSimAus", () => ({ useSimAus: () => ({ aus: () => false, laedt: false }) }));
 import { render, screen, fireEvent } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 

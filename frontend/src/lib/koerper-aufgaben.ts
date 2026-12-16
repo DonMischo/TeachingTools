@@ -5,12 +5,12 @@
  * Kerze), dazu die Paare fürs Spiel »Wer fasst mehr?«. Reine Rechnung; die
  * Schrägbilder kommen aus lib/koerper-skizze.ts.
  */
-import { z } from "@/lib/prozent";
-import { auswahl, eins, ganz, gesucht, type Art, type Sachaufgabe, type Zufall } from "@/lib/geometrie/aufgabe";
+import { z } from "@/lib/bausteine/zahlen";
+import { auswahl, eins, ganz, gesucht, type Art, type Sachaufgabe, type Zufall } from "@/lib/bausteine/geometrie/aufgabe";
 import { KOERPER, KOERPER_REIHE, ist, liegendesPrisma, prismaAus, pyramideAus, type KoerperKey, type Masse } from "@/lib/koerper";
 import { skizzeKoerper, skizzeNetz, skizzePoly } from "@/lib/koerper-skizze";
 import { ZUSAMMEN, Z_REIHE, skizzeZusammen } from "@/lib/koerper-zusammen";
-import type { Skizze } from "@/lib/geometrie/skizze";
+import type { Skizze } from "@/lib/bausteine/geometrie/skizze";
 
 export type UebungsArt = "volumen" | "oberflaeche" | "rueckwaerts" | "euler" | "einheiten" | "erkennen" | "diagonale" | "zusammengesetzt";
 export const UEBUNG_ARTEN: Art<UebungsArt>[] = [

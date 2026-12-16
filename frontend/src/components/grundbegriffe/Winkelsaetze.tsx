@@ -8,9 +8,9 @@
  * »Üben« fragt nach dem Partner eines Winkels.
  */
 import { useState } from "react";
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import { BEZIEHUNGEN, WINKEL_IDS, norm, partner, polar, richtung, teile, winkelGroesse, type Beziehung, type WinkelId } from "@/lib/grundbegriffe";
-import { LEER, zaehle } from "@/components/prozent/ui";
+import { LEER, zaehle } from "@/components/bausteine/ui";
 import { useZiehen } from "./ziehen";
 import { useMelden } from "@/components/mathe/MatheStand";
 

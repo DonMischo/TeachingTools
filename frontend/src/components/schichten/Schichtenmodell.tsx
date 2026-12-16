@@ -19,7 +19,7 @@ import Wissen from "./Wissen";
 import Fehlersuche from "./Fehlersuche";
 import Mission from "./spiel/Mission";
 import { SimKopf } from "@/components/SimKopf";
-import { BinaerrechnerKnopf } from "@/components/simulationen/Binaerrechner";
+import { BinaerrechnerKnopf } from "@/components/bausteine/Binaerrechner";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 const REITER = [

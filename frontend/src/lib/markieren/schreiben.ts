@@ -6,7 +6,7 @@
  * Rein rechnend: Lektionen, Prüfen und »welche Tasten brauche ich für das
  * nächste Zeichen?«. Die Bildschirmtastatur kommt aus dem 10-Finger-Trainer.
  */
-import { zeichenZuTaste, umschaltFuer } from "@/lib/tippen/layout";
+import { zeichenZuTaste, umschaltFuer } from "@/lib/bausteine/tastaturLayout";
 
 export type SchreibLektion = {
   id: string;

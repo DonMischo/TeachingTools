@@ -8,7 +8,7 @@
  */
 import { useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import Mengenbild from "./Mengenbild";
 import Zahlenstrahl from "./Zahlenstrahl";
 import Steckbriefe from "./Steckbriefe";

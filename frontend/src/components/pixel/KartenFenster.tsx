@@ -4,8 +4,9 @@
  * Randkacheln), rechts die Karte. Gelände sucht sich je Feld die passende Randkachel selbst aus.
  */
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
-import { MAX_SEITE, neuesProjekt, zusammensetzenIndex, type Projekt } from "@/lib/pixel/dokument";
-import { feldBild, fuelleKarte, gelaendeTags, karteGroesse, MAX_KARTE, neueKarte, setzeFeld, type Pinsel } from "@/lib/pixel/karte";
+import { MAX_BILDER, MAX_SEITE, neuesProjekt, zusammensetzenIndex, type Projekt } from "@/lib/pixel/dokument";
+import { AUTO_BILDER, feldBild, fuelleKarte, gelaendeTags, karteGroesse, lageDrehen, lageSpiegeln, MAX_KARTE, neueKarte, setzeFeld, type Pinsel } from "@/lib/pixel/karte";
+import { drehen90, spiegelnH } from "@/lib/pixel/werkzeuge";
 import { bildCanvas, dateiname, herunterladen } from "./leinwand";
 import { Fenster } from "./Dialog";
 import { SCHACH } from "./PixelStudio";
@@ -13,6 +14,17 @@ import { SCHACH } from "./PixelStudio";
 type Wz = "malen" | "leeren" | "fuellen";
 /** größte Seite der Karten-Leinwand in Bildschirmpixeln */
 const MAX_ANZEIGE = 4096;
+
+/** ein Kachelbild in seiner Lage (gespiegelt, gedreht) zeichnen */
+function kachelZeichnen(ctx: CanvasRenderingContext2D, bild: CanvasImageSource, x: number, y: number, w: number, h: number, d: number) {
+  if (!d) return ctx.drawImage(bild, x, y, w, h);
+  ctx.save();
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.rotate((d & 3) * Math.PI / 2);
+  if (d & 4) ctx.scale(-1, 1);
+  ctx.drawImage(bild, -w / 2, -h / 2, w, h);
+  ctx.restore();
+}
 
 export function KartenFenster({ p, ver, bild, name, nurLesen, merke, neu, neuesProjekt: anlegen, schliessen }: {
   p: Projekt; ver: number; bild: number; name: string; nurLesen: boolean; merke: () => void; neu: () => void;
@@ -23,6 +35,9 @@ export function KartenFenster({ p, ver, bild, name, nurLesen, merke, neu, neuesP
   const [pinsel, setPinsel] = useState<Pinsel>({ bild });
   const [gitter, setGitter] = useState(true);
   const [hover, setHover] = useState(-1);
+  // Lage, in der die nächste Kachel gesetzt wird
+  const [lage, setLage] = useState(0);
+  const [zeit, setZeit] = useState(0);
   // läuft ein Strich? dazu das zuletzt gesetzte Feld (jedes Feld nur einmal je Bewegung)
   const zug = useRef(false), letztes = useRef(-1);
   const k = p.karte, tw = p.breite, th = p.hoehe;
@@ -30,6 +45,14 @@ export function KartenFenster({ p, ver, bild, name, nurLesen, merke, neu, neuesP
   const zooms = [1, 2, 3, 4, 6, 8].filter(z => !k || Math.max(k.w * tw, k.h * th) * z <= MAX_ANZEIGE);
   const [zoomWahl, setZoom] = useState(Math.max(1, Math.min(4, Math.floor(48 / Math.max(tw, th)))));
   const zoom = zooms.includes(zoomWahl) ? zoomWahl : zooms[zooms.length - 1] ?? 1;
+  const quadratisch = tw === th;
+  const animationen = p.tags.filter(t => t.bis > t.von && t.bis - t.von + 1 !== AUTO_BILDER && t.bis < p.bilder.length);
+  const bewegt = !!k?.gelaende.some(g => g?.startsWith("~"));
+  useEffect(() => {
+    if (!bewegt) return;
+    const start = Date.now(), t = setInterval(() => setZeit(Date.now() - start), 60);
+    return () => clearInterval(t);
+  }, [bewegt]);
   // Kachelbilder einmal je Änderung
   const kacheln = useMemo(() => p.bilder.map((_, i) => bildCanvas(p, i)),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- ver zeigt Änderungen am Projekt an
@@ -42,8 +65,8 @@ export function KartenFenster({ p, ver, bild, name, nurLesen, merke, neu, neuesP
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, c.width, c.height);
     for (let i = 0; i < k.w * k.h; i++) {
-      const b = feldBild(k, p.tags, i), x = i % k.w, y = (i - x) / k.w;
-      if (b >= 0 && kacheln[b]) ctx.drawImage(kacheln[b], x * tw * zoom, y * th * zoom, tw * zoom, th * zoom);
+      const b = feldBild(k, p.tags, i, p.bilder, zeit), x = i % k.w, y = (i - x) / k.w;
+      if (b >= 0 && kacheln[b]) kachelZeichnen(ctx, kacheln[b], x * tw * zoom, y * th * zoom, tw * zoom, th * zoom, k.dreh?.[i] ?? 0);
     }
     if (gitter) {
       ctx.strokeStyle = "rgba(0,0,0,0.25)"; ctx.lineWidth = 1; ctx.beginPath();
@@ -52,7 +75,7 @@ export function KartenFenster({ p, ver, bild, name, nurLesen, merke, neu, neuesP
       ctx.stroke();
     }
     if (hover >= 0) { ctx.strokeStyle = "#ff00d4"; ctx.lineWidth = 2; ctx.strokeRect((hover % k.w) * tw * zoom + 1, Math.floor(hover / k.w) * th * zoom + 1, tw * zoom - 2, th * zoom - 2); }
-  }, [k, p.tags, kacheln, tw, th, zoom, gitter, hover, ver]);
+  }, [k, p.tags, p.bilder, kacheln, tw, th, zoom, gitter, hover, ver, zeit]);
 
   const feld = (e: RPointerEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -60,20 +83,23 @@ export function KartenFenster({ p, ver, bild, name, nurLesen, merke, neu, neuesP
     return x >= 0 && y >= 0 && x < k!.w && y < k!.h ? y * k!.w + x : -1;
   };
   const anwenden = (i: number, rechts: boolean) => {
-    const pz = rechts || wz === "leeren" ? { leer: true as const } : pinsel;
+    const pz: Pinsel = rechts || wz === "leeren" ? { leer: true } : "gelaende" in pinsel ? pinsel : { ...pinsel, dreh: lage };
     if (wz === "fuellen") fuelleKarte(p.karte!, i, pz); else setzeFeld(p.karte!, i, pz);
     neu();
   };
   const groesse = (w: number, h: number) => { if (nurLesen) return; merke(); p.karte = karteGroesse(p.karte!, Math.max(1, Math.min(MAX_KARTE, w)), Math.max(1, Math.min(MAX_KARTE, h))); neu(); };
 
-  /** Karte in Pixeln (je Feld das zusammengesetzte Bild) */
-  const alsIndex = () => {
+  /** Karte in Pixeln (je Feld das zusammengesetzte Bild), zum Zeitpunkt `ms` */
+  const alsIndex = (ms = 0) => {
     const W = k!.w * tw, H = k!.h * th, z = new Uint8Array(W * H), cache = new Map<number, Uint8Array>();
     for (let i = 0; i < k!.w * k!.h; i++) {
-      const b = feldBild(k!, p.tags, i);
+      const b = feldBild(k!, p.tags, i, p.bilder, ms);
       if (b < 0) continue;
       if (!cache.has(b)) cache.set(b, zusammensetzenIndex(p, b));
-      const q = cache.get(b)!, x0 = (i % k!.w) * tw, y0 = Math.floor(i / k!.w) * th;
+      const d = k!.dreh?.[i] ?? 0, x0 = (i % k!.w) * tw, y0 = Math.floor(i / k!.w) * th;
+      let q = cache.get(b)!;
+      if (d & 4) q = spiegelnH(q, tw, th);
+      for (let r = 0, bw = tw, bh = th; r < (d & 3); r++, [bw, bh] = [bh, bw]) q = drehen90(q, bw, bh);
       for (let y = 0; y < th; y++) z.set(q.subarray(y * tw, (y + 1) * tw), (y0 + y) * W + x0);
     }
     return { z, W, H };
@@ -81,16 +107,24 @@ export function KartenFenster({ p, ver, bild, name, nurLesen, merke, neu, neuesP
   const png = () => {
     const c = document.createElement("canvas"), ctx = c.getContext("2d");
     c.width = k!.w * tw; c.height = k!.h * th;
-    if (ctx) for (let i = 0; i < k!.w * k!.h; i++) { const b = feldBild(k!, p.tags, i); if (b >= 0) ctx.drawImage(kacheln[b], (i % k!.w) * tw, Math.floor(i / k!.w) * th); }
+    if (ctx) ctx.imageSmoothingEnabled = false;
+    if (ctx) for (let i = 0; i < k!.w * k!.h; i++) { const b = feldBild(k!, p.tags, i, p.bilder); if (b >= 0) kachelZeichnen(ctx, kacheln[b], (i % k!.w) * tw, Math.floor(i / k!.w) * th, tw, th, k!.dreh?.[i] ?? 0); }
     herunterladen(`${dateiname(name)}-karte.png`, c.toDataURL("image/png"));
   };
   const alsProjekt = () => {
-    const { z, W, H } = alsIndex(), q = neuesProjekt(W, H, [...p.palette]);
-    q.zellen[q.ebenen[0].id] = [z];
+    // mit animierten Kacheln: so viele Bilder wie die längste Animation, jedes so lang wie ihr Bild dort
+    const laengste = animationen.filter(t => k!.gelaende.includes(`~${t.name}`)).sort((a, b) => (b.bis - b.von) - (a.bis - a.von))[0];
+    const n = laengste ? Math.min(MAX_BILDER, laengste.bis - laengste.von + 1) : 1;
+    const dauern = Array.from({ length: n }, (_, i) => (laengste ? p.bilder[laengste.von + i].dauer : 120));
+    const bilder = dauern.map((_, i) => alsIndex(dauern.slice(0, i).reduce((s, d) => s + d, 0)));
+    const { W, H } = bilder[0], q = neuesProjekt(W, H, [...p.palette]);
+    q.bilder = dauern.map(dauer => ({ dauer }));
+    q.zellen[q.ebenen[0].id] = bilder.map(b => b.z);
     anlegen(`${name} (Karte)`, q);
   };
 
   const wzKnopf = (w: Wz, t: string, titel: string) => <button className={`chip ${wz === w ? "chip-on" : ""}`} title={titel} onClick={() => setWz(w)}>{t}</button>;
+  const lageKnopf = (t: string, titel: string, f: (d: number) => number) => <button className="chip px-1.5" title={titel} onClick={() => setLage(f)}>{t}</button>;
   const kachelKnopf = (b: number, titel: string, gewaehlt: boolean, wahl: Pinsel, text?: string) => (
     <button key={titel} title={titel} onClick={() => { setPinsel(wahl); if (wz === "leeren") setWz("malen"); }}
       className={`rounded p-0.5 border flex flex-col items-center ${gewaehlt ? "border-accent bg-accent/10" : "border-line hover:bg-surface-hover"}`}>
@@ -112,6 +146,12 @@ export function KartenFenster({ p, ver, bild, name, nurLesen, merke, neu, neuesP
           {wzKnopf("malen", "✏️ Malen", "Kachel oder Gelände setzen (Rechtsklick leert)")}
           {wzKnopf("leeren", "🧽 Leeren", "Felder leeren")}
           {wzKnopf("fuellen", "🪣 Füllen", "zusammenhängende gleiche Felder füllen")}
+          <span className="flex items-center gap-0.5" role="group" aria-label="Lage der Kachel">
+            {lageKnopf("↻", quadratisch ? "nächste Kacheln um 90° gedreht setzen" : "nächste Kacheln um 180° gedreht setzen (nicht quadratisch)", d => lageDrehen(d, quadratisch))}
+            {lageKnopf("⇆", "links/rechts gespiegelt setzen", lageSpiegeln)}
+            {lageKnopf("⇅", "oben/unten gespiegelt setzen", d => lageDrehen(lageDrehen(lageSpiegeln(d))))}
+            {lage > 0 && <button className="chip chip-on px-1.5" title="Lage zurücksetzen" onClick={() => setLage(0)}>{(lage & 3) * 90}°{lage & 4 ? " ⇆" : ""} ✕</button>}
+          </span>
           <span className="w-px self-stretch bg-line" />
           <label className="flex items-center gap-1">Felder
             <input type="number" className="input w-16 py-0.5" min={1} max={MAX_KARTE} value={k.w} onChange={e => groesse(+e.target.value || 1, k.h)} />×
@@ -129,6 +169,10 @@ export function KartenFenster({ p, ver, bild, name, nurLesen, merke, neu, neuesP
               <span className="text-xs font-bold text-muted">Gelände (Auto-Tiling)</span>
               <div className="flex flex-wrap gap-1">{gelaende.map(t => kachelKnopf(t.von + 15, `Gelände »${t.name}«: Randkacheln suchen sich je Feld selbst aus`, "gelaende" in pinsel && pinsel.gelaende === t.name, { gelaende: t.name }, t.name))}</div>
             </>}
+            {animationen.length > 0 && <>
+              <span className="text-xs font-bold text-muted">Animiert (Tags)</span>
+              <div className="flex flex-wrap gap-1">{animationen.map(t => kachelKnopf(t.von, `Animation »${t.name}«: das Feld spielt die Bilder ${t.von + 1}–${t.bis + 1} ab`, "anim" in pinsel && pinsel.anim === t.name, { anim: t.name }, `▶ ${t.name}`))}</div>
+            </>}
             <span className="text-xs font-bold text-muted">Kacheln (Bilder)</span>
             <div className="flex flex-wrap gap-1">{p.bilder.map((_, b) => kachelKnopf(b, `Bild ${b + 1}`, "bild" in pinsel && pinsel.bild === b, { bild: b }, String(b + 1)))}</div>
           </div>
@@ -140,7 +184,7 @@ export function KartenFenster({ p, ver, bild, name, nurLesen, merke, neu, neuesP
               onPointerUp={() => { zug.current = false; }} onPointerLeave={() => setHover(-1)} />
           </div>
         </div>
-        <p className="text-xs text-muted">Linke Maustaste setzt, rechte leert. Gelände: Kachel 1 seines Tags hat keinen Nachbarn, Kachel 16 Nachbarn ringsum (oben 1, rechts 2, unten 4, links 8). Die Karte wird mit dem Projekt gespeichert.</p>
+        <p className="text-xs text-muted">Linke Maustaste setzt, rechte leert. Gelände: Kachel 1 seines Tags hat keinen Nachbarn, Kachel 16 Nachbarn ringsum (oben 1, rechts 2, unten 4, links 8). Animierte Kacheln laufen hier mit; »als neues Projekt« macht daraus Bilder für ein GIF. Die Karte wird mit dem Projekt gespeichert.</p>
       </>}
     </Fenster>
   );

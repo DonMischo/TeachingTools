@@ -5,7 +5,7 @@
  * Koordinaten wie in der Skizze: y zeigt nach unten. Seite a liegt gegenüber
  * von A (also BC), b gegenüber von B, c gegenüber von C.
  */
-import type { Pt } from "@/lib/geometrie/skizze";
+import type { Pt } from "@/lib/bausteine/geometrie/skizze";
 
 export type Dreieck = [Pt, Pt, Pt];
 

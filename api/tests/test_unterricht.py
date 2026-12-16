@@ -308,3 +308,28 @@ def test_angebot_zeigt_nur_was_dazupasst(client, db, teacher, klass):
     slugs = {w["slug"] for w in client.get(f"/api/unterricht/{uid}/angebot", headers=auth(_token(teacher))).json()}
     assert "pse" in slugs
     assert not slugs & {"dla", "ki", "barometer"}
+
+
+def test_abgeschaltetes_modul_holt_die_stunde_nicht_zurueck(client, db, teacher, admin, klass):
+    kind = _schueler(db, klass)
+    uid = _binden(client, teacher, class_id=klass.id, slug="dla").json()["id"]
+    for slug in ("dla", "pse"):
+        assert client.put(f"/api/availability/module/{slug}", headers=auth(_token(admin)),
+                          json={"an": False}).status_code == 204
+    assert not _erlaubt(db, kind) & {"dla", "pse"}
+    assert not availability.is_allowed(db, kind, "dla", "use")
+    angebot = client.get(f"/api/unterricht/{uid}/angebot", headers=auth(_token(teacher))).json()
+    assert "pse" not in {w["slug"] for w in angebot}
+    dazu = client.post(f"/api/unterricht/{uid}/werkzeuge", headers=auth(_token(teacher)), json={"slug": "pse"})
+    assert dazu.status_code >= 400
+    # Auch Admins, die an ihren eigenen Regeln vorbeikommen, bieten es nicht an.
+    chefin = auth(_token(admin))
+    klasse2 = Class(code="5b", display_name="Klasse 5b")
+    db.add(klasse2)
+    db.flush()
+    eigene = _binden(client, admin, class_id=klasse2.id, slug="ki").json()["id"]
+    angebot = client.get(f"/api/unterricht/{eigene}/angebot", headers=chefin).json()
+    assert "pse" not in {w["slug"] for w in angebot}
+    _sitzung(db, admin, code="AUS123", slug="pse", klass=klasse2)
+    for wie in ({"slug": "pse"}, {"code": "AUS123"}):
+        assert client.post(f"/api/unterricht/{eigene}/werkzeuge", headers=chefin, json=wie).status_code == 422

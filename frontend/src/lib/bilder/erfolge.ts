@@ -45,8 +45,8 @@ export function sauber(roh: unknown): Stand {
 const lies = <T>(k: string, aus: (x: unknown) => T, sonst: T): T => {
   try { const roh = localStorage.getItem(k); return roh ? aus(JSON.parse(roh)) : sonst; } catch { return sonst; }
 };
-export const lade = () => lies(personSchluessel(SPEICHER), sauber, leer());
-export const ladeSterne = (): Record<string, number> => lies(personSchluessel(STERNE), x => {
+export const lade = (schluessel = personSchluessel(SPEICHER)) => lies(schluessel, sauber, leer());
+export const ladeSterne = (schluessel = personSchluessel(STERNE)): Record<string, number> => lies(schluessel, x => {
   const o = x && typeof x === "object" ? (x as Record<string, unknown>) : {};
   return Object.fromEntries(Object.entries(o).filter(([, v]) => typeof v === "number")) as Record<string, number>;
 }, {});

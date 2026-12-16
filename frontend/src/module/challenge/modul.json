@@ -1,0 +1,62 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "challenge",
+  "titel": "Challenge",
+  "icon": "⚔️",
+  "bereich": "aktivitaeten",
+  "pfad": "/aktivitaeten/challenge",
+  "beschreibung": "Leistungsüberprüfung als Minispiel: Fakten den passenden Aufgaben zuordnen, Kombos, Stufen",
+  "farbe": "#e11d48",
+  "reihenfolge": 50,
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    },
+    "host": {
+      "teacher": true,
+      "student": false
+    },
+    "upload": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "hilfe": {
+    "intro": "Leistungsüberprüfung als Minispiel: Die Schüler legen Fakten auf die passenden Challenges, du siehst Stufe, Güte und Ergebnis live.",
+    "sections": [
+      {
+        "label": "▶️ Starten",
+        "text": "Einen Satz hochladen, öffnen und »📱 Zum Mitmachen« zeigen — Schüler und Gäste spielen über den Code. Die Startstufe (1–4) stellst du in der Sitzung ein; danach passt sie sich je Spieler an."
+      },
+      {
+        "label": "⬆️ Satz anlegen",
+        "text": "»+ Challenge hochladen« akzeptiert .json oder .zip (mit Bildern in assets/). Ein Satz hat Fakten (auch Ablenker), Challenges mit Lösung (»alle nötig« = Kombo, »eine genügt«) und Etappen. »Vorlage« lädt ein Beispiel; Bearbeiten geht im Formular, Anpassungen je Stufe (levels) im Expertenmodus."
+      },
+      {
+        "label": "🎮 Spielarten",
+        "text": "Du gibst frei, was gespielt werden darf; die Schüler wählen: Normal, Kartenspiel (Deck aus Fakten), Bosskampf (Drache, Rap-Battle, Prinzessin oder Einhorn), Jump'n'Run, Turmverteidigung, Detektiv, Alchemie, Brückenbau, Glücksrad (richtige Antworten decken den verdeckten Etappentitel auf, falsche füllen den Galgen) und Gerichtssaal (braucht Behauptungen »claims«). Dazu ein Theme (Wald, Ninja, Verlies, Antike, Weltraum). Alle nutzen denselben Satz. Im Jump'n'Run sammeln die Schüler Edelsteine für eine Bestenliste der Sitzung (💎-Spalte in der Übersicht) — sie zählen nicht zur Wertung."
+      },
+      {
+        "label": "🎚️ Stufen",
+        "text": "Startstufe für alle oder je Schüler (Klasse wählen); laufende Stufen änderst du in der Übersicht. Unter »Kalibrierung« schlägt das Programm aus den Lesezeiten der Klasse neue Werte vor — nur Summen, du bestätigst oder setzt zurück."
+      },
+      {
+        "label": "📊 Wertung",
+        "text": "Jede Antwort zählt, Wiederholungen heben die Güte; 100 % gibt es nur ohne Fehler im ersten Anlauf. Wer drei Leben verliert, liest auf der Karte nach."
+      },
+      {
+        "label": "🏠 Hauspunkte",
+        "text": "Je Klasse der Mittelwert der Ergebnisse (einmal je Runde), dazu CSV-Export und »Zurücksetzen« für eine neue Runde."
+      },
+      {
+        "label": "🗝️ Im TaskCrawler",
+        "text": "Eine Folie vom Typ »⚔️ Boss (Challenge)« spielt einen Satz als Zwischen- oder Endboss; gewonnen gibt sie ihren Codeschnipsel für die nächste Tür frei. Beide TaskCrawler-Vorlagen enthalten Beispiele."
+      },
+      {
+        "label": "🧑‍🏫 Selbst mitspielen",
+        "text": "»▶ Selbst mitspielen« an der Steuerung öffnet dasselbe Spiel wie bei den Schülern. Über »← Steuerung« geht es zurück, der eigene Stand bleibt erhalten. Für die Klasse bist du unsichtbar: keine Rangliste, keine Lobby, keine Hauspunkte; nur in der eigenen Auswertung stehst du, markiert als »Lehrkraft«."
+      }
+    ]
+  }
+}

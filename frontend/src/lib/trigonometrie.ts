@@ -5,7 +5,7 @@
  * gegenüber die Seiten a, b, c, an den Ecken die Winkel α, β, γ. Im
  * rechtwinkligen Dreieck liegt der rechte Winkel bei C, c ist die Hypotenuse.
  */
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 
 export const RAD = Math.PI / 180;
 export const sinG = (w: number) => Math.sin(w * RAD);

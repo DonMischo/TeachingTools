@@ -19,14 +19,14 @@
  * zusammen?: ZKey } — öffnet dieses Blatt mit diesem Körper; Maße werden auf die Reglergrenzen geklemmt.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import { wahl, zahlen, type Vorgabe } from "@/lib/vorgabe";
 import { KOERPER, KOERPER_REIHE, euler, gl, masseIn, startMasse, type KoerperKey, type Masse } from "@/lib/koerper";
 import { skizzeKoerper, skizzeNetz } from "@/lib/koerper-skizze";
 import { ZUSAMMEN, Z_REIHE, skizzeZusammen, zStart, type ZKey } from "@/lib/koerper-zusammen";
 import { ANWENDUNG_ARTEN, UEBUNG_ARTEN, erzeugeAnwendung, erzeugeUebung, gegeben, GENITIV } from "@/lib/koerper-aufgaben";
-import Aufgabenblatt from "@/components/geometrie/Aufgabenblatt";
-import { SkizzenBild } from "@/components/geometrie/Skizze";
+import Aufgabenblatt from "@/components/bausteine/geometrie/Aufgabenblatt";
+import { SkizzenBild } from "@/components/bausteine/geometrie/Skizze";
 import Raum3D from "./Raum3D";
 import FassDuell from "./FassDuell";
 import Renovieren from "./Renovieren";

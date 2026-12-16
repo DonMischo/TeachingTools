@@ -2,11 +2,11 @@
  * Gewürfelte Aufgaben zu den Vierecken: Übungen (Umfang, Fläche, rückwärts,
  * erkennen, Einheiten, zusammengesetzt) und Sachaufgaben (Garten, Fliesen,
  * Wand, Drachen, Dach, Grundstück, Rasen, Sportplatz). Reine Rechnung; die
- * Skizzen sind Daten (lib/geometrie/skizze.ts).
+ * Skizzen sind Daten (lib/bausteine/geometrie/skizze.ts).
  */
-import { z } from "@/lib/prozent";
-import { auswahl, eins, ganz, gesucht, type Art, type Sachaufgabe, type Zufall } from "@/lib/geometrie/aufgabe";
-import { P, ecken, rechteck, seiten, type Pt, type Skizze, type Strecke, type Winkel } from "@/lib/geometrie/skizze";
+import { z } from "@/lib/bausteine/zahlen";
+import { auswahl, eins, ganz, gesucht, type Art, type Sachaufgabe, type Zufall } from "@/lib/bausteine/geometrie/aufgabe";
+import { P, ecken, rechteck, seiten, type Pt, type Skizze, type Strecke, type Winkel } from "@/lib/bausteine/geometrie/skizze";
 import { SHAPES, type ShapeKey } from "@/lib/vierecke";
 
 export type UebungsArt = "umfang" | "flaeche" | "rueckwaerts" | "erkennen" | "einheiten" | "zusammengesetzt";

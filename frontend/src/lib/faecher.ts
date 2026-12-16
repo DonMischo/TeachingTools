@@ -6,6 +6,8 @@
  * Voreinstellung. Beliebige eigene Fächer sind erlaubt.
  */
 
+import { MODULE } from "@/module/register";
+
 /** Bekannte Fächer mit fester Farbe, in der Reihenfolge der Filterleiste. */
 export const FAECHER: { name: string; farbe: string }[] = [
   { name: "Mathematik", farbe: "#8b5cf6" },
@@ -21,73 +23,11 @@ export const FAECHER: { name: string; farbe: string }[] = [
   { name: "Musik", farbe: "#a855f7" },
 ];
 
-/** Voreinstellung: welche Fächer ein Werkzeug hat, solange niemand sie ändert. */
+/** Voreinstellung: welche Fächer ein Werkzeug hat, solange niemand sie ändert.
+ *  Module nennen ihre Fächer selbst (module/<slug>/modul.json). */
 export const STANDARD_FAECHER: Record<string, string[]> = {
-  karten: ["Geografie", "Geschichte", "Sozialkunde", "Wirtschaft und Recht"],
-  gleichungswaage: ["Mathematik", "Physik", "Chemie"],
-  bildformate: ["Informatik", "Kunst", "Physik"],
-  vierecke: ["Mathematik"],
-  geometrie: ["Mathematik"],
-  funktionen: ["Mathematik"],
-  ki: ["Informatik"],
-  sonnensystem: ["Physik", "Astronomie", "Geografie"],
-  playalong: ["Musik"],
-  knallduell: ["Mathematik", "Geografie", "Biologie", "Informatik", "Sozialkunde"],
-  zettelbombe: ["Mathematik", "Deutsch", "Geografie", "Biologie", "Sozialkunde", "Informatik"],
-  vokabeln: ["Englisch", "Französisch", "Spanisch", "Deutsch"],
   karteikarten: ["Deutsch", "Mathematik", "Geografie", "Biologie", "Sozialkunde", "Informatik"],
-  leben: ["Wirtschaft und Recht", "Sozialkunde"],
-  leviathan: ["Sozialkunde", "Wirtschaft und Recht", "Geografie"],
-  kueste: ["Geografie"],
-  erdaufbau: ["Geografie", "Physik"],
-  wilson: ["Geografie"],
-  algo: ["Informatik"],
-  regeln: ["Informatik", "Mathematik"],
-  wfc: ["Informatik", "Mathematik"],
-  stadt: ["Geografie", "Geschichte"],
-  erosion: ["Geografie", "Physik"],
-  vulkan: ["Geografie", "Chemie", "Physik"],
-  baum: ["Biologie", "Chemie", "Geografie"],
-  stromkreis: ["Physik"],
-  stroemung: ["Physik", "Technik"],
-  diagramme: ["Informatik"],
-  spielalgo: ["Informatik", "Mathematik"],
-  pixel: ["Informatik", "Kunst"],
-  hacking: ["Informatik"],
-  dla: ["Physik", "Chemie", "Mathematik", "Biologie", "Informatik"],
-  schichten: ["Informatik"],
-  pse: ["Chemie"],
-  atommodelle: ["Chemie", "Physik"],
-  strukturformeln: ["Chemie"],
-  verkehr: ["Verkehrserziehung"],
-  abacus: ["Mathematik"],
-  rechenregeln: ["Mathematik"],
-  groessen: ["Mathematik", "Physik"],
-  rechenzeichen: ["Mathematik"],
-  prozent: ["Mathematik", "Wirtschaft und Recht"],
-  dreiecke: ["Mathematik"],
-  trigonometrie: ["Mathematik", "Physik", "Geografie"],
-  quadratisch: ["Mathematik", "Physik", "Wirtschaft und Recht"],
-  stochastik: ["Mathematik"],
-  kreis: ["Mathematik"],
-  koerper: ["Mathematik"],
-  stellenwert: ["Mathematik", "Informatik"],
-  schriftlich: ["Mathematik"],
-  aehnlichkeit: ["Mathematik", "Geografie"],
-  strahlensaetze: ["Mathematik", "Physik"],
-  lgs: ["Mathematik", "Wirtschaft und Recht"],
-  brueche: ["Mathematik"],
-  zahlenbereiche: ["Mathematik"],
-  farbmodelle: ["Informatik", "Kunst", "Physik"],
-  tippen: ["Informatik"],
-  maus: ["Informatik"],
-  kikompass: ["Informatik", "Sozialkunde"],
-  markieren: ["Informatik"],
-  pcbau: ["Informatik"],
-  klikk: ["Informatik", "Sozialkunde"],
-  medien: ["Geschichte", "Informatik", "Deutsch"],
-  elemon: ["Informatik", "Sozialkunde"],
-  bestiarium: ["Deutsch", "Geschichte", "Ethik", "Englisch"],
+  ...Object.fromEntries(MODULE.flatMap(m => (m.faecher ? [[m.slug, m.faecher]] : []))),
 };
 
 /** Die gültigen Fächer eines Werkzeugs: von Hand gesetzt, sonst Voreinstellung. */

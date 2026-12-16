@@ -21,7 +21,7 @@ import { DemoBuehne, mitte, useDemo, type DemoSchritt } from "./Demo";
 import { useWindows } from "./windows/WindowsKontext";
 import type { Betriebssystem } from "@/lib/maus/system";
 import { useMausKontext, HILFE_GROESSE } from "./MausKontext";
-import { mitTasten } from "./Taste";
+import { mitTasten } from "@/components/bausteine/Taste";
 
 const ANZAHL_SCHRITTE = 6;
 /** Schritt-Index der Aufgabe »Verschiebe die drei Dateien in den Ordner Schule«. */

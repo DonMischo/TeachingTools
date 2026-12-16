@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { renderWithProviders } from "./helpers";
 import Abakus from "@/components/simulationen/Abakus";
 import DigitaleBilder from "@/components/bilder/DigitaleBilder";
-import Binaerrechner from "@/components/simulationen/Binaerrechner";
+import Binaerrechner from "@/components/bausteine/Binaerrechner";
 import Tippen from "@/components/tippen/Tippen";
 import MausFuehrerschein from "@/components/maus/MausFuehrerschein";
 import KiWerkstatt from "@/components/ki/KiWerkstatt";

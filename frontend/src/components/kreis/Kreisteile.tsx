@@ -5,10 +5,10 @@
  * Regler, Formel und Rechenweg. Gezeichnet über die gemeinsame Skizze.
  */
 import { useState } from "react";
-import { Regler } from "@/components/groessen/bausteine";
-import { SkizzenInhalt } from "@/components/geometrie/Skizze";
-import { z } from "@/lib/prozent";
-import { P, bogenPunkt, type Skizze } from "@/lib/geometrie/skizze";
+import { Regler } from "@/components/bausteine/regler";
+import { SkizzenInhalt } from "@/components/bausteine/geometrie/Skizze";
+import { z } from "@/lib/bausteine/zahlen";
+import { P, bogenPunkt, type Skizze } from "@/lib/bausteine/geometrie/skizze";
 import { bogen, flaeche, ring, sehne, sektor, sektorDreieck, segment, umfang } from "@/lib/kreis";
 
 type Teil = "sektor" | "bogen" | "segment" | "ring" | "halb" | "viertel";

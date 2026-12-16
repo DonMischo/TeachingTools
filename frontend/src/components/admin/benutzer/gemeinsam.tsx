@@ -53,7 +53,7 @@ export function Abschnitt({ titel, hinweis, children }: { titel: string; hinweis
 
 /**
  * Frisch ausgegebene Zugangsdaten: Tabelle plus »Liste herunterladen« (CSV)
- * und »Kärtchen drucken« (Schülerkarten mit Feldwahl). Passwörter stehen nur hier im Klartext.
+ * und »Kärtchen drucken« (mit Feldwahl). Passwörter stehen nur hier im Klartext.
  */
 export function ZugangsListe({ zeilen, titel = "Zugangsdaten", datei = "zugaenge", maxHoehe = "max-h-[40vh]" }: {
   zeilen: Zugang[];

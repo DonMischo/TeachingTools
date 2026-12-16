@@ -1426,6 +1426,14 @@ class SchoolSettings(Base):
     tool_faecher: Mapped[dict] = mapped_column(
         JSON, nullable=False, default=dict, server_default="{}"
     )
+    # Werkstatttool für die Mittagsband-Folie (api/mittagsband.py): Basisadresse
+    # und API-Schlüssel, der Schlüssel verschlüsselt (pw_crypto).
+    werkstatt_url: Mapped[str] = mapped_column(
+        String(300), nullable=False, default="", server_default=""
+    )
+    werkstatt_api_key_enc: Mapped[str] = mapped_column(
+        Text, nullable=False, default="", server_default=""
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -2447,6 +2455,8 @@ class WettschreibenTeilnehmer(Base):
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     student_id: Mapped[int | None] = mapped_column(ForeignKey("students.id", ondelete="SET NULL"), nullable=True)
     guest_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # Mitspielende Lehrkraft: ihr Platz zählt in keiner Rangliste und ist für die Klasse unsichtbar.
+    teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True)
     # Endstand, gefüllt wenn das Rennen für diesen Teilnehmer vorbei ist.
     pos: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     anschlaege: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
@@ -3610,3 +3620,47 @@ class BestiariumDuellPartie(Base):
     # sieg0 | sieg1 | remis (Seite 0 = a)
     ergebnis: Mapped[str | None] = mapped_column(String(8), nullable=True)
     erstellt: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ModulStand(Base):
+    """Spielstand eines Kontos in einem Modul (api/routers/speicher.py) — eine Zeile je Person.
+
+    Anders als ``SitzungStand`` hängt er an keiner Sitzung, sondern wandert mit
+    dem Konto auf andere Geräte. Gäste haben keinen. Aufbewahrung: retention.py.
+    """
+    __tablename__ = "modul_staende"
+    __table_args__ = (
+        UniqueConstraint("slug", "student_id", name="uq_modul_stand_student"),
+        UniqueConstraint("slug", "teacher_id", name="uq_modul_stand_teacher"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slug: Mapped[str] = mapped_column(String(64), nullable=False)
+    student_id: Mapped[int | None] = mapped_column(ForeignKey("students.id", ondelete="CASCADE"), nullable=True)
+    teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True)
+    daten: Mapped[dict] = mapped_column(JSON, nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+    aktualisiert_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class KontoErfolg(Base):
+    """Ein erreichter Erfolg eines Kontos (api/routers/erfolge.py).
+
+    Werte meldet der Browser; daraus entstehen nie Hauspunkte. Bleibt, solange
+    es das Konto gibt.
+    """
+    __tablename__ = "konto_erfolge"
+    __table_args__ = (
+        UniqueConstraint("slug", "erfolg", "student_id", name="uq_konto_erfolg_student"),
+        UniqueConstraint("slug", "erfolg", "teacher_id", name="uq_konto_erfolg_teacher"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slug: Mapped[str] = mapped_column(String(64), nullable=False)
+    erfolg: Mapped[str] = mapped_column(String(80), nullable=False)
+    student_id: Mapped[int | None] = mapped_column(
+        ForeignKey("students.id", ondelete="CASCADE"), nullable=True, index=True)
+    teacher_id: Mapped[int | None] = mapped_column(
+        ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True, index=True)
+    wert: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+    erreicht_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())

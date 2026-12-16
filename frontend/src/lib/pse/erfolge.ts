@@ -7,6 +7,7 @@
  * Sonnensystem.
  */
 import { elementeIm, RUNDE, type Aufgabenart, type Bereich } from "./rallye";
+import { kontoSchluessel } from "@/lib/person";
 
 export interface Stand {
   /** Punkte insgesamt, über alle Runden. */
@@ -132,9 +133,9 @@ export function nachRunde(s: Stand, bereich: Bereich, sterne: number): Stand {
 }
 
 /** Liest den Stand aus dem Browser; bei Unsinn im Speicher ein leerer Stand. */
-export function ladeStand(): Stand {
+export function ladeStand(schluessel = kontoSchluessel(SPEICHER)): Stand {
   try {
-    const roh = localStorage.getItem(SPEICHER);
+    const roh = localStorage.getItem(schluessel);
     if (!roh) return LEERER_STAND;
     const d = JSON.parse(roh) as Partial<Stand>;
     return { ...LEERER_STAND, ...d, richtig: d.richtig ?? {}, gefunden: d.gefunden ?? [], erfolge: d.erfolge ?? [] };
@@ -145,7 +146,7 @@ export function ladeStand(): Stand {
 
 export function speichereStand(s: Stand): void {
   try {
-    localStorage.setItem(SPEICHER, JSON.stringify(s));
+    localStorage.setItem(kontoSchluessel(SPEICHER), JSON.stringify(s));
   } catch {
     // Privates Fenster oder voller Speicher — dann zählt eben nur diese Sitzung.
   }

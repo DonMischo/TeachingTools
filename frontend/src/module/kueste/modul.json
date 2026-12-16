@@ -1,0 +1,74 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "kueste",
+  "titel": "Küstendynamik",
+  "icon": "🌊",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/kueste",
+  "beschreibung": "Steilküste, Flachküste und Deich im Querschnitt: Wellen, Sturmfluten, Kliffabbrüche und Küstenschutz im Zeitraffer. Dazu der Küstenlängsstrom mit Buhnen und Haken und die Gezeiten.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 110,
+  "faecher": [
+    "Geografie"
+  ],
+  "komponente": "@/components/kueste/Kueste",
+  "ansicht": "@/lib/kueste/sitzung#kuesteAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "profil|draufsicht|gezeiten|galerie|wissen"
+    },
+    "objekt": "globus"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Wie Wellen, Strömung, Wind und Gezeiten die Küste formen — und wie Menschen sie schützen. Ein Schulmodell mit echten Größenordnungen (Tidenhub, Deichmaße, Sandmengen von Sylt), rechnet ganz im Browser.",
+    "sections": [
+      {
+        "label": "🏖️ Querschnitt",
+        "text": "Drei Küsten im Profil: Flachküste nach dem Vorbild Sylt (Sandriff, Strand, Düne), Steilküste und Marsch mit altem Deich (Watt, Priel, Salzwiese, Koog). Die Wellen laufen sichtbar heran, brechen am Riff (Brecherzone), rollen weiter (Rollerzone) und laufen im Spülsaum aus. Die »Lupe« zeigt vergrößert, was unter dem Zeiger liegt, ein Klick zoomt genau dorthin. Mausrad zoomt, Ziehen verschiebt, »Wasserlinie« springt an die Brandung; weiter hinaus als die Grundansicht geht es nicht."
+      },
+      {
+        "label": "🪨 Steilküste",
+        "text": "Vier Kliffe im unverzerrten Zellmodell (0,25–0,5 m je Zelle): Kreide wie Jasmund, Møns Klint mit schräg gestellten Kreideschollen, Geschiebemergel wie das Brodtener Ufer und Sand wie das Rote Kliff. Die Brandung frisst die Hohlkehle, der Überhang bricht ab, wenn seine Biegespannung die Zugfestigkeit der zerklüfteten Wand übersteigt; Rutschungen folgen aus einer Standsicherheitsrechnung mit Gleitkreisen bzw. alten Schichtflächen und Grundwasserdruck; die Scholle rutscht dann wie ein Klotz mit Reibung ab (die spröde Kreide auf Rügen und Møn dagegen bricht an fast senkrechten Klüften ab und zerfällt zum Schuttkegel), bis die Reibung sie hält, sie auf dem Vorland ausläuft oder an Fels stößt. Was danach über Luft hängt, bricht ab und fällt. Dazu Frost, Regen, Wasser über die Kante (die Kante rundet sich), Quellhorizont über Ton, Schlammströme, Abrieseln und Wind. Schutt fällt mit Erdbeschleunigung, sinkt im Wasser langsam und läuft nach dem Aufprall aus — je höher der Sturz, desto weiter. Die Wellen bekommen zum Ufer hin spitze Kämme und eine Schaumwalze, laufen den Hang hinauf und trüben das Wasser in der Brandungszone. Bäume sterben an der Kante ab oder wenn sie mit einer Scholle abrutschen, stürzen hinab und verrotten oder treiben fort. Verrutschtes Gestein ist zerrüttet und wird von Frost, Regen und Brandung schnell abgeräumt. Die Physik-Tafel zeigt Spannung, Standsicherheit, Grundwasser und Risse. Stürze und Rutschungen laufen in Echtzeit; so lange steht die Uhr."
+      },
+      {
+        "label": "🌦️ Wetter und Zeitraffer",
+        "text": "Wind von Hand (0–12 Bft, auf- oder ablandig, Regen, Frost) oder »Jahreslauf« mit Winterstürmen und zufälligen Sturmfluten. Zeitraffer von 1 Minute bis 1 Jahr je Sekunde; ab einer Woche je Sekunde wird statt der flimmernden Tide der Bereich zwischen MNW und MHW gezeigt. »Sturmflut« und »Schwere Sturmflut« drücken das Wasser 30 Stunden lang hoch."
+      },
+      {
+        "label": "💧 Was das Modell zeigt",
+        "text": "Sturm trägt Sand vom Strand ins Riff, ruhiges Wetter bringt ihn zurück, der Küstenlängsstrom nimmt einen Teil für immer mit. Wind weht Sand in die Düne, Strandhafer hält ihn fest. Am Kliff wächst die Hohlkehle, Frost und Regen lockern die Wand, dann bricht sie ab. Läuft Wasser über einen alten, innen steilen Deich, spült es die Binnenböschung aus — Deichbruch wie 1962."
+      },
+      {
+        "label": "🏗️ Küstenschutz",
+        "text": "Sandaufspülung am Strand oder als Riff, Strandhafer und Sandfangzäune, Deckwerk/Tetrapoden, Deichverstärkung (1:6 außen, 1:3 innen, 8,5 m), Lahnungen, Häuser zurückverlegen, Kliffweg sperren. Jede Maßnahme zeigt Vor- und Nachteile und kostet (grobe Richtwerte für 1 km Küste); Schäden werden mitgezählt."
+      },
+      {
+        "label": "🏷️ Begriffe und Quiz",
+        "text": "»Begriffe« beschriftet das Profil wie im Schulbuch — die Schilder wandern mit, wenn das Kliff zurückweicht. Antippen erklärt einen Begriff. Das »Beschriften-Quiz« fragt nach einem Begriff, man tippt die Stelle im Bild an. Jeder Begriff hat eine ovale Trefferzone, die die ganze Form abdeckt (die Kreide ist alles Weiße, das Kliff die ganze Wand); nach der Antwort zeigt ein grünes oder rotes Oval die Zone."
+      },
+      {
+        "label": "🧭 Draufsicht",
+        "text": "2 km Ostseeküste von oben: links ein Kliff als Sandquelle, rechts eine Bucht. Schräge Wellen treiben die Sandkörner im Zickzack den Strand entlang (Strandversetzung), am Ende wächst ein Haken. Buhnen, Deckwerk und Aufspülung per Klick setzen: Luv-Anlandung und Lee-Erosion, und ein gepanzertes Kliff lässt die Strände dahinter hungern."
+      },
+      {
+        "label": "📷 Echte Küsten",
+        "text": "53 frei lizenzierte Fotos von Wikimedia Commons: Rügens Kreideküste (Königsstuhl, Wissower Klinken, Kap Arkona), Møns Klint, Steilufer an Ostsee und Sylt, Watt und Dünen sowie Küstenschutz (Sandvorspülung, Tetrapoden, Buhnen, Lahnungen, Deiche). Jedes Bild hat eine kurze Erklärung, Begriffe zum Entdecken und den vollständigen Nachweis; antippen vergrößert, ← → blättert. Unter jedem Kliff im Querschnitt stehen die passenden Fotos."
+      },
+      {
+        "label": "🌙 Gezeiten",
+        "text": "Erde und Mond von oben mit den zwei Flutbergen, Spring- und Nipptide, die Pegelkurve für Orte an Nord- und Ostsee mit Tidenkalender (jeden Tag etwa 50 Minuten später) und ein Watt-Querschnitt, in dem die Flut zuerst durch den Priel kommt."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet). Jede Schülerin und jeder Schüler hat eine eigene Küste."
+      }
+    ]
+  }
+}

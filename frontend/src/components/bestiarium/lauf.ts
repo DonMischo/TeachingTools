@@ -14,7 +14,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { Avatar } from "@/components/gebaeude/avatar";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { begehbar, weg, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
 import { ZELLE } from "@/lib/gebaeude/frei";
 import type { Versteck3D } from "@/lib/bestiarium/mimik";

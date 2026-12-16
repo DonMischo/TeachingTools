@@ -17,7 +17,6 @@ export function PersonAnlegen({ classes, onFertig }: {
   const [vorname, setVorname] = useState("");
   const [nachname, setNachname] = useState("");
   const [klasse, setKlasse] = useState("");
-  const [geschlecht, setGeschlecht] = useState("");
   const [email, setEmail] = useState("");
   const [profession, setProfession] = useState("");
   const [angelegt, setAngelegt] = useState<Zugang[]>([]);
@@ -26,8 +25,8 @@ export function PersonAnlegen({ classes, onFertig }: {
     mutationFn: async (): Promise<Zugang> => {
       const first = vorname.trim(), last = nachname.trim();
       if (type === "student") {
-        const r = await api.students.create({ vorname: first, nachname: last, klasse: klasse.trim(), geschlecht });
-        return { typ: TYPE_LABEL.student, name: `${r.nachname}, ${r.vorname}`, klasse: r.klasse, username: r.username, password: r.password };
+        const r = await api.students.create({ vorname: first, nachname: last, klasse: klasse.trim() });
+        return { typ: TYPE_LABEL.student, name: `${r.vorname} ${r.nachname}`, klasse: r.klasse, username: r.username, password: r.password };
       }
       const r = await api.teachers.create({
         first_name: first, last_name: last, role: type === "admin" ? "admin" : "teacher",
@@ -47,7 +46,7 @@ export function PersonAnlegen({ classes, onFertig }: {
   });
 
   const namesOk = Boolean(vorname.trim() && nachname.trim());
-  const canCreate = type === "student" ? namesOk && Boolean(klasse.trim() && geschlecht) : namesOk;
+  const canCreate = type === "student" ? namesOk && Boolean(klasse.trim()) : namesOk;
 
   return (
     <div className="flex flex-col gap-4">
@@ -76,13 +75,9 @@ export function PersonAnlegen({ classes, onFertig }: {
                 {classes.map(c => <option key={c.id} value={c.code}>{c.code}</option>)}
               </select>
             </label>
-            <label className="flex flex-col"><span className="label">Geschlecht</span>
-              <select className="input" value={geschlecht} onChange={e => setGeschlecht(e.target.value)}>
-                <option value="">— wählen —</option>
-                <option value="m">männlich</option>
-                <option value="w">weiblich</option>
-              </select>
-            </label>
+            <p className="text-xs text-muted self-end pb-2">
+              Gespeichert werden nur Vorname, der Anfangsbuchstabe des Nachnamens und die Klasse.
+            </p>
           </>
         ) : (
           <>

@@ -11,7 +11,7 @@ import {
   FIXKOSTEN, OHNE_BROT, PRODUKTE, RABATT_STUFEN, SCHUELER, START_KASSE, START_RUF, TAGE, WOCHEN, bestellkosten, einkaufFuer, ekJetzt, ereignisFuer, kalkuliere, kaufWahrscheinlichkeit, leeresLager, leererPlan, marktJetzt, mengenrabatt, neuerRuf, spieleWoche,
   type Ereignis, type Lager, type Plan, type ProduktId, type Wochenbericht,
 } from "@/lib/kiosk";
-import { euro, z } from "@/lib/prozent";
+import { euro, z } from "@/lib/bausteine/zahlen";
 import { useSimMelden } from "@/hooks/useSimStand";
 
 const SCHLUESSEL = "hp_prozent_kiosk_best";

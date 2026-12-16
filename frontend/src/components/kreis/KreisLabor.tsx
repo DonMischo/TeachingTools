@@ -6,8 +6,8 @@
  * Sektoren zerlegen und zum »Rechteck« π·r mal r legen.
  */
 import { useEffect, useRef, useState } from "react";
-import { Regler } from "@/components/groessen/bausteine";
-import { z } from "@/lib/prozent";
+import { Regler } from "@/components/bausteine/regler";
+import { z } from "@/lib/bausteine/zahlen";
 import { flaeche, umfang } from "@/lib/kreis";
 import { auf, svgPunkt, winkelVon } from "./ziehen";
 

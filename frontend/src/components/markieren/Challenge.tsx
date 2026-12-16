@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { MODI, STRAFE_MS, challengeAufgaben, type Aufgabe, type Modus } from "@/lib/markieren/aufgaben";
 import { mitRunde, type MarkierStand } from "@/lib/markieren/speicher";
 import { TECHNIKEN } from "@/lib/markieren/technik";
-import { mitTasten } from "@/components/maus/Taste";
+import { mitTasten } from "@/components/bausteine/Taste";
 import { Textfeld, type Loesung } from "./Textfeld";
 
 type Ergebnis = { aufgabe: Aufgabe; ms: number; aktionen: number; uebersprungen: boolean };

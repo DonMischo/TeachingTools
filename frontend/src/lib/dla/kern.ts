@@ -21,6 +21,9 @@
  * Ein Zufallsweg trifft eine Kugel um seinen Startpunkt gleichverteilt; der
  * Sprung auf diese Kugel ändert also nichts an der Physik, nur am Tempo.
  */
+import { zufallsquelle } from "@/lib/bausteine/zufall";
+export { zufallsquelle };
+
 
 export const ABSTAND = 1;
 export const ANZIEHUNG = 3;
@@ -44,18 +47,6 @@ export interface DlaOptionen {
   zufall?: number;
   /** Nur kleine Schritte (für die Zeitlupe) — sonst springt der Wanderer im leeren Raum. */
   ohneSpruenge?: boolean;
-}
-
-/** kleiner, reproduzierbarer Zufall (mulberry32) */
-export function zufallsquelle(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 function zweierpotenz(n: number): number {

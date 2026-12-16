@@ -10,7 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import { blitzDreieck, skizzeDreieck } from "@/lib/dreiecke-aufgaben";
 import { SEITEN_NAMEN, WINKEL_NAMEN, type NachSeiten, type NachWinkeln } from "@/lib/dreiecke";
-import { SkizzenInhalt } from "@/components/geometrie/Skizze";
+import { SkizzenInhalt } from "@/components/bausteine/geometrie/Skizze";
 import { useMelden } from "@/components/mathe/MatheStand";
 
 const DAUER = 60, STRAFE = 3, SCHLUESSEL = "hp_dreiecke_blitz_best";

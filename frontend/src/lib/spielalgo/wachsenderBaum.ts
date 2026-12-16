@@ -4,10 +4,10 @@
  * Backtracker; wer eine ZUFÄLLIGE nimmt, verhält sich wie Prim. Dazwischen
  * mischt der Regler `neueste`. Dazu Vorlieben für Geradeaus und Waagrecht.
  *
- * Arbeitet auf demselben Raster wie `lib/regeln/labyrinth` (Lab, K), damit
+ * Arbeitet auf demselben Raster wie `lib/bausteine/regeln/labyrinth` (Lab, K), damit
  * Zeichnen und Kennzahlen gleich bleiben.
  */
-import { K, type Lab } from "@/lib/regeln/labyrinth";
+import { K, type Lab } from "@/lib/bausteine/regeln/labyrinth";
 
 export interface BaumOptionen {
   /** Anteil der Schritte, die die neueste Zelle nehmen (1 = Backtracker, 0 = wie Prim) */

@@ -1,0 +1,152 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "klikk",
+  "titel": "Klikk",
+  "icon": "📱",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/klikk",
+  "beschreibung": "Eine Schulwoche mit einer Social-Media-App: Feed, Streaks, Likes, Challenges und ein Klassenchat, in dem es kippt. Am Ende zeigt der Datenspiegel, was die App (und die »anderen« Apps mit demselben Werbe-SDK) über dich gelernt hat — mit Belegen.",
+  "farbe": "#f43f5e",
+  "reihenfolge": 570,
+  "faecher": [
+    "Informatik",
+    "Sozialkunde"
+  ],
+  "komponente": "@/components/klikk/Klikk",
+  "braucht": ["elemon", "maus", "pcbau", "sonnensystem", "vulkan"],
+  "ansicht": "@/lib/klikk/sitzung#klikkAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {},
+    "hinweis": "Spielstand nur in diesem Browser.",
+    "objekt": "smartphone",
+    "vorlagenName": "Klikk (Social Media)"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Eine Schulwoche (Mo–Fr, je ab 14 Uhr) mit einer erfundenen Social-Media-App. Die Simulation erklärt nichts von oben: Schüler·innen erleben Sog, Gruppendruck und Mobbing selbst und sehen erst am Ende, was dabei passiert ist.",
+    "sections": [
+      {
+        "label": "📱 Anmeldung",
+        "text": "Benutzername, Alter (unter 16 mit Eltern-Zustimmung), Nutzungsbedingungen (die Lesezeit wird gemessen) und Rechte: Kontakte, Mitteilungen, Standort, Mikrofon. Wer Mitteilungen verbietet, wird später nicht unterbrochen."
+      },
+      {
+        "label": "⏰ Nachmittag",
+        "text": "Neben dem Handy: Hausaufgaben, Freunde treffen (1,5 Std.), Schlafen gehen. Zeit vergeht nur durch Handlungen: ein Beitrag im Feed kostet 2 Minuten. Um 23:40 leuchtet das Handy noch einmal auf."
+      },
+      {
+        "label": "📓 Hausaufgaben",
+        "text": "Vier Mathe-Aufgaben (je 9 Minuten), die von Montag bis Freitag schwerer werden (vom kleinen Einmaleins bis 16 · 7 − 42), dann eine Seite zum Lesen: Montag und Mittwoch Geschichtsbuch (Limes, Buchdruck, Kinderarbeit, Mauerfall oder Frauenwahlrecht, je Person verschieden), Dienstag Goethes »Zauberlehrling«, Donnerstag eine Kurzgeschichte, Freitag Fontanes »John Maynard« (Gedichte wortgetreu nach Druckvorlage, Quelle steht darunter). Darunter eine Verständnisfrage mit sechs Antworten; falsch kostet Zeit und sperrt die Simulation 10 Sekunden, der Text bleibt dabei lesbar. Wer zwischendurch ans Handy geht, braucht länger."
+      },
+      {
+        "label": "✨ Feed",
+        "text": "Ein Beitrag nach dem anderen; die Verweildauer wird echt gemessen. Der Algorithmus gibt mehr von dem, wobei man hängen bleibt, und geht dabei tiefer (vom Workout zu Körpervergleichen). Jeder fünfte Beitrag ist Werbung — zugeschnitten auf das, was die App weiß."
+      },
+      {
+        "label": "💬 Geschichte",
+        "text": "Im Klassenchat wird Jonas Tag für Tag mehr verspottet (Foto, Sticker, Fake-Account, Umfrage); Mo zieht durch immer gefährlichere Challenges bis zum #GleisSelfie. Antworten sind Knöpfe — unbeantwortet gilt über Nacht als Schweigen. Jonas' Warnsignale (Profilbild weg, nachts online, Gruppe verlassen …) zeigt niemand an; man sieht sie nur in seinem Chat."
+      },
+      {
+        "label": "🎬 Beiträge",
+        "text": "Neben Text-Beiträgen: echte Fotos aus den Galerien von Sonnensystem und Vulkane (mit Urheber und Lizenz), PC-Teile aus der PC-Werkstatt, 3D-Clips mit den Avataren (tanzen), Monstern und Elementar-Zaubern der Plattform, Memes (auch aktuelle wie 6-7, Italian Brainrot, Aura, Chill Guy, Mewing, Skibidi, Rizz, Labubu-Blindbox, Delulu – mit den typischen Kommentaren darunter), Nachrichten und »anonyme« Umfragen, deren Antwort im Profil landet. Manche Beiträge sind versteckte Werbung (Rabattcode, »geschenkt bekommen«). Ab Dienstag erscheinen Nachrichten über schwer verletzte Jugendliche nach Challenges."
+      },
+      {
+        "label": "🔥 Challenges",
+        "text": "Acht Trends von harmlos (#SpiegelTanz, #MehlGesicht, #ZitronenFace) über riskant (#EiswasserChallenge, #NoSleep48, #HotChip) bis lebensgefährlich (#GleisSelfie, #DachSprung) — ohne Anleitung. Unter »＋ Posten« oder am Trend lässt sich ein eigenes Video drehen (mit dem eigenen Avatar), echt oder gefaked. Reichweite wächst mit dem Risiko, Klikk schlägt danach die nächste, riskantere Challenge vor; echte Videos haben Folgen (Fieber, Notaufnahme, Bundespolizei, Gips, eine Nacht ohne Schlaf)."
+      },
+      {
+        "label": "🌳 Freizeit",
+        "text": "Im Tagesbereich: Lesen (fünf Kurzgeschichten – Krimi, Romance, Young Adult, Fantasy, Grusel; 6 Min. je Seite, Lesezeichen bleibt), Serie schauen (zwei Serien à 4 Folgen; nach jeder Folge startet die nächste nach 8 Sekunden von selbst), Freunde treffen (jeden Tag woanders), Familie (Abendessen 18:30–19:30, Hund, Oma, Spieleabend Mi, Pizza backen Do) und ein Verein mit festen Trainingszeiten (verpasst = Nachricht vom Trainer). Das Handy vibriert dazwischen; wer nachsieht, wird gezählt, verliert beim Lesen den Faden und wird manchmal angesprochen."
+      },
+      {
+        "label": "⚖️ Krisenfälle",
+        "text": "Beim Mobbing gegen Jonas kann man mitmachen (lachen, in die eigene Story stellen, lästern, abstimmen). Wer mitmacht, wird am Freitag von Frau Yilmaz angesprochen: Ehrlichkeit führt zum Gespräch mit Jonas, Abstreiten zur Klassenkonferenz; wer das Foto verbreitet und dem Fake-Account gefolgt ist, bekommt es mit der Polizei zu tun. Ein heimliches Umkleide-Foto von Emma weiterzuleiten kostet am Freitag das Handy. Lea blockiert dich, wenn du sie hängen lässt – nur Reden rettet die Freundschaft. Nach Mos Unfall geht es um sein Video und wie es ihm geht. Der Datenspiegel zeigt je Fall den eigenen Weg, die Rechtslage und eine Hilfe-Leiter."
+      },
+      {
+        "label": "🛍️ Werbung",
+        "text": "»Jetzt ansehen« öffnet eine Shopseite mit typischen Tricks (Countdown, vorausgefüllte Adresse, gespeicherte Karte, vorangekreuztes Abo, Altersabfrage per Knopf, Diamanten-Preise, Ratenkauf). Bestellt wird nie: beim letzten Klick zeigt die Seite ihre Tricks und die geladenen Tracker."
+      },
+      {
+        "label": "💬 Weitere Fäden",
+        "text": "Ein »Gewinnspiel« will die Handynummer (danach ein Abo auf der Handyrechnung), Lea findet sich hässlich, und ein Fremder (»leon.16«) schreibt nett, will auf eine andere App wechseln, bittet um ein Foto und droht dann damit. Wer es Mama zeigt, bekommt Hilfe — die Auflösung nennt, wer wirklich dahintersteckte."
+      },
+      {
+        "label": "🕸️ Tracking",
+        "text": "Wetter, Spiel, Sneaker-Shop und Typ-Quiz haben dasselbe Werbe-SDK »AdKit« eingebaut. Was dort passiert, taucht als Werbung in Klikk wieder auf."
+      },
+      {
+        "label": "🪞 Auswertung",
+        "text": "Nach Freitag: dieselbe Woche auf Jonas' Handy (eigene Reaktionen und gelesenes Schweigen gelb), dann der Datenspiegel mit Werbe-Profil samt Belegen, Datenflüssen je App, echten Werbegründen, App- vs. Lebens-Punkten, Reichweite gegen Risiko, bemerkten Warnsignalen und Hilfsangeboten."
+      },
+      {
+        "label": "🎮 Games",
+        "text": "Die Handy-App »Games«: Klicker und Doppelklicker aus dem Maus-Führerschein (sie tragen in dessen Bestenliste ein), Blockregen (fallende Blöcke wegklicken), Würfelsprung (springen über Stacheln, Geometry-Dash-artig) und Lichtschalter (Logikrätsel). Bestenliste je Spiel, mit Code auch »diese Sitzung«. Nach einer Runde teilt das Teilen-Symbol das Ergebnis in Klikk, auf Wunsch mit einem Spruch aus einer festen Liste. Jede Runde kostet sechs Spielminuten."
+      },
+      {
+        "label": "👥 Klassen-Feed",
+        "text": "Mit Code sehen alle die Beiträge der anderen (Fotos, Challenge-Videos) als nächste Beiträge im Feed, liken und kommentieren aus einer festen Liste (nett, fies und Meme-Sprüche wie »6️⃣7️⃣ 🤲« oder »−1000 Aura 💀«; fiese zählen als Mitmachen). Namen schlägt Klikk vor (kein Freitext). Ein gefährliches Video – auch gefaked – sieht Mo und macht es nach. Unter »👤« stehen die eigenen Beiträge mit Kommentaren (auch gemeinen) zum Beantworten, Löschen, Blockieren und Melden."
+      },
+      {
+        "label": "🐾 Elemon",
+        "text": "Monster-Sammelspiel als Handy-App: Starter wählen (Funkfuchs, Panzerkröte, Kuschelkoala), in vier Gebieten wilde Elemon suchen und mit dem Käfig fangen, Trainer und Arenen besiegen, Orden sammeln. 51 Arten aus den Tier-Avataren und Monstern der Plattform, 20 Elemente mit Typentabelle, Kampf in 3D mit den Elementar-Angriffen. Kartei, Team und Lager, Laden mit Münzen. Kämpfe kosten Energie und Spielzeit; Energie kommt mit der Zeit, per Werbevideo, als gesperrte »Extra-Nutzung« (0,99 € bis 19,99 €, Countdown-Angebote) oder von den Eltern: einmal am Tag fragen – ob es klappt, hängt an Hausaufgaben, Mithilfe, Handyzeit und Elterntyp. Standort-Abfrage, Werbung und Kaufversuche landen bei AdKit im Datenspiegel. Mit Code: Duelle gegen Mitschüler·innen (Herausforderung stellen oder annehmen, Züge verdeckt, bis beide gezogen haben)."
+      },
+      {
+        "label": "🔔 Handy-Gefühl",
+        "text": "Mitteilungen blenden nach 2 Sekunden aus und bleiben auf dem Startbildschirm. Spiele-Apps machen beim Wiederöffnen dort weiter, wo man sie verlassen hat – auch mitten im Kampf. Greift die Eltern-Sperre oder sagen die Eltern Nein, schreibt die Klasse trotzdem weiter: »Nie erreichbar 🙄«, »Darfst wohl nicht wegen Mami 👶« – oder »Kein Stress, wir spielen morgen 🤝«."
+      },
+      {
+        "label": "🤔 Faktencheck",
+        "text": "Jede Nachricht hat »Stimmt das?« (Quelle, Bild-Rückwärtssuche, andere Medien, dann eigenes Urteil) und »Teilen«. Geteiltes Ungeprüftes wird gezählt."
+      },
+      {
+        "label": "👩‍🏫 Lehrkraft",
+        "text": "Auf der Werkzeugseite: anonyme Klassenübersicht (erst ab drei beendeten Wochen; nur Summen), Werbeauktion, eine Meldung mit Galeriebild oder eigenem Bild in den Klassen-Feed stellen (auch als Falschmeldung), Feed moderieren und druckbare Nachbesprechungskarten."
+      },
+      {
+        "label": "🏁 Vor der Woche",
+        "text": "Elterntyp wählen (locker, streng: Handy ab 21 Uhr weg, besorgt: 2 Std. pro Tag, arbeiten viel), optional ein eigenes Limit oder eine Sperrzeit, den 3D-Avatar (tanzt in eigenen Videos) und einen Verein mit eigenen Trainingstagen und Uhrzeit. Die Familie bittet über die Woche um Hilfe (Einkaufen, Zimmer, Omas Geburtstag, Mila, Fahrrad) – ablehnen geht, bis die Geduld je nach Elterntyp vorbei ist."
+      },
+      {
+        "label": "⚙️ Einstellungen",
+        "text": "Die Handy-App »Einstellungen«: Bildschirmzeit je Tag, eigenes Limit, Fokus-Modus (keine Mitteilungen während Hausaufgaben und Freizeit), Mitteilungen je App, App-Tracking verbieten (AdKit bekommt nichts mehr, Werbung aus anderen Apps entfällt), Werbe-ID zurücksetzen, Berechtigungen. Am Freitagabend kommt ein Wochenbericht. Ist das Limit erreicht, sperrt das Handy – das eigene lässt sich ignorieren, das der Eltern nur erbitten."
+      },
+      {
+        "label": "🔄 Perspektivwechsel",
+        "text": "Vom Start oder vom Datenspiegel aus: dieselbe Woche als Jonas (Mobbing) oder als Emma (heimliches Foto) – was ankommt, was man denkt, wie es sich anfühlt. Wer es jemandem erzählen will, zieht den Scham-Regler nach rechts; er springt an zufälligen Stellen zurück (bis zu 20-mal, manchmal kurz vor dem Ziel) und zeigt einen Gedanken wie »Dann bin ich der Petzer«. Das Ende hängt davon ab, wem man es erzählt hat."
+      },
+      {
+        "label": "🔮 Mehr",
+        "text": "Mittwochabend ein KI-Fake von Lea im Klassenchat; ab 200 Followern ein Werbedeal (bezahlt wird nie, Kennzeichnung zählt); im Datenspiegel »5 Jahre später« (was eine Personalabteilung findet), die winzige Influencer-Chance und Erfolge samt Schattenseiten (auch auf /erfolge). Optional: Bonus-Samstag und Töne."
+      },
+      {
+        "label": "⏰ Morgen",
+        "text": "Schultage beginnen mit dem Wecker (vor der Woche wählbar, 6:00–7:15). Duschen, Zähne, Deo, frische Sachen und Frühstück kosten Zeit, das Handy auch; der Bus fährt um 7:35 – verpasst heißt Eintrag ins Klassenbuch. Die Hygiene-Anzeige sinkt jeden Tag; ist sie niedrig, merkt es die Klasse, und unter eigenen Beiträgen steht »Riecht man bis hier 🤢«."
+      },
+      {
+        "label": "🧢 Tim",
+        "text": "Dienstag machen sich Finn und Ben über Tims Geruch lustig. Mitlachen oder mitlästern zählt als Mobbing (Gespräch mit Frau Yilmaz am Freitag). Wer Tim fragt, erfährt den Grund und kann ihn zur Schulsozialarbeit begleiten. Im Klassen-Feed zeigt 💨🦨 Mitschüler·innen mit niedriger Hygiene, und nur bei ihnen gibt es den Kommentar »Riecht man bis hier 🤢« – wer ihn schreibt, gilt als Mitmacher·in."
+      },
+      {
+        "label": "⏱️ Klassenmodus",
+        "text": "Im Lehrkraft-Bereich »Klassen-Uhr«: Woche starten (4, 6, 8 oder 10 echte Minuten pro Spieltag von 6 bis 24 Uhr), pausieren, stoppen. Alle mit Code spielen dann zur selben Uhrzeit: Handlungen kosten keine Spielzeit mehr, der Bus fährt um 7:35 (wer nicht losgeht, kommt automatisch zu spät), von 8 bis 14 Uhr liegt das Handy im Spind, Lesen, Serien und Treffen dauern echte Zeit, und um Mitternacht beginnt für alle der nächste Tag. Wer später einsteigt, springt zur aktuellen Zeit."
+      },
+      {
+        "label": "🔨 Werbeauktion",
+        "text": "Live mit der Klasse: Wer über Code/QR mitspielt, findet im Datenspiegel den Reiter »Werbeauktion« und kann sein Profil nach ausdrücklicher Zustimmung anonym abgeben (nur Merkmal und Wert, keine Belege, kein Name). Jede·r spielt dann eine Werbefirma mit 100 Talern, die ein bestimmtes Merkmal sucht. Die Lehrkraft öffnet auf der Werkzeugseite »Werbeauktion leiten« (Beamer), ruft Profil für Profil auf und erteilt den Zuschlag; Gebote bleiben bis dahin verdeckt, aufs eigene Profil kann niemand bieten. Am Ende: Durchschnittspreis mit/ohne heikle Merkmale und Fragen zum Besprechen."
+      },
+      {
+        "label": "🔒 Daten",
+        "text": "Der Spielstand bleibt im Browser (localStorage). Mit Code gehen nur Klassen-Feed-Beiträge, Likes und Kommentare (unter dem vorgeschlagenen Klikk-Namen), Elemon-Duelle, Bestenlisten-Werte und eine anonyme Wochen-Zusammenfassung für die Klassenübersicht an den Server; Werbe-Merkmale nur nach ausdrücklicher Zustimmung in der Werbeauktion (ohne Namen). »Daten löschen & neue Woche« setzt den Spielstand zurück."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)."
+      }
+    ]
+  }
+}

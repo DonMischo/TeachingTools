@@ -64,7 +64,6 @@ export default function AdminUsersPage() {
   return (
     <div className="page">
       <div>
-        <button onClick={() => router.push("/admin")} className="mb-2 text-sm text-muted hover:text-fg transition-colors">← Admin</button>
         <SimKopf titel="👤 Benutzerverwaltung" action={<>
           {darfSchueler && <button type="button" className="btn-primary" onClick={() => setSchub("klasse")}>＋ Klasse anlegen</button>}
           <button type="button" className="btn-secondary" onClick={() => setSchub("person")}>＋ Person</button>
@@ -94,7 +93,7 @@ export default function AdminUsersPage() {
         </section>
       )}
 
-      <BenutzerTabelle students={students} teachers={teachers} classes={classes} isAdmin={isAdmin}
+      <BenutzerTabelle students={students} teachers={teachers} classes={classes} isAdmin={isAdmin} darfKlassenleitung={darfLehrkraefte}
         laedt={laedtS || laedtT} onZugaenge={neueZugaenge}
         onKlasseAnlegen={darfSchueler ? () => setSchub("klasse") : undefined} />
 

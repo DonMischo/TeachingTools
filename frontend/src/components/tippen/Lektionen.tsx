@@ -10,9 +10,9 @@ import { type Lektion } from "@/lib/tippen/lektionen";
 import {
   start, feed, werte, erwartet, schwacheZeichen, stehtAufFehler, type Stand,
 } from "@/lib/tippen/engine";
-import { zeichenZuTaste } from "@/lib/tippen/layout";
+import { zeichenZuTaste } from "@/lib/bausteine/tastaturLayout";
 import { useTippEingabe } from "@/hooks/useTippEingabe";
-import { Tastatur } from "@/components/tippen/Tastatur";
+import { Tastatur } from "@/components/bausteine/Tastatur";
 import { Wert, Klickhinweis } from "@/components/tippen/Wert";
 
 /** Kürzer als das lohnt keinen Eintrag — auf zehn Zeichen ist jeder schnell. */

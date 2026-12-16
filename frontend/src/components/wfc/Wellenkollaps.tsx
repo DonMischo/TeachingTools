@@ -14,7 +14,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import type { Welle } from "@/lib/wfc/kern";
 import { KACHELSAETZE, kachelModell, varianten, type Variante } from "@/lib/wfc/kacheln";
 import { VORLAGEN, farbenDerVorlage, lerneMuster } from "@/lib/wfc/ueberlappend";
-import { FARBEN } from "@/lib/regeln/maschine";
+import { FARBEN } from "@/lib/bausteine/regeln/maschine";
 import { text, wahl, type Vorgabe } from "@/lib/vorgabe";
 import Buehne, { type Pinsel } from "./Buehne";
 import TexturSynthese from "./TexturSynthese";

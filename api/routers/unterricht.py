@@ -155,6 +155,8 @@ def _eintrag(db: Session, teacher: Teacher, body: WerkzeugIn, class_id: int | No
     tool = tool_catalog.BY_SLUG.get(slug)
     if tool is None:
         raise HTTPException(404, f"Unbekanntes Werkzeug: {slug}")
+    if slug in availability.abgeschaltet(db):
+        raise HTTPException(422, f"»{tool.label}« ist unter Admin → Module ausgeschaltet.")
     if teacher.role != "admin" and not availability.is_allowed(db, teacher, slug, "use"):
         raise HTTPException(403, "Dieses Werkzeug ist für dich nicht freigegeben.")
     # Mit Code kommen Lernende über die Spielerseite hinein, ohne nur über die Verfügbarkeit.

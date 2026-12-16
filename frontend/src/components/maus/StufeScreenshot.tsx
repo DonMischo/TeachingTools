@@ -16,11 +16,11 @@ import { AVATARS } from "@/components/AvatarPicker";
 import { PUNKTE_TEIL2, pruefsumme, type StufenErgebnis } from "@/lib/maus/ergebnis";
 import { wertung } from "@/lib/maus/wertung";
 import { bildAusDaten, istBildschirmgroesse, istText } from "@/lib/maus/screenshot";
-import { Tastatur } from "@/components/tippen/Tastatur";
+import { Tastatur } from "@/components/bausteine/Tastatur";
 import { Stufenkopf } from "./Stufenkopf";
 import { DemoBuehne, mitte, useDemo, type DemoSchritt } from "./Demo";
 import { useMausKontext } from "./MausKontext";
-import { Taste, codeFuer, mitTasten } from "./Taste";
+import { Taste, codeFuer, mitTasten } from "@/components/bausteine/Taste";
 import { useWindows } from "./windows/WindowsKontext";
 import { SYSTEME, echtesSystem, type Betriebssystem } from "@/lib/maus/system";
 

@@ -11,8 +11,8 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import type { MarkierStand } from "@/lib/markieren/speicher";
 import { SCHREIB_LEKTIONEN, richtigBis, stimmt, tastenFuer } from "@/lib/markieren/schreiben";
-import { mitTasten } from "@/components/maus/Taste";
-import { Tastatur } from "@/components/tippen/Tastatur";
+import { mitTasten } from "@/components/bausteine/Taste";
+import { Tastatur } from "@/components/bausteine/Tastatur";
 
 const PAUSE_MS = 1200;
 

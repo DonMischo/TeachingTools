@@ -8,8 +8,8 @@ import { useEffect, useState } from "react";
 import {
   AUFGABEN_ARTEN, FAELLE, GROESSEN, ZEICHEN, erzeugeAufgabe, istSeite, passt, wert, type AufgabenArt, type DreieckAufgabe,
 } from "@/lib/trigonometrie";
-import { leseZahl } from "@/lib/prozent";
-import { LEER, zaehle } from "@/components/prozent/ui";
+import { leseZahl } from "@/lib/bausteine/zahlen";
+import { LEER, zaehle } from "@/components/bausteine/ui";
 import { DreieckBild, Rechenweg } from "./Dreiecke";
 import { useMelden } from "@/components/mathe/MatheStand";
 

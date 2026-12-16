@@ -4,11 +4,11 @@
  * Abstand, Symmetrieachsen, Drehwinkel, Spiegeln im Koordinatensystem) und
  * Sachaufgaben (Uhr, Kompass, Bahnübergang, Billard, Spiegelschrift,
  * Windrad, Schatzkarte, Leiter). Reine Rechnung; die Skizzen sind Daten
- * (lib/geometrie/skizze.ts, y nach unten).
+ * (lib/bausteine/geometrie/skizze.ts, y nach unten).
  */
-import { z } from "@/lib/prozent";
-import { auswahl, eins, ganz, gesucht, type Art, type Sachaufgabe, type Zufall } from "@/lib/geometrie/aufgabe";
-import { P, type Flaeche, type Marke, type Pt, type Skizze, type Strecke, type Winkel } from "@/lib/geometrie/skizze";
+import { z } from "@/lib/bausteine/zahlen";
+import { auswahl, eins, ganz, gesucht, type Art, type Sachaufgabe, type Zufall } from "@/lib/bausteine/geometrie/aufgabe";
+import { P, type Flaeche, type Marke, type Pt, type Skizze, type Strecke, type Winkel } from "@/lib/bausteine/geometrie/skizze";
 import { spiegel, type Achse } from "@/lib/koordinaten/spiel";
 import { WINKELARTEN, drehfigur, polar, winkelArt, winkelGroesse, partner, WINKEL_IDS, type Beziehung, type WinkelId, BEZIEHUNGEN } from "@/lib/grundbegriffe";
 

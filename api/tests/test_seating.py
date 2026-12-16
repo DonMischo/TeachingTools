@@ -426,23 +426,3 @@ def test_klassenleitung_sieht_nta_weiterhin(client, db, klass, teacher, teacher_
     zeile = next(z for z in r.json() if z["id"] == betroffen.id)
     assert zeile["nta"] == [1, 3]
     assert (zeile["vorname"], zeile["nachname"]) == ("Anna", "Bauer")
-
-
-def test_geschlecht_haengt_am_schulschalter(client, db, klass, teacher, teacher_token):
-    from api.models import SchoolSettings
-    s = Student(nachname="Bauer", vorname="Anna", klasse=klass.code,
-                class_id=klass.id, active=True, geschlecht="weiblich")
-    db.add(s)
-    teacher.klasse_id = klass.id
-    db.flush()
-
-    # Voreinstellung: aus.
-    zeile = client.get(f"/api/classes/{klass.id}/roster", headers=auth(teacher_token)).json()[0]
-    assert zeile["geschlecht"] is None
-
-    row = db.get(SchoolSettings, 1) or SchoolSettings(id=1)
-    row.show_geschlecht = True
-    db.add(row)
-    db.flush()
-    zeile = client.get(f"/api/classes/{klass.id}/roster", headers=auth(teacher_token)).json()[0]
-    assert zeile["geschlecht"] == "weiblich"

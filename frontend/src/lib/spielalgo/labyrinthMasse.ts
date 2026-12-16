@@ -1,9 +1,9 @@
 /**
- * Kennzahlen eines fertigen Labyrinths aus `lib/regeln/labyrinth` — damit man
+ * Kennzahlen eines fertigen Labyrinths aus `lib/bausteine/regeln/labyrinth` — damit man
  * die Erzeuger (Backtracker, Prim, Kruskal, Wilson) nicht nur ansieht, sondern
  * vergleicht: Sackgassen, Kreuzungen, Ganglänge und der Weg Start → Ziel.
  */
-import { K, type Lab } from "@/lib/regeln/labyrinth";
+import { K, type Lab } from "@/lib/bausteine/regeln/labyrinth";
 
 export interface LabMasse {
   /** Zellen mit genau einem Ausgang */

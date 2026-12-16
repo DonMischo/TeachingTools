@@ -153,6 +153,10 @@ from .routers import wiki as wiki_router
 app.include_router(wiki_router.router)
 from .routers import unterricht as unterricht_router
 app.include_router(unterricht_router.router)
+from .routers import speicher as speicher_router
+app.include_router(speicher_router.router)
+from .routers import erfolge as erfolge_router
+app.include_router(erfolge_router.router)
 
 HAUS_LOGO_DIR = Path(__file__).parent.parent / "data" / "haeuser"
 HAUS_LOGO_DIR.mkdir(parents=True, exist_ok=True)
@@ -280,6 +284,8 @@ def _run_migrations(db_engine):
         "ALTER TABLE karten_lernstaende ADD COLUMN IF NOT EXISTS erfolge JSON NOT NULL DEFAULT '[]'",
         "ALTER TABLE medien_staende ADD COLUMN IF NOT EXISTS erprobt JSON NOT NULL DEFAULT '[]'",
         "ALTER TABLE slideshow_items ADD COLUMN IF NOT EXISTS calendar_categories JSON NOT NULL DEFAULT '[]'",
+        "ALTER TABLE school_settings ADD COLUMN IF NOT EXISTS werkstatt_url VARCHAR(300) NOT NULL DEFAULT ''",
+        "ALTER TABLE school_settings ADD COLUMN IF NOT EXISTS werkstatt_api_key_enc TEXT NOT NULL DEFAULT ''",
         "ALTER TABLE schreibraum_rooms ADD COLUMN IF NOT EXISTS mode VARCHAR(20) NOT NULL DEFAULT 'next-free-line'",
         "ALTER TABLE students ADD COLUMN IF NOT EXISTS extra_fields JSON NOT NULL DEFAULT '{}'",
         "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS notizen JSON NOT NULL DEFAULT '[]'",
@@ -478,6 +484,7 @@ def _run_migrations(db_engine):
         "ALTER TABLE schreibraum_rooms ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
         "ALTER TABLE wettschreiben_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
         "ALTER TABLE wettschreiben_sessions ADD COLUMN IF NOT EXISTS modus VARCHAR(20) NOT NULL DEFAULT 'text'",
+        "ALTER TABLE wettschreiben_teilnehmer ADD COLUMN IF NOT EXISTS teacher_id INTEGER REFERENCES teachers(id) ON DELETE CASCADE",
         "ALTER TABLE tool_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
         "ALTER TABLE tool_sessions ADD COLUMN IF NOT EXISTS settings JSON NOT NULL DEFAULT '{}'",
         # Challenge-Sitzungen je Klasse bzw. Kurs/WPF/A-B-Gruppe
@@ -735,13 +742,15 @@ def _purge_last_school_year():
     Jahre loeschen. Siehe api/retention.py — wiederholbar, findet beim
     zweiten Lauf nichts mehr."""
     from .database import SessionLocal
-    from .retention import purge_old_audit, purge_old_sessions, school_year_cutoff
+    from .retention import purge_old_audit, purge_old_modulstaende, purge_old_sessions, school_year_cutoff
 
     db = SessionLocal()
     try:
         geloescht = purge_old_sessions(db)
         if audit := purge_old_audit(db):
             geloescht["audit_log"] = audit
+        if staende := purge_old_modulstaende(db):
+            geloescht["modul_staende"] = staende
         if geloescht:
             db.commit()
             logging.getLogger(__name__).info(

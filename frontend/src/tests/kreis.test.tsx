@@ -6,8 +6,8 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import Kreis from "@/components/kreis/Kreis";
-import { stimmt, ergebnis } from "@/lib/geometrie/aufgabe";
-import { allePunkte, bogenPunkt } from "@/lib/geometrie/skizze";
+import { stimmt, ergebnis } from "@/lib/bausteine/geometrie/aufgabe";
+import { allePunkte, bogenPunkt } from "@/lib/bausteine/geometrie/skizze";
 import { z } from "@/lib/prozent";
 import { bogen, flaeche, lage, ring, schnitt, segment, sektor, sehne, umfang } from "@/lib/kreis";
 import { ANWENDUNG_ARTEN, UEBUNG_ARTEN, erzeugeAnwendung, erzeugeUebung, radPunkte, radRunde } from "@/lib/kreis-aufgaben";

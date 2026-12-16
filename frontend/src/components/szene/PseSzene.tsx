@@ -6,7 +6,7 @@
  * ist klar, was antippbar ist.
  */
 import { KATEGORIEN, PSE, type PseElement } from "@/lib/pse/elemente";
-import { ZIEL_FARBE, type SkizzenZiele } from "@/components/geometrie/Skizze";
+import { ZIEL_FARBE, type SkizzenZiele } from "@/components/bausteine/geometrie/Skizze";
 
 export type PseAusschnitt = "ganz" | "haupt";
 

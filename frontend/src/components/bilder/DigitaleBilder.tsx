@@ -10,7 +10,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { SimKopf } from "@/components/SimKopf";
-import { BinaerrechnerKnopf } from "@/components/simulationen/Binaerrechner";
+import { BinaerrechnerKnopf } from "@/components/bausteine/Binaerrechner";
 import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
 import Netpbm, { type Magic } from "./Netpbm";
 import Farben, { type FarbTeil } from "./Farben";

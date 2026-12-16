@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { ca, dreisatz, loese, z, type Gesucht } from "@/lib/prozent";
 import { StreifenBild } from "./bilder";
-import { Chips, Erklaerung, Zahlfeld } from "./ui";
+import { Chips, Erklaerung, Zahlfeld } from "@/components/bausteine/ui";
 
 const GESUCHT = [
   { id: "W", label: "Prozentwert W gesucht" },

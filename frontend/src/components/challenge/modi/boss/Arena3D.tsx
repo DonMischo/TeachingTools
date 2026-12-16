@@ -12,7 +12,7 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { baueAvatar, ladeAvatar, type Klasse } from "@/components/gebaeude/avatar";
 import { effektWelt, Figur, type EffektWelt, type ElementId } from "@/lib/angriffe/effekte";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { baueBoss } from "./bosse3d";
 import { SKIN_BOSS } from "@/lib/angriffe/monster";
 import { ladeMonster, tickMonster, type MonsterFigur } from "@/lib/angriffe/monsterLader";

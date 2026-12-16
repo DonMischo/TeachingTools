@@ -4,16 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, CalendarMeta, SlideshowPatch } from "@/lib/api";
-import type { SlideshowItem } from "@/lib/slideshow";
+import { isMittagsband, type SlideshowItem } from "@/lib/slideshow";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
 import { useAdminAccess } from "@/hooks/useAdminAccess";
+import { WerkstattVerbindung } from "@/components/admin/WerkstattVerbindung";
 
 const KIND_ICON: Record<SlideshowItem["kind"], string> = {
-  file: "🖼️", link: "🔗", calendar: "📅", wochenspruch: "📖", hauspunkte: "🏆", clock: "🕒",
+  file: "🖼️", link: "🔗", calendar: "📅", wochenspruch: "📖", mittagsband_frueh: "🍽️", mittagsband_spaet: "🍽️", hauspunkte: "🏆", clock: "🕒",
 };
 // Always present, can only be deactivated (see api/routers/slideshow.py BUILTIN_KINDS)
-const BUILTIN_KINDS: SlideshowItem["kind"][] = ["hauspunkte", "calendar", "wochenspruch", "clock"];
+const BUILTIN_KINDS: SlideshowItem["kind"][] = ["hauspunkte", "calendar", "wochenspruch", "mittagsband_frueh", "mittagsband_spaet", "clock"];
 
 function kindIcon(item: SlideshowItem): string {
   if (item.kind === "file") {
@@ -240,7 +241,7 @@ export default function AdminSlideshowPage() {
   const [selected, setSelected] = useState<number[]>([]);
   const [openSlot, setOpenSlot] = useState<number | null>(null);
   const [openWarn, setOpenWarn] = useState<number | null>(null);
-  const [openCalendar, setOpenCalendar] = useState<number | null>(null);
+  const [openConfig, setOpenConfig] = useState<number | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [linkUrl, setLinkUrl] = useState("");
   const [linkTitle, setLinkTitle] = useState("");
@@ -366,10 +367,10 @@ export default function AdminSlideshowPage() {
                     <div className="flex items-center gap-2">
                       <input key={item.title} className="input w-full" defaultValue={item.title}
                         onBlur={(e) => { if (e.target.value !== item.title) updateMut.mutate({ id: item.id, patch: { title: e.target.value } }); }} />
-                      {item.kind === "calendar" && (
+                      {(item.kind === "calendar" || (isMittagsband(item) && isAdmin)) && (
                         <button className="text-xs whitespace-nowrap text-accent"
-                          onClick={() => setOpenCalendar(openCalendar === item.id ? null : item.id)}>
-                          {openCalendar === item.id ? "Schließen ▴" : "Anpassen ▾"}
+                          onClick={() => setOpenConfig(openConfig === item.id ? null : item.id)}>
+                          {openConfig === item.id ? "Schließen ▴" : "Anpassen ▾"}
                         </button>
                       )}
                       {/* Die Uhr haelt sich nicht an ihren Listenplatz — ohne den
@@ -436,7 +437,12 @@ export default function AdminSlideshowPage() {
                     )}
                   </td>
                 </tr>,
-                item.kind === "calendar" && openCalendar === item.id && (
+                isMittagsband(item) && openConfig === item.id && (
+                  <tr key={`${item.id}-config`} className="border-b border-line">
+                    <td colSpan={10} className="p-2"><WerkstattVerbindung /></td>
+                  </tr>
+                ),
+                item.kind === "calendar" && openConfig === item.id && (
                   <tr key={`${item.id}-config`} className="border-b border-line">
                     <td colSpan={10} className="p-2">
                       <CalendarConfig item={item} meta={calMeta} onChange={(patch) => updateMut.mutate({ id: item.id, patch })} />

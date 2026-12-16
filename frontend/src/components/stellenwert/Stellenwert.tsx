@@ -15,7 +15,7 @@ import Spiele from "./Spiele";
 import { Eingang, useGeheimpost, type Empfangen, type Geheimpost } from "./spiele/Geheimpost";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
-import { BinaerrechnerKnopf } from "@/components/simulationen/Binaerrechner";
+import { BinaerrechnerKnopf } from "@/components/bausteine/Binaerrechner";
 
 const BLAETTER = [
   { id: "tafel", icon: "🧱", label: "Tafel" },

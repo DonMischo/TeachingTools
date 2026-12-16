@@ -12,6 +12,7 @@ import { api, type VorlageAuswahl, type VorlageModul } from "@/lib/api";
 import { alleFaecher, faecherFuer, passtZumFach } from "@/lib/faecher";
 import { FachFilter } from "@/components/Faecher";
 import { SIM_STATIONEN } from "@/components/exitgame/SimStation";
+import { useSimAus } from "@/hooks/useSimAus";
 
 const WERKZEUGE = Object.keys(SIM_STATIONEN);
 
@@ -41,6 +42,7 @@ export function VorlageDialog({ titel, immer, optionen, onClose, onDownload, mit
   const [module, setModule] = useState<string[] | null>(null);
   const [werkzeuge, setWerkzeuge] = useState<string[]>([]);
   const [faecherGewaehlt, setFaecherGewaehlt] = useState<string[]>([]);
+  const { aus } = useSimAus();
 
   // Vorgewählte Bausteine, sobald die Optionen da sind
   useEffect(() => {
@@ -55,7 +57,7 @@ export function VorlageDialog({ titel, immer, optionen, onClose, onDownload, mit
 
   const vonHand = fach?.faecher;
   const faecher = alleFaecher(WERKZEUGE.map(w => faecherFuer(w, vonHand)));
-  const sichtbar = WERKZEUGE.filter(w => passtZumFach(faecherFuer(w, vonHand), faecherGewaehlt));
+  const sichtbar = WERKZEUGE.filter(w => !aus(w) && passtZumFach(faecherFuer(w, vonHand), faecherGewaehlt));
   const umschalten = <T,>(liste: T[], x: T) => liste.includes(x) ? liste.filter(y => y !== x) : [...liste, x];
 
   return (

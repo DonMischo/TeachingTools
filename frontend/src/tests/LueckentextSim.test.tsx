@@ -10,6 +10,8 @@
  *  - satzUmLuecke schneidet den richtigen Satz heraus.
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
+// Ausgeschaltete Sims prüft SimAus.test; hier ist alles an.
+vi.mock("@/hooks/useSimAus", () => ({ useSimAus: () => ({ aus: () => false, laedt: false }) }));
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { satzUmLuecke } from "@/lib/lueckentext/satz";

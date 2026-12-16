@@ -5,7 +5,7 @@
  */
 import { useState } from "react";
 import type { Niveau } from "../Bausteine";
-import Binaerrechner from "@/components/simulationen/Binaerrechner";
+import Binaerrechner from "@/components/bausteine/Binaerrechner";
 
 export const WORT_LAENGE = 8;
 export const istAscii = (s: string) => /^[\x20-\x7e]*$/.test(s);

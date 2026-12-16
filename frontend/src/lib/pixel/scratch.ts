@@ -8,7 +8,7 @@
  * - Im Spiel fragt man dann z. B. »wird [Drache Treffer] berührt?« in der Gegner-Figur.
  */
 import { strToU8, zipSync } from "fflate";
-import { md5 } from "./md5";
+import { md5 } from "@/lib/bausteine/md5";
 
 export interface Kostuem { name: string; png: Uint8Array; mitteX: number; mitteY: number }
 

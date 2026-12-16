@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { HEX_FARBEN, schreibe, zuDezimalWeg } from "@/lib/stellenwert";
 import { BOTSCHAFTEN, asciiSicher, codiere, decodiere } from "@/lib/stellenwertSpiele";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { kopiereText } from "@/lib/zwischenablage";
 import { GeheimErklaerung } from "./Erklaerung";
 import { useSimMelden } from "@/hooks/useSimStand";

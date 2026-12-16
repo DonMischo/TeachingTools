@@ -3,12 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { pickSlides, slideDurationMs, type SlideshowItem } from "@/lib/slideshow";
+import { isMittagsband, pickSlides, slideDurationMs, type SlideshowItem } from "@/lib/slideshow";
 import { toVideoEmbed } from "@/lib/embed";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppLogo } from "@/components/AppLogo";
 import { HaeuserDiagram } from "@/components/HaeuserDiagram";
 import { WochenspruchSlide } from "@/components/WochenspruchSlide";
+import { MittagsbandSlide } from "@/components/MittagsbandSlide";
 import { PdfSlide } from "@/components/PdfSlide";
 import { abWoche, isoWoche } from "@/lib/schoolyear";
 
@@ -99,6 +100,10 @@ function SlideView({ item, onAdvance, loop }: { item: SlideshowItem; onAdvance: 
   if (item.kind === "hauspunkte") return <HauspunkteSlide />;
   if (item.kind === "clock") return <Screensaver />;
   if (item.kind === "wochenspruch" && item.wochenspruch) return <WochenspruchSlide ws={item.wochenspruch} />;
+
+  if (isMittagsband(item) && item.mittagsband) {
+    return <MittagsbandSlide plan={item.mittagsband} title={item.title} />;
+  }
 
   if (item.kind === "calendar") {
     return (

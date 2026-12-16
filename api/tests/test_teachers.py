@@ -146,18 +146,15 @@ def test_csv_import_rejects_file_with_missing_columns(client, admin, admin_token
     assert r.status_code == 422
 
 
-def test_teacher_can_set_their_own_password(client, teacher, teacher_token):
+def test_own_password_needs_the_self_service_endpoint(client, teacher, teacher_token):
+    """set-password verlangt kein altes Passwort und ist deshalb Admins vorbehalten."""
     r = client.post(
         f"/api/teachers/{teacher.id}/set-password",
         json={"password": "newpassword"},
         headers={"Authorization": f"Bearer {teacher_token}"},
     )
 
-    assert r.status_code == 204
-    # Verify new password works for login
-    login = client.post("/api/auth/login",
-                        json={"username": "Anna Müller", "password": "newpassword"})
-    assert login.status_code == 200
+    assert r.status_code == 403
 
 
 def test_teacher_cannot_change_another_teachers_password(client, db, teacher_token):
@@ -175,31 +172,28 @@ def test_teacher_cannot_change_another_teachers_password(client, db, teacher_tok
     assert r.status_code == 403
 
 
-def test_password_shorter_than_6_chars_is_rejected(client, teacher, teacher_token):
+def test_password_shorter_than_6_chars_is_rejected(client, teacher, admin_token):
     r = client.post(
         f"/api/teachers/{teacher.id}/set-password",
         json={"password": "abc"},
-        headers={"Authorization": f"Bearer {teacher_token}"},
+        headers={"Authorization": f"Bearer {admin_token}"},
     )
 
     assert r.status_code == 422
 
 
-def test_schueler_bekommen_keine_deputatsdaten(client, db, teacher, klass):
-    """korrektur, notiz und av_stunden sind die Deputatsrechnung aus der
-    Lehrerdatenverwaltung — Beschaeftigtendaten. Name, Fach, Klasse und Mail
-    stehen ohnehin auf der Schulhomepage und duerfen bleiben."""
+def test_schueler_bekommen_keine_internen_kennungen(client, db, teacher, klass):
+    """Name, Klasse und Mail stehen auf der Schulhomepage; Personalnummer,
+    Anmeldename und Zwei-Faktor-Stand nicht."""
     from api.auth import create_access_token
     from api.models import Student
 
-    teacher.korrektur = 3
-    teacher.notiz = "Reduzierung wegen Personalrat"
-    teacher.av_stunden = 21
     teacher.nummer = 4711
     teacher.username = "a.mueller42"
     teacher.email = "anna.mueller@schule.de"
     teacher.klasse_id = klass.id
-    s = Student(nachname="Aal", vorname="Anna", klasse=klass.code,
+    teacher.totp_secret, teacher.totp_confirmed = "JBSWY3DPEHPK3PXP", True
+    s = Student(nachname="A.", vorname="Anna", klasse=klass.code,
                 class_id=klass.id, active=True)
     db.add(s)
     db.flush()
@@ -208,26 +202,10 @@ def test_schueler_bekommen_keine_deputatsdaten(client, db, teacher, klass):
     kopf = {"Authorization": f"Bearer {create_access_token({'sub': str(s.id), 'type': 'student'})}"}
     zeile = next(z for z in client.get("/api/teachers", headers=kopf).json() if z["id"] == teacher.id)
 
-    assert zeile["korrektur"] == 0
-    assert zeile["notiz"] is None
-    assert zeile["av_stunden"] is None
-    assert zeile["total_ws"] == 0        # sonst liesse sich korrektur zurueckrechnen
-    assert zeile["nummer"] is None       # interne Kennung, kein Kontaktdatum
+    assert zeile["nummer"] is None
     assert zeile["username"] is None
+    assert zeile["zwei_faktor"] is False
     # Kontaktdaten bleiben.
     assert (zeile["first_name"], zeile["last_name"]) == ("Anna", "Müller")
     assert zeile["email"] == "anna.mueller@schule.de"
     assert zeile["klasse"] == klass.code
-
-
-def test_die_lehrkraft_selbst_sieht_ihr_deputat_weiterhin(client, db, teacher, teacher_token):
-    teacher.korrektur = 3
-    teacher.notiz = "Reduzierung wegen Personalrat"
-    teacher.av_stunden = 21
-    db.flush()
-
-    zeile = next(z for z in client.get("/api/teachers", headers=auth(teacher_token)).json()
-                 if z["id"] == teacher.id)
-    assert zeile["korrektur"] == 3
-    assert zeile["notiz"] == "Reduzierung wegen Personalrat"
-    assert zeile["av_stunden"] == 21

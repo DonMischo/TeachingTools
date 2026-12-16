@@ -16,6 +16,17 @@ export function setzePerson(p: string) { aktuell = p; }
 
 export const personSchluessel = (basis: string) => (aktuell ? `${basis}__${aktuell}` : basis);
 
+let konto = "";
+
+/** Das angemeldete Konto (»s12«, »l3«, sonst ""); setzt der AuthProvider, bevor eine Sim rendert. */
+export function setzeKonto(p: string) { konto = p; }
+
+/**
+ * Schlüssel für Stände, deren Erfolge ins Konto wandern (lib/erfolge/register.ts): je Konto, ohne Konto
+ * unverändert. Anders als `personSchluessel` braucht die Sim dafür kein `usePerson`.
+ */
+export const kontoSchluessel = (basis: string) => (konto ? `${basis}__${konto}` : basis);
+
 /** Gast-Id (`sub`) aus dem signierten Gast-Token. Geprüft wird die Signatur nur vom Server — hier geht
  * es bloß darum, wessen Stand im Browser gemeint ist. */
 export function gastId(token: string | null | undefined): string | null {

@@ -9,8 +9,8 @@
  *
  * Dazu die Angaben für die Weltbauer: Säle, Wanddicken, Durchgänge, Höhe, Ablauf und Seed.
  */
-import { erzeugeAblauf, neuerAblauf, type Ablauf, type Zyklus } from "@/lib/spielalgo/zyklisch";
-import { neueSuche, suche, type Feld } from "@/lib/spielalgo/wege";
+import { erzeugeAblauf, neuerAblauf, type Ablauf, type Zyklus } from "@/lib/bausteine/welt/zyklisch";
+import { neueSuche, suche, type Feld } from "@/lib/bausteine/welt/wege";
 import type { Punkt } from "./plan";
 
 const WAND = 0, WEG = 1, PLATZ = 2;

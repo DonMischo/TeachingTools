@@ -9,7 +9,7 @@ import { useSimMelden } from "@/hooks/useSimStand";
 import {
   FARBEN, JOKER, blockText, kandidaten, laufeDurch, programm, programmText, regel, regelText, schritt, starte,
   type Art, type Block, type Muster, type Programm, type Raster, type Start, type Symmetrie,
-} from "@/lib/regeln/maschine";
+} from "@/lib/bausteine/regeln/maschine";
 import { zeichneRaster, zellPx } from "./zeichnen";
 
 interface Props {

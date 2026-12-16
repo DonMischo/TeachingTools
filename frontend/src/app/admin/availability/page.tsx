@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/AuthContext";
@@ -39,8 +38,7 @@ export default function AdminAvailabilityPage() {
   return (
     <div className="page">
       <div>
-        <Link href="/admin" className="text-xs text-muted hover:text-fg">← Admin</Link>
-        <h1 className="text-2xl font-black tracking-tight mt-1">🧩 Verfügbarkeit</h1>
+        <h1 className="text-2xl font-black tracking-tight">🧩 Verfügbarkeit</h1>
         <p className="text-muted text-sm mt-1">
           Lege fest, wer welche Werkzeuge sehen und nutzen darf. Nicht freigeschaltete Elemente
           verschwinden komplett. „Standard" folgt dem Vorgabewert{scope === "global" ? "" : " bzw. der nächsthöheren Ebene"}.

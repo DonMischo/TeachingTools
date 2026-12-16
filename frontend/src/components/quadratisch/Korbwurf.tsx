@@ -15,7 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import { ABWURF, BALL_R, KORB_HOEHE, LEVELS, RING_R, glatt, leseZahl, scheitel, spfStuecke, spfWert, sprungHoehe, wirf, wurfbahn, zahl, type Punkt, type SPF, type Wurf } from "@/lib/quadratisch";
 import { ladeAvatar, type Avatar } from "@/components/gebaeude/avatar";
 import Figuren3D, { type FigurLage } from "./Figuren3D";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { F, FARBE, Term } from "./teile";
 import { useMelden } from "@/components/mathe/MatheStand";
 

@@ -15,7 +15,7 @@ import { Ablage, FaktKarte, Herzen, Frage, Treffermeldung } from "./teile";
 import Holz from "./bruecke/Holz";
 import Schlucht, { type Fahrt } from "./bruecke/Schlucht";
 import { ausgang, materialVon, MATERIALIEN, segmentOrt, sterne, strecke, teileBruecken } from "@/lib/challenge/brueckeSpiel";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { Konfetti } from "../Konfetti";
 
 /** So lange feiert eine fertige Brücke, bevor es zur nächsten geht. */

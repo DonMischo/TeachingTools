@@ -1,8 +1,8 @@
 "use client";
 /** Zellautomat-Höhlen: Zufallsrauschen wird Runde für Runde zu runden Höhlen. */
 import { useRef, useState } from "react";
-import { zufall } from "@/lib/regeln/maschine";
-import { HOEHLE_STANDARD, NACHBARN_MAX, anteilFrei, erzeugeHoehle, neueHoehle, regelUmrechnen, type Hoehle, type Nachbarschaft } from "@/lib/spielalgo/hoehle";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
+import { HOEHLE_STANDARD, NACHBARN_MAX, anteilFrei, erzeugeHoehle, neueHoehle, regelUmrechnen, type Hoehle, type Nachbarschaft } from "@/lib/bausteine/welt/hoehle";
 import { Buehne, Frage, Legende, Notiz, Rahmen, Regler, Steuerung, useAblauf } from "./gemeinsam";
 import { Hinweis, Vertiefung, Wahl } from "./Vertiefung";
 import { CODE_HOEHLE } from "./code";

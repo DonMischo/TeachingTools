@@ -3,6 +3,12 @@ export function getSchoolYearStart(d: Date = new Date()): number {
   return d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1; // getMonth() is 0-indexed, 7 = August
 }
 
+/** »5b« -> »AK2033b« (Abschlussjahr mit Stufe 13), sonst null. Wie klasse_to_ak_code im Backend. */
+export function akCode(klasse: string, d: Date = new Date()): string | null {
+  const m = /^(\d{1,2})\s*([a-zäöü]*)$/i.exec(klasse.trim());
+  return m ? `AK${getSchoolYearStart(d) + 13 - Number(m[1])}${m[2].toLowerCase()}` : null;
+}
+
 export function getSchoolYearLabel(d: Date = new Date()): string {
   const start = getSchoolYearStart(d);
   return `${start}/${start + 1}`;

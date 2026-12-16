@@ -1,7 +1,7 @@
 "use client";
 /** Konfetti-Regen für Belohnungsmomente (Etappe geschafft, Brücke fertig). Bei reduzierter Bewegung nur das Banner. */
 import { useMemo } from "react";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { rng } from "@/lib/challenge/zufall";
 
 const FARBEN = ["#e63946", "#f4a261", "#e9c46a", "#2a9d8f", "#457b9d", "#9b5de5", "#ff70a6"];

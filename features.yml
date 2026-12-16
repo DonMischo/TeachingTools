@@ -71,7 +71,8 @@ kern:
       - Fortschrittsbalken je Erfolg und Gesamtzahl; aufklappbar je Werkzeug
       - Sammelt die vorhandenen Erfolge ein (Sonnensystem, Schichtenmodell, Verkehr, Periodensystem)
       - Leitet Erfolge aus dem gespeicherten Fortschritt ab, wo ein Werkzeug keine führt (Algorithmen-Werkstatt, Koordinaten-Lauf, Regel-Labor)
-      - Liest nur, schreibt nie; fasst Stände mehrerer Profile eines Geräts zusammen (je Erfolg der beste Wert)
+      - "Mit Konto gehören die Erfolge zur Person und stehen auf jedem Gerät; am geteilten Rechner sieht jedes Konto nur seine (Ruhe-Safari und TaskCrawler-Minispiele zählen für das Gerät)"
+      - In die Speicher der Werkzeuge wird nie zurückgeschrieben; ohne Konto zählt, was keinem Konto gehört (je Erfolg der beste Wert)
   - id: tickets
     name: Tickets
     kann:
@@ -108,6 +109,13 @@ kern:
       - "Play-Along: Lexi tanzt auf der Bühne (und klein auf den Handys) im Takt der gemeinsamen Uhr, Outfit und Tanz je Groove: Hard Rock (Lederjacke mit Nieten, Bandana, Headbangen mit Pommesgabel), Disco, Hip-Hop, Reggae, Latin, Marsch, Walzer, sonst Schuluniform mit Buch (scripts/begleiterin/musik.py)"
 
 aktivitaeten:
+  - id: knallduell
+    name: Knall-Duell
+    kann:
+      - "Duell zu zweit auf einem Raster: Knaller legen, Kisten sprengen; alle paar Sekunden dieselbe Frage für beide, wer zuerst richtig antwortet, bekommt ein Power-up"
+      - Der Server bildet die Paare, wer übrig ist, spielt gegen den Bot Robo; alle Felder laufen als kleine Ansichten live mit (Beamer)
+      - Eigene Fragensätze mit LaTeX, teilen, JSON-Import/-Export, Caputh übernehmen, Vorlage mit KI-Anleitung
+      - "Dashboard je Person: Siege, richtige Antworten, wie oft schneller, schnellste Antwort, Treffer und Verlauf"
   - id: caputh
     name: Caputh
     typ: Quiz
@@ -342,6 +350,7 @@ aktivitaeten:
     name: Das zerstreute Bestiarium
     faehigkeiten: {use: [true, true]}
     kann:
+      - "Spielstand je Konto auf dem Server: an jedem Gerät weiterspielen; bei zwei verschiedenen Ständen wird gefragt; Gäste behalten ihn im Browser"
       - Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Dorf und Hof mit 110 Wesen, Wald, Mythischer Wald, Finsterwald, Burg, Friedhof mit Unterwelt, Flüsse und Seen, Moor und Marsch, Höhlen und Minen); die Regionen sind über Wege am Kartenrand verbunden, die sich nach dem Hüter-Duell öffnen
       - Hauptstadt Aldermark als Knotenpunkt (Marktplatz, Kathedrale, Große Bibliothek mit Lexi, Rathaus, Gildenhaus, Fachwerkgassen, Kanal, Südtor zum Dorf); in jeder Region ein Teleportstein, der in die Stadt und zu allen berührten Steinen führt
       - Gebäude betreten — 37 Häuser mit 79 Räumen, hohe Häuser mit Treppen und Stockwerken passend zur Höhe (Wohnhäuser, Backstube, Schmiede, Wirtshaus, Bibliothek, Kathedrale, Rathaus, Scheune, Mühle, Turm, Rittersaal, Kapelle, Gruft); Hausgeister wohnen im Haus
@@ -363,6 +372,10 @@ aktivitaeten:
       - Dorfleute erzählen Gerüchte, scheue Wesen zeigen sich erst aus der Nähe
       - Kartenduell »Drei Orte« gegen den Computer (drei Stufen), sechs Klassenfähigkeiten, Deck mit 12 Karten/24 Sternen, Dorfhüter als Kapitel-Abschluss; vor Runde 2 und 3 kommen die nachgezogenen Karten einzeln auf die Hand (aus 20 Kacheln gebaut, wackeln nach Sternen und drehen sich um, zehn goldene Punkte zeigen den Weg, Fallen mit Staub, Ausbruch je Klasse, Sternstein), überspringbar per Knopf, Klick oder Esc
 simulationen:
+  - id: nachbarzahlen
+    name: "Nachbarzahlen"
+    kann:
+      - Reiter »Ausprobieren« (Zahl mit Vorgänger und Nachfolger) und »Üben«, der Übungsstand wandert mit dem Konto
   - id: gleichungswaage
     name: Gleichungswaage
     kann:
@@ -623,7 +636,7 @@ simulationen:
       - Passwort-Knacker (Hashcat) - sechs erfundene Konten, 24 Stunden Rechenzeit, Wörterbuch, Regeln und Durchprobieren mit Dauer vorab; Passwort-Waage zum Schluss
       - Digipick (Starfield) - Dietriche drehen und in Ringe mit Lücken setzen, Köder ohne Platz, drei Schlösser, jedes lösbar
       - Glyphen-Rätsel (Mass Effect: Andromeda) - lateinische Quadrate 4×4 bis 6×6 mit genau einer Lösung; Zeichen per Menü am Feld oder als Stift setzen
-      - Frequenz-Scanner (Batman: Arkham) - zwei Regler legen eine Sinuswelle auf ein Zielsignal: Frequenz und Amplitude, Frequenz und Phase, mit Rauschen
+      - "Frequenz-Scanner (Batman: Arkham) - zwei Regler legen eine Sinuswelle auf ein Zielsignal: Frequenz und Amplitude, Frequenz und Phase, mit Rauschen"
       - Strom umleiten (Alien: Isolation) - knappe Energie auf Türen, Aufzüge, Licht und Kameras verteilen, fünf Stationen als Logikrätsel (muss an, muss aus, braucht, nicht beide)
       - Knoten-Wette (System Shock 2) - Knoten gelingen mit einer Wahrscheinlichkeit, Weg von links nach rechts bauen, beste Weg-Chance als Produkt der Prozente
       - Signal-Labyrinth (Prey, 2017) - Impuls in Echtzeit durch drei Labyrinthe steuern, Kristalle als Bonus
@@ -915,6 +928,10 @@ simulationen:
       - Kachelkarte – Bilder als Kacheln zu einem Level zusammensetzen (bis 64×64 Felder, Füllen, PNG oder neues Projekt), Gelände mit Auto-Tiling aus 16 Randkacheln, die sich aus einer Kachel erzeugen lassen
       - Klassen-Challenge: Thema mit Größe und Farbregeln, je ein Bild einreichen, anonyme Abstimmung (eine Stimme, nicht fürs eigene Bild), Ergebnis mit Namen und Medaillen
       - Werkzeugkasten wie in GIMP: Werkzeuggruppen mit Ausklappmenü (Dreieck, Rechtsklick, langes Drücken), Einstellungen als schwebendes Feld mit ✕, Esc → Standardwerkzeug (Hand, per Strg+Klick wählbar), Malhilfen Symmetrie und Dither im Kasten, als Leiste oder schwebendes Fenster; Bilderreihe einklappbar
+      - Formen-Feder (Vektor) – Linien, Kurven und Flächen, deren Punkte veränderbar bleiben, pixelgenau gerechnet; Zwischenbilder zwischen zwei Stellungen; Rastern macht normale Pixel daraus
+      - Gelenke – Schultern, Ellbogen, Hals, Knie usw. auf die Figur setzen, Glieder ausblenden oder von der anderen Seite übernehmen, dann Gehen, Winken, Nicken, Hinknien oder Hinlegen als neue Bilder erzeugen; gebeugte Gelenke bleiben geschlossen
+      - Farbrampe (Hue Shifter) aus einer Farbe mit Reglern für Stufen, Helligkeit, Farbton und Sättigung; Stempel drehen, spiegeln, verdoppeln, halbieren; Kachelkarte mit gedrehten, gespiegelten und animierten Kacheln
+      - Mehrere Bilder wählen (Shift+Klick Bereich, Strg+Klick einzeln) und zusammen löschen; 🧹 leert das aktuelle Bild; Klick neben die Auswahl hebt sie auf
       - Farben anpassen wie in IrfanView: Helligkeit, Kontrast, Gamma, Sättigung, Farbton, Farbbalance R/G/B, Graustufen, Negativ mit Live-Vorschau auf der Leinwand; erst »Übernehmen« speichert
       - Export als Scratch-Figur (.sprite3): Bilder als Kostüme mit Anker als Drehpunkt, Hitboxen als unsichtbare Begleitfiguren mit fertigem Folge-Skript; Erklärfenster zu Hitboxen (Daten statt Pixel, JSON, Überschneidungstest, Scratch)
       - Weitere Formen: Dreieck, Raute, Vieleck mit wählbaren Ecken, Stern mit Zacken und Tiefe, Herz, Pfeil, Kreuz, abgerundetes Rechteck (drehbar) und 3D-Körper (Würfel/Quader, Pyramide, Kugel, Zylinder, Kegel) mit Schattierung aus der Palette; Werkzeugwechsel im Einstellungsfeld; Tags als Ausklappliste, wenn die Zeile voll ist
@@ -1515,25 +1532,28 @@ verwaltung:
     name: Startseiten-Slideshow
     kann:
       - Bilder, PDFs, Videos, Links, Termine, Wochenspruch, Hauspunkte, Uhr
+      - Mittagsband der laufenden Woche live aus dem Werkstatttool, früh und spät als eigene Folien (Verbindung richtet ein Admin ein)
       - Zeitfenster zum Festheften, Inhalte je Zielgruppe
       - Dateien ersetzen, Einstellungen bleiben
       - Warnungen bei kaputten oder überlappenden Einträgen
 
 admin:
-  - {id: schuelerdaten, name: Schülerdaten, kann: [CSV-Import mit Diff, Zugänge generieren, Export, "Klasse mit anonymen Zugängen anlegen (Kürzel + zwei Buchstaben, z. B. 5bgt), Liste als CSV oder Kärtchen", "Benutzerliste mit Suche, Filtern und Mehrfachauswahl", "Alle Schülerdaten löschen (nur Admin, mit Bestätigung)"]}
-  - {id: lehrerdaten, name: Lehrerdaten, kann: [Konten und Lehrerrollen verwalten]}
-  - {id: schuelerkarten, name: Schülerkarten, kann: [Felder und Klassen wählen, Drucklayout, PDF-Export, "Dieselben Karten als »Kärtchen drucken« für neue Zugänge in der Benutzerverwaltung (Felder wählbar, Anleitung zum Anmelden als Fußzeile)"]}
-  - {id: freigaben, name: Werkzeug-Freigaben, kann: [Je Werkzeug, Fähigkeit und Zielgruppe erlauben oder sperren]}
+  - {id: admin_oberflaeche, name: Admin-Oberfläche, kann: ["Bereiche links nach Themen (Personen, Darstellung, Angebot, Schule), rechts der gewählte Bereich"]}
+  - {id: schuelerdaten, name: Schülerdaten, kann: ["Gespeichert werden nur Vorname, abgekürzter Nachname und Klasse (Abschlussklasse)", CSV-Import mit Diff, Zugänge generieren, Export, "Klasse mit anonymen Zugängen anlegen (Abschlussklasse + zwei Buchstaben, z. B. AK2032bgt), Liste als CSV oder Kärtchen", "Kärtchen drucken für neue Zugänge (Felder wählbar, Anleitung zum Anmelden als Fußzeile)", "Benutzerliste mit Suche, Filtern und Mehrfachauswahl", "Alle Schülerdaten löschen (nur Admin, mit Bestätigung)"]}
+  - {id: lehrkraefte, name: Lehrkräfte-Konten, kann: [Konten und Lehrerrollen verwalten, CSV-Import, Klassenleitung setzen, "Verlorenes Zwei-Faktor zurücksetzen (nur Admin)"]}
+  - {id: module, name: Module, kann: ["Jede Simulation, Aktivität und jedes Werkzeug schulweit mit einem Schalter aus- oder einschalten (nur Admin); Aus steht über allen Klassen- und Gruppenregeln", Sehen, welche Module voneinander abhängen]}
+  - {id: freigaben, name: Werkzeug-Freigaben, kann: [Je Werkzeug, Fähigkeit und Zielgruppe erlauben oder sperren, "Ausgeschaltete Simulationen verschwinden auch aus TaskCrawler-Stationen, Erfolgen und für Gäste"]}
   - {id: admin_rechte, name: Admin-Rechte, kann: [Admin-Bereiche an Lehrerrollen oder einzelne Lehrkräfte vergeben]}
   - {id: generatoren, name: Aufgaben-Generatoren, kann: [Eigene Übungsthemen deklarativ anlegen]}
   - {id: darstellung, name: Darstellung, kann: [Farbschema, Icon-Stil Fantasy/Cyberpunk/Emoji, Hell/Dunkel]}
   - {id: style_pack, name: Style Pack, kann: [ZIP mit Logo, Icons und Farben]}
-  - {id: schuleinstellungen, name: Schuleinstellungen, kann: [Dauer des Gastzugangs, Anzeige von Schülerdaten]}
+  - {id: schuleinstellungen, name: Schuleinstellungen, kann: [Dauer des Gastzugangs, Bundesland für die Ferientermine]}
   - {id: quellen, name: Quellen und Lizenzen, kann: [Quellen nach Werkzeug, npm-Lizenzen aus node_modules, ungeklärte Rechte markiert]}
 
 datenschutz_sicherheit:
-  - Schülernamen außerhalb von Klassenleitung und Datenverwaltung nur als »Vorname N.«
-  - Zwei-Faktor (TOTP) für Lehrkraft-Passwörter und Zugangsdaten-Export
+  - Von Schüler:innen werden nur Vorname, abgekürzter Nachname und Klasse gespeichert
+  - Jedes Konto ändert unter »Mein Konto« sein Passwort selbst
+  - Zwei-Faktor (TOTP) für Lehrkräfte bei der Anmeldung (Rechner 4 Wochen merkbar), für Lehrkraft-Passwörter und Zugangsdaten-Export
   - bcrypt für Logins, Fernet-Verschlüsselung für druckbare Zugangsdaten
   - Login-Drossel gegen Passwort-Raten - höchstens 10 Fehlversuche je Benutzername in 10 Minuten
   - Audit-Log für sicherheitsrelevante Zugriffe, zehn Schuljahre aufbewahrt

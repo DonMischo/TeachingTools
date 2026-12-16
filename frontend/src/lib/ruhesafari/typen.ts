@@ -6,14 +6,8 @@
  * (logik.ts) kennt weder Stil noch Bilder.
  */
 
-export type Seltenheit = "haeufig" | "ungewoehnlich" | "selten" | "episch";
-
-/** von häufig nach episch */
-export const SELTENHEITEN: Seltenheit[] = ["haeufig", "ungewoehnlich", "selten", "episch"];
-export const SELTENHEIT_NAME: Record<Seltenheit, string> = {
-  haeufig: "Häufig", ungewoehnlich: "Ungewöhnlich", selten: "Selten", episch: "Episch",
-};
-export const SELTENHEIT_ZEICHEN: Record<Seltenheit, string> = { haeufig: "", ungewoehnlich: "◆", selten: "✨", episch: "🌟" };
+import { SELTENHEITEN, SELTENHEIT_NAME, SELTENHEIT_ZEICHEN, type Seltenheit } from "@/lib/bausteine/seltenheit";
+export { SELTENHEITEN, SELTENHEIT_NAME, SELTENHEIT_ZEICHEN, type Seltenheit };
 
 /** Chance je Stufe für ein neues Tier (0–1); der Rest ist häufig. */
 export type Chancen = { ungewoehnlich: number; selten: number; episch: number };

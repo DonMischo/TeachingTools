@@ -1,0 +1,105 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "gleichungswaage",
+  "titel": "Gleichungswaage",
+  "icon": "⚖️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/gleichungswaage",
+  "beschreibung": "Äquivalenzumformung zum Zusehen — mit x und Klammern, zum Umstellen physikalischer Formeln oder zum Ausgleichen von Reaktionsgleichungen, Atom für Atom.",
+  "farbe": "#14b8a6",
+  "reihenfolge": 10,
+  "faecher": [
+    "Mathematik",
+    "Physik",
+    "Chemie"
+  ],
+  "komponente": "@/components/waage/Gleichungswaage",
+  "ansicht": "@/lib/gleichungswaage/sitzung#gleichungswaageAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "gleichung": "Zahlen: eine Gleichung, z.B. '3x + 4 = 19'",
+      "formel": "Variablen: eine Formel, z.B. 'E = m·g·h' (dazu 'nach' und 'werte')",
+      "nach": "Variablen: nach welcher Größe umgestellt wird, z.B. 'h'",
+      "werte": "Variablen: bekannte Werte, z.B. {\"E\": 60, \"m\": 2, \"g\": 10} — der gesuchte bleibt verdeckt, bis die Größe allein steht",
+      "reaktion": "Chemie: eine Reaktion zum Ausgleichen, z.B. 'H2 + O2 -> H2O'"
+    },
+    "hinweis": "Genau eines von gleichung, formel oder reaktion angeben.",
+    "objekt": "waage"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Äquivalenzumformungen zum Anschauen — in vier Modi: Rechnen, Zahlen, Variablen und Chemie. Was auf der einen Seite passiert, muss auch auf der anderen passieren, sonst kippt die Waage.",
+    "sections": [
+      {
+        "label": "🍎 Rechnen",
+        "text": "Für die Grundschule: Äpfel, Birnen, Sterne, Autos … in die Schalen legen. Jede Schale nimmt eine Zahl oder eine Rechnung (3 + 5, 7 − 2); weggenommene Dinge sind durchgestrichen. Im Drehpunkt steht das Zeichen: =, wenn die Waage gerade ist, sonst < oder > — das Krokodilmaul öffnet sich zur schwereren Seite. »Gerade machen«: rechts so viele hinlegen, bis die Waage ausgeglichen ist. »Welches Zeichen?«: die Waage wird festgehalten, erst raten, dann kippt sie."
+      },
+      {
+        "label": "➖ Minus und Brüche",
+        "text": "Sieben Stufen zum Würfeln. Das Minus ist keine Ausnahme mehr: es überwiegt in den unteren Stufen, und Stufe 5 stellt es vor das x (»12 − 2x = 4«, auch mit x auf der rechten Seite). Stufe 6 setzt einen Bruch vor das x (»1/2x + 3 = 7«, Lösung ganz), Stufe 7 liefert ein gebrochenes Ergebnis (»4x = 10«). Ein halber Klotz liegt dann als halber Klotz in der Schale."
+      },
+      {
+        "label": "🔢 Zahlen",
+        "text": "Lineare Gleichungen mit x. Violette x-Kisten sind die Unbekannte, goldene 1er sind Zahlen, rote Ballons sind Minus-Werte — sie ziehen nach oben statt zu drücken. Vier Stufen zum Würfeln, »Eigene Gleichung« nimmt jede lineare Gleichung."
+      },
+      {
+        "label": "✋ Von Hand legen",
+        "text": "Neben der Waage liegt ein Vorrat: x, 1 und die Minus-Federn. Zieh ein Teil auf nur eine Schale — dann kippt die Waage, und im Rechenweg steht ≠ statt =. So sieht man, warum man auf beiden Seiten dasselbe tun muss. Teile lassen sich auch aus der Schale zurückziehen oder auf die andere Seite legen. Gewicht und Feder derselben Art dürfen dabei nebeneinander liegen; »🧹 Nullpaare wegräumen« nimmt sie paarweise weg."
+      },
+      {
+        "label": "🧸 Motive",
+        "text": "Statt Klötzchen gibt es Alltagsdinge: Streichhölzer und Schachteln, Gummibärchen und Tüten, Murmeln und Säckchen, Münzen und Geldbeutel. Das x ist immer der Behälter mit unbekanntem Inhalt, die 1 ein einzelnes Stück. Minus ist eine Feder, die die Schale nach oben zieht."
+      },
+      {
+        "label": "❰❱ Klammern",
+        "text": "Eine Klammer liegt als Kiste in der Schale und hält ihre Klötzchen zusammen. »Klammern auflösen« öffnet alle Kisten, die Klötzchen gleiten an ihren neuen Platz. Man darf stattdessen auch erst durch den Faktor vor der Klammer teilen."
+      },
+      {
+        "label": "🔤 Variablen",
+        "text": "Formeln wie F = m·a oder p = F/A nach einer Größe umstellen. Jede Größe hat ihre Farbe und ein Wertefeld; die gesuchte (🔍) rechnet die Waage aus. Ein Produkt liegt als Rechteck in der Schale — 5·2 sind 5 Spalten mal 2 Reihen, jedes Kästchen wiegt 1."
+      },
+      {
+        "label": "⚗️ Chemie",
+        "text": "Reaktionsgleichungen ausgleichen: jedes Molekül ist eine Kiste, darin die Atome in ihren Farben. Die Waage kippt nach der Masse, die Elementbilanz zeigt jedes Element einzeln."
+      },
+      {
+        "label": "🔢 Faktor und Formel",
+        "text": "Unter der Waage steht die Reaktionsgleichung — dort stellst du mit ▲▼ die stöchiometrischen Faktoren ein (die 1 steht blass da, geschrieben wird sie nicht). Dieselben Faktoren stehen auch bei den Stoffen weiter unten, beide Wege wirken sofort auf die Waage. Die Formel selbst — die Indizes, auch in Klammergruppen wie Ca(OH)₂ — änderst du nur unten bei den Stoffen: das ergibt einen anderen Stoff, auch einen unmöglichen."
+      },
+      {
+        "label": "⚛️ Kernteilchen",
+        "text": "Proton, Neutron und Elektron sind klein geschrieben — »p+«, »n«, »e-« — und kollidieren deshalb nicht mit Phosphor (P) und Stickstoff (N). Damit gehen Redox-Halbgleichungen (»Cu2+ + 2e- -> Cu«) und Kernumwandlungen (»n -> p+ + e-«). »e« ohne Vorzeichen zählt trotzdem als Elektron. In der Elementbilanz tauchen sie bewusst nicht auf: in einer Halbgleichung stehen Elektronen nur auf einer Seite, und im Kern wandeln sich die Teilchen um — geprüft wird dort die Ladung."
+      },
+      {
+        "label": "⚡ Ionen",
+        "text": "Ionen bekommen ihre Ladung angehängt: »(H)+ + (OH)- -> H2O«, auch »Na+«, »Cl-« oder »SO4^2-«. Sie liegen als farbige Kiste in der Schale — rot für positiv, blau für negativ — und die Ladung zählt als eigene Bilanz: ausgeglichen ist die Gleichung erst, wenn Atome und Ladung stimmen. Die Ladung lässt sich unten bei den Stoffen auch verstellen."
+      },
+      {
+        "label": "🧪 Oxidationszahlen",
+        "text": "Im Chemiemodus einschaltbar. Sie werden nach den Schulregeln bestimmt (F −I, Alkalimetalle +I, H +I, Sauerstoff zuletzt — dadurch fällt bei Peroxiden von selbst −I heraus). Ist es nicht eindeutig, steht dort ein »?« statt einer geratenen Zahl."
+      },
+      {
+        "label": "⚠️ Oktett-Hinweis",
+        "text": "Passt eine Verbindung nicht zur Bindigkeit (z. B. H₃O), erklärt ein Hinweis, warum: wie viele Bindungen jedes Element braucht und wie viele zusammenkommen. Geprüft werden nur Verbindungen aus zwei Elementen, und es gibt Ausnahmen von der Oktettregel."
+      },
+      {
+        "label": "📐 LaTeX",
+        "text": "Gleichungen und Formeln darfst du auch in LaTeX tippen: »\\frac{x}{2} = 3«, »2 \\cdot (x+3) = 14«, »p = \\frac{F}{A}«, gern in $…$. Unter dem Eingabefeld steht sofort gesetzt, wie die Waage das gelesen hat."
+      },
+      {
+        "label": "📝 Rechenweg",
+        "text": "In Zahlen- und Variablenmodus wird jeder Schritt mitgeschrieben — mit Strich und Umformung dahinter, wie im Heft — gesetzt, Brüche also als echte Brüche. »Zurück« nimmt einen Schritt zurück."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR — die Schüler scannen ihn und haben das Werkzeug auf dem eigenen Gerät. Mit dem Schalter »Gäste erlauben« kommt auch ohne Konto hinein, wer den Code scannt (befristet, Länge stellt der Admin ein). Der Code bleibt derselbe, ein ausgedruckter QR gilt also weiter."
+      }
+    ]
+  }
+}

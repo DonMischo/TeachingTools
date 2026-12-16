@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import {
   INDEX, UEB_ARTEN, erzeugeAufgabe, loesungText, nachkommaVon, pruefe, ziffernVon, type Aufgabe, type Stufe, type UebArt,
 } from "@/lib/stellenwert";
-import { LEER, zaehle } from "@/components/prozent/ui";
+import { LEER, zaehle } from "@/components/bausteine/ui";
 import { TafelAnsicht } from "./teile";
 import { useSimMelden } from "@/hooks/useSimStand";
 

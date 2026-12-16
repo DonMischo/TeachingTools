@@ -6,7 +6,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { lieseAlle, WERKZEUGE } from "@/lib/erfolge/register";
 
-const werkzeug = (slug: string) => lieseAlle().find(w => w.slug === slug)!;
+const werkzeug = (slug: string, person?: string) => lieseAlle(person).find(w => w.slug === slug)!;
 
 beforeEach(() => localStorage.clear());
 
@@ -67,7 +67,7 @@ describe("Lesen der Werkzeuge", () => {
       level: { a: { sterne: 3, bloecke: 4 }, b: { sterne: 2, bloecke: 9 } },
       fluss: ["f1"], automat: [], wertung: {},
     }));
-    const w = werkzeug("algo");
+    const w = werkzeug("algo", "l1"); // der Schlüssel gehört diesem Konto
     expect(w.erfolge.find(e => e.id === "erstes-level")!.erreicht).toBe(true);
     expect(w.erfolge.find(e => e.id === "zehn-level")!.wert).toBe(2);
     expect(w.erfolge.find(e => e.id === "sterne-30")!.wert).toBe(5);

@@ -14,7 +14,7 @@ import {
   DATENSAETZE, START, antwort, fehlerhafte, treffer, lernschritt, linie,
   type Gewichte, type Punkt2,
 } from "@/lib/ki/perzeptron";
-import { rng } from "@/lib/ki/rng";
+import { rng } from "@/lib/bausteine/rng";
 import { Netzbild } from "@/components/ki/Netzbild";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { Wissen } from "@/components/ki/Wissen";

@@ -104,14 +104,14 @@ export function modifierAnwenden(rgba: Uint8ClampedArray, w: number, h: number, 
  * Farbton Richtung Gelb, dunkel Richtung Blau/Violett — so wirken Schatten und Licht lebendiger als
  * bloßes Abdunkeln.
  */
-export function farbrampe(grund: string, n = 2, schritt = 0.13, drehung = 12): string[] {
+export function farbrampe(grund: string, n = 2, schritt = 0.13, drehung = 12, satt = 0): string[] {
   const [h, s, l] = rgbZuHsl(...hex(grund));
   const zu = (ziel: number, k: number) => { let d = ((ziel - h + 540) % 360) - 180; d = Math.sign(d) * Math.min(Math.abs(d), drehung * k); return h + d; };
   const aus: string[] = [];
   for (let k = -n; k <= n; k++) {
     const nl = Math.max(0.04, Math.min(0.96, l + k * schritt));
     const nh = k < 0 ? zu(250, -k) : k > 0 ? zu(55, k) : h;
-    const ns = Math.max(0, Math.min(1, s + (k < 0 ? 0.05 : -0.04) * Math.abs(k)));
+    const ns = Math.max(0, Math.min(1, s + ((k < 0 ? 0.05 : -0.04) + satt) * Math.abs(k)));
     const [r, g, b] = hslZuRgb(nh, ns, nl);
     aus.push("#" + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, "0")).join(""));
   }

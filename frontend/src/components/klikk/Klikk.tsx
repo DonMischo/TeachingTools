@@ -21,6 +21,7 @@ import type { MausZugang } from "@/lib/api";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand, mitLog } from "@/hooks/useSimStand";
 import { klikkAktuell, klikkEreignisse, leererKlikkStand, mitKlikk } from "@/lib/klikk/sitzung";
+import { kontoSchluessel } from "@/lib/person";
 
 const SCHLUESSEL = "hp_klikk_stand";
 
@@ -40,12 +41,12 @@ export default function Klikk({ action, zugang, verwaltung, konto }: { action?: 
   // leere Anfangsstand den gespeicherten (StrictMode führt Effekte doppelt aus).
   useEffect(() => {
     let s: Stand | null = null;
-    try { const roh = localStorage.getItem(SCHLUESSEL); if (roh) s = JSON.parse(roh); } catch { /* leer */ }
+    try { const roh = localStorage.getItem(kontoSchluessel(SCHLUESSEL)); if (roh) s = JSON.parse(roh); } catch { /* leer */ }
     setStand(s ? ergaenze(s) : neuerStand(Math.floor(Math.random() * 1e6)));
   }, []);
   useEffect(() => {
     if (!stand) return;
-    try { localStorage.setItem(SCHLUESSEL, JSON.stringify(stand)); } catch { /* voll oder gesperrt */ }
+    try { localStorage.setItem(kontoSchluessel(SCHLUESSEL), JSON.stringify(stand)); } catch { /* voll oder gesperrt */ }
   }, [stand]);
 
   // Lernende melden ihre Entscheidungen neutral an die Sitzung (nur Sitzungskontext, nie die Lehrkraft).

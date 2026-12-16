@@ -2,12 +2,17 @@
 /**
  * Übersicht aller Erfolge, nach Werkzeug geordnet.
  *
- * Gezählt wird, was auf diesem Gerät im Browser steht — die Erfolge sind
- * zum Üben da, nicht für Hauspunkte, und wandern deshalb nicht zum Server.
+ * Gezählt wird, was im Browser für die angemeldete Person steht; mit Konto kommt
+ * dazu, was auf anderen Geräten erreicht wurde. Die Erfolge sind zum Üben da:
+ * Die Werte kommen vom Browser, Hauspunkte gibt es dafür nie.
  */
 import { useState } from "react";
 import Link from "next/link";
+import { useAuth } from "@/contexts/AuthContext";
 import { useErfolge } from "@/hooks/useErfolge";
+import { useSimAus } from "@/hooks/useSimAus";
+import { modulZuPfad } from "@/module/register";
+import { NUR_DIESES_GERAET } from "@/lib/erfolge/konto";
 import type { SchauErfolg, WerkzeugSchau } from "@/lib/erfolge/register";
 
 function Balken({ e }: { e: SchauErfolg }) {
@@ -38,8 +43,8 @@ function Eintrag({ e }: { e: SchauErfolg }) {
   );
 }
 
-function Werkzeug({ w, offen, umschalten }: {
-  w: WerkzeugSchau; offen: boolean; umschalten: () => void;
+function Werkzeug({ w, offen, umschalten, hinweis }: {
+  w: WerkzeugSchau; offen: boolean; umschalten: () => void; hinweis?: string;
 }) {
   const anteil = w.gesamt ? w.erreicht / w.gesamt : 0;
   const gruppen = [...new Set(w.erfolge.map(e => e.gruppe ?? ""))];
@@ -49,6 +54,7 @@ function Werkzeug({ w, offen, umschalten }: {
         <span className="text-2xl">{w.icon}</span>
         <div className="min-w-0 flex-1">
           <div className="font-black">{w.name}</div>
+          {hinweis && <div className="text-xs text-muted">{hinweis}</div>}
           <div className="h-1.5 rounded bg-line mt-1 overflow-hidden max-w-xs">
             <div className="h-full bg-accent" style={{ width: `${anteil * 100}%` }} />
           </div>
@@ -75,8 +81,16 @@ function Werkzeug({ w, offen, umschalten }: {
 }
 
 export default function ErfolgeSeite() {
-  const { werkzeuge, erreicht, gesamt, geladen } = useErfolge();
+  const { werkzeuge: alle, geladen: gelesen } = useErfolge();
+  const { aus, laedt } = useSimAus();
+  // Ausgeschaltete Sims zählen nicht mit. Der Stand bleibt und ist nach dem Einschalten wieder da.
+  // Der Erfolgs-Name muss nicht der Modul-Name sein (»bilder« → »bildformate«), deshalb über den Pfad.
+  const werkzeuge = alle.filter(w => !aus(modulZuPfad(w.link ?? `/simulationen/${w.slug}`)?.slug ?? w.slug));
+  const erreicht = werkzeuge.reduce((a, w) => a + w.erreicht, 0);
+  const gesamt = werkzeuge.reduce((a, w) => a + w.gesamt, 0);
+  const geladen = gelesen && !laedt;
   const [offen, setOffen] = useState<string | null>(null);
+  const konto = !!useAuth().auth;
   const bereiche = [...new Set(werkzeuge.map(w => w.bereich))];
 
   return (
@@ -85,7 +99,7 @@ export default function ErfolgeSeite() {
         <h1 className="text-2xl font-black">🏅 Erfolge</h1>
         <p className="text-sm text-muted mt-1 max-w-2xl">
           Was du in den Werkzeugen schon geschafft hast — gesammelt aus allen, die mitzählen.
-          Der Stand liegt in diesem Browser: auf einem anderen Gerät fängst du neu an, und
+          {konto ? " Deine Erfolge gehören zu deinem Konto und stehen auf jedem Gerät." : " Der Stand liegt in diesem Browser."}{" "}
           Hauspunkte gibt es dafür nicht. Klick auf ein Werkzeug für die ganze Liste.
         </p>
       </div>
@@ -109,6 +123,7 @@ export default function ErfolgeSeite() {
               <h2 className="text-sm font-bold text-muted">{b}</h2>
               {werkzeuge.filter(w => w.bereich === b).map(w => (
                 <Werkzeug key={w.slug} w={w} offen={offen === w.slug}
+                  hinweis={konto && NUR_DIESES_GERAET.has(w.slug) ? "zählt für dieses Gerät" : undefined}
                   umschalten={() => setOffen(o => (o === w.slug ? null : w.slug))} />
               ))}
             </div>

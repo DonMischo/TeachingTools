@@ -13,7 +13,7 @@
  * Gebäude nutzt (TaskCrawler, später Verkehr oder Rock your Life), sagt nur,
  * wie viele Zimmer jedes Stockwerk braucht.
  */
-import { laufeDurch, programm, starte } from "@/lib/regeln/maschine";
+import { laufeDurch, programm, starte } from "@/lib/bausteine/regeln/maschine";
 import { verliesStockwerk } from "./verlies";
 
 /** haus: Stockwerke übereinander · ebene: Abschnitte nebeneinander · verlies: Säle und Gänge je Ebene */

@@ -10,9 +10,9 @@
  * Bis zu 100 Punkte je Behälter, Rekord im Browser.
  */
 import { useEffect, useState } from "react";
-import { leseZahl, z } from "@/lib/prozent";
+import { leseZahl, z } from "@/lib/bausteine/zahlen";
 import { BEHAELTER_REIHE, behaelter, hoeheBei, pumpe, schaetzOptionen, springe, zielRechnung, type Behaelter } from "@/lib/koerper-fuellen";
-import { SkizzenBild } from "@/components/geometrie/Skizze";
+import { SkizzenBild } from "@/components/bausteine/geometrie/Skizze";
 import { useMelden } from "@/components/mathe/MatheStand";
 
 const RUNDEN = 5, SCHLUESSEL = "hp_koerper_fuellen_best";

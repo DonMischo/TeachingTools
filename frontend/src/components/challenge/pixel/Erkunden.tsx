@@ -8,7 +8,7 @@
  * Mit `licht` ist es dunkel bis auf eine Taschenlampe um die Figur: Objekte zeigen sich nur in deren Schein.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { bodenKachel, THEMES, type ThemeDef } from "@/lib/challenge/themes";
 import type { Punkt } from "@/lib/gebaeude/plan";
 import { Sprite } from "./Sprite";

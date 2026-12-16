@@ -7,8 +7,8 @@
  * die Kurven im Schnitt auseinanderliegen.
  */
 import { useState } from "react";
-import { Regler } from "@/components/groessen/bausteine";
-import { z } from "@/lib/prozent";
+import { Regler } from "@/components/bausteine/regler";
+import { z } from "@/lib/bausteine/zahlen";
 import { useMelden } from "@/components/mathe/MatheStand";
 
 const W = 900, H = 340, L = 50, R = 20;

@@ -7,11 +7,11 @@
  */
 import { useMemo } from "react";
 import dynamic from "next/dynamic";
-import { SkizzenInhalt, SKIZZE_W, SKIZZE_H, zielHelfer, type SkizzenZiele } from "@/components/geometrie/Skizze";
+import { SkizzenInhalt, SKIZZE_W, SKIZZE_H, zielHelfer, type SkizzenZiele } from "@/components/bausteine/geometrie/Skizze";
 import { axisStep, evalAt, fmt, parseFunction } from "@/lib/funktionen";
 import type { Szene } from "@/lib/szene";
 
-export type { SkizzenZiele as SzenenZiele, ZielZustand } from "@/components/geometrie/Skizze";
+export type { SkizzenZiele as SzenenZiele, ZielZustand } from "@/components/bausteine/geometrie/Skizze";
 
 // Das Küstenmodell ist groß — nur laden, wenn eine Küsten-Szene vorkommt
 const KuesteSzene = dynamic(() => import("./KuesteSzene").then(m => m.KuesteSzene), {

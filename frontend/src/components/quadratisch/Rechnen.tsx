@@ -9,7 +9,7 @@ import {
   ausmultiplizieren, eins, ergaenzen, ganz, nfStuecke, nfZuSpf, pqFormel, scheitel, schnitt, spfStuecke, spfZuNf, wert, zahl,
   type NF, type Punkt, type SPF,
 } from "@/lib/quadratisch";
-import { Chips, Zahlfeld } from "@/components/prozent/ui";
+import { Chips, Zahlfeld } from "@/components/bausteine/ui";
 import { F, FARBE, Graph, Kasten, Term } from "./teile";
 
 /** Rechenweg, der sich Zeile für Zeile aufdeckt. Wechselt der Inhalt, beginnt er von vorn. */

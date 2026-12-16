@@ -3,7 +3,7 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { BestenlisteKnopf } from "@/components/challenge/Bestenliste";
 import Fundkarte from "@/components/challenge/Fundkarte";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { useSpielwert } from "@/lib/challenge/useSpielwert";
 import { useAblage } from "@/lib/challenge/useAblage";
 import Papierkorb, { WegKnopf } from "@/components/challenge/Papierkorb";

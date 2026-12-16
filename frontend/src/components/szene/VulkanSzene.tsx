@@ -9,7 +9,7 @@
  */
 import type { ReactNode } from "react";
 import { STOFFE } from "@/lib/vulkan/modell";
-import { ZIEL_FARBE, type SkizzenZiele } from "@/components/geometrie/Skizze";
+import { ZIEL_FARBE, type SkizzenZiele } from "@/components/bausteine/geometrie/Skizze";
 
 export type VulkanTyp = "schicht" | "schild";
 

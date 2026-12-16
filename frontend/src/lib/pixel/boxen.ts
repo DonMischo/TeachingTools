@@ -4,6 +4,7 @@
  * an dem das Spiel die Figur platziert (meist zwischen den Füßen). Alles in Pixeln des Bildes.
  */
 import type { Bild, Projekt } from "./dokument";
+import { formenKopie } from "./formdaten";
 
 export type BoxArt = "koerper" | "treffer";
 export interface Box { art: BoxArt; x: number; y: number; w: number; h: number }
@@ -72,4 +73,5 @@ export const boxenDrehen = (p: Projekt, h0: number) =>
 export const bildZusatz = (b: Bild): Partial<Bild> => ({
   ...(b.boxen ? { boxen: b.boxen.map(x => ({ ...x })) } : {}),
   ...(b.anker ? { anker: [b.anker[0], b.anker[1]] as [number, number] } : {}),
+  ...(b.formen ? { formen: formenKopie(b.formen) } : {}),
 });

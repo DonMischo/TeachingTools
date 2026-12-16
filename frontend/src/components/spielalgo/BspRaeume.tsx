@@ -1,8 +1,8 @@
 "use client";
 /** BSP-Raumteilung: schneiden, Räume setzen, Geschwister verbinden — mit Baum daneben. */
 import { useRef, useState } from "react";
-import { zufall } from "@/lib/regeln/maschine";
-import { BSP_STANDARD, erzeugeBsp, neuerBsp, type Bsp, type BspOptionen } from "@/lib/spielalgo/bsp";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
+import { BSP_STANDARD, erzeugeBsp, neuerBsp, type Bsp, type BspOptionen } from "@/lib/bausteine/welt/bsp";
 import { Buehne, Frage, Legende, Notiz, Rahmen, Regler, Steuerung, useAblauf } from "./gemeinsam";
 import { Hinweis, Vertiefung, Wahl } from "./Vertiefung";
 import { CODE_BSP } from "./code";

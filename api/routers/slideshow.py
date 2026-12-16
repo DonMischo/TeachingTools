@@ -2,9 +2,11 @@
 Startseiten-Slideshow — kiosk-style rotation shown on the school's front
 display: uploaded files (image/pdf/video), external links, a calendar-tag
 feed, the current Wochenspruch (fetched from wochenspruch.pfarr.tools, data by
-kirchenjahr-evangelisch.de), Hauspunkte and a clock. Hauspunkte, Termine
-(calendar), Wochenspruch and the clock are built-in rows that always exist once
-and can only be deactivated; the clock starts at 3 seconds and, unlike the
+kirchenjahr-evangelisch.de), the week's Mittagsband from the Werkstatttool
+(api/mittagsband.py, one slide for the early and one for the late sitting),
+Hauspunkte and a clock. Hauspunkte, Termine
+(calendar), Wochenspruch, the two Mittagsband slides and the clock are built-in rows that always
+exist once and can only be deactivated; the clock starts at 3 seconds and, unlike the
 others, ignores its list position — the display shows it after every two other
 slides (see lib/slideshow.ts), because a screen in a hallway is looked at for
 the time first. A time slot pins an item while it is active; outside the slot
@@ -24,13 +26,15 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from sqlalchemy.orm import Session
 
+from .. import mittagsband, pw_crypto
 from ..database import get_db
-from ..models import CalendarEntry, CalendarTag, SlideshowItem, Student, Teacher
+from ..models import CalendarEntry, CalendarTag, SchoolSettings, SlideshowItem, Student, Teacher
 from ..schemas import (
     SlideshowBulkPatchIn, SlideshowDeleteIn, SlideshowEventOut, SlideshowItemIn, SlideshowItemOut,
-    SlideshowItemPatch, SlideshowOrderIn, SlideshowWochenspruchOut,
+    SlideshowItemPatch, SlideshowMittagsbandOut, SlideshowOrderIn, SlideshowWochenspruchOut,
+    WerkstattConnectionIn, WerkstattConnectionOut,
 )
-from ..auth import get_current_user_optional
+from ..auth import get_current_user_optional, require_admin
 from ..admin_access import require_admin_feature
 from .calendar import CATEGORIES, STUDENT_VISIBLE_CATEGORIES, _stufe_category
 
@@ -49,11 +53,15 @@ AUDIENCE_LEVELS = {"guest": 0, "student": 1, "teacher": 2}
 # kind -> default title; created on demand, never deletable
 BUILTIN_KINDS = {
     "hauspunkte": "Hauspunkte", "calendar": "Termine",
-    "wochenspruch": "Wochenspruch", "clock": "Uhr",
+    "wochenspruch": "Wochenspruch", "mittagsband_frueh": "Mittagsband früh",
+    "mittagsband_spaet": "Mittagsband spät", "clock": "Uhr",
 }
+# The two Mittagsband slides and the sitting each shows (the Werkstatttool's slot names)
+MITTAGSBAND_SLOTS = {"mittagsband_frueh": "early", "mittagsband_spaet": "late"}
 # Abweichende Standdauer beim Anlegen. Die Uhr steht kurz: sie kommt oft dran
-# und hat nichts zu lesen ausser Uhrzeit, Datum und A/B-Woche.
-BUILTIN_SECONDS = {"clock": 3}
+# und hat nichts zu lesen ausser Uhrzeit, Datum und A/B-Woche. Der
+# Mittagsband-Plan einer ganzen Woche braucht dagegen länger.
+BUILTIN_SECONDS = {"clock": 3, "mittagsband_frueh": 20, "mittagsband_spaet": 20}
 # categories the Termine slide may filter on — private entries never reach the display
 SLIDE_CATEGORIES = [c for c in CATEGORIES if c != "Persönlich"]
 WEEKDAY_LABELS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
@@ -176,9 +184,21 @@ def _events_for(db: Session, item: SlideshowItem, user, today: date) -> list[Sli
     return [_event_out(e) for e in entries[:10]]
 
 
+def _plan_for(db: Session, item: SlideshowItem, today: date) -> SlideshowMittagsbandOut | None:
+    """This week's plan cut down to the item's sitting; None for other items."""
+    sitting = MITTAGSBAND_SLOTS.get(item.kind)
+    plan = mittagsband.current_plan(db, today) if sitting else None
+    if plan is None:
+        return None
+    days = [day.model_copy(update={"slots": [s for s in day.slots if s.slot == sitting]})
+            for day in plan.days]
+    return plan.model_copy(update={"days": days})  # copies: the cached plan keeps both
+
+
 def _out(item: SlideshowItem, warnings: list[str] | None = None,
          events: list[SlideshowEventOut] | None = None,
-         wochenspruch: SlideshowWochenspruchOut | None = None) -> SlideshowItemOut:
+         wochenspruch: SlideshowWochenspruchOut | None = None,
+         plan: SlideshowMittagsbandOut | None = None) -> SlideshowItemOut:
     file_url = f"/uploads/slideshow/{item.stored_filename}" if item.stored_filename else None
     return SlideshowItemOut(
         id=item.id, position=item.position, kind=item.kind, title=item.title,
@@ -189,7 +209,7 @@ def _out(item: SlideshowItem, warnings: list[str] | None = None,
         calendar_days_ahead=item.calendar_days_ahead,
         slot_days=item.slot_days or [], slot_start=item.slot_start, slot_end=item.slot_end,
         slot_from=item.slot_from, slot_until=item.slot_until,
-        warnings=warnings or [], events=events or [], wochenspruch=wochenspruch,
+        warnings=warnings or [], events=events or [], wochenspruch=wochenspruch, mittagsband=plan,
     )
 
 
@@ -251,6 +271,13 @@ def _compute_warnings_with_db(db: Session, items: list[SlideshowItem]) -> dict[i
             warnings[item.id].append("Keine anstehenden Termine")
         if item.kind == "wochenspruch" and _get_wochenspruch(today) is None:
             warnings[item.id].append("Wochenspruch nicht abrufbar")
+        if item.kind in MITTAGSBAND_SLOTS and item.active:
+            if not mittagsband.connection(db)[0]:
+                warnings[item.id].append("Werkstatttool noch nicht verbunden")
+            elif (plan := _plan_for(db, item, today)) is None:
+                warnings[item.id].append("Mittagsband-Plan nicht abrufbar")
+            elif not any(s.angebote for day in plan.days for s in day.slots):
+                warnings[item.id].append("Diese Woche keine Angebote")
     return warnings
 
 
@@ -271,9 +298,55 @@ def get_public(
     today = date.today()
     return [
         _out(it, events=_events_for(db, it, user, today),
-             wochenspruch=_get_wochenspruch(today) if it.kind == "wochenspruch" else None)
+             wochenspruch=_get_wochenspruch(today) if it.kind == "wochenspruch" else None,
+             plan=_plan_for(db, it, today))
         for it in items
     ]
+
+
+# ---------------------------------------------------------------------------
+# Admin: Werkstatttool connection (full admins only - it holds a secret and
+# makes the server call the address entered here)
+# ---------------------------------------------------------------------------
+
+@router.get("/mittagsband/connection", response_model=WerkstattConnectionOut)
+def get_connection(db: Session = Depends(get_db), _admin=Depends(require_admin)):
+    url, key = mittagsband.connection(db)
+    return WerkstattConnectionOut(url=url, key_set=bool(key))
+
+
+@router.put("/mittagsband/connection", response_model=WerkstattConnectionOut)
+def set_connection(
+    body: WerkstattConnectionIn,
+    db: Session = Depends(get_db),
+    _admin=Depends(require_admin),
+):
+    """Save the address and key, then try them. An empty address disconnects."""
+    url = mittagsband.base_url(body.url)
+    if url and not url.startswith(("http://", "https://")):
+        raise HTTPException(400, "Die Adresse muss mit http:// oder https:// beginnen")
+    if len(url) > 300:
+        raise HTTPException(400, "Die Adresse ist zu lang")
+
+    row = db.get(SchoolSettings, 1)
+    if row is None:
+        row = SchoolSettings(id=1)
+        db.add(row)
+    key = (body.api_key or "").strip() or pw_crypto.decrypt(row.werkstatt_api_key_enc or "")
+    if url and not key:
+        raise HTTPException(400, "Es fehlt der API-Schlüssel")
+    row.werkstatt_url = url
+    row.werkstatt_api_key_enc = pw_crypto.encrypt(key) if url else ""
+    db.commit()
+    mittagsband.clear_cache()
+
+    if not url:
+        return WerkstattConnectionOut(url="", key_set=False)
+    try:
+        mittagsband.fetch(url, key, date.today())
+    except mittagsband.MittagsbandError as exc:
+        return WerkstattConnectionOut(url=url, key_set=True, ok=False, message=str(exc))
+    return WerkstattConnectionOut(url=url, key_set=True, ok=True, message="Verbindung steht.")
 
 
 # ---------------------------------------------------------------------------
@@ -533,7 +606,7 @@ def delete_items(
 ):
     items = db.query(SlideshowItem).filter(SlideshowItem.id.in_(body.ids)).all()
     if any(it.kind in BUILTIN_KINDS for it in items):
-        raise HTTPException(400, "Hauspunkte, Termine, Wochenspruch und Uhr können nicht gelöscht werden, nur deaktiviert")
+        raise HTTPException(400, "Hauspunkte, Termine, Wochenspruch, Mittagsband und Uhr können nicht gelöscht werden, nur deaktiviert")
 
     for item in items:
         if item.stored_filename:

@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AUFGABEN_ARTEN, erzeugeAufgabe, pruefe, type Aufgabe, type AufgabenArt, type Stufe } from "@/lib/prozent";
-import { LEER, zaehle } from "./ui";
+import { LEER, zaehle } from "@/components/bausteine/ui";
 import { useSimMelden } from "@/hooks/useSimStand";
 
 const STUFEN = [

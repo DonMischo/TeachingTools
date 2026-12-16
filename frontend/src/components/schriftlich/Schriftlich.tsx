@@ -8,7 +8,7 @@
  */
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { aufgabe, mitFehler, rechne, stellenName, type Methode, type Op } from "@/lib/schriftlich";
 import { Abspieler } from "./Rechenblatt";
 import { Rechenpapier } from "./Rechenpapier";

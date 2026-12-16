@@ -10,7 +10,7 @@
  *   Gebäude  — aus einer Wachstumsregel wird ein Haus mit Stockwerken (three.js)
  */
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { FARBEN, type Start } from "@/lib/regeln/maschine";
+import { FARBEN, type Start } from "@/lib/bausteine/regeln/maschine";
 import { RAETSEL, STATIONEN } from "@/lib/regeln/lehrgang";
 import { wahl as vorWahl, type Vorgabe } from "@/lib/vorgabe";
 import Werkbank from "./Werkbank";
@@ -19,6 +19,7 @@ import GebaeudeDemo from "./GebaeudeDemo";
 import Beispiele from "./Beispiele";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { kontoSchluessel } from "@/lib/person";
 
 type Reiter = "lehrgang" | "raetsel" | "labor" | "beispiele" | "labyrinthe" | "gebaeude";
 
@@ -103,13 +104,13 @@ function Raetsel({ fest }: { fest?: string }) {
   const [nr, setNr] = useState(() => Math.max(0, RAETSEL.findIndex(r => r.id === fest)));
   const [geloest, setGeloest] = useState<string[]>([]);
   useEffect(() => {
-    try { setGeloest(JSON.parse(localStorage.getItem(SPEICHER) ?? "[]")); } catch { /* ohne Speicher geht es auch */ }
+    try { setGeloest(JSON.parse(localStorage.getItem(kontoSchluessel(SPEICHER)) ?? "[]")); } catch { /* ohne Speicher geht es auch */ }
   }, []);
   const r = RAETSEL[nr];
   const merke = useCallback(() => {
     setGeloest(alt => {
       const neu = alt.includes(r.id) ? alt : [...alt, r.id];
-      try { localStorage.setItem(SPEICHER, JSON.stringify(neu)); } catch { /* egal */ }
+      try { localStorage.setItem(kontoSchluessel(SPEICHER), JSON.stringify(neu)); } catch { /* egal */ }
       return neu;
     });
   }, [r.id]);

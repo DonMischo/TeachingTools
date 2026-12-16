@@ -6,6 +6,7 @@ import re
 from api.auth import hash_password
 from api.models import Class, SitzungStand, Student, Teacher
 from api.routers.students import _KUERZEL_BUCHSTABEN
+from api.schoolyear import klasse_to_ak_code
 from .conftest import auth
 from .test_markieren import _gast, _sitzung, als, schueler
 
@@ -24,7 +25,8 @@ def test_klasse_mit_konten_anlegen(client, db, admin_token):
     assert body["klasse"] == "5b" and body["class_created"] is True
     rows = body["rows"]
     assert len(rows) == 25
-    muster = re.compile(rf"^5b[{_KUERZEL_BUCHSTABEN}]{{2}}$")
+    ak = klasse_to_ak_code("5b")
+    muster = re.compile(rf"^{ak}[{_KUERZEL_BUCHSTABEN}]{{2}}$")
     assert all(muster.match(row["username"]) for row in rows)
     assert len({row["username"] for row in rows}) == 25
     assert [row["username"] for row in rows] == sorted(row["username"] for row in rows)
@@ -63,10 +65,11 @@ def test_bestehende_klasse_bekommt_weitere_konten(client, db, admin_token, klass
 def test_kuerzel_kollidiert_nicht_mit_lehrkraft(client, db, admin_token, monkeypatch):
     from api.routers import students
     monkeypatch.setattr(students, "_KUERZEL_BUCHSTABEN", "ab")
-    db.add(Teacher(first_name="X", last_name="Y", username="7aaa", role="teacher", active=True))
+    ak = klasse_to_ak_code("7a")
+    db.add(Teacher(first_name="X", last_name="Y", username=f"{ak}aa", role="teacher", active=True))
     db.flush()
     rows = _anlegen(client, admin_token, "7a", 3).json()["rows"]
-    assert sorted(row["username"] for row in rows) == ["7aab", "7aba", "7abb"]
+    assert sorted(row["username"] for row in rows) == [f"{ak}ab", f"{ak}ba", f"{ak}bb"]
     # Alle vier Kürzel vergeben: ein weiteres geht nicht mehr.
     assert _anlegen(client, admin_token, "7a", 1).status_code == 409
 

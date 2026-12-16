@@ -19,7 +19,7 @@ import {
 import {
   Balance, bestLayout, Konfetti, Piece, Protokoll, tiltFor, useExitingItems, useWobble,
   type PanContent, type Placed,
-} from "./Balance";
+} from "@/components/bausteine/Balance";
 import { Tex } from "@/components/Tex";
 
 const PALETTE = ["#a78bfa", "#22d3ee", "#f472b6", "#34d399", "#fb923c", "#60a5fa", "#e879f9", "#facc15"];

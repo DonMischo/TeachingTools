@@ -24,7 +24,6 @@ export function AlleSchuelerLoeschen({ anzahl }: { anzahl: number }) {
       setOffen(false);
       setText("");
       qc.invalidateQueries({ queryKey: ["students"] });
-      qc.invalidateQueries({ queryKey: ["student-field-keys"] });
       toast(`${res.deleted} Schülerkonten gelöscht`, "success");
     },
     onError: (e) => toast(apiErr(e), "error"),

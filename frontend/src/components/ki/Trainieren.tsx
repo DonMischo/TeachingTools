@@ -20,7 +20,7 @@ import { api, type SimBeitragOut } from "@/lib/api";
 import { trainiere } from "@/lib/ki/trainieren";
 import { KORPORA } from "@/lib/ki/korpora";
 import { kandidaten, maschinenwahl, textAus, type Netz, type Wort } from "@/lib/ki/wortnetz";
-import { rng } from "@/lib/ki/rng";
+import { rng } from "@/lib/bausteine/rng";
 import { Wissen } from "@/components/ki/Wissen";
 import type { KiZugang } from "@/components/ki/KiWerkstatt";
 

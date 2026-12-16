@@ -1,9 +1,9 @@
 "use client";
 /** Wegsuche: Dijkstra, A* und Greedy auf Gelände mit Kosten, dazu ein Flowfield mit vielen Figuren. */
 import { useEffect, useRef, useState } from "react";
-import { zufall } from "@/lib/regeln/maschine";
-import { gradientRauschen } from "@/lib/spielalgo/rauschen";
-import { RICHTUNGEN, ZUSTAND, flowfield, neueSuche, suche, type Feld, type Flowfield, type Heuristik, type SuchStand, type Suche } from "@/lib/spielalgo/wege";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
+import { gradientRauschen } from "@/lib/bausteine/welt/rauschen";
+import { RICHTUNGEN, ZUSTAND, flowfield, neueSuche, suche, type Feld, type Flowfield, type Heuristik, type SuchStand, type Suche } from "@/lib/bausteine/welt/wege";
 import { Buehne, Frage, Legende, Notiz, Rahmen, Regler, Steuerung, auswahl, knopf, useAblauf } from "./gemeinsam";
 import { Hinweis, Vertiefung, Wahl } from "./Vertiefung";
 import { CODE_WEGE } from "./code";

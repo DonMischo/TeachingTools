@@ -65,6 +65,8 @@ import { auftauchenGeht, auslegen, EREIGNISSE, ereignisMit, istTat, freieWesen, 
 import { KOEDER_REZEPTE } from "@/lib/bestiarium/gegenstaende";
 import { dingName, kundeErhalten, kundeVon, rufusHinweise, stoffAusQuelle, stoffErhalten, torZustand, zugangFehlt } from "@/lib/bestiarium/zugang";
 import { Speicher } from "./Speicher";
+import { vomKonto } from "@/lib/bestiarium/speicher";
+import { beimUebernehmen } from "@/lib/modulSpeicher";
 import { FigurWahl, STANDARD_FIGUR } from "./FigurWahl";
 import { Arena } from "./Arena";
 import { DingBild, Haendler, Tasche, TruheBild } from "./Tasche";
@@ -143,6 +145,9 @@ const MAENNER = ["townsfolk_m", "merchant", "mage", "alchemist", "king"];
 export const kachelFigur = (figur: string, look?: string) =>
   figur.startsWith("bes_") ? figur : look && BERUF_LOOK.test(look) ? `bes_${look}` : look?.endsWith("_w") && MAENNER.includes(figur) ? "townsfolk_f" : figur;
 const npcBild = (figur: string, look?: string) => `/challenge/pixel/npcs/${kachelFigur(figur, look)}_idle_1.png`;
+
+// Der Stand wandert mit dem Konto (modul.json → "speicher"); was von dort kommt, wird vorher geprüft.
+beimUebernehmen("bestiarium", vomKonto);
 
 /** Wie klug der Computer im Duell spielt: Legenden und Drei-Stern-Wesen schwer, zwei Sterne mittel. */
 

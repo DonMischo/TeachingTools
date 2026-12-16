@@ -11,7 +11,7 @@ import { themeVon, bodenKachel } from "@/lib/challenge/themes";
 import { SPIELARTEN } from "@/lib/challenge/spielarten";
 import { MODI } from "./modi";
 import { Kachelfeld, Sprite } from "./pixel/Sprite";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { BestenlisteKnopf } from "./Bestenliste";
 import { Jubel } from "./Konfetti";
 

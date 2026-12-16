@@ -4,7 +4,7 @@
  * Dateien models/MazeBacktracker.xml, Flowers.xml, Cave.xml); Platine,
  * Verlies und Game of Life sind eigene Programme nach derselben Idee.
  */
-import type { Start } from "./maschine";
+import type { Start } from "@/lib/bausteine/regeln/maschine";
 
 export interface Beispiel {
   id: string;

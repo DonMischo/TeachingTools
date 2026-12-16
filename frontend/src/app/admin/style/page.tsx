@@ -320,7 +320,6 @@ export default function AdminStylePage() {
   return (
     <div className="page">
       <div>
-        <button onClick={() => router.push("/admin")} className="mb-2 text-sm text-muted hover:text-fg transition-colors">← Zurück</button>
         <h1 className="text-2xl font-black tracking-tight">🎨 Style Pack</h1>
         <p className="text-muted text-sm mt-1">Logo · Icons · Farben anpassen</p>
       </div>

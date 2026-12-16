@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import Geometrie from "@/components/grundbegriffe/Geometrie";
-import { ergebnis, stimmt } from "@/lib/geometrie/aufgabe";
+import { ergebnis, stimmt } from "@/lib/bausteine/geometrie/aufgabe";
 import { z } from "@/lib/prozent";
 import { spiegel } from "@/lib/koordinaten/spiel";
 import { ACHSEN_FIGUREN, ANWENDUNG_ARTEN, UEBUNG_ARTEN, erzeugeAnwendung, erzeugeUebung, zeigerWinkel } from "@/lib/geometrie-aufgaben";

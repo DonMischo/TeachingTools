@@ -12,7 +12,7 @@
  */
 import { useEffect, useState } from "react";
 import { useSimMelden } from "@/hooks/useSimStand";
-import { Balance, Konfetti, Piece, GAP, PAN_INNER, STACK_MAX_H, tiltFor, type PanContent } from "./Balance";
+import { Balance, Konfetti, Piece, GAP, PAN_INNER, STACK_MAX_H, tiltFor, type PanContent } from "@/components/bausteine/Balance";
 
 export const DINGE = [
   { id: "apfel", emoji: "🍎", eins: "Apfel", viele: "Äpfel" },

@@ -5,8 +5,8 @@
  * Über 100 % kommt ein zweiter Kreis bzw. ein zweites Feld dazu.
  */
 import type { ReactNode } from "react";
-import { Dinge, feld } from "@/components/groessen/bausteine";
-import { z } from "@/lib/prozent";
+import { Dinge, feld } from "@/components/bausteine/regler";
+import { z } from "@/lib/bausteine/zahlen";
 
 export const FARBE = "#f97316";
 export const FARBE2 = "#0ea5e9";

@@ -82,3 +82,17 @@ export function zusammenfassung(s: Stand): { gesammelt: number; studiert: number
   const werte = Object.values(s.karten);
   return { gesammelt: werte.filter(w => w === "getroffen" || w === "studiert").length, studiert: werte.filter(w => w === "studiert").length, taler: s.taler ?? 0, hueter: s.hueter?.length ?? 0 };
 }
+
+/**
+ * Ein Stand aus dem Konto (lib/modulSpeicher.ts): geprüft wie eine Sicherung, aber der laufende Gang
+ * durchs Verlies bleibt — man spielt an einem anderen Gerät weiter, wo man war.
+ */
+export function vomKonto(daten: unknown): Stand | null {
+  const r = importiere(JSON.stringify(daten));
+  if (!r.ok) return null;
+  const gang = istObjekt(daten) ? daten.verlies : undefined;
+  if (istObjekt(gang) && typeof gang.key === "string" && typeof gang.raum === "number" && Array.isArray(gang.verbraucht)) {
+    r.stand.verlies = gang as unknown as Stand["verlies"];
+  }
+  return r.stand;
+}

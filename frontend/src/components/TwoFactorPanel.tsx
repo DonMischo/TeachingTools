@@ -3,9 +3,10 @@
 /**
  * Zwei-Faktor einrichten, abschalten, wiederherstellen.
  *
- * Hängt bewusst nicht am Login: der zweite Faktor deckt hier die zwei Stellen
- * ab, an denen ein Klartext-Passwort über die Leitung geht — der Einzelabruf
- * eines Lehrkraft-Passworts (Admin, Code bei jedem Abruf) und der Export der
+ * Ist er eingerichtet, fragt die Anmeldung nach einem Code (ein gemerkter Rechner
+ * 4 Wochen lang nicht). Ausserdem verlangen ihn die zwei Stellen, an denen ein
+ * Klartext-Passwort über die Leitung geht: der Einzelabruf eines
+ * Lehrkraft-Passworts (Admin, Code bei jedem Abruf) und der Export der
  * Zugangsdaten einer Klasse (Klassenleitung, eingerichteter Faktor genügt).
  */
 import { useState } from "react";
@@ -67,7 +68,8 @@ export default function TwoFactorPanel() {
           <div className="flex flex-col gap-2 mt-2">
             <p className="text-xs text-muted">
               Mit dem eigenen Passwort, nicht mit einem Code — wer das Telefon verloren hat,
-              käme sonst nicht mehr heran. Danach ist der Export von Zugangsdaten gesperrt.
+              käme sonst nicht mehr heran. Danach fragt die Anmeldung nicht mehr nach einem Code,
+              und der Export von Zugangsdaten ist gesperrt.
             </p>
             <input
               type="password" value={password} onChange={e => setPassword(e.target.value)}
@@ -89,7 +91,8 @@ export default function TwoFactorPanel() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted">
-        Nötig, um Zugangsdaten mit Klartext-Passwörtern zu exportieren. Du brauchst eine
+        Die Anmeldung verlangt dann zusätzlich einen Code aus der App (auf einem gemerkten Rechner
+        nur alle 4 Wochen). Auch nötig, um Zugangsdaten zu exportieren. Du brauchst eine
         Authenticator-App auf dem Telefon (z. B. Aegis, FreeOTP, Google Authenticator).
       </p>
 

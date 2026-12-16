@@ -6,9 +6,9 @@
  * als Bruchgleichung mit Rechenweg wie bei der Gleichungswaage.
  */
 import { useState, type ReactNode } from "react";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { Boegen, type BogenDaten } from "./Bogen";
-import { Protokoll } from "@/components/waage/Balance";
+import { Protokoll } from "@/components/bausteine/Balance";
 import { Tex } from "@/components/Tex";
 
 /** zeilen = so viele Zeilen der Gleichung stehen nach diesem Schritt im Rechenweg */

@@ -6,6 +6,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { act, render, renderHook, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { KontoAnmelden } from "@/components/KontoAnmelden";
 
 const login = vi.fn();
 const logout = vi.fn();
@@ -75,6 +76,21 @@ describe("Beitrittsformular", () => {
     login.mockRejectedValueOnce(new Error('{"detail":"Zu viele falsche Versuche. Bitte in ein paar Minuten noch einmal."}'));
     await userEvent.click(screen.getByRole("button", { name: "Anmelden" }));
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(/Zu viele falsche Versuche/));
+  });
+
+  it("Zwei-Faktor: fragt nach dem Code und merkt den Rechner", async () => {
+    login.mockRejectedValueOnce(new Error('{"detail":"totp_required"}'));
+    login.mockResolvedValue(undefined);
+    render(<KontoAnmelden />);
+    await userEvent.type(screen.getByLabelText("Benutzername"), "t.zwei");
+    await userEvent.type(screen.getByLabelText("Passwort"), "geheim123");
+    await userEvent.click(screen.getByRole("button", { name: "Anmelden" }));
+    const code = await screen.findByLabelText("Code aus der App");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Diesen Rechner 4 Wochen merken")).toBeChecked();
+    await userEvent.type(code, "123456");
+    await userEvent.click(screen.getByRole("button", { name: "Anmelden" }));
+    expect(login).toHaveBeenLastCalledWith("t.zwei", "geheim123", { code: "123456", remember: true });
   });
 
   it("angemeldet: Name steht fest, »Nicht du? Abmelden« für geteilte Geräte", async () => {

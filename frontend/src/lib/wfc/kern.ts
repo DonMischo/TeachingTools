@@ -14,7 +14,7 @@
  * Teilmenge der Muster beschränken; die Ausbreitung sorgt dafür, dass alles
  * andere dazu passt.
  */
-import { zufall } from "@/lib/regeln/maschine";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
 
 /** Richtungen: rechts, unten, links, oben */
 export const RICHTUNG: [number, number][] = [[1, 0], [0, 1], [-1, 0], [0, -1]];

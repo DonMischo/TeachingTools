@@ -16,7 +16,7 @@ import { useState, type ReactNode } from "react";
 import { wahl, zahlen, type Vorgabe } from "@/lib/vorgabe";
 import { ausWinkeln, type Dreieck } from "@/lib/dreiecke";
 import { ANWENDUNG_ARTEN, UEBUNG_ARTEN, erzeugeAnwendung, erzeugeUebung } from "@/lib/dreiecke-aufgaben";
-import Aufgabenblatt from "@/components/geometrie/Aufgabenblatt";
+import Aufgabenblatt from "@/components/bausteine/geometrie/Aufgabenblatt";
 import Arten, { START } from "./Arten";
 import Winkelsaetze from "./Winkelsaetze";
 import Linien from "./Linien";

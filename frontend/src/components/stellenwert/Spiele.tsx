@@ -4,7 +4,7 @@
  * schalten oder ablesen), Zählwerk-Rennen (Übertrag vorhersagen) und Geheimbotschaft (ASCII-Bytes).
  */
 import { useEffect, useState } from "react";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import BitFall from "./spiele/BitFall";
 import ZaehlwerkRennen from "./spiele/ZaehlwerkRennen";
 import Geheimbotschaft from "./spiele/Geheimbotschaft";

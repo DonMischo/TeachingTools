@@ -4,11 +4,11 @@
  * Pythagoras, Kongruenzsätze, Thales) und Sachaufgaben (Giebel, Segel,
  * Leiter, Abkürzung, Wimpelkette, Beet, Verkehrsschild, Dachneigung), dazu
  * die Dreiecke für das Spiel »Dreiecks-Blitz«. Reine Rechnung; die Skizzen
- * sind Daten (lib/geometrie/skizze.ts).
+ * sind Daten (lib/bausteine/geometrie/skizze.ts).
  */
-import { z } from "@/lib/prozent";
-import { auswahl, eins, ganz, gesucht, type Art, type Sachaufgabe, type Zufall } from "@/lib/geometrie/aufgabe";
-import { P, ecken, rechteck, seiten, type Pt, type Skizze, type Strecke, type Winkel } from "@/lib/geometrie/skizze";
+import { z } from "@/lib/bausteine/zahlen";
+import { auswahl, eins, ganz, gesucht, type Art, type Sachaufgabe, type Zufall } from "@/lib/bausteine/geometrie/aufgabe";
+import { P, ecken, rechteck, seiten, type Pt, type Skizze, type Strecke, type Winkel } from "@/lib/bausteine/geometrie/skizze";
 import {
   RAD, ausSeiten, ausWinkeln, lotfuss, nachSeiten, nachWinkeln, seitenLaengen,
   SEITEN_NAMEN, WINKEL_NAMEN, type Dreieck, type NachSeiten, type NachWinkeln,

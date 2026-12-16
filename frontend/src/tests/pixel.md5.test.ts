@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { md5 } from "@/lib/pixel/md5";
+import { md5 } from "@/lib/bausteine/md5";
 
 const t = (s: string) => md5(new TextEncoder().encode(s));
 describe("md5", () => {

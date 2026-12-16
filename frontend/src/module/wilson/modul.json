@@ -1,0 +1,55 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "wilson",
+  "titel": "Wilson-Zyklus",
+  "icon": "🌋",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/wilson",
+  "beschreibung": "Ein Superkontinent zerbricht, ein Ozean öffnet sich mit Magnetstreifen, wird verschluckt und endet als Gebirge — ein ganzer Zyklus im Zeitraffer, mit Quiz.",
+  "farbe": "#7c3aed",
+  "reihenfolge": 130,
+  "faecher": [
+    "Geografie"
+  ],
+  "komponente": "@/components/wilson/WilsonZyklus",
+  "ansicht": "@/lib/wilson/sitzung#wilsonAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter": "schnitt|quiz|wissen",
+      "phase?": "ruhe|graben|jung|ozean|subduktion|schliessen|kollision|abtragung"
+    },
+    "objekt": "globus"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Wie Ozeane entstehen und wieder verschwinden: ein Superkontinent zerbricht, ein Ozean öffnet sich, wird verschluckt und endet als Gebirge. Kinematisches Schulmodell mit echten Größenordnungen (3–4 cm/Jahr, Meeresbodentiefe nach Alter, Gebirgshöhe nach Isostasie).",
+    "sections": [
+      {
+        "label": "🌋 Querschnitt",
+        "text": "Ein ganzer Zyklus von 560 Mio. Jahren im Zeitraffer (5–40 Mio. Jahre je Sekunde) oder mit dem Schieber: Superkontinent mit Plume, Grabenbruch, junges Meer, Ozean mit Rücken, Subduktion mit Tiefseerinne und Vulkanbogen, Schließen, Kollision mit Gebirgswurzel und Abtragung zum Rumpfgebirge. Die bunte Leiste springt zu jeder Phase."
+      },
+      {
+        "label": "🧲 Was man sieht",
+        "text": "Magnetstreifen, die spiegelbildlich zum Rücken wachsen; Meeresboden, der mit dem Alter tiefer wird; die abtauchende Platte bis 660 km, die nach der Kollision abreißt und absinkt; Erdbeben an Graben, Rücken, Benioff-Zone und Kollision; eine echte Mantelströmung (derselbe Löser wie in »Aufbau der Erde«): unter der Platte sinkt kaltes Gestein, unter Rücken und Plume steigt heißes auf; Plattengeschwindigkeiten in cm/Jahr. Jede Phase nennt ein heutiges Beispiel (Ostafrika, Rotes Meer, Atlantik, Anden, Mittelmeer, Himalaya, Harz)."
+      },
+      {
+        "label": "🎯 Welche Phase?",
+        "text": "Zeigt einen Querschnitt ohne Beschriftung; man wählt die Phase und bekommt die Erklärung."
+      },
+      {
+        "label": "📘 Wissen",
+        "text": "Die Idee von Tuzo Wilson (1966), Superkontinente, Wilson-Zyklen in Deutschland (Variszikum: Harz, Thüringer Wald; Oberrheingraben), Antrieb der Platten, Beweise für die Meeresbodenspreizung, Quellen."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet)."
+      }
+    ]
+  }
+}

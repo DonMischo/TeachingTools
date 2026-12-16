@@ -1,14 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { readFileSync } from "fs";
-import { resolve } from "path";
 import { STANDARD_FAECHER, alleFaecher, faecherFuer, istVonHand, passtZumFach } from "@/lib/faecher";
 import { FachEditor, FachFilter } from "@/components/Faecher";
+import { kartenFuer } from "@/module/register";
 
 describe("Fächer", () => {
   it("jede Simulationskarte hat Standardfächer", () => {
-    const seite = readFileSync(resolve(__dirname, "../app/simulationen/page.tsx"), "utf-8");
-    const slugs = [...seite.matchAll(/slug: "([a-z]+)"/g)].map(m => m[1]);
+    const slugs = kartenFuer("simulationen").map(k => k.slug);
     expect(slugs.length).toBeGreaterThan(10);
     for (const s of slugs) expect(STANDARD_FAECHER[s]?.length, s).toBeGreaterThan(0);
   });

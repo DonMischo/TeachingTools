@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import Vierecke from "@/components/simulationen/Vierecke";
 import { viereckeAnsicht } from "@/lib/vierecke/sitzung";
-import { gesucht } from "@/lib/geometrie/aufgabe";
+import { gesucht } from "@/lib/bausteine/geometrie/aufgabe";
 
 const melden = vi.hoisted(() => vi.fn());
 vi.mock("@/hooks/useMeinStand", () => ({ useMeinStand: melden }));

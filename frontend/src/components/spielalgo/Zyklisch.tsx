@@ -1,8 +1,8 @@
 "use client";
 /** Zyklische Generierung nach Dormans: erst der Ablauf-Graph, dann die Karte. */
 import { useMemo, useRef, useState } from "react";
-import { zufall } from "@/lib/regeln/maschine";
-import { KZ, ZYKLEN, erzeugeAblauf, karte, neuerAblauf, pruefe, type Ablauf, type KantenArt, type KnotenArt, type Zyklus } from "@/lib/spielalgo/zyklisch";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
+import { KZ, ZYKLEN, erzeugeAblauf, karte, neuerAblauf, pruefe, type Ablauf, type KantenArt, type KnotenArt, type Zyklus } from "@/lib/bausteine/welt/zyklisch";
 import { Buehne, Frage, Legende, Notiz, Rahmen, Regler, Steuerung, auswahl, useAblauf } from "./gemeinsam";
 import { Hinweis, Vertiefung } from "./Vertiefung";
 import { CODE_ZYKLUS } from "./code";

@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
-import { api, TeacherOut, StudentOut } from "@/lib/api";
+import { api, TeacherOut, StudentOut, ZweiterFaktor } from "@/lib/api";
+import { personVon, setzeKonto } from "@/lib/person";
 
 export type AuthUser = {
   user_type: "teacher" | "student";
@@ -14,7 +15,7 @@ const AuthContext = createContext<{
   auth: AuthUser | null;
   /** false, solange /me noch läuft — vorher heißt `auth === null` nicht "ausgeloggt". */
   ready: boolean;
-  login: (username: string, password: string) => Promise<void>;
+  login: (username: string, password: string, zweiterFaktor?: ZweiterFaktor) => Promise<void>;
   logout: () => Promise<void>;
 }>({ auth: null, ready: false, login: async () => {}, logout: async () => {} });
 
@@ -30,6 +31,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [auth, setAuth] = useState<AuthUser | null>(null);
   const [ready, setReady] = useState(false);
 
+  // Vor den Kindern: Sims merken ihren Stand je Konto (lib/person.ts).
+  setzeKonto(personVon(auth));
+
   // Hydrate from server cookie via /me on mount
   useEffect(() => {
     api.auth.me()
@@ -38,8 +42,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setReady(true));
   }, []);
 
-  const login = useCallback(async (username: string, password: string) => {
-    await api.auth.login(username, password);
+  const login = useCallback(async (username: string, password: string, zweiterFaktor?: ZweiterFaktor) => {
+    await (zweiterFaktor
+      ? api.auth.login(username, password, zweiterFaktor)
+      : api.auth.login(username, password));
     const me = await api.auth.me();
     setAuth(_buildAuthUser(me));
   }, []);

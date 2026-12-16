@@ -140,30 +140,9 @@ class TestStudentOut:
         assert out.display_name == "Ann B."
 
 
-class TestGeschlechtSchalter:
-    """Schulweiter Schalter: aus heisst, das Geschlecht steht in keiner Antwort."""
+class TestGespeicherteAbkuerzung:
+    """»Me.« und »Mü.« unterscheiden zwei Kinder; das darf die Anzeige nicht kappen."""
 
-    def _schalter(self, db, an: bool):
-        from api.models import SchoolSettings
-        row = db.get(SchoolSettings, 1)
-        if row is None:
-            row = SchoolSettings(id=1)
-            db.add(row)
-        row.show_geschlecht = an
-        db.flush()
-
-    def test_aus_ist_die_voreinstellung(self, db):
-        kl = Teacher(first_name="K", last_name="K", role="teacher", klasse_id=5, active=True)
-        assert NameScope(db, kl).geschlecht(_s(geschlecht="weiblich")) is None
-
-    def test_auch_die_klassenleitung_bekommt_nichts(self, db):
-        self._schalter(db, False)
-        kl = Teacher(first_name="K", last_name="K", role="teacher", klasse_id=5, active=True)
-        out = student_out(_s(class_id=5, geschlecht="weiblich"), NameScope(db, kl))
-        assert out.geschlecht is None
-
-    def test_angeschaltet_kommt_es_wieder_durch(self, db):
-        self._schalter(db, True)
-        kl = Teacher(first_name="K", last_name="K", role="teacher", klasse_id=5, active=True)
-        assert NameScope(db, kl).geschlecht(_s(geschlecht="weiblich")) == "weiblich"
-        assert student_out(_s(class_id=5, geschlecht="weiblich"), NameScope(db, kl)).geschlecht == "weiblich"
+    def test_bleibt_beim_ausliefern(self):
+        assert abbreviate_parts("Anna", "Mü.") == "Anna Mü."
+        assert abbreviate_stored("Anna Mü.") == "Anna Mü."

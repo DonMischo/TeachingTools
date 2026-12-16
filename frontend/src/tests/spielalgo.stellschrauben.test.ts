@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { zufall } from "@/lib/regeln/maschine";
-import { K, neuesLab } from "@/lib/regeln/labyrinth";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
+import { K, neuesLab } from "@/lib/bausteine/regeln/labyrinth";
 import { labyrinthMasse } from "@/lib/spielalgo/labyrinthMasse";
 import { BAUM_STANDARD, wachsenderBaum } from "@/lib/spielalgo/wachsenderBaum";
-import { BSP_STANDARD, bspRaster, erzeugeBsp, neuerBsp, zGang } from "@/lib/spielalgo/bsp";
-import { NACHBARN_MAX, felsNachbarn, neueHoehle, regelUmrechnen } from "@/lib/spielalgo/hoehle";
-import { minAbstand, neuerPoisson, poisson, voronoi } from "@/lib/spielalgo/verteilen";
-import { GELAENDE_STANDARD, gelaende, wertRauschen } from "@/lib/spielalgo/rauschen";
-import { neueSuche, suche, type Feld } from "@/lib/spielalgo/wege";
-import { erzeugeAblauf, karte, kartenErreichbar, neuerAblauf, pruefe } from "@/lib/spielalgo/zyklisch";
+import { BSP_STANDARD, bspRaster, erzeugeBsp, neuerBsp, zGang } from "@/lib/bausteine/welt/bsp";
+import { NACHBARN_MAX, felsNachbarn, neueHoehle, regelUmrechnen } from "@/lib/bausteine/welt/hoehle";
+import { minAbstand, neuerPoisson, poisson, voronoi } from "@/lib/bausteine/welt/verteilen";
+import { GELAENDE_STANDARD, gelaende, wertRauschen } from "@/lib/bausteine/welt/rauschen";
+import { neueSuche, suche, type Feld } from "@/lib/bausteine/welt/wege";
+import { erzeugeAblauf, karte, kartenErreichbar, neuerAblauf, pruefe } from "@/lib/bausteine/welt/zyklisch";
 
 function alle(g: Generator<string, unknown>): string[] {
   const n: string[] = [];

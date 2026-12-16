@@ -6,7 +6,7 @@
  * Seite beim Öffnen nicht hängt.
  */
 import { useEffect, useRef, useState } from "react";
-import { laufeDurch, programm, starte, type Raster } from "@/lib/regeln/maschine";
+import { laufeDurch, programm, starte, type Raster } from "@/lib/bausteine/regeln/maschine";
 import { BEISPIELE } from "@/lib/regeln/beispiele";
 import { MJ_BEISPIELE, MJ_QUELLE } from "@/lib/regeln/mj-beispiele";
 import { zeichneRaster } from "./zeichnen";

@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 import { art, gemischtText, wert, wort } from "@/lib/brueche";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { BruchBild, BruchSatz, FORMEN, type Form } from "./bild";
 
 const ART_TEXT = {

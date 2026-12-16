@@ -279,7 +279,9 @@ CI=1 npx vitest run --no-color
 
 ## House rules (from the user's memory, binding)
 
-- **Commit directly to `main`**, no feature branch. **Never push** unless asked.
+- **`feat/module-framework` is merged into `main`** (2026-12-16) and deleted.
+  Everyday work goes on `main`, large rebuilds in their own branch;
+  **never push** unless asked.
 - **Stage files explicitly** (`git add <file>`), never whole folders. Other
   sessions often work in the same checkout. The registry files are hot spots,
   so commit each day's step in small commits.

@@ -6,7 +6,7 @@
  * 100 Punkte je Wurf, der Rekord bleibt im Browser.
  */
 import { useEffect, useRef, useState } from "react";
-import { leseZahl, z } from "@/lib/prozent";
+import { leseZahl, z } from "@/lib/bausteine/zahlen";
 import { radPunkte, radRunde, type RadRunde } from "@/lib/kreis-aufgaben";
 import { useMelden } from "@/components/mathe/MatheStand";
 

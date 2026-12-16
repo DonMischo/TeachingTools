@@ -106,11 +106,11 @@ Invoke-Checked 'ensurepip'
 Invoke-Checked 'pip install'
 
 # --- 4. Server-Vorlage ----------------------------------------------------------
-Write-Step '[4/5] api, data, features.yml (aus HEAD - keine lokalen Schuldaten)'
+Write-Step '[4/5] api, data, features.yml, Modul-Manifeste (aus HEAD - keine lokalen Schuldaten)'
 $server = Join-Path $Stage 'server'
 New-Item -ItemType Directory $server | Out-Null
 $tarFile = Join-Path $Stage 'server.tar'
-git -C $Root archive -o $tarFile HEAD api data features.yml
+git -C $Root archive -o $tarFile HEAD api data features.yml frontend/src/module
 Invoke-Checked 'git archive (server)'
 tar -xf $tarFile -C $server
 Invoke-Checked 'Server-Dateien entpacken'

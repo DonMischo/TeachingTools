@@ -4,10 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "node server-wrapper.js",
+    "predev": "node scripts/module-index.mjs",
+    "prebuild": "node scripts/module-index.mjs",
     "build": "next build",
     "start": "node server-wrapper.js",
     "check-shaders": "node scripts/check-shaders.mjs",
     "build:standalone": "node scripts/build-standalone.mjs",
+    "neu-sim": "node scripts/neu-sim.mjs",
     "fetch:snap": "node scripts/fetch-snap.mjs",
     "fetch:pse": "node scripts/fetch-pse.mjs",
     "test": "vitest run",

@@ -10,7 +10,7 @@
  */
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { z } from "@/lib/prozent";
+import { z } from "@/lib/bausteine/zahlen";
 import { KOERPER, add, gl, mitte, type KoerperKey, type Masse, type Rund, type V3 } from "@/lib/koerper";
 import { faltePolyeder, rolleRund, type NetzFlaeche } from "@/lib/koerper-netz";
 import { ZUSAMMEN, type ZKey } from "@/lib/koerper-zusammen";

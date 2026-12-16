@@ -32,6 +32,7 @@ const baseItem = (overrides: Partial<SlideshowItem> = {}): SlideshowItem => ({
   warnings: [],
   events: [],
   wochenspruch: null,
+  mittagsband: null,
   ...overrides,
 });
 
@@ -159,6 +160,38 @@ describe("slideDurationMs", () => {
   it("is duration_seconds * 1000 for non-video items", () => {
     const item = baseItem({ media_type: "image", duration_seconds: 20 });
     expect(slideDurationMs(item)).toBe(20000);
+  });
+});
+
+describe("Mittagsband", () => {
+  const plan = (angebote: number) => ({
+    iso_year: 2026, iso_week: 38,
+    days: [{
+      date: "2026-09-14", school_free: false,
+      slots: [{
+        slot: "early", start: "12:45", end: "13:25",
+        angebote: Array.from({ length: angebote }, () => ({
+          subject: "Musik", name: "Chor", description: null, teacher: null, room: null,
+          cancelled: false,
+        })),
+      }],
+    }],
+  });
+
+  it("is skipped without a plan or without any Angebot in the week", () => {
+    const items = [
+      baseItem({ id: 1, kind: "mittagsband_frueh" }),
+      baseItem({ id: 2, kind: "mittagsband_frueh", mittagsband: plan(0) }),
+      baseItem({ id: 3, kind: "mittagsband_frueh", mittagsband: plan(1) }),
+    ];
+    expect(pickSlides(items, MONDAY).rotation.map((i) => i.id)).toEqual([3]);
+  });
+
+  it("stays put inside its own time window", () => {
+    const window = { slot_days: [0], slot_start: "12:00", slot_end: "13:00" };
+    const early = baseItem({ id: 1, kind: "mittagsband_frueh", mittagsband: plan(1), ...window });
+    const late = baseItem({ id: 2, kind: "mittagsband_spaet", mittagsband: plan(1) });
+    expect(pickSlides([late, early], MONDAY).pinned?.id).toBe(1);
   });
 });
 

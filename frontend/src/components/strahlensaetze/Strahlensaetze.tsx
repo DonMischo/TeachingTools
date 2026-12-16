@@ -8,7 +8,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import { abstand, strecke, type P } from "@/lib/aehnlichkeit";
 import { gleichesVerhaeltnis, STRAHL_ARTEN, strahlAufgabe, type StrahlArt, type StrahlAufgabe } from "@/lib/strahlensaetze/aufgaben";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { Blatt, sx, sy } from "@/components/aehnlichkeit/Blatt";
 import Ueben from "@/components/aehnlichkeit/Ueben";
 import { SimKopf } from "@/components/SimKopf";

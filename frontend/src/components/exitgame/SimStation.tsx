@@ -14,6 +14,10 @@ import { Suspense, createContext, lazy, useCallback, useContext, useEffect, useS
 import { createPortal } from "react-dom";
 import type { ExitGameSim } from "@/lib/api";
 import { MathText } from "@/components/MathText";
+import { MODULE } from "@/module/register";
+import { STATIONS_KOMPONENTEN } from "@/module/komponenten";
+import { useParams } from "next/navigation";
+import { useSimAus } from "@/hooks/useSimAus";
 
 export type Vorgabe = Record<string, unknown>;
 
@@ -32,59 +36,33 @@ type SimKomponente = ComponentType<{ vorgabe?: Vorgabe }>;
 const laden = (f: () => Promise<{ default: unknown }>): LazyExoticComponent<SimKomponente> =>
   lazy(f as () => Promise<{ default: SimKomponente }>);
 
-/** Alle Werkzeuge, die eine Station öffnen kann (ohne GTA und Rock your Life). */
-export const SIM_STATIONEN: Record<string, { name: string; icon: string; Komponente: LazyExoticComponent<SimKomponente> }> = {
-  gleichungswaage: { name: "Gleichungswaage", icon: "⚖️", Komponente: laden(() => import("@/components/waage/Gleichungswaage")) },
-  abacus: { name: "Abakus", icon: "🧮", Komponente: laden(() => import("@/components/simulationen/Abakus")) },
-  bildformate: { name: "Digitale Bilder", icon: "🖼️", Komponente: laden(() => import("@/components/bilder/DigitaleBilder")) },
-  vierecke: { name: "Vierecke", icon: "📐", Komponente: laden(() => import("@/components/simulationen/Vierecke")) },
-  geometrie: { name: "Geometrie", icon: "📏", Komponente: laden(() => import("@/components/grundbegriffe/Geometrie")) },
-  dreiecke: { name: "Dreiecke", icon: "△", Komponente: laden(() => import("@/components/dreiecke/Dreiecke")) },
-  kreis: { name: "Kreis", icon: "⭕", Komponente: laden(() => import("@/components/kreis/Kreis")) },
-  koerper: { name: "Körper", icon: "🧊", Komponente: laden(() => import("@/components/koerper/Koerper")) },
-  binaerrechner: { name: "Binär-Rechner", icon: "◈", Komponente: laden(() => import("@/components/simulationen/Binaerrechner")) },
-  funktionen: { name: "Funktionen", icon: "📈", Komponente: laden(() => import("@/components/simulationen/Funktionen")) },
-  rechenregeln: { name: "Rechenregeln", icon: "🍎", Komponente: laden(() => import("@/components/simulationen/Rechenregeln")) },
-  tippen: { name: "10-Finger-Trainer", icon: "⌨️", Komponente: laden(() => import("@/components/tippen/Tippen")) },
-  maus: { name: "Maus-Führerschein", icon: "🐭", Komponente: laden(() => import("@/components/maus/MausFuehrerschein")) },
-  ki: { name: "KI-Werkstatt", icon: "🤖", Komponente: laden(() => import("@/components/ki/KiWerkstatt")) },
-  sonnensystem: { name: "Sonnensystem", icon: "🪐", Komponente: laden(() => import("@/components/sonnensystem/Sonnensystem")) },
-  kueste: { name: "Küstendynamik", icon: "🌊", Komponente: laden(() => import("@/components/kueste/Kueste")) },
-  erdaufbau: { name: "Aufbau der Erde", icon: "🌍", Komponente: laden(() => import("@/components/erde/ErdAufbau")) },
-  wilson: { name: "Wilson-Zyklus", icon: "🌋", Komponente: laden(() => import("@/components/wilson/WilsonZyklus")) },
-  regeln: { name: "Regel-Labor", icon: "🧬", Komponente: laden(() => import("@/components/regeln/RegelLabor")) },
-  wfc: { name: "Wellenfunktionskollaps", icon: "🧩", Komponente: laden(() => import("@/components/wfc/Wellenkollaps")) },
-  hacking: { name: "Cyberspace – Hacking-Spiele", icon: "🕶️", Komponente: laden(() => import("@/components/hacking/Hacking")) },
-  dla: { name: "Fraktales Wachstum", icon: "🪸", Komponente: laden(() => import("@/components/dla/Wachstum")) },
-  stadt: { name: "Stadtentwicklung", icon: "🏘️", Komponente: laden(() => import("@/components/stadt/Stadtentwicklung")) },
-  erosion: { name: "Erosion", icon: "🌧️", Komponente: laden(() => import("@/components/erosion/Erosion")) },
-  vulkan: { name: "Vulkane", icon: "🌋", Komponente: laden(() => import("@/components/vulkan/Vulkan")) },
-  pse: { name: "Periodensystem", icon: "🧪", Komponente: laden(() => import("@/components/pse/Periodensystem")) },
-  strukturformeln: { name: "Strukturformeln", icon: "⬡", Komponente: laden(() => import("@/components/struktur/Strukturformeln")) },
-  schichten: { name: "Schichtenmodell", icon: "📶", Komponente: laden(() => import("@/components/schichten/Schichtenmodell")) },
-  atommodelle: { name: "Atommodelle", icon: "⚛️", Komponente: laden(() => import("@/components/pse/Periodensystem").then(m => ({ default: (p: { vorgabe?: Vorgabe }) => <m.default nur="modelle" {...p} /> }))) },
-  groessen: { name: "Größen & Einheiten", icon: "🪜", Komponente: laden(() => import("@/components/groessen/Groessen")) },
-  rechenzeichen: { name: "Rechenzeichen", icon: "➗", Komponente: laden(() => import("@/components/rechenzeichen/Rechenzeichen")) },
-  prozent: { name: "Prozent- und Zinsrechnung", icon: "💯", Komponente: laden(() => import("@/components/prozent/Prozent")) },
-  trigonometrie: { name: "Trigonometrie", icon: "🔺", Komponente: laden(() => import("@/components/trigonometrie/Trigonometrie")) },
-  stellenwert: { name: "Stellenwerttafeln", icon: "🔢", Komponente: laden(() => import("@/components/stellenwert/Stellenwert")) },
-  farbmodelle: { name: "Farbmodelle", icon: "🎨", Komponente: laden(() => import("@/components/bilder/FarbenStation")) },
-  markieren: { name: "Markieren & Bearbeiten", icon: "🖍️", Komponente: laden(() => import("@/components/markieren/Markieren")) },
-  pcbau: { name: "PC-Werkstatt", icon: "🪛", Komponente: laden(() => import("@/components/pcbau/PcWerkstatt")) },
-  algo: { name: "Algorithmen-Werkstatt", icon: "🔀", Komponente: laden(() => import("@/components/algo/Algorithmen")) },
-  stromkreis: { name: "Stromkreise", icon: "💡", Komponente: laden(() => import("@/components/stromkreis/Stromkreis")) },
-  quadratisch: { name: "Quadratische Funktionen", icon: "⛲", Komponente: laden(() => import("@/components/quadratisch/Quadratisch")) },
-  stochastik: { name: "Daten und Stochastik", icon: "🎲", Komponente: laden(() => import("@/components/stochastik/Stochastik")) },
-  stroemung: { name: "Druck & Strömung", icon: "💧", Komponente: laden(() => import("@/components/stroemung/Stroemung")) },
-  diagramme: { name: "Diagramm-Werkstatt", icon: "🔀", Komponente: laden(() => import("@/components/diagramme/DiagrammWerkstatt")) },
-  baum: { name: "Baumleben", icon: "🌳", Komponente: laden(() => import("@/components/baum/Baumleben")) },
-  klikk: { name: "Klikk", icon: "📱", Komponente: laden(() => import("@/components/klikk/Klikk")) },
-  medien: { name: "Geschichte der Medien", icon: "📜", Komponente: laden(() => import("@/components/medien/Medien").then(m => ({ default: (p: { vorgabe?: Vorgabe }) => <MedienMitRaum Medien={m.default} {...p} /> }))) },
-  playalong: { name: "Play-Along", icon: "🥁", Komponente: laden(() => import("@/components/playalong/PlayAlong")) },
-  leviathan: { name: "Leviathan", icon: "🐋", Komponente: laden(() => import("@/components/leviathan/Leviathan")) },
+/** Module, die an der Station eigene Vorgaben an ihre Komponente brauchen. */
+const SONDERFAELLE: Record<string, LazyExoticComponent<SimKomponente>> = {
+  atommodelle: laden(() => import("@/components/pse/Periodensystem").then(m => ({ default: (p: { vorgabe?: Vorgabe }) => <m.default nur="modelle" {...p} /> }))),
+  medien: laden(() => import("@/components/medien/Medien").then(m => ({ default: (p: { vorgabe?: Vorgabe }) => <MedienMitRaum Medien={m.default} {...p} /> }))),
   // Stand nur im Browser, unter eigenem Schlüssel — die Station hängt an keiner Sitzung.
-  kikompass: { name: "KI-Kompass", icon: "🧭", Komponente: laden(() => import("@/components/kikompass/KiKompass").then(m => ({ default: (p: { vorgabe?: Vorgabe }) => <m.default konto={false} speicherSchluessel="taskcrawler" {...p} /> }))) },
+  kikompass: laden(() => import("@/components/kikompass/KiKompass").then(m => ({ default: (p: { vorgabe?: Vorgabe }) => <m.default konto={false} speicherSchluessel="taskcrawler" {...p} /> }))),
 };
+
+/**
+ * Alle Werkzeuge, die eine Station öffnen kann: jedes Modul mit »station« im
+ * Manifest, dazu der Binär-Rechner (ohne Sitzung, deshalb kein Modul).
+ */
+export const SIM_STATIONEN: Record<string, { name: string; icon: string; Komponente: LazyExoticComponent<SimKomponente> }> = {
+  binaerrechner: { name: "Binär-Rechner", icon: "◈", Komponente: laden(() => import("@/components/bausteine/Binaerrechner")) },
+  ...Object.fromEntries(MODULE.filter(m => m.station).map(m => [m.slug, {
+    name: m.station!.name ?? m.titel,
+    icon: m.icon,
+    Komponente: SONDERFAELLE[m.slug] ?? STATIONS_KOMPONENTEN[m.slug],
+  }])),
+};
+
+/** Ausgeschaltete Sims bietet keine Station an. Der Code der laufenden Sitzung zählt für Gäste. */
+export function useStationAus() {
+  const zugang = useContext(SimZugang);
+  const params = useParams<{ code?: string }>();
+  return useSimAus(zugang?.code ?? params?.code);
+}
 
 /**
  * Die Simulation im Vollbild über allem, mit einer Kopfzeile: Frage (oder Name)
@@ -93,6 +71,7 @@ export const SIM_STATIONEN: Record<string, { name: string; icon: string; Kompone
  */
 export function SimVollbild({ sim, frage, zurueck = "✓ Zur Antwort", onClose }: { sim: ExitGameSim; frage?: string; zurueck?: string; onClose: () => void }) {
   const eintrag = SIM_STATIONEN[sim.tool];
+  const { aus, laedt } = useStationAus();
 
   useEffect(() => {
     const zu = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -100,7 +79,7 @@ export function SimVollbild({ sim, frage, zurueck = "✓ Zur Antwort", onClose }
     return () => window.removeEventListener("keydown", zu);
   }, [onClose]);
 
-  if (!eintrag) return null;
+  if (!eintrag || laedt || aus(sim.tool)) return null;
   const { Komponente } = eintrag;
   return createPortal(
     <div className="fixed inset-0 z-100 bg-page flex flex-col" role="dialog" aria-label={eintrag.name} data-sim-station={sim.tool}>
@@ -126,10 +105,12 @@ export function SimKnopf({ sim, frage, zurueck = "✓ Zur Antwort" }: { sim: Exi
   const [offen, setOffen] = useState(false);
   const schliessen = useCallback(() => setOffen(false), []);
   const eintrag = SIM_STATIONEN[sim.tool];
+  const { aus, laedt } = useStationAus();
 
   if (!eintrag) {
     return <p className="text-xs text-red-400">Das Werkzeug »{sim.tool}« gibt es nicht.</p>;
   }
+  if (laedt || aus(sim.tool)) return null;
   return (
     <>
       <button onClick={() => setOffen(true)}

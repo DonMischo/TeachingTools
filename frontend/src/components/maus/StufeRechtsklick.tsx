@@ -13,7 +13,7 @@ import { AVATARS, AvatarDisplay } from "@/components/AvatarPicker";
 import { PUNKTE_RECHTSKLICK, type StufenErgebnis } from "@/lib/maus/ergebnis";
 import { tierName } from "@/lib/maus/tiere";
 import { Kontextmenue, SYMBOLE, type Eintrag } from "./Kontextmenue";
-import { mitTasten } from "./Taste";
+import { mitTasten } from "@/components/bausteine/Taste";
 import { useWindows } from "./windows/WindowsKontext";
 import { Stufenkopf } from "./Stufenkopf";
 import { DemoBuehne, mitte, useDemo } from "./Demo";

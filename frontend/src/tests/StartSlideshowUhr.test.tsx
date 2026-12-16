@@ -21,7 +21,7 @@ const uhr: SlideshowItem = {
   duration_seconds: 3, media_type: null, file_url: null, original_filename: null, url: null,
   calendar_tags: [], calendar_categories: [], calendar_days_ahead: 14,
   slot_days: [], slot_start: null, slot_end: null, slot_from: null, slot_until: null,
-  warnings: [], events: [], wochenspruch: null,
+  warnings: [], events: [], wochenspruch: null, mittagsband: null,
 };
 
 describe("Startseiten-Slideshow: Uhr", () => {

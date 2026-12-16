@@ -12,8 +12,7 @@ if not exist .env (
 :: Without Docker (install.bat -NoDocker): runs in this window, Ctrl+C stops
 findstr /b /c:"TT_MODE=native" .env >nul 2>&1
 if %ERRORLEVEL% equ 0 (
-    node desktop
-ative.js start
+    node desktop\native.js start
     exit /b
 )
 

@@ -15,7 +15,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { erwartbarkeit, textAus, type Kandidat, type Netz, type Wort } from "@/lib/ki/wortnetz";
 import { NETZE, netzMit } from "@/lib/ki/netze";
-import { rng, signatur } from "@/lib/ki/rng";
+import { rng, signatur } from "@/lib/bausteine/rng";
 import { zerlege } from "@/lib/ki/tokenizer";
 import { wegeAnzahl, zahlwort } from "@/lib/ki/trainieren";
 import { Zerleger } from "@/components/ki/Zerleger";

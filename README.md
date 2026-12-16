@@ -29,6 +29,8 @@ Auf dem Host braucht es nur Docker. Das Setup-Skript installiert es bei Bedarf, 
 
 **Windows-App** (Electron, ohne Docker, ohne Node/Python beim Nutzer): `build.bat` baut `desktop\dist\TT - Teaching Tools Setup *.exe` (Installation pro Benutzer, ohne Adminrechte) und `desktop\dist\win-unpacked\` zum Ausprobieren (`build.bat -NoInstaller` hört dort auf). Der Installer fragt nach dem Port (Standard 1339; ist er belegt, nimmt die App den nächsten freien). Die App startet PostgreSQL, API und Frontend selbst. Schüler·innen erreichen sie im selben Netz unter der Adresse im Fenstertitel. pandoc und die Arbeitsblatt-Schrift sind dabei, für PDF-Exporte nutzt sie ein installiertes LibreOffice (Menü TT zeigt, ob es gefunden wurde). Daten liegen in `%APPDATA%\TT - Teaching Tools`. Zum Bauen: Node.js 20+, git, uv (wird bei Bedarf installiert). `api/` und `data/` kommen aus dem letzten Commit, damit keine lokalen Schuldaten in den Installer geraten.
 
+**Neue Simulation** (für Entwickler·innen): in `frontend/` `npm run neu-sim <slug> -- --titel "Titel"`. Eine Sim ist ein Ordner mit einem Manifest, Aufbau in [docs/sim-integration.md](docs/sim-integration.md).
+
 **Release der Windows-App:** `release.bat` → [1] nur bauen (wie `build.bat`) oder [2] Release: Version in `desktop/package.json` erhöhen, optional lokal testbauen, committen, Tag `vX.Y.Z` pushen. GitHub Actions (`.github/workflows/desktop-release.yml`) baut dann den Installer und hängt ihn an ein GitHub-Release.
 
 Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github.com/DonMischo/TeachingTools/wiki/Setup)
@@ -44,7 +46,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 - **[Sitzungsmenü](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#sitzungsmenü)** — Live-Dashboard und Auswertung (CSV, PDF, DOCX) für jedes Werkzeug; eigene Sitzungen mit Kolleg·innen teilen (Vertretung)
 - **Unterrichtssperre** — »Klasse binden« in einer Sitzung: angemeldete Lernende sehen nur noch die Werkzeuge der Stunde (auch nicht per Adresse), die Lehrkraft holt sie zum Werkzeug, nimmt weitere dazu und schaltet den Bildschirm schwarz; endet nach 90 Minuten. Sperrt TT, nicht das Gerät
 - **[Selbst mitspielen](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#selbst-mitspielen)** — Lehrkraft spielt mit, ohne in Ranglisten oder Hauspunkten aufzutauchen
-- **[Erfolge](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#erfolge)** — alle Erfolge aller Werkzeuge auf einer Seite
+- **[Erfolge](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#erfolge)** — alle Erfolge aller Werkzeuge auf einer Seite; mit Konto auf jedem Gerät
 - **Tickets** (`/tickets`) — Fehler, Wünsche, Verbesserungen und Fragen melden, betroffenes Feature wählen, Dringlichkeit von dringend bis nice to have, Upvotes; Bereich frei wählen oder einen benutzten wiederverwenden; Admins pflegen alles im Board (Karten per Ziehen in Bereiche, Checkliste, Antwort, Zeiterfassung) und tragen Tickets per JSON-Export/-Import zwischen Instanzen (Abgleich ohne Doppelte)
 - **Begleiterin** — Pixel-Helferin unten rechts in jedem Werkzeug: sagt Tipps der Sims in Sprechblasen, zeigt Kurzhilfe und Wiki-Eintrag zum Werkzeug; in der Seitenleiste an- und ausschaltbar
 - **Wiki** (`/wiki`) — Seiten in Markdown nach Kategorie, Upload als .md oder .json, JSON-Vorlage mit Markdown-Beispiel, Export je Seite; Startinhalt mit einer Seite je Feature (`data/wiki/tt-wiki.json`), aus dem ☰-Menü jedes Werkzeugs erreichbar
@@ -65,7 +67,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 - **[Übung](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#übung)** — generierte Matheaufgaben Kl. 1–7 mit mitwachsender Schwierigkeit
 - **Minen-Quiz** — Minesweeper, bei dem jede Mine mit einer richtigen Antwort entschärft wird; Fragenwahl per Fuzzy-DDA, Feldgröße und Fragen je Sitzung (Formular, Text oder JSON), auch als schlichtes Textquiz
 - **[Elemon](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#elemon)** — Monster-Sammelspiel mit QR-Karten, Arenen und Duellen
-- **Das zerstreute Bestiarium** — Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Burgstadt Aldermark, neun Regionen mit prozeduralem Umland je Sitzung, Verstecke, Truhen, Teleportsteine, betretbare Gebäude), wahlweise als 3D-Bühne im Bilderbuch-Stil oder als ruhige Kachelkarte; animierte Karten sammeln, geprüfte Wiki-Seiten (DE/EN) studieren und vorlesen lassen, Kartenduell »Drei Orte« gegen den Computer mit Ortsregeln, Ausrüstung und Rätseln, die zum Wesen passen
+- **Das zerstreute Bestiarium** — Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Burgstadt Aldermark, neun Regionen mit prozeduralem Umland je Sitzung, Verstecke, Truhen, Teleportsteine, betretbare Gebäude), wahlweise als 3D-Bühne im Bilderbuch-Stil oder als ruhige Kachelkarte; animierte Karten sammeln, geprüfte Wiki-Seiten (DE/EN) studieren und vorlesen lassen, Kartenduell »Drei Orte« gegen den Computer mit Ortsregeln, Ausrüstung und Rätseln, die zum Wesen passen; mit Konto wandert der Spielstand auf andere Geräte
 
 ### 🔬 Simulationen
 
@@ -74,6 +76,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 **[Mathematik](https://github.com/DonMischo/TeachingTools/wiki/Sim-Mathematik)**
 
 - **Gleichungswaage** — Äquivalenzumformungen an der Waage, von Äpfeln bis Reaktionsgleichungen
+- **Nachbarzahlen** — Vorgänger und Nachfolger ausprobieren und üben (zugleich das Muster für neue Simulationen)
 - **Abakus** — Rechenrahmen zum Schieben
 - **Rechenregeln** — Punkt vor Strich am Obstkorb
 - **Rechenzeichen** — ein Bild zu jedem Zeichen, von + bis ∫ und f′
@@ -131,7 +134,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Regel-Labor** — Ersetzungsregeln nach MarkovJunior, Labyrinthe, Gebäude
 - **Spielalgorithmen** — wie Spiele ihre Welten prozedural bauen, dazu Parallax-Scrolling und Sprünge, die sich gut anfühlen (mit Scratch-Minimalbeispielen)
 - **Wellenfunktionskollaps** — Wave Function Collapse und Textur-Synthese Schritt für Schritt
-- **Pixel-Studio** — Zeichenprogramm im Vollbild (Menüs, Werkzeugkasten mit Gruppen wie in GIMP – angedockt oder schwebend, einklappbare Felder und Bilderreihe, passt ohne Scrollen auf PC und Tablet) für Pixelgrafik mit Ebenen und Animation bis 512 Pixel je Seite (Formatvorschläge und feste Seitenverhältnisse), Import-Dialog für Sprite-Sheets (Freistellen, Farbreduktion), Lasso/Zauberstab, Muster-Pinsel, Drehen und Verformen (3D mit angenommenem Körper oder aus Vorder- und Seitenbild), Waffen-Schwünge, Effekte für Teleport (verschwinden und erscheinen), Heilen, Zauberkreise und Elemente (Feuer, Wasser, Eis, Blitz) – auch über gemalte Bilder mit Zwischenbildern, Pixel-Prüfung auf typische Fehler, Zeitraffer, Referenzbild, Abtönen mit Farbtonverschiebung, Lospec-Paletten, Export in jeder ganzzahligen Vergrößerung, Formen wie Stern, Vieleck, Herz und schattierte 3D-Körper (Würfel, Kugel, Zylinder …), Hitboxen und Ankerpunkt je Bild (mit Erklärfenster), Export als Scratch-Figur samt unsichtbaren Hitbox-Figuren, Kachelkarte mit Auto-Tiling, Farben anpassen wie in IrfanView mit Live-Vorschau, Klassen-Challenge mit anonymer Abstimmung, Reiter »Kreaturen« mit 169 animierten Wesen (Fabelwesen und Tiere); Lernende schlagen Bilder für die Bibliothek vor, die Lehrkraft gibt sie frei
+- **Pixel-Studio** — Zeichenprogramm im Vollbild (Menüs, Werkzeugkasten mit Gruppen wie in GIMP – angedockt oder schwebend, einklappbare Felder und Bilderreihe, passt ohne Scrollen auf PC und Tablet) für Pixelgrafik mit Ebenen und Animation bis 512 Pixel je Seite (Formatvorschläge und feste Seitenverhältnisse), Import-Dialog für Sprite-Sheets (Freistellen, Farbreduktion), Lasso/Zauberstab, mehrere Bilder auf einmal löschen, veränderbare Vektorformen mit Zwischenbildern, Gelenke für Gehen, Winken, Nicken, Hinknien und Hinlegen, Farbrampe aus einer Farbe, gedrehte und animierte Kacheln, Muster-Pinsel, Drehen und Verformen (3D mit angenommenem Körper oder aus Vorder- und Seitenbild), Waffen-Schwünge, Effekte für Teleport (verschwinden und erscheinen), Heilen, Zauberkreise und Elemente (Feuer, Wasser, Eis, Blitz) – auch über gemalte Bilder mit Zwischenbildern, Pixel-Prüfung auf typische Fehler, Zeitraffer, Referenzbild, Abtönen mit Farbtonverschiebung, Lospec-Paletten, Export in jeder ganzzahligen Vergrößerung, Formen wie Stern, Vieleck, Herz und schattierte 3D-Körper (Würfel, Kugel, Zylinder …), Hitboxen und Ankerpunkt je Bild (mit Erklärfenster), Export als Scratch-Figur samt unsichtbaren Hitbox-Figuren, Kachelkarte mit Auto-Tiling, Farben anpassen wie in IrfanView mit Live-Vorschau, Klassen-Challenge mit anonymer Abstimmung, Reiter »Kreaturen« mit 169 animierten Wesen (Fabelwesen und Tiere); Lernende schlagen Bilder für die Bibliothek vor, die Lehrkraft gibt sie frei
 
 **[Medien und Gesellschaft](https://github.com/DonMischo/TeachingTools/wiki/Sim-Medien-und-Gesellschaft)**
 
@@ -168,14 +171,15 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **[Klassenverwaltung](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#klassenverwaltung)** — Häuser, Rollen, Dienste, Checklisten, Gruppen, Sitzplan
 - **[Kalender](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#kalender)** — Schuljahreskalender mit Zielgruppen, Ferien und ICS
 - **[Fragmente](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#fragmente)** — Pinnwände für Material und Recherche mit Zugriffsrechten
-- **[Startseiten-Slideshow](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#startseiten-slideshow)** — Kiosk-Ansicht für den Bildschirm im Schulflur
-- **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Schüler- und Lehrerdaten (Klassen mit Zugängen anlegen), Freigaben, Darstellung, Quellen
+- **[Startseiten-Slideshow](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#startseiten-slideshow)** — Kiosk-Ansicht für den Bildschirm im Schulflur, auf Wunsch mit dem Mittagsband der laufenden Woche aus dem Werkstatttool: früh und spät als eigene Folien mit eigenem Zeitfenster (Verbindung mit Adresse und API-Schlüssel unter Admin → Startseiten-Slideshow → Mittagsband früh → Anpassen)
+- **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Bereiche nach Themen in einer Seitenliste; Konten von Schüler:innen und Lehrkräften (Klassen mit Zugängen anlegen, Klassenleitung), Freigaben, Module schulweit ein- und ausschalten (aus gilt auch für Klassen mit eigener Regel; eine ausgeschaltete Simulation ist auch als Station, in den Erfolgen und für Gäste weg), Darstellung, Quellen
 
 ### 🔒 Rollen und Datenschutz
 
 - Rollen: Admin, Lehrkraft, Klassenlehrkraft, Schüler, Gast
-- Schülernamen außerhalb der Klassenleitung nur als »Vorname N.«
-- 2FA für Lehrkräfte, verschlüsselte Zugangsdaten, Audit-Log, Login-Drossel gegen Passwort-Raten
+- Von Schüler:innen werden nur Vorname, abgekürzter Nachname und Klasse gespeichert; Klassenzugänge heißen nach der Abschlussklasse (z. B. AK2032bgt)
+- Unter »Mein Konto« ändert jedes Konto sein Passwort; Lehrkräfte und Admins schalten dort 2FA ein (Code bei der Anmeldung, Rechner 4 Wochen merkbar)
+- Verschlüsselte Zugangsdaten, Audit-Log, Login-Drossel gegen Passwort-Raten
 - Keine KI in der App: KI-Funktionen erzeugen nur Prompts, Schülerdaten bleiben auf dem Server
 - Ruhe-Safari: Die Lautstärke wird nur auf dem Gerät gemessen, nichts wird aufgenommen, gespeichert oder verschickt
 - Details: [Wiki → Rollen und Datenschutz](https://github.com/DonMischo/TeachingTools/wiki/Rollen-und-Datenschutz)

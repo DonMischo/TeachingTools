@@ -1,0 +1,152 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "pixel",
+  "titel": "Pixel-Studio",
+  "icon": "👾",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/pixel",
+  "beschreibung": "Sprites, Figuren und Kacheln Pixel für Pixel: Stift, Füllen, Formen, Spiegeln und Dither, Ebenen, eigene Paletten, Animation mit Zwiebelhaut und Tags, Kachel-Nahtprüfung — Export als PNG, GIF und Sprite-Sheet. Projekte liegen am Konto, Lehrkräfte teilen Vorlagen.",
+  "farbe": "#db2777",
+  "reihenfolge": 190,
+  "faecher": [
+    "Informatik",
+    "Kunst"
+  ],
+  "komponente": "@/components/pixel/PixelStudio",
+  "ansicht": "@/lib/pixel/sitzung#pixelAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "hilfe": {
+    "intro": "Ein Zeichenprogramm für Pixelgrafik: Sprites, Spielfiguren, Gegenstände und Kacheln, Pixel für Pixel und mit fester Palette. Projekte liegen am Konto (Gäste: in der Sitzung) und lassen sich später in anderen Werkzeugen als Figur oder Kachel verwenden.",
+    "sections": [
+      {
+        "label": "📁 Bibliothek",
+        "text": "Neues Projekt mit Größe und Palette: Breite und Höhe frei bis 512 je Seite, auf Wunsch mit festem Seitenverhältnis (1:1, 4:3, 16:9, 2:1, hochkant …), oder ein übliches Format per Klick — Quadrate 8–512, Szenen (320×180, 480×270 …), Konsolen (Game Boy, GBA, NES, SNES, DS, PICO-8), Figuren und Iso-Kacheln. Figuren sind meist 16–64 Pixel groß, über 256 eher Szenen und Hintergründe; oder ein Bild importieren: Der Import-Dialog liest es in Originalgröße und stellt Raster (große quadratische Bilder gelten als 4×4-Sprite-Sheet; jede Zeile bekommt einen Tag: stehen, laufen, angreifen, spezial), Bildgröße, Hintergrund freistellen (Randfarbe vom Rand her, helles Weiß vom Rand her mit Lichtern innen, eine Farbe überall; Saum gegen helle Kanten; Klick ins Original wählt die Farbe; eingeschlossene Flächen wie zwischen Beinen oder unter Flügeln fallen über die Folge weg, wenn sie im Bild davor oder danach offen sind, oder ab einer Mindestgröße) und Farben ein: bis 255, erst reduziert (Median-Cut und k-Means), dann auf eine Palette abgebildet, wenn eine gewählt ist; Floyd-Steinberg-Dithering für Verläufe. Animierte GIFs kommen direkt mit allen Bildern und ihrer Dauer herein. Drei Beispiele (Schleim, Lagerfeuer, Wasser-Kachel) zeigen Ebenen, Bewegung, Tags, Modifier, Farbzyklus und Kacheln — ansehen, abspielen, als Kopie weiterbearbeiten. Lehrkräfte können Projekte als Vorlage teilen; Schüler·innen öffnen sie zum Ansehen und bearbeiten eine Kopie."
+      },
+      {
+        "label": "🖥️ Arbeitsfläche",
+        "text": "Der Editor füllt den ganzen Bildschirm wie ein Malprogramm, auch auf dem Tablet: oben die Menüs (Datei, Bearbeiten, Bild, Ansicht, Animation, Hilfe), darunter die Einstellungen des gewählten Werkzeugs, links die Werkzeugleiste mit linker und rechter Farbe, in der Mitte die Leinwand, unten die Zeitleiste mit Tags und die Statusleiste (Position, Größe, Zoom, Raster). Rechts liegen einklappbare Felder für Vorschau, Farben und Ebenen; ▥ oder Tab blendet sie aus, auf schmalen Bildschirmen legen sie sich über die Leinwand. Nichts muss gescrollt werden."
+      },
+      {
+        "label": "✏️ Werkzeuge",
+        "text": "Stift (B), Radierer (E), Füllen (G, auch »überall« für alle Pixel derselben Farbe), Linie (L), Rechteck (R), Ellipse (O) — Rand in der gewählten, Inneres in der anderen Farbe aus »Farben« (durchsichtig = nur der Rand) —, Pipette (I), Auswahl (M), Lasso (Q, »🧲 magnetisch« rastet an Umrissen und Farbgrenzen ein und folgt ihnen), Zauberstab (W, gleiche Farbe, zusammenhängend auch über Ecken — so bleiben schräge Linien ganz —, oder »überall«), Verschieben (V), Drehen (T) und Verformen (D). Auswahlen dürfen jede Form haben: Shift fügt hinzu, Alt nimmt weg. Linke Maustaste malt mit der linken, rechte mit der rechten Farbe; X tauscht sie. Shift macht Linien gerade und Rechtecke quadratisch. Pinselgröße 1–32 mit den Ziffern 1–9, Alt+Mausrad oder [ und ], Pinselform (Quadrat, Rund, Raute, Spray, Muster, Stempel) mit Alt+Shift+Mausrad. Alt+Klick nimmt mit Stift, Radierer, Füllen und den Formen kurz eine Farbe auf, ohne das Werkzeug zu wechseln. Muster malen Texturen (Ziegel, Gras, Schuppen, Holz …) am Leinwandraster: »a« in der gewählten, »b« in der anderen Farbe. Spray hat eine Dichte (wie voll ein Strich wird). »＋ eigenes« zeichnet ein eigenes Muster bis 16×16 (Klick: leer → a → b), es wird für dich gemerkt und gilt in allen Projekten. Der Stempel setzt den Inhalt der Ablage (»📋 aus Auswahl«) oder ein geladenes Bild (»🖼️ PNG laden«, Farben auf die Palette, durchsichtige Stellen bleiben frei); ↻ ⇆ ⇅ drehen und spiegeln ihn, ×2 und ½ ändern die Größe. »pixelgenau« (Stift, Größe 1) nimmt an Knicken das überzählige Eck-Pixel zurück, so bleiben Linien dünn."
+      },
+      {
+        "label": "✒️ Formen-Feder (Vektor)",
+        "text": "Die Formen-Feder (F) zeichnet Linien, Kurven und Flächen, die veränderbar bleiben: Klicken setzt Punkte, ein Klick auf den ersten Punkt schließt die Form, auf den letzten (oder Enter) endet sie offen. »rund« legt eine weiche Kurve durch die Punkte, einzelne Punkte lassen sich zur Ecke machen. Der Rand bekommt die linke Farbe, die Fläche auf Wunsch die rechte; daraus werden die Pixel pixelgenau gerechnet. Später lassen sich Punkte ziehen, aus den Kreisen auf den Strecken neue herausziehen, mit Alt+Klick löschen und ganze Formen verschieben. Zum Animieren: Bild kopieren, dort die Punkte verschieben, zurück aufs erste Bild, dann füllt »🎞️ Zwischenbilder« die Übergänge. Mit Stift oder Füllen lässt sich eine Ebene mit Formen nicht übermalen; »▦ Rastern« macht daraus normale Pixel (andere Befehle, die Pixel ändern, tun das auch, mit Hinweis; Strg+Z holt die Formen zurück). Liegen auf der aktiven Ebene schon Pixel, bekommt die erste Form eine eigene Ebene."
+      },
+      {
+        "label": "🪞 Spiegeln und Dither",
+        "text": "Symmetrie links/rechts und oben/unten malt jeden Strich gespiegelt mit — ideal für Gesichter und Figuren von vorn. Dither setzt nur jedes zweite Pixel (Schachbrett) für Verläufe und Schatten mit wenigen Farben, auch beim Füllen und im Inneren gefüllter Formen (der Rand bleibt dicht)."
+      },
+      {
+        "label": "🎨 Palette",
+        "text": "Klick wählt die linke, Rechtsklick die rechte Farbe, Doppelklick ändert sie. Eine Farbe zu ändern färbt alle Pixel dieser Farbe mit um — so probiert man schnell andere Hauttöne oder Jahreszeiten. »Palette laden« tauscht die ganze Palette, jedes Pixel bekommt die ähnlichste neue Farbe. »🌈« baut aus der linken Farbe eine Farbrampe: Zahl der dunkleren und helleren Stufen, Helligkeitsabstand, wie weit Schatten Richtung Blau und Licht Richtung Gelb wandern und die Sättigung, mit Vorschau; »In die Palette« hängt die neuen Farben an."
+      },
+      {
+        "label": "🗂️ Ebenen",
+        "text": "Bis 16 Ebenen mit Sichtbarkeit und Deckkraft, z. B. Umriss, Farbe und Schatten getrennt. Verdoppeln, verschieben, mit der darunter verschmelzen; Doppelklick benennt um."
+      },
+      {
+        "label": "🎞️ Animation",
+        "text": "Bis 64 Bilder mit eigener Dauer. Zwiebelhaut zeigt das vorige und nächste Bild durchscheinend. Shift+Klick wählt einen Bereich, »Tag« benennt ihn (z. B. laufen, springen) — Spiele spielen später genau diesen Abschnitt ab. Die Vorschau spielt alles, den gewählten Bereich oder einen Tag aus der Liste."
+      },
+      {
+        "label": "🎬 Bewegung erzeugen",
+        "text": "Aus dem aktuellen Bild wird eine Animation: Verschieben (mit Umlauf für Wasser und Wolken), Hüpfen, Wackeln, Drehen, Pulsieren, Atmen, Blinken, Aus- und Einblenden im Dither-Muster oder ein Farbzyklus über einen Palettenbereich; dazu Verformungen: Portal (Wellen laufen durch Zeilen und Spalten, der Raum wabert), 3D-Drehen (wie eine Münze, auf Wunsch mit angenommenem Körper oder aus Vorder- und Seitenbild als Drehung rundherum) und Wiegen (biegt sich, unten fest — Gras, Fahne). Waffen: Hieb, Stich, Piek, Überkopf und Wirbeln — die Längsachse und der Griff (unteres Ende, umschaltbar) werden erkannt, gedreht wird sauber nach RotSprite, schnelle Schwünge ziehen eine gerasterte Wischspur. Die Waffe mit dem Zauberstab wählen und mit »✂️ Auswahl → Ebene »Waffe«« auf eine eigene Ebene legen, dann bewegt sich nur sie. Nur die aktive Ebene bewegt sich (oder alle), der Rest bleibt als Hintergrund stehen; die neuen Bilder bekommen einen Tag und spielen sofort ab."
+      },
+      {
+        "label": "🦴 Gelenke und Bewegungen",
+        "text": "»🦴 Gelenke …« (in der Bilderreihe oder im Menü Animation) bewegt eine gezeichnete Figur an Armen und Beinen. Links die Punkte (Scheitel, Hals, Schultern, Ellbogen, Handgelenke, Becken, Hüften, Knie, Füße) auf die Figur ziehen; die Farben zeigen, welcher Pixel zu welchem Glied gehört. Stimmt das nicht, mit »🖌️ Pixel zuordnen« nachmalen (rechte Maustaste: zurück zur Automatik). Rechts wählen: Figur von vorn oder von der Seite (mit Blickrichtung und welche Seite hinten liegt), Glieder ausblenden, Arm oder Bein der anderen Seite übernehmen (auf Wunsch dunkler) und die Bewegung: Gehen, Winken, Nicken, Hinknien oder Hinlegen, mit Vorschau. Gebeugte Ellbogen, Knie und Handgelenke bekommen eine runde Kappe aus den eigenen Pixeln, damit keine Lücke klafft. »Bilder erzeugen« hängt die neuen Bilder mit Tag hinter das aktuelle; die Zeichnung selbst bleibt, bewegt wird nur die aktive Ebene. Am besten gelingt es mit einer stehenden Figur, die Arme etwas vom Körper abgespreizt. Zum Hinlegen muss die Leinwand mindestens so breit sein wie die Figur hoch. Nach Drehen, Skalieren oder Ändern der Leinwand werden die Gelenke neu gesetzt."
+      },
+      {
+        "label": "✨ Effekte: Teleport, Heilen, Zauberkreis",
+        "text": "In »Bewegung erzeugen« stehen unter den Bewegungen vier Gruppen mit Effekten: Teleport, Heilen und Zauberkreis mit je sechs, Elemente mit vier. Teleport hat zwei Abschnitte, Verschwinden (»weg«, endet mit leerem Bild) und Erscheinen (»an«, endet mit der Figur): 💨 Wischsprung (verwischt zur Seite, kommt mit vier Nachbildern und rutscht aus), 📠 Scanstrahl (eine Linie löscht und druckt Zeile für Zeile), ⚡ Glitch (sechs Streifen zittern auseinander), 📺 Röhre aus (zur Linie, dann zum Punkt wie ein alter Fernseher), 🚀 Himmelssprung (oben hinaus, von oben herein mit Stauchen) und 💭 Rauchschritt (sieben Rauchwolken). Im Spiel: »weg« abspielen, Figur versetzen, »an« abspielen. Heilen: ➕ Pluszeichen, 🔢 Heilzahl (Zahl einstellbar), 🌿 Glanz, ⭕ Bodenkreis, ❤️ Lebensbalken und 🔆 Lichtstrahl. Zauberkreise haben Aufbauen und Kreisen, das sich nahtlos als Schleife wiederholt: 🔯 Runenring, ⬢ Wabengitter, 💫 Doppelring, 🌟 Lichtsäule, 🔮 Siegel und ✴️ Funkenspirale. Elemente: 🔥 Feuer und 💧 Wasser (Flammenzungen, Blasen und Tropfen als nahtlose Schleife) sowie ❄️ Eis (Reif, Splitter, Frost am Boden) und ⚡ Blitz (zackiger Einschlag von oben, Aufblitzen, Funken; jedes Bild zuckt anders); die Teilchen entstehen aus einer Formel je Bild, mit gleichem Ergebnis bei jedem Abspielen. Alle Maße richten sich nach der Figur auf den sichtbaren Ebenen; Licht und Ringe brauchen Platz drumherum, also vorher die Leinwand vergrößern, wenn die Figur sie fast ausfüllt. Farbe wählbar, hellere und dunklere Töne kommen bei Bedarf in die Palette. Der Haken »Effekt auf neue Ebene« (Standard) legt dafür eine leere Ebene »Effekt« über der aktiven an und malt dorthin; ohne Haken wird auf die aktive Ebene gemalt (Teleport verändert immer die Figur selbst). Die ＋-Taste im Ebenen-Feld legt neue Ebenen unter der aktiven an. Jeder Abschnitt bekommt einen eigenen Tag, z. B. »wischsprung weg« und »wischsprung an«. Sind in der Bilderreihe mehrere Bilder mit Shift+Klick gewählt, läuft der Effekt auf Wunsch über genau diese gemalten Bilder (neue Ebene »Effekt«, die Figur darunter bleibt, bei Teleport verändert er die Figur selbst); »Zwischenbilder je Lücke« fügt Kopien der Bilder ein, damit der Effekt mehr Schritte hat – die Kopien lassen sich danach übermalen."
+      },
+      {
+        "label": "✨ Modifier",
+        "text": "Effekte je Ebene, die die Pixel nicht verändern: Farbe (Farbton, Sättigung, Helligkeit, Kontrast, Deckkraft) und Umriss (außen oder innen, 1–8 Pixel, beliebige Farbe). Sie wirken in allen Bildern der Animation, lassen sich ein- und ausschalten und umsortieren. »Anwenden« schreibt sie fest in die Pixel, neue Farben kommen in die Palette."
+      },
+      {
+        "label": "🧩 Befehle",
+        "text": "Inseln ordnen packt verstreute Pixelstücke in ein Raster. Inseln → Bilder macht aus jedem Stück ein Bild einer Animation (neues Projekt). Sprite-Sheet zerschneiden zerlegt ein Bild mit gleich großen Feldern. Farbrampe (Hue Shifter) baut aus der linken Farbe Schatten- und Lichttöne mit Reglern (siehe Palette). Alt+Pfeiltasten schieben die Pixel in der Auswahl (oder der ganzen Ebene) um ein Pixel weiter, was hinausfällt, kommt gegenüber wieder herein."
+      },
+      {
+        "label": "🧱 Kacheln",
+        "text": "Kachelraster (8, 16, 32) teilt die Leinwand in Kacheln. »Kachel 3×3« in der Vorschau und »Um halbe Größe verschieben« zeigen, ob ein Muster nahtlos aneinanderpasst."
+      },
+      {
+        "label": "🧭 Rundum-Ansichten",
+        "text": "Animation → »Rundum-Ansichten erzeugen …« macht aus einer Figur von vorn (das aktuelle Bild) und einer von der Seite (ein zweites Bild) die Figur in 4, 8 oder 16 Blickrichtungen — als neue Bilder, jede mit eigenem Tag (vorn, vorn-rechts, rechts, hinten …), damit sie im Spiel in alle Richtungen laufen kann. Links stehen beide Quellen mit Hilfslinien für Kopf und Füße; sitzt das Seitenbild höher, tiefer oder ist es anders hoch, wird es beim Erzeugen angeglichen. Rechts dreht ein Regler die Vorschau, darunter stehen alle Richtungen. Der Körper bekommt je Zeile einen runden Querschnitt (»Rundung«: 0 % kantig wie ein Karton, 100 % rund) — so wirkt er bei schrägem Blick nicht zu breit. Die Rückseite wird abgeleitet (Gesicht und Aufdrucke fallen weg, am Hinterkopf steht die Haarfarbe von der Rückkante des Seitenbilds) oder kommt aus einem dritten Bild. Der Umriss wird vor dem Drehen abgenommen und danach neu gezogen. »Von oben« neigt den Blick für Spiele mit Draufsicht, die Füße bleiben stehen. Mit »jede sichtbare Ebene ist ein eigenes Körperteil« bekommen Rumpf, Arme oder Waffe auf eigenen Ebenen ihre eigene Tiefe, vordere Teile verdecken die hinteren. Wichtig: angeben, ob die Figur im Seitenbild nach rechts oder links schaut."
+      },
+      {
+        "label": "✂️ Import: freistellen und Figuren finden",
+        "text": "Hintergrund freistellen »automatisch« ist der Standard für Sheets: Der Hintergrund wird aus dem Bildrand geschätzt, auch wenn er ein Verlauf oder ein aufgemaltes Schachbrett ist. Das Entfernen hält an Kanten an — ein weißes Hemd vor weißem Hintergrund bleibt stehen —, weiche Schatten unter der Figur fallen mit weg (Regler »Schatten«, 0 lässt sie stehen), und Kantenpixel bekommen die reine Farbe der Figur statt eines hellen Saums (Regler »Kante«). Ein Klick ins Original wählt je nach Schalter die Hintergrundfarbe, entfernt eine Fläche zusätzlich (✂️, auch Shift+Klick — z. B. das Stück Hintergrund zwischen Arm und Körper) oder schützt sie (🛡️, auch Alt+Klick); die Marken lassen sich zurücknehmen. »🔍 Figuren finden« statt Raster sucht die einzelnen Figuren, wenn sie nicht genau im Raster stehen: ordnet sie zeilenweise, gibt allen denselben Maßstab und stellt sie mit den Füßen auf eine Linie. Verkleinern »Häufigste Farbe« reduziert erst die Farben und nimmt dann je Pixel die häufigste seiner Fläche — scharf und ohne Mischfarben, gut für KI-Pixelart. Dithering »Geordnet, 4×4« benutzt in jedem Bild dasselbe Muster und flimmert deshalb in Animationen nicht."
+      },
+      {
+        "label": "🛠️ Bild",
+        "text": "Spiegeln, Umriss (mit oder ohne Ecken) und Schatten in der linken Farbe, Farbe ersetzen in allen Bildern, Drehen, Leinwandgröße / Format (dieselbe Wahl wie beim neuen Projekt, der Inhalt bleibt mittig), Skalieren ×2 oder ½, Bild importieren (ab dem aktuellen Bild in die aktive Ebene, ein Sheet wird zu mehreren Bildern). Fragen und Eingaben kommen in eigenen Dialogen."
+      },
+      {
+        "label": "🔄 Drehen und Verformen",
+        "text": "Wirken auf die Auswahl, sonst auf die ganze Ebene, mit Vorschau auf der Leinwand; Enter wendet an, Esc setzt zurück, »alle Bilder« macht es in jedem Bild der Ebene. Drehen: Regler, ±15/45/90 oder auf der Leinwand ziehen (Shift: 15°-Schritte); »glatt« dreht nach RotSprite, die Kanten bleiben sauber. Verformen: 3D drehen mit Perspektive um y, x und in der Ebene, alle Winkel in einem Schritt (Ziehen: waagrecht um y, senkrecht um x); »3D annehmen« gibt dem Bild Tiefe — gewölbt (ein Kreis wird eine Kugel), Block (ein Quadrat wird ein Würfel), automatisch oder Vorder- + Seitenbild: das aktuelle Bild ist vorn, ein gewähltes zweites Bild die Seite; daraus entsteht ein Körper, 0° zeigt genau das Vorderbild, +90° genau das Seitenbild, 180° eine Rückseite ohne Gesicht, dazwischen die Übergänge (ein Häkchen sagt, ob die Figur im Seitenbild nach links oder rechts schaut). Fertige Blickrichtungen als Bilder mit Tags macht Animation → Rundum-Ansichten. Bogen oder Welle entlang einer Achse. Jede Drehung baut auf dem Stand davor auf: Art, Achse oder Werkzeug wechseln übernimmt das Offene zuerst."
+      },
+      {
+        "label": "🔍 Pixel-Prüfung",
+        "text": "Extras → Pixel-Prüfung sucht im aktuellen Bild nach typischen Anfängerfehlern und umrandet die Pixel pink: einzelne Pixel ohne Nachbarn derselben Farbe (Rauschen; Schachbrett-Dither zählt nicht), unruhige Treppen (Stufenlängen wie 1-2-1-3 statt gleichmäßig), Banding (1 Pixel breite Farbbänder, die einer Kante folgen), Kissen-Schattierung (zu allen Rändern dunkler statt von einer Lichtquelle) und kaum unterscheidbare Farben. Es sind Faustregeln: ein Glanzlicht darf ein Einzelpixel sein. ↻ prüft nach Änderungen neu."
+      },
+      {
+        "label": "⏱️ Zeitraffer und 📷 Referenzbild",
+        "text": "Extras → Zeitraffer spielt ab, wie das Bild seit dem Öffnen entstanden ist: jeder Strich ein Schritt, mit Regler, Tempo und Export als GIF — gut zum Zeigen der Arbeitsweise. Er gilt nur für diese Sitzung und fehlt bei sehr großen Projekten. Ansicht → Referenzbild legt ein Foto oder eine Skizze unter (oder über) die Pixel zum Nachzeichnen und Abmessen; Deckkraft, Größe und Lage stellt die Leiste unten links ein. Das Referenzbild wird nicht gespeichert."
+      },
+      {
+        "label": "🌗 Abtönen, Umriss, Lospec",
+        "text": "Abtönen (U) malt über vorhandene Pixel: linke Maustaste macht sie eine Stufe dunkler, rechte eine Stufe heller — mit der nächsten Palettenfarbe, die wirklich dunkler bzw. heller ist, und mit wanderndem Farbton (Schatten Richtung Blau, Licht Richtung Gelb). Jedes Pixel ändert sich je Strich nur einmal. Bild → Farbiger Umriss legt einen Umriss in der Farbe der Figur, zwei Stufen dunkler, statt überall Schwarz (»Selout«); Rand innen abdunkeln dunkelt die äußersten Pixel ab. Farben → 🌐 Lospec bietet 30 beliebte Paletten von lospec.com fest eingebaut (PICO-8, Endesga 32, Sweetie 16 …, gehen auch ohne Netz); andere holt der Server per Name. Die Palette wird ersetzt oder die fehlenden Farben werden angehängt; gesendet wird nur der Name."
+      },
+      {
+        "label": "🎯 Hitboxen und Anker",
+        "text": "Das Werkzeug Hitbox (H) legt je Bild Boxen für Spiele an: grüne Körperboxen (wo die Figur getroffen werden kann) und rote Trefferboxen (wo ein Angriff Schaden macht) — Ziehen legt eine an, Alt+Klick löscht. ✛ Anker setzt den Punkt, an dem ein Spiel die Figur hinstellt (meist zwischen den Füßen). »vom vorigen« und »auf alle Bilder« übernehmen Boxen und Anker. Waffen-Schwünge auf einer eigenen Ebene bekommen in jedem Bild automatisch eine Trefferbox um die Waffe. Boxen und Anker stehen je Bild im JSON des Sprite-Sheets und wandern beim Drehen, Skalieren und Ändern der Leinwand mit; Ansicht → Hitboxen zeigen blendet sie auch bei anderen Werkzeugen ein."
+      },
+      {
+        "label": "🗺️ Kachelkarte",
+        "text": "Extras → Kachelkarte setzt die Bilder des Projekts als Kacheln zu einem Level zusammen: Kachel links wählen, auf der Karte malen (Rechtsklick leert), Füllen für Flächen, Größe bis 64×64 Felder, Gitter und Zoom. Gelände sind Tags mit genau 16 Bildern: Extras → 16 Randkacheln erzeugen macht aus dem aktuellen Bild einen solchen Satz (Rand in der linken Farbe an den offenen Seiten). Malt man mit einem Gelände, sucht sich jedes Feld die passende Randkachel nach seinen Nachbarn oben, rechts, unten und links selbst aus (Auto-Tiling). Die Karte wird mit dem Projekt gespeichert, lässt sich als PNG speichern oder (bis 512×512) als neues Projekt anlegen. ↻ ⇆ ⇅ drehen und spiegeln die Kachel, mit der gemalt wird (der Knopf daneben stellt sie zurück). Unter »Animiert (Tags)« malt man mit einem Tag: das Feld läuft auf der Karte mit (Wasser, Fackel), und »als neues Projekt« macht daraus mehrere Bilder für ein GIF."
+      },
+      {
+        "label": "🏆 Challenges",
+        "text": "Die Lehrkraft stellt in ihrer Sitzung ein Thema mit fester Größe, höchstens N Farben oder einer festen Palette. »Mitmachen« legt ein passendes Projekt an, »Einreichen« schickt den aktuellen Stand (neu einreichen geht, solange die Challenge offen ist). In der Abstimmung sieht die Klasse alle Bilder ohne Namen und hat eine Stimme, nicht fürs eigene Bild. Erst bei »Beendet« stehen Namen, Stimmen und Medaillen da; die Lehrkraft sieht beides immer."
+      },
+      {
+        "label": "🧰 Werkzeugkasten",
+        "text": "Verwandte Werkzeuge liegen wie in GIMP in Gruppen (Auswählen, Verschieben und Umformen, Malen, Formen …). Der Knopf zeigt das zuletzt benutzte Werkzeug der Gruppe; das kleine Dreieck, ein Rechtsklick oder langes Drücken (Tablet) öffnet die anderen. Tastenkürzel wählen jedes Werkzeug direkt. Die Einstellungen des Werkzeugs erscheinen in einem kleinen Feld über der Leinwand (an der Titelzeile verschieben, ✕ schließt es, ein Klick aufs Werkzeug öffnet es wieder). Esc hebt erst eine Auswahl auf und wechselt dann zum Standardwerkzeug – anfangs die 🖐️ Hand (N), mit der man die Ansicht verschiebt; Strg+Klick auf ein Werkzeug macht es zum Standard (gelber Punkt). Darunter die Malhilfen: ⇆ und ⇅ spiegeln jeden Strich, ▚ Dither malt nur jedes zweite Pixel. ⧉ löst den Kasten als schwebendes Fenster (an der Titelzeile verschieben, ⇤ dockt wieder an); Ansicht → »Werkzeugkasten schwebend« tut dasselbe. Mit ▾ neben »🎞️ Bilder« klappst du die Bilderreihe ein und gewinnst Platz für die Leinwand. In der Bilderreihe wählt Shift+Klick einen Bereich und Strg+Klick (oder Rechtsklick) einzelne Bilder; 🗑 löscht alle gewählten. 🧹 oben leert das aktuelle Bild auf allen Ebenen (Strg+Z holt es zurück). Ein Klick neben die Auswahl hebt sie auf."
+      },
+      {
+        "label": "🎨 Farben anpassen",
+        "text": "Bild → »Farben anpassen …« funktioniert wie in IrfanView: Helligkeit, Kontrast, Gamma, Sättigung, Farbton und die Farbbalance für Rot, Grün und Blau, dazu Graustufen und Negativ. Die Leinwand, die Vorschau und die Bilderreihe zeigen das Ergebnis sofort; »👁 Vorher« gedrückt halten zeigt das Original. Gespeichert wird erst mit »Übernehmen« (und lässt sich rückgängig machen), »Abbrechen« oder Esc stellt alles wieder her. Weil Pixelbilder aus Palettenfarben bestehen, wirkt die Korrektur auf die ganze Palette – also auf alle Ebenen und Bilder. Doppelklick auf einen Regler oder ↺ stellt ihn zurück."
+      },
+      {
+        "label": "🐱 Scratch-Figur",
+        "text": "Exportieren → »🐱 Scratch-Figur« erzeugt .sprite3-Dateien für »Figur hochladen« in Scratch: jedes Bild wird ein Kostüm (Namen aus den Tags, z. B. »laufen1«), der Ankerpunkt ist der Drehpunkt, die Vergrößerung zählt in Scratch-Schritten je Pixel. Hat das Projekt Hitboxen, kommt je Boxart eine eigene Figur dazu (»Name Körper«, »Name Treffer«): Ihr Skript macht sie mit dem Geist-Effekt unsichtbar – »wird berührt?« klappt trotzdem – und lässt sie der Figur folgen (Ort, Richtung, Größe, Kostüm). Alle Dateien zusammen hochladen und die Figur nicht umbenennen. Mehr dazu: Hilfe → »Hitboxen und Anker erklärt«."
+      },
+      {
+        "label": "⭐ Formen und 🧊 3D-Körper",
+        "text": "In der Gruppe »Formen« gibt es neben Linie, Rechteck und Ellipse zwei weitere Werkzeuge. ⭐ Formen (P): Dreieck, rechtwinkliges Dreieck, Raute, Vieleck (Ecken wählbar), Stern (Zacken und Tiefe wählbar), Herz, Pfeil, Kreuz und abgerundetes Rechteck, mit Drehung. 🧊 3D-Körper (K): Würfel/Quader, Pyramide, Kugel, Zylinder und Kegel im Pixelgrafik-Stil, Licht von oben links. Rahmen aufziehen wie beim Rechteck, Shift macht ihn quadratisch. Der Rand bekommt die gewählte Farbe, die Flächen die andere – bei Körpern abgetönt mit helleren und dunkleren Farben aus der Palette (Bild → Farbrampe legt passende an). Ist die andere Farbe durchsichtig, entsteht nur das Drahtgitter. Das Einstellungsfeld eines Werkzeugs zeigt oben auch die anderen Werkzeuge seiner Gruppe zum schnellen Wechseln; passen die Tags nicht mehr in die Zeile, stehen sie in einer Ausklappliste."
+      },
+      {
+        "label": "⬇️ Export",
+        "text": "Datei → Exportieren … wählt PNG, GIF (alle Bilder oder ein Tag), Sprite-Sheet (Spalten wählbar) oder Projektdatei und vergrößert ganzzahlig ×1 bis ×16 ohne Glätten, damit Pixelgrafik in Folien scharf bleibt. Schnell-Einträge: PNG (auch 8× groß), animiertes GIF, Sprite-Sheet als PNG mit JSON (Lage, Dauer und Tags jedes Bildes) und die Projektdatei. Gespeichert wird automatisch kurz nach jeder Änderung."
+      },
+      {
+        "label": "⌨️ Tasten",
+        "text": "Strg+Z / Strg+Y rückgängig/wiederholen, Strg+C/X/V mit Auswahl, Entf leert die Auswahl, Esc hebt sie auf, Strg+A wählt alles. Das Mausrad zoomt um den Zeiger (auf dem Touchpad: zwei Finger schieben oder spreizen), Leertaste oder Mitteltaste + Ziehen verschiebt die Ansicht, 0 passt ein, , und . blättern durch die Bilder. Ziffern 1–9 stellen die Pinselgröße. Auf dem Tablet: zwei Finger verschieben und zoomen die Ansicht, mit zwei Fingern tippen macht rückgängig, mit drei Fingern wiederholt; eine Farbe lange drücken wählt sie als rechte Farbe. Rückgängig merkt sich bis zu 200 Schritte."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet) — Gäste speichern ihre Projekte in der Sitzung."
+      }
+    ]
+  }
+}

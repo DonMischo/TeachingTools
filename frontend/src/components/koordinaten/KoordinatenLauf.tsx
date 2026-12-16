@@ -21,6 +21,7 @@ import { Tex } from "@/components/Tex";
 import { Spielfeld, type Effekt } from "./Spielfeld";
 import { useMelden } from "@/components/mathe/MatheStand";
 import { useHilfeAngebot } from "@/components/begleiterin/useHilfeAngebot";
+import { kontoSchluessel } from "@/lib/person";
 
 const AKTION_MS = 380;
 const SATZ_MS = 2400;
@@ -435,7 +436,7 @@ function Weltkarte({ stand, onLevel, onInfo }: { stand: Stand; onLevel: (id: str
 
 type Ansicht = { art: "karte" } | { art: "level"; id: string } | { art: "info"; id: string; zurueck?: string };
 
-export default function KoordinatenLauf({ speicherSchluessel = "hp_koordinaten_stand", zurKarte = 0 }: {
+export default function KoordinatenLauf({ speicherSchluessel = kontoSchluessel("hp_koordinaten_stand"), zurKarte = 0 }: {
   speicherSchluessel?: string;
   /** Jede Erhöhung führt zurück zur Weltkarte — der Reiter »Koordinaten-Lauf« zählt sie hoch. */
   zurKarte?: number;

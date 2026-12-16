@@ -13,7 +13,7 @@
  *   »Planer«   Raum frei einstellen, alles zum Nachrechnen.
  */
 import { useEffect, useMemo, useState } from "react";
-import { euro, leseZahl, z } from "@/lib/prozent";
+import { euro, leseZahl, z } from "@/lib/bausteine/zahlen";
 import { useMelden } from "@/components/mathe/MatheStand";
 import {
   ARTEN, FLAECHEN, FLAECHEN_NAME, OEFFNUNG, START_EINSTELLUNG, auftrag, guenstigsterEinkauf, leererRaum, rechne, wandBreite,

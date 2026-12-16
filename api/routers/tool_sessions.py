@@ -20,14 +20,12 @@ from ..sitzung import teilnehmer
 from ..utils import gen_code
 from .. import availability, scoping, tool_catalog
 from ..freigabe import darf_sitzung, darf_vertreten
+from ..module import MODULE
 
 router = APIRouter(prefix="/api/tool-sessions", tags=["tool-sessions"])
 
-# Tools that can be joined this way — everything that runs purely client-side.
-SESSION_TOOLS = ("abacus", "gleichungswaage", "bildformate", "tippen", "zeitstrahl",
-                 "vierecke", "geometrie", "funktionen", "rechenregeln", "groessen", "rechenzeichen", "prozent", "dreiecke", "trigonometrie", "quadratisch", "stochastik", "kreis", "koerper", "stellenwert", "zahlenbereiche", "brueche", "lgs", "aehnlichkeit", "strahlensaetze", "schriftlich", "farbmodelle", "uebung",
-                 "ki", "maus", "kikompass", "markieren", "pcbau", "klikk", "medien", "elemon", "bestiarium", "sonnensystem", "verkehr", "leben", "kueste",
-                 "erdaufbau", "wilson", "regeln", "wfc", "leviathan", "karten", "algo", "dla", "hacking", "schichten", "pse", "atommodelle", "strukturformeln", "challenge", "stadt", "erosion", "vulkan", "baum", "stromkreis", "stroemung", "diagramme", "spielalgo", "pixel", "main-character", "playalong", "knallduell", "zettelbombe", "ruhe-safari", "minenquiz", "vokabeln")
+# Tools that can be joined this way: every module (frontend/src/module/<slug>/modul.json).
+SESSION_TOOLS = tuple(MODULE)
 
 # Werkzeuge, die einen konkreten Inhalt teilen statt nur sich selbst. Der
 # Zeitstrahl ist eine Bibliothek: geteilt wird immer *eine* Zeitleiste, also

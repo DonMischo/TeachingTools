@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   blockText, drehungen, laufeDurch, programm, programmText, regel, starte, zaehle, zusammenhaengend,
   type Raster,
-} from "@/lib/regeln/maschine";
+} from "@/lib/bausteine/regeln/maschine";
 import { BEISPIELE } from "@/lib/regeln/beispiele";
 
 const lauf = (id: string, seed = 1) => {

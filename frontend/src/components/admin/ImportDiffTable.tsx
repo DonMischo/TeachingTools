@@ -10,7 +10,7 @@ const ACTION_COLOR: Record<string, string> = {
   update: "bg-yellow-900/40 text-yellow-300",
   unchanged: "text-muted",
 };
-export const FIELD_LABELS: Record<string, string> = { nummer: "Nr.", email: "E-Mail", klasse: "Klasse", role: "Rolle", geschlecht: "Geschl.", geburtsdatum: "Geb." };
+const FIELD_LABELS: Record<string, string> = { nummer: "Nr.", email: "E-Mail", klasse: "Klasse", role: "Rolle" };
 
 function FieldDiff({ field, csvVal, dbVal }: { field: string; csvVal: string; dbVal: string | undefined }) {
   const label = FIELD_LABELS[field] ?? field;
@@ -89,6 +89,7 @@ export function ImportDiffTable({ rows, summary, filter, setFilter, selected, se
                         {row.changed_fields.map(f => <FieldDiff key={f} field={f} csvVal={row.csv_data[f] ?? ""} dbVal={row.db_data?.[f]} />)}
                       </div>
                     ) : <span className="opacity-30">–</span>}
+                  {"hinweis" in row && row.hinweis && <p className="text-yellow-300">⚠️ {row.hinweis}</p>}
                 </td>
               </tr>
             ))}

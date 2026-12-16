@@ -13,7 +13,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { aufziehen, flaeche, passt, umfang, type GehegeLevel, type Rechteck } from "@/lib/vierecke-bauhof";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 
 type Anim = { start: number; f: (t: number) => boolean | void };
 type Drei = {

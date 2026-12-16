@@ -2,7 +2,7 @@
 /** Kampfbühne im Pokémon-Layout: Gegner oben rechts, Spieler unten links, Textfeld darunter; mit Kampfstart-Übergang. */
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Passend } from "@/components/challenge/pixel/Passend";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
+import { wenigerBewegung } from "@/lib/bausteine/bewegung";
 import { LebensBalken } from "@/components/challenge/LebensBalken";
 
 export type Anim = { art: "lunge" | "treffer" | "wackel" | "weg"; n: number } | null;

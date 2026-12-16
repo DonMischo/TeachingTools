@@ -7,7 +7,7 @@
  */
 import { useState } from "react";
 import { boegen, nfStuecke, zahl } from "@/lib/quadratisch";
-import { Chips } from "@/components/prozent/ui";
+import { Chips } from "@/components/bausteine/ui";
 import { F, FARBE, Kasten, Regler, Term } from "./teile";
 
 type Fall = "plus" | "minus" | "dritte";

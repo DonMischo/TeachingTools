@@ -7,6 +7,9 @@
  * Umrechnungszahl. Von einer Einheit zur nächstkleineren wird multipliziert,
  * zur nächstgrößeren geteilt.
  */
+import { zahl } from "@/lib/bausteine/zahlen";
+export { zahl };
+
 
 export type Einheit = {
   id: string;
@@ -291,21 +294,6 @@ export function umrechnen(k: Kategorie, v: number, i: number, j: number): Ergebn
     return { wert, exakt: endlich(nenner), bruch: nenner === 1 ? undefined : [v / g, nenner] };
   }
   return { wert, exakt: endlich(zahl) };
-}
-
-const NNBSP = String.fromCharCode(0x202f); // schmales, festes Leerzeichen
-
-/** Deutsche Schreibweise: 1 000 000 und 0,25 — ohne Exponent, ohne Rechenrauschen. */
-export function zahl(x: number, stellen = 12): string {
-  if (!Number.isFinite(x)) return "–";
-  const r = Number(x.toPrecision(stellen));
-  const neg = r < 0;
-  // So viele Nachkommastellen, wie die gültigen Stellen hergeben — mehr wäre Rechenrauschen.
-  const nk = r === 0 ? 0 : Math.max(0, Math.min(20, stellen - Math.floor(Math.log10(Math.abs(r))) - 1));
-  let [ganz, nach = ""] = Math.abs(r).toFixed(nk).split(".");
-  nach = nach.replace(/0+$/, "");
-  ganz = ganz.replace(/\B(?=(\d{3})+(?!\d))/g, NNBSP);
-  return (neg ? "−" : "") + ganz + (nach ? "," + nach : "");
 }
 
 /** Gerundet auf wenige gültige Stellen, für »≈«. */

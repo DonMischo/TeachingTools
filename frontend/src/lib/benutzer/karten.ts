@@ -1,8 +1,7 @@
 /**
- * Schülerkarten: ein Kärtchen je Person mit Kopf (Name, Klasse) und frei
- * gewählten Feldern darunter. Dieselbe Karte druckt die Seite »Schülerkarten«
- * (Admin, alle Felder aus der Datenbank) und »Kärtchen drucken« bei frisch
- * ausgegebenen Zugängen (Benutzerverwaltung). Hier: Daten, Felder, Druckseite.
+ * Kärtchen: eines je Person mit Kopf (Name, Klasse) und frei
+ * gewählten Feldern darunter, für »Kärtchen drucken« bei frisch ausgegebenen
+ * Zugängen (Benutzerverwaltung). Hier: Daten, Felder, Druckseite.
  */
 import type { Zugang } from "./zugaenge";
 

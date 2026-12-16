@@ -10,7 +10,7 @@
  *   🎱 Winkel-Billard  Spiel: über die Bande ins Loch
  */
 import { useState, type ReactNode } from "react";
-import Aufgabenblatt from "@/components/geometrie/Aufgabenblatt";
+import Aufgabenblatt from "@/components/bausteine/geometrie/Aufgabenblatt";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { ANWENDUNG_ARTEN, UEBUNG_ARTEN, erzeugeAnwendung, erzeugeUebung } from "@/lib/geometrie-aufgaben";
 import Winkel from "./Winkel";

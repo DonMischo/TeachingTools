@@ -1,9 +1,9 @@
 "use client";
 /** Zufall gegen Poisson-Disc, dazu Voronoi-Regionen und Lloyd-Glättung. */
 import { useMemo, useRef, useState } from "react";
-import { zufall } from "@/lib/regeln/maschine";
-import { lloyd, minAbstand, neuerPoisson, poisson, voronoi, zufallsPunkte, type Metrik, type Poisson, type Pt } from "@/lib/spielalgo/verteilen";
-import { gradientRauschen } from "@/lib/spielalgo/rauschen";
+import { zufall } from "@/lib/bausteine/regeln/maschine";
+import { lloyd, minAbstand, neuerPoisson, poisson, voronoi, zufallsPunkte, type Metrik, type Poisson, type Pt } from "@/lib/bausteine/welt/verteilen";
+import { gradientRauschen } from "@/lib/bausteine/welt/rauschen";
 import { Buehne, Frage, Legende, Notiz, Rahmen, Regler, Steuerung, knopf, useAblauf } from "./gemeinsam";
 import { Hinweis, Vertiefung, Wahl } from "./Vertiefung";
 import { CODE_VERTEILEN } from "./code";

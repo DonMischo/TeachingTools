@@ -1,7 +1,7 @@
 "use client";
 /**
- * Schülerkarte (Vorschau) und Feldwahl — gemeinsam für die Seite
- * »Schülerkarten« und »Kärtchen drucken« in der Benutzerverwaltung.
+ * Kärtchen (Vorschau) und Feldwahl für »Kärtchen drucken« in der
+ * Benutzerverwaltung.
  * Druckseite und Daten: lib/benutzer/karten.ts.
  */
 import { useEffect, useRef, useState } from "react";

@@ -6,7 +6,7 @@
  * Retransmit) oder wenn die Wartezeit abläuft (Timeout). Bestätigungen gehen
  * hier nie verloren. Zeit in Einheiten der einfachen Laufzeit.
  */
-import { zufallsquelle } from "@/lib/dla/kern";
+import { zufallsquelle } from "@/lib/bausteine/zufall";
 
 export interface Pfeil {
   art: "daten" | "ack";

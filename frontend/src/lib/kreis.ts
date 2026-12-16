@@ -3,7 +3,7 @@
  * und die Lage einer Geraden zum Kreis. Winkel in Grad. Reine Rechnung,
  * getestet in tests/kreis.test.tsx.
  */
-import type { Pt } from "@/lib/geometrie/skizze";
+import type { Pt } from "@/lib/bausteine/geometrie/skizze";
 
 const RAD = Math.PI / 180;
 

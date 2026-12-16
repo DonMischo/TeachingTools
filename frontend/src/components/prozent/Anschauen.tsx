@@ -4,10 +4,10 @@
  * Hunderterfeld, gezählte Dinge. Dazu dieselbe Zahl als Bruch und Dezimalzahl.
  */
 import { useState } from "react";
-import { Regler } from "@/components/groessen/bausteine";
+import { Regler } from "@/components/bausteine/regler";
 import { alsBruch, z } from "@/lib/prozent";
 import { DingeBild, Gleichung, HunderterBild, KreisBild, StreifenBild } from "./bilder";
-import { Chips, Erklaerung, Zahlfeld } from "./ui";
+import { Chips, Erklaerung, Zahlfeld } from "@/components/bausteine/ui";
 
 type Bild = "kreis" | "streifen" | "feld" | "dinge";
 const BILDER = [
