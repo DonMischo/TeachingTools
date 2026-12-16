@@ -3,6 +3,7 @@
  * Keine Abhängigkeit vom Zeichnen — der Editor ruft sie auf und zeigt das Ergebnis.
  */
 import { karteBilder } from "./karte";
+import { formenUmrechnen, formFarben } from "./vektor";
 import { bildZusatz, boxenDrehen, boxenSkalieren, boxenVerschieben } from "./boxen";
 import { hexZuRgb, leereZelle, naechsteFarbe, type Projekt } from "./dokument";
 
@@ -110,6 +111,12 @@ export function drehen90(z: Uint8Array, w: number, h: number) {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) n[x * h + (h - 1 - y)] = z[y * w + x];
   return n;
 }
+/** einen Ausschnitt ohne Glätten auf neue Maße bringen (Stempel vergrößern, verkleinern) */
+export function skaliereTeil(z: Uint8Array, w: number, h: number, nw: number, nh: number) {
+  const n = new Uint8Array(nw * nh);
+  for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) n[y * nw + x] = z[Math.floor(y * h / nh) * w + Math.floor(x * w / nw)];
+  return n;
+}
 /** verschieben mit Umlauf (für nahtlose Kacheln) */
 export function verschieben(z: Uint8Array, w: number, h: number, dx: number, dy: number) {
   const n = new Uint8Array(z.length);
@@ -165,6 +172,8 @@ export function drehenProjekt(p: Projekt) {
   const h0 = p.hoehe;
   [p.breite, p.hoehe] = [p.hoehe, p.breite];
   boxenDrehen(p, h0);
+  delete p.gerippe; // Gelenke und Zuordnung passen nur zur alten Leinwand
+  formenUmrechnen(p, k => ({ x: h0 - 1 - k.y, y: k.x }));
 }
 
 /** Leinwand vergrößern/verkleinern; anker 0…1 je Achse (0.5 = mittig) */
@@ -180,6 +189,8 @@ export function leinwandGroesse(p: Projekt, nb: number, nh: number, ax = 0.5, ay
   });
   p.breite = nb; p.hoehe = nh;
   boxenVerschieben(p, ox, oy, nb, nh);
+  delete p.gerippe;
+  formenUmrechnen(p, k => ({ x: k.x + ox, y: k.y + oy }));
 }
 
 /** Bild skalieren (nächster Nachbar) */
@@ -192,18 +203,26 @@ export function skalieren(p: Projekt, nb: number, nh: number) {
   const fx = nb / p.breite, fy = nh / p.hoehe;
   p.breite = nb; p.hoehe = nh;
   boxenSkalieren(p, fx, fy, nb, nh);
+  delete p.gerippe;
+  formenUmrechnen(p, k => ({ x: k.x * fx, y: k.y * fy }));
 }
 
 /** Palettenfarbe entfernen: Pixel dieser Farbe werden durchsichtig, höhere Werte rücken nach */
 export function farbeEntfernen(p: Projekt, wert: number) {
   p.palette.splice(wert - 1, 1);
-  alleZellen(p, z => z.map(v => v === wert ? 0 : v > wert ? v - 1 : v));
+  const abb = (v: number) => v === wert ? 0 : v > wert ? v - 1 : v;
+  alleZellen(p, z => z.map(abb));
+  // fiel der Rand einer Form weg, reicht ihre Fläche jetzt bis dorthin: neu zeichnen
+  formFarben(p, abb);
+  formenUmrechnen(p, k => k);
 }
 
 /** zwei Palettenfarben tauschen (auch in allen Pixeln) */
 export function farbenTauschen(p: Projekt, a: number, b: number) {
   [p.palette[a - 1], p.palette[b - 1]] = [p.palette[b - 1], p.palette[a - 1]];
-  alleZellen(p, z => z.map(v => v === a ? b : v === b ? a : v));
+  const abb = (v: number) => v === a ? b : v === b ? a : v;
+  alleZellen(p, z => z.map(abb));
+  formFarben(p, abb);
 }
 
 /**
@@ -244,6 +263,10 @@ export function bildLoeschen(p: Projekt, k: number) {
   p.tags = p.tags.map(t => ({ ...t, von: t.von > k ? t.von - 1 : t.von, bis: t.bis >= k ? Math.max(0, t.bis - 1) : t.bis }))
     .filter(t => t.von <= t.bis && t.von < p.bilder.length);
   karteBilder(p, v => (v === k ? -1 : v > k ? v - 1 : v));
+}
+/** mehrere Bilder löschen: von hinten, damit die Nummern stimmen. Eines bleibt immer. */
+export function bilderLoeschen(p: Projekt, ks: number[]) {
+  for (const k of [...ks].sort((a, b) => b - a)) bildLoeschen(p, k);
 }
 export function bildVerschieben(p: Projekt, k: number, nach: number) {
   if (nach < 0 || nach >= p.bilder.length) return;

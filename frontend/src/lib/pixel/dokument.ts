@@ -13,6 +13,8 @@
 import { karteKlonen, karteLesen, type Karte } from "./karte";
 import { ankerLesen, bildZusatz, boxenLesen, type Box } from "./boxen";
 import { modifierAnwenden, type Modifier } from "./modifier";
+import { formenLesen, type Formen } from "./formdaten";
+import { gerippeLesen, type Gerippe } from "./gerippe";
 
 export interface Ebene {
   id: string; name: string; sichtbar: boolean; deckkraft: number;
@@ -25,6 +27,8 @@ export interface Bild {
   boxen?: Box[];
   /** Ankerpunkt (wo das Spiel die Figur platziert) */
   anker?: [number, number];
+  /** Vektorformen dieses Bildes je Ebene (deren Pixel stehen fertig in `zellen`) */
+  formen?: Formen;
 }
 /** benannter Abschnitt der Zeitleiste, z. B. »laufen« = Bilder 2–5 */
 export interface Tag { name: string; von: number; bis: number }
@@ -44,6 +48,8 @@ export interface PixelDaten {
   kachel: number;
   /** Kachelkarte aus den Bildern des Projekts */
   karte?: Karte;
+  /** Gelenke der Figur für die Bewegungen (wird beim Ändern ersetzt, nie an Ort und Stelle geändert) */
+  gerippe?: Gerippe;
 }
 
 /** Arbeitsform im Editor */
@@ -158,13 +164,16 @@ export function ausDaten(d: PixelDaten): Projekt {
   const breite = Math.max(1, Math.min(MAX_SEITE, d.breite | 0)), hoehe = Math.max(1, Math.min(MAX_SEITE, d.hoehe | 0));
   const bilder = (d.bilder?.length ? d.bilder : [{ dauer: 120 }]).slice(0, MAX_BILDER).map(b => {
     const boxen = boxenLesen(b.boxen, breite, hoehe), anker = ankerLesen(b.anker, breite, hoehe);
-    return { dauer: Math.max(20, b.dauer | 0 || 120), ...(boxen ? { boxen } : {}), ...(anker ? { anker } : {}) };
+    const formen = formenLesen(b.formen, Math.min(MAX_FARBEN, d.palette?.length ?? 0));
+    return { dauer: Math.max(20, b.dauer | 0 || 120), ...(boxen ? { boxen } : {}), ...(anker ? { anker } : {}), ...(formen ? { formen } : {}) };
   });
   const ebenen = (d.ebenen?.length ? d.ebenen : [{ id: neueId(), name: "Ebene 1", sichtbar: true, deckkraft: 1 }]).slice(0, MAX_EBENEN);
   const palette = (d.palette ?? []).slice(0, MAX_FARBEN);
   const p: Projekt = { v: 1, breite, hoehe, palette, ebenen, bilder, tags: d.tags ?? [], kachel: d.kachel ?? 0, zellen: {} };
   const karte = karteLesen(d.karte, bilder.length);
   if (karte) p.karte = karte;
+  const gerippe = gerippeLesen(d.gerippe);
+  if (gerippe) p.gerippe = gerippe;
   for (const e of ebenen) {
     p.zellen[e.id] = bilder.map((_, k) => {
       const z = dekodiere(d.zellen?.[e.id]?.[k] ?? "", breite * hoehe);

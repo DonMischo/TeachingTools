@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ausDaten, dekodiere, kodiere, neuesProjekt, zuDaten, zusammensetzen } from "@/lib/pixel/dokument";
-import { bildEinfuegen, bildLoeschen, drehenProjekt, ebeneVerschmelzen, ellipse, farbeEntfernen, fuellen, leinwandGroesse, linie, quantisieren, rechteck, schatten, skalieren, spiegelnH, umriss, verschieben } from "@/lib/pixel/werkzeuge";
+import { bildEinfuegen, bildLoeschen, bilderLoeschen, drehenProjekt, ebeneVerschmelzen, ellipse, farbeEntfernen, fuellen, leinwandGroesse, linie, quantisieren, rechteck, schatten, skalieren, spiegelnH, umriss, verschieben } from "@/lib/pixel/werkzeuge";
 import { gif, spriteSheet } from "@/lib/pixel/export";
 
 /** GIF-Bilddaten zurücklesen (nur was gif() schreibt: globale Palette, Bilder ohne lokale Palette) */
@@ -143,6 +143,28 @@ describe("Pixel-Studio: Werkzeuge", () => {
     expect([...neu.zelle]).toEqual([1, 2, 0]);
     const alt = quantisieren(rgba, ["#0000ff", "#ff0000"], false);
     expect([...alt.zelle]).toEqual([2, 1, 0]);
+  });
+});
+
+describe("Pixel-Studio: mehrere Bilder löschen", () => {
+  const vier = () => {
+    const p = neuesProjekt(2, 2, ["#000000", "#ff0000"]);
+    for (let k = 0; k < 3; k++) bildEinfuegen(p, k, false);
+    p.bilder.forEach((b, k) => { b.dauer = 100 + k; });
+    return p;
+  };
+  const dauern = (p: ReturnType<typeof vier>) => p.bilder.map(b => b.dauer);
+
+  it("löscht genau die gewählten, in Bildern und Ebenen, Reihenfolge egal", () => {
+    const p = vier();
+    bilderLoeschen(p, [0, 2]);
+    expect(dauern(p)).toEqual([101, 103]);
+    expect(p.zellen[p.ebenen[0].id]).toHaveLength(2);
+  });
+  it("lässt immer ein Bild übrig", () => {
+    const p = vier();
+    bilderLoeschen(p, [3, 0, 1, 2]);
+    expect(dauern(p)).toEqual([100]);
   });
 });
 
