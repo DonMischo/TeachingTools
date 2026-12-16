@@ -41,7 +41,7 @@ Stand 2026-11-26. Wer einen neuen Baustein braucht, erweitert den bestehenden, s
 - Der Titel steht als `h1` links.
 - Am **Ende derselben Zeile** stehen die Knöpfe (`action`): zuerst die Schalter der Sim (Hilfsmodus, Punkte, Quellen …), zuletzt immer die `ToolSessionBar`.
 - Die Beschreibung steht als `children` darunter. Sie ist höchstens zwei Sätze lang.
-- Die Sim bekommt die `ToolSessionBar` als Prop `action` von ihrer Seite (`app/simulationen/<slug>/page.tsx`) und gibt sie an `SimKopf` weiter.
+- Die Sim bekommt die `ToolSessionBar` als Prop `action` von ihrer Seite (bei Modulen `app/simulationen/[slug]/page.tsx`, `docs/sim-integration.md`) und gibt sie an `SimKopf` weiter.
 - Darunter folgt die Reiterleiste: `inline-flex rounded-xl border border-line p-1 bg-surface`. Der aktive Reiter ist `bg-accent text-accent-fg`.
 
 ## 3. Sitzungsknöpfe: `ToolSessionBar`
@@ -147,6 +147,8 @@ Auswertung jederzeit: Auf Host-Seiten öffnet sie `AuswertungKnopf`, in Sims das
 4. **Host-Seite, falls es eine gibt:** `SitzungKopf` + `SitzungDashboard`. Die Startseite bekommt eine `SitzungListe`.
 5. **Hilfe, README und features.yml** im selben Zug nachziehen.
 
+Eine neue Simulation entsteht mit `npm run neu-sim <slug>` (`docs/sim-integration.md`); 1–3 sind darin schon angelegt.
+
 ## 9. Sitzung und Stand je Sim
 
 **Sitzung wählen** macht die `ToolSessionBar` für jede Sim selbst: Beim Öffnen fragt sie die Lehrkraft einmal je Tab nach Klasse/Kurs (oder »Ohne Sitzung weiter«). Eine Seite mit eigener Wahl gibt `wahl` oder `sitzung` mit, dann fragt die Leiste nicht.
@@ -178,7 +180,7 @@ Auswertung jederzeit: Auf Host-Seiten öffnet sie `AuswertungKnopf`, in Sims das
 
 `components/begleiterin/Tipp.tsx`, `components/begleiterin/Begleiterin.tsx`
 
-Die Begleiterin (Pixelfigur unten rechts) steht in jedem Werkzeug und unter `/play`. Ausnahmen: Host-/Beamer-Seiten und die Werkzeuge in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`, derzeit die Umfrage `barometer`). Sie kommt aus der `AppShell`, kein Werkzeug baut sie selbst ein. Ein Klick auf sie zeigt die Kurzhilfe (`lib/featureHelp.ts`) und den Wiki-Eintrag zum Feature. In der Seitenleiste schaltet ihr Gesicht sie an (farbig) und aus (grau). Unten in ihrem Menü wählt man ihr Aussehen: »Pixel« oder »Gezeichnet« (`aussehen` im Kontext, `components/begleiterin/LexiFigur.tsx`). Die Begleiterin und die (?)-Hilfe zeigen sie über `LexiFigur`, damit sie zur Wahl passt; Pixel-Welten (Bestiarium, Play-Along-Tanz) behalten die Pixelfigur.
+Die Begleiterin (Pixelfigur unten rechts) steht in jedem Werkzeug und unter `/play`. Ausnahmen: Host-/Beamer-Seiten und die Werkzeuge in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`, derzeit die Umfrage `barometer`). Sie kommt aus der `AppShell`, kein Werkzeug baut sie selbst ein. Ein Klick auf sie zeigt die Kurzhilfe (`hilfe` im Manifest, sonst `lib/featureHelp.ts`) und den Wiki-Eintrag zum Feature. In der Seitenleiste schaltet ihr Gesicht sie an (farbig) und aus (grau). Unten in ihrem Menü wählt man ihr Aussehen: »Pixel« oder »Gezeichnet« (`aussehen` im Kontext, `components/begleiterin/LexiFigur.tsx`). Die Begleiterin und die (?)-Hilfe zeigen sie über `LexiFigur`, damit sie zur Wahl passt; Pixel-Welten (Bestiarium, Play-Along-Tanz) behalten die Pixelfigur.
 
 **Tipps einer Sim** laufen über `<Tipp>`, nicht über eine eigene Zeile:
 
