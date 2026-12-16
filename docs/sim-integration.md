@@ -175,10 +175,12 @@ Module; sie stehen von Hand in `api/tool_catalog.py` (`_EIGENE`) und
 - Zeigt eine Sim absichtlich eine andere (Klikk → Elemon), steht das im
   Manifest: `"braucht": ["elemon"]`. `module.bausteine` prüft, dass die Liste
   genau stimmt.
-- **Herausnehmen:** Nennt kein Manifest die Sim unter `braucht`, kann ihr
-  Ordner weg. Übrig bleiben die zentralen Stellen, die `npx tsc --noEmit`
-  zeigt: Sonderfälle der Spielansicht, Erfolge, Quellen, `lib/api.ts`,
-  TaskCrawler-Station, Szenen und `standalone/`.
+- **Herausnehmen:** Zuerst darf kein Manifest die Sim unter `braucht` nennen.
+  Dann weg mit ihren Ordnern, ihren Dateien `lib/<slug>*.ts`, ihrem Manifest
+  und ihrer Seite unter `app/`. Was sonst noch auf sie zeigt, sind die
+  **Wirte** (Liste `WIRTE` in `module.bausteine`: Spielansicht, TaskCrawler,
+  Szenen, Vorlagen, Erfolge, `lib/api.ts` …) und `standalone/`;
+  `npx tsc --noEmit` nennt jede Stelle, auch in den Tests.
 - Nur ausblenden statt löschen: Verfügbarkeit je Schule oder Klasse.
 
 ## Checkliste

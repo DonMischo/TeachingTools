@@ -5,6 +5,7 @@
   "icon": "🦒",
   "bereich": "tools",
   "pfad": "/tools/ruhe-safari",
+  "braucht": ["pixel"],
   "beschreibung": "Lautstärke-Begleiter für den Beamer: Bleibt die Klasse leise, zeigen sich scheue Tiere. Misst nur im Browser.",
   "farbe": "#d9a43c",
   "reihenfolge": 70,

@@ -16,7 +16,7 @@
  */
 import DATEN from "./kreaturen.json";
 import { neuesProjekt, type Projekt } from "./dokument";
-import type { Seltenheit } from "@/lib/ruhesafari/typen";
+import type { Seltenheit } from "@/lib/bausteine/seltenheit";
 
 export interface Kreatur {
   id: string;

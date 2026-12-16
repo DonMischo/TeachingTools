@@ -15,7 +15,7 @@ import { ausDaten, MAX_SEITE, neuesProjekt, PALETTEN, zuDaten, type PixelDaten }
 import { gifLesen, gifZuProjekt } from "@/lib/pixel/gifLesen";
 import { BEISPIELE } from "@/lib/pixel/beispiele";
 import { ERSTES_BILD_GROESSE, KREATUR_GRUPPEN, KREATUREN, kreaturBild, ladeKreaturProjekt } from "@/lib/pixel/kreaturen";
-import { SELTENHEIT_NAME, SELTENHEIT_ZEICHEN } from "@/lib/ruhesafari/typen";
+import { SELTENHEIT_NAME, SELTENHEIT_ZEICHEN } from "@/lib/bausteine/seltenheit";
 import { vorschauPng } from "./leinwand";
 import Editor from "./Editor";
 import ImportDialog from "./ImportDialog";
