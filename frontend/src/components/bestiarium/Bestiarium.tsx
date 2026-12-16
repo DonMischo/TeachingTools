@@ -22,7 +22,7 @@ import { BuchIcon } from "./BuchIcon";
 import { hausVon, imUmland } from "@/lib/bestiarium/weltbau";
 import { fokusText, HUETER_FOKUS, HUETER_RANG, PRUEFUNG_FOKUS, PRUEFUNG_PLUS, pruefungKey, REGION_TIEFE, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBeute, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { ersetzeAlteKarten, fangJeRegion, zuHaben } from "@/lib/bestiarium/stand";
-import { HART_STUDIERT, lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } from "@/lib/bestiarium/schwierigkeit";
+import { HART_STUDIERT, hueterZuschlag, lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } from "@/lib/bestiarium/schwierigkeit";
 import { fackelAn, istFinster, leuchtet } from "@/lib/bestiarium/licht";
 import { abstand as jagdAbstand, jagdSchritt, neuerJaeger, SICHTWEITE, startFeld, type Jaeger } from "@/lib/bestiarium/jagd";
 import { getragenSichtbar } from "@/lib/bestiarium/hilfsmittel";
@@ -52,7 +52,7 @@ import { aufdecken, mimikEntlarvt, sichten, SICHT } from "@/lib/bestiarium/weltk
 import { mimikNimmt, mimikRang, TARNUNGEN, versteck3d } from "@/lib/bestiarium/mimik";
 import { RITUAL_STUFE, UNTERWELT, UNTERWELT_ANKUNFT } from "@/lib/bestiarium/unterwelt";
 import DuellBrett, { GegnerStaerke } from "./DuellBrett";
-import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, hueterAusruestung, studiertVon, trainerGegnerAusruestung, trainerSchwere } from "@/lib/bestiarium/deck";
+import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, hueterAusruestung, hueterMass, studiertVon, trainerGegnerAusruestung, trainerSchwere } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
 import { WesenBild } from "./WesenBild";
 import { Vorlesen } from "./Vorlesen";
@@ -322,6 +322,10 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const meine = stufeVon(stand);
   // Verstecke dieser Karte: Man kann sie untersuchen (Wesen aufstöbern, Rituale, Verliese)
   const stellenHier = useMemo(() => (ortId === region ? stellen(welt, region) : []), [welt, region, ortId]);
+  /** Die ersten Hüter und die erste Prüfung, gegen Lehrlinge: volle Taler auch mit guter Ausrüstung, und man spielt selbst */
+  const ersterHueter = (g: Gegner) => !!g.hueter && !g.trainer && hueterMass(g.rang ?? 1, meine.nr).stufe === 1;
+  /** Sterne je Karte, die der Gegner obendrauf bekommt (Siegesserie, schwerer Modus, Prüfung) */
+  const zuschlagGegen = (g: Gegner) => (g.hueter && !g.trainer ? hueterZuschlag(stand, hueterMass(g.rang ?? 1, meine.nr).stufe) : sterneZuschlag(stand)) + (g.pruefung ? PRUEFUNG_PLUS : 0);
   /** Das Deck des Gegners: Stufe, Schwerpunkt, höchstens ein paar Karten mehr als deins; schwache Wesen haben weniger als zwölf */
   const gegnerDeckVon = (g: Gegner): string[] | null => {
     const deck = verliesDeck(g) ?? aktuellesDeck(stand);
@@ -330,7 +334,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     // Trainer und wilde Wesen: die leichteren ihrer Stufe mit etwas weniger Sternen und Dreisterne-Karten (trainerSchwere); Arena-Meister wie die stärksten
     const schwere = g.trainer || (g.wesen && !g.hueter) ? trainerSchwere(region, g.rang ?? 1) : 1;
     // Arena-Meister: wie ein Hüter ihrer Stufe (die stärksten Karten, bis zu drei Sterne je Karte)
-    return gegnerDeck(region, g.wesen?.id ?? null, !!g.hueter || !!g.arena, g.rang ?? 1, g.fokus, deck.length, schwach, meine.nr, sterneZuschlag(stand) + (g.pruefung ? PRUEFUNG_PLUS : 0), schwere);
+    return gegnerDeck(region, g.wesen?.id ?? null, !!g.hueter || !!g.arena, g.rang ?? 1, g.fokus, deck.length, schwach, meine.nr, zuschlagGegen(g), schwere);
   };
   /** Im Verlies spielt man mit dem Deck, mit dem man hineingegangen ist: auch das Duell im Innersten (alle Karten sind dafür wieder da) */
   const verliesDeck = (g: Gegner): string[] | undefined => (g.verlies ? gangIn(stand, g.verlies.key)?.deck : undefined);
@@ -339,11 +343,15 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   /** Faires Duell: so viele Karten stellst du gegen dieses Deck auf */
   const groesseGegen = (g: Gegner, gd: string[]) => duellGroesse((verliesDeck(g) ?? aktuellesDeck(stand))?.length ?? 0, gd.length, eigeneKarten(stand).length - verbrauchtBei(g).length);
   /** Was der Gegner im Vergleich mitbringt: studierte Karten (Hüter alle, Trainer und Arena-Meister einen Teil nach ihrer Stufe) und Ausrüstung (Trainer, Arena-Meister) */
-  const gegnerExtra = (g: Gegner, gd: string[]) => ({
-    studiertGegner: g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}`, plus: stand.schwer ? HART_STUDIERT : 0 }) : undefined,
+  const gegnerExtra = (g: Gegner, gd: string[]) => {
+    // Ein Hüter über der Spielerin ist schwächer aufgestellt (hueterMass)
+    const mass = g.hueter && !g.trainer ? hueterMass(g.rang ?? 1, meine.nr) : undefined;
+    return {
+    studiertGegner: g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!mass && !mass.darueber, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}`, plus: stand.schwer ? HART_STUDIERT : 0 }) : undefined,
     // (Plus der stärkeren Trainer einer Stufe und der Zuschlag aus Siegesserie und schwerem Modus kommen als Ausrüstung, dazu ihre Dreisterne-Karten im Deck)
-    prozentGegner: g.hueter && !g.trainer ? hueterAusruestung(gd, g.rang ?? 1, sterneZuschlag(stand) + (g.pruefung ? PRUEFUNG_PLUS : 0)) : g.trainer || g.arena ? trainerGegnerAusruestung(g.rang ?? 1, sterneZuschlag(stand), g.trainer ? trainerSchwere(region, g.rang ?? 1) : 1) : 0,
-  });
+    prozentGegner: mass ? hueterAusruestung(gd, mass.stufe, zuschlagGegen(g)) : g.trainer || g.arena ? trainerGegnerAusruestung(g.rang ?? 1, sterneZuschlag(stand), g.trainer ? trainerSchwere(region, g.rang ?? 1) : 1) : 0,
+    };
+  };
   /** Fordert einen Gegner: Sein Deck steht damit fest, danach wählt man die eigene Aufstellung */
   const fordere = (g: Gegner) => {
     const gd = gegnerDeckVon(g);
@@ -351,7 +359,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     if ((g.trainer || g.hueter) && abstandZu(meine.nr, g.rang ?? 0) === "zuhoch") return;   // zu hoch: sie lehnen ab (siehe das Gespräch)
     // Im Verlies gibt es nichts zu wählen, wenn das ganze mitgebrachte Deck antritt: gleich ins Duell
     const d = verliesDeck(g);
-    // Hüter haben alle ihre Karten studiert, Trainer und Arena-Meister einen Teil nach ihrer Stufe; wilde Wesen und Mimiken keine
+    // Hüter haben alle ihre Karten studiert (über der Spielerin nur einen Teil), Trainer und Arena-Meister einen Teil nach ihrer Stufe; wilde Wesen und Mimiken keine
     const { studiertGegner: gegnerStudiert, prozentGegner: gegnerProzent } = gegnerExtra(g, gd);
     // Stärkeverhältnis (Gegner / du) für die Belohnung: so, wie die Aufstellung vor dem Duell aussieht
     const mein = aufstellung(stand, groesseGegen(g, gd), undefined, verbrauchtBei(g));
@@ -637,7 +645,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     // Verstecke: Man kann sie untersuchen; eine Marke daneben zeigt, was es dort zu tun gibt
     for (const st of stellenHier) {
       const ruht = (stand.gesucht?.[`${region}:${st.nr}`]?.zeit ?? 0) + SUCH_PAUSE_MS > jetzt;
-      os.push({ id: `v:${st.nr}`, p: st.marke, art: "person", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
+      os.push({ id: `v:${st.nr}`, p: st.marke, art: "person", modell: stil === "3d" && st.tat === "verlies" && st.art !== "ruinenbogen", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
         render: nah => (stil === "3d" && st.tat === "verlies" && st.art !== "ruinenbogen")
           // 3D: Der Höhleneingang steht als Modell auf dem Boden. Statt eines schwebenden 🕳️ ist das Modell selbst die Fläche zum Anklicken
           ? <span aria-hidden style={{ display: "block", width: 64, height: 52, borderRadius: "50%", boxShadow: nah ? "0 0 14px 4px rgba(160,140,255,.55)" : "none", transition: "box-shadow .2s" }} />
@@ -645,7 +653,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       // Ruinenbogen, der in ein Verlies führt: im Bogen steht derselbe Wirbel wie am Teleportstein (ruhend: dunkel und träge).
       // 3D: Den Wirbel zeichnet die Szene flach in den Durchgang (wirbel3d); hier bleibt nur die Fläche zum Anklicken
       if (st.art === "ruinenbogen" && st.tat === "verlies")
-        os.push({ id: `v:${st.nr}:wirbel`, p: [st.p[0], st.p[1] - 1], art: "person", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
+        os.push({ id: `v:${st.nr}:wirbel`, p: [st.p[0], st.p[1] - 1], art: "person", modell: stil === "3d", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
           render: nah => stil === "3d"
             ? <span aria-hidden style={{ display: "block", width: 40, height: 48, borderRadius: "40%", boxShadow: nah ? "0 0 14px 4px rgba(160,140,255,.5)" : "none", transition: "box-shadow .2s" }} />
             : <Nexus an={!ruht} bogen /> });
@@ -1236,7 +1244,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           onStart={deck => { setKampf(kp => (kp ? { ...kp, deck } : kp)); if (stand.schwer) setStand(s => ({ ...s, erschoepft: deck.filter(id => karteMit(id)?.sterne === 3) })); }} onZurueck={() => setKampf(null)} />
       ) : kampf ? (
         <DuellBrett key={kampf.gegner + (kampf.wesen?.id ?? "")} deck={kampf.deck ?? KEINE_KARTEN} gegnerDeck={kampf.gegnerDeck} meineStufe={meine.nr}
-          nachteil={kampf.nachteil} gegnerRang={kampf.rang} hoeher={!!(kampf.trainer || kampf.hueter) && abstandZu(meine.nr, kampf.rang ?? 0) === "eins"} menschen={!!(kampf.trainer || kampf.hueter || kampf.arena)} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={{ ...wahlBonus(stand), prozentGegner: kampf.gegnerProzent }} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
+          nachteil={kampf.nachteil} gegnerRang={kampf.rang} hoeher={!!(kampf.trainer || kampf.hueter) && abstandZu(meine.nr, kampf.rang ?? 0) === "eins"} menschen={!!(kampf.trainer || kampf.hueter || kampf.arena)} keinAuto={ersterHueter(kampf)} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={{ ...wahlBonus(stand), prozentGegner: kampf.gegnerProzent }} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
           onEnde={ende => {
             const k = kampf.wesen;
             setStand(s => merkeDuell(s, ende));   // Siegesserie: davon hängt ab, wie stark die nächsten Gegner werden
@@ -1265,7 +1273,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             if (ende === "sieg0" && !frischGewonnen) {
               const lohn0 = kampf.arena ? 0 : kampf.trainer ? (trainerBesiegt(stand.trainer, kampf.trainer) ? 3 : 15) * (kampf.rang ?? 1) : duellLohn(k?.sterne ?? 3, !!kampf.hueter);
               // gegen deutlich schwächere Gegner weniger Taler, im schweren Modus mehr
-              const lohn = Math.round(lohn0 * lohnFaktor(kampf.staerke, stand.schwer));
+              const lohn = Math.round(lohn0 * lohnFaktor(kampf.staerke, stand.schwer, ersterHueter(kampf)));
               const zaehlt = zaehltFuersLimit(kampf.staerke);
               // Rangpunkte und Sterne: Trainer (einmal), erste Siege über epische und legendäre Wesen; Siege über starke Wesen bringen Sterne
               setStand(s => {
@@ -1526,7 +1534,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               {hinweisHueter && <p className="mt-1 text-muted">💡 {de ? `Ein Rat: Such zuerst ${hinweisHueter.name.de} (${t(hinweisHueter.gebiet, "de")}) und besiege ${hinweisHueter.weiblich ? "sie" : "ihn"}.` : `A tip: first look for ${hinweisHueter.name.en} (${t(hinweisHueter.gebiet, "en")}) and beat ${hinweisHueter.weiblich ? "her" : "him"}.`}</p>}
             </div>
           )}
-          {(gespraech.trainer || gespraech.hueter) && !zuHoch && zuschlag(stand) > 0 && <p className="text-xs text-muted">👁️ {de ? "Er hat dich beobachtet: Sein Deck ist diesmal stärker, weil du zuletzt fast jedes Duell gewonnen hast." : "They have been watching you: their deck is stronger this time because you won almost every recent duel."}</p>}
+          {(gespraech.trainer || (gespraech.hueter && hueterMass(gegnerRangHier, meine.nr).stufe > 1)) && !zuHoch && zuschlag(stand) > 0 && <p className="text-xs text-muted">👁️ {de ? "Er hat dich beobachtet: Sein Deck ist diesmal stärker, weil du zuletzt fast jedes Duell gewonnen hast." : "They have been watching you: their deck is stronger this time because you won almost every recent duel."}</p>}
           {eineHoeher && <p className="text-xs text-muted">⚠️ {de ? `Gegen mich kämpfst du nach den Regeln der Stufe ${stufeNr(gegnerRangHier).name.de}: ${stufeNr(gegnerRangHier).proOrt} Karten je Ort, und ich darf mindestens einen Ort bestimmen.` : `Against me you fight by the rules of level ${stufeNr(gegnerRangHier).name.en}: ${stufeNr(gegnerRangHier).proOrt} cards per place, and I get to pick at least one place.`}</p>}
           {!zuHoch && gespraech.hueter && staerkeVon(gespraech.pruefung ? pruefungGegner(gespraech.wer, gespraech.pruefung) : hueterGegner(gespraech.wer))}
           {!zuHoch && gespraech.trainer && staerkeVon(trainerGegner(gespraech.wer, gespraech.trainer))}

@@ -211,6 +211,15 @@ export const trainerGegnerAusruestung = (rang: number, zuschlag = 0, schwere = 1
   TRAINER_AUSRUESTUNG[stufeNr(rang).nr - 1] + Math.round((2 * TRAINER_PLUS[stufeNr(rang).nr - 1] * schwere + zuschlag) * STERN_PROZENT);
 /** Hüter spielen mit etwas stärkeren Karten als die Trainer ihrer Stufe */
 export const HUETER_PLUS = 0.3;
+/**
+ * Ein Hüter (auch die Stufenprüfung), der über der Spielerin steht, behält seinen Rang (Duellregeln, Ablehnen), ist aber schwächer
+ * aufgestellt: so viele Karten wie sie, Sterne, Dreisterne-Karten und Ausrüstung der Stufe darunter, und er hat nicht alles studiert.
+ * Sonst war er kaum zu schlagen. `stufe`: nach welcher Stufe sein Deck gebaut wird.
+ */
+export function hueterMass(rang: number, meineStufe?: number): { darueber: boolean; stufe: number } {
+  const darueber = meineStufe !== undefined && stufeNr(rang).nr > stufeNr(meineStufe).nr;
+  return { darueber, stufe: stufeNr(rang).nr - (darueber ? 1 : 0) };
+}
 /** Die Hauptstadt hat keine eigenen Wesen: Ihre Trainer spielen mit Karten aus dem Dorf und seinen Nachbarn */
 const KARTEN_REGION: Record<string, string> = { city: "village" };
 
@@ -222,7 +231,9 @@ const KARTEN_REGION: Record<string, string> = { city: "village" };
 export function gegnerDeck(regionRoh: string, kern: string | null, hueter = false, rang = 1, fokus?: Wert, eigeneKarten?: number, maxKarten?: number, meineStufe?: number, zuschlag = 0, schwere = 1): string[] {
   const region = KARTEN_REGION[regionRoh] ?? regionRoh;
   // schwache Wesen am Anfang haben weniger als zwölf Karten (maxKarten, höchstens MIN_GEGNER_KARTEN abwärts)
-  const karten = Math.max(MIN_GEGNER_KARTEN, Math.min(gegnerKarten(rang, eigeneKarten, meineStufe), maxKarten ?? Infinity));
+  const mass = hueterMass(rang, meineStufe);
+  const groesse = hueter && mass.darueber && eigeneKarten !== undefined ? eigeneKarten : gegnerKarten(rang, eigeneKarten, meineStufe);
+  const karten = Math.max(MIN_GEGNER_KARTEN, Math.min(groesse, maxKarten ?? Infinity));
   // Trainer (kein Wesen als Kern, kein Hüter): Ihre Karten werden mit der Stufe stärker
   // Sterne je Karte: Trainer nach ihrer Stufe, Hüter etwas darüber, wilde Wesen zwei; dazu der Zuschlag (Siegesserie, schwerer Modus), höchstens drei
   // (wilde Wesen wie ein Trainer ihrer Stufe, aber ohne studierte Karten: Das Studieren und die Ausrüstung bleiben Trainern, Hütern und dir)
@@ -230,11 +241,11 @@ export function gegnerDeck(regionRoh: string, kern: string | null, hueter = fals
   // Wilde Wesen (mit Kern) bauen ihr Deck wie ein Trainer ihrer Stufe (Sterne und Dreisterne nach trainerSterne, trainerDrei), nur ohne
   // studierte Karten und Ausrüstung; der Zuschlag aus Siegesserie und schwerem Modus geht bei ihnen in die Sterne.
   const wild = !!kern && !hueter;
-  const basis = hueter ? TRAINER_STERNE[stufeNr(rang).nr - 1] + HUETER_PLUS : trainer || wild ? trainerSterne(rang, schwere) : TRAINER_STERNE[stufeNr(rang).nr - 1];
+  const basis = hueter ? TRAINER_STERNE[mass.stufe - 1] + HUETER_PLUS : trainer || wild ? trainerSterne(rang, schwere) : TRAINER_STERNE[stufeNr(rang).nr - 1];
   // Dreisterne-Plätze wie bei der Spielerin nach der Stufe (Hüter zwei mehr, Trainer je nach `schwere` bis zur Grenze der Stufe)
   // (der Zuschlag aus Siegesserie und schwerem Modus öffnet je 0,25 Sterne einen weiteren Dreisterne-Platz; Trainern gibt er Ausrüstung)
   const extraDrei = trainer ? 0 : Math.round(zuschlag * 4);
-  const dreiLimit = trainer ? trainerDrei(rang, schwere, karten) : wild ? trainerDrei(rang, schwere, karten) + extraDrei : (hueter ? stufeNr(rang).dreiMax + 2 : stufeNr(rang).dreiMax) + extraDrei;
+  const dreiLimit = trainer ? trainerDrei(rang, schwere, karten) : wild ? trainerDrei(rang, schwere, karten) + extraDrei : (hueter ? stufeNr(mass.stufe).dreiMax + 2 : stufeNr(rang).dreiMax) + extraDrei;
   const drei = Math.min(dreiLimit, karten);
   // mehr als die erlaubten Dreisterne und lauter Zweisterne sind nicht möglich: Das Budget kann nie darüber liegen
   const budget = Math.min(Math.round(karten * Math.min(3, basis + (trainer ? 0 : zuschlag))), 3 * drei + 2 * (karten - drei));
@@ -365,15 +376,20 @@ export function referenzKraft(rang: number): number {
   }
   return k;
 }
-/** Ausrüstung eines Hüters (Prozent): so viel, dass sein Deck HUETER_VORSPRUNG über der Spielerin seiner Stufe liegt; mindestens die des stärksten Trainers */
+/**
+ * Ausrüstung eines Hüters (Prozent): so viel, dass sein Deck HUETER_VORSPRUNG über der Spielerin seiner Stufe liegt; mindestens die des stärksten Trainers.
+ * Nach Stufe 1 gebaut wird nur ein Hüter über einem Lehrling (hueterMass). Er trägt keine eigene Ausrüstung, nur den Zuschlag: Die Prozente
+ * verschieben allein die Ortswahl, und mit ihnen durfte die Spielerin ohne Ausrüstung keinen einzigen Ort wählen.
+ */
 export function hueterAusruestung(deck: string[], rang: number, zuschlag = 0): number {
+  if (stufeNr(rang).nr === 1) return Math.round(zuschlag * STERN_PROZENT);
   const ziel = HUETER_VORSPRUNG * referenzKraft(rang) * deck.length * (1 + zuschlag * STERN_PROZENT / 100);
   const eigen = deckKraft(deck, undefined, [...new Set(deck)]);
   return Math.max(trainerAusruestung(rang, 1, zuschlag), Math.round((ziel / Math.max(1, eigen) - 1) * 100));
 }
 
 /**
- * Welche Karten eines Gegnerdecks der Gegner studiert hat. Hüter kennen alle ihre Karten; Trainer und Arena-Meister einen Teil, der
+ * Welche Karten eines Gegnerdecks der Gegner studiert hat. Hüter kennen alle ihre Karten (außer über der Spielerin, hueterMass); Trainer und Arena-Meister einen Teil, der
  * mit ihrer Stufe wächst (1: etwa jede zehnte, 5: etwa sieben von zehn). Wilde Wesen studieren nichts. Fest je Gegner und Karte.
  */
 export const STUDIERT_ANTEIL: Record<number, number> = { 1: 0.1, 2: 0.25, 3: 0.4, 4: 0.55, 5: 0.7 };

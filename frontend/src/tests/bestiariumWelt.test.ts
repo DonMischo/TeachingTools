@@ -447,8 +447,8 @@ describe("Faires Duell: Aufstellung wählen, dann Stärke vergleichen", () => {
     const deck = aktuellesDeck(s)!;
     expect(deck.length).toBe(18);
     const hueter = gegnerDeck("forest", null, true, 2, undefined, deck.length, undefined, 1);
-    expect(hueter.length).toBe(20);              // Geselle gegen Lehrling: zwei Karten mehr
-    const klein = gegnerDeck("forest", null, true, 2, undefined, 12, 14, 1);   // Hüter mit nur 14 Karten (maxKarten)
+    expect(hueter.length).toBe(18);              // Geselle gegen Lehrling: so viele wie du (hueterMass)
+    const klein = gegnerDeck("forest", null, true, 2, undefined, deck.length, 14, 1);   // Hüter mit nur 14 Karten (maxKarten)
     const n = duellGroesse(deck.length, klein.length);
     const meine = aufstellung(s, n)!;
     expect(meine.length).toBe(n);

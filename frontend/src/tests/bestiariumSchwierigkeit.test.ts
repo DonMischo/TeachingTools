@@ -79,6 +79,9 @@ describe("Siegesserie, Belohnung und Ortswahl", () => {
     expect(lohnFaktor(0.9, false)).toBe(0.75);
     expect(lohnFaktor(1.1, false)).toBe(1);
     expect(lohnFaktor(1.1, true)).toBe(1.5);
+    // die ersten Hüter: auch gut ausgerüstet die vollen Taler
+    expect(lohnFaktor(0.8, false, true)).toBe(1);
+    expect(lohnFaktor(0.8, true, true)).toBe(1.5);
     expect(zaehltFuersLimit(0.8)).toBe(false);
     expect(zaehltFuersLimit(0.85)).toBe(true);
   });

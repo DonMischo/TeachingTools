@@ -40,6 +40,8 @@ export type WeltObjekt = {
   schiebbar?: boolean;
   /** In der 3D-Ansicht steht hier eine Figur in der Szene statt eines Bildes darüber */
   figur3d?: "lexi" | Versteck3D | Avatar;
+  /** In der 3D-Ansicht steht hier ein Modell der Szene (Höhleneingang, Wirbel): Die Marke ist nur die Klickfläche */
+  modell?: boolean;
   render(nah: boolean): ReactNode;
 };
 

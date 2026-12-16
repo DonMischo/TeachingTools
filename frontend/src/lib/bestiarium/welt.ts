@@ -621,6 +621,13 @@ for (const d of KULTURDOERFER) {
   for (const n of d.nachbarn) NACHBARN[n] = [...new Set([...(NACHBARN[n] ?? []), d.region])];
 }
 
+/**
+ * Wege gelten in beide Richtungen, auch wenn NACHBARN nur eine nennt (die neuen Gebiete wie Wüste oder Eis). NACHBARN selbst bleibt
+ * so: Daraus ziehen auch die Gegnerdecks und die Angreifer der Verliese ihre Wesen.
+ */
+const WEGE: Record<string, string[]> = Object.fromEntries(Object.keys(NACHBARN).map(r =>
+  [r, [...new Set([...NACHBARN[r], ...Object.keys(NACHBARN).filter(o => NACHBARN[o].includes(r))])]]));
+
 /** Darf man den Weg am Kartenrand von `hier` nach `ziel` schon gehen? Hauptstadt und Dorf sind immer verbunden. */
 export function wegOffen(s: Stand, hier: string, ziel: string): boolean {
   if (hier === STADT || ziel === STADT) return true;
@@ -639,10 +646,10 @@ export function steinZiele(s: Stand, hier: string): { ort: string; aktiv: boolea
 /** Ein Reiseziel: offen (Hüter einer Nachbarregion besiegt), schon gebaut (Seiten geprüft) und von hier aus erreichbar. */
 export function reiseZiele(s: Stand, hier: string): { region: string; offen: boolean; gebaut: boolean; ueber?: string }[] {
   const besiegt = s.hueter ?? [];
-  const ziele = new Set([...(NACHBARN[hier] ?? []), ...besiegt.flatMap(r => NACHBARN[r] ?? []), ...besiegt, "village"]);
+  const ziele = new Set([...(WEGE[hier] ?? []), ...besiegt.flatMap(r => WEGE[r] ?? []), ...besiegt, "village"]);
   ziele.delete(hier);
   return [...ziele].map(region => {
-    const ueber = besiegt.find(r => r === region || NACHBARN[r]?.includes(region));
+    const ueber = besiegt.find(r => r === region || WEGE[r]?.includes(region));
     return { region, offen: region === "village" || !!ueber, gebaut: (SPIELBARE_REGIONEN as readonly string[]).includes(region), ueber: ueber ?? hier };
   }).sort((a, b) => Number(b.offen && b.gebaut) - Number(a.offen && a.gebaut));
 }

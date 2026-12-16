@@ -168,6 +168,7 @@ export const trainerBesiegt = (liste: string[] | undefined, key: string): boolea
 /**
  * Stufe der Hüter je Region: immer eine Stufe über dem Gebiet (gebietStufe), höchstens die fünfte. Burgherrin Mechthild steht in einem
  * Gebiet der Stufe 2, also spielt sie als Stufe 3. Die Stufe des Gebiets selbst steht in stufen.ts (GEBIET_STUFE).
+ * Der Rang bestimmt, wer sie fordern darf und nach welchen Regeln; wie stark ihr Deck gegen eine Spielerin darunter ist, sagt hueterMass (deck.ts).
  */
 export const HUETER_RANG: Record<string, StufeNr> = Object.fromEntries(
   [...new Set([...Object.keys(GEBIET_STUFE), ...SPIELBARE_REGIONEN])].map(r => [r, Math.min(5, gebietStufe(r) + 1) as StufeNr]),   // Kulturdörfer: eine Stufe über dem Dorf (kulturStufe)

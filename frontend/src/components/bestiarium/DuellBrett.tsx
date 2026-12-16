@@ -293,13 +293,13 @@ export interface FernSpiel {
   onWeg?(): void;
 }
 
-export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlBonus }) {
+export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlBonus; /** dieses Duell spielt man selbst (die ersten Hüter) */ keinAuto?: boolean }) {
   // Gegen einen Menschen gibt es keine Ortswahl: Beide Browser haben die Orte aus derselben Saat
   if (p.fern) return <Brett {...p} />;
   return <DuellGegenComputer {...p} />;
 }
 
-function DuellGegenComputer(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlBonus }) {
+function DuellGegenComputer(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlBonus; keinAuto?: boolean }) {
   const hoeher = !!p.hoeher;
   // Der Münzwurf geschieht einmal, beim Öffnen: derselbe Anteil bleibt bei jedem neuen Zeichnen
   const [anteil] = useState(() => wahlAnteile(p.deck, p.gegnerDeck, { ...p.wahlBonus, gegnerMind: hoeher || p.menschen ? 1 : 0, studiert: p.studiert, studiertGegner: p.gegnerStudiert }, p.legende));
@@ -335,7 +335,7 @@ function DuellGegenComputer(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlB
   if (!orte) {
     return <OrtWahl anteil={anteil} deck={p.deck} gegnerDeck={p.gegnerDeck} gegnerName={p.gegnerName} gegnerKarte={p.gegnerKarte} legende={p.legende} stufe={p.stufe ?? "mittel"} sprache={p.sprache} rang={p.gegnerRang} fokus={p.fokus}
       proOrt={duellRegeln(p.deck, p.gegnerDeck, p.meineStufe, p.gegnerRang, hoeher).proOrt} studiert={p.studiert} studiertGegner={p.gegnerStudiert} prozent={p.wahlBonus?.prozent} prozentGegner={p.wahlBonus?.prozentGegner}
-      onAuto={anteil.stufe <= 1 ? autoStart : undefined}
+      onAuto={anteil.stufe <= 1 && !p.keinAuto ? autoStart : undefined}
       onFertig={w => {
         const cw = computerWahl(p.gegnerDeck, anteil.gegner, p.fokus);
         // Heimatort jeder Seite: der erste gewählte Ort (Wildnis +2); wer nichts gewählt hat, behält den gelosten

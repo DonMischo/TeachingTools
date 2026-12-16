@@ -16,6 +16,9 @@ import { istFinster, LEUCHTEND } from "@/lib/bestiarium/licht";
 import { regionVon } from "@/lib/bestiarium/welt";
 import type { Avatar } from "@/components/gebaeude/avatar";
 
+/** Gegenstände verblassen mit der Entfernung zur Spielfigur (in Feldern): bis DINGE_NAH voll zu sehen, ab DINGE_WEIT gar nicht */
+const DINGE_NAH = 9, DINGE_WEIT = 14;
+
 /** Wie viele Welt-Ansichten gerade eingehängt sind; ist keine mehr da, gibt die Bühne nach einer Weile ihren Speicher frei */
 let eingehaengt = 0;
 const FREIGABE_NACH_MS = 20000;
@@ -142,13 +145,19 @@ export default function Welt3D(props: WeltProps & {
           }
           gezeigt.current.set(o.id, z);
           const a = neu.aufSchirm(z[0] + 0.5, z[1] + 0.62);
-          el.style.display = a.sichtbar ? "" : "none";
+          // Fundsachen (d:), Holz (h:), Truhen (k:) und die Zeichen der Verstecke (v:) weit weg ausblenden; Wege, Türen, Leute und Wesen
+          // bleiben. Als CSS-Wert, damit die Dunkelheit weiter mitwirkt
+          const naehe = /^[dhkv]:/.test(o.id) ? Math.max(0, Math.min(1, (DINGE_WEIT - Math.hypot(z[0] + 0.5 - L.x, z[1] + 0.5 - L.y)) / (DINGE_WEIT - DINGE_NAH))) : 1;
+          // Steht dort ein Modell in der Szene (Truhe, Höhleneingang), bleibt die Marke als Klickfläche; weit weg fehlt nur ihr Anzeiger
+          const fern = o.figur3d || o.modell ? 1 : naehe;
+          el.style.setProperty("--fern", fern.toFixed(2));
+          el.style.display = a.sichtbar && fern > 0 ? "" : "none";
           el.style.transform = `translate(${a.x}px, ${a.y}px) translate(-50%, -100%) scale(${(a.feld / 32).toFixed(3)})`;
           el.style.zIndex = String(Math.round(a.y));
           // Verdeckung: reihum prüfen (jedes Objekt etwa viermal je Sekunde); nah an der Figur zeigt die Durchsicht alles
           if ((bildNr + i) % 14 === 0 && a.sichtbar) verdeckt.set(o.id, !o.durchgang && neu.verdeckt(o.p[0] + 0.5, o.p[1] + 0.5));
           const inSicht = Math.hypot(a.x - ich.x, a.y - 0.3 * a.feld - ich.y) < sicht * 1.05;
-          el.classList.toggle("be-verdeckt", !!verdeckt.get(o.id) && !inSicht);
+          el.classList.toggle("be-verdeckt", !!verdeckt.get(o.id) && !inSicht && naehe > 0);
         }
         const gefaehrte = marken.current.get("#begleiter");
         if (gefaehrte) {
@@ -208,7 +217,7 @@ export default function Welt3D(props: WeltProps & {
             <button key={o.id} ref={merke(o.id)} type="button" aria-label={o.label} title={o.label} data-nah={istNah || undefined}
               onClick={e => { e.stopPropagation(); zuObjekt(o); }}
               className={`absolute left-0 top-0 flex items-end justify-center focus-visible:outline-2 focus-visible:outline-accent ${o.figur3d ? "be-figur3d" : ""}`}
-              style={{ width: 64, height: o.figur3d ? Math.round(64 * FIGUR_MASS) : 64, transformOrigin: "50% 100%", ...(imDunkeln ? { filter: "brightness(0.06)", opacity: 0.35 } : {}) }}>
+              style={{ width: 64, height: o.figur3d ? Math.round(64 * FIGUR_MASS) : 64, transformOrigin: "50% 100%", opacity: imDunkeln ? "calc(var(--fern, 1) * 0.35)" : "var(--fern, 1)", ...(imDunkeln ? { filter: "brightness(0.06)" } : {}) }}>
               {!o.figur3d && <span className="be-inhalt flex items-end justify-center">{o.render(istNah)}</span>}
               <span className="be-anzeiger" aria-hidden />
               {istNah && <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-surface/90 px-1.5 text-[11px] font-semibold text-fg shadow whitespace-nowrap">{o.label} · E</span>}

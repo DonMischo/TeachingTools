@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { KARTEN, karteMit, SPIELBARE_REGIONEN } from "@/lib/bestiarium/daten";
 import { beuteKarte, gewinnKarte, leererStand, schenkKarte, tauschen, zuHaben } from "@/lib/bestiarium/stand";
 import { deckGueltig } from "@/lib/bestiarium/duell";
-import { besteDeck, gegnerDeck, HUETER_VORSPRUNG, hueterAusruestung, kraftVergleich, STERN_PROZENT, studiertVon, trainerAusruestung, trainerDrei, trainerGegnerAusruestung, trainerSchwere, trainerSterne, TRAINER_STERNE } from "@/lib/bestiarium/deck";
-import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, TRAINER, trainerBeute, trainerLohnSterne, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
+import { besteDeck, gegnerDeck, HUETER_VORSPRUNG, hueterAusruestung, hueterMass, duellGroesse, kraftVergleich, STERN_PROZENT, studiertVon, trainerAusruestung, trainerDrei, trainerGegnerAusruestung, trainerSchwere, trainerSterne, TRAINER_STERNE } from "@/lib/bestiarium/deck";
+import { HART_STERNE, hueterZuschlag, sterneZuschlag } from "@/lib/bestiarium/schwierigkeit";
+import { wahlAnteile } from "@/lib/bestiarium/ortwahl";
+import { fokusText, HUETER_FOKUS, HUETER_RANG, PRUEFUNG_FOKUS, PRUEFUNG_PLUS, kannDuell, kiFuerRang, TRAINER, trainerBeute, trainerLohnSterne, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { DORFLEUTE, KARTEN_DER_REGIONEN } from "@/lib/bestiarium/welt";
 import { GEBIET_STUFE, KARTEN_MAX, STUFEN } from "@/lib/bestiarium/stufen";
 
@@ -220,6 +222,50 @@ describe("Hüter sind stärker als eine Spielerin ihrer Stufe", () => {
       // Siegesserie und schwerer Modus legen noch etwas drauf
       expect(hueterAusruestung(gd, rang, 0.25), region).toBeGreaterThan(hueterAusruestung(gd, rang));
     }
+  });
+});
+
+describe("Hüter über der Spielerin", () => {
+  const drei = (ids: string[]) => ids.filter(id => karteMit(id)?.sterne === 3).length;
+  it("bringt so viele Karten wie sie, mit den Dreisterne-Karten der Stufe darunter", () => {
+    expect(hueterMass(2, 1)).toEqual({ darueber: true, stufe: 1 });
+    for (const rang of [2, 3, 4, 5]) {
+      const meine = rang - 1, n = STUFEN[meine - 1].karten;
+      const d = gegnerDeck("forest", null, true, rang, undefined, n, undefined, meine);
+      expect(d.length, `Rang ${rang}`).toBe(n);
+      expect(drei(d), `Rang ${rang}`).toBeLessThanOrEqual(STUFEN[meine - 1].dreiMax + 2);
+    }
+  });
+  it("auf ihrer Stufe und darunter bleibt er, wie er ist", () => {
+    for (const meine of [3, 4]) {
+      expect(hueterMass(3, meine)).toEqual({ darueber: false, stufe: 3 });
+      expect(gegnerDeck("forest", null, true, 3, undefined, 24, undefined, meine)).toHaveLength(24);
+    }
+  });
+});
+
+describe("Die ersten Hüter lassen dem Lehrling eine Wahl", () => {
+  const gebiete = new Set(["village", "forest", "waters"]);
+  const pool = KARTEN.filter(k => k.id !== "mimic" && gebiete.has(k.herkunft ?? k.region)).map(k => k.id);
+  it("auch ohne Ausrüstung darf er gegen jeden Hüter der Stufe 1 und die erste Prüfung mindestens einen Ort wählen", () => {
+    for (const [ort, fokus, plus] of [["village", HUETER_FOKUS.village, 0], ["forest", HUETER_FOKUS.forest, 0], ["waters", HUETER_FOKUS.waters, 0], ["city", PRUEFUNG_FOKUS[0], PRUEFUNG_PLUS]] as const) {
+      for (const n of [STUFEN[0].karten, STUFEN[0].kartenMax]) {
+        const mein = besteDeck(pool, undefined, n * STUFEN[0].sterneSchnitt, n, STUFEN[0].dreiMax);
+        const gd = gegnerDeck(ort, null, true, 2, fokus, mein.length, undefined, 1, plus);
+        const w = wahlAnteile(mein.slice(0, duellGroesse(mein.length, gd.length)), gd, {
+          gegnerMind: 1, studiert: mein.slice(0, n / 2), studiertGegner: studiertVon(gd, { rang: 2, schluessel: `hueter:${ort}` }),
+          prozentGegner: hueterAusruestung(gd, hueterMass(2, 1).stufe, plus),
+        }, undefined, () => 0.9);
+        expect(w.ich, `${ort} ${n}`).toBeGreaterThanOrEqual(1);
+      }
+    }
+  });
+  it("die Siegesserie zählt gegen Lehrlinge nicht, der schwere Modus schon", () => {
+    const serie = { lauf: [1, 1, 1, 1, 1] as (0 | 1)[] };
+    expect(sterneZuschlag(serie)).toBeGreaterThan(0);
+    expect(hueterZuschlag(serie, 1)).toBe(0);
+    expect(hueterZuschlag({ ...serie, schwer: true }, 1)).toBe(HART_STERNE);
+    expect(hueterZuschlag(serie, 2)).toBe(sterneZuschlag(serie));
   });
 });
 

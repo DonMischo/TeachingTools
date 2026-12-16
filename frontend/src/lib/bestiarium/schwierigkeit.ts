@@ -32,10 +32,13 @@ export function zuschlag(s: Pick<Stand, "lauf">): number {
 }
 /** Alles, was die Sterne der Gegner anhebt: die Serie und der schwere Modus */
 export const sterneZuschlag = (s: Pick<Stand, "lauf" | "schwer">): number => zuschlag(s) + (s.schwer ? HART_STERNE : 0);
+/** Zuschlag eines Hüters oder der Prüfung. `stufe` aus hueterMass (deck.ts): Gegen Lehrlinge (Stufe 1) zählt die Siegesserie nicht, nur der schwere Modus */
+export const hueterZuschlag = (s: Pick<Stand, "lauf" | "schwer">, stufe: number): number => stufe === 1 ? (s.schwer ? HART_STERNE : 0) : sterneZuschlag(s);
 
-/** Faktor auf die Taler eines Siegs: gegen deutlich schwächere Gegner weniger, im schweren Modus mehr */
-export function lohnFaktor(verhaeltnis: number | undefined, schwer: boolean | undefined): number {
-  const ratio = verhaeltnis ?? 1;
+/** Faktor auf die Taler eines Siegs: gegen deutlich schwächere Gegner weniger, im schweren Modus mehr.
+ *  `immerVoll` (die ersten Hüter, gegen Lehrlinge): Ausrüstung kostet keine Taler, sie tragen selbst keine */
+export function lohnFaktor(verhaeltnis: number | undefined, schwer: boolean | undefined, immerVoll?: boolean): number {
+  const ratio = immerVoll ? 1 : verhaeltnis ?? 1;
   const f = ratio < SCHWACH_UNTER ? 0.5 : ratio < 0.95 ? 0.75 : 1;
   return f * (schwer ? HART_LOHN : 1);
 }
