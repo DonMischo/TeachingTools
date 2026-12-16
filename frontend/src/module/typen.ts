@@ -30,6 +30,6 @@ export interface Modul {
   rechte: { use: Recht; host?: Recht; create?: Recht; upload?: Recht };
   station?: Station;
   standalone?: boolean;
-  speicher?: { maxKB: number };
+  speicher?: { maxKB: number; basis?: string };
   hilfe?: { title?: string; intro: string; sections: { label: string; text: string }[] };
 }

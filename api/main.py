@@ -151,6 +151,8 @@ from .routers import tickets as tickets_router
 app.include_router(tickets_router.router)
 from .routers import wiki as wiki_router
 app.include_router(wiki_router.router)
+from .routers import speicher as speicher_router
+app.include_router(speicher_router.router)
 
 HAUS_LOGO_DIR = Path(__file__).parent.parent / "data" / "haeuser"
 HAUS_LOGO_DIR.mkdir(parents=True, exist_ok=True)
@@ -733,13 +735,15 @@ def _purge_last_school_year():
     Jahre loeschen. Siehe api/retention.py — wiederholbar, findet beim
     zweiten Lauf nichts mehr."""
     from .database import SessionLocal
-    from .retention import purge_old_audit, purge_old_sessions, school_year_cutoff
+    from .retention import purge_old_audit, purge_old_modulstaende, purge_old_sessions, school_year_cutoff
 
     db = SessionLocal()
     try:
         geloescht = purge_old_sessions(db)
         if audit := purge_old_audit(db):
             geloescht["audit_log"] = audit
+        if staende := purge_old_modulstaende(db):
+            geloescht["modul_staende"] = staende
         if geloescht:
             db.commit()
             logging.getLogger(__name__).info(

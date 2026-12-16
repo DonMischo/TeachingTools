@@ -49,7 +49,10 @@
       "additionalProperties": false,
       "required": ["maxKB"],
       "description": "Spielstand je Konto auf dem Server (/api/speicher/<slug>). Ohne diesen Block wird nichts gespeichert.",
-      "properties": { "maxKB": { "type": "integer", "minimum": 1, "maximum": 1024 } }
+      "properties": {
+        "maxKB": { "type": "integer", "minimum": 1, "maximum": 1024 },
+        "basis": { "type": "string", "description": "localStorage-Schlüssel ohne Person, falls die Sim einen eigenen führt; sonst hp_modul_<slug>." }
+      }
     },
     "hilfe": {
       "type": "object",
