@@ -18,6 +18,8 @@ export type SlideshowPatch = Partial<{
   slot_from: string | null; slot_until: string | null;
 }>;
 
+export type WerkstattVerbindungOut = { url: string; key_set: boolean; ok: boolean | null; message: string | null };
+
 export type ClassOut = {
   id: number;
   code: string;
@@ -3429,6 +3431,10 @@ export const api = {
       apiFetch<SlideshowItem[]>("slideshow/items", { method: "PATCH", body: JSON.stringify({ ids, patch }) }),
     events: (id: number) => apiFetch<SlideshowEvent[]>(`slideshow/items/${id}/events`),
     calendarTags: () => apiFetch<{ name: string; color: string | null }[]>("slideshow/calendar-tags"),
+    // Verbindung zum Werkstatttool für die Mittagsband-Folie (nur Admins)
+    werkstatt: () => apiFetch<WerkstattVerbindungOut>("slideshow/mittagsband/connection"),
+    saveWerkstatt: (body: { url: string; api_key?: string }) =>
+      apiFetch<WerkstattVerbindungOut>("slideshow/mittagsband/connection", { method: "PUT", body: JSON.stringify(body) }),
     order: (ids: number[]) => apiFetch<void>("slideshow/order", { method: "PUT", body: JSON.stringify({ ids }) }),
     remove: (ids: number[]) => apiFetch<{ deleted: number }>("slideshow/items/delete", { method: "POST", body: JSON.stringify({ ids }) }),
   },

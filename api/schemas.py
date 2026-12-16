@@ -1,5 +1,5 @@
 from datetime import datetime, date
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class TeacherOut(BaseModel):
@@ -416,6 +416,49 @@ class SlideshowWochenspruchOut(BaseModel):
     source_url: str | None
 
 
+class SlideshowAngebotOut(BaseModel):
+    subject: str
+    name: str
+    description: str | None = None
+    teacher: str | None = None
+    room: str | None = None
+    closed: bool = Field(False, exclude=True)  # filtered out server-side
+    cancelled: bool = False
+
+
+class SlideshowSlotOut(BaseModel):
+    slot: str
+    start: str
+    end: str
+    angebote: list[SlideshowAngebotOut]
+
+
+class SlideshowDayOut(BaseModel):
+    date: str  # "YYYY-MM-DD"
+    school_free: bool = False
+    slots: list[SlideshowSlotOut]
+
+
+class SlideshowMittagsbandOut(BaseModel):
+    """The Werkstatttool's Mittagsband plan of one week (api/mittagsband.py)."""
+    iso_year: int
+    iso_week: int
+    days: list[SlideshowDayOut]
+
+
+class WerkstattConnectionIn(BaseModel):
+    url: str
+    api_key: str | None = None  # empty keeps the stored one
+
+
+class WerkstattConnectionOut(BaseModel):
+    url: str
+    key_set: bool
+    # Result of the test fetch after saving; None when only reading
+    ok: bool | None = None
+    message: str | None = None
+
+
 class SlideshowItemOut(BaseModel):
     id: int
     position: int
@@ -439,6 +482,7 @@ class SlideshowItemOut(BaseModel):
     warnings: list[str] = []
     events: list[SlideshowEventOut] = []
     wochenspruch: SlideshowWochenspruchOut | None = None
+    mittagsband: SlideshowMittagsbandOut | None = None
 
 
 class SlideshowItemIn(BaseModel):

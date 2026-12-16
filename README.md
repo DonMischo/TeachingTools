@@ -170,7 +170,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **[Klassenverwaltung](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#klassenverwaltung)** — Häuser, Rollen, Dienste, Checklisten, Gruppen, Sitzplan
 - **[Kalender](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#kalender)** — Schuljahreskalender mit Zielgruppen, Ferien und ICS
 - **[Fragmente](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#fragmente)** — Pinnwände für Material und Recherche mit Zugriffsrechten
-- **[Startseiten-Slideshow](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#startseiten-slideshow)** — Kiosk-Ansicht für den Bildschirm im Schulflur
+- **[Startseiten-Slideshow](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#startseiten-slideshow)** — Kiosk-Ansicht für den Bildschirm im Schulflur, auf Wunsch mit dem Mittagsband der laufenden Woche aus dem Werkstatttool: früh und spät als eigene Folien mit eigenem Zeitfenster (Verbindung mit Adresse und API-Schlüssel unter Admin → Startseiten-Slideshow → Mittagsband früh → Anpassen)
 - **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Bereiche nach Themen in einer Seitenliste; Konten von Schüler:innen und Lehrkräften (Klassen mit Zugängen anlegen, Klassenleitung), Freigaben, Module schulweit ein- und ausschalten (aus gilt auch für Klassen mit eigener Regel; eine ausgeschaltete Simulation ist auch als Station, in den Erfolgen und für Gäste weg), Darstellung, Quellen
 
 ### 🔒 Rollen und Datenschutz

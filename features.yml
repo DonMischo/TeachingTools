@@ -1523,6 +1523,7 @@ verwaltung:
     name: Startseiten-Slideshow
     kann:
       - Bilder, PDFs, Videos, Links, Termine, Wochenspruch, Hauspunkte, Uhr
+      - Mittagsband der laufenden Woche live aus dem Werkstatttool, früh und spät als eigene Folien (Verbindung richtet ein Admin ein)
       - Zeitfenster zum Festheften, Inhalte je Zielgruppe
       - Dateien ersetzen, Einstellungen bleiben
       - Warnungen bei kaputten oder überlappenden Einträgen

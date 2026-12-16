@@ -1426,6 +1426,14 @@ class SchoolSettings(Base):
     tool_faecher: Mapped[dict] = mapped_column(
         JSON, nullable=False, default=dict, server_default="{}"
     )
+    # Werkstatttool für die Mittagsband-Folie (api/mittagsband.py): Basisadresse
+    # und API-Schlüssel, der Schlüssel verschlüsselt (pw_crypto).
+    werkstatt_url: Mapped[str] = mapped_column(
+        String(300), nullable=False, default="", server_default=""
+    )
+    werkstatt_api_key_enc: Mapped[str] = mapped_column(
+        Text, nullable=False, default="", server_default=""
+    )
 
 
 # ---------------------------------------------------------------------------

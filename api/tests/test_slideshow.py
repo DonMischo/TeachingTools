@@ -395,7 +395,7 @@ def test_create_link_item_invalid_url(client, admin_token):
     assert r.status_code == 400
 
 
-@pytest.mark.parametrize("kind", ["calendar", "wochenspruch", "clock"])
+@pytest.mark.parametrize("kind", ["calendar", "wochenspruch", "mittagsband_frueh", "mittagsband_spaet", "clock"])
 def test_create_builtin_kinds_rejected(client, admin_token, kind):
     r = client.post("/api/slideshow/items", headers=auth(admin_token), json={"kind": kind})
     assert r.status_code == 400
@@ -407,7 +407,8 @@ def test_builtin_rows_exist_once(client, admin_token):
     items = client.get("/api/slideshow/items", headers=auth(admin_token)).json()
     kinds = [i["kind"] for i in items]
     for kind, title in (("hauspunkte", "Hauspunkte"), ("calendar", "Termine"),
-                        ("wochenspruch", "Wochenspruch"), ("clock", "Uhr")):
+                        ("wochenspruch", "Wochenspruch"), ("mittagsband_frueh", "Mittagsband früh"), ("mittagsband_spaet", "Mittagsband spät"),
+                        ("clock", "Uhr")):
         assert kinds.count(kind) == 1, kind
         assert next(i for i in items if i["kind"] == kind)["title"] == title
 

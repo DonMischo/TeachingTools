@@ -1,6 +1,6 @@
 // Mirrors api/routers/slideshow.py's ItemOut. Dates are "YYYY-MM-DD" strings.
 
-export type SlideshowKind = "file" | "link" | "calendar" | "wochenspruch" | "hauspunkte" | "clock";
+export type SlideshowKind = "file" | "link" | "calendar" | "wochenspruch" | "mittagsband_frueh" | "mittagsband_spaet" | "hauspunkte" | "clock";
 export type SlideshowAudience = "guest" | "student" | "teacher";
 export type SlideshowMediaType = "image" | "pdf" | "video";
 
@@ -30,6 +30,26 @@ export type SlideshowWochenspruch = {
   source_url: string | null;
 };
 
+export type SlideshowAngebot = {
+  subject: string;
+  name: string;
+  description: string | null;
+  teacher: string | null;
+  room: string | null;
+  cancelled: boolean;
+};
+
+/** Wochenplan aus dem Werkstatttool (api/mittagsband.py); je Folie nur ein Durchgang in `slots`. */
+export type SlideshowMittagsband = {
+  iso_year: number;
+  iso_week: number;
+  days: {
+    date: string;
+    school_free: boolean;
+    slots: { slot: string; start: string; end: string; angebote: SlideshowAngebot[] }[];
+  }[];
+};
+
 export type SlideshowItem = {
   id: number;
   position: number;
@@ -53,6 +73,7 @@ export type SlideshowItem = {
   warnings: string[];
   events: SlideshowEvent[];
   wochenspruch: SlideshowWochenspruch | null;
+  mittagsband: SlideshowMittagsband | null;
 };
 
 function pad2(n: number): string {
@@ -72,6 +93,10 @@ function weekdayIndex(d: Date): number {
   return (d.getDay() + 6) % 7;
 }
 
+export function isMittagsband(item: Pick<SlideshowItem, "kind">): boolean {
+  return item.kind === "mittagsband_frueh" || item.kind === "mittagsband_spaet";
+}
+
 export function hasSlot(item: SlideshowItem): boolean {
   return item.slot_days.length > 0;
 }
@@ -89,10 +114,14 @@ export function isInSlot(item: SlideshowItem, now: Date): boolean {
   return true;
 }
 
-/** A Wochenspruch the server couldn't fetch, or Termine with nothing upcoming, has nothing to show. */
+/** A Wochenspruch the server couldn't fetch, Termine with nothing upcoming or a
+ *  Mittagsband week without a single Angebot has nothing to show. */
 function hasContent(item: SlideshowItem): boolean {
   if (item.kind === "wochenspruch") return item.wochenspruch !== null;
   if (item.kind === "calendar") return item.events.length > 0;
+  if (isMittagsband(item)) {
+    return !!item.mittagsband?.days.some((d) => d.slots.some((slot) => slot.angebote.length > 0));
+  }
   return true;
 }
 
