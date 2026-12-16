@@ -28,7 +28,8 @@ Danach: `npx vitest run src/tests/<slug> src/tests/module`, dann
 Start gelesen, das Frontend baut neu). Zum Schluss Texte und Inhalt ersetzen
 und die `README.md` ergänzen.
 
-Vorbild mit mehr Inhalt: `dla` (Fraktales Wachstum).
+Vorbilder: `nachbarzahlen` (die kleinste lauffähige Sim, so wie das Gerüst sie
+schreibt; bleibt als Beispiel) und `dla` (Fraktales Wachstum, mit mehr Inhalt).
 
 ## 2. Das Manifest
 
