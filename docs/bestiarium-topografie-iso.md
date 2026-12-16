@@ -75,9 +75,12 @@ zweite Grafik mit.
 
 ## Stand der Einführung (2026-12-16)
 
-Mit Stufen (Profile in `topografie.py`): forest, dark_forest, mythic_forest, rainforest, desert, ice, moor, graveyard. Gestein getönt je
-Gegend (2D und 3D). Eben bleiben bewusst: Dörfer und Stadt, Burg, Innenräume und Höhlen (eigene Wände), Gewässer (fast nur Wasser),
-Himmel und Unterwelt (eigene Bauweise), Gebirge (eigenes 3D-Relief, das die Stufen ersetzen würden; dort wäre ein eigener Weg nötig).
+Mit Stufen (Profile in `topografie.py`): forest, dark_forest, mythic_forest, rainforest, desert, ice, moor, graveyard, mountains. Gestein
+getönt je Gegend (2D und 3D). Das Gebirge ist schon ein Labyrinth aus Felswänden (`V`) mit schmalen Gängen, Rauschen zerfällt dort: Es hat
+statt dessen eine feste Kante (`kante`: Spalte 25,5), östlich davon liegen Felsterrassen eine Stufe höher, mit Treppen; das Tal in der Mitte
+bleibt unten (Leute und Ausgänge). Das alte Gebirgsrelief in `gelaendeFuer` braucht `kern`, den die Karte nicht hat; es lief nie.
+Eben bleiben bewusst: Dörfer und Stadt, Burg, Innenräume und Höhlen (eigene Wände), Gewässer (fast nur Wasser), Himmel und Unterwelt
+(eigene Bauweise).
 
 ## Reihenfolge
 

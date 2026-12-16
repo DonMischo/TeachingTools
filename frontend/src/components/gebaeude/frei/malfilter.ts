@@ -297,7 +297,10 @@ export function baueMaler(renderer: THREE.WebGLRenderer, start: Guete = 2, schar
   const passe = () => {
     // nie mehr Pixel als die Fläche hat; sonst die Höhe der Stufe
     let h = Math.max(1, Math.round(Math.min(scharf ? 1440 : STUFE[stufe].hoehe, hoehe * Math.min(2, window.devicePixelRatio || 1))));
-    if (pixelZeilen) h = Math.max(1, Math.round(hoehe / Math.max(2, Math.round(hoehe / pixelZeilen))));   // ganzzahlig vergrößert, mindestens doppelt
+    if (pixelZeilen) {   // ganzzahlig vergrößert (in echten Bildschirmpixeln), mindestens doppelt
+      const echt = hoehe * Math.min(3, window.devicePixelRatio || 1);
+      h = Math.max(1, Math.round(echt / Math.max(2, Math.round(echt / pixelZeilen))));
+    }
     const b = Math.max(1, Math.round((h * breite) / hoehe));
     renderer.domElement.style.imageRendering = pixelZeilen ? "pixelated" : "";
     renderer.setPixelRatio(1);

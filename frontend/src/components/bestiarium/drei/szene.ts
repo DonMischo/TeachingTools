@@ -754,7 +754,7 @@ export type KameraArt = "schraeg" | "hinter" | "iso";
  * klein gerechnet und mit scharfen Pixeln vergrößert, mit wenigen Farbstufen gestreut und dunkler getönt. Höhe des Ausschnitts in Feldern
  * (Mausrad zoomt), Kamera im Südosten: Pfeil hoch läuft auf dem Bildschirm nach oben, im Raster nach Nordwesten.
  */
-const ISO = { gier: Math.PI / 4, neigung: (38 * Math.PI) / 180, sicht: 5, ausschnitt: 17, zeilen: 240 };
+const ISO = { gier: Math.PI / 4, neigung: (38 * Math.PI) / 180, sicht: 5, ausschnitt: 17, zeilen: 420 };
 const isoAbstand = (ausschnitt: number) => ausschnitt / 2 / Math.tan((ISO.sicht * Math.PI) / 360);
 export interface Person3D { id: string; p: Punkt; figur: "lexi" | Versteck3D | Avatar }
 
@@ -1586,9 +1586,13 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     const modell = key.slice(0, key.indexOf("|"));
     for (const [teil, g] of teileVon.get(modell) ?? []) {
       {
-      const mesh = new THREE.InstancedMesh(g, teil === "licht" && (modell.startsWith("fachwerk") || EIGENBAU.test(modell)) ? fensterStoff : STOFF[teil] ?? STOFF.wand, liste.length);
+      // Palmwedel sind flach und einseitig, ihre Normalen zeigen nach unten: von oben sähe man sie schwarz. Beidseitig wie die Wedel.
+      const palmwedel = modell.startsWith("tcpalme") && teil === "krone";
+      const gw = palmwedel ? g.clone() : g;
+      if (palmwedel) { gw.computeVertexNormals(); entsorgen.push(gw); }   // Normalen aus der Drehrichtung, beidseitig zum Auge gedreht
+      const mesh = new THREE.InstancedMesh(gw, palmwedel ? STOFF.wedel : teil === "licht" && (modell.startsWith("fachwerk") || EIGENBAU.test(modell)) ? fensterStoff : STOFF[teil] ?? STOFF.wand, liste.length);
       const fassung = streifenFuer(ton, teil);   // Farbfassung der Region (fassung.ts)
-      const gefaerbt = teil === "dach" || teil === "krone" || teil === "tuch" || !!fassung || liste.some(p => p.farben?.[teil] !== undefined);
+      const gefaerbt = teil === "dach" || teil === "krone" || palmwedel || teil === "tuch" || !!fassung || liste.some(p => p.farben?.[teil] !== undefined);
       // Nachbarhäuser, deren Dächer und Wände sich überlappen (Traufe, Giebel), liegen sonst genau in einer Ebene und flackern (Z-Fighting):
       // Jedes Gebäude sitzt deshalb um einen winzigen, festen Betrag höher oder tiefer, je nach Platz
       const gebaeude = /^(df|fachwerk|kd|kb_|jp_minka|jp_schrein|jp_teehaus|jp_pagode|fw|steinhaus|gildenhaus|rathaus|kathedrale|bibliothek|scheune|muehle|burg|wehrturm|stadttor|turm|markise|wueste_turm|meer_|eis_|himmel_|regen_tempel)/.test(modell);

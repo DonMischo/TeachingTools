@@ -1235,7 +1235,7 @@ class Maler:
         rgb = lambda box: np.asarray(bogen.crop(box).convert("RGB")).astype("float32")
         fels = rgb((5 * 16, 13 * 16, 6 * 16, 14 * 16))
         # Gestein je Gegend: Eis blaugrau, Friedhof grau (aus der Helligkeit neu getönt), Wüste wärmerer Sandstein
-        grau = {"ice": (0.86, 0.96, 1.12), "graveyard": (0.9, 0.9, 0.95)}
+        grau = {"ice": (0.86, 0.96, 1.12), "graveyard": (0.9, 0.9, 0.95), "mountains": (0.95, 0.95, 1.0)}
         if self.region in grau:
             fels = fels.mean(axis=-1, keepdims=True) * np.array(grau[self.region], "float32") * (1.25 if self.region == "ice" else 1.0)
         elif self.region == "desert":
@@ -1767,7 +1767,7 @@ def male_boden(ort, karte=None):
         wasserfelder = ist("~l") | m.feldmaske(lambda x, y: R[y][x] == "b" and any(m.z(x + dx, y + dy, ".") in "~l" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
         hart = m.weich(wasserfelder, rund=12, wackel=0.30, verzug=4, erweitern=0.06) & ~(m.trocken() > 0.45)
         wasser = np.asarray(Image.fromarray((hart * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(2))).astype("float32") / 255
-        wegm = weich(ist(",b"), rund=6, wackel=0.10, verzug=5, erweitern=0.04) * (1 - wasser)
+        wegm = weich(ist(",b"), rund=7, wackel=0.10, verzug=5, erweitern=0.2)   # breiter als die Felder: Wege sind von schräg oben gut zu sehen * (1 - wasser)
         rand = np.asarray(Image.fromarray((wegm * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(5))).astype("float32") / 255
         bild = _mische(bild, bodenfarbe("weg_rand", "erdweg_rand"), np.clip(rand * 1.6, 0, 1) * 0.55)
         bild = _mische(bild, bodenfarbe("weg", "erdweg"), np.clip((wegm - 0.35) * 2.2, 0, 1))

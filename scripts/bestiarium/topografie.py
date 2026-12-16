@@ -49,6 +49,8 @@ PROFILE = {
     # nass oder still: nur eine Stufe, flache Hügel
     "moor": {"max": 1, "koernung": 12, "insel": 16, "rand": 4, "tal": 4, "saat": 3, "hub": 1.3, "breite": 5},
     # (Gewässer: fast nur Wasser und Ufer, dort bleibt alles eben)
+    # Gebirge: Wiese im Westen, eine Stufe höher der Fels im Osten (die Karte ist schon ein Labyrinth aus Felswänden)
+    "mountains": {"max": 1, "koernung": 12, "insel": 8, "rand": 1, "tal": 1, "saat": 31, "hub": 1.0, "breite": 3, "kante": 25.5},
     "graveyard": {"max": 1, "koernung": 12, "insel": 16, "rand": 4, "tal": 4, "saat": 17, "hub": 1.3, "breite": 5},
 }
 
@@ -167,6 +169,9 @@ def topografie(karte, region, profil):
     if wasser.any():
         tal = np.clip((abstand_zu(wasser) - 1 + w1) / max(1, profil["tal"]), 0, 1)
         h = h * (0.1 + 0.9 * tal * tal * (3 - 2 * tal))
+    if profil.get("kante") is not None:   # Gebirge: westlich der Spalte `kante` Tal, östlich ein Stockwerk höher (das Rauschen wackelt nur am Übergang)
+        ost = np.clip((np.arange(W)[None, :] - profil["kante"] + w1 * 0.4) / 3 + 0.5, 0, 1)
+        h = np.minimum(ost * ost * (3 - 2 * ost), 1.0) * 0.99
     r = np.clip((abstand_zu(rand) - profil["rand"] + w2) / 4, 0, 1)
     h = h * r * r * (3 - 2 * r)
     stufe = np.clip(np.floor(h * (profil["max"] + 1) * profil.get("hub", 1.15)), 0, profil["max"]).astype(int)
