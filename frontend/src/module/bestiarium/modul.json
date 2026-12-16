@@ -16,6 +16,10 @@
   ],
   "komponente": "@/components/bestiarium/Bestiarium",
   "ansicht": "@/lib/bestiarium/sitzung#bestiariumAnsicht",
+  "speicher": {
+    "maxKB": 512,
+    "basis": "hp_bestiarium"
+  },
   "rechte": {
     "use": {
       "teacher": true,

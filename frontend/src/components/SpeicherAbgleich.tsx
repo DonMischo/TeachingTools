@@ -25,13 +25,18 @@ export default function SpeicherAbgleich({ slug, basis, children }: {
   const schluessel = speicherSchluessel(basis ?? `hp_modul_${slug}`, person);
   const konto = kontoPerson(person);
   const abgleich = useRef<Abgleich | null>(null);
+  // Zählt hoch, wenn der Browser-Stand ersetzt wurde: Die Sim wird neu eingehängt und liest ihn,
+  // sonst schriebe sie beim nächsten Klick ihren alten darüber.
+  const [runde, setRunde] = useState(0);
   const [z, setZ] = useState<{ schluessel: string; bereit: boolean; frage: ServerStand | null }>(
     { schluessel: "", bereit: false, frage: null });
 
   useEffect(() => {
     if (!konto) return;
     let aus = false;
-    const a = new Abgleich(slug, schluessel, person, frage => { if (!aus) setZ(alt => ({ ...alt, frage })); });
+    const a = new Abgleich(slug, schluessel, person,
+      frage => { if (!aus) setZ(alt => ({ ...alt, frage })); },
+      () => { if (!aus) setRunde(n => n + 1); });
     abgleich.current = a;
     setZ({ schluessel, bereit: false, frage: null });
     void a.hole().finally(() => { if (!aus) setZ(alt => ({ ...alt, bereit: true })); });
@@ -68,5 +73,5 @@ export default function SpeicherAbgleich({ slug, basis, children }: {
       </div>
     );
   }
-  return <Fragment key={schluessel}>{children}</Fragment>;
+  return <Fragment key={`${schluessel}#${runde}`}>{children}</Fragment>;
 }

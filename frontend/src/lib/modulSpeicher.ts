@@ -18,6 +18,9 @@ export type Entscheidung = "nichts" | "senden" | "nehmen" | "frage";
 
 /** So lange werden Änderungen gesammelt, bevor sie zum Server gehen. */
 export const DROSSEL_MS = 5000;
+/** Große Stände (volles Bestiarium: einige hundert kB) seltener, sonst laden 30 Geräte ständig hoch. */
+export const DROSSEL_GROSS_MS = 20_000;
+const GROSS_ZEICHEN = 32_000;
 /** Antwortet der Server nicht, geht es mit dem Browser-Stand weiter. */
 export const HOLEN_MS = 4000;
 /** Browser lehnen größere `keepalive`-Anfragen (beim Verlassen der Seite) ab. */
@@ -69,11 +72,21 @@ export function entscheide(lokal: string | null, sync: SyncStand | null, server:
 }
 
 const aktive = new Map<string, Abgleich>();
+const pruefungen = new Map<string, (daten: unknown) => unknown>();
 
-/** Nach jedem Schreiben eines gespiegelten Schlüssels aufrufen. */
+/**
+ * Eine Sim prüft, was aus dem Konto kommt, bevor es in den Browser geschrieben wird;
+ * `null` heißt unbrauchbar (dann bleibt der Browser-Stand). Beim Laden des Moduls aufrufen.
+ */
+export function beimUebernehmen(slug: string, pruefe: (daten: unknown) => unknown) {
+  pruefungen.set(slug, pruefe);
+}
+
+/** Nach jedem Schreiben eines Schlüssels aufrufen; was nicht gespiegelt wird, geht hier leer aus. */
 export function speicherGeaendert(schluessel: string) {
   if (!/__[ls]\d+$/.test(schluessel)) return;
   const s = syncLesen(schluessel);
+  if (!s && !aktive.has(schluessel)) return;
   syncSchreiben(schluessel, { version: s?.version ?? 0, offen: true, geaendert: new Date().toISOString() });
   aktive.get(schluessel)?.plane();
 }
@@ -91,6 +104,8 @@ export class Abgleich {
     private schluessel: string,
     private person: string,
     private fragen: (server: ServerStand | null) => void,
+    /** Der Browser-Stand wurde ersetzt: Eine schon sichtbare Sim muss neu lesen. */
+    private ersetzt: () => void = () => {},
   ) {
     aktive.set(schluessel, this);
   }
@@ -126,7 +141,14 @@ export class Abgleich {
   }
 
   private uebernimm(server: ServerStand) {
-    schreib(this.schluessel, JSON.stringify(server.daten));
+    const lokal = gelesen(roh(this.schluessel));
+    if (lokal === null || stabil(lokal) !== stabil(server.daten)) {
+      const pruefe = pruefungen.get(this.slug);
+      const daten = pruefe ? pruefe(server.daten) : server.daten;
+      if (daten === null) return;
+      schreib(this.schluessel, JSON.stringify(daten));
+      this.ersetzt();
+    }
     syncSchreiben(this.schluessel, { version: server.version, offen: false });
   }
 
@@ -145,7 +167,8 @@ export class Abgleich {
 
   plane() {
     if (this.uhr || this.zu) return;
-    this.uhr = setTimeout(() => { this.uhr = null; void this.sende(); }, DROSSEL_MS);
+    const gross = (roh(this.schluessel)?.length ?? 0) > GROSS_ZEICHEN;
+    this.uhr = setTimeout(() => { this.uhr = null; void this.sende(); }, gross ? DROSSEL_GROSS_MS : DROSSEL_MS);
   }
 
   async sende(beimVerlassen = false): Promise<void> {

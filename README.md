@@ -64,7 +64,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 - **[Übung](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#übung)** — generierte Matheaufgaben Kl. 1–7 mit mitwachsender Schwierigkeit
 - **Minen-Quiz** — Minesweeper, bei dem jede Mine mit einer richtigen Antwort entschärft wird; Fragenwahl per Fuzzy-DDA, Feldgröße und Fragen je Sitzung (Formular, Text oder JSON), auch als schlichtes Textquiz
 - **[Elemon](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#elemon)** — Monster-Sammelspiel mit QR-Karten, Arenen und Duellen
-- **Das zerstreute Bestiarium** — Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Burgstadt Aldermark, neun Regionen mit prozeduralem Umland je Sitzung, Verstecke, Truhen, Teleportsteine, betretbare Gebäude), wahlweise als 3D-Bühne im Bilderbuch-Stil oder als ruhige Kachelkarte; animierte Karten sammeln, geprüfte Wiki-Seiten (DE/EN) studieren und vorlesen lassen, Kartenduell »Drei Orte« gegen den Computer mit Ortsregeln, Ausrüstung und Rätseln, die zum Wesen passen
+- **Das zerstreute Bestiarium** — Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Burgstadt Aldermark, neun Regionen mit prozeduralem Umland je Sitzung, Verstecke, Truhen, Teleportsteine, betretbare Gebäude), wahlweise als 3D-Bühne im Bilderbuch-Stil oder als ruhige Kachelkarte; animierte Karten sammeln, geprüfte Wiki-Seiten (DE/EN) studieren und vorlesen lassen, Kartenduell »Drei Orte« gegen den Computer mit Ortsregeln, Ausrüstung und Rätseln, die zum Wesen passen; mit Konto wandert der Spielstand auf andere Geräte
 
 ### 🔬 Simulationen
 

@@ -333,6 +333,7 @@ aktivitaeten:
     name: Das zerstreute Bestiarium
     faehigkeiten: {use: [true, true]}
     kann:
+      - "Spielstand je Konto auf dem Server: an jedem Gerät weiterspielen; bei zwei verschiedenen Ständen wird gefragt; Gäste behalten ihn im Browser"
       - Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Dorf und Hof mit 110 Wesen, Wald, Mythischer Wald, Finsterwald, Burg, Friedhof mit Unterwelt, Flüsse und Seen, Moor und Marsch, Höhlen und Minen); die Regionen sind über Wege am Kartenrand verbunden, die sich nach dem Hüter-Duell öffnen
       - Hauptstadt Aldermark als Knotenpunkt (Marktplatz, Kathedrale, Große Bibliothek mit Lexi, Rathaus, Gildenhaus, Fachwerkgassen, Kanal, Südtor zum Dorf); in jeder Region ein Teleportstein, der in die Stadt und zu allen berührten Steinen führt
       - Gebäude betreten — 37 Häuser mit 79 Räumen, hohe Häuser mit Treppen und Stockwerken passend zur Höhe (Wohnhäuser, Backstube, Schmiede, Wirtshaus, Bibliothek, Kathedrale, Rathaus, Scheune, Mühle, Turm, Rittersaal, Kapelle, Gruft); Hausgeister wohnen im Haus

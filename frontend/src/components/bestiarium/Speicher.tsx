@@ -1,12 +1,14 @@
 "use client";
 /** Spielstand sichern und laden: Export als JSON-Datei, Import mit Rückfrage, bevor der aktuelle Stand überschrieben wird. */
 import { useRef, useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 import type { Sprache } from "@/lib/bestiarium/daten";
 import { dateiName, exportiere, importiere, zusammenfassung } from "@/lib/bestiarium/speicher";
 import type { Stand } from "@/lib/bestiarium/stand";
 
 export function Speicher({ stand, sprache, setStand }: { stand: Stand; sprache: Sprache; setStand(s: Stand): void }) {
   const de = sprache === "de";
+  const konto = !!useAuth().auth; // mit Konto wandert der Stand mit (SpeicherAbgleich)
   const datei = useRef<HTMLInputElement>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   const [vorschau, setVorschau] = useState<{ stand: Stand; hinweise: string[]; name: string } | null>(null);
@@ -68,8 +70,11 @@ export function Speicher({ stand, sprache, setStand }: { stand: Stand; sprache: 
     <section className="card flex flex-col gap-2 p-3 text-sm">
       <h3 className="font-bold">💾 {de ? "Spielstand sichern und laden" : "Save and load your game"}</h3>
       <p className="text-muted">
-        {de ? "Der Spielstand liegt nur in diesem Browser. Sichere ihn als Datei, um ihn zu behalten oder auf ein anderes Gerät zu holen."
-          : "Your game is stored in this browser only. Save it as a file to keep it or to move it to another device."}
+        {konto
+          ? (de ? "Dein Spielstand gehört zu deinem Konto und ist auch auf anderen Geräten da. Eine Datei sichert ihn zusätzlich."
+            : "Your game belongs to your account and follows you to other devices. A file is an extra backup.")
+          : (de ? "Der Spielstand liegt nur in diesem Browser. Sichere ihn als Datei, um ihn zu behalten oder auf ein anderes Gerät zu holen."
+            : "Your game is stored in this browser only. Save it as a file to keep it or to move it to another device.")}
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="btn-primary" onClick={() => void sichern()}>⬇️ {de ? "Als JSON sichern" : "Save as JSON"}</button>

@@ -162,6 +162,24 @@ describe("zwei Kinder an einem Browser", () => {
     expect(server.puts).toBe(0);
   });
 
+  it("holt er den Stand erst nach, während die Sim schon läuft, liest sie ihn neu", async () => {
+    server.staende.set("s1", { daten: 5, version: 4 });
+    localStorage.setItem("hp_modul_probe__s1", "2");
+    localStorage.setItem("hp_modul_probe__s1__sync", JSON.stringify({ version: 3, offen: false }));
+    server.offline = true;
+    render(<Sim />);
+    await ausser(10);
+    expect(screen.getByRole("button", { name: "Stand 2" })).toBeTruthy();
+
+    server.offline = false;
+    Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
+    await act(async () => { document.dispatchEvent(new Event("visibilitychange")); await vi.advanceTimersByTimeAsync(10); });
+    Object.defineProperty(document, "visibilityState", { value: "visible", configurable: true });
+    fireEvent.click(screen.getByRole("button", { name: "Stand 5" }));
+    await ausser();
+    expect(server.staende.get("s1")).toEqual({ daten: 6, version: 5 });
+  });
+
   it("unverändert zurückschreiben zählt nicht als Änderung", async () => {
     server.staende.set("s1", { daten: 5, version: 4 });
     function Ruecksetzer() {

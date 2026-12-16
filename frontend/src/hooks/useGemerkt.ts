@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useState, type SetStateAction } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { personSchluessel, personVon, setzePerson } from "@/lib/person";
+import { speicherGeaendert } from "@/lib/modulSpeicher";
 
 export function usePerson(gastToken?: string | null): string {
   const { auth } = useAuth();
@@ -35,7 +36,13 @@ export function useGemerkt<T>(name: string, start: T) {
   }, [schluessel]);
   const setzen = useCallback((x: SetStateAction<T>) => setWert(alt => {
     const neu = typeof x === "function" ? (x as (a: T) => T)(alt) : x;
-    try { localStorage.setItem(schluessel, JSON.stringify(neu)); } catch { /* nur Komfort */ }
+    try {
+      const text = JSON.stringify(neu);
+      if (text !== localStorage.getItem(schluessel)) {
+        localStorage.setItem(schluessel, text);
+        speicherGeaendert(schluessel); // wirkt nur bei Schlüsseln, die mit dem Konto wandern
+      }
+    } catch { /* nur Komfort */ }
     return neu;
   }), [schluessel]);
   return [wert, setzen] as const;
