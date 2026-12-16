@@ -1,8 +1,8 @@
 "use client";
 /**
  * Alle Module (src/module/<slug>/modul.json) mit einem Schalter für die ganze
- * Schule. »Aus« ist die globale Freigabe »Nutzen« für Lehrkräfte und Lernende;
- * feiner (Klasse, Gruppe, Hosten) geht es unter Verfügbarkeit.
+ * Schule. »Aus« steht über allen Regeln unter Verfügbarkeit; die bleiben
+ * liegen und gelten wieder, sobald das Modul an ist.
  */
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -19,7 +19,6 @@ const GRUPPEN: { bereich: Bereich; titel: string }[] = [
   { bereich: "aktivitaeten", titel: "Aktivitäten" },
   { bereich: "tools", titel: "Werkzeuge" },
 ];
-const ZIELGRUPPEN: AudienceKind[] = ["teacher", "student"];
 
 /** Was beim Ausschalten sonst noch betroffen ist. */
 function hinweise(m: Modul): string[] {
@@ -50,17 +49,17 @@ export default function ModulSeite() {
     enabled: admin,
   });
 
+  const { data: katalog } = useQuery({
+    queryKey: ["availability-catalog"],
+    queryFn: api.availability.catalog,
+    enabled: admin,
+  });
+
   const schalten = useMutation({
-    mutationFn: ({ slug, an }: { slug: string; an: boolean }) =>
-      Promise.all(ZIELGRUPPEN.map(audience => {
-        const was = { tool_slug: slug, capability: "use" as const, audience, class_id: null, group_id: null };
-        // Einschalten heißt zurück auf die Vorgabe des Moduls, nicht »für alle erlaubt«.
-        return an ? api.availability.clearOverride(was) : api.availability.setOverride({ ...was, allowed: false });
-      })),
-    onSettled: () => {
-      qc.invalidateQueries({ queryKey: ["availability-overrides"] });
-      qc.invalidateQueries({ queryKey: ["availability-me"] });
-    },
+    mutationFn: ({ slug, an }: { slug: string; an: boolean }) => api.availability.modul(slug, an),
+    // Warten, bis der neue Stand da ist: so springt der Schalter nicht zurück.
+    onSettled: () => Promise.all(["availability-catalog", "availability-me", "availability-gast"]
+      .map(k => qc.invalidateQueries({ queryKey: [k] }))),
     onError: (e: unknown) => toast(e instanceof Error ? e.message : "Fehler beim Speichern", "error"),
   });
 
@@ -80,9 +79,9 @@ export default function ModulSeite() {
         <h1 className="text-2xl font-black tracking-tight mt-1">🔌 Module</h1>
         <p className="text-muted text-sm mt-1 max-w-3xl">
           Schaltet ein Modul für die ganze Schule aus oder ein. Ausgeschaltet fehlt es in den Übersichten,
-          unter seiner Adresse, als Station, in den Erfolgen und für Gäste; gespeicherte Stände bleiben.
-          Eine Klasse mit eigener Regel unter <Link href="/admin/availability" className="underline">Verfügbarkeit</Link> behält
-          diese Regel.
+          unter seiner Adresse, als Station, in den Erfolgen und für Gäste, auch dort, wo eine Klasse es
+          unter <Link href="/admin/availability" className="underline">Verfügbarkeit</Link> erlaubt hat.
+          Gespeicherte Stände und die Regeln dort bleiben erhalten.
         </p>
       </div>
 
@@ -98,8 +97,9 @@ export default function ModulSeite() {
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-2">
               {liste.map(m => {
                 const lehr = gesperrt(m.slug, "teacher"), lern = gesperrt(m.slug, "student");
-                const an = !lehr && !lern;
-                const zustand = lehr && lern ? "aus" : lern ? "nur für Lernende aus" : lehr ? "nur für Lehrkräfte aus" : "";
+                const an = !katalog?.find(t => t.slug === m.slug)?.abgeschaltet;
+                const gitter = lehr && lern ? "alle" : lern ? "Lernende" : lehr ? "Lehrkräfte" : "";
+                const zustand = !an ? "aus" : gitter ? `unter Verfügbarkeit für ${gitter} gesperrt` : "";
                 return (
                   <label key={m.slug} data-modul={m.slug} className="card p-3 flex items-start gap-3 cursor-pointer">
                     <span className={`text-2xl ${an ? "" : "grayscale opacity-50"}`}>{m.icon}</span>
@@ -109,7 +109,7 @@ export default function ModulSeite() {
                       <span className="block text-xs text-muted">{hinweise(m).join(" · ")}</span>
                     </span>
                     <input type="checkbox" role="switch" className="accent-accent w-5 h-5 mt-0.5" aria-label={`${m.titel} an`}
-                      checked={an} disabled={!regeln || schalten.isPending}
+                      checked={an} disabled={!katalog || schalten.isPending}
                       onChange={() => schalten.mutate({ slug: m.slug, an: !an })} />
                   </label>
                 );

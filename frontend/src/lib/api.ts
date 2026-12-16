@@ -1550,6 +1550,8 @@ export type CatalogToolOut = {
   icon: string;
   surface: "aktivitaeten" | "simulationen" | "tools";
   capabilities: CatalogCapability[];
+  /** Unter Admin → Module abgeschaltet: die Regeln im Gitter ruhen. */
+  abgeschaltet?: boolean;
 };
 
 export type AvailabilityOverride = {
@@ -2960,6 +2962,9 @@ export const api = {
     me: () => apiFetch<AvailabilityMap>("availability/me"),
     /** Ohne Konto: ausgeschaltete Werkzeuge, mit Code die der Sitzung. */
     gast: (code?: string) => apiFetch<string[]>(`availability/gast${code ? `?code=${encodeURIComponent(code)}` : ""}`),
+    /** Modul schulweit ab- oder anschalten (nur Admin); steht über allen Regeln. */
+    modul: (slug: string, an: boolean) =>
+      apiFetch<void>(`availability/module/${slug}`, { method: "PUT", body: JSON.stringify({ an }) }),
     catalog: () => apiFetch<CatalogToolOut[]>("availability/catalog"),
     overrides: (class_id?: number | null, group_id?: number | null) => {
       const q = new URLSearchParams();

@@ -26,6 +26,33 @@ from ..join_codes import find_sessions
 router = APIRouter(prefix="/api/availability", tags=["availability"])
 
 
+class ModulSchalter(BaseModel):
+    an: bool
+
+
+@router.put("/module/{slug}", status_code=204)
+def schalte_modul(
+    slug: str,
+    body: ModulSchalter,
+    user: Teacher = Depends(get_current_teacher),
+    db: Session = Depends(get_db),
+):
+    """Ein Werkzeug schulweit ab- oder wieder anschalten (nur Admin). Die Regeln
+    im Gitter bleiben liegen und gelten nach dem Einschalten wieder."""
+    if user.role != "admin":
+        raise HTTPException(403, "Nur Admins schalten Module.")
+    tool = tool_catalog.BY_SLUG.get(slug)
+    if not tool or "use" not in tool.capabilities:
+        raise HTTPException(404, f"Unbekanntes Werkzeug: {slug}")
+    zeilen = db.query(ToolAvailability).filter_by(tool_slug=slug, audience=availability.ALLE)
+    if body.an:
+        zeilen.delete()
+    elif zeilen.first() is None:
+        db.add(ToolAvailability(tool_slug=slug, capability="use", audience=availability.ALLE,
+                                class_id=None, group_id=None, allowed=False, updated_by=user.id))
+    db.commit()
+
+
 @router.get("/gast", response_model=list[str])
 def gast(code: str | None = None, db: Session = Depends(get_db)):
     """Oeffentlich: was ist fuer Gaeste ausgeschaltet? Mit ``code`` gelten die
@@ -52,6 +79,8 @@ class CatalogToolOut(BaseModel):
     icon: str
     surface: str
     capabilities: list[CapabilityDefault]
+    #: Unter Admin → Module abgeschaltet: die Regeln im Gitter ruhen.
+    abgeschaltet: bool = False
 
 
 class OverrideRow(BaseModel):
@@ -121,8 +150,9 @@ def get_my_availability(
 
 
 @router.get("/catalog", response_model=list[CatalogToolOut])
-def get_catalog(_: Teacher = Depends(get_current_teacher)):
+def get_catalog(_: Teacher = Depends(get_current_teacher), db: Session = Depends(get_db)):
     out: list[CatalogToolOut] = []
+    aus = availability.abgeschaltet(db)
     for tool in tool_catalog.CATALOG:
         caps = [
             CapabilityDefault(
@@ -135,7 +165,7 @@ def get_catalog(_: Teacher = Depends(get_current_teacher)):
         ]
         out.append(CatalogToolOut(
             slug=tool.slug, label=tool.label, icon=tool.icon,
-            surface=tool.surface, capabilities=caps,
+            surface=tool.surface, capabilities=caps, abgeschaltet=tool.slug in aus,
         ))
     return out
 
@@ -155,7 +185,7 @@ def list_overrides(
     scope_class = _scope_class_id(db, class_id, group_id)
     if scope_class is not None and user.role != "admin" and user.klasse_id != scope_class:
         raise HTTPException(403, "Du darfst nur die Einstellungen deiner eigenen Klasse sehen.")
-    q = db.query(ToolAvailability)
+    q = db.query(ToolAvailability).filter(ToolAvailability.audience != availability.ALLE)
     if group_id is not None:
         q = q.filter(ToolAvailability.group_id == group_id)
     elif class_id is not None:

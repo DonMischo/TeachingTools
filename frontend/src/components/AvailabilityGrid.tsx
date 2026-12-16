@@ -151,6 +151,11 @@ export function AvailabilityGrid(
   const renderTool = (t: CatalogToolOut) => (
     <div key={t.slug} className="rounded-xl border border-line bg-surface p-3">
       <div className="font-semibold text-sm mb-2">{t.label}</div>
+      {t.abgeschaltet && (
+        <p className="text-xs text-red-400 mb-2">
+          Schulweit abgeschaltet (Admin → Module). Die Regeln hier gelten erst wieder, wenn das Modul an ist.
+        </p>
+      )}
       <div className="flex flex-col gap-3">
         {t.capabilities.map(c => (
           <div key={c.capability} className="flex flex-col gap-1.5">

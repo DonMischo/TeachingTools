@@ -1527,7 +1527,7 @@ admin:
   - {id: schuelerdaten, name: Schülerdaten, kann: [CSV-Import mit Diff, Zugänge generieren, Export, "Klasse mit anonymen Zugängen anlegen (Kürzel + zwei Buchstaben, z. B. 5bgt), Liste als CSV oder Kärtchen", "Benutzerliste mit Suche, Filtern und Mehrfachauswahl", "Alle Schülerdaten löschen (nur Admin, mit Bestätigung)"]}
   - {id: lehrerdaten, name: Lehrerdaten, kann: [Konten und Lehrerrollen verwalten]}
   - {id: schuelerkarten, name: Schülerkarten, kann: [Felder und Klassen wählen, Drucklayout, PDF-Export, "Dieselben Karten als »Kärtchen drucken« für neue Zugänge in der Benutzerverwaltung (Felder wählbar, Anleitung zum Anmelden als Fußzeile)"]}
-  - {id: module, name: Module, kann: ["Jede Simulation, Aktivität und jedes Werkzeug schulweit mit einem Schalter aus- oder einschalten (nur Admin)", Sehen, welche Module voneinander abhängen]}
+  - {id: module, name: Module, kann: ["Jede Simulation, Aktivität und jedes Werkzeug schulweit mit einem Schalter aus- oder einschalten (nur Admin); Aus steht über allen Klassen- und Gruppenregeln", Sehen, welche Module voneinander abhängen]}
   - {id: freigaben, name: Werkzeug-Freigaben, kann: [Je Werkzeug, Fähigkeit und Zielgruppe erlauben oder sperren, "Ausgeschaltete Simulationen verschwinden auch aus TaskCrawler-Stationen, Erfolgen und für Gäste"]}
   - {id: admin_rechte, name: Admin-Rechte, kann: [Admin-Bereiche an Lehrerrollen oder einzelne Lehrkräfte vergeben]}
   - {id: generatoren, name: Aufgaben-Generatoren, kann: [Eigene Übungsthemen deklarativ anlegen]}

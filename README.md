@@ -171,7 +171,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **[Kalender](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#kalender)** — Schuljahreskalender mit Zielgruppen, Ferien und ICS
 - **[Fragmente](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#fragmente)** — Pinnwände für Material und Recherche mit Zugriffsrechten
 - **[Startseiten-Slideshow](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#startseiten-slideshow)** — Kiosk-Ansicht für den Bildschirm im Schulflur
-- **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Schüler- und Lehrerdaten (Klassen mit Zugängen anlegen), Freigaben, Module schulweit ein- und ausschalten (eine ausgeschaltete Simulation ist auch als Station, in den Erfolgen und für Gäste weg), Darstellung, Quellen
+- **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Schüler- und Lehrerdaten (Klassen mit Zugängen anlegen), Freigaben, Module schulweit ein- und ausschalten (aus gilt auch für Klassen mit eigener Regel; eine ausgeschaltete Simulation ist auch als Station, in den Erfolgen und für Gäste weg), Darstellung, Quellen
 
 ### 🔒 Rollen und Datenschutz
 

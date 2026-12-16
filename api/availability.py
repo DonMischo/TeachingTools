@@ -1,7 +1,11 @@
 """
 Resolution + enforcement for tool availability.
 
-Resolution order for one (user, tool, capability):
+Ueber allem steht die schulweite Abschaltung (Admin → Module, Zeile mit
+audience »alle«): ein abgeschaltetes Werkzeug holt keine Klasse, Gruppe oder
+Rolle zurueck.
+
+Sonst gilt fuer (user, tool, capability):
   1. per-group override for a group the user belongs to (A/B-Gruppe — students
      only; widersprechen sich mehrere Gruppen, gilt das Verbot),
   2. per-class override matching the user's class (if the user has a class),
@@ -20,6 +24,17 @@ from .database import get_db
 from .auth import get_current_user
 from .models import Teacher, Student, StudentGroup, ToolAvailability
 from . import tool_catalog
+
+
+#: audience der schulweiten Abschaltung — keine Zielgruppe, sondern »fuer alle«.
+ALLE = "alle"
+
+
+def abgeschaltet(db: Session) -> set[str]:
+    """Slugs, die unter Admin → Module abgeschaltet sind."""
+    zeilen = db.query(ToolAvailability.tool_slug).filter(
+        ToolAvailability.audience == ALLE, ToolAvailability.allowed.is_(False))
+    return {slug for (slug,) in zeilen}
 
 
 def audience_of(user: Union[Teacher, Student]) -> str:
@@ -92,16 +107,19 @@ def resolve_user(db: Session, user: Union[Teacher, Student]) -> dict[str, dict[s
     class_id = class_id_of(user)
     group_ids = group_ids_of(user)
     overrides = _load_overrides(db, audience, class_id, group_ids)
+    aus = abgeschaltet(db)
     result: dict[str, dict[str, bool]] = {}
     for tool in tool_catalog.CATALOG:
         result[tool.slug] = {
-            cap: _resolve(overrides, tool.slug, cap, audience, class_id, group_ids)
+            cap: tool.slug not in aus and _resolve(overrides, tool.slug, cap, audience, class_id, group_ids)
             for cap in tool.capabilities
         }
     return result
 
 
 def is_allowed(db: Session, user: Union[Teacher, Student], slug: str, capability: str) -> bool:
+    if slug in abgeschaltet(db):
+        return False
     audience = audience_of(user)
     class_id = class_id_of(user)
     group_ids = group_ids_of(user)
@@ -130,7 +148,7 @@ def require_capability(slug: str, capability: str):
 
 
 def gast_aus(db: Session, class_id: int | None = None, group_id: int | None = None) -> list[str]:
-    """Werkzeuge, die fuer Gaeste ausgeschaltet sind.
+    """Werkzeuge, die fuer Gaeste ausgeschaltet sind (schulweit abgeschaltete immer).
 
     Gaeste haben kein Konto, fuer sie gelten die Regeln der Lernenden im
     Geltungsbereich der Sitzung (ohne Sitzung die globalen). Anders als bei
@@ -143,5 +161,5 @@ def gast_aus(db: Session, class_id: int | None = None, group_id: int | None = No
         class_id, gruppen = gruppe.class_id if gruppe else None, [group_id]
     overrides = _load_overrides(db, "student", class_id, gruppen)
     betroffen = {slug for slug, capability, _, _ in overrides if capability == "use"}
-    return sorted(s for s in betroffen
-                  if not _resolve(overrides, s, "use", "student", class_id, gruppen))
+    return sorted(abgeschaltet(db) | {s for s in betroffen
+                                     if not _resolve(overrides, s, "use", "student", class_id, gruppen)})
