@@ -83,6 +83,10 @@ try {
   console.warn("Snap! konnte nicht geladen werden — /tools/snap bleibt leer. Nachholen: npm run fetch:snap");
 }
 
+// Modul-Index aus den Manifesten; schreibt nur, wenn sich etwas geändert hat.
+// Hier, weil unten `next build` direkt läuft und kein npm-»prebuild« greift.
+execSync("node scripts/module-index.mjs", { stdio: "inherit" });
+
 if (needsBuild()) {
   console.log("Source changed — building Next.js...");
   // Alte Typen eines früheren `next dev` (tsconfig bindet .next/dev/types ein) verweisen auf

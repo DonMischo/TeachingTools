@@ -5,6 +5,7 @@
  * letzten Tür kommt, ist das oberste Stockwerk mit dem Ausgang.
  */
 import type { ExitGameSlide } from "@/lib/api";
+import { MODULE } from "@/module/register";
 import { istObjekt, type Objekt } from "./objekte";
 
 export interface Abschnitt {
@@ -38,17 +39,10 @@ export function seedAus(text: string): number {
   return (h >>> 0) % 100000 + 1;
 }
 
-/** Welches Werkzeug zu welchem Objekt passt */
+/** Welches Werkzeug zu welchem Objekt passt (Module: station.objekt im Manifest) */
 const OBJEKT_FUER_SIM: Record<string, Objekt> = {
-  gleichungswaage: "waage", zeitstrahl: "kalender", funktionen: "tafel", vierecke: "tafel", geometrie: "tafel", dreiecke: "tafel", kreis: "tafel", koerper: "regal",
-  rechenregeln: "abakus", abacus: "abakus", binaerrechner: "grossrechner", bildformate: "grafiktablett",
-  ki: "kikern", regeln: "computer", maus: "computer", tippen: "computer", uebung: "pult",
-  sonnensystem: "teleskop", erdaufbau: "globus", wilson: "globus", kueste: "globus", wfc: "computer",
-  hacking: "computer", dla: "mikroskop", schichten: "computer", pse: "mikroskop", atommodelle: "mikroskop", strukturformeln: "tafel",
-  stadt: "globus", erosion: "globus", vulkan: "globus",
-  groessen: "waage", rechenzeichen: "tafel", prozent: "tresor", trigonometrie: "teleskop", stellenwert: "abakus",
-  farbmodelle: "grafiktablett", markieren: "computer", pcbau: "computer", algo: "computer", stromkreis: "laborbank",
-  diagramme: "tafel", baum: "mikroskop", klikk: "smartphone", medien: "druckerpresse", leviathan: "zeitung", kikompass: "laptop", playalong: "kopfhoerer",
+  binaerrechner: "grossrechner",
+  ...Object.fromEntries(MODULE.flatMap(m => (m.station?.objekt ? [[m.slug, m.station.objekt as Objekt]] : []))),
 };
 
 /** Reihum je Folienart — damit nicht jedes Zimmer Tafel oder Schreibtisch ist */

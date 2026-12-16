@@ -3,11 +3,14 @@ import { useState } from "react";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAvailability } from "@/hooks/useAvailability";
-import { KartenRaster, WerkzeugKarte, type Werkzeug } from "@/components/WerkzeugKarte";
+import { KartenRaster, WerkzeugKarte } from "@/components/WerkzeugKarte";
+import { kartenFuer, nachPlatz, type Karte, karteVon } from "@/module/register";
 import { ToolSuche, passtZurSuche } from "@/components/ToolSuche";
 
-const ALL_CARDS: Werkzeug[] = [
+/** Karten ohne Modul (eigene Tabellen bzw. ohne Sitzung). */
+const EIGENE: Karte[] = [
   {
+    reihenfolge: 10,
     slug: "schreibraum",
     href: "/schreibraum",
     icon: "📝",
@@ -16,14 +19,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#a78bfa",
   },
   {
-    slug: "karten",
-    href: "/aktivitaeten/karten",
-    icon: "🗺️",
-    title: "Karten",
-    description: "Atlas für Deutschland, Europa und die Welt: politisch, topographisch, Wirtschaft — Objekte nummerieren, Arbeitsblätter exportieren, Kartenquiz per Code.",
-    color: "#0d9488",
-  },
-  {
+    reihenfolge: 30,
     slug: "barometer",
     href: "/tools/barometer",
     icon: "🧭",
@@ -32,6 +28,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#f59e0b",
   },
   {
+    reihenfolge: 40,
     slug: "exit-ticket",
     href: "/tools/exit-ticket",
     icon: "🎫",
@@ -40,6 +37,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#34d399",
   },
   {
+    reihenfolge: 50,
     slug: "auktion",
     href: "/tools/auction",
     icon: "🏷️",
@@ -48,6 +46,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#34d399",
   },
   {
+    reihenfolge: 60,
     slug: "classroom",
     href: "/classroom",
     icon: "🖥️",
@@ -56,14 +55,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#60a5fa",
   },
   {
-    slug: "ruhe-safari",
-    href: "/tools/ruhe-safari",
-    icon: "🦒",
-    title: "Ruhe-Safari",
-    description: "Lautstärke-Begleiter für den Beamer: Bleibt die Klasse leise, zeigen sich scheue Tiere. Misst nur im Browser.",
-    color: "#d9a43c",
-  },
-  {
+    reihenfolge: 80,
     slug: "kompendium",
     href: "/tools/kompendium",
     icon: "📚",
@@ -72,6 +64,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#2a9db0",
   },
   {
+    reihenfolge: 90,
     slug: "ueberblick",
     href: "/tools/ueberblick",
     icon: "🧾",
@@ -80,6 +73,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#e07820",
   },
   {
+    reihenfolge: 100,
     slug: "curriculum",
     href: "/tools/curriculum",
     icon: "🧭",
@@ -88,6 +82,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#7c6ee6",
   },
   {
+    reihenfolge: 110,
     slug: "stundenplaner",
     href: "/stundenplaner",
     icon: "📋",
@@ -96,6 +91,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#a3e635",
   },
   {
+    reihenfolge: 120,
     slug: "wettkampf",
     href: "/tools/wettkampf",
     icon: "🏆",
@@ -104,6 +100,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#e8821a",
   },
   {
+    reihenfolge: 130,
     slug: "sportfest",
     href: "/tools/sportfest",
     icon: "🏃",
@@ -112,6 +109,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#1878a8",
   },
   {
+    reihenfolge: 140,
     slug: "fragmente",
     href: "/fragmente",
     icon: "🗂️",
@@ -120,14 +118,7 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#8b5cf6",
   },
   {
-    slug: "main-character",
-    href: "/tools/main-character",
-    icon: "👑",
-    title: "Main Character",
-    description: "Lebenssimulation bis zum Abschluss: Fragebogen, Charakterbogen, Wochenplan, Zeugnis als PDF — per QR mit anonymer Klassenübersicht.",
-    color: "#a259ec",
-  },
-  {
+    reihenfolge: 160,
     slug: "snap",
     href: "/tools/snap",
     icon: "🧱",
@@ -135,7 +126,10 @@ const ALL_CARDS: Werkzeug[] = [
     description: "Blockbasiertes Programmieren — läuft lokal, Programme liegen in TT.",
     color: "#22d3ee",
   },
+  karteVon("karten", 20),
 ];
+
+const ALL_CARDS = nachPlatz([...EIGENE, ...kartenFuer("tools")]);
 
 export default function ToolsPage() {
   const router = useRouter();

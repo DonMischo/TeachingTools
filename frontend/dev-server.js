@@ -18,6 +18,7 @@ const API_HOST = process.env.API_HOST || "127.0.0.1";
 const API_PORT = parseInt(process.env.API_PORT || "8000");
 
 require("./sync-deps").syncDeps();
+require("child_process").execSync("node scripts/module-index.mjs", { stdio: "inherit" });
 
 const nextProc = spawn(
   "npx",

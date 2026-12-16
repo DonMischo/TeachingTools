@@ -64,6 +64,7 @@ import { benutzernameAus } from "@/lib/maus/dateisystem";
 import MausBestenliste from "./MausBestenliste";
 import MausUebersicht from "./MausUebersicht";
 import { useMeinStand } from "@/hooks/useMeinStand";
+export { schluesselFuerGast, schluesselFuerGastName } from "@/lib/maus/schluessel";
 
 type SpeicherReiter = "speichern1" | "speichern2" | "speichern3" | "speichern4";
 type ReiterId = StufeId | SpeicherReiter | "bestenliste" | "uebersicht";
@@ -122,33 +123,6 @@ type Pruefung = {
   antwort?: MausPruefungOut | null;
   fehler?: boolean;
 };
-
-/**
- * Speicherschlüssel für einen Gast: Code plus die Gast-Id aus dem Token. Am
- * Schulrechner sitzen nacheinander mehrere Kinder — ein Schlüssel nur je Code
- * gäbe dem zweiten Kind den Stand des ersten.
- */
-export function schluesselFuerGast(code: string, token: string): string {
-  try {
-    const teil = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    const sub = JSON.parse(atob(teil)).sub;
-    return `gast-${code}-${sub}`;
-  } catch {
-    return `gast-${code}`;
-  }
-}
-
-/**
- * Speicherschlüssel für einen Gast nach seinem Namen — so findet ein Kind
- * seinen Stand wieder, auch mit neuem Code oder nach Ablauf des Gast-Tokens.
- * Groß-/Kleinschreibung und Leerzeichen zählen nicht (»mia « = »Mia«). Gilt
- * nur in diesem Browser; zwei gleichnamige Kinder am selben Rechner teilen
- * sich den Stand (so gewollt, ohne Rückfrage).
- */
-export function schluesselFuerGastName(name: string): string | null {
-  const n = name.trim().toLowerCase().replace(/\s+/g, " ");
-  return n ? `gast-name-${n}` : null;
-}
 
 function stand(ergebnisse: Ergebnisse): MausStufenStand {
   const aus: MausStufenStand = {};
