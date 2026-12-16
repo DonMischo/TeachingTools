@@ -688,13 +688,14 @@ async function stadtplan(id, stadt) {
   schreibe(`${id}-gewaesser`, { name: `${stadt}: Flüsse und Kanäle`, gruppe: "stadt", bereich: "welt", geometrie: "linie", quiz: true, quelle: QUELLE_OSM,
     darstellung: { feld: "art", art: "kategorie", breite: 1.4, werte: GEWAESSER_LEGENDE } },
     gewaesser.filter((f) => f.properties.name).map((f) => feature(f.geometry, { id: `${id}-${slug(f.properties.name)}`, name: f.properties.name, art: f.properties.art })));
-  const strassen = await linien((t) => t.highway, (t) => STRASSEN_ART[t.highway]);
+  // Unbenannte Stücke kommen nicht mit: Jedes Objekt einer Quiz-Ebene braucht einen Namen.
+  const strassen = (await linien((t) => t.highway, (t) => STRASSEN_ART[t.highway])).filter((f) => f.properties.name);
   // Kleinere zuerst, Autobahnen zuletzt: sie liegen oben (Zeichenreihenfolge = Reihenfolge in der Datei)
   const rang = Object.fromEntries(STRASSEN_LEGENDE.map((w, i) => [w.wert, -i]));
   strassen.sort((a, b) => rang[a.properties.art] - rang[b.properties.art]);
   schreibe(`${id}-strassen`, { name: `${stadt}: Straßen`, gruppe: "stadt", bereich: "welt", geometrie: "linie", quiz: true, quelle: QUELLE_OSM,
     darstellung: { feld: "art", art: "kategorie", strassen: true, werte: STRASSEN_LEGENDE } },
-    strassen.map((f, i) => feature(f.geometry, { id: f.properties.name ? `${id}-${slug(f.properties.name)}` : `${id}-str-${i}`,
+    strassen.map((f) => feature(f.geometry, { id: `${id}-${slug(f.properties.name)}`,
       name: f.properties.name, art: f.properties.art })));
   schreibe(`${id}-sehenswuerdigkeiten`, { name: `${stadt}: Sehenswürdigkeiten`, gruppe: "stadt", bereich: "welt", geometrie: "punkt", quiz: true,
     quelle: { ...QUELLE_OSM, name: "TT, kuratiert; Lage © OpenStreetMap-Mitwirkende" },
