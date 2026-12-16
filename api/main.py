@@ -151,6 +151,8 @@ from .routers import tickets as tickets_router
 app.include_router(tickets_router.router)
 from .routers import wiki as wiki_router
 app.include_router(wiki_router.router)
+from .routers import unterricht as unterricht_router
+app.include_router(unterricht_router.router)
 
 HAUS_LOGO_DIR = Path(__file__).parent.parent / "data" / "haeuser"
 HAUS_LOGO_DIR.mkdir(parents=True, exist_ok=True)

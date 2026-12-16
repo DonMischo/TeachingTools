@@ -8,6 +8,9 @@ Resolution order for one (user, tool, capability):
   3. global override (class_id and group_id NULL),
   4. catalog default (api/tool_catalog.py).
 
+Davor steht die Unterrichtssperre (api/unterricht.py): wer gebunden ist, bekommt
+fuer alles ausserhalb der Stunde ein Nein.
+
 Use `resolve_user` for the whole map (drives the frontend gate) and
 `require_capability` as a route dependency for backend enforcement.
 """
@@ -18,8 +21,8 @@ from sqlalchemy.orm import Session
 
 from .database import get_db
 from .auth import get_current_user
-from .models import Teacher, Student, ToolAvailability
-from . import tool_catalog
+from .models import Teacher, Student, StudentGroup, ToolAvailability
+from . import tool_catalog, unterricht
 
 
 def audience_of(user: Union[Teacher, Student]) -> str:
@@ -92,21 +95,36 @@ def resolve_user(db: Session, user: Union[Teacher, Student]) -> dict[str, dict[s
     class_id = class_id_of(user)
     group_ids = group_ids_of(user)
     overrides = _load_overrides(db, audience, class_id, group_ids)
+    stunde = unterricht.erlaubte_werkzeuge(db, user)
     result: dict[str, dict[str, bool]] = {}
     for tool in tool_catalog.CATALOG:
+        gesperrt = stunde is not None and tool.slug not in stunde
         result[tool.slug] = {
-            cap: _resolve(overrides, tool.slug, cap, audience, class_id, group_ids)
+            cap: not gesperrt and _resolve(overrides, tool.slug, cap, audience, class_id, group_ids)
             for cap in tool.capabilities
         }
     return result
 
 
 def is_allowed(db: Session, user: Union[Teacher, Student], slug: str, capability: str) -> bool:
+    stunde = unterricht.erlaubte_werkzeuge(db, user)
+    if stunde is not None and slug not in stunde:
+        return False
     audience = audience_of(user)
     class_id = class_id_of(user)
     group_ids = group_ids_of(user)
     overrides = _load_overrides(db, audience, class_id, group_ids)
     return _resolve(overrides, slug, capability, audience, class_id, group_ids)
+
+
+def pool_darf(db: Session, slug: str, class_id: int | None, group_id: int | None) -> bool:
+    """Duerften Lernende dieser Klasse bzw. Gruppe das Werkzeug oeffnen?"""
+    gruppen: list[int] = []
+    if group_id is not None:
+        gruppe = db.get(StudentGroup, group_id)
+        class_id, gruppen = gruppe.class_id if gruppe else None, [group_id]
+    overrides = _load_overrides(db, "student", class_id, gruppen)
+    return _resolve(overrides, slug, "use", "student", class_id, gruppen)
 
 
 def require_capability(slug: str, capability: str):
