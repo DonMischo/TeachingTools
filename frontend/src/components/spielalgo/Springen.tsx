@@ -557,25 +557,34 @@ function SprungKurveBild({ r }: { r: SprungRegeln }) {
     return { alt, voll, kurz };
   }, [r]);
   const W = 360, H = 170, rand = 28;
-  const tMax = Math.max(flugZeit(kurven.alt), flugZeit(kurven.voll), 0.4) * 1.05;
-  const hMax = Math.max(scheitelHoehe(kurven.alt), scheitelHoehe(kurven.voll), 1) * 1.15;
-  const linie = (k: { t: number; h: number }[]) => k.map(p => `${rand + (p.t / tMax) * (W - rand - 8)},${H - 20 - (p.h / hMax) * (H - 34)}`).join(" ");
+  // Feste Achsen: Die Regler verformen die Kurve, nicht das Koordinatensystem.
+  // Reicht für jeden Regler einzeln; nur Extrem-Mischungen laufen rechts hinaus.
+  const tMax = 1.6, hMax = 6;
+  const px = (t: number) => rand + (t / tMax) * (W - rand - 14);
+  const py = (h: number) => H - 20 - (h / hMax) * (H - 34);
+  const linie = (k: { t: number; h: number }[]) => k.map(p => `${px(p.t)},${py(p.h)}`).join(" ");
   const fmt = (k: { t: number; h: number }[]) => `${komma(scheitelHoehe(k), 1)} hoch, ${komma(flugZeit(k))} s`;
   return (
     <figure className="rounded-xl border border-line bg-page p-3 flex flex-col gap-1" data-sprungkurve>
       <h4 className="font-black">📈 Sprungkurve</h4>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Höhe über der Zeit für drei Sprünge">
+        <clipPath id="spielalgo-kurve"><rect x={rand} y={0} width={W - rand - 6} height={H - 18} /></clipPath>
         <line x1={rand} y1={H - 20} x2={W - 6} y2={H - 20} style={{ stroke: "var(--color-line)" }} />
         <line x1={rand} y1={8} x2={rand} y2={H - 20} style={{ stroke: "var(--color-line)" }} />
-        {Array.from({ length: Math.floor(hMax) }, (_, i) => i + 1).map(h => (
-          <text key={h} x={rand - 6} y={H - 20 - (h / hMax) * (H - 34) + 3} fontSize="9" textAnchor="end" style={{ fill: "var(--color-muted)" }}>{h}</text>
+        {Array.from({ length: hMax }, (_, i) => i + 1).map(h => (
+          <g key={h}>
+            <line x1={rand} y1={py(h)} x2={W - 6} y2={py(h)} strokeOpacity={0.5} style={{ stroke: "var(--color-line)" }} />
+            <text x={rand - 6} y={py(h) + 3} fontSize="9" textAnchor="end" style={{ fill: "var(--color-muted)" }}>{h}</text>
+          </g>
         ))}
-        {Array.from({ length: Math.floor(tMax * 10) }, (_, i) => (i + 1) / 10).filter((_, i) => i % 2 === 1).map(t => (
-          <text key={t} x={rand + (t / tMax) * (W - rand - 8)} y={H - 6} fontSize="9" textAnchor="middle" style={{ fill: "var(--color-muted)" }}>{komma(t, 1)} s</text>
+        {Array.from({ length: 8 }, (_, i) => (i + 1) / 5).map(t => (
+          <text key={t} x={px(t)} y={H - 6} fontSize="9" textAnchor="middle" style={{ fill: "var(--color-muted)" }}>{komma(t, 1)} s</text>
         ))}
-        <polyline points={linie(kurven.alt)} fill="none" strokeWidth={2} strokeDasharray="5 4" style={{ stroke: "var(--color-muted)" }} />
-        <polyline points={linie(kurven.kurz)} fill="none" strokeWidth={2} strokeDasharray="2 3" style={{ stroke: "var(--color-accent)" }} />
-        <polyline points={linie(kurven.voll)} fill="none" strokeWidth={2.5} style={{ stroke: "var(--color-accent)" }} />
+        <g clipPath="url(#spielalgo-kurve)">
+          <polyline points={linie(kurven.alt)} fill="none" strokeWidth={2} strokeDasharray="5 4" style={{ stroke: "var(--color-muted)" }} />
+          <polyline points={linie(kurven.kurz)} fill="none" strokeWidth={2} strokeDasharray="2 3" style={{ stroke: "var(--color-accent)" }} />
+          <polyline points={linie(kurven.voll)} fill="none" strokeWidth={2.5} style={{ stroke: "var(--color-accent)" }} />
+        </g>
       </svg>
       <figcaption className="text-xs text-muted flex flex-col">
         <span>— Taste gehalten: {fmt(kurven.voll)}</span>
