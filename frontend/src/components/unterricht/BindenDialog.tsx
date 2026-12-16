@@ -5,7 +5,8 @@
  * laufende Stunde aufnehmen.
  */
 import { useState } from "react";
-import { ScopeSelect, scopeBody, type Scope } from "@/components/ScopeSelect";
+import { useAuth } from "@/contexts/AuthContext";
+import { ScopeSelect,scopeBody, type Scope } from "@/components/ScopeSelect";
 import { useStunden } from "@/components/unterricht/useStunden";
 import { stundeApi, StundeFehler, type Gruppe } from "@/lib/unterricht/api";
 
@@ -85,9 +86,10 @@ export function BindenDialog({ code, slug, vorwahl, onClose }: Props) {
 
 /** Der Knopf für Host-Köpfe. */
 export function KlasseBindenKnopf({ code, className }: { code: string; className: string }) {
-  const { lehrkraft } = useStunden();
+  // Bewusst ohne useStunden: der Knopf steht in Köpfen und fragt erst im Dialog nach Stunden.
+  const { auth } = useAuth();
   const [offen, setOffen] = useState(false);
-  if (!lehrkraft) return null;
+  if (auth?.user_type !== "teacher") return null;
   return (
     <>
       <button type="button" className={className} onClick={() => setOffen(true)}
