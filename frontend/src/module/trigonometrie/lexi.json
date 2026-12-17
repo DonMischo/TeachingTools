@@ -1,0 +1,306 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Trigonometrie",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier geht es um sin, cos und tan: Das sind Verhältnisse von Seiten im Dreieck und zugleich Funktionen mit schönen Wellen. Du siehst beides, vom Kreis über das Dreieck bis zum Pendel.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »Rechtwinklig« an, denn dort lernst du sin, cos und tan am Dreieck. Der »Einheitskreis« zeigt dir danach, was dahinter steckt. In »Funktionsgraphen« wird daraus eine Welle.",
+          "achte": "Für beliebige Dreiecke brauchst du dann den »Dreiecksrechner« und den Sinus- und Kosinussatz."
+        },
+        {
+          "id": "anwenden",
+          "titel": "Zum Schluss: anwenden",
+          "text": "Bei »Aufgaben« und »Anwendungen« rechnest du selbst, immer mit neuen Zahlen. Das Blatt »Ideales Pendel« zeigt eine Kosinuskurve in der Physik. In der »Küstenwache« rettest du Schiffe durch Rechnen.",
+          "achte": "Leg Papier, Taschenrechner und Geodreieck bereit. Skizzen helfen fast immer."
+        }
+      ]
+    },
+    {
+      "id": "kreis",
+      "titel": "Einheitskreis und Graph",
+      "ort": "kreis",
+      "schritte": [
+        {
+          "id": "punkt",
+          "titel": "Ein Punkt auf dem Kreis",
+          "text": "Der Kreis hat den Radius 1. Der Punkt P wandert um die Mitte. Seine Höhe ist der Sinus, sein Abstand nach rechts ist der Kosinus des Winkels φ.",
+          "achte": "Zieh P am Kreis herum. Bei welchen Winkeln ist sin φ am größten, und bei welchen ist cos φ gleich null?"
+        },
+        {
+          "id": "graph",
+          "titel": "Vom Kreis zur Kurve",
+          "text": "Rechts steht dieselbe Höhe als Kurve über dem Winkel. Die gestrichelte Linie führt von P waagerecht in den Graphen.",
+          "achte": "Schalte »Spur (Graph nur bis φ zeichnen)« ein und klick auf »▶ Einmal herum«. Wann ist die rote Sinuskurve negativ, und wo liegt P dann im Kreis?"
+        },
+        {
+          "id": "bogenmass",
+          "titel": "Grad und Bogenmaß",
+          "text": "Den Winkel kannst du in Grad angeben oder im Bogenmaß. Das Bogenmaß ist die Länge des Kreisbogens, den der Winkel auf dem Einheitskreis abschneidet.",
+          "achte": "Wechsle zwischen »Gradmaß« und »Bogenmaß« und klick die Winkelknöpfe darunter an. Welche Zahl gehört zum halben Kreis, welche zum ganzen?"
+        },
+        {
+          "id": "quadranten",
+          "titel": "Vorzeichen in den Quadranten",
+          "text": "Die vier Viertel des Kreises heißen Quadranten. Unter dem Bild steht, in welchem P liegt und welche Vorzeichen sin, cos und tan dort haben.",
+          "achte": "Zieh P in den dritten Quadranten. Welche Vorzeichen stehen dort, und warum ist tan trotzdem positiv?"
+        },
+        {
+          "id": "tangens",
+          "titel": "Der Tangens am Kreis",
+          "text": "Schaltest du tan ein, erscheint eine Tangente bei x = 1. Der grüne Abschnitt auf ihr ist der Tangens. Er ist gleich sin geteilt durch cos.",
+          "achte": "Schalte tan ein und zieh P in Richtung 90°. Was passiert mit dem grünen Abschnitt, und was steht in der Karte unter dem Bild, wenn du genau 90° erreichst?"
+        },
+        {
+          "id": "gleich",
+          "titel": "Zwei Winkel, ein Wert",
+          "text": "Zu fast jedem Sinuswert gibt es zwei Winkel. Das ist später wichtig, wenn du im Dreieck mit dem Sinussatz einen Winkel suchst.",
+          "achte": "Schalte »Winkel mit gleichem Wert zeigen« ein und stell φ auf 30°. Bei welchem zweiten Winkel hat der Sinus denselben Wert?"
+        }
+      ]
+    },
+    {
+      "id": "welle",
+      "titel": "Funktionsgraphen und Wellen",
+      "ort": "welle",
+      "schritte": [
+        {
+          "id": "a",
+          "titel": "Die Höhe: a",
+          "text": "Hier gilt f(x) = a · g(b · (x − c)) + d. Das g steht für sin, cos oder eine andere Funktion. Die Zahl a streckt den Graphen in y-Richtung.",
+          "achte": "Zieh a von 2 auf 1 und dann auf −1. Was passiert mit der Höhe der Welle, und was macht das Minus?"
+        },
+        {
+          "id": "b",
+          "titel": "Schneller schwingen: b",
+          "text": "Die Zahl b staucht den Graphen waagerecht. Bei sin und cos ist die Periode dann 360° geteilt durch b. Die Periode ist die Länge, nach der sich die Kurve wiederholt.",
+          "achte": "Stell b = 2. Wie lang ist eine Periode jetzt? Vergleiche mit der blauen Markierung unten im Graphen."
+        },
+        {
+          "id": "cd",
+          "titel": "Verschieben: c und d",
+          "text": "Die Zahl c schiebt die Kurve nach rechts, gemessen in Grad. Die Zahl d schiebt sie nach oben. Die lila Linie zeigt dann die neue Mitte.",
+          "achte": "Stell a und b zurück auf 1, wähle sin und stell c = 270°. Welche andere Funktion aus der Reihe hat jetzt dieselbe Kurve?"
+        },
+        {
+          "id": "pole",
+          "titel": "Wenn der Graph ins Unendliche läuft",
+          "text": "Bei tan, cot, sec und csc gibt es gestrichelte Linien. Dort läuft der Graph ins Unendliche, weil im Nenner null steht. Solche Stellen heißen Polstellen.",
+          "achte": "Wähle tan. Bei welchen Winkeln stehen die gestrichelten Linien? Rechne nach: tan = sin : cos, wo wird der Nenner null?"
+        },
+        {
+          "id": "treffen",
+          "titel": "Welle treffen",
+          "text": "Bei »Welle treffen« siehst du eine breite orange Kurve. Du wählst die passende Funktion und stellst die Regler so ein, dass du darauf liegst. Gewertet wird, wie weit die Kurven im Schnitt auseinanderliegen.",
+          "achte": "Lies zuerst ab: Wie hoch geht die Kurve, wo liegt ihre Mitte, wie lang ist eine Periode? Wähle dann zuerst die Funktion und stell danach die Regler ein."
+        }
+      ]
+    },
+    {
+      "id": "recht",
+      "titel": "sin, cos, tan im rechtwinkligen Dreieck",
+      "ort": "recht",
+      "schritte": [
+        {
+          "id": "seiten",
+          "titel": "Die Seiten benennen",
+          "text": "Der rechte Winkel liegt bei C. Die Hypotenuse liegt ihm gegenüber und ist die längste Seite. Gegenkathete und Ankathete hängen davon ab, von welchem Winkel du aus schaust.",
+          "achte": "Wechsle bei »Von welchem Winkel aus?« zwischen α und β. Welche Seiten tauschen ihre Rolle, welche bleibt gleich?"
+        },
+        {
+          "id": "verhaeltnisse",
+          "titel": "Verhältnisse von Seiten",
+          "text": "Rechts stehen drei Karten. sin ist Gegenkathete durch Hypotenuse, cos ist Ankathete durch Hypotenuse, tan ist Gegenkathete durch Ankathete.",
+          "achte": "Teile auf der Karte für sin die beiden Seitenlängen mit dem Taschenrechner. Kommt der Wert heraus, der auf der Karte steht?"
+        },
+        {
+          "id": "aehnlich",
+          "titel": "Die Größe ist egal",
+          "text": "Wenn du die Hypotenuse größer machst, wachsen alle Seiten. Die Verhältnisse hängen aber nur vom Winkel ab.",
+          "achte": "Verändere nur die Hypotenuse c. Welche Zahlen ändern sich, welche bleiben gleich?"
+        },
+        {
+          "id": "komplementaer",
+          "titel": "α und β",
+          "text": "Aus Sicht von β tauschen Gegenkathete und Ankathete die Rollen. Weil α und β zusammen 90° ergeben, hängen ihre Werte zusammen.",
+          "achte": "Vergleiche sin α mit cos β, indem du zwischen α und β wechselst. Was fällt dir auf, und warum ist das so?"
+        }
+      ]
+    },
+    {
+      "id": "dreieck",
+      "titel": "Der Dreiecksrechner",
+      "ort": "dreieck",
+      "schritte": [
+        {
+          "id": "eingabe",
+          "titel": "Angaben eintragen",
+          "text": "Du trägst drei Größen ein, mindestens eine davon eine Seite. Der Rechner erkennt den Fall, berechnet alle sechs Größen und zeigt jeden Schritt. Was du eingegeben hast, steht orange.",
+          "achte": "Klick auf »Alle leeren« und trag drei Seiten ein, zum Beispiel 5, 7 und 9. Welchen Fall nennt der Rechner, und welchen Satz benutzt er zuerst?"
+        },
+        {
+          "id": "rechenweg",
+          "titel": "Den Rechenweg lesen",
+          "text": "Unter dem Ergebnis stehen die Schritte mit Erklärung und Rechnung. So siehst du, wann Kosinussatz, Sinussatz oder die Winkelsumme drankommen.",
+          "achte": "Lies die Schritte und rechne einen davon mit dem Taschenrechner nach. Kommt dasselbe heraus?"
+        },
+        {
+          "id": "recht",
+          "titel": "Rechtwinklig: zwei Angaben genügen",
+          "text": "Mit dem Häkchen für rechtwinklig ist γ = 90° fest. Dann reichen zwei Angaben, weil der rechte Winkel schon bekannt ist.",
+          "achte": "Setze das Häkchen und trag a = 3 und b = 4 ein. Welche Werte kommen heraus, und was sagt Pythagoras dazu?"
+        },
+        {
+          "id": "zwei",
+          "titel": "Wenn zwei Dreiecke passen",
+          "text": "Bei zwei Seiten und einem Winkel, der nicht dazwischen liegt, passen manchmal zwei Dreiecke. Der Grund ist, dass sin x und sin(180° − x) gleich sind.",
+          "achte": "Schalte rechtwinklig aus, leere alles und trag a = 6, b = 8 und α = 35 ein. Wie viele Dreiecke zeigt der Rechner, und woran siehst du das im Bild?"
+        }
+      ]
+    },
+    {
+      "id": "aufgaben",
+      "titel": "Dreiecksaufgaben",
+      "ort": "aufgaben",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "So fängst du an",
+          "text": "Du bekommst ein Dreieck mit drei Angaben und sollst die gesuchten Größen ausrechnen. Seiten gibst du auf zwei, Winkel auf eine Nachkommastelle genau an.",
+          "achte": "Mach zuerst eine Skizze. Welche Größen sind gegeben: drei Seiten, zwei Seiten und ein Winkel, oder eine Seite und zwei Winkel?"
+        },
+        {
+          "id": "fall",
+          "titel": "Den passenden Satz wählen",
+          "text": "Der Fall bestimmt, welchen Satz du brauchst. Mit dem Tipp-Knopf nennt dir das Blatt zuerst den Fall und den Satz, danach kommen die Rechenschritte einzeln.",
+          "achte": "Entscheide erst allein: Kosinussatz, Sinussatz oder Winkelsumme? Hol dann den ersten Tipp und vergleiche."
+        },
+        {
+          "id": "ssw",
+          "titel": "Der Sonderfall SsW",
+          "text": "Bei SsW sollst du zuerst sagen, wie viele Dreiecke passen: 0, 1 oder 2. Erst dann trägst du für jedes die Werte ein. Ist die Seite gegenüber dem gegebenen Winkel länger als die andere, gibt es nur ein Dreieck.",
+          "achte": "Wähle die Aufgabenart »SsW (0, 1 oder 2 Lösungen)«. Vergleiche die beiden gegebenen Seiten: Welche liegt dem Winkel gegenüber, und was heißt das für die Anzahl?"
+        },
+        {
+          "id": "loesung",
+          "titel": "Lösung zum Vergleichen",
+          "text": "Mit »📖 Lösung« siehst du alle Schritte und das Bild mit allen Größen. Der Punktestand zählt aber nur den ersten Versuch ohne Tipp.",
+          "achte": "Rechne zuerst selbst. Vergleiche dann Zeile für Zeile. In welchem Schritt weicht deine Rechnung ab?"
+        }
+      ]
+    },
+    {
+      "id": "anwendung",
+      "titel": "Sachaufgaben mit Bild",
+      "ort": "anwendung",
+      "schritte": [
+        {
+          "id": "wahl",
+          "titel": "Eine Situation wählen",
+          "text": "Oben wählst du eine Situation, zum Beispiel »Turmhöhe« oder »Leiter«. Links steht der Text, rechts eine Skizze mit den Zahlen.",
+          "achte": "Vergleiche Text und Skizze. Welche Zahlen aus dem Text findest du im Bild wieder, und was ist mit dem Fragezeichen gemeint?"
+        },
+        {
+          "id": "ansatz",
+          "titel": "Das Dreieck finden",
+          "text": "Such im Bild ein Dreieck. Ist ein rechter Winkel dabei, hilft dir sin, cos oder tan. Sonst brauchst du den Sinus- oder den Kosinussatz.",
+          "achte": "Zeichne das Dreieck ab und schreib die bekannten Zahlen dazu. Welche Größe suchst du, und welche zwei Angaben passen dazu?"
+        },
+        {
+          "id": "tipps",
+          "titel": "Tipps und neue Zahlen",
+          "text": "Die Tipps kommen einzeln. Danach gibt es den Lösungsweg. Mit »Neue Zahlen« bekommst du dieselbe Situation mit anderen Werten.",
+          "achte": "Löse eine Aufgabe und klick dann auf »Neue Zahlen«. Fällt dir die zweite leichter, weil du den Weg schon kennst?"
+        },
+        {
+          "id": "blatt",
+          "titel": "Arbeitsblatt",
+          "text": "Mit »Arbeitsblatt (.docx)« baust du dir ein Blatt für Word mit Bildern und Aufgaben. Du kannst es gemischt oder nur für eine Situation erstellen.",
+          "achte": "Willst du dich selbst testen, lass das Häkchen bei »Lösungen anhängen« weg. Wie viele Aufgaben schaffst du in einer Schulstunde?"
+        }
+      ]
+    },
+    {
+      "id": "pendel",
+      "titel": "Das ideale Pendel",
+      "ort": "pendel",
+      "schritte": [
+        {
+          "id": "kurve",
+          "titel": "Eine Kosinuskurve",
+          "text": "Links schwingt das Pendel, rechts steht der Winkel φ über der Zeit t. Weil das Pendel ganz ausgelenkt startet, ist das eine Kosinuskurve.",
+          "achte": "Schau auf den orangen Punkt im Graphen und auf die Kugel. Wo ist die Kugel, wenn die Kurve durch null geht?"
+        },
+        {
+          "id": "periode",
+          "titel": "Die Periode T",
+          "text": "Die Periode T ist die Zeit für ein Hin und Her. Im Graphen ist sie grün markiert. Sie hängt von der Fadenlänge L und vom Ortsfaktor g ab.",
+          "achte": "Stell L auf 0,5 m und lies T ab. Mach den Faden dann vier Mal so lang (2 m). Wie ändert sich T?"
+        },
+        {
+          "id": "masse",
+          "titel": "Was ändert T nicht?",
+          "text": "Nicht alles, was du einstellen kannst, beeinflusst die Schwingung. Probier es aus und achte nur auf die Zahl für T.",
+          "achte": "Ändere nur die Masse m. Ändere danach die Amplitude φ₀ von 10° auf 20°. Was ändert sich an T, was nicht?"
+        },
+        {
+          "id": "festhalten",
+          "titel": "Vorher und nachher vergleichen",
+          "text": "Mit »📌 Kurve festhalten« bleibt die aktuelle Kurve grau gestrichelt im Graphen stehen. So kannst du sie mit einer neuen Kurve vergleichen.",
+          "achte": "Halte die Kurve fest und wähle dann bei Ort den Mond. Wird T länger oder kürzer, und warum?"
+        },
+        {
+          "id": "exakt",
+          "titel": "Große Winkel",
+          "text": "Die Formel für T gilt nur für kleine Winkel, weil sin φ dann fast gleich φ ist. Die rote Kurve zeigt die genaue Rechnung.",
+          "achte": "Stell φ₀ auf 80° und schalte »exakt gerechnet (große Winkel)« ein. Wie unterscheidet sich die rote von der blauen Kurve?"
+        },
+        {
+          "id": "daempfung",
+          "titel": "Mit Reibung",
+          "text": "Ein echtes Pendel verliert Energie. Die Dämpfung δ beschreibt das. Die Schwingung wird dann mit der Zeit kleiner, die gestrichelte Hüllkurve zeigt den größten Ausschlag.",
+          "achte": "Zieh δ auf etwa 0,5. Was passiert mit den Ausschlägen, und was zeigen die gestrichelten lila Linien?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Küstenwache",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "idee",
+          "titel": "Ein Schiff im Nebel",
+          "text": "Die Leuchttürme A und B peilen ein Schiff an und melden den Winkel zur Küste. Daraus rechnest du Kurs und Strecke für das Rettungsboot. Fang mit Stufe 1 an.",
+          "achte": "Skizziere die Lage auf Papier: Küste, A, B und die beiden Winkel. Welche Dreiecksgrößen kennst du schon?"
+        },
+        {
+          "id": "kurs",
+          "titel": "So wird der Kurs gemessen",
+          "text": "Der Kurs ist ein Winkel zur Küste: 0° heißt nach rechts, 90° gerade aufs Meer und 180° nach links. Ab Stufe 2 gibst du ihn selbst ein.",
+          "achte": "Tippe einen Kurs ein und schau auf die grüne gestrichelte Linie. Zeigt sie ungefähr zum Schiff? Wenn nicht, ändere den Kurs."
+        },
+        {
+          "id": "rechnen",
+          "titel": "Erst überlegen, dann rechnen",
+          "text": "Die Stufen steigen an. Du brauchst erst tan im rechtwinkligen Dreieck, dann den Sinussatz, danach auch den Kosinussatz. Wähle den Satz nach dem, was du kennst.",
+          "achte": "Schreib vor dem Rechnen auf: Welche Seite und welche Winkel sind bekannt, welche Strecke suchst du? Welcher Satz passt dazu?"
+        },
+        {
+          "id": "tipp",
+          "titel": "Tipp und Auswertung",
+          "text": "Ein Tipp kostet Punkte, zeigt dir aber den Ansatz. Probier erst allein. Nach jedem Einsatz steht darunter der Rechenweg, und du siehst, wie weit dein Boot daneben lag.",
+          "achte": "Vergleiche deine Rechnung mit dem Rechenweg unter dem Ergebnis. Wo liegt der erste Unterschied, und kommt er von einer falschen Zahl oder einem Rundungsfehler?"
+        }
+      ]
+    }
+  ]
+}

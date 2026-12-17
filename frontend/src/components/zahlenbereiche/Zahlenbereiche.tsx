@@ -6,7 +6,7 @@
  *   📋 Steckbriefe  Beschreibung, Eigenschaften, Beispiele, Abgeschlossenheit
  *   🎮 Spiele       Zahlen-Detektiv (alle Bereiche antippen), Zahlenregen
  */
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { Chips } from "@/components/bausteine/ui";
 import Mengenbild from "./Mengenbild";
@@ -15,9 +15,11 @@ import Steckbriefe from "./Steckbriefe";
 import Sortierer from "./Sortierer";
 import Zahlenregen from "./Zahlenregen";
 import { SimKopf } from "@/components/SimKopf";
-import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "menge", icon: "🪆", label: "Mengenbild" },
   { id: "strahl", icon: "📏", label: "Zahlenstrahl" },
   { id: "steckbriefe", icon: "📋", label: "Steckbriefe" },
@@ -51,7 +53,14 @@ export default function Zahlenbereiche({ action, vorgabe }: { action?: ReactNode
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "menge");
   const b = BLAETTER.find(x => x.id === blatt)!;
-  const { melden } = useStandMelden("zahlenbereiche", `${b.icon} ${b.label}`);
+  const { melden: fuerSitzung } = useStandMelden("zahlenbereiche", `${b.icon} ${b.label}`);
+  // Lexis Rundgänge (src/module/zahlenbereiche/lexi.json): welches Blatt, und was gelöst wurde
+  useLexiOrt(blatt);
+  const lexi = useLexiEreignis();
+  const melden = useMemo<Melden>(() => ({
+    ...fuerSitzung,
+    geloest: (id, ok, text) => { fuerSitzung.geloest(id, ok, text); if (ok) lexi(ereignisName("geloest", id)); },
+  }), [fuerSitzung, lexi]);
   return (
     <SimMelden.Provider value={melden}>
     <div className="page">

@@ -30,8 +30,9 @@ import Feuerwehr from "./Feuerwehr";
 import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "normal", icon: "🔵", label: "Normalparabel" },
   { id: "verschieben", icon: "↕️", label: "Verschieben" },
   { id: "strecken", icon: "🔀", label: "Faktor a" },
@@ -65,6 +66,7 @@ const INHALT: Record<Blatt, () => ReactNode> = {
 export default function Quadratisch({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "normal");
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/quadratisch/lexi.json)
   const i = BLAETTER.findIndex(b => b.id === blatt);
   const aktiv = BLAETTER.find(x => x.id === blatt);
   return (

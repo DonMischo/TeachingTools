@@ -22,8 +22,9 @@ import WinkelBillard from "./WinkelBillard";
 import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "winkel", icon: "📐", label: "Winkel" },
   { id: "lage", icon: "∥", label: "Lagebeziehungen" },
   { id: "saetze", icon: "🛤️", label: "Winkel an Geraden" },
@@ -50,6 +51,7 @@ const INHALT: Record<Blatt, () => ReactNode> = {
 export default function Geometrie({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   const fest = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(fest ?? "winkel");
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/geometrie/lexi.json)
   const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
     <MatheStandGeben slug="geometrie" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>

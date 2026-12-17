@@ -1,0 +1,382 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Quadratische Funktionen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du Parabeln kennen: von der einfachen Normalparabel bis zu Nullstellen und Schnittpunkten. Wir schreiben sie so wie im Tafelwerk: y = a(x + d)² + e, der Scheitelpunkt ist S(−d | e).",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Starte bei »Normalparabel«, dann kommen »Verschieben« und »Faktor a«. Danach setzt »Scheitelpunktform« alles zusammen. Für »Umformen«, »Nullstellen« und »Schnittpunkte« brauchst du das als Grundlage.",
+          "achte": "Die Blätter bis »Schnittpunkte« sind nummeriert. Unten führt dich der Weiter-Knopf zum nächsten."
+        },
+        {
+          "id": "anwenden",
+          "titel": "Zum Schluss: anwenden",
+          "text": "Bei »Üben« wählst du Themen und Stufe. »Prüfungsaufgaben« sind Sachaufgaben mit Teilaufgaben. »Korbwurf« und »Feuerwehr« sind Spiele, in denen du Parabeln einstellst.",
+          "achte": "Leg Papier und Taschenrechner bereit. Vorzeichen prüfst du am besten schriftlich."
+        }
+      ]
+    },
+    {
+      "id": "normal",
+      "titel": "Die Normalparabel y = x²",
+      "ort": "normal",
+      "schritte": [
+        {
+          "id": "tabelle",
+          "titel": "Wertetabelle und Graph",
+          "text": "Bei y = x² wird jede Zahl mit sich selbst malgenommen. Das Ergebnis ist der y-Wert. Tabelle und Graph gehören zusammen.",
+          "achte": "Fahr mit der Maus über verschiedene Spalten der Tabelle. Welche Spalten gehören zu Punkten, die im Graphen gleich hoch liegen?"
+        },
+        {
+          "id": "scheitel",
+          "titel": "Scheitelpunkt und Symmetrie",
+          "text": "Der tiefste Punkt heißt Scheitelpunkt. Bei der Normalparabel liegt er im Ursprung: S(0 | 0). Die y-Achse ist die Symmetrieachse.",
+          "achte": "Vergleiche den y-Wert bei x = 3 mit dem bei x = −3. Warum liegt kein Punkt der Parabel unter der x-Achse?"
+        },
+        {
+          "id": "treppe",
+          "titel": "Zeichnen ohne Tabelle",
+          "text": "Vom Scheitel gehst du immer 1 nach rechts. Dann geht es erst 1, dann 3, dann 5 hoch. Das sind die ungeraden Zahlen.",
+          "achte": "Schalte »Treppe im Graphen zeigen« an und aus. Schau dir in der Tabelle die Unterschiede zwischen den y-Werten rechts von 0 an. Wo findest du 1, 3 und 5 wieder?"
+        }
+      ]
+    },
+    {
+      "id": "verschieben",
+      "titel": "Parabeln verschieben",
+      "ort": "verschieben",
+      "schritte": [
+        {
+          "id": "oben-unten",
+          "titel": "Nach oben und unten: e",
+          "text": "In der ersten Stufe gilt y = x² + e. Die Zahl e wird zu jedem y-Wert addiert. Die ganze Parabel rutscht, ihre Form bleibt gleich.",
+          "achte": "Stell e auf 1 und danach auf −2. Wo liegt S jeweils? Die gestrichelte Linie ist die Normalparabel zum Vergleichen."
+        },
+        {
+          "id": "links-rechts",
+          "titel": "Nach links und rechts: d",
+          "text": "In der Klammer (x + d)² wirkt d andersherum: Ein positives d schiebt die Parabel nach links. Der Scheitel liegt dort, wo die Klammer null wird.",
+          "achte": "Wechsle zur zweiten Stufe. Stell d erst auf 0 und schieb es dann langsam auf 2. Wo liegt S? Welche Zahl für x macht die Klammer zu null?"
+        },
+        {
+          "id": "beides",
+          "titel": "Beides zusammen",
+          "text": "In der dritten Stufe hast du beide Regler. Es gilt y = (x + d)² + e mit S(−d | e). Erst gehst du nach links oder rechts (mit dem Gegenteil von d), dann nach oben oder unten (wie e).",
+          "achte": "Stell d = −3 und e = 1 ein. Welche Koordinaten erwartest du für S? Kontrolliere an den Pfeilen im Graphen."
+        }
+      ]
+    },
+    {
+      "id": "strecken",
+      "titel": "Der Faktor a",
+      "ort": "strecken",
+      "schritte": [
+        {
+          "id": "vorzeichen",
+          "titel": "Das Vorzeichen von a",
+          "text": "In y = a·x² entscheidet das Vorzeichen von a, wohin die Parabel offen ist. Mit a = 0 gäbe es keine Parabel mehr, deshalb springt der Regler darüber hinweg.",
+          "achte": "Klick auf den Knopf für a = 2 und stell dann mit dem Regler a auf −2. Was bleibt gleich, was ändert sich? Schau auch auf das Feld »Öffnung«."
+        },
+        {
+          "id": "betrag",
+          "titel": "Schmal oder breit",
+          "text": "Der Betrag von a ist die Zahl ohne Vorzeichen. Er bestimmt, ob die Parabel schlank oder breit ist. Die gestrichelte Normalparabel hat a = 1.",
+          "achte": "Vergleiche die Knöpfe für a = 2 und a = 0,5 mit der gestrichelten Linie. Bei welchem Wert wird die Parabel schmaler, bei welchem breiter?"
+        },
+        {
+          "id": "treppe-a",
+          "titel": "Die Treppe mit a",
+          "text": "Die Treppe der Normalparabel wird mit a malgenommen: Vom Scheitel geht es 1 nach rechts und dann a·1, a·3 und a·5 hoch.",
+          "achte": "Rechne im Kopf: Welche drei Zahlen erwartest du für a = 0,5? Stell es ein und vergleiche mit den Zahlen an den Pfeilen."
+        }
+      ]
+    },
+    {
+      "id": "scheitel",
+      "titel": "Die Scheitelpunktform",
+      "ort": "scheitel",
+      "schritte": [
+        {
+          "id": "alles",
+          "titel": "Drei Regler, ein Term",
+          "text": "Jetzt hast du alles zusammen: y = a(x + d)² + e. Der Scheitelpunkt ist S(−d | e). Im Steckbrief stehen die wichtigsten Angaben zur Parabel.",
+          "achte": "Stell d = 3 und e = 2 ein und lies S im Steckbrief ab. Welches Vorzeichen hat die x-Koordinate von S, und warum?"
+        },
+        {
+          "id": "steckbrief",
+          "titel": "Der Steckbrief",
+          "text": "Der Steckbrief nennt den tiefsten oder höchsten Punkt, die Öffnung, die Form und die Symmetrieachse. Die Symmetrieachse ist die senkrechte Gerade durch S.",
+          "achte": "Stell a auf −2. Was ändert sich im Steckbrief bei der ersten Angabe, und was bei der Öffnung?"
+        },
+        {
+          "id": "vorzeichen",
+          "titel": "Fehlerfalle Vorzeichen",
+          "text": "Das d in der Klammer und die x-Koordinate von S haben entgegengesetzte Vorzeichen. Das ist die häufigste Fehlerquelle.",
+          "achte": "Mit welchem d liegt S bei x = 4? Probiere es am Regler aus und lies das Ergebnis im Term ab."
+        },
+        {
+          "id": "treffen",
+          "titel": "Parabel treffen",
+          "text": "Bei »Parabel treffen« startest du mit »Starten« ein Spiel. Du musst die Regler so einstellen, dass deine Parabel genau auf der gestrichelten Zielparabel liegt.",
+          "achte": "Lies zuerst den Scheitelpunkt der Zielparabel ab und stell d und e ein. Wie weit steigt die Ziellinie, wenn du vom Scheitel 1 nach rechts gehst? Daran erkennst du a."
+        }
+      ]
+    },
+    {
+      "id": "binome",
+      "titel": "Klammern quadrieren",
+      "ort": "binome",
+      "schritte": [
+        {
+          "id": "vier-boegen",
+          "titel": "Jedes mal jedes",
+          "text": "Eine Klammer zu quadrieren heißt, sie mit sich selbst zu multiplizieren. Dabei wird jedes Glied der ersten Klammer mit jedem Glied der zweiten malgenommen. Das sind vier Bögen.",
+          "achte": "Drück den Knopf mit dem Pfeil unter dem Bild. Welche beiden Glieder verbindet der erste Bogen, und welches Produkt steht dran?"
+        },
+        {
+          "id": "mitte",
+          "titel": "Die beiden mittleren Bögen",
+          "text": "Die Bögen ② und ③ liefern die Glieder in der Mitte. Je nach Vorzeichen in den Klammern unterscheiden sie sich.",
+          "achte": "Geh alle vier Bögen durch und wechsle zwischen den drei Fällen oben. Wann sind ② und ③ gleich, wann heben sie sich auf?"
+        },
+        {
+          "id": "name",
+          "titel": "Die binomischen Formeln",
+          "text": "Erst am Ende bekommt der Fall seinen Namen: erste, zweite oder dritte binomische Formel. Rechts steht eine Tabelle mit allen dreien.",
+          "achte": "Klick auf »Alles zeigen«. Welche Zeile der Tabelle ist markiert, wenn du (x − d)² wählst?"
+        },
+        {
+          "id": "flaeche",
+          "titel": "Warum stimmt das? Das Flächenbild",
+          "text": "Ein Quadrat mit der Seite x + d zerfällt in vier Teilflächen: ein großes Quadrat, zwei Rechtecke und ein kleines Quadrat. Ihre Summe ist die Fläche des ganzen Quadrats.",
+          "achte": "Stell im ersten Fall d auf 5. Wie groß sind die beiden Rechtecke und das kleine Quadrat? Welches Glied der Formel gehört zu welcher Fläche?"
+        },
+        {
+          "id": "falle",
+          "titel": "Fehlerfalle",
+          "text": "Quadrieren heißt nicht, jedes Glied einzeln zu quadrieren. Dann fehlen genau die Bögen ② und ③.",
+          "achte": "Wähle d = 3 und den ersten Fall. Vergleiche das Ergebnis mit x² + 9. Was fehlt?"
+        }
+      ]
+    },
+    {
+      "id": "umformen",
+      "titel": "Umformen: zwei Schreibweisen",
+      "ort": "umformen",
+      "schritte": [
+        {
+          "id": "zwei-formen",
+          "titel": "Dieselbe Parabel, zwei Formen",
+          "text": "Die Scheitelpunktform y = a(x + d)² + e zeigt dir den Scheitelpunkt. Die Normalform y = ax² + bx + c zeigt dir, wo die Parabel die y-Achse trifft. Beide beschreiben dieselbe Kurve.",
+          "achte": "Schau unter dem Graphen auf beide Zeilen. Ändere in der ersten Richtung d um 1. Welche Zahlen der Normalform ändern sich?"
+        },
+        {
+          "id": "rechenweg",
+          "titel": "Der Rechenweg",
+          "text": "Der Rechenweg deckt sich Zeile für Zeile auf. Rechts neben jeder Zeile steht, was in diesem Schritt passiert.",
+          "achte": "Drück »▶ Nächster Schritt« und lies jedes Mal den Grund. Kannst du vorhersagen, was die nächste Zeile bringt?"
+        },
+        {
+          "id": "ergaenzung",
+          "titel": "Rückwärts: quadratische Ergänzung",
+          "text": "In der zweiten Richtung startest du mit der Normalform und suchst die Scheitelpunktform. Dazu ergänzt du ein Quadrat, so dass du eine binomische Formel rückwärts anwenden kannst.",
+          "achte": "Nimm a = 1, b = −6, c = 5. Welche Zahl steht im Ergebnis in der Klammer, und wie hängt sie mit b zusammen?"
+        },
+        {
+          "id": "kontrolle",
+          "titel": "Kontrolle am Graphen",
+          "text": "Für die x-Koordinate des Scheitels gibt es eine Probe: x = −b geteilt durch 2a. Sie muss zu S in der Scheitelpunktform passen.",
+          "achte": "Klick auf »🎲 Beispiel« und rechne die x-Koordinate von S mit der Probe nach. Stimmt sie mit dem Punkt im Graphen überein?"
+        }
+      ]
+    },
+    {
+      "id": "nullstellen",
+      "titel": "Nullstellen mit der p-q-Formel",
+      "ort": "nullstellen",
+      "schritte": [
+        {
+          "id": "was",
+          "titel": "Was ist eine Nullstelle?",
+          "text": "Eine Nullstelle ist ein x-Wert, bei dem y = 0 ist. Im Graphen ist das ein Schnittpunkt mit der x-Achse. Eine Parabel kann null, eine oder zwei Nullstellen haben.",
+          "achte": "Erhöhe c in kleinen Schritten. Was passiert mit den Punkten auf der x-Achse? Bei welchem c gibt es nur noch einen?"
+        },
+        {
+          "id": "normieren",
+          "titel": "Erst durch a teilen",
+          "text": "Die p-q-Formel braucht vor x² eine 1. Steht dort eine andere Zahl, teilst du die ganze Gleichung durch a. Dann ist p = b : a und q = c : a.",
+          "achte": "Schau in den ersten Zeilen des Rechenwegs. Wie lauten p und q bei den Zahlen, die du gerade eingestellt hast?"
+        },
+        {
+          "id": "diskriminante",
+          "titel": "Wie viele Lösungen?",
+          "text": "Unter der Wurzel steht D = (p/2)² − q. Sein Vorzeichen entscheidet, ob es zwei, eine oder keine Nullstelle gibt. Unten leuchtet das passende Feld.",
+          "achte": "Klick mehrmals auf »🎲 Beispiel«. Welches der drei Felder leuchtet jeweils, und wie sieht der Graph dazu aus?"
+        },
+        {
+          "id": "vorzeichen",
+          "titel": "Vorzeichen beachten",
+          "text": "p und q liest du mit ihrem Vorzeichen ab. Bei −4x ist p = −4, also ist −p/2 positiv.",
+          "achte": "Stell a = 1 und b = −4 ein. Welches Vorzeichen hat −p/2 im Rechenweg?"
+        }
+      ]
+    },
+    {
+      "id": "schnitt",
+      "titel": "Schnittpunkte von Graphen",
+      "ort": "schnitt",
+      "schritte": [
+        {
+          "id": "idee",
+          "titel": "Gleichsetzen",
+          "text": "Ein Schnittpunkt ist ein Punkt, an dem zwei Graphen denselben x- und y-Wert haben. Deshalb setzt du die Funktionen gleich: f(x) = g(x).",
+          "achte": "Wo schneiden sich Parabel und Gerade bei der Voreinstellung? Lies die Punkte aus dem Graphen ab und prüfe sie später im Rechenweg."
+        },
+        {
+          "id": "eingabe",
+          "titel": "Eigene Funktionen",
+          "text": "Für f und g gibst du a, b und c ein. Mit a = 0 wird aus der Funktion eine Gerade.",
+          "achte": "Verschiebe die Gerade g mit der Zahl c nach unten. Ab welchem Wert gibt es keinen Schnittpunkt mehr?"
+        },
+        {
+          "id": "rechenweg",
+          "titel": "Der Rechenweg",
+          "text": "Der Rechenweg folgt den Schritten: gleichsetzen, alles auf eine Seite bringen, mit der p-q-Formel lösen und danach das y ausrechnen.",
+          "achte": "Geh mit »▶ Nächster Schritt« durch. Warum reicht das x allein nicht für einen Schnittpunkt? Mit »🎲 Beispiel« bekommst du neue Funktionen."
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Üben nach Thema",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "themen",
+          "titel": "Themen wählen",
+          "text": "Unter »Verstehen« und »Rechnen« schaltest du die Themen an und aus. Es bleibt immer mindestens eins an. Aufgaben kommen nur aus den angeschalteten Themen.",
+          "achte": "Schalte alles aus außer »S ablesen«. Welche Art Aufgaben bekommst du jetzt, wenn du auf »Neue Aufgabe« klickst?"
+        },
+        {
+          "id": "stufe",
+          "titel": "Stufe und Prüfen",
+          "text": "Mit der Stufe stellst du die Schwierigkeit ein. Fang mit leicht an. Tippe dein Ergebnis in die Felder und drück »✔ Prüfen«.",
+          "achte": "Wenn ein Feld rot wird: Ist es ein Vorzeichen, ein Rechenfehler oder falsch abgelesen? Versuch es allein, bevor du Hilfe holst."
+        },
+        {
+          "id": "tipp",
+          "titel": "Tipp und Lösungsweg",
+          "text": "Der Tipp kommt in kleinen Stücken, der Lösungsweg zeigt alle Zeilen. Im Punktestand zählt nur der erste Versuch ohne Tipp und Lösungsweg.",
+          "achte": "Hol bei einer festgefahrenen Aufgabe genau einen Tipp und versuch es noch mal. Was hat dir der Tipp erklärt?"
+        },
+        {
+          "id": "weg",
+          "titel": "Rechnen und vergleichen",
+          "text": "Rechne zuerst auf Papier und gib dann das Ergebnis ein. Den Lösungsweg nutzt du zum Vergleichen, nachdem du es selbst versucht hast.",
+          "achte": "Vergleiche deine Rechnung Zeile für Zeile mit dem Lösungsweg. In welcher Zeile weicht sie ab?"
+        }
+      ]
+    },
+    {
+      "id": "pruefung",
+      "titel": "Prüfungsaufgaben",
+      "ort": "pruefung",
+      "schritte": [
+        {
+          "id": "aufbau",
+          "titel": "So ist eine Aufgabe aufgebaut",
+          "text": "Eine Prüfungsaufgabe beginnt mit einer Sachlage. Danach folgen die Teilaufgaben a), b) und so weiter. Neben jeder steht, wie viele Bewertungseinheiten (BE) sie wert ist.",
+          "achte": "Lies zuerst nur den Text. Was ist gegeben, was ist gesucht? Schreib es in Stichpunkten auf."
+        },
+        {
+          "id": "ansatz",
+          "titel": "Erst denken, dann eintippen",
+          "text": "Überlege auf Papier, welche Funktion zur Aufgabe passt und was der Scheitelpunkt in der Situation bedeutet. Erst dann rechnest du.",
+          "achte": "Wenn die Aufgabe einen Graphen hat, schalte ihn mit dem Häkchen bei »Graph anzeigen« aus und skizziere die Parabel selbst. Welche Punkte brauchst du dafür?"
+        },
+        {
+          "id": "pruefen",
+          "titel": "Teilaufgaben einzeln prüfen",
+          "text": "Jede Teilaufgabe hast du einzeln im Blick. Mit »✔ Prüfen« siehst du, welche Felder stimmen. Die Lösung hebst du dir bis nach deinem Versuch auf.",
+          "achte": "Wenn ein Feld rot ist: Prüfe zuerst die Vorzeichen und die Einheit. Was war bei dir die Ursache?"
+        },
+        {
+          "id": "blatt",
+          "titel": "Mehr Aufgaben und Arbeitsblatt",
+          "text": "Mit den Chips oben wählst du Aufgabenarten, mit »Neue Aufgabe« würfelst du eine neue. Mit »Arbeitsblatt (.docx)« baust du dir ein Blatt für Word.",
+          "achte": "Willst du dich selbst testen, lass das Häkchen bei »Lösungen anhängen« weg. Wie viele Aufgaben schaffst du in der Zeit, die deine Lehrkraft vorgibt?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Korbwurf",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "spielidee",
+          "titel": "Worum geht es?",
+          "text": "Der Ball fliegt auf einer Parabel. Er startet bei der Hand (0 | 2). Du legst den Scheitelpunkt S der Bahn fest, die Sim berechnet daraus den Term.",
+          "achte": "Klick an verschiedene Stellen im Feld. Wie ändern sich a und d im Term, wenn du S höher oder weiter nach rechts setzt?"
+        },
+        {
+          "id": "treffer",
+          "titel": "Wann ist es ein Treffer?",
+          "text": "Der Ball muss von oben durch den Ring fallen. Die Bahn muss also bei x = Korbposition ungefähr auf der Höhe 3,05 m ankommen, und der Ball muss dort schon fallen.",
+          "achte": "Setze S so, dass die gestrichelte Bahn über den Ring zielt. Wo liegt S ungefähr, wenn der Ball schon fällt?"
+        },
+        {
+          "id": "daneben",
+          "titel": "Aus einem Fehlwurf lernen",
+          "text": "Nach einem Fehlwurf nennt dir das Spiel, auf welcher Höhe deine Bahn beim Korb war. Das kannst du für den nächsten Versuch nutzen.",
+          "achte": "Wirf einmal daneben und lies den Hinweis unter dem Ergebnis. War die Bahn zu hoch oder zu tief? Verschiebe S entsprechend."
+        },
+        {
+          "id": "term",
+          "titel": "Term eintippen und Hindernisse",
+          "text": "In späteren Würfen stehen Verteidiger im Weg, manche springen, und manchmal hängt die Hallendecke tief. Im Modus »Term eintippen« gibst du d und e selbst ein.",
+          "achte": "Der Scheitel liegt bei x = −d. Welches Vorzeichen muss d haben, damit S rechts vom Werfer liegt? Prüfe es am Scheitelpunkt, den das Spiel unter dem Term anzeigt."
+        }
+      ]
+    },
+    {
+      "id": "feuerwehr",
+      "titel": "Feuerwehr",
+      "ort": "feuerwehr",
+      "schritte": [
+        {
+          "id": "ziel",
+          "titel": "Der Löschstrahl ist eine Parabel",
+          "text": "Das Wasser fliegt auf einer Wurfparabel. Du stellst Düsendruck, Winkel und Standort ein. Der Strahl muss durch ein brennendes Fenster fliegen, dann löscht er.",
+          "achte": "Lass »Vorschau« an und zieh am Regler für »Winkel α in °«. Wie verändert sich die gestrichelte Bahn?"
+        },
+        {
+          "id": "druck",
+          "titel": "Druck und Wasserverbrauch",
+          "text": "Mehr Druck heißt höhere Austrittsgeschwindigkeit v. Der Strahl wird weiter und flacher. Aber der Tank ist begrenzt, und mehr Druck verbraucht mehr Wasser pro Sekunde.",
+          "achte": "Lass den Winkel fest und ändere den Düsendruck. Wie ändern sich die Zahl vor der Klammer im Term und der Wasserstrom?"
+        },
+        {
+          "id": "hitze",
+          "titel": "Zu nah ist zu heiß",
+          "text": "Die Hitze nimmt mit dem Quadrat des Abstands ab. Zu nah am Feuer hält die Schutzkleidung nicht. Ist ein Brand gelöscht, strahlt er nicht mehr, und du darfst näher heran.",
+          "achte": "Schieb den Standort so weit wie möglich zum Haus. Wo bleibt er stehen, und was zeigt dann die Anzeige für die Hitze am Standort?"
+        },
+        {
+          "id": "zielen",
+          "titel": "Erst zielen, dann spritzen",
+          "text": "Wasser ist knapp. Bring die Vorschau erst so in Position, dass sie durch das Fenster läuft, und starte dann den Strahl. Tropfen, die die Fassade treffen, prallen ab.",
+          "achte": "Wenn ein Hindernis im Weg steht, zielt die Bahn darüber hinweg? Wie viel Prozent zeigt der Brand nach ein paar Sekunden?"
+        }
+      ]
+    }
+  ]
+}

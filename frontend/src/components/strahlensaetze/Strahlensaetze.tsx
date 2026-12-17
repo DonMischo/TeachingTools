@@ -15,6 +15,7 @@ import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 import { Boegen, normaleWeg, type BogenDaten } from "./Bogen";
 import { StrahlFigur } from "./StrahlFigur";
 import Vorfuehren from "./Vorfuehren";
@@ -34,7 +35,7 @@ const SAETZE: { id: Satz; label: string }[] = [
   { id: "s2", label: "2. Strahlensatz" },
 ];
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "entdecken", icon: "🔎", label: "Entdecken" },
   { id: "vorfuehren", icon: "🎬", label: "Vorführen" },
   { id: "ueben", icon: "✍️", label: "Üben" },
@@ -44,6 +45,7 @@ type BlattId = (typeof BLAETTER)[number]["id"];
 export default function Strahlensaetze({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<BlattId>(festerReiter ?? "entdecken");
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/strahlensaetze/lexi.json)
   const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
     <MatheStandGeben slug="strahlensaetze" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>

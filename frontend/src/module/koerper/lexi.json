@@ -1,0 +1,338 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Körper",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Körper anfassen",
+          "text": "Hier erforschst du Würfel, Quader, Zylinder, Pyramiden und mehr. Du kannst sie drehen, ihre Maße verändern und siehst sofort Volumen und Oberfläche.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang im »Körper-Labor« an. Dort lernst du die Wörter und die Formeln kennen. Dann helfen dir »Netz« und »Linien & Euler«, die Körper besser zu verstehen.",
+          "achte": "Wer schon sicher ist, kann gleich zu »Zusammengesetzt« springen oder zu den Spielen."
+        },
+        {
+          "id": "anwenden",
+          "titel": "Zum Schluss: anwenden",
+          "text": "Bei »Übungen« und »Anwendungen« rechnest du mit immer neuen Zahlen. Die Spiele »Wer fasst mehr?«, »Renovieren« und »Füllen« zeigen, wozu man das im Alltag braucht.",
+          "achte": "Leg dir einen Taschenrechner und Papier bereit. Beim Rechnen hilft eine kleine Skizze."
+        }
+      ]
+    },
+    {
+      "id": "labor",
+      "titel": "Körper-Labor: Volumen und Oberfläche",
+      "ort": "labor",
+      "schritte": [
+        {
+          "id": "waehlen",
+          "titel": "Körper wählen und drehen",
+          "text": "Oben wählst du einen Körper. Im Bild kannst du ihn mit der Maus drehen. Die Regler darunter verändern seine Maße in Zentimetern.",
+          "achte": "Wähle den »Quader« und schiebe die Länge auf das Doppelte. Was passiert mit dem Körper im Bild?"
+        },
+        {
+          "id": "volumen-oberflaeche",
+          "titel": "Volumen und Oberfläche",
+          "text": "Das Volumen V sagt, wie viel in den Körper hineinpasst, in cm³. Die Oberfläche O ist die Größe aller Flächen außen zusammen, in cm².",
+          "achte": "Notiere V und O vom Quader. Verdopple dann nur die Höhe. Verdoppeln sich beide Werte? Probiere es auch mit der Länge."
+        },
+        {
+          "id": "rechenweg",
+          "titel": "Formel und Rechenweg",
+          "text": "Unter jeder Größe steht die Formel und darunter der Rechenweg mit deinen Zahlen. So siehst du, wie das Ergebnis entsteht.",
+          "achte": "Ändere ein Maß und schau auf die Rechenzeilen. Welche Zahlen ändern sich mit, welche bleiben gleich?"
+        },
+        {
+          "id": "teilflaechen",
+          "titel": "Einzelne Flächen",
+          "text": "Bei »Teilflächen« kannst du eine Fläche anklicken, auch direkt am Körper im Bild. Dann siehst du ihre Form und wie man ihre Größe rechnet.",
+          "achte": "Wähle den »Zylinder« und klicke nacheinander auf die Teilflächen. Aus welchen Flächen setzt sich seine Oberfläche zusammen?"
+        },
+        {
+          "id": "vergleichen",
+          "titel": "Körper vergleichen",
+          "text": "Jeder Körper hat eigene Formeln, aber das Prinzip bleibt ähnlich. Bei Prismen und Zylindern rechnet man Grundfläche mal Höhe.",
+          "achte": "Wechsle zwischen »Zylinder« und »Kegel« bei gleichen Maßen. Wie verhalten sich die Volumen zueinander?"
+        }
+      ]
+    },
+    {
+      "id": "netz",
+      "titel": "Netz: den Körper aufklappen",
+      "ort": "netz",
+      "schritte": [
+        {
+          "id": "klappen",
+          "titel": "Auf- und zuklappen",
+          "text": "Ein Netz ist der Körper, flach auseinandergefaltet. Mit den Knöpfen »Aufklappen« und »Zuklappen« klappt er von selbst, mit dem Regler Klappstand bestimmst du es selbst.",
+          "achte": "Wähle den »Würfel« und ziehe langsam am Regler. Welche Flächen berühren sich als Erstes?"
+        },
+        {
+          "id": "flaeche",
+          "titel": "Netz und Oberfläche",
+          "text": "Das Netz besteht aus allen Flächen des Körpers. Seine Fläche ist deshalb genau die Oberfläche.",
+          "achte": "Stelle beim »Quader« das Netz flach und zähle die Flächen. Wie viele sind es, und welche sind gleich groß?"
+        },
+        {
+          "id": "kugel",
+          "titel": "Nicht alles lässt sich abwickeln",
+          "text": "Manche Körper haben gekrümmte Flächen. Beim Zylinder wird der Mantel zu einem Rechteck, beim Kegel zu einem Kreisausschnitt.",
+          "achte": "Wähle den »Zylinder« und klappe ihn auf. Welche Formen liegen am Ende flach da? Probiere zum Schluss die »Kugel«."
+        },
+        {
+          "id": "basteln",
+          "titel": "Zum Basteln",
+          "text": "Mit »Bastelbogen (PDF)« bekommst du das Netz mit Klebelaschen zum Ausschneiden, Falten und Kleben. Es hat die Originalgröße deiner Maße auf A4.",
+          "achte": "Stell einen kleinen Körper ein, der auf ein Blatt passt. Mit welchen Maßen wird das Netz nicht verkleinert?"
+        }
+      ]
+    },
+    {
+      "id": "linien",
+      "titel": "Linien & Euler: Ecken, Kanten, Flächen",
+      "ort": "linien",
+      "schritte": [
+        {
+          "id": "zaehlen",
+          "titel": "Ecken, Kanten und Flächen",
+          "text": "Mit den drei Schaltern oben rechts zeigst du alle Ecken, Kanten oder Flächen des Körpers im Bild. Die Zahl steht jeweils dabei.",
+          "achte": "Schalte beim »Quader« nacheinander alles ein und zähle mit. Stimmt deine Zählung mit den Zahlen auf den Schaltern?"
+        },
+        {
+          "id": "euler",
+          "titel": "Der Eulersche Polyedersatz",
+          "text": "Ein Körper mit lauter ebenen Flächen heißt Polyeder. Für ihn rechnet das Programm Ecken plus Flächen minus Kanten aus.",
+          "achte": "Prüfe das für »Würfel«, »Quadratische Pyramide« und »Sechsseitiges Prisma«. Kommt immer dieselbe Zahl heraus? Wähle dann den »Zylinder«: Was ändert sich?"
+        },
+        {
+          "id": "besondere-linien",
+          "titel": "Besondere Linien",
+          "text": "Darunter kannst du einzelne Linien an- und abhaken, zum Beispiel die Höhe, die Seitenhöhe oder die Raumdiagonale. Mit »Alle an« und »Alle aus« schaltest du alle auf einmal.",
+          "achte": "Wähle die »Quadratische Pyramide« und zeige nur die Höhe h und die Seitenhöhe h_s. Welche der beiden ist länger, und warum?"
+        },
+        {
+          "id": "diagonalen",
+          "titel": "Diagonalen im Körper",
+          "text": "Die Raumdiagonale geht quer durch den Körper von einer Ecke zur gegenüberliegenden. Die Flächendiagonale liegt in einer Fläche.",
+          "achte": "Zeige beim »Würfel« beide Diagonalen. Welche ist länger? Ändere die Kante und beobachte, ob der Unterschied bleibt."
+        }
+      ]
+    },
+    {
+      "id": "risse",
+      "titel": "Schrägbild und Risse",
+      "ort": "risse",
+      "schritte": [
+        {
+          "id": "schraegbild",
+          "titel": "Schrägbild zeichnen",
+          "text": "Im Schrägbild zeichnest du die Vorderseite in wahrer Größe. Die Tiefe geht schräg nach hinten und wird nur halb so lang gezeichnet. Unter »Anleitung« gehst du die Schritte einzeln durch.",
+          "achte": "Klicke auf »Nächster Schritt →«. Stelle die Breite b auf 6 cm und lies ab, wie lang die Tiefenkante gezeichnet wird. Warum nur so lang?"
+        },
+        {
+          "id": "zweitafel",
+          "titel": "Aufriss, Grundriss, Seitenriss",
+          "text": "Der Aufriss zeigt den Körper von vorn, der Grundriss von oben, der Seitenriss von links. Feine gestrichelte Linien verbinden zusammengehörige Punkte.",
+          "achte": "Schalte zwischen »Zweitafelbild« und »Dreitafelbild« um. Was kommt beim Dreitafelbild dazu, und woher kommt die Tiefe?"
+        },
+        {
+          "id": "editor",
+          "titel": "Würfelbauten bauen",
+          "text": "Im »Würfelbau-Editor« stapelst du Würfel. Du siehst von oben auf den Bau, die Zahl im Feld ist die Turmhöhe. Schrägbild und alle drei Ansichten entstehen sofort.",
+          "achte": "Klicke auf »Leeren«, dann dreimal auf dasselbe Feld. Wie sehen jetzt Aufriss, Seitenriss und Grundriss aus?"
+        },
+        {
+          "id": "zeichnen",
+          "titel": "Ansichten zeichnen",
+          "text": "Bei »Ansichten zeichnen« siehst du ein Schrägbild und färbst die Kästchen, die man von vorn, von links und von oben sieht. Mit »Prüfen« siehst du, welche Ansicht schon stimmt.",
+          "achte": "Beginne mit Stufe 1. Verdeckte Würfel hinter anderen sieht man nicht. Welche Kästchen gehören zum Grundriss?"
+        },
+        {
+          "id": "nach-plan",
+          "titel": "Nach Plan bauen",
+          "text": "Bei »Nach Plan bauen« bekommst du die drei Ansichten und baust dazu den Würfelbau. Manchmal passen mehrere Bauten zum selben Plan.",
+          "achte": "Starte mit dem Grundriss: Wo stehen überhaupt Türme? Die Höhe holst du dir aus Aufriss und Seitenriss. Dann »Prüfen«."
+        }
+      ]
+    },
+    {
+      "id": "zusammen",
+      "titel": "Zusammengesetzte Körper",
+      "ort": "zusammen",
+      "schritte": [
+        {
+          "id": "waehlen",
+          "titel": "Aus Teilen gebaut",
+          "text": "Ein Haus besteht aus einem Quader und einem Dach. Oben wählst du einen zusammengesetzten Körper, unter dem Namen steht, aus welchen Teilen er besteht.",
+          "achte": "Wähle »Haus« und verändere die Dachhöhe. Was ändert sich am Volumen, was an der Wandhöhe?"
+        },
+        {
+          "id": "auseinander",
+          "titel": "Auseinanderziehen",
+          "text": "Mit dem Regler »Auseinanderziehen« rückt der Körper in seine Teile. Die roten Flächen liegen im fertigen Körper innen.",
+          "achte": "Ziehe das »Haus« auseinander. Welche zwei Flächen sind rot? Gehören sie zur Oberfläche des fertigen Hauses?"
+        },
+        {
+          "id": "rechnung",
+          "titel": "Volumen und Oberfläche zusammenbauen",
+          "text": "Das Volumen ist die Summe der Teile. Bei der Oberfläche zählst du nur, was außen liegt. Jede Zeile hat ein Plus oder ein Minus und den Rechenweg.",
+          "achte": "Vergleiche die Oberflächenzeilen mit den einzelnen Körpern. Welche Fläche kommt in der Rechnung nicht vor, und warum?"
+        },
+        {
+          "id": "abziehen",
+          "titel": "Wenn etwas fehlt",
+          "text": "Beim »Werkstück mit Bohrung« wird ein Zylinder abgezogen. Dann steht in den Zeilen ein Minus und eine rote Linie.",
+          "achte": "Ändere den Bohrradius. Warum wird das Volumen kleiner, die Oberfläche aber nicht unbedingt?"
+        }
+      ]
+    },
+    {
+      "id": "uebungen",
+      "titel": "Übungen zu Körpern",
+      "ort": "uebungen",
+      "schritte": [
+        {
+          "id": "arten",
+          "titel": "Aufgabenarten wählen",
+          "text": "Oben schaltest du Aufgabenarten an und aus, zum Beispiel »Volumen« oder »Oberfläche«. Mit »Neue Aufgabe« würfelst du eine neue Aufgabe mit anderen Zahlen.",
+          "achte": "Schalte erst nur eine Art an, die du üben willst. Lies die Aufgabe und das Bild genau."
+        },
+        {
+          "id": "rechnen",
+          "titel": "Rechnen und prüfen",
+          "text": "Trage dein Ergebnis in die Felder ein und klicke auf »Prüfen«. Ein Haken zeigt, was stimmt. Rechne mit den Maßen aus dem Bild.",
+          "achte": "Schreibe zuerst die Formel auf Papier und setze dann ein. Hast du die Einheit beachtet, cm² oder cm³?"
+        },
+        {
+          "id": "hilfe",
+          "titel": "Wenn du nicht weiterkommst",
+          "text": "Mit »Tipp« bekommst du die Hinweise einzeln, mit »Lösungsweg« den ganzen Rechenweg. Dann zählt die Aufgabe aber nicht für den Punktestand.",
+          "achte": "Nimm erst einen Tipp und rechne selbst weiter. Reicht der Tipp, um allein weiterzukommen?"
+        },
+        {
+          "id": "blatt",
+          "titel": "Arbeitsblatt",
+          "text": "Mit »Arbeitsblatt (.docx)« stellst du dir ein Blatt mit mehreren Aufgaben für Word zusammen, auf Wunsch mit den Lösungen hinten.",
+          "achte": "Wähle, aus welchen Arten das Blatt entstehen soll. Welche drei Arten brauchst du für deine nächste Arbeit am meisten?"
+        }
+      ]
+    },
+    {
+      "id": "anwendungen",
+      "titel": "Anwendungsaufgaben mit Körpern",
+      "ort": "anwendungen",
+      "schritte": [
+        {
+          "id": "situation",
+          "titel": "Aufgaben aus dem Alltag",
+          "text": "Hier geht es um echte Fragen, zum Beispiel ein Aquarium füllen oder eine Dose etikettieren. Erst musst du herausfinden, welcher Körper dahintersteckt.",
+          "achte": "Lies den Text und das Bild. Welcher Körper ist gemeint, und fragt die Aufgabe nach Volumen, Mantel oder Oberfläche?"
+        },
+        {
+          "id": "einheiten",
+          "titel": "Einheiten beachten",
+          "text": "Oft kommen Liter und Kubikzentimeter oder Meter und Zentimeter vor. Rechne erst alles in dieselbe Einheit um.",
+          "achte": "Schreibe auf, was gegeben ist und was gesucht wird. Müssen Maße umgerechnet werden, bevor du die Formel nutzt?"
+        },
+        {
+          "id": "pruefen",
+          "titel": "Prüfen und Hilfen",
+          "text": "Nach der Rechnung klickst du auf »Prüfen«. Mit »Tipp« und »Lösungsweg« gibt es Hilfe, dann zählt die Aufgabe nicht für den Punktestand.",
+          "achte": "Frage dich beim Ergebnis: Ist die Größe sinnvoll? Passt ein Aquarium von deinem Ergebnis auf einen Tisch?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Wer fasst mehr?",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "ablauf",
+          "titel": "So läuft das Spiel",
+          "text": "Du siehst zwei Gefäße mit Maßen in Zentimetern. Tippe auf das, in das mehr Wasser passt. Du hast 60 Sekunden, ein Fehler kostet 3 Sekunden.",
+          "achte": "Klicke auf »Los geht's«. Schau erst auf die Körperart, dann auf die Maße. Welche Größe ändert das Volumen am meisten?"
+        },
+        {
+          "id": "strategie",
+          "titel": "Schätzen oder rechnen",
+          "text": "Manchmal sieht man es sofort. Bei knappen Paaren hilft eine schnelle Überschlagsrechnung mit gerundeten Zahlen.",
+          "achte": "Runde die Maße und rechne im Kopf. Wann lohnt sich das Rechnen, wann reicht ein Blick?"
+        },
+        {
+          "id": "serie",
+          "titel": "Serien und Bonus",
+          "text": "Nach jeder Antwort füllen zwei Messbecher auf und zeigen das Volumen. Jede dritte richtige Antwort in Folge gibt einen Bonuspunkt mehr, aber die Gefäße werden ähnlicher.",
+          "achte": "Schau nach einem Fehler auf die Messbecher. Was hast du bei den Maßen unterschätzt?"
+        }
+      ]
+    },
+    {
+      "id": "renovieren",
+      "titel": "Renovieren: Wände streichen, tapezieren, fliesen",
+      "ort": "renovieren",
+      "schritte": [
+        {
+          "id": "netz",
+          "titel": "Der Raum als Netz",
+          "text": "Der Raum liegt als aufgeklapptes Netz da: der Boden in der Mitte, die Wände ringsum, die Decke oben. Du klickst eine Fläche an und siehst ihre Maße, Fenster und Türen.",
+          "achte": "Klicke jede Wand an. Welche Wand hat Fenster oder Türen, und wie groß sind sie?"
+        },
+        {
+          "id": "auftraege",
+          "titel": "Aufträge",
+          "text": "Bei »Aufträge (Spiel)« bekommst du fünf Aufträge. Erst rechnest du die Fläche aus, die bearbeitet wird. Dann kaufst du ein und es wird gearbeitet.",
+          "achte": "Überlege vor dem Eintippen: Was gehört zur Fläche, was nicht? Hilft dir der Rechenweg je Fläche, wenn du hängst?"
+        },
+        {
+          "id": "einkaufen",
+          "titel": "Einkaufen und Kosten",
+          "text": "Reicht das Material nicht, bleibt ein Stück Wand grau. Kaufst du viel zu viel, kostet es unnötig Geld. Gute Käufe sind knapp, aber ausreichend.",
+          "achte": "Vergleiche beim Einkaufen kleine und große Gebinde. Wann ist eine große Packung günstiger?"
+        },
+        {
+          "id": "planer",
+          "titel": "Planer",
+          "text": "Im »Planer« stellst du Raum, Fenster und Türen frei ein. Du wählst, ob gestrichen, tapeziert oder gefliest wird, und siehst alles zum Nachrechnen.",
+          "achte": "Füge einmal beim Streichen ein Fenster hinzu und einmal beim Tapezieren. Was passiert jeweils mit dem Bedarf?"
+        }
+      ]
+    },
+    {
+      "id": "fuellen",
+      "titel": "Füllen: Becken, Ballon und Matratze",
+      "ort": "fuellen",
+      "schritte": [
+        {
+          "id": "ablauf",
+          "titel": "Drei Stufen je Behälter",
+          "text": "Jeder Behälter hat drei Stufen. Erst schätzt du, wie viel hineinpasst, dann rechnest du genau, zuletzt gibt es einen Härtetest. Fünf Behälter, bis zu 100 Punkte je Behälter.",
+          "achte": "Klicke auf »Los geht's«. Lies den Text zum Behälter und schau dir das Bild an. Welcher Körper steckt dahinter?"
+        },
+        {
+          "id": "schaetzen",
+          "titel": "Schätzen",
+          "text": "Bei der Schätzung wählst du eine Größenordnung. Hilfreich sind Vergleiche: Eine volle Badewanne fasst etwa 150 l, ein tiefer Atemzug etwa 3 l.",
+          "achte": "Rechne grob im Kopf mit gerundeten Zahlen, bevor du wählst. Wie viele Kubikmeter sind das ungefähr?"
+        },
+        {
+          "id": "rechnen",
+          "titel": "Genau rechnen",
+          "text": "Rechne das Volumen in Litern und gib es auf 2 % genau ein. Ein Kubikmeter sind 1000 Liter. Mit »Tipp« und »Lösungsweg« bekommst du Hilfe, dafür gibt es weniger Punkte.",
+          "achte": "Schreibe die Formel auf und rechne in Meter. Erst am Schluss wandelst du in Liter um. Wie siehst du am Ergebnis, ob du richtig umgerechnet hast?"
+        },
+        {
+          "id": "haertetest",
+          "titel": "Der Härtetest",
+          "text": "Beim Becken muss das Wasser mindestens so tief sein, dass der Sprung gelingt, aber nicht über den Rand laufen. Bei Ballon und Matratze pumpst du, bis sie prall sind, aber noch nicht knallen.",
+          "achte": "Lies die Bedingungen genau: Mindesttiefe, Rand, ab wie viel Prozent prall? Welche Menge liegt in dem erlaubten Bereich?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Nachbarzahlen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Jede Zahl hat zwei Nachbarn. Der Vorgänger steht davor. Der Nachfolger steht danach.",
+          "achte": "Oben stehen zwei Blätter. Jedes hat einen eigenen Rundgang. Du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »Ausprobieren« an. Dort schaust du dir die Nachbarn in Ruhe an. Dann geht es bei »Üben« los.",
+          "achte": "Beim Üben bekommst du eine Zahl. Du nennst ihren Nachfolger."
+        }
+      ]
+    },
+    {
+      "id": "ausprobieren",
+      "titel": "Nachbarn ansehen",
+      "ort": "ausprobieren",
+      "schritte": [
+        {
+          "id": "regler",
+          "titel": "Der Regler",
+          "text": "Mit dem Regler stellst du eine Zahl ein. Sie steht in der Mitte.",
+          "achte": "Schiebe den Regler ein Stück. Was passiert mit den Zahlen links und rechts?"
+        },
+        {
+          "id": "nachbarn",
+          "titel": "Vorgänger und Nachfolger",
+          "text": "Links steht der Vorgänger. Er ist um 1 kleiner. Rechts steht der Nachfolger. Er ist um 1 größer.",
+          "achte": "Stelle 50 ein. Wie heißen die beiden Nachbarn?"
+        },
+        {
+          "id": "rand",
+          "titel": "Am Rand",
+          "text": "Der Regler geht von 1 bis 99. Auch ganz am Rand hat die Zahl zwei Nachbarn.",
+          "achte": "Schiebe den Regler ganz nach links. Welche Zahl steht dann links von der 1?"
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Nachfolger finden",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "frage",
+          "titel": "Die Frage",
+          "text": "Du bekommst eine Zahl. Du suchst die Zahl, die direkt danach kommt. Das ist der Nachfolger.",
+          "achte": "Lies die Frage. Zähle von der Zahl einen Schritt weiter. Welche Zahl ist es?"
+        },
+        {
+          "id": "antwort",
+          "titel": "Antworten",
+          "text": "Schreibe deine Zahl in das Feld. Dann klickst du auf »Prüfen«. Stimmt sie nicht, steht ein Hinweis da. Dann darfst du es noch einmal versuchen.",
+          "achte": "Gib deine Zahl ein und klicke auf »Prüfen«.",
+          "bei": "geloest:nachfolger"
+        },
+        {
+          "id": "weiter",
+          "titel": "Die nächste Aufgabe",
+          "text": "Wenn du richtig liegst, kommt die nächste Zahl. Unten zählt das Blatt, wie viele du schon geschafft hast.",
+          "achte": "Löse noch zwei Aufgaben. Wie viele hast du dann geschafft?"
+        }
+      ]
+    }
+  ]
+}

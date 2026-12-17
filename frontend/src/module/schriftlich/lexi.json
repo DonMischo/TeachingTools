@@ -1,0 +1,122 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Schriftlich rechnen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du, große Zahlen untereinander zu rechnen: plus, minus, mal und geteilt. Du siehst jeden Schritt einzeln und kannst ihn so oft wiederholen, wie du willst.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit »Vorführen« an und sieh dir ein Verfahren in Ruhe an. Dann rechnest du es unter »Üben« selbst auf Karopapier.",
+          "achte": "Wenn du sicher bist, wartet der »Fehlerdetektiv«. Dort musst du Fehler in fertigen Aufgaben finden."
+        }
+      ]
+    },
+    {
+      "id": "vorfuehren",
+      "titel": "Vorführen: Schritt für Schritt",
+      "ort": "vorfuehren",
+      "schritte": [
+        {
+          "id": "walzen",
+          "titel": "Rechnen mit Walzen",
+          "text": "Wähle oben eine Rechenart. Das Blatt zeigt dir, was in jeder Spalte passiert. Unten drehen sich Walzen wie bei einem Kilometerzähler.",
+          "achte": "Klicke auf »Nächster Schritt ▶« und schau auf die Walze. Was passiert, wenn sie über die 9 hinausdreht?"
+        },
+        {
+          "id": "uebertrag",
+          "titel": "Der Übertrag",
+          "text": "Ist eine Spalte voll, passt die Ziffer nicht mehr hinein. Dann fliegt ein roter Kreis in die nächste Spalte nach links. Das ist der Übertrag.",
+          "achte": "Rechne beim Addieren mit »➕ Addieren« einmal alle Schritte durch. In welcher Spalte fliegt der erste Übertrag, und wohin?"
+        },
+        {
+          "id": "eigene-zahlen",
+          "titel": "Eigene Zahlen",
+          "text": "In die beiden Felder kannst du eigene Zahlen schreiben. Mit »🎲 Neue Aufgabe« würfelt das Blatt eine neue Aufgabe für dich.",
+          "achte": "Wähle Addieren und gib zwei Zahlen ein, bei denen kein Übertrag nötig ist. Fliegt dann wirklich nichts?"
+        },
+        {
+          "id": "minus",
+          "titel": "Minus: zwei Wege",
+          "text": "Beim Subtrahieren gibt es zwei Verfahren. Beim Borgen holst du dir einen Zehner von links. Beim Ergänzen fragst du: Unten plus wie viel ergibt oben?",
+          "achte": "Wähle »➖ Subtrahieren« und wechsle zwischen den zwei Wegen. Bleibt das Ergebnis gleich?"
+        },
+        {
+          "id": "mal-geteilt",
+          "titel": "Mal und geteilt",
+          "text": "Beim Malnehmen schreibst du für jede Ziffer des zweiten Faktors ein Teilprodukt. Beim Teilen zählt die Walze, wie oft der Teiler hineinpasst.",
+          "achte": "Sieh dir »✖️ Multiplizieren« bis zum Ende an. Wie viele Teilprodukte entstehen, und wie hängt das mit den Ziffern zusammen?"
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Üben auf Karopapier",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "papier",
+          "titel": "Das Karopapier",
+          "text": "Die Aufgabe steht schon da. Du schreibst jede Ziffer in ein eigenes Kästchen. Bei Plus, Minus und Mal rechnest du von rechts nach links, der Cursor springt von selbst weiter.",
+          "achte": "Wähle eine Rechenart und eine Stufe. Rechne erst im Kopf oder auf einem Zettel vor, wo ein Übertrag nötig ist."
+        },
+        {
+          "id": "merkkreise",
+          "titel": "Übertragskreise",
+          "text": "Die gestrichelten Kreise sind deine Merkhilfe. Tippst du darauf, steht erst eine 1, dann 2 und so weiter. Sie werden nicht bewertet, helfen dir aber beim Rechnen.",
+          "achte": "Trage in den Kreisen jeden Übertrag ein, bevor du die Spalte links rechnest. Vergisst du dann noch einen?"
+        },
+        {
+          "id": "pruefen",
+          "titel": "Prüfen",
+          "text": "Mit »Prüfen« färben sich die Kästchen. Rote zeigen, wo etwas nicht stimmt. Das Ergebnis gilt, wenn alle Ziffern im Ergebnis richtig sind.",
+          "achte": "Mach absichtlich einen Fehler und klicke auf »Prüfen«. Welche Kästchen werden rot, nur die falschen oder auch die danach?"
+        },
+        {
+          "id": "hilfen",
+          "titel": "Wenn du nicht weiterkommst",
+          "text": "Mit »Rechenweg Schritt für Schritt« siehst du die Aufgabe mit Walzen wie beim Vorführen. »Lösung eintragen« füllt alles aus. Das zählt aber nicht als selbst gerechnet.",
+          "achte": "Versuche es zuerst allein. Öffne dann den Rechenweg und vergleiche: In welcher Spalte unterscheidet sich dein Weg?"
+        },
+        {
+          "id": "steigern",
+          "titel": "Schwerer machen",
+          "text": "Mit den Stufen 1 bis 3 werden die Zahlen größer. Bei »➖ Subtrahieren« kannst du das Verfahren wählen, mit dem du dich sicherer fühlst.",
+          "achte": "Schaffst du Stufe 2 ohne ein rotes Kästchen? Dann probiere die nächste Rechenart."
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Der Fehlerdetektiv",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "auftrag",
+          "titel": "Dein Auftrag",
+          "text": "Jemand hat schriftlich gerechnet und einen typischen Fehler gemacht, zum Beispiel einen Übertrag vergessen. Du musst die falsche Ziffer im Ergebnis finden.",
+          "achte": "Klicke auf »▶ Los«. Du bekommst acht Aufgaben, jeder Treffer gibt 10 Punkte."
+        },
+        {
+          "id": "suchen",
+          "titel": "Selbst nachrechnen",
+          "text": "Rechne die Aufgabe selbst nach, am besten von rechts nach links. Vergleiche jede Spalte mit dem Ergebnis, das dort steht.",
+          "achte": "Tippe die Ziffer an, bei der dein Ergebnis anders ist. Wo hast du zuerst einen Unterschied gefunden?",
+          "bei": "geloest:fehler"
+        },
+        {
+          "id": "begruendung",
+          "titel": "Lies die Erklärung",
+          "text": "Nach jedem Tipp steht dort, was falsch lief. Daran erkennst du Fehler, die immer wieder passieren.",
+          "achte": "Merke dir die Fehlerarten. Bei welchen Aufgaben achtest du jetzt besonders auf einen Übertrag?"
+        }
+      ]
+    }
+  ]
+}

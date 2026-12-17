@@ -1,0 +1,121 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Strahlensätze",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Wofür das gut ist",
+          "text": "Mit den Strahlensätzen berechnest du Längen, die man nicht messen kann, zum Beispiel die Höhe eines Baums oder die Entfernung zu einem Haus. Dazu brauchst du nur ein paar Strecken, die du messen kannst.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »Entdecken« an und zieh an der Figur, bis du die Regel selbst siehst. Bei »Vorführen« siehst du drei echte Beispiele Schritt für Schritt. Danach rechnest du bei »Üben« selbst.",
+          "achte": "Du brauchst Papier und einen Stift. Eine kleine Skizze hilft bei jeder Aufgabe."
+        }
+      ]
+    },
+    {
+      "id": "entdecken",
+      "titel": "Entdecken: die Strahlensatzfigur",
+      "ort": "entdecken",
+      "schritte": [
+        {
+          "id": "figur",
+          "titel": "Die Figur zum Ziehen",
+          "text": "Zwei Strahlen starten im Punkt Z. Zwei parallele Strecken, AB und A'B', schneiden beide Strahlen. Du kannst alle Punkte ziehen. Z verschiebt die ganze Figur, A und B drehen die Strahlen, A' schiebt die Parallele.",
+          "achte": "Ziehe A' langsam hin und her. Was passiert mit der zweiten Parallelen? Bleibt sie parallel zu AB?"
+        },
+        {
+          "id": "v-x",
+          "titel": "V-Figur und X-Figur",
+          "text": "Liegen beide Parallelen auf derselben Seite von Z, ist es eine V-Figur. Liegt Z zwischen ihnen, ist es eine X-Figur. Mit den Knöpfen »V-Figur« und »X-Figur« wechselst du.",
+          "achte": "Ziehe A' über Z hinaus. Wann wird aus der V-Figur eine X-Figur? Was steht beim Wert k?"
+        },
+        {
+          "id": "erster",
+          "titel": "Der 1. Strahlensatz",
+          "text": "Rechts siehst du zwei Verhältnisse von Strecken auf den Strahlen, mit den gemessenen Längen. Der 1. Strahlensatz sagt: Die beiden Verhältnisse sind gleich. Die Strecken sind im Bild farbig markiert.",
+          "achte": "Ziehe an A', A und B. Bleiben beide Verhältnisse gleich, auch wenn sich die Längen ändern? Schalte »Längen zeigen« ein, wenn du die Zahlen am Bild sehen willst."
+        },
+        {
+          "id": "zweiter",
+          "titel": "Der 2. Strahlensatz",
+          "text": "Wähle »2. Strahlensatz«. Jetzt kommt eine Parallele dazu: AB und A'B' stehen im selben Verhältnis wie die Strecken von Z aus gemessen.",
+          "achte": "Vergleiche die Gleichung mit der beim 1. Strahlensatz. Welche Strecke ist neu dabei? Welche Strecke nimmst du nicht, wenn du von Z aus misst?"
+        },
+        {
+          "id": "umkehrung",
+          "titel": "Parallel prüfen",
+          "text": "Schalte »parallel einrasten« aus, dann bewegt sich B' allein. Liegen A' und B' auf derselben Seite von Z und sind die Verhältnisse beim 1. Strahlensatz gleich, dann sind AB und A'B' parallel. Das ist die Umkehrung.",
+          "achte": "Bleibe in der V-Figur und ziehe B', bis beim 1. Strahlensatz ein Haken erscheint. Was steht dann zu AB und A'B'?"
+        },
+        {
+          "id": "karten",
+          "titel": "Zum Nachlesen",
+          "text": "Unter der Figur stehen Karten zu den Strahlensätzen, zur Begründung und zum Rechnen. Die Begründung nutzt die zentrische Streckung.",
+          "achte": "Lies die Karte »So rechnest du«. Welcher Schritt kommt vor dem Aufschreiben der Gleichung?"
+        }
+      ]
+    },
+    {
+      "id": "vorfuehren",
+      "titel": "Vorführen: Strahlensätze im Alltag",
+      "ort": "vorfuehren",
+      "schritte": [
+        {
+          "id": "szenen",
+          "titel": "Drei Szenen",
+          "text": "Oben wählst du eine Szene: den Baum mit Schatten, den Daumensprung oder die Lochkamera. Mit »Weiter ▶« gehst du Schritt für Schritt durch. Im Bild leuchtet auf, worum es gerade geht.",
+          "achte": "Starte mit der Baumhöhe. Welche beiden Strahlen und welche Parallelen findest du im Bild?"
+        },
+        {
+          "id": "gleichung",
+          "titel": "Die Gleichung entsteht",
+          "text": "Ab einem bestimmten Schritt erscheint die Rechnung als Bruchgleichung. Das Gesuchte steht oben im Zähler. Dann wird auf beiden Seiten umgeformt, wie bei einer Waage.",
+          "achte": "Gehe langsam weiter und lies bei jedem Schritt die Gleichung. Welche Umformung steht zwischen zwei Zeilen?"
+        },
+        {
+          "id": "vergleich",
+          "titel": "V oder X?",
+          "text": "Nicht jede Szene hat dieselbe Figur. Beim Schatten liegen beide Parallelen auf derselben Seite von Z, bei anderen Szenen kreuzen sich die Strahlen in Z.",
+          "achte": "Schau dir die beiden anderen Szenen an. Wo kreuzen sich die Strahlen, und woran erkennst du Z im Bild?"
+        },
+        {
+          "id": "ergebnis",
+          "titel": "Passt das Ergebnis?",
+          "text": "Am Ende steht ein Wert für die gesuchte Länge. Prüfe, ob er zur Szene passt.",
+          "achte": "Ist der Baum höher als der Stab, wie du es erwartest? Wo siehst du das schon an den Schatten?"
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Üben: Strahlensätze anwenden",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "arten",
+          "titel": "Aufgabenarten",
+          "text": "Oben wählst du die Aufgabenart. Zu jeder Aufgabe gibt es eine Skizze mit den bekannten Längen. Die gesuchte Länge ist als x oder ähnlich eingetragen.",
+          "achte": "Lies die Frage und vergleiche sie mit der Skizze. Ist es eine V-Figur oder eine X-Figur?"
+        },
+        {
+          "id": "ansatz",
+          "titel": "Erst Ansatz, dann rechnen",
+          "text": "Such zuerst Z und die parallelen Strecken. Schreibe dann die Verhältnisgleichung auf, mit dem Gesuchten im Zähler. Danach löst du nach x auf.",
+          "achte": "Beim 2. Strahlensatz brauchst du Strecken ab Z. Hast du sie direkt, oder musst du erst zwei Stücke zusammensetzen?"
+        },
+        {
+          "id": "weg",
+          "titel": "Rechenweg und Probe",
+          "text": "Gib dein Ergebnis ein und klicke auf »Prüfen«. Mit »Rechenweg« siehst du die Lösung Schritt für Schritt als Bruchgleichung.",
+          "achte": "Prüfe vor dem Absenden: Ist das Ergebnis größer oder kleiner als die ähnliche Strecke? Passt das zur Skizze?"
+        }
+      ]
+    }
+  ]
+}

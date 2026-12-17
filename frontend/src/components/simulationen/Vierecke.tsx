@@ -36,6 +36,7 @@ import { ANWENDUNG_ARTEN, UEBUNG_ARTEN, erzeugeAnwendung, erzeugeUebung } from "
 import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben, useMelden } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Tab = "formen" | "umfang" | "flaeche" | "uebungen" | "anwendungen" | "spiel" | "bauhof";
 
@@ -269,7 +270,7 @@ function Flaechenfeld({ a, b, done, onPlace }: {
 
 /* ───────────────────────────────────────────────────────────── Werkzeug ── */
 
-const TABS: { id: Tab; label: string; icon: string }[] = [
+export const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "formen", label: "Formen", icon: "📐" },
   { id: "umfang", label: "Umfang", icon: "🚧" },
   { id: "flaeche", label: "Fläche", icon: "🧱" },
@@ -301,6 +302,7 @@ function VierEcke({ action, vorgabe, onTab }: { action?: ReactNode; vorgabe?: Vo
   const festesBlatt = festeForm ? (wahl(vorgabe, "blatt", ["formen", "umfang", "flaeche"] as const) ?? "formen") : undefined;
   const rechnungZeigen = !festeForm || vorgabe?.rechnung === true;
   const [tab, setTab] = useState<Tab>(festesBlatt ?? "formen");
+  useLexiOrt(tab); // Lexis Rundgänge (src/module/vierecke/lexi.json)
   useEffect(() => { onTab(tab); }, [tab, onTab]);
   const [shapeKey, setShapeKey] = useState<ShapeKey>(festeForm ?? "quadrat");
   const [vals, setVals] = useState<Vals>(() => {
