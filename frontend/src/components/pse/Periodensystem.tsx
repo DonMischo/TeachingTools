@@ -18,6 +18,7 @@ import Atommodelle from "./Atommodelle";
 import { useRallye } from "./useRallye";
 import { elementeIm } from "@/lib/pse/rallye";
 import { SimKopf } from "@/components/SimKopf";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 import { useSimStand } from "@/hooks/useSimStand";
 import { elementAngesehen, leererPseStand, rallyeEreignis, type RallyeEreignis } from "@/lib/pse/sitzung";
 
@@ -132,6 +133,7 @@ export default function Periodensystem({ action, vorgabe, nur }: {
   nur?: Modus;
 }) {
   const [modus, setModus] = useState<Modus>(nur ?? "nachschlagen");
+  useLexiOrt(modus); // Lexis Rundgänge (src/module/pse/lexi.json)
   const [gewaehlt, setGewaehlt] = useState<PseElement | null>(() => {
     const wunsch = vorgabeText(vorgabe, "element");
     return wunsch ? pseElement(wunsch) ?? suche(wunsch)[0] ?? null : null;

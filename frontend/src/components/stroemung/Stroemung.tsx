@@ -25,6 +25,7 @@ import { api } from "@/lib/api";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand } from "@/hooks/useSimStand";
 import { leererStroemungStand, stationGeoeffnet } from "@/lib/stroemung/sitzung";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 /** Fertige Stationen; was hier fehlt, zeigt eine Vorschau. */
 const STATION_INHALT: Record<string, () => ReactNode> = {
@@ -68,6 +69,7 @@ export default function Stroemung({ action, vorgabe, code, lehrkraft = false }: 
     return () => { aktiv = false; };
   }, [code, lehrkraft, fest]);
   const station = STATIONEN.find(s => s.id === id) ?? STATIONEN[0];
+  useLexiOrt(station.id); // Lexis Rundgänge (src/module/stroemung/lexi.json)
   // Sitzungsstand: welche Stationen geöffnet wurden (nur mit Sitzung gemeldet)
   const { aendern: melde } = useSimStand("stroemung", leererStroemungStand, `${station.icon} ${station.titel}`);
   useEffect(() => { melde(s => stationGeoeffnet(s, station.id)); }, [station.id, melde]);

@@ -25,6 +25,7 @@ import KlassenVorgabe from "./KlassenVorgabe";
 import Wassermodell from "./Wassermodell";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand } from "@/hooks/useSimStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 import { beispielGeoeffnet, leererStromkreisStand, schaltungGebaut, wassermodellGeoeffnet, zusammensetzung } from "@/lib/stromkreis/sitzung";
 
 const TEMPI = [
@@ -62,6 +63,7 @@ export default function Stromkreis({ action, start, code, lehrkraft = false }: P
   const [vorgabeAbruf, setVorgabeAbruf] = useState(0);
   const [dateiFehler, setDateiFehler] = useState<string | null>(null);
   const dateiWahl = useRef<HTMLInputElement>(null);
+  useLexiOrt(wasser ? "wasser" : "werkbank"); // Lexis Rundgänge (src/module/stromkreis/lexi.json)
 
   // Sitzungsstand: gebaute Schaltungen, Beispiele, Wassermodell (nur mit Sitzung gemeldet)
   const { aendern: melde } = useSimStand("stromkreis", leererStromkreisStand,

@@ -18,10 +18,11 @@ import Teilchenmodell from "./Teilchenmodell";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand } from "@/hooks/useSimStand";
 import { atomEreignis, leererAtomStand, type AtomEreignis } from "@/lib/atome/sitzung";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Reiter = "atom" | "bindung" | "lewis" | "teilchen";
 
-const REITER: [Reiter, string, string][] = [
+export const REITER: [Reiter, string, string][] = [
   ["atom", "⚛️ Atommodelle", "Fünf Modelle nacheinander — jedes erklärt mehr als das vorige. Element im kleinen Raster wählen."],
   ["bindung", "🔗 Verbindungen", "Bis zu acht Atome zusammenstecken: die gemeinsamen Elektronenpaare laufen um beide Kerne."],
   ["lewis", "🧲 Lewis-Labor", "Elementsymbole mit ihren Außenelektronen zusammenschieben — die einzelnen Elektronen ziehen sich an wie Magnete und werden zu Bindungen."],
@@ -57,6 +58,7 @@ function MiniRaster({ e, onWahl }: { e: PseElement; onWahl: (e: PseElement) => v
 
 export default function Atomwerkstatt({ action }: { action?: ReactNode }) {
   const [reiter, setReiter] = useState<Reiter>("atom");
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/atommodelle/lexi.json)
   // Bor ist der rote Faden der Atommodelle.
   const [e, setE] = useState<PseElement>(pseNummer(5)!);
   const info = REITER.find(r => r[0] === reiter)!;

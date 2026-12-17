@@ -1,0 +1,177 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Ein Baum im Leben",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier erfährst du, wie ein Baum wächst, trinkt und Zucker baut, wer in ihm lebt und wie du Bäume erkennst. Vieles kannst du selbst ausprobieren.",
+          "achte": "Oben stehen die Reiter. Jeder hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit »Lebenslauf« an. Danach passen »Im Baum« und »Fotosynthese« gut, weil sie erklären, wie Wasser, Zucker und Licht zusammenspielen.",
+          "achte": "Mit »Bäume bestimmen« übst du, und »Sei ein Baum« ist ein Spiel. Du musst aber nicht der Reihe nach vorgehen."
+        },
+        {
+          "id": "spielen",
+          "titel": "Zum Schluss ausprobieren",
+          "text": "Im Spiel »Sei ein Baum« lebst du als Samen über viele Jahre. Dort zeigt sich, wie eng alles zusammenhängt.",
+          "achte": "Überlege schon jetzt, was ein Baum für sein Wachstum braucht. Im Spiel kannst du es prüfen."
+        }
+      ]
+    },
+    {
+      "id": "leben",
+      "titel": "Der Lebenslauf eines Baumes",
+      "ort": "leben",
+      "schritte": [
+        {
+          "id": "wahl",
+          "titel": "Baum und Standort",
+          "text": "Oben wählst du Baumart, Standort und Boden. Danach wird das ganze Leben des Baumes berechnet und abgespielt.",
+          "achte": "Wähle im Feld »Baumart« eine andere Art. Wie lange lebt sie jetzt? Der Satz mit »Stirbt mit« zeigt es."
+        },
+        {
+          "id": "wetter",
+          "titel": "Das Wetter",
+          "text": "Mit dem Regler »Niederschlag« änderst du, wie viel Regen fällt. Der Knopf »Neues Wetter« würfelt die Abfolge der Jahre neu aus.",
+          "achte": "Klapp »Besondere Jahre« auf und stell den Niederschlag ganz niedrig. Welche Jahre kommen jetzt häufiger vor?"
+        },
+        {
+          "id": "abspielen",
+          "titel": "Der Zeitstrahl",
+          "text": "Mit »Abspielen« läuft das Leben ab. Die Jahreszeiten wechseln, und der Stamm wird jedes Jahr etwas dicker.",
+          "achte": "Halte mit »Pause« an, wenn die Blätter zu sehen sind. Welche Jahreszeit zeigt das Bild gerade?"
+        },
+        {
+          "id": "ringe",
+          "titel": "Jahresringe lesen",
+          "text": "Jeder Jahresring ist eine Schicht Holz, die das Kambium in einem Jahr gebildet hat. Wie breit er wird, hängt vom Jahr ab.",
+          "achte": "Suche im Bereich »Jahresringe« einen roten und einen gelben Ring. Was war in diesen Jahren los, und sind die Ringe breit oder schmal?"
+        }
+      ]
+    },
+    {
+      "id": "stroeme",
+      "titel": "Stoffströme im Baum",
+      "ort": "stroeme",
+      "schritte": [
+        {
+          "id": "fluss",
+          "titel": "Wasser hoch, Zucker runter",
+          "text": "Im Schema fließt Wasser aus den Wurzeln durch das tote Holz nach oben. Zucker fließt im lebenden Bast nach unten. Die Nummern sind anklickbar.",
+          "achte": "Klicke die Nummern an. Welche Nummer gehört zum Holz, welche zum Bast?"
+        },
+        {
+          "id": "ebenen",
+          "titel": "Ebenen ein- und ausblenden",
+          "text": "Mit den Häkchen oben schaltest du einzelne Ströme an und aus. Sie zeigen Wasser, Zucker, Nährsalze, Gase und das Pilzgeflecht.",
+          "achte": "Nimm das Häkchen bei »Zucker (Phloem)« heraus. Welche Punkte verschwinden, und welche bleiben?"
+        },
+        {
+          "id": "stamm",
+          "titel": "Der Stammquerschnitt",
+          "text": "Im Reiter »Stammquerschnitt« siehst du den Stamm von oben. Die Schichten heißen Borke, Bast, Kambium, Splintholz, Kernholz und Mark.",
+          "achte": "Klicke eine Schicht außen und eine innen an. Welche der beiden leitet noch Wasser?"
+        },
+        {
+          "id": "spalt",
+          "titel": "Spaltöffnungen steuern",
+          "text": "Im Reiter »Spaltöffnungen« stellst du Licht, Temperatur und Wasser im Boden ein. Die Anzeige »Öffnung« zeigt, wie weit der Spalt offen ist.",
+          "achte": "Stell das Bodenwasser auf 30 % und schau auf die Öffnung. Was steht im Textfeld darunter?"
+        }
+      ]
+    },
+    {
+      "id": "foto",
+      "titel": "Fotosynthese",
+      "ort": "foto",
+      "schritte": [
+        {
+          "id": "blatt",
+          "titel": "Im Blatt",
+          "text": "Die Fotosynthese läuft in den Chloroplasten ab. Der Blattquerschnitt zeigt die Gewebe, und du kannst jedes einzeln anklicken.",
+          "achte": "Klicke im Blattquerschnitt das Gewebe an, das am dichtesten mit grünen Zellen gefüllt ist. Wie sehen seine Zellen aus?"
+        },
+        {
+          "id": "licht",
+          "titel": "Warum Blätter grün sind",
+          "text": "Im Reiter »Pigmente und Licht« geht es um Farben. Das Blattgrün Chlorophyll schluckt vor allem blaues und rotes Licht. Grünes Licht wird am wenigsten genutzt, ein Teil davon wird zurückgeworfen.",
+          "achte": "Stell den Regler »Wellenlänge« auf etwa 450 nm und danach auf 550 nm. Bei welchem Licht läuft die Fotosynthese besser?"
+        },
+        {
+          "id": "lichtreaktion",
+          "titel": "Die Lichtreaktion",
+          "text": "Im Reiter »Lichtreaktion« gehst du mit »Weiter« und »Zurück« die Schritte durch. Das ist Stoff für die Oberstufe. Am Anfang trifft Licht ein Fotosystem, am Ende entstehen NADPH und ATP.",
+          "achte": "Klicke dich mit »Weiter« bis zu dem Schritt, bei dem Sauerstoff entsteht. Woher stammt er?"
+        },
+        {
+          "id": "calvin",
+          "titel": "Zucker im Calvin-Zyklus",
+          "text": "Im Reiter »Calvin-Zyklus« wird CO₂ an RuBP gebunden und zu Zucker umgebaut. Die Phasen wechselst du mit »Nächste Phase«.",
+          "achte": "Klicke dreimal auf »Nächste Phase«. Wie viele CO₂ zeigt die Zeile »CO₂ fixiert« danach?"
+        }
+      ]
+    },
+    {
+      "id": "bestimmen",
+      "titel": "Bäume bestimmen",
+      "ort": "bestimmen",
+      "schritte": [
+        {
+          "id": "alle",
+          "titel": "Dreißig Bäume",
+          "text": "Unter »Alle Bäume« findest du 30 Bäume mit Foto, Blattschema und Steckbrief. Die Knöpfe »Laubbäume« und »Nadelbäume« filtern die Liste.",
+          "achte": "Klicke auf einen Baum. Welche Zeilen stehen unter »Blatt«, »Rinde« und »Frucht«?"
+        },
+        {
+          "id": "schluessel",
+          "titel": "Der Bestimmungsschlüssel",
+          "text": "Der Schlüssel fragt nur nach Merkmalen, die die übrigen Arten noch unterscheiden. Unter »Dein Weg« stehen deine Antworten, die du mit ✕ zurücknimmst.",
+          "achte": "Wähle eine Antwort und lies bei »Noch möglich« die Zahl. Wird sie mit jeder Frage kleiner?"
+        },
+        {
+          "id": "quiz",
+          "titel": "Im Quiz erkennen",
+          "text": "Im Quiz erkennst du einen Baum am Blattschema oder am Foto. Wähle zuerst »Blätter erkennen« oder »Fotos erkennen«.",
+          "achte": "Überlege vor jeder Antwort, welche Merkmale du siehst: Blattform, Stellung, Rand oder Rinde. Was davon passt zu deiner Vermutung?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Sei ein Baum",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "anleitung",
+          "titel": "Ein Baum werden",
+          "text": "Du bist ein Samen im Waldboden. Jede Runde vergehen 15 Jahre, und du entscheidest, wofür der Zucker gebraucht wird. Die Regeln stehen hinter »📖 Anleitung«.",
+          "achte": "Lies zuerst die Anleitung. Was brauchst du in jeder Runde: Zucker, Wasser oder Licht, und was davon ist knapp?"
+        },
+        {
+          "id": "standort",
+          "titel": "Wo keimst du?",
+          "text": "Zuerst suchst du dir unter »1. Wo keimst du?« einen Standort aus. Dann kannst du nur Arten wählen, die dort typisch sind.",
+          "achte": "Vergleiche die Standorte. Welcher passt zu einer Art, die viel Licht braucht, und welcher zu einer Art, die Schatten verträgt?"
+        },
+        {
+          "id": "zucker",
+          "titel": "Zucker verteilen",
+          "text": "Unter »Zucker verteilen« wählst du Aktionen. Die Zahl in der Karte ist ihr Preis in Zucker. Was du nicht ausgibst, wird laut Anleitung veratmet.",
+          "achte": "Lies den Preis einer Aktion, bevor du sie anklickst. Was passt in deinen Vorrat, und was hat Vorrang?"
+        },
+        {
+          "id": "einziehen",
+          "titel": "Wer zieht bei dir ein?",
+          "text": "Unter »Wer möchte einziehen?« wählst du Tiere und Pflanzen. Das Zeichen 🤝 zeigt eine Gemeinschaft mit einer Art, die bei dir Extrapunkte bringt.",
+          "achte": "Schau auf das 🤝 bei den Karten. Welche Karte passt zu einer Art, die schon bei dir lebt?"
+        }
+      ]
+    }
+  ]
+}

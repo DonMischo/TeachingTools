@@ -1,0 +1,158 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Atome und Verbindungen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier siehst du, wie sich die Vorstellung vom Atom verändert hat und wie sich Atome zu Verbindungen zusammenfügen. Vier Blätter stehen oben.",
+          "achte": "Jedes Blatt hat einen eigenen Rundgang. Du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit »Atommodelle« an, dort siehst du die fünf Modelle nacheinander. Danach passen »Verbindungen«, das »Lewis-Labor« und das »Teilchenmodell« dazu.",
+          "achte": "Wie stellst du dir ein Atom vor? Skizziere es kurz, und vergleiche deine Skizze nachher mit den fünf Modellen."
+        }
+      ]
+    },
+    {
+      "id": "atom",
+      "titel": "Ein Atom, fünf Modelle",
+      "ort": "atom",
+      "schritte": [
+        {
+          "id": "modelle",
+          "titel": "Fünf Modelle, eins nach dem anderen",
+          "text": "Die Knöpfe über dem Bild sind die Modelle, jeweils mit Jahr. Jedes Modell erklärt mehr als das vorige.",
+          "achte": "Wähle das Kern-Hülle-Modell. Welche Frage kann es beantworten, und wo hört es auf? Lies die grüne und die rote Zeile."
+        },
+        {
+          "id": "bor",
+          "titel": "Warum Bor?",
+          "text": "Bor ist vorgewählt. Der Kasten »Warum Bor?« erklärt, weshalb dieses Element so wichtig ist.",
+          "achte": "Lies die Zeile »Außen« bei den Kenndaten. Passt die Zahl zu dem, was im Kasten über Bor steht?"
+        },
+        {
+          "id": "element",
+          "titel": "Ein anderes Element",
+          "text": "Im kleinen Raster links wählst du das Element. Das Suchfeld dimmt alle anderen Felder, so findest du schneller, was du suchst.",
+          "achte": "Tippe »Eisen« ins Suchfeld und klick das hervorgehobene Feld an. Wie viele Zahlen stehen danach in der Zeile »Schalen«?"
+        },
+        {
+          "id": "orbital",
+          "titel": "Vom Schalenbild zum Orbital",
+          "text": "Das Schalenmodell von Bohr zeigt Elektronen auf festen Schalen. Das Orbitalmodell von Schrödinger kennt keine feste Bahn mehr, sondern einen Raum, in dem sich ein Elektron meist aufhält.",
+          "achte": "Wähle das Orbitalmodell und lies die Zeile »Hört auf bei« darunter. Welche Frage bleibt jetzt trotzdem offen?"
+        }
+      ]
+    },
+    {
+      "id": "bindung",
+      "titel": "Atome zu Verbindungen zusammenstecken",
+      "ort": "bindung",
+      "schritte": [
+        {
+          "id": "paare",
+          "titel": "Atome teilen sich Elektronen",
+          "text": "Hier baust du Verbindungen aus Atomen. Ein gemeinsames Elektronenpaar gehört beiden Atomen. Am Anfang ist BF₃ vorgewählt.",
+          "achte": "Zähl die Bindungen unter dem Bild. Stimmt deine Zahl mit der Anzeige neben dem Namen überein?"
+        },
+        {
+          "id": "statisch",
+          "titel": "Ein Paar als Strich",
+          "text": "Mit »▦ statisch« stehen die Paare ruhig da. Darunter zeigt die Valenzstrichformel dieselbe Verbindung fürs Heft.",
+          "achte": "Wechsle auf »▦ statisch« und zähl die Striche in der Valenzstrichformel. Wie viele Striche stehen zwischen B und jedem F?"
+        },
+        {
+          "id": "vorlagen",
+          "titel": "Vorlagen",
+          "text": "Unter dem Bild stehen Vorlagen, nach Gruppen sortiert. Mit den Knöpfen darunter legst du Atome dazu oder nimmst sie wieder weg.",
+          "achte": "Wähle »CH₄« und zähl in der Valenzstrichformel: Wie viele Striche gehen vom C ab, und wie viele vom H?"
+        },
+        {
+          "id": "uebertragung",
+          "titel": "Übertragen statt teilen",
+          "text": "Bei »⇄ Übertragung« gibt das Atom, das Elektronen schwächer an sich zieht, seine Außenelektronen ganz ab. So entstehen Ionen, also geladene Atome.",
+          "achte": "Wähle BF₃ und dann »⇄ Übertragung«. Wie viele Ionen zählst du, und welche Ladung steht am Bor-Ion?"
+        },
+        {
+          "id": "bauen",
+          "titel": "Eigenes bauen",
+          "text": "Mit »alles leeren« fängst du neu an. Jeder Knopf mit dem Pluszeichen legt ein Atom dazu, mehr als acht passen nicht in die Verbindung.",
+          "achte": "Leer mit »alles leeren«, wähle »🔄 bewegt« und baue aus einem Kohlenstoffatom und zwei Sauerstoffatomen ein Molekül. Wie viele Striche stehen zwischen dem C und einem O?"
+        }
+      ]
+    },
+    {
+      "id": "lewis",
+      "titel": "Elektronen ziehen Atome zusammen",
+      "ort": "lewis",
+      "schritte": [
+        {
+          "id": "zusammen",
+          "titel": "Symbole zusammenschieben",
+          "text": "Im Labor liegen zwei Wasserstoff-Symbole und ein Sauerstoff-Symbol auseinander. Du ziehst sie mit der Maus oder dem Finger.",
+          "achte": "Zieh das O-Symbol nah an ein H heran. Was machen die kleinen Elektronen, wenn sich die Symbole nähern?"
+        },
+        {
+          "id": "zaehler",
+          "titel": "Die Zahl unter dem Symbol",
+          "text": "Die Zahl unter jedem Symbol zählt die eigenen Außenelektronen und je eins pro Bindung. Ein Haken heißt: Das Atom hat sein Oktett, also acht Außenelektronen, beim Wasserstoff sein Duett aus zwei.",
+          "achte": "Schieb die Atome zusammen, bis alle Zähler einen Haken haben. Welche Formel steht dann in der Liste »Was gerade da ist«?"
+        },
+        {
+          "id": "striche",
+          "titel": "Der Strich fürs Heft",
+          "text": "Mit »✏️ Valenzstriche« blendest du die Elektronenpaare als Striche ein. Jeder Strich ist ein gemeinsames Paar.",
+          "achte": "Schalte »✏️ Valenzstriche« ein. Wie viele Striche stehen zwischen dem O-Symbol und jedem H?"
+        },
+        {
+          "id": "kraefte",
+          "titel": "Kräfte zwischen Molekülen",
+          "text": "Mit »🔗 Kräfte zwischen Molekülen« zeigt das Labor die Anziehung zwischen Molekülen. Wasserstoffbrücken wirken stark, wenn ein H an O, N oder F hängt. Dipol-Dipol-Kräfte wirken zwischen Teilladungen. Van-der-Waals-Kräfte sind schwach, wirken aber zwischen allen Molekülen.",
+          "achte": "Wähle »💧 6 × Wasser« und dann »⛽ 6 × Methan«. Wie unterscheiden sich die drei Zahlen bei beiden?"
+        }
+      ]
+    },
+    {
+      "id": "teilchen",
+      "titel": "Fest, flüssig, gasförmig",
+      "ort": "teilchen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Teilchen in Bewegung",
+          "text": "Hier siehst du Stoffe als Teilchen. Die Temperatur bestimmt, wie heftig sich die Teilchen bewegen. Oben wählst du, was du untersuchst.",
+          "achte": "Die Knöpfe oben heißen »Aggregatzustände«, »Mischen«, »Trennen«, »Diffusion & Osmose« und »Reaktion«. Welcher ist gerade eingeschaltet?"
+        },
+        {
+          "id": "zustand",
+          "titel": "Fest, flüssig, gasförmig",
+          "text": "Im Modus »Aggregatzustände« ist Wasser eingestellt. Der Regler setzt die Temperatur, die Teilchen reagieren darauf.",
+          "achte": "Drück so oft auf »−10«, bis die Temperatur unter 0 °C steht, und warte kurz. Was machen die Teilchen, und wie ändert sich die Zahl bei »fest«?"
+        },
+        {
+          "id": "siedepunkt",
+          "titel": "Haltepunkt am Siedepunkt",
+          "text": "Ein Teilchen bleibt am Siedepunkt so lange auf 100 °C, bis es genug Wärme aufgenommen hat. Erst dann fliegt es als Gas davon.",
+          "achte": "Stell »♨️ 100 °C« ein, dann »🔥 1000 °C«. Was passiert mit den Zahlen bei »flüssig« und »gasförmig«?"
+        },
+        {
+          "id": "mischen",
+          "titel": "Trennwand ziehen",
+          "text": "Im Modus »Mischen« hält eine Trennwand zwei Stoffe auseinander. Ziehst du sie heraus, mischen sie sich, wenn sie zusammenpassen.",
+          "achte": "Stell »🏠 20 °C« ein und klick auf »↺ neu«. Wähle dann »Wasser + Öl« und klick auf »Trennwand herausziehen«. Wo bleibt das Öl, und warum?"
+        },
+        {
+          "id": "reaktion",
+          "titel": "Reaktion zünden",
+          "text": "Im Modus »Reaktion« verbinden sich Teilchen zu neuen Stoffen. Mit »🔥 Funke« zündest du die Reaktion an.",
+          "achte": "Notiere die Zahlen in der Atomliste unter der Tabelle, bevor du »🔥 Funke« drückst. Vergleiche sie danach. Ist ein Atom verschwunden oder dazugekommen?"
+        }
+      ]
+    }
+  ]
+}
