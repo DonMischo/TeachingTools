@@ -5,7 +5,7 @@
  */
 import { ausMaske, ausschnittAuswahl, leeren, zuMaske, type Auswahl } from "./auswahl";
 import { drehen90, einsetzen, skaliereTeil, spiegelnH, spiegelnV, type Rahmen } from "./werkzeuge";
-import type { Teil } from "./verformen";
+import { scale2x, type Teil } from "./verformen";
 
 /** eine Umformung eines Ausschnitts; muss jeden Wert gleich behandeln (sie läuft auch über die Maske) */
 export type Umformung = (t: Teil) => Teil;
@@ -16,6 +16,29 @@ export const SPIEGELN_V: Umformung = t => ({ ...t, teil: spiegelnV(t.teil, t.w, 
 export const DREHEN_RECHTS: Umformung = t => ({ teil: drehen90(t.teil, t.w, t.h), w: t.h, h: t.w });
 export const DREHEN_LINKS: Umformung = t => DREHEN_RECHTS(DREHEN_RECHTS(DREHEN_RECHTS(t)));
 export const DREHEN_180: Umformung = t => DREHEN_RECHTS(DREHEN_RECHTS(t));
+/**
+ * Um einen beliebigen Winkel drehen (Grad, im Uhrzeigersinn; −360 bis 360), die Mitte bleibt. Der Ausschnitt wird so groß,
+ * dass alles hineinpasst. Ohne Glätten: kleine Ausschnitte werden aus einer 8-fach vergrößerten Vorlage abgetastet
+ * (saubere Kanten wie bei den Gelenken), neue Farben entstehen nie. Vielfache von 90° sind exakt.
+ */
+export const drehenUm = (grad: number): Umformung => t => {
+  const g = ((Math.round(grad) % 360) + 360) % 360;
+  if (g === 0) return t;
+  if (g === 90) return DREHEN_RECHTS(t);
+  if (g === 180) return DREHEN_180(t);
+  if (g === 270) return DREHEN_LINKS(t);
+  const a = g * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const nb = Math.max(1, Math.ceil(Math.abs(t.w * c) + Math.abs(t.h * s) - 1e-9)), nh = Math.max(1, Math.ceil(Math.abs(t.w * s) + Math.abs(t.h * c) - 1e-9));
+  let q = t, f = 1;
+  if (t.w <= 128 && t.h <= 128) { q = scale2x(scale2x(scale2x(t))); f = 8; }
+  const aus = new Uint8Array(nb * nh);
+  for (let y = 0; y < nh; y++) for (let x = 0; x < nb; x++) {
+    const px = x + 0.5 - nb / 2, py = y + 0.5 - nh / 2;
+    const u = Math.floor((c * px + s * py + t.w / 2) * f), v = Math.floor((-s * px + c * py + t.h / 2) * f);
+    if (u >= 0 && v >= 0 && u < q.w && v < q.h) aus[y * nb + x] = q.teil[v * q.w + u];
+  }
+  return { teil: aus, w: nb, h: nh };
+};
 export const skalierenAuf = (nb: number, nh: number): Umformung => t => ({ teil: skaliereTeil(t.teil, t.w, t.h, nb, nh), w: nb, h: nh });
 
 /** knapper Rahmen um alle gesetzten Pixel der Zellen (null, wenn alle leer sind) */

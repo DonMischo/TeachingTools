@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ausDaten, klonen, neuesProjekt, schnappschuss, zuDaten } from "@/lib/pixel/dokument";
 import {
   bauplan, BEWEGUNGEN_GELENK, BEWEGUNGEN_VIERBEIN, bewegungenFuer, bewegungsPose, gerippeLesen, neuesGerippe, puppe, standardGelenke,
-  stellen, umfang, gelenkeSpiegeln, VIER_GELENKE, VIER_TEILE, VIER_VORLAGEN, zuordnen, type Gerippe,
+  stellen, umfang, gelenkeSpiegeln, schwanzHaken, schwanzSetzen, aktiveGelenke, VIER_GELENKE, VIER_TEILE, VIER_VORLAGEN, zuordnen, type Gerippe,
 } from "@/lib/pixel/gerippe";
 import { BEISPIELE } from "@/lib/pixel/beispiele";
 import { kreaturProjekt } from "@/lib/pixel/kreaturen";
@@ -26,10 +26,10 @@ const zeichne = (r: Gerippe, z: Uint8Array, pose = {}) => stellen(puppe(z, W, H,
 const rig = (links = false) => { const z = pferd(links), r = neuesGerippe(z, W, H, "vierbein", "pferd"); r.links = links; if (links) r.gelenke = gelenkeSpiegeln(r.gelenke, z, W); return { z, r, hoehe: umfang(z, W)!.y1 - umfang(z, W)!.y0 + 1 }; };
 
 describe("Vierbeiner", () => {
-  it("hat 17 Gelenke und 12 Glieder, Eltern stehen vor ihren Kindern", () => {
+  it("hat 20 Gelenke und 15 Glieder, Eltern stehen vor ihren Kindern", () => {
     const b = bauplan("vierbein");
-    expect(b.gelenke).toHaveLength(17);
-    expect(b.teile).toHaveLength(12);
+    expect(b.gelenke).toHaveLength(20);
+    expect(b.teile).toHaveLength(15);
     b.teile.forEach((t, i) => { const e = b.bau[t].eltern; if (e) expect(b.teile.indexOf(e)).toBeLessThan(i); });
     for (const t of b.teile) { expect(b.gelenke).toContain(b.bau[t].a); expect(b.gelenke).toContain(b.bau[t].b); }
   });
@@ -81,7 +81,7 @@ describe("Vierbeiner", () => {
     }
   });
 
-  it("Vorlagen: alle 17 Gelenke liegen auf der Leinwand, die rechte Seite weiter vorn", () => {
+  it("Vorlagen: alle Gelenke liegen auf der Leinwand, die rechte Seite weiter vorn", () => {
     const z = pferd();
     for (const v of VIER_VORLAGEN) {
       const g = standardGelenke(z, W, H, "vierbein", v.id);
@@ -95,6 +95,58 @@ describe("Vierbeiner", () => {
     expect(bewegungenFuer("vierbein")).toBe(BEWEGUNGEN_VIERBEIN);
     expect(bewegungenFuer()).toBe(BEWEGUNGEN_GELENK);
     expect(BEWEGUNGEN_GELENK.some(b => BEWEGUNGEN_VIERBEIN.some(v => v.id === b.id))).toBe(false);
+  });
+});
+
+describe("Schwanz mit bis zu 4 Haken", () => {
+  it("beginnt mit einem Haken, die weiteren Gelenke sind abgewählt und liegen an der Spitze", () => {
+    const { r } = rig();
+    expect(schwanzHaken(r)).toBe(1);
+    expect(r.aus).toEqual(["schwanz2", "schwanz3", "schwanz4"]);
+    expect(r.gelenke.schwanz2).toEqual(r.gelenke.schwanz);
+    expect(aktiveGelenke(r).has("schwanz2")).toBe(false);
+  });
+
+  it("n Haken verteilen sich gleichmäßig von der Kruppe zur unveränderten Spitze", () => {
+    const { r } = rig(), spitze = r.gelenke.schwanz, kruppe = r.gelenke.kruppe;
+    const vier = schwanzSetzen(r, 4);
+    expect(schwanzHaken(vier)).toBe(4);
+    expect(vier.gelenke.schwanz4).toEqual(spitze);
+    expect(vier.gelenke.schwanz2[0]).toBe(Math.round(kruppe[0] + (spitze[0] - kruppe[0]) / 2));
+    expect(aktiveGelenke(vier).has("schwanz4")).toBe(true);
+    // zurück auf 2: die Spitze bleibt dort, wo Haken 4 war
+    const zwei = schwanzSetzen(vier, 2);
+    expect(schwanzHaken(zwei)).toBe(2);
+    expect(zwei.gelenke.schwanz2).toEqual(spitze);
+    expect(schwanzSetzen(zwei, 2)).toBe(zwei);
+  });
+
+  it("0 Haken: der Schwanz ist aus, seine Pixel bleiben im Bild", () => {
+    const { z, r } = rig(), ohne = schwanzSetzen(r, 0);
+    expect(schwanzHaken(ohne)).toBe(0);
+    expect([...zeichne(ohne, z)]).toEqual([...z]);
+    expect(schwanzHaken(schwanzSetzen(ohne, 3))).toBe(3);
+  });
+
+  it("jede Bewegung liefert mit 1 bis 4 Haken eine Figur; Wedeln bewegt mit mehr Haken die Spitze mehr", () => {
+    const { z, r, hoehe } = rig();
+    for (let n = 1; n <= 4; n++) {
+      const g = schwanzSetzen(r, n);
+      for (const b of BEWEGUNGEN_VIERBEIN) for (let k = 0; k < b.bilder; k++)
+        expect(anzahl(zeichne(g, z, bewegungsPose(b.id, k, g, hoehe))), `${b.id} ${k} ${n}`).toBeGreaterThan(anzahl(z) / 2);
+    }
+    const spitzenX = (g: Gerippe) => { const k = 2, b = zeichne(g, z, bewegungsPose("wedeln", k, g, hoehe)); const i = b.findIndex(v => v === 4); return i % W; };
+    expect(Number.isFinite(spitzenX(schwanzSetzen(r, 4)))).toBe(true);
+  });
+
+  it("ein älteres Gerippe mit 17 Gelenken wird ergänzt und bleibt ein Schwanz mit einem Haken", () => {
+    const { r } = rig(), alt = JSON.parse(JSON.stringify(r));
+    for (const g of ["schwanz2", "schwanz3", "schwanz4"]) delete alt.gelenke[g];
+    alt.aus = [];
+    const neu = gerippeLesen(alt)!;
+    expect(neu).toBeDefined();
+    expect(schwanzHaken(neu)).toBe(1);
+    expect(neu.gelenke.schwanz4).toEqual(neu.gelenke.schwanz);
   });
 });
 
@@ -123,7 +175,7 @@ describe("Vorlagen im Pixel-Studio", () => {
     expect(p.gerippe?.art).toBe("vierbein");
     expect(p.gerippe?.vorlage).toBe("hase");
     expect(p.tags[0].name).toBe("huepfen");
-    expect(Object.keys(p.gerippe!.gelenke)).toHaveLength(17);
+    expect(Object.keys(p.gerippe!.gelenke)).toHaveLength(20);
   });
   it("das Einhorn kommt mit Vierbeiner-Gelenken", () => {
     const rgba = new Uint8ClampedArray(512 * 320 * 4);

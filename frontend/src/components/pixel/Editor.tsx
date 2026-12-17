@@ -19,7 +19,7 @@ import { gif } from "@/lib/pixel/export";
 import { BEWEGUNGEN, BEWEGUNGS_GRUPPEN, bewegungAufBereich, bewegungEinfuegen, bewegungsPlatz, STANDARD_BEWEGUNG, WAFFEN, WAFFEN_START, type BewegungsOptionen } from "@/lib/pixel/animation";
 import { effektAufBereich, EFFEKTE, heldIn, istEffekt, PHASEN, zwischenbilder, type PhasenWahl } from "@/lib/pixel/effekte";
 import { neuerModifier, type Modifier } from "@/lib/pixel/modifier";
-import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
+import { aufGewaehlteBilder, bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
 import { bildCanvas, bildDateiLesen, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
 import { meldung, SCHACH } from "./PixelStudio";
 import { Fenster, useDialog } from "./Dialog";
@@ -1287,7 +1287,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       { text: "Auswahl aufheben", taste: "Esc", aus: !auswahl.current, tun: auswahlAufheben },
       { text: "✂️ Auswahl → neue Ebene", aus: !auswahl.current || p.ebenen.length >= MAX_EBENEN, tun: () => auswahlAufEbene("Auswahl") },
     ] as Eintrag[] },
-    { titel: "Bild", eintraege: bildEintraege({ dlg, p, farbe, aendern, zelle, ebene: ebeneOk, bild: bildOk, einpassen, meldung: setFehler,
+    { titel: "Bild", eintraege: bildEintraege({ dlg, p, farbe, aendern, zelle, ebene: ebeneOk, bild: bildOk, von, bis, einpassen, meldung: setFehler,
       neuesProjekt: (n, q) => kopieren(n, zuDaten(q)).catch(e => setFehler(meldung(e))), name, format: () => setFormatOffen([p.breite, p.hoehe]),
       farbenAnpassen: () => korrSetzen({ alt: [...p.palette], k: KORR_NEUTRAL, vorher: false }), rampe: () => setRampeOffen(true) }) }] : []),
     { titel: "Ansicht", eintraege: [
@@ -2039,19 +2039,20 @@ function Vorschau({ p, ver, bild, bereich, abspielen, setAbspielen, kachel3 }: {
   );
 }
 
-/** Menü »Bild«: Befehle für das aktuelle Bild, alle Bilder der Ebene und das ganze Projekt */
-function bildEintraege({ dlg, p, farbe, aendern, zelle, ebene, bild, einpassen, meldung: melde, neuesProjekt, name, format, farbenAnpassen, rampe }: {
+/** Menü »Bild«: Befehle für die gewählten Bilder (sonst das aktuelle), alle Bilder der Ebene und das ganze Projekt */
+function bildEintraege({ dlg, p, farbe, aendern, zelle, ebene, bild, von, bis, einpassen, meldung: melde, neuesProjekt, name, format, farbenAnpassen, rampe }: {
   dlg: Dlg; p: Projekt; farbe: [number, number]; aendern: (f: () => void) => void; zelle: () => Uint8Array; ebene: string; bild: number;
+  /** gewählte Bilder der Zeitleiste (von…bis, einschließlich): die Befehle für »dieses Bild« wirken auf alle */ von: number; bis: number;
   einpassen: () => void; meldung: (t: string) => void; neuesProjekt: (name: string, q: Projekt) => void; name: string; format: () => void; farbenAnpassen: () => void; rampe: () => void;
 }): Eintrag[] {
   const zellen = (alle: boolean, f: (z: Uint8Array) => Uint8Array, formen?: (v: number) => number) => aendern(() => {
     if (formen) formFarben(p, formen, ebene);
     if (alle) p.zellen[ebene] = p.zellen[ebene].map(f);
-    else p.zellen[ebene][bild] = f(zelle());
+    else aufGewaehlteBilder(p, ebene, von, bis, bild, f);
   });
   return [
     { text: "🎨 Farben anpassen …", titel: "Helligkeit, Kontrast, Gamma, Sättigung, Farbton, Farbbalance R/G/B, Graustufen, Negativ — mit Vorschau auf der Leinwand", tun: farbenAnpassen },
-    { kopf: "Aktive Ebene, dieses Bild" },
+    { kopf: von < bis ? `Aktive Ebene, gewählte Bilder ${von + 1}–${bis + 1}` : "Aktive Ebene, dieses Bild" },
     { text: "⇆ Spiegeln (links/rechts)", tun: () => zellen(false, z => spiegelnH(z, p.breite, p.hoehe)) },
     { text: "⇅ Spiegeln (oben/unten)", tun: () => zellen(false, z => spiegelnV(z, p.breite, p.hoehe)) },
     { text: "◻ Umriss in linker Farbe", aus: !farbe[0], tun: () => zellen(false, z => umriss(z, p.breite, p.hoehe, farbe[0])), titel: "durchsichtige Pixel neben belegten bekommen die linke Farbe" },

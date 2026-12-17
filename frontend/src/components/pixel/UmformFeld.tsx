@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { DREHEN_180, DREHEN_LINKS, DREHEN_RECHTS, SPIEGELN_H, SPIEGELN_V, skalierenAuf, type Umformung } from "@/lib/pixel/umformen";
+import { DREHEN_180, DREHEN_LINKS, DREHEN_RECHTS, drehenUm, SPIEGELN_H, SPIEGELN_V, skalierenAuf, type Umformung } from "@/lib/pixel/umformen";
 
 const MAX_KANTE = 512;
 
@@ -25,6 +25,8 @@ export function UmformFeld({ art, e, setze, bereich, auswahl, bilder, ebenen, tu
   // eingetippte Maße gelten nur für den Bereich, für den sie getippt wurden
   const [masse, setMaße] = useState<{ fuer: string; b: number; h: number } | null>(null);
   const [halten, setHalten] = useState(true);
+  const [winkel, setWinkel] = useState(45);
+  const gradOk = (v: number) => Math.max(-360, Math.min(360, Math.round(v) || 0));
   const fuer = bereich ? `${bereich.w}x${bereich.h}` : "";
   const b = masse?.fuer === fuer ? masse.b : bereich?.w ?? 0, h = masse?.fuer === fuer ? masse.h : bereich?.h ?? 0;
   const kante = (v: number) => Math.max(1, Math.min(MAX_KANTE, Math.round(v) || 1));
@@ -57,11 +59,18 @@ export function UmformFeld({ art, e, setze, bereich, auswahl, bilder, ebenen, tu
           <Haken an={halten} setze={setHalten} titel="Breite und Höhe ändern sich im gleichen Verhältnis">🔗</Haken>
           <button className="btn-primary py-0.5 px-2 text-xs" disabled={b === bereich.w && h === bereich.h} onClick={() => tun(skalierenAuf(b, h), modus)}>✔ Skalieren</button>
         </div>
+        <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-line">
+          <span className="text-muted">Drehen um</span>
+          <input type="number" className="input w-16 py-0 text-xs" aria-label="Drehwinkel in Grad" min={-360} max={360} step={1} value={winkel} onChange={ev => setWinkel(gradOk(+ev.target.value))} />
+          <span>°</span>
+          <button className="btn-primary py-0.5 px-2 text-xs" disabled={winkel % 360 === 0} title="plus = im Uhrzeigersinn, minus = dagegen" onClick={() => tun(drehenUm(winkel), modus)}>✔ Drehen</button>
+          {[-45, 45].map(g => <button key={g} className="chip px-1.5" title={`um ${Math.abs(g)}° ${g > 0 ? "im Uhrzeigersinn" : "gegen den Uhrzeigersinn"}`} onClick={() => tun(drehenUm(g), modus)}>{g > 0 ? "↻" : "↺"} {Math.abs(g)}°</button>)}
+        </div>
         <div className="flex flex-wrap gap-1">
           <button className="chip px-1.5" title="doppelt so groß" disabled={bereich.w * 2 > MAX_KANTE || bereich.h * 2 > MAX_KANTE} onClick={() => tun(skalierenAuf(bereich.w * 2, bereich.h * 2), modus)}>×2</button>
           <button className="chip px-1.5" title="halb so groß" disabled={bereich.w < 2 && bereich.h < 2} onClick={() => tun(skalierenAuf(kante(bereich.w / 2), kante(bereich.h / 2)), modus)}>×½</button>
         </div>
-        <span className="text-muted">Ohne Glätten, die Mitte bleibt. Was über die Leinwand hinausragt, wird abgeschnitten.</span>
+        <span className="text-muted">Drehwinkel von −360° bis 360°: plus = im Uhrzeigersinn. Der Ausschnitt wird größer, damit alles hineinpasst. Ohne Glätten, die Mitte bleibt. Was über die Leinwand hinausragt, wird abgeschnitten.</span>
       </>}
       <div className="flex flex-wrap items-center gap-3 pt-1 border-t border-line">
         <Haken an={e.alleBilder} setze={v => setze({ ...e, alleBilder: v })} titel={`dasselbe in allen ${bilder} Bildern`}>alle Bilder</Haken>

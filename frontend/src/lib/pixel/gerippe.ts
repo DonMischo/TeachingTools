@@ -34,11 +34,16 @@ export const VIER_GELENKE = [
   "nase", "genick", "widerrist", "kruppe", "schwanz",
   "bugL", "vknieL", "vfussL", "bugR", "vknieR", "vfussR",
   "huefteL", "sprungL", "hfussL", "huefteR", "sprungR", "hfussR",
+  // Schwanz mit bis zu vier Gliedern: »schwanz« ist das Ende des ersten, die weiteren hängen hinten an (alte Dateien bleiben gültig)
+  "schwanz2", "schwanz3", "schwanz4",
 ] as const;
 export const VIER_TEILE = [
   "rumpf", "hals", "kopf", "schwanz",
   "oberVL", "unterVL", "oberVR", "unterVR", "oberHL", "unterHL", "oberHR", "unterHR",
+  "schwanz2", "schwanz3", "schwanz4",
 ] as const;
+/** Schwanzglieder in der Reihenfolge von der Kruppe zur Spitze; ihre Endgelenke heißen genauso */
+export const SCHWANZ_GLIEDER = ["schwanz", "schwanz2", "schwanz3", "schwanz4"] as const;
 
 interface Bauteil { a: string; b: string | null; eltern: string | null; dick: number }
 /** Ein Bauplan: Gelenke, Glieder (Eltern vor Kindern), wo sich Glieder beugen, Ansatz-Glieder, übernehmbare Beinpaare */
@@ -61,6 +66,9 @@ const VIER_BAU: Record<string, Bauteil> = {
   hals: { a: "widerrist", b: "genick", eltern: "rumpf", dick: 0.09 },
   kopf: { a: "genick", b: "nase", eltern: "hals", dick: 0.09 },
   schwanz: { a: "kruppe", b: "schwanz", eltern: "rumpf", dick: 0.05 },
+  schwanz2: { a: "schwanz", b: "schwanz2", eltern: "schwanz", dick: 0.045 },
+  schwanz3: { a: "schwanz2", b: "schwanz3", eltern: "schwanz2", dick: 0.04 },
+  schwanz4: { a: "schwanz3", b: "schwanz4", eltern: "schwanz3", dick: 0.035 },
   ...Object.fromEntries((["L", "R"] as const).flatMap(s => [
     [`oberV${s}`, { a: `bug${s}`, b: `vknie${s}`, eltern: "rumpf", dick: 0.07 }],
     [`unterV${s}`, { a: `vknie${s}`, b: `vfuss${s}`, eltern: `oberV${s}`, dick: 0.05 }],
@@ -71,21 +79,21 @@ const VIER_BAU: Record<string, Bauteil> = {
 const vorder = (s: Seite) => [`oberV${s}`, `unterV${s}`], hinter = (s: Seite) => [`oberH${s}`, `unterH${s}`];
 const VIERBEINER: Bauplan = {
   art: "vierbein", gelenke: VIER_GELENKE, teile: VIER_TEILE, bau: VIER_BAU,
-  beugen: ["hals", "kopf", "unterVL", "unterVR", "unterHL", "unterHR"],
+  beugen: ["hals", "kopf", "unterVL", "unterVR", "unterHL", "unterHR", "schwanz2", "schwanz3", "schwanz4"],
   ansatz: t => t === "hals" || t === "kopf" || t === "schwanz" || t.startsWith("ober"),
   paare: [{ feld: "arm", label: "Vorderbein", teile: vorder }, { feld: "bein", label: "Hinterbein", teile: hinter }],
   glieder: [
     { id: "kopf", label: "Kopf", teile: ["kopf"], farbe: "#f59e0b" },
     { id: "hals", label: "Hals", teile: ["hals"], farbe: "#eab308" },
     { id: "rumpf", label: "Rumpf", teile: ["rumpf"], farbe: "#64748b" },
-    { id: "schwanz", label: "Schwanz", teile: ["schwanz"], farbe: "#a855f7" },
+    { id: "schwanz", label: "Schwanz", teile: [...SCHWANZ_GLIEDER], farbe: "#a855f7" },
     { id: "vL", label: "Vorderbein links", teile: vorder("L"), farbe: "#ef4444" },
     { id: "vR", label: "Vorderbein rechts", teile: vorder("R"), farbe: "#3b82f6" },
     { id: "hL", label: "Hinterbein links", teile: hinter("L"), farbe: "#d946ef" },
     { id: "hR", label: "Hinterbein rechts", teile: hinter("R"), farbe: "#22c55e" },
   ],
   // Seitenansicht: die Beine der hinteren Seite zuerst, dann Schwanz, Rumpf, Hals, Kopf, vorn die Beine der vorderen Seite
-  reihe: r => { const h = r.hinten, v: Seite = h === "L" ? "R" : "L"; return [...vorder(h), ...hinter(h), "schwanz", "rumpf", "hals", "kopf", ...hinter(v), ...vorder(v)]; },
+  reihe: r => { const h = r.hinten, v: Seite = h === "L" ? "R" : "L"; return [...vorder(h), ...hinter(h), ...SCHWANZ_GLIEDER, "rumpf", "hals", "kopf", ...hinter(v), ...vorder(v)]; },
 };
 
 /** Gelenk am Anfang, Ende, Eltern-Glied und Dicke (Anteil der Figurenhöhe) */
@@ -177,6 +185,7 @@ export function standardGelenke(z: Uint8Array, w: number, h: number, art?: Art, 
   if (art === "vierbein") {
     const vl = VIER_VORLAGEN.find(x => x.id === vorlage) ?? VIER_VORLAGEN[0], v = vl.gelenke, aus = {} as Gelenke;
     for (const g of VIER_GELENKE) {
+      if (/^schwanz\d$/.test(g)) { aus[g] = aus.schwanz; continue; } // weitere Schwanzgelenke warten an der Spitze
       const fern = g.endsWith("R"), q = v[fern ? g.slice(0, -1) + "L" : g];
       aus[g] = p(q[0] + (fern ? vl.fern[/^(bug|vknie|vfuss)/.test(g) ? 0 : 1] : 0), q[1]);
     }
@@ -198,9 +207,34 @@ export function gelenkeSpiegeln(g: Gelenke, z: Uint8Array, w: number): Gelenke {
   return Object.fromEntries(Object.entries(g).map(([id, [x, y]]) => [id, [k.x0 + k.x1 - x, y]])) as Gelenke;
 }
 
+/** wie viele Schwanzglieder (Haken) eingeschaltet sind: 0 bis 4 (nur Vierbeiner) */
+export function schwanzHaken(r: Pick<Gerippe, "art" | "aus">): number {
+  if (r.art !== "vierbein") return 0;
+  let n = 0;
+  while (n < SCHWANZ_GLIEDER.length && !r.aus.includes(SCHWANZ_GLIEDER[n])) n++;
+  return n;
+}
+
+/**
+ * Schwanz auf `n` Haken (0–4) stellen. Die Spitze bleibt, wo sie ist; die Haken dazwischen kommen gleichmäßig auf die
+ * Linie von der Kruppe zur Spitze. Die ungenutzten Gelenke warten an der Spitze.
+ */
+export function schwanzSetzen(r: Gerippe, n: number): Gerippe {
+  if (r.art !== "vierbein") return r;
+  n = Math.max(0, Math.min(SCHWANZ_GLIEDER.length, Math.round(n)));
+  const n0 = schwanzHaken(r), aus = [...r.aus.filter(t => !SCHWANZ_GLIEDER.includes(t as never)), ...SCHWANZ_GLIEDER.slice(n)];
+  if (n === n0 && aus.length === r.aus.length && aus.every(t => r.aus.includes(t))) return r;
+  if (n === n0 || n === 0 || n0 === 0) return { ...r, aus };
+  const g = { ...r.gelenke }, tip = g[SCHWANZ_GLIEDER[n0 - 1]], von = g.kruppe;
+  SCHWANZ_GLIEDER.forEach((id, i) => {
+    g[id] = i < n ? [Math.round(von[0] + (tip[0] - von[0]) * (i + 1) / n), Math.round(von[1] + (tip[1] - von[1]) * (i + 1) / n)] : [...tip];
+  });
+  return { ...r, gelenke: g, aus };
+}
+
 export const neuesGerippe = (z: Uint8Array, w: number, h: number, art?: Art, vorlage?: string): Gerippe =>
   art === "vierbein"
-    ? { art, vorlage: VIER_VORLAGEN.some(v => v.id === vorlage) ? vorlage : VIER_VORLAGEN[0].id, gelenke: standardGelenke(z, w, h, art, vorlage), manuell: "", ansicht: "seite", links: false, hinten: "L", aus: [], dunkel: true }
+    ? { art, vorlage: VIER_VORLAGEN.some(v => v.id === vorlage) ? vorlage : VIER_VORLAGEN[0].id, gelenke: standardGelenke(z, w, h, art, vorlage), manuell: "", ansicht: "seite", links: false, hinten: "L", aus: SCHWANZ_GLIEDER.slice(1), dunkel: true }
     : { gelenke: standardGelenke(z, w, h), manuell: "", ansicht: "vorn", links: false, hinten: "L", aus: [], dunkel: false };
 
 /** gespeichertes Gerippe tolerant einlesen */
@@ -209,6 +243,9 @@ export function gerippeLesen(roh: unknown): Gerippe | undefined {
   if (!o || typeof o !== "object" || !o.gelenke) return undefined;
   const art: Art | undefined = o.art === "vierbein" ? "vierbein" : undefined, plan = bauplan(art);
   const gelenke = {} as Gelenke;
+  // ältere Vierbeiner kennen nur einen Schwanz mit einem Glied: die weiteren Gelenke liegen an der Spitze und sind abgewählt
+  const neuAus: string[] = [];
+  if (art && o.gelenke.schwanz) for (const g of SCHWANZ_GLIEDER.slice(1)) if (!o.gelenke[g]) { o.gelenke[g] = o.gelenke.schwanz; neuAus.push(g); }
   for (const g of plan.gelenke) {
     const v = o.gelenke[g];
     if (!Array.isArray(v) || !v.every(n => Number.isFinite(n))) return undefined;
@@ -218,7 +255,7 @@ export function gerippeLesen(roh: unknown): Gerippe | undefined {
   return {
     ...(art ? { art, ...(VIER_VORLAGEN.some(v => v.id === o.vorlage) ? { vorlage: o.vorlage } : {}) } : {}),
     gelenke, manuell: typeof o.manuell === "string" ? o.manuell : "", ansicht: o.ansicht === "seite" ? "seite" : "vorn", links: !!o.links,
-    hinten: seite(o.hinten) ?? "L", aus: Array.isArray(o.aus) ? o.aus.filter(t => plan.teile.includes(t)) : [],
+    hinten: seite(o.hinten) ?? "L", aus: [...(Array.isArray(o.aus) ? o.aus.filter(t => plan.teile.includes(t)) : []), ...neuAus.filter(t => !o.aus?.includes(t))],
     ...(seite(o.arm) ? { arm: seite(o.arm) } : {}), ...(seite(o.bein) ? { bein: seite(o.bein) } : {}), dunkel: !!o.dunkel,
   };
 }
@@ -461,6 +498,12 @@ function vierPose(b: VierbeinBewegung, k: number, r: Gerippe, hoehe: number): Po
     richtung[ober] = m * o;
     richtung[unter] = m * (v ? o - beuge : ruheU + 0.4 * (o - ruheO) - beuge);
   };
+  // Schwanz: mit einem Haken wie bisher, mit mehreren verteilt sich der Ausschlag, die Spitze hinkt etwas nach (Peitschenwelle)
+  const nSchwanz = Math.max(1, schwanzHaken(r));
+  const schwanz = (amp: number, f: (lag: number) => number) => {
+    if (nSchwanz === 1) { dreh.schwanz = m * amp * f(0); return; }
+    SCHWANZ_GLIEDER.slice(0, nSchwanz).forEach((id, i) => { dreh[id] = m * (amp * 1.3 / nSchwanz) * f(0.08 * i); });
+  };
   const alle = (phasen: { HL: number; VL: number; HR: number; VR: number }, sv: number, sh: number, kv: number, kh: number) => {
     bein(false, "L", phasen.HL, sh, kh, -14, 8); bein(true, "L", phasen.VL, sv, kv, 0, 0);
     bein(false, "R", phasen.HR, sh, kh, -14, 8); bein(true, "R", phasen.VR, sv, kv, 0, 0);
@@ -476,7 +519,7 @@ function vierPose(b: VierbeinBewegung, k: number, r: Gerippe, hoehe: number): Po
       const hub = Math.abs(Math.sin(SCHWING * t * 2));
       versatz.rumpf = [0, -Math.round(hoehe * 0.04 * hub)];
       dreh.kopf = m * 3 * Math.sin(SCHWING * t * 2);
-      dreh.schwanz = m * -8 * hub;
+      schwanz(-8, () => hub);
       return { richtung, dreh, versatz, boden: true };
     }
     case "galopp": {
@@ -486,7 +529,7 @@ function vierPose(b: VierbeinBewegung, k: number, r: Gerippe, hoehe: number): Po
       versatz.rumpf = [0, -Math.round(hoehe * 0.09 * hub)];
       dreh.rumpf = m * 3.5 * Math.sin(SCHWING * (t - 0.15));
       dreh.hals = m * 5 * Math.sin(SCHWING * (t - 0.1));
-      dreh.schwanz = m * -14 * hub;
+      schwanz(-14, () => hub);
       return { richtung, dreh, versatz };
     }
     case "huepfen": {
@@ -505,11 +548,11 @@ function vierPose(b: VierbeinBewegung, k: number, r: Gerippe, hoehe: number): Po
     case "grasen": {
       const e = 0.5 - 0.5 * Math.cos(SCHWING * t);
       dreh.hals = m * 58 * e; dreh.kopf = m * 14 * e;
-      dreh.schwanz = m * 9 * Math.sin(SCHWING * t * 2);
+      schwanz(9, l => Math.sin(SCHWING * (t - l) * 2));
       return { dreh, boden: true };
     }
     case "wedeln":
-      dreh.schwanz = m * 28 * Math.sin(SCHWING * t);
+      schwanz(28, l => Math.sin(SCHWING * (t - l)));
       dreh.kopf = m * 3 * Math.sin(SCHWING * (t - 0.2));
       return { dreh };
     case "scharren": {

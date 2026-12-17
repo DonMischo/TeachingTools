@@ -119,6 +119,15 @@ export function einbacken(p: Projekt, ebene: string) {
   e.mods = [];
 }
 
+/**
+ * Befehle des Menüs »Bild« für »dieses Bild«: gibt es mehrere gewählte Bilder (`von` < `bis`, einschließlich), wirken sie
+ * auf alle, sonst nur auf Bild `bild`. `f` bekommt die Zelle und liefert die neue.
+ */
+export function aufGewaehlteBilder(p: Projekt, ebene: string, von: number, bis: number, bild: number, f: (z: Uint8Array) => Uint8Array) {
+  if (von < bis) for (let k = von; k <= bis; k++) p.zellen[ebene][k] = f(p.zellen[ebene][k]);
+  else p.zellen[ebene][bild] = f(p.zellen[ebene][bild]);
+}
+
 /** Pixel innerhalb eines Bereichs um (dx, dy) schieben; was hinausfällt, kommt gegenüber wieder herein */
 export function bereichSchieben(z: Uint8Array, w: number, r: Rahmen, dx: number, dy: number) {
   const teil = new Uint8Array(r.w * r.h);

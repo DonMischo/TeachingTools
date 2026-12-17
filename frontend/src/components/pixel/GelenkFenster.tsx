@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { dekodiere, hexZuRgb, kodiere, MAX_BILDER, type Projekt } from "@/lib/pixel/dokument";
 import {
-  aktiveGelenke, bauplan, bewegungenFuer, gelenkeSpiegeln, bewegungInfo, bewegungsPose, neuesGerippe, puppe, standardGelenke, stellen, umfang, VIER_VORLAGEN, zuordnen,
+  aktiveGelenke, bauplan, schwanzHaken, schwanzSetzen, bewegungenFuer, gelenkeSpiegeln, bewegungInfo, bewegungsPose, neuesGerippe, puppe, standardGelenke, stellen, umfang, VIER_VORLAGEN, zuordnen,
   type Art, type Bewegung, type Gerippe, type Seite,
 } from "@/lib/pixel/gerippe";
 import { abtoenTabelle } from "@/lib/pixel/abtoenen";
@@ -24,7 +24,7 @@ const KNOCHEN_VIER: [string, string][] = [
   ["bugL", "widerrist"], ["bugR", "widerrist"], ["huefteL", "kruppe"], ["huefteR", "kruppe"],
 ];
 const GELENK_NAME: Record<string, string> = {
-  nase: "Nase", genick: "Genick", widerrist: "Widerrist (Halsansatz)", kruppe: "Kruppe (Hüfte)", schwanz: "Schwanzspitze",
+  nase: "Nase", genick: "Genick", widerrist: "Widerrist (Halsansatz)", kruppe: "Kruppe (Hüfte)", schwanz: "Schwanz-Haken 1", schwanz2: "Schwanz-Haken 2", schwanz3: "Schwanz-Haken 3", schwanz4: "Schwanz-Haken 4",
   bugL: "Bug links (Schulter)", vknieL: "Vorderknie links", vfussL: "Vorderhuf links", bugR: "Bug rechts (Schulter)", vknieR: "Vorderknie rechts", vfussR: "Vorderhuf rechts",
   sprungL: "Sprunggelenk links", hfussL: "Hinterhuf links", sprungR: "Sprunggelenk rechts", hfussR: "Hinterhuf rechts",
   kopf: "Scheitel", hals: "Hals", becken: "Becken",
@@ -33,7 +33,7 @@ const GELENK_NAME: Record<string, string> = {
 };
 const teilName = (t: string) => {
   const s = t.endsWith("L") ? " links" : t.endsWith("R") ? " rechts" : "", n = s ? t.slice(0, -1) : t;
-  return ({ rumpf: "Rumpf", kopf: "Kopf", hals: "Hals", schwanz: "Schwanz", oberarm: "Oberarm", unterarm: "Unterarm", hand: "Hand", oberschenkel: "Oberschenkel", unterschenkel: "Unterschenkel",
+  return ({ rumpf: "Rumpf", kopf: "Kopf", hals: "Hals", schwanz: "Schwanz", schwanz2: "Schwanz 2", schwanz3: "Schwanz 3", schwanz4: "Schwanz 4", oberarm: "Oberarm", unterarm: "Unterarm", hand: "Hand", oberschenkel: "Oberschenkel", unterschenkel: "Unterschenkel",
     oberV: "Vorderbein oben", unterV: "Vorderbein unten", oberH: "Hinterbein oben", unterH: "Hinterbein unten" } as Record<string, string>)[n] + s;
 };
 /** Kantenlänge der Figurenansicht in Bildschirmpixeln */
@@ -205,12 +205,17 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
             </div>
             <fieldset className="flex flex-wrap gap-x-3 gap-y-1">
               <legend className="text-xs font-bold text-muted" title="Abgewählte Glieder verlieren ihre Gelenke. Ihre Pixel gehören dann zum nächsten Glied und bleiben im Bild.">Glieder mit Gelenken</legend>
-              {plan.glieder.map(g => (
+              {plan.glieder.filter(g => !(vier && g.id === "schwanz")).map(g => (
                 <label key={g.id} className="flex items-center gap-1">
                   <input type="checkbox" checked={!g.teile.every(t => r.aus.includes(t))}
                     onChange={e => setR({ ...r, aus: e.target.checked ? r.aus.filter(t => !g.teile.includes(t)) : [...r.aus, ...g.teile] })} />
                   <span className="inline-block w-2 h-2 rounded-full" style={{ background: g.farbe }} />{g.label}</label>
               ))}
+              {vier && <label className="flex items-center gap-1" title="Der Schwanz kann bis zu vier Haken haben. Die Spitze bleibt, wo sie ist; die Haken verteilen sich gleichmäßig.">
+                <span className="inline-block w-2 h-2 rounded-full" style={{ background: plan.glieder.find(g => g.id === "schwanz")!.farbe }} />Schwanz
+                <select className="input text-xs py-0.5" value={schwanzHaken(r)} onChange={e => setR(schwanzSetzen(r, +e.target.value))}>
+                  {[[0, "aus"], [1, "1 Haken"], [2, "2 Haken"], [3, "3 Haken"], [4, "4 Haken"]].map(([v, n]) => <option key={v} value={v}>{n}</option>)}
+                </select></label>}
               <p className="basis-full text-xs text-muted">Abgewählte Glieder verlieren ihre Gelenke, ihre Pixel bleiben im Bild und bewegen sich mit dem nächsten Glied (z. B. Beine ab bei einer schwebenden Figur).</p>
             </fieldset>
             <fieldset className="flex flex-wrap gap-2 items-center">

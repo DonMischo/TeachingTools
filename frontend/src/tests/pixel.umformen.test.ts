@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bereichUmformen, DREHEN_LINKS, DREHEN_RECHTS, inhaltsRahmen, skalierenAuf, SPIEGELN_H, SPIEGELN_V } from "@/lib/pixel/umformen";
+import { bereichUmformen, DREHEN_180, DREHEN_LINKS, DREHEN_RECHTS, inhaltsRahmen, drehenUm, skalierenAuf, SPIEGELN_H, SPIEGELN_V } from "@/lib/pixel/umformen";
 
 const W = 10, H = 10;
 const zelle = (punkte: [number, number, number][]) => { const z = new Uint8Array(W * H); for (const [x, y, v] of punkte) z[y * W + x] = v; return z; };
@@ -48,6 +48,37 @@ describe("Pixel-Studio: Spiegeln und Transformieren", () => {
     expect(bei(z, 3, 3)).toBe(2); expect(bei(z, 6, 6)).toBe(3);
     const rand = zelle([[8, 8, 1], [9, 8, 1], [8, 9, 1], [9, 9, 1]]);
     expect(bereichUmformen(rand, W, H, { x: 8, y: 8, w: 2, h: 2 }, skalierenAuf(6, 6))?.w).toBe(4); // x 6…11 → bis 9 abgeschnitten
+  });
+
+  it("Drehen um Winkel: Vielfache von 90° sind exakt, 360° und 0° ändern nichts", () => {
+    const t = { teil: Uint8Array.from([1, 2, 3, 4, 5, 6]), w: 3, h: 2 };
+    expect(drehenUm(90)(t)).toEqual(DREHEN_RECHTS(t));
+    expect(drehenUm(-90)(t)).toEqual(DREHEN_LINKS(t));
+    expect(drehenUm(270)(t)).toEqual(DREHEN_LINKS(t));
+    expect(drehenUm(180)(t)).toEqual(DREHEN_180(t));
+    expect(drehenUm(-180)(t)).toEqual(DREHEN_180(t));
+    expect(drehenUm(360)(t)).toBe(t);
+    expect(drehenUm(-360)(t)).toBe(t);
+  });
+
+  it("Drehen um 45°: der Ausschnitt wächst, es entstehen keine neuen Farben, die Fläche bleibt ungefähr", () => {
+    const n = 8, teil = new Uint8Array(n * n).fill(3);
+    const r = drehenUm(45)({ teil, w: n, h: n });
+    expect(r.w).toBe(Math.ceil(n * Math.SQRT2)); expect(r.h).toBe(r.w);
+    expect([...new Set(r.teil)].sort()).toEqual([0, 3]);
+    const flaeche = r.teil.filter(v => v).length;
+    expect(flaeche).toBeGreaterThan(n * n * 0.85); expect(flaeche).toBeLessThan(n * n * 1.15);
+    // die Ecken des neuen Ausschnitts sind leer, die Mitte gefüllt
+    expect(r.teil[0]).toBe(0); expect(r.teil[Math.floor(r.h / 2) * r.w + Math.floor(r.w / 2)]).toBe(3);
+  });
+
+  it("Drehen um +30° und −30° kippt einen waagrechten Balken in entgegengesetzte Richtungen", () => {
+    const teil = new Uint8Array(12 * 3).fill(0); for (let x = 0; x < 12; x++) for (let y = 1; y < 2; y++) teil[y * 12 + x] = 1;
+    const hoehe = (r: { teil: Uint8Array; w: number }, links: boolean) => { const x = links ? 1 : r.w - 2; for (let y = 0; y * r.w < r.teil.length; y++) if (r.teil[y * r.w + x]) return y; return -1; };
+    const plus = drehenUm(30)({ teil, w: 12, h: 3 }), minus = drehenUm(-30)({ teil, w: 12, h: 3 });
+    // im Uhrzeigersinn: das rechte Ende senkt sich, das linke hebt sich
+    expect(hoehe(plus, false)).toBeGreaterThan(hoehe(plus, true));
+    expect(hoehe(minus, false)).toBeLessThan(hoehe(minus, true));
   });
 
   it("Inhaltsrahmen umfasst mehrere Zellen, leer = null", () => {
