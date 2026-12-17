@@ -16,7 +16,7 @@ import {
   skalieren, spiegelnH, spiegelnV, spiegelpunkte, umfaerben, umriss, verschieben, type Punkt,
 } from "@/lib/pixel/werkzeuge";
 import { gif } from "@/lib/pixel/export";
-import { BEWEGUNGEN, BEWEGUNGS_GRUPPEN, bewegungEinfuegen, bewegungsPlatz, STANDARD_BEWEGUNG, WAFFEN, WAFFEN_START, type BewegungsOptionen } from "@/lib/pixel/animation";
+import { BEWEGUNGEN, BEWEGUNGS_GRUPPEN, bewegungAufBereich, bewegungEinfuegen, bewegungsPlatz, STANDARD_BEWEGUNG, WAFFEN, WAFFEN_START, type BewegungsOptionen } from "@/lib/pixel/animation";
 import { effektAufBereich, EFFEKTE, heldIn, istEffekt, PHASEN, zwischenbilder, type PhasenWahl } from "@/lib/pixel/effekte";
 import { neuerModifier, type Modifier } from "@/lib/pixel/modifier";
 import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
@@ -1615,8 +1615,15 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         <BewegungsFeld p={p} bild={bildOk} ebene={ebeneOk} auswahl={auswahl.current} frei={MAX_BILDER - p.bilder.length + 1}
           bereich={[Math.min(...bereich, p.bilder.length - 1), Math.min(Math.max(...bereich), p.bilder.length - 1)]}
           waffeEbene={auswahl.current && p.ebenen.length < MAX_EBENEN ? () => auswahlAufEbene("Waffe") : undefined}
-          los={(o, alle, dauer, auf, neueEbene) => {
+          los={(o, alle, dauer, auf, neueEbene, innen) => {
             const art = BEWEGUNGEN.find(b => b.id === o.art)!;
+            if (innen) {
+              // Bewegung in den gewählten Bildern selbst (mit Auswahl nur deren Teil), keine neuen Bilder
+              const [a, b] = [Math.min(...bereich), Math.min(Math.max(...bereich), p.bilder.length - 1)];
+              aendern(() => { bewegungAufBereich(p, a, b, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, auswahl.current); });
+              setBild(a); setBereich([a, b]); setAbspielen(true); setBewegungOffen(false);
+              return;
+            }
             let n = 0;
             const eart = o.art;
             // Effekt auf eigene Ebene (einzelnes Bild): leere Ebene »Effekt« über der aktiven anlegen und dort malen
@@ -2109,7 +2116,7 @@ function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los
   /** gewählte Bilder der Zeitleiste (Shift+Klick), von…bis */
   bereich: [number, number];
   /** `auf`: Effekt über die gewählten Bilder legen, mit so vielen Zwischenbildern je Lücke */
-  los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number, auf?: { zwischen: number }, neueEbene?: boolean) => void;
+  los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number, auf?: { zwischen: number }, neueEbene?: boolean, innen?: boolean) => void;
 }) {
   const [neueEbene, setNeueEbene] = useState(true);
   const [o, setO] = useState<BewegungsOptionen>({ ...STANDARD_BEWEGUNG, farbBis: Math.min(4, p.palette.length) });
@@ -2126,7 +2133,11 @@ function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los
   const held = effekt ? heldIn(p.ebenen.filter(e => e.sichtbar).map(e => p.zellen[e.id][bild]), p.breite, p.hoehe) : null;
   const eng = !!held && !held.leer && (held.b > p.breite * 0.6 || held.h > p.hoehe * 0.6);
   const auf = !!effekt && mehrere && aufBereich;
-  const zuWenig = auf ? (bis - von + 1) + zwischen * (bis - von) < 2 * abschnitte : frei < 2 * abschnitte;
+  // Bewegung (kein Effekt) auf mehrere gewählte Bilder: sie wirkt in den Bildern selbst, mit Auswahl nur auf deren Teil
+  const innenMoeglich = !effekt && mehrere && !(o.art === "kreiseln" && o.koerper === "ansichten");
+  const [innenWahl, setInnenWahl] = useState<boolean | null>(null);
+  const innen = innenMoeglich && (innenWahl ?? !!auswahl);
+  const zuWenig = auf ? (bis - von + 1) + zwischen * (bis - von) < 2 * abschnitte : innen ? false : frei < 2 * abschnitte;
   // Platzbedarf in der Auswahl: ragt die Bewegung hinaus, wird sie abgeschnitten
   const platz = useMemo(() => {
     if (!auswahl || effekt) return null;
@@ -2179,8 +2190,8 @@ function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los
         <button className="chip" disabled={!waffeEbene} title={waffeEbene ? "die Auswahl aus diesem Bild auf eine neue Ebene »Waffe« legen" : "erst die Waffe auswählen"} onClick={waffeEbene}>✂️ Auswahl → Ebene »Waffe«</button>
       </div>}
       <div className="flex flex-wrap gap-3 items-center">
-        {!auf && zahl(abschnitte > 1 ? "Bilder je Abschnitt" : "Bilder", o.bilder, v => setO({ ...o, bilder: v }), 2, Math.max(2, Math.min(32, Math.floor(frei / abschnitte))))}
-        {zahl("Dauer (ms)", dauer, setDauer, 20, 2000, 10)}
+        {!auf && !innen && zahl(abschnitte > 1 ? "Bilder je Abschnitt" : "Bilder", o.bilder, v => setO({ ...o, bilder: v }), 2, Math.max(2, Math.min(32, Math.floor(frei / abschnitte))))}
+        {!innen && zahl("Dauer (ms)", dauer, setDauer, 20, 2000, 10)}
         {o.art === "verschieben" && <>{zahl("dx", o.dx, v => setO({ ...o, dx: v }), -256, 256)}{zahl("dy", o.dy, v => setO({ ...o, dy: v }), -256, 256)}
           <Haken an={o.umlauf} setze={v => setO({ ...o, umlauf: v })} titel="was hinausgleitet, kommt gegenüber wieder herein">Umlauf</Haken></>}
         {(o.art === "huepfen" || o.art === "wackeln" || o.art === "portal" || o.art === "wiegen") && zahl(o.art === "huepfen" ? "Höhe (px)" : o.art === "portal" ? "Ausschlag (px)" : "Weite (px)", o.weite, v => setO({ ...o, weite: v }), 1, 64)}
@@ -2211,8 +2222,12 @@ function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los
         {effekt?.richtung && <Haken an={!!o.links} setze={v => setO({ ...o, links: v })} titel="sonst nach rechts">nach links</Haken>}
         <Haken an={alle} setze={setAlle} titel="sonst bewegt sich nur die aktive Ebene, die anderen bleiben stehen">alle Ebenen</Haken>
         {effekt && effekt.gruppe !== "teleport" && <Haken an={neueEbene} setze={setNeueEbene} titel="legt eine leere Ebene »Effekt« über der aktiven an und malt den Effekt dorthin; sonst wird auf die aktive Ebene gemalt">Effekt auf neue Ebene</Haken>}
-        <button className="btn-primary py-1" disabled={zuWenig} onClick={() => los(o, alle, dauer, auf ? { zwischen } : undefined, effekt && effekt.gruppe !== "teleport" ? neueEbene : undefined)}>{auf ? `Auf Bilder ${von + 1}–${bis + 1} anwenden` : "Erzeugen"}</button>
+        <button className="btn-primary py-1" disabled={zuWenig} onClick={() => los(o, alle, dauer, auf ? { zwischen } : undefined, effekt && effekt.gruppe !== "teleport" ? neueEbene : undefined, innen)}>{auf || innen ? `Auf Bilder ${von + 1}–${bis + 1} anwenden` : "Erzeugen"}</button>
       </div>
+      {innenMoeglich && <div className="flex flex-wrap items-center gap-3 text-xs rounded border border-line px-2 py-1">
+        <Haken an={innen} setze={setInnenWahl} titel="sonst entstehen neue Bilder hinter dem aktuellen Bild">In den gewählten Bildern {von + 1}–{bis + 1} anwenden{auswahl ? " (nur die Auswahl)" : ""}</Haken>
+        {innen && <span className="text-muted">Es entstehen keine neuen Bilder: Bild {von + 1} wird der Anfang der Bewegung, Bild {bis + 1} das Ende; jedes Bild behält seinen eigenen Inhalt.</span>}
+      </div>}
       {effekt && mehrere && <div className="flex flex-wrap items-center gap-3 text-xs rounded border border-line px-2 py-1">
         <Haken an={aufBereich} setze={setAufBereich} titel="sonst entstehen neue Bilder hinter dem aktuellen Bild">Auf die gewählten Bilder {von + 1}–{bis + 1} anwenden</Haken>
         {aufBereich && <>

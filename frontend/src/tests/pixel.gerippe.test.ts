@@ -1,6 +1,6 @@
 import { ausDaten, klonen, neuesProjekt, schnappschuss, zuDaten } from "@/lib/pixel/dokument";
 import { describe, expect, it } from "vitest";
-import { BEWEGUNGEN_GELENK, bewegungsPose, neuesGerippe, puppe, stellen, umfang, zuordnen, TEILE, type Gerippe } from "@/lib/pixel/gerippe";
+import { aktiveGelenke, BEWEGUNGEN_GELENK, bewegungsPose, neuesGerippe, puppe, stellen, umfang, zuordnen, TEILE, type Gerippe } from "@/lib/pixel/gerippe";
 import { linie } from "@/lib/pixel/werkzeuge";
 
 const W = 32, H = 32;
@@ -52,12 +52,30 @@ describe("Gelenke", () => {
       for (const b of BEWEGUNGEN_GELENK) for (let k = 0; k < b.bilder; k++) expect(anzahl(zeichne(r, z, bewegungsPose(b.id, k, r, 26)))).toBeGreaterThan(anzahl(z) / 2);
     }
   });
-  it("Ausblenden entfernt ein Glied, Übernehmen spiegelt es auf die andere Seite", () => {
+  it("Übernehmen spiegelt ein Glied auf die andere Seite", () => {
     const { z, r } = figur();
-    const ohne = zeichne({ ...r, aus: ["oberarmL", "unterarmL", "handL"] }, z);
-    expect(ohne[18 * W + 8]).toBe(0);
-    const gespiegelt = zeichne({ ...r, arm: "L" }, z);
-    expect(gespiegelt[18 * W + 24]).toBe(3);
+    expect(zeichne({ ...r, arm: "L" }, z)[18 * W + 24]).toBe(3);
+  });
+  it("ein abgewähltes Glied verliert seine Gelenke, seine Pixel bleiben im Bild", () => {
+    const { z, r } = figur(), arm = ["oberarmL", "unterarmL", "handL"];
+    const ohne = { ...r, aus: arm };
+    expect([...zeichne(ohne, z)]).toEqual([...z]); // nichts geht verloren
+    expect(TEILE.filter((_, n) => zuordnen(z, W, r.gelenke, undefined, undefined, arm).includes(n + 1))).not.toContain("unterarmL");
+    const g = aktiveGelenke(ohne);
+    for (const j of ["schulterL", "ellbogenL", "handL"]) expect(g.has(j)).toBe(false);
+    for (const j of ["schulterR", "hals", "becken", "huefteL", "kopf"]) expect(g.has(j)).toBe(true);
+  });
+  it("schwebende Figur: Beine ab, Arme winken, das Kleid unten bleibt stehen", () => {
+    const { z, r } = figur();
+    const ohneBeine = { ...r, aus: ["oberschenkelL", "unterschenkelL", "oberschenkelR", "unterschenkelR"] };
+    const bild = zeichne(ohneBeine, z, bewegungsPose("winken", 0, ohneBeine, 26));
+    for (const [x, y] of [[13, 28], [19, 28], [15, 21]]) expect(bild[y * W + x], `${x},${y}`).toBeGreaterThan(0);
+    // fast alles ist noch da (nur das Stück, das der Arm vorher bedeckt hat, ist mitgewandert)
+    expect(anzahl(bild)).toBeGreaterThan(anzahl(z) * 0.8);
+  });
+  it("sind alle Glieder abgewählt, zählt die Wahl nicht", () => {
+    const { z, r } = figur();
+    expect([...zeichne({ ...r, aus: [...TEILE] }, z)]).toEqual([...z]);
   });
   it("ein gebeugter Ellbogen bleibt ohne Kerbe", () => {
     // waagrechter, 5 Pixel dicker Arm nach rechts; der Unterarm klappt nach oben

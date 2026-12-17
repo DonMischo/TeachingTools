@@ -237,25 +237,39 @@ const abstand = (x: number, y: number, [ax, ay]: [number, number], [bx, by]: [nu
   return Math.hypot(x - ax - t * dx, y - ay - t * dy);
 };
 
-/** je Pixel die Teil-Nummer + 1: von Hand gesetzt, sonst das Glied, dessen »Schlauch« (Strecke mit Dicke) am nächsten liegt */
-export function zuordnen(z: Uint8Array, w: number, g: Gelenke, manuell?: Uint8Array, art?: Art): Uint8Array {
+/**
+ * Gelenke, die zu mindestens einem eingeschalteten Glied gehören. Abgewählte Glieder (`Gerippe.aus`) haben keine
+ * Gelenke mehr: ihre Pixel gehören zum nächsten eingeschalteten Glied und bleiben im Bild.
+ */
+export function aktiveGelenke(r: Pick<Gerippe, "art" | "aus">): Set<string> {
+  const plan = bauplan(r.art), an = plan.teile.filter(t => !r.aus.includes(t));
+  return new Set((an.length ? an : plan.teile).flatMap(t => [plan.bau[t].a, plan.bau[t].b].filter((x): x is string => !!x)));
+}
+
+/**
+ * je Pixel die Teil-Nummer + 1: von Hand gesetzt, sonst das Glied, dessen »Schlauch« (Strecke mit Dicke) am nächsten liegt.
+ * Abgewählte Glieder (`aus`) bekommen keine Pixel; sind alle abgewählt, zählt die Wahl nicht.
+ */
+export function zuordnen(z: Uint8Array, w: number, g: Gelenke, manuell?: Uint8Array, art?: Art, aus: readonly string[] = []): Uint8Array {
   const plan = bauplan(art), k = umfang(z, w), hoehe = k ? k.y1 - k.y0 + 1 : 1;
+  const frei = plan.teile.some(t => !aus.includes(t)) ? (t: string) => !aus.includes(t) : () => true;
   // Kopf, Oberarme und Oberschenkel: hinter ihrem Ansatz (unter dem Hals, über Schulter und Hüfte) reichen sie nur halb so weit
   const glieder = plan.teile.map(t => ({ s: strecke(g, t, plan), r: Math.max(0.7, plan.bau[t].dick * hoehe), ansatz: plan.ansatz(t) }));
-  const aus = new Uint8Array(z.length);
+  const erg = new Uint8Array(z.length);
   for (let i = 0; i < z.length; i++) {
     if (!z[i]) continue;
-    if (manuell?.[i]) { aus[i] = manuell[i]; continue; }
+    if (manuell?.[i] && frei(plan.teile[manuell[i] - 1])) { erg[i] = manuell[i]; continue; }
     const x = i % w, y = (i - x) / w;
     let best = 0, bd = Infinity;
     glieder.forEach(({ s, r, ansatz }, n) => {
+      if (!frei(plan.teile[n])) return;
       const [[ax, ay], [bx, by]] = s, hinter = ansatz && (x - ax) * (bx - ax) + (y - ay) * (by - ay) <= 0;
       const d = abstand(x, y, s[0], s[1]) - (hinter ? r / 2 : r);
       if (d < bd) { bd = d; best = n; }
     });
-    aus[i] = best + 1;
+    erg[i] = best + 1;
   }
-  return aus;
+  return erg;
 }
 
 export interface Glied { bild: Uint8Array; a: [number, number]; b: [number, number] }
@@ -292,7 +306,7 @@ function kappen(aus: Puppe, z: Uint8Array, w: number, h: number, plan: Bauplan) 
 
 /** die Figur in ihre Glieder zerlegen, mit Ausblenden und Übernehmen von der anderen Seite */
 export function puppe(z: Uint8Array, w: number, h: number, r: Gerippe, manuell: Uint8Array | undefined, dunkler?: Uint8Array): Puppe {
-  const plan = bauplan(r.art), teil = zuordnen(z, w, r.gelenke, manuell, r.art);
+  const plan = bauplan(r.art), teil = zuordnen(z, w, r.gelenke, manuell, r.art, r.aus);
   const aus = {} as Puppe;
   plan.teile.forEach((t, n) => {
     const [a, b] = strecke(r.gelenke, t, plan);
@@ -317,7 +331,8 @@ export function puppe(z: Uint8Array, w: number, h: number, r: Gerippe, manuell: 
       aus[nach[i]] = { bild, a: hin(g.a), b: hin(g.b) };
     });
   }
-  for (const t of r.aus) aus[t] = { ...aus[t], bild: new Uint8Array(w * h) };
+  // abgewählte Glieder zeigen nichts, auch nichts Übernommenes (ihre eigenen Pixel hat zuordnen schon verteilt)
+  if (plan.teile.some(t => !r.aus.includes(t))) for (const t of r.aus) aus[t] = { ...aus[t], bild: new Uint8Array(w * h) };
   return aus;
 }
 

@@ -315,6 +315,28 @@ export function bewegungsPlatz(z: Uint8Array, w: number, h: number, o: Bewegungs
 }
 
 /**
+ * Die Bewegung auf bestehende Bilder legen: Bild `von`…`bis` bekommt der Reihe nach Bild 1…n der Bewegung (n = Anzahl der
+ * Bilder), jedes aus seinem eigenen Inhalt. Es entstehen keine neuen Bilder. Mit `auswahl` (aus dem ersten Bild gewählt)
+ * bewegt sich nur dieser Teil in jedem Bild, der Rest bleibt stehen. Gibt die Zahl der bewegten Bilder zurück.
+ */
+export function bewegungAufBereich(p: Projekt, von: number, bis: number, ebenen: string[], o: BewegungsOptionen, auswahl?: Auswahl | null) {
+  const n = bis - von + 1;
+  if (n < 2 || istEffekt(o.art)) return 0;
+  const op = { ...o, bilder: n };
+  for (const id of ebenen) {
+    const quelle = p.zellen[id].slice(von, bis + 1).map(z => z.slice());
+    quelle.forEach((z, k) => {
+      if (!auswahl) { p.zellen[id][von + k] = bewegungsBild(z, p.breite, p.hoehe, op, k); return; }
+      const erg = bewegungsBild(ausschnittAuswahl(z, p.breite, auswahl), auswahl.w, auswahl.h, op, k), neu = z.slice();
+      leeren(neu, p.breite, auswahl);
+      einsetzen(neu, p.breite, p.hoehe, erg, auswahl.w, auswahl.h, auswahl.x, auswahl.y);
+      p.zellen[id][von + k] = neu;
+    });
+  }
+  return n;
+}
+
+/**
  * Die Bewegung ins Projekt schreiben: Bild `bild` wird Bild 1 der Bewegung, dahinter kommen n − 1 neue
  * Bilder. Gewählte Ebenen bewegen sich, die übrigen werden kopiert. Ein Tag mit dem Namen der Bewegung
  * markiert die Bilder. Effekte (Teleport, Heilen, Zauberkreis) haben eigene Abschnitte und Tags und malen

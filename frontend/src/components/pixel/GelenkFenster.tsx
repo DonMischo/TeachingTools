@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { dekodiere, hexZuRgb, kodiere, MAX_BILDER, type Projekt } from "@/lib/pixel/dokument";
 import {
-  bauplan, bewegungenFuer, gelenkeSpiegeln, bewegungInfo, bewegungsPose, neuesGerippe, puppe, standardGelenke, stellen, umfang, VIER_VORLAGEN, zuordnen,
+  aktiveGelenke, bauplan, bewegungenFuer, gelenkeSpiegeln, bewegungInfo, bewegungsPose, neuesGerippe, puppe, standardGelenke, stellen, umfang, VIER_VORLAGEN, zuordnen,
   type Art, type Bewegung, type Gerippe, type Seite,
 } from "@/lib/pixel/gerippe";
 import { abtoenTabelle } from "@/lib/pixel/abtoenen";
@@ -46,6 +46,8 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
   const w = p.breite, h = p.hoehe, z = p.zellen[ebene][bild];
   const [r, setR] = useState<Gerippe>(() => p.gerippe ?? neuesGerippe(z, w, h));
   const plan = bauplan(r.art), vier = r.art === "vierbein";
+  /** Gelenke der eingeschalteten Glieder; die der abgewählten gibt es nicht mehr */
+  const aktiv = useMemo(() => aktiveGelenke(r), [r.art, r.aus]); // eslint-disable-line react-hooks/exhaustive-deps -- nur Bauplan und Auswahl zählen
   const farbeVon = (t: string) => plan.glieder.find(g => g.teile.includes(t))!.farbe;
   const manuell = useMemo(() => (r.manuell ? dekodiere(r.manuell, w * h) : new Uint8Array(w * h)), [r.manuell, w, h]);
   const [modus, setModus] = useState<"gelenke" | "teile">("gelenke");
@@ -78,21 +80,23 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
     c.width = Math.round(w * zoom); c.height = Math.round(h * zoom);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(rgba(z), 0, 0, c.width, c.height);
-    const zu = zuordnen(z, w, r.gelenke, manuell, r.art);
+    const zu = zuordnen(z, w, r.gelenke, manuell, r.art, r.aus);
     ctx.globalAlpha = modus === "teile" ? 0.65 : 0.35;
     zu.forEach((n, i) => { if (n) { ctx.fillStyle = farbeVon(plan.teile[n - 1]); ctx.fillRect((i % w) * zoom, Math.floor(i / w) * zoom, Math.ceil(zoom), Math.ceil(zoom)); } });
     ctx.globalAlpha = 1;
     const mitte = (g: string) => r.gelenke[g].map(v => (v + 0.5) * zoom) as [number, number];
     for (const [a, b] of vier ? KNOCHEN_VIER : KNOCHEN_ZWEI) {
+      if (!aktiv.has(a) || !aktiv.has(b)) continue;
       ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(...mitte(a)); ctx.lineTo(...mitte(b)); ctx.stroke();
       ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.stroke();
     }
     for (const g of plan.gelenke) {
+      if (!aktiv.has(g)) continue;
       ctx.fillStyle = g === zeige ? "#facc15" : g.endsWith("L") ? "#fca5a5" : g.endsWith("R") ? "#93c5fd" : "#fff";
       ctx.strokeStyle = "#000"; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(...mitte(g), g === zeige ? 7 : 5, 0, 7); ctx.fill(); ctx.stroke();
     }
-  }, [r, manuell, modus, zeige, z, w, h, zoom, rgba, plan, vier]);
+  }, [r, manuell, modus, zeige, z, w, h, zoom, rgba, plan, vier, aktiv]);
 
   // große Leinwände: die Vorschau erst nach dem Ziehen neu rechnen, sonst stockt es
   const [zieht, setZieht] = useState(false);
@@ -141,7 +145,7 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
     const pt = punkt(e);
     if (modus === "teile") { zug.current = "malen"; setZieht(true); male(pt, e.button === 2); return; }
     let best: string | null = null, bd = Math.max(1.5, 14 / zoom);
-    for (const g of plan.gelenke) { const d = Math.hypot(r.gelenke[g][0] - pt[0], r.gelenke[g][1] - pt[1]); if (d <= bd) { bd = d; best = g; } }
+    for (const g of plan.gelenke) { if (!aktiv.has(g)) continue; const d = Math.hypot(r.gelenke[g][0] - pt[0], r.gelenke[g][1] - pt[1]); if (d <= bd) { bd = d; best = g; } }
     zug.current = best; setZeige(best); setZieht(!!best);
   };
   const bewegen = (e: RPointerEvent<HTMLCanvasElement>) => {
@@ -200,13 +204,14 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
               </>}
             </div>
             <fieldset className="flex flex-wrap gap-x-3 gap-y-1">
-              <legend className="text-xs font-bold text-muted">Sichtbare Glieder</legend>
+              <legend className="text-xs font-bold text-muted" title="Abgewählte Glieder verlieren ihre Gelenke. Ihre Pixel gehören dann zum nächsten Glied und bleiben im Bild.">Glieder mit Gelenken</legend>
               {plan.glieder.map(g => (
                 <label key={g.id} className="flex items-center gap-1">
                   <input type="checkbox" checked={!g.teile.every(t => r.aus.includes(t))}
                     onChange={e => setR({ ...r, aus: e.target.checked ? r.aus.filter(t => !g.teile.includes(t)) : [...r.aus, ...g.teile] })} />
                   <span className="inline-block w-2 h-2 rounded-full" style={{ background: g.farbe }} />{g.label}</label>
               ))}
+              <p className="basis-full text-xs text-muted">Abgewählte Glieder verlieren ihre Gelenke, ihre Pixel bleiben im Bild und bewegen sich mit dem nächsten Glied (z. B. Beine ab bei einer schwebenden Figur).</p>
             </fieldset>
             <fieldset className="flex flex-wrap gap-2 items-center">
               <legend className="text-xs font-bold text-muted">Von der anderen Seite übernehmen</legend>
