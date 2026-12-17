@@ -669,8 +669,8 @@ simulationen:
       - Quiz zur Karte — Bauwerke, Viertel und Straßen anklicken, Wissensfragen mit Begründung, Epoche erkennen
       - Acht Planungsaufträge (auch Residenz-, Festungsstadt und Nahverkehr) mit Regelprüfung (✅/❌, Hinweis, Warum, Stelle in der Karte) und Beispiel-Lösung auf demselben Gelände
       - Sandkasten mit allen Werkzeugen, Viertel-Pinsel und optionaler Prüfung
-      - Häuser entlang der Straßen je Viertel, Gassen und Vororte aus Tensorfeldern (Idee MapGenerator), alte Straßen per günstigstem Weg übers Gelände
       - 'Planen und Sandkasten auch »neu« im Aufbauspiel - fünf Aufträge mit Zielprüfung und Sternen (Marktflecken, Tuchmacherstadt, Rathaus am Markt, kurze Wege, Domstadt) und ein Sandkasten, in dem alles frei ist, die Dienste aber weiter zählen'
+      - Häuser entlang der Straßen je Viertel, Gassen und Vororte aus Tensorfeldern (Idee MapGenerator), alte Straßen per günstigstem Weg übers Gelände
       - Geländeinfo unter dem Mauszeiger (Höhe, Neigung, Aue, Abstand zum Wasser)
       - 3D-Stadt (three.js) mit Häusern, Dachformen und Wahrzeichen aus Blender (scripts/stadt/baue.py), Fenstern aus dem Shader, Mauern, Aquädukt, Wald aus den TaskCrawler-Bäumen und Schatten; Fliegen oder Laufen mit dem eigenen Avatar (Häuser, Mauern und Wasser halten auf, Brücken nicht)
       - Als TaskCrawler-Werkzeug mit festem Reiter und Stil
