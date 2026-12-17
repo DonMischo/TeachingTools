@@ -1,0 +1,213 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Computer von innen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Willkommen in der Werkstatt!",
+          "text": "Hier darfst du Computer aufschrauben, ohne dass etwas kaputtgeht. Du baust Teile ein, steckst Kabel und findest heraus, wozu jedes Teil da ist.",
+          "achte": "Oben stehen die Blätter. Klickst du mich an, zeige ich dir zu jedem Blatt einen eigenen Rundgang."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit »EVAS« an: Dort siehst du, was ein Computer überhaupt tut. Danach lernst du bei »Erkennen« die Teile kennen und setzt sie bei »Bauen« zusammen.",
+          "achte": "Merke dir beim Bauen bei jedem Teil: Gehört es zu Eingabe, Verarbeitung, Ausgabe oder Speicherung?"
+        },
+        {
+          "id": "ansichten",
+          "titel": "Echt oder als Plan",
+          "text": "Beim Bauen und Erkennen gibt es zwei Ansichten. Die eine sieht aus wie ein echter Computer, die andere ist ein Schaltplan. Ein Schaltplan zeigt, was womit verbunden ist.",
+          "achte": "Such den Prozessor in beiden Ansichten. Welche Ansicht hilft dir mehr?"
+        }
+      ]
+    },
+    {
+      "id": "evas-signal",
+      "titel": "Einem Tastendruck folgen",
+      "ort": "evas",
+      "schritte": [
+        {
+          "id": "vier-aufgaben",
+          "titel": "Vier Aufgaben",
+          "text": "Jeder Computer macht vier Dinge: Eingabe, Verarbeitung, Ausgabe und Speicherung. Die Anfangsbuchstaben ergeben EVAS. Bleib für diesen Rundgang auf »Ausprobieren«.",
+          "achte": "Jedes Teil im Bild trägt einen Buchstaben. Welche Teile haben ein S?"
+        },
+        {
+          "id": "tippen",
+          "titel": "Los geht's",
+          "text": "Klicke auf »Einschalten« und tippe ein kurzes Wort, auf deiner echten Tastatur oder auf den gezeichneten Tasten.",
+          "achte": "Verfolge einen einzigen Buchstaben mit den Augen. Wo ist er, bevor er auf dem Bildschirm erscheint?",
+          "bei": "geloest:evas-tippen"
+        },
+        {
+          "id": "vergessen",
+          "titel": "Plötzlich dunkel",
+          "text": "Der Arbeitsspeicher heißt auch RAM. Er ist sehr schnell, aber er braucht Strom. Drücke jetzt »Ausschalten«, ohne zu speichern.",
+          "achte": "Schalte wieder ein. Was ist mit deinem Wort passiert? Schau unten bei Speicherung nach.",
+          "bei": "geloest:evas-vergessen"
+        },
+        {
+          "id": "speichern",
+          "titel": "Und jetzt mit Speichern",
+          "text": "Tippe noch ein Wort und klicke auf »Speichern«. Schalte aus, wieder ein und klicke auf »Öffnen«.",
+          "achte": "Wohin läuft das Signal beim Speichern, und woher kommt es beim Öffnen?",
+          "bei": "geloest:evas-gemerkt"
+        },
+        {
+          "id": "monitor",
+          "titel": "Tippen im Dunkeln",
+          "text": "Klicke auf den Monitor, um ihn herauszuziehen. Tippe dann weiter.",
+          "achte": "Überlege vorher: Geht der Buchstabe verloren, wenn du ihn nicht siehst?",
+          "bei": "geloest:evas-unsichtbar"
+        },
+        {
+          "id": "ende",
+          "titel": "Gut beobachtet!",
+          "text": "Du hast gesehen: Tippen, Rechnen, Anzeigen und Merken sind vier verschiedene Dinge. Fällt eins aus, können die anderen trotzdem noch arbeiten.",
+          "achte": "Zieh noch andere Teile heraus. Bei welchen läuft der Computer weiter, bei welchen nicht?"
+        }
+      ]
+    },
+    {
+      "id": "evas-kaputt",
+      "titel": "Fehler suchen wie ein Profi",
+      "ort": "evas",
+      "schritte": [
+        {
+          "id": "klage",
+          "titel": "Erst zuhören",
+          "text": "Öffne »Was ist kaputt?«. Jemand beschreibt dir ein Problem. Lies genau: Was geht nicht, und was geht noch?",
+          "achte": "Ordne das Problem zuerst einer der vier Aufgaben zu. Fehlt etwas bei der Eingabe oder bei der Ausgabe?"
+        },
+        {
+          "id": "testen",
+          "titel": "Dann testen",
+          "text": "Rate nicht sofort. Schalte ein und probiere »Ton abspielen«, »Speichern« und das Tippen aus. Alles, was klappt, ist in Ordnung.",
+          "achte": "Teile, die gerade funktioniert haben, kannst du von deiner Liste streichen."
+        },
+        {
+          "id": "entscheiden",
+          "titel": "Und dann entscheiden",
+          "text": "Klicke auf das Teil, das du für kaputt hältst. Triffst du es beim ersten Mal, bekommst du 2 Punkte.",
+          "achte": "Erkläre deiner Nachbarin oder deinem Nachbarn vor dem Klick, warum es genau dieses Teil sein muss.",
+          "bei": "geloest:evas-kaputt"
+        },
+        {
+          "id": "weiter",
+          "titel": "Genau so geht es",
+          "text": "So arbeiten auch echte Technikerinnen und Techniker: zuhören, testen, ausschließen, entscheiden. Beim Programmieren suchst du Fehler später genauso.",
+          "achte": "Es gibt sieben Fälle. Welcher war für dich der schwierigste?"
+        }
+      ]
+    },
+    {
+      "id": "evas-alltag",
+      "titel": "Computer im Alltag und dein Spiel",
+      "ort": "evas",
+      "schritte": [
+        {
+          "id": "geraete",
+          "titel": "Überall Computer",
+          "text": "Öffne »Geräte im Alltag«. Auch eine Spielkonsole oder ein Fahrkartenautomat arbeitet nach EVAS. Ordne jedes Teil zu und klicke auf »Prüfen«.",
+          "achte": "Manche Teile haben zwei Aufgaben. Frag dich bei jedem: Geht etwas hinein, kommt etwas heraus, oder beides?"
+        },
+        {
+          "id": "netzwerk",
+          "titel": "Und das Internet?",
+          "text": "Ist alles richtig, erfährst du etwas über das Netzwerk. Ein Netzwerk verbindet Computer miteinander.",
+          "achte": "Was kann dein Handy noch, wenn es kein Netz hat?"
+        },
+        {
+          "id": "spiel",
+          "titel": "Dein eigenes Spiel",
+          "text": "Öffne »Mein Spiel«. Überlege für dein Scratch-Spiel: Welche Tasten gibt es, welche Regeln, was sieht und hört man, was muss sich das Spiel merken?",
+          "achte": "Schreibe Regeln am besten mit »wenn« und »dann«. So kannst du sie später leicht in Scratch bauen."
+        },
+        {
+          "id": "datei",
+          "titel": "Als echte Datei sichern",
+          "text": "Klicke auf »Als Datei speichern« und lege die Karte in deinen eigenen Ordner oder auf den USB-Stick. Mit »Datei öffnen« holst du sie wieder zurück.",
+          "achte": "Gib der Datei einen Namen, den du auch in vier Wochen noch verstehst."
+        }
+      ]
+    },
+    {
+      "id": "erkennen",
+      "titel": "Die Teile kennenlernen",
+      "ort": "erkennen",
+      "schritte": [
+        {
+          "id": "anklicken",
+          "titel": "Anklicken und lesen",
+          "text": "Wähle oben ein Gerät und klicke ein Teil an. Du erfährst, wie es heißt und was es tut.",
+          "achte": "Such zuerst diese vier: Prozessor, Arbeitsspeicher, SSD und Grafikkarte. Sie bestimmen, wie schnell ein Computer ist."
+        },
+        {
+          "id": "quiz",
+          "titel": "Teste dich",
+          "text": "Mit »Quiz starten« bekommst du zehn Fragen. Im ersten Versuch gibt es 2 Punkte, im zweiten noch 1.",
+          "achte": "Manche Fragen nennen nur die Aufgabe, nicht den Namen. Dann hilft dir EVAS."
+        },
+        {
+          "id": "handy",
+          "titel": "Im Handy steckt dasselbe",
+          "text": "Wechsle zum Smartphone. Auch dort gibt es Prozessor und Speicher, nur viel kleiner und fest eingebaut.",
+          "achte": "Welche Teile des großen Computers findest du im Smartphone wieder, welche nicht?"
+        }
+      ]
+    },
+    {
+      "id": "bauen",
+      "titel": "Deinen ersten Computer bauen",
+      "ort": "bauen",
+      "schritte": [
+        {
+          "id": "teil",
+          "titel": "Ein Teil einbauen",
+          "text": "Rechts liegt die »Teilekiste«. Klicke ein Teil an, dann die leuchtende Stelle im Gehäuse.",
+          "achte": "Nicht jedes Teil geht sofort hinein. Was muss zuerst da sein?"
+        },
+        {
+          "id": "fragen",
+          "titel": "Entscheidungen",
+          "text": "Bei manchen Teilen musst du etwas entscheiden, zum Beispiel wie viel Wärmeleitpaste auf den Prozessor kommt. Das ist eine Paste, die die Wärme zum Kühler leitet.",
+          "achte": "Ob du richtig lagst, merkst du erst beim Einschalten. Genau wie in echt."
+        },
+        {
+          "id": "kabel",
+          "titel": "Kabel stecken",
+          "text": "Wähle ein Kabel und klicke dann beide Anschlüsse an. Einige Kabel bringen Strom, andere bringen Daten.",
+          "achte": "Wenn du nicht weiterkommst, hilft dir der Knopf »Tipp«."
+        },
+        {
+          "id": "einschalten",
+          "titel": "Der spannende Moment",
+          "text": "Du darfst jederzeit auf »Einschalten« klicken, auch wenn noch etwas fehlt. Der Computer zeigt dir, was nicht stimmt.",
+          "achte": "Mach absichtlich einen Fehler und lass zum Beispiel den Arbeitsspeicher weg. Woran merkst du es?"
+        }
+      ]
+    },
+    {
+      "id": "vergleich",
+      "titel": "Damals und heute",
+      "ort": "vergleich",
+      "schritte": [
+        {
+          "id": "lesen",
+          "titel": "Vorsicht, besondere Skala",
+          "text": "Hier vergleichst du die Geräte mit Balken. Aber Achtung: Jeder Strich auf der Skala bedeutet ein Vielfaches, nicht einfach ein bisschen mehr.",
+          "achte": "Lies deshalb immer die Zahl am Balken und nicht nur seine Länge."
+        },
+        {
+          "id": "staunen",
+          "titel": "Staunen erlaubt",
+          "text": "Der 386er stammt von 1990. Auch er hatte Eingabe, Verarbeitung, Ausgabe und Speicherung.",
+          "achte": "Bei welcher Zahl ist der Unterschied zum Smartphone am größten?"
+        }
+      ]
+    }
+  ]
+}

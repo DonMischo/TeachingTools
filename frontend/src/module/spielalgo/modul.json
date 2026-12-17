@@ -22,7 +22,7 @@
   },
   "standalone": true,
   "hilfe": {
-    "intro": "Wie Computerspiele ihre Welten selbst erzeugen (prozedurale Generierung) und warum sie sich gut anfühlen. Jeder Reiter erklärt ein Verfahren kurz und lässt es laufen: ▶ abspielen, ⏭ ein Schritt, ⏩ bis zum Ende, Tempo und Seed. Gleicher Seed = gleiche Welt. Parallax und Springen sind zum Selberspielen, mit Minimalbeispiel für Scratch. Rechnet ganz im Browser.",
+    "intro": "Wie Computerspiele ihre Welten selbst erzeugen (prozedurale Generierung) und warum sie sich gut anfühlen. Die Reiter sind in drei Stufen geordnet: Einsteiger (Springen, Parallax, Labyrinthe), Fortgeschrittene (Höhlen, BSP-Räume, Verteilen, Gelände) und Profis (Wegsuche, Ablauf-Graph). Jeder Reiter erklärt ein Verfahren kurz und lässt es laufen: ▶ abspielen, ⏭ ein Schritt, ⏩ bis zum Ende, Tempo und Seed. Gleicher Seed = gleiche Welt. Parallax und Springen sind zum Selberspielen, mit Minimalbeispiel für Scratch. Rechnet ganz im Browser.",
     "sections": [
       {
         "label": "🌀 Labyrinthe",

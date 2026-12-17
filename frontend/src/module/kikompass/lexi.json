@@ -1,0 +1,133 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: KI verstehen und klug nutzen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du, was KI ist, was sie nicht kann und wie du klug mit ihr umgehst. KI heißt »künstliche Intelligenz«: Computerprogramme, die aus vielen Beispielen Muster gelernt haben.",
+          "achte": "Oben stehen die Reiter. Für dich wichtig sind »🕸️ Kompetenzraster«, »🪪 KI-Führerschein« und »📒 Portfolio«."
+        },
+        {
+          "id": "ist-nicht",
+          "titel": "Was KI ist und was nicht",
+          "text": "Eine KI denkt nicht wie ein Mensch und hat keine Gefühle. Sie rechnet mit Mustern und kann deshalb trotzdem Fehler machen, die ganz sicher klingen.",
+          "achte": "Merke dir drei Regeln: Gib nie persönliche Daten ein. Prüfe jede Antwort nach. Frage klar und genau."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Schätze dich zuerst im »🕸️ Kompetenzraster« ein. Dann arbeitest du im »🪪 KI-Führerschein« die Stationen mit Stufe 0 durch, danach kommen die anderen. Was du dabei aufschreibst, landet im »📒 Portfolio«.",
+          "achte": "Du musst keine feste Reihenfolge einhalten. Fang mit einer Station an, die dich neugierig macht."
+        },
+        {
+          "id": "mehr",
+          "titel": "Mehr Rundgänge",
+          "text": "Auf jedem Reiter kann ich dir sagen, worauf du achten sollst. Klicke dafür einfach auf mich.",
+          "achte": "Wechsle den Reiter und klicke mich an. Dann findest du den passenden Rundgang."
+        }
+      ]
+    },
+    {
+      "id": "raster",
+      "titel": "Wo stehe ich?",
+      "ort": "raster",
+      "schritte": [
+        {
+          "id": "bereiche",
+          "titel": "Vier Bereiche",
+          "text": "Das Raster teilt den Umgang mit KI in vier Bereiche ein. Zu jedem Bereich gibt es Sätze, die beginnen mit »Ich kann …«.",
+          "achte": "Klicke die vier Bereiche oben nacheinander an. Hinter dem Namen steht, welche Stufe du schon erreicht hast."
+        },
+        {
+          "id": "ehrlich",
+          "titel": "Ehrlich ankreuzen",
+          "text": "Kreuze nur an, was du wirklich schon kannst. Es geht nicht darum, möglichst viele Haken zu haben.",
+          "achte": "Beginne bei »Stufe 0«. Eine Stufe zählt als erreicht, wenn du zwei Drittel ihrer Sätze ankreuzt. Was kannst du schon, was noch nicht?"
+        },
+        {
+          "id": "spinne",
+          "titel": "Die Spinne",
+          "text": "Rechts siehst du ein Netz, das wie eine Spinne aussieht. Es zeigt, in welchem Bereich du schon weit bist und wo noch Platz ist.",
+          "achte": "Setze oder entferne einen Haken und schau, wie sich die Spinne verändert."
+        },
+        {
+          "id": "messpunkt",
+          "titel": "Messpunkt speichern",
+          "text": "Mit »📌 Messpunkt speichern« hältst du fest, wo du heute stehst. Später kannst du erneut einschätzen und beide Stände vergleichen.",
+          "achte": "Speichere jetzt einen Messpunkt. Nach dem KI-Führerschein machst du einen neuen und wählst bei »Vergleichen mit« das alte Datum. Was hat sich verändert?"
+        }
+      ]
+    },
+    {
+      "id": "fuehrerschein",
+      "titel": "So arbeitest du im KI-Führerschein",
+      "ort": "fuehrerschein",
+      "schritte": [
+        {
+          "id": "module",
+          "titel": "Module und Stufen",
+          "text": "Der Führerschein hat vier Module mit mehreren Stationen. Stufe 0 ist der Einstieg, Stufe I geht tiefer.",
+          "achte": "Wähle eine Station mit Stufe 0. Die Zeit in Minuten steht unter dem Titel. Ein 🤖 heißt: Hier brauchst du den Chat, den deine Lehrkraft freigibt."
+        },
+        {
+          "id": "worum",
+          "titel": "Worum geht es?",
+          "text": "In jeder Station liest du zuerst kurz, worum es geht. Unten steht, was du danach können sollst.",
+          "achte": "Lies die Sätze bei »Danach kannst du«. Merke dir einen davon, damit du am Ende prüfen kannst, ob es geklappt hat."
+        },
+        {
+          "id": "ausprobieren",
+          "titel": "Ausprobieren",
+          "text": "Bei »🎮 Ausprobieren« gibt es oft eine Übung am Bildschirm und einen Auftrag für die Klasse. Dafür brauchst du keinen KI-Dienst.",
+          "achte": "Mach zuerst die Übung. Den Auftrag unter »Und in der Klasse« erledigst du mit deinem Partner oder deiner Gruppe."
+        },
+        {
+          "id": "ais",
+          "titel": "Der Chat nur mit Lehrkraft",
+          "text": "Bei einer Station mit »🤖 AIS.chat« bekommst du den Zugang von deiner Lehrkraft, zum Beispiel als QR-Code. Öffne keinen anderen KI-Dienst auf eigene Faust.",
+          "achte": "Gib im Chat nie Namen, Adresse, Fotos oder andere persönliche Daten ein, auch nicht von anderen. Prüfe jede Antwort: Stimmt das wirklich?"
+        },
+        {
+          "id": "check",
+          "titel": "Selbst-Check und Reflexion",
+          "text": "Beim »✅ Selbst-Check« beantwortest du Fragen und klickst dann auf »Prüfen«. Danach schreibst du bei »📝 Reflexion« in eigenen Worten auf, was du gelernt hast.",
+          "achte": "Wenn du Fragen falsch hast, lies das 💡 darunter und probiere »Nochmal«. Schreibe die Reflexion selbst, ohne Texte aus einer KI zu kopieren."
+        },
+        {
+          "id": "speichern",
+          "titel": "Speichern nicht vergessen",
+          "text": "Eine Station ist geschafft, wenn du den Check bestehst und deine Reflexion gespeichert hast. Dann taucht sie im Portfolio auf.",
+          "achte": "Klicke auf »Reflexion speichern«. Danach zeigt dir »Nächste Station →« die nächste offene Station."
+        }
+      ]
+    },
+    {
+      "id": "portfolio",
+      "titel": "Dein Portfolio",
+      "ort": "portfolio",
+      "schritte": [
+        {
+          "id": "sammlung",
+          "titel": "Alles an einem Ort",
+          "text": "Ein Portfolio ist eine Mappe, in der du zeigst, wie du gelernt hast. Hier landen deine Reflexionen aus dem KI-Führerschein.",
+          "achte": "Ist es noch leer? Dann mach zuerst eine Station im Reiter »🪪 KI-Führerschein«."
+        },
+        {
+          "id": "lesen",
+          "titel": "Lies deine Gedanken",
+          "text": "Schau, was du zu den Stationen geschrieben hast. Oft siehst du erst später, was du dazugelernt hast.",
+          "achte": "Lies einen alten Eintrag. Würdest du heute etwas anders schreiben?"
+        },
+        {
+          "id": "erklaerung",
+          "titel": "Hast du KI benutzt? Sag es!",
+          "text": "Unten steht eine Vorlage, mit der du angibst, wo du KI benutzt hast. Das ist ehrlich und gehört bei Abgaben dazu.",
+          "achte": "Lies die Vorlage. Mit »⬇️ Als Word-Datei« bekommst du alles als Datei, die du auf dem Rechner oder einem USB-Stick speichern kannst."
+        }
+      ]
+    }
+  ]
+}

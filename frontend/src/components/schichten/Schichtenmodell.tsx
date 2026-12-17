@@ -20,9 +20,10 @@ import Fehlersuche from "./Fehlersuche";
 import Mission from "./spiel/Mission";
 import { SimKopf } from "@/components/SimKopf";
 import { BinaerrechnerKnopf } from "@/components/bausteine/Binaerrechner";
-import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
+import { useLexiEreignis, useLexiOrt, ereignisName } from "@/components/begleiterin/useLexiOrt";
 
-const REITER = [
+export const REITER = [
   { id: "reise", ebene: "kennen", icon: "📸", label: "Reise" },
   { id: "weg", ebene: "kennen", icon: "🗺️", label: "Weg" },
   { id: "pakete", ebene: "kennen", icon: "📦", label: "Pakete" },
@@ -50,8 +51,15 @@ export default function Schichtenmodell({ action, vorgabe }: { action?: ReactNod
   }, []);
 
   const ebene = REITER.find(r => r.id === reiter)!.ebene;
-  const { melden } = useStandMelden("schichten",
+  // Lexis Rundgang (src/module/schichten/lexi.json): welcher Reiter, und ob eine Fehlersuche geklappt hat
+  useLexiOrt(reiter);
+  const lexi = useLexiEreignis();
+  const { melden: fuerSitzung } = useStandMelden("schichten",
     `${REITER.find(r => r.id === reiter)!.label} · ${modell === "osi" ? "OSI" : "TCP/IP"} · ${NIVEAUS.find(x => x.id === niveau)!.label}`);
+  const melden = useMemo<Melden>(() => ({
+    ...fuerSitzung,
+    geloest: (id, ok, text) => { fuerSitzung.geloest(id, ok, text); if (ok) lexi(ereignisName("geloest", id)); },
+  }), [fuerSitzung, lexi]);
   return (
     <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">

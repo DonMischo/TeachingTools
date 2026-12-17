@@ -64,6 +64,7 @@ import { benutzernameAus } from "@/lib/maus/dateisystem";
 import MausBestenliste from "./MausBestenliste";
 import MausUebersicht from "./MausUebersicht";
 import { useMeinStand } from "@/hooks/useMeinStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 export { schluesselFuerGast, schluesselFuerGastName } from "@/lib/maus/schluessel";
 
 type SpeicherReiter = "speichern1" | "speichern2" | "speichern3" | "speichern4";
@@ -71,7 +72,7 @@ type ReiterId = StufeId | SpeicherReiter | "bestenliste" | "uebersicht";
 
 const SPEICHERN: Record<Teil, SpeicherReiter> = { 1: "speichern1", 2: "speichern2", 3: "speichern3", 4: "speichern4" };
 
-const REITER: { id: ReiterId; icon: string; label: string; teil: Teil | 0 }[] = [
+export const REITER: { id: ReiterId; icon: string; label: string; teil: Teil | 0 }[] = [
   { id: "klick", icon: "👆", label: "Klicken", teil: 1 },
   { id: "doppelklick", icon: "✌️", label: "Doppelklick", teil: 1 },
   { id: "rechtsklick", icon: "📋", label: "Rechtsklick", teil: 1 },
@@ -185,6 +186,7 @@ export default function MausFuehrerschein({
 }) {
   const festerReiter = wahl(vorgabe, "reiter", REITER.filter(r => r.teil && !r.id.startsWith("speichern")).map(r => r.id));
   const [reiter, setReiter] = useState<ReiterId>(festerReiter ?? "klick");
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/maus/lexi.json)
   const [avatar, setAvatar] = useState<string | null>(null);
   const [ergebnisse, setErgebnisse] = useState<Ergebnisse>({});
   const [bestanden, setBestanden] = useState<Teil[]>([]);

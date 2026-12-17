@@ -23,9 +23,10 @@ import TippMaterial from "@/components/tippen/TippMaterial";
 import Bestenliste from "@/components/tippen/Bestenliste";
 import Wettschreiben from "@/components/tippen/Wettschreiben";
 import { useSimStand } from "@/hooks/useSimStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 import { leererTippStand, tippErgebnis, type TippErgebnis } from "@/lib/tippen/sitzung";
 
-const MODI = [
+export const MODI = [
   { id: "lektionen", label: "📚 Lektionen", nurHost: false },
   { id: "wortregen", label: "🌧️ Wortregen", nurHost: false },
   { id: "tastenjagd", label: "🎯 Tastenjagd", nurHost: false },
@@ -67,6 +68,7 @@ export default function Tippen({
 }) {
   const festerModus = wahl(vorgabe, "reiter", ["lektionen", "wortregen", "tastenjagd"] as const);
   const [modus, setModus] = useState<Modus>(festerModus ?? "lektionen");
+  useLexiOrt(modus); // Lexis Rundgang (src/module/tippen/lexi.json)
   const [zeigeFinger, setZeigeFinger] = useState(true);
   const [sammlung, setSammlung] = useState<TippSammlung | null>(null);
 

@@ -5,7 +5,7 @@
   "icon": "🪛",
   "bereich": "simulationen",
   "pfad": "/simulationen/pcbau",
-  "beschreibung": "Gaming-PC, 386er von 1990 und Raspberry Pi zusammenschrauben — Netzteil, Kabel, Wärmeleitpaste und alles. Einschalten zeigt Piepcodes und Fehler; dazu realistische Ansicht und Schaltplan, ein Teile-Quiz fürs Smartphone und »Damals & heute«.",
+  "beschreibung": "Gaming-PC, 386er von 1990 und Raspberry Pi zusammenschrauben — Netzteil, Kabel, Wärmeleitpaste und alles. Einschalten zeigt Piepcodes und Fehler; dazu realistische Ansicht und Schaltplan, ein Teile-Quiz fürs Smartphone, »EVAS« (Eingabe, Verarbeitung, Ausgabe, Speicherung am laufenden PC) und »Damals & heute«.",
   "farbe": "#38bdf8",
   "reihenfolge": 550,
   "faecher": [
@@ -21,7 +21,7 @@
   },
   "station": {
     "config": {
-      "reiter?": "bauen|erkennen|vergleich"
+      "reiter?": "bauen|erkennen|evas|vergleich"
     },
     "objekt": "computer"
   },
@@ -44,6 +44,10 @@
       {
         "label": "📱 Zerlegen",
         "text": "Das Smartphone lässt sich Schicht für Schicht öffnen: Rückseite zu → Rückseite ab (Akku, Ladespule, Abschirm- und Halteblech) → Bleche ab (SoC, Speicher, WLAN-, Audio-, NFC-Chip, Bewegungssensor, Stecker) → Akku raus (Graphitfolie, Flexkabel zur Unterplatine). Teile- und Quizliste zeigen nur, was in der Schicht zu sehen ist; im Schaltplan ist Verdecktes blass."
+      },
+      {
+        "label": "🔁 EVAS",
+        "text": "Eingabe, Verarbeitung, Ausgabe, Speicherung am laufenden PC. »Ausprobieren«: auf der echten Tastatur tippen und dem Signal durch Prozessor, Arbeitsspeicher und Grafikkarte bis zum Monitor folgen, speichern, ausschalten, Teile herausziehen. »Was ist kaputt?«: sieben Fälle, aus dem Verhalten auf das Teil schließen. »Geräte im Alltag«: Konsole, Fahrkartenautomat, Smartwatch und Handy einteilen (ein Touchscreen zählt doppelt). »Mein Spiel«: EVAS-Karte fürs eigene Scratch-Spiel, als echte Datei speichern und wieder öffnen."
       },
       {
         "label": "📊 Damals & heute",

@@ -1,0 +1,146 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Wie zählt ein Computer?",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Wir Menschen zählen in Zehnern. Ein Computer zählt in Zweiern, weil ein Schalter nur an oder aus sein kann. Hier siehst du, wie das geht, und es gibt am Ende eine Geheimbotschaft.",
+          "achte": "Oben stehen vier Blätter: »Tafel«, »Verstehen«, »Üben« und »Spiele«. Du arbeitest in deinem Tempo."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Starte mit »Tafel« und leg selbst Plättchen. Dann kommt »Verstehen« mit den Erklärungen, danach »Üben«. Zum Schluss darfst du bei »Spiele« zeigen, was du kannst.",
+          "achte": "Es geht auch anders herum. Aber ohne die Tafel wirkt das Üben schnell wie Zauberei."
+        },
+        {
+          "id": "mehr",
+          "titel": "Mehr Rundgänge",
+          "text": "Jedes Blatt hat einen eigenen Rundgang mit Dingen zum Ausprobieren. Du startest ihn, wenn du mich anklickst.",
+          "achte": "Wechsle das Blatt und klick mich noch einmal an. Siehst du den neuen Rundgang?"
+        }
+      ]
+    },
+    {
+      "id": "tafel",
+      "titel": "Die Stellenwerttafel",
+      "ort": "tafel",
+      "schritte": [
+        {
+          "id": "zehner",
+          "titel": "Plättchen legen",
+          "text": "Jede Spalte hat einen Stellenwert, zum Beispiel Einer, Zehner und Hunderter. Mit + legst du ein Plättchen in eine Spalte, mit − nimmst du eines weg.",
+          "achte": "Leg im Zehnersystem 7 Plättchen zu den Einern, dann noch 3. Was passiert bei »🔟 Zehnersystem« mit der Spalte, wenn es 10 werden?"
+        },
+        {
+          "id": "buendeln",
+          "titel": "Bündeln",
+          "text": "Bündeln heißt: Genug Plättchen werden zu einem Plättchen in der Spalte links. Im Zehnersystem sind das 10, im Zweiersystem schon 2.",
+          "achte": "Schalte »automatisch bündeln« aus. Leg dann zu viele Plättchen in eine Spalte und drück »⬅ bündeln« selbst."
+        },
+        {
+          "id": "zwei",
+          "titel": "Das Zweiersystem",
+          "text": "Wähle »💡 Zweiersystem«. Hier gibt es nur die Ziffern 0 und 1, so wie ein Schalter aus oder an ist. Eine solche Ziffer heißt Bit.",
+          "achte": "Wie viele Plättchen passen in eine Spalte, bevor gebündelt wird? Und was sind die Werte der Spalten von rechts nach links?"
+        },
+        {
+          "id": "drei",
+          "titel": "Dieselbe Zahl, drei Schreibweisen",
+          "text": "Unter der Tafel steht die Zahl in allen drei Systemen. Das Sechzehnersystem nennt man auch hexadezimal. Es braucht Buchstaben, weil die Ziffern 0 bis 9 nicht reichen.",
+          "achte": "Gib bei »Zahl eintragen« 200 ein. Welche Buchstaben tauchen in der Hex-Zeile auf? Schau auch auf »Dieselbe Zahl in drei Systemen«."
+        }
+      ]
+    },
+    {
+      "id": "verstehen",
+      "titel": "Verstehen: Warum zählt der Computer so?",
+      "ort": "verstehen",
+      "schritte": [
+        {
+          "id": "idee",
+          "titel": "Die eine große Idee",
+          "text": "Die erste Karte heißt »Bündeln — die eine große Idee«. Alle Zahlensysteme folgen demselben Trick, nur die Basis ist anders. Die Basis sagt, wie viele Plättchen man bündelt.",
+          "achte": "Lies die Karte und schau dir die drei Bilder an. Was haben sie gemeinsam, und was ist anders?"
+        },
+        {
+          "id": "uebertrag",
+          "titel": "Zählen mit Übertrag",
+          "text": "Ein Zählwerk wie der Kilometerzähler im Auto dreht eine Walze weiter, wenn die rechte voll ist. Das nennt man Übertrag.",
+          "achte": "Klick bei »Zählen mit Übertrag« immer weiter. Wann dreht sich die zweite Walze zum ersten Mal mit?"
+        },
+        {
+          "id": "umrechnen",
+          "titel": "Umrechnen",
+          "text": "Bei »Umrechnen Schritt für Schritt« rechnet die Karte vor, wie eine Zahl aus dem Zehnersystem in ein anderes System kommt. Du siehst jeden einzelnen Schritt.",
+          "achte": "Probier beide Wege: »Stellenwerte abziehen« und das Teilen. Kommt bei beiden dieselbe Zahl heraus?"
+        },
+        {
+          "id": "paeckchen",
+          "titel": "Vierer-Päckchen",
+          "text": "Vier Bits ergeben genau eine Hex-Ziffer. Darum ist das Sechzehnersystem eine Kurzschrift für Bits.",
+          "achte": "Tippe bei »Zweier ↔ Sechzehner: Vierer-Päckchen« eine eigene Hex-Zahl ein. Welche vier Bits gehören zur Ziffer F?"
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Üben: Aufgaben mit Lösungsweg",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "wahl",
+          "titel": "Aufgaben auswählen",
+          "text": "Oben wählst du, welche Aufgabenarten du üben willst. »Zehnersystem« sind Aufgaben mit der Tafel, »Binär & Hex« rechnen zwischen den Systemen. Die Sterne ⭐ stellen die Stufe ein.",
+          "achte": "Starte mit »⭐ leicht«. Du kannst mehrere Aufgabenarten zugleich anschalten."
+        },
+        {
+          "id": "rechnen",
+          "titel": "Erst rechnen, dann prüfen",
+          "text": "Rechne zuerst selbst, am besten auf Papier. Dann tippst du die Antwort ein und drückst »Prüfen«. Nur der erste Versuch zählt.",
+          "achte": "Wenn es nicht stimmt: Prüf Spalte für Spalte, bevor du den Lösungsweg öffnest. Wo ist der Fehler?"
+        },
+        {
+          "id": "weg",
+          "titel": "Lösungsweg",
+          "text": "Mit »💡 Lösungsweg« siehst du Schritt für Schritt, wie man auf die Antwort kommt. Danach zählt die Aufgabe nicht mehr für den Punktestand.",
+          "achte": "Öffne ihn nur, wenn du wirklich nicht weiterkommst. Versuch danach mit »🎲 Nächste« eine ähnliche Aufgabe allein."
+        }
+      ]
+    },
+    {
+      "id": "spiele",
+      "titel": "Spiele und die Geheimbotschaft",
+      "ort": "spiele",
+      "schritte": [
+        {
+          "id": "bitfall",
+          "titel": "Bit-Fall",
+          "text": "Im »🧱 Bit-Fall« stapeln sich Zeilen. Du schaltest Bits an und aus, bis die Zahl stimmt, oder du liest eine Zahl aus den Bits ab. Sind zu viele Zeilen gestapelt, ist das Spiel aus.",
+          "achte": "Drück »▶ Los geht's«. Hilft es dir, die Werte der Bits vorher im Kopf aufzusagen, zum Beispiel 8, 4, 2, 1?"
+        },
+        {
+          "id": "zaehlwerk",
+          "titel": "Zählwerk-Rennen",
+          "text": "Im »🚗 Zählwerk-Rennen« zeigt ein Zählwerk eine Zahl. Du sagst voraus, was nach +1 oder −1 dort steht, und drehst die Walzen selbst.",
+          "achte": "Wo muss ein Übertrag passieren, damit die Zahl stimmt? Probier mit »⏱ 60 s« eine Runde auf Zeit."
+        },
+        {
+          "id": "geheim",
+          "titel": "Geheimbotschaft",
+          "text": "Im Computer ist jeder Buchstabe eine Zahl. Dieser Code heißt ASCII. Bei »🕵️ Geheimbotschaft« stehen Bytes in Hex oder Binär da, und du findest die Buchstaben dazu.",
+          "achte": "Bei »🔓 Entschlüsseln« gibt es eine ASCII-Tafel. Kannst du eine ganze Botschaft knacken? Groß- und Kleinbuchstaben sind verschiedene Zahlen."
+        },
+        {
+          "id": "verschluesseln",
+          "titel": "Selbst eine Botschaft bauen",
+          "text": "Mit »🔒 Verschlüsseln« machst du aus deinem Text Bytes. Die gibst du an eine Nachbarin oder einen Nachbarn weiter, und sie oder er knackt sie unter »Entschlüsseln«.",
+          "achte": "Schreib einen kurzen Satz und tausch mit jemandem. Wie viele Bits stecken in einem einzigen Buchstaben?"
+        }
+      ]
+    }
+  ]
+}

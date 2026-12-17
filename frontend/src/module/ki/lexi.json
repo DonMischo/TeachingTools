@@ -1,0 +1,186 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Wie funktioniert eine KI?",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier schaust du in eine KI hinein. Du baust sie in klein nach und siehst, dass an keiner Stelle jemand nachdenkt, sondern gerechnet wird.",
+          "achte": "Oben stehen vier Reiter: »🔤 Sprachmodell«, »🖼️ Bilder«, »🧠 Lernen« und »🕵️ Echt oder KI«."
+        },
+        {
+          "id": "kern",
+          "titel": "Die wichtigste Idee",
+          "text": "Ein Sprachmodell setzt einen Text mit wahrscheinlichen Wörtern fort. Es schlägt nichts nach und weiß nicht, ob etwas stimmt.",
+          "achte": "Behalte diese Frage im Kopf: Woher weiß das Modell, welches Wort kommt? Am Ende kannst du sie selbst beantworten."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »🔤 Sprachmodell« an. Dann »🖼️ Bilder« und »🧠 Lernen«. »🕵️ Echt oder KI« ist die Probe aufs Exempel, ob du KI-Bilder erkennst.",
+          "achte": "Du musst nichts abhaken. Wenn du etwas nicht verstehst, probiere es einfach nochmal."
+        },
+        {
+          "id": "mehr",
+          "titel": "Mehr Rundgänge",
+          "text": "Zu jedem Reiter kann ich dir sagen, worauf du achten sollst. Klicke dafür auf mich.",
+          "achte": "Wechsle den Reiter und klicke mich an. Dann findest du den passenden Rundgang."
+        }
+      ]
+    },
+    {
+      "id": "sprache",
+      "titel": "Wie schreibt eine KI einen Text?",
+      "ort": "sprache",
+      "schritte": [
+        {
+          "id": "auftrag",
+          "titel": "Der Auftrag",
+          "text": "Oben steht ein Satz, wie man ihn einer KI schreibt. Diesen Satz nennt man Prompt. Die KI liest ihn aber nicht wie du.",
+          "achte": "Lies den Auftrag und klicke auf »Los →«. Wähle vorher, wenn du magst, ein anderes Thema."
+        },
+        {
+          "id": "zerlegen",
+          "titel": "In Stücke schneiden",
+          "text": "Das Modell liest keine Buchstaben, sondern Stücke aus einer festen Liste, jedes mit einer Nummer. Solche Stücke heißen Tokens.",
+          "achte": "Tippe zwischen die Buchstaben, wo du einen Schnitt vermutest, und klicke auf »Prüfen«. Sind die Stücke immer ganze Wörter?"
+        },
+        {
+          "id": "nummern",
+          "titel": "Nur noch Zahlen",
+          "text": "Danach sieht die Maschine nur noch Nummern. Buchstaben, Wörter und Sinn sind für sie weg, sie rechnet mit den Zahlen.",
+          "achte": "Lies den Hinweis unter den Nummern und klicke auf »Weiter zum Netz →«.",
+          "bei": "geloest:zerlegen"
+        },
+        {
+          "id": "schreiben",
+          "titel": "Das nächste Wort würfeln",
+          "text": "Das Netz zeigt Wörter, die oft nach dem letzten Wort kommen, und wie wahrscheinlich sie sind. Gewürfelt wird dann nach dieser Häufigkeit. Gedacht wird nicht.",
+          "achte": "Wähle ein Wort oder klicke auf »🎲 Maschine wählt«. Stelle auch die »🎚️ Auswahl« auf 1 und auf mehr. Was ändert sich?"
+        },
+        {
+          "id": "satz",
+          "titel": "Einen Satz bauen",
+          "text": "Dieses Netz schaut nur ein Wort zurück. Deshalb passt der Satz Stück für Stück, aber eine lange Geschichte gelingt nicht. Echte Sprachmodelle haben viel mehr Wörter im Blick.",
+          "achte": "Schreibe, bis ein Satz mit einem Punkt endet, dann klicke auf »✓ Fertig«.",
+          "bei": "erkundet:texte"
+        },
+        {
+          "id": "ergebnis",
+          "titel": "Sicher heißt nicht wahr",
+          "text": "Die Erwartbarkeit sagt nur, wie gewöhnlich dein Text klingt. Ob er stimmt, prüft ein Sprachmodell nie. Deshalb schreibt es auch Falsches mit großer Sicherheit. Das nennt man Halluzination.",
+          "achte": "Lies den Kasten »Sicher heißt nicht wahr«. Wie viele verschiedene Texte hätte das Netz schreiben können? Und was heißt das für Fakten, die du von einer KI erfährst?"
+        },
+        {
+          "id": "raten",
+          "titel": "Selbst raten",
+          "text": "Mit »🎯 Raten« machst du die Aufgabe der Maschine selbst: Du tippst, welches Wort als Nächstes kommt. Das Netz tippt auch, am Ende zählt ihr ab.",
+          "achte": "Wer trifft öfter, du oder das Netz? Woran erkennst du das nächste Wort?"
+        }
+      ]
+    },
+    {
+      "id": "bilder",
+      "titel": "Wie entsteht ein Bild aus Rauschen?",
+      "ort": "bilder",
+      "schritte": [
+        {
+          "id": "rauschen",
+          "titel": "Verrauschen",
+          "text": "Rauschen sind zufällige bunte Punkte, wie bei einem alten Fernseher ohne Empfang. Bei »🌫️ Verrauschen« wird ein Bild Schritt für Schritt immer verrauschter, bis nichts mehr zu erkennen ist.",
+          "achte": "Ziehe den Schritt-Regler langsam nach rechts. Ab wann siehst du nichts mehr?"
+        },
+        {
+          "id": "entrauschen",
+          "titel": "Entrauschen",
+          "text": "Ein Bildmodell lernt das Gegenteil: Es entfernt in vielen kleinen Schritten Rauschen, bis ein Bild übrig bleibt, das zum Auftrag passt.",
+          "achte": "Wechsle zu »✨ Entrauschen« und klicke auf »▶︎ Abspielen«. Zuerst entstehen grobe Flächen, dann Formen und Details. Was kommt zuerst?"
+        },
+        {
+          "id": "zufall",
+          "titel": "Gewürfelt wird auch hier",
+          "text": "Auch Bilder beginnen mit einem Zufallsmuster, dem Seed. Der Fingerabdruck deines Textes aus dem Reiter »🔤 Sprachmodell« bestimmt es. Derselbe Seed ergibt dasselbe Bild.",
+          "achte": "Schau auf »🎲 Seed«. Schreibe im anderen Reiter einen anderen Text. Ändert sich der Seed?"
+        },
+        {
+          "id": "wolke",
+          "titel": "Die Punktwolke",
+          "text": "Die »🔵 Punktwolke« zeigt dasselbe Prinzip mit einfachen Punkten statt mit Bildern. So sieht man, wie ein Zufallshaufen langsam in eine Form wandert.",
+          "achte": "Wechsle zu »🔵 Punktwolke« und schaue, wie sich die Punkte ordnen."
+        }
+      ]
+    },
+    {
+      "id": "lernen",
+      "titel": "Was heißt eigentlich lernen?",
+      "ort": "lernen",
+      "schritte": [
+        {
+          "id": "neuron",
+          "titel": "Ein Neuron",
+          "text": "Ein Neuron ist ein winziger Rechner. Er zieht eine Gerade und sagt: links davon das eine, rechts davon das andere. Wo sie liegt, hängt von zwei Zahlen ab, den Gewichten.",
+          "achte": "Schiebe zuerst selbst die Regler, bis möglichst viele Punkte richtig liegen."
+        },
+        {
+          "id": "ueben",
+          "titel": "Die Maschine übt",
+          "text": "Beim Lernen schiebt die Maschine die Gewichte jedes Mal ein kleines Stück, wenn sie falsch lag. Mehr ist es nicht, auch bei sehr großen KI nicht.",
+          "achte": "Klicke auf »🤖 Maschine übt« oder auf »▶︎ Ein Schritt«. Wann gilt sie als trainiert?",
+          "bei": "geloest:neuron"
+        },
+        {
+          "id": "grenze",
+          "titel": "Wo ein Neuron scheitert",
+          "text": "Manche Aufgaben kann man mit einer einzigen Geraden nicht lösen. Dann zappelt die Linie und findet keine Ruhe.",
+          "achte": "Probiere die anderen Aufgaben oben aus. Bei welcher klappt es nie?"
+        },
+        {
+          "id": "zwei",
+          "titel": "Zwei Neuronen",
+          "text": "Mit mehreren Neuronen hintereinander geht mehr. Die Neuronen in der Mitte sind eine zusätzliche Schicht, und viele Schichten nennt man »tief«.",
+          "achte": "Öffne »🧠🧠 Zwei Neuronen« und schaue, ob die schwere Aufgabe von eben jetzt gelingt."
+        },
+        {
+          "id": "zeichnen",
+          "titel": "Zeichnen und Erkennen",
+          "text": "Hier zeigst du der Maschine Beispiele und lässt sie raten. Sie vergleicht nur Kästchen, sie weiß nicht, was ein Kreis ist.",
+          "achte": "Male eine Form, klicke zum Beispiel »Das ist ein Kreis«, dann zwei andere Formen. Danach »🤖 Was ist das?«.",
+          "bei": "erkundet:erkannt"
+        },
+        {
+          "id": "unbekannt",
+          "titel": "Was sie nie gesehen hat",
+          "text": "Die Maschine antwortet immer, auch bei etwas ganz Fremdem. Sie sagt nie »kenne ich nicht«. Das gilt auch für große KI.",
+          "achte": "Male einen Buchstaben und klicke auf »🤖 Was ist das?«. Wie sicher ist sie, und passt das?"
+        }
+      ]
+    },
+    {
+      "id": "echt",
+      "titel": "Echt oder von einer KI?",
+      "ort": "echt",
+      "schritte": [
+        {
+          "id": "paar",
+          "titel": "Zwei Bilder",
+          "text": "Du siehst zwei Bilder, A und B. Eines ist ein echtes Foto, das andere hat eine KI erzeugt. Du tippst auf das, das du für echt hältst.",
+          "achte": "Schau genau hin, bevor du tippst. Brauchst du einen Code, gibt ihn deine Lehrkraft vor."
+        },
+        {
+          "id": "aufloesung",
+          "titel": "Die Auflösung",
+          "text": "Nach deinem Tipp zeigt sich, welches Bild echt war. Lies danach den Hinweis dazu.",
+          "achte": "Klicke auf »Nächstes Paar →«. Merkst du, woran du dich orientiert hast?"
+        },
+        {
+          "id": "merkmale",
+          "titel": "Worauf man achten kann",
+          "text": "Unter den Bildern steht eine Liste mit Merkmalen, die manchmal auf KI hinweisen. Sie werden aber immer unsicherer, weil die Bilder besser werden.",
+          "achte": "Öffne »🔍 Worauf man achten kann«. Was ist verlässlicher als das Hinschauen? Denk an die Quelle."
+        }
+      ]
+    }
+  ]
+}

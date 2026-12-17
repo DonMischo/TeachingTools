@@ -1,0 +1,139 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Ablaufdiagramm und Mindmap",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier zeichnest du Diagramme, indem du Bausteine anklickst. Das Programm zeichnet die Linien und Pfeile für dich.",
+          "achte": "Links stehen die Bausteine, rechts siehst du dein Diagramm. Bei »🧩 Bausteine« bleibst du am besten, »⌨️ Code« ist für später."
+        },
+        {
+          "id": "zwei",
+          "titel": "Zwei Arten von Diagrammen",
+          "text": "Ein Ablaufdiagramm zeigt, wie etwas Schritt für Schritt abläuft, zum Beispiel die Regeln deines Spiels. Eine Mindmap sammelt Ideen rund um ein Thema, zum Beispiel deine Spielidee.",
+          "achte": "Überlege dir vorher: Wofür brauchst du welches Diagramm?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit der Mindmap für deine Spielidee an. Danach zeichnest du ein Ablaufdiagramm für die Regeln. Zum Schluss speicherst du beides als Datei.",
+          "achte": "Neue Diagramme legst du oben mit »＋ Neu …« an. Jedes bekommt einen eigenen Namen."
+        },
+        {
+          "id": "mehr",
+          "titel": "Mehr Rundgänge",
+          "text": "Für die Mindmap, das Ablaufdiagramm und das Speichern habe ich je einen eigenen Rundgang. Klicke dafür auf mich.",
+          "achte": "Bleibe dafür bei »🧩 Bausteine« und klicke mich an."
+        }
+      ]
+    },
+    {
+      "id": "mindmap",
+      "titel": "Eine Mindmap für deine Spielidee",
+      "ort": "bausteine",
+      "schritte": [
+        {
+          "id": "neu",
+          "titel": "Ein Beispiel ansehen",
+          "text": "Eine Mindmap hat in der Mitte das Thema und davon ausgehend Äste. Die Vorlage »Mindmap« zeigt das Thema »Wasser« als Beispiel.",
+          "achte": "Wähle oben bei »＋ Neu …« die Vorlage »Mindmap«. Wie viele Ebenen hat sie? Welche Farben zeigen was?"
+        },
+        {
+          "id": "mitte",
+          "titel": "Deine eigene Mitte",
+          "text": "Jetzt kommt deine Spielidee. Lege ein neues Blatt mit »Leeres Blatt« an, gib ihm als Namen den Titel deines Spiels und setze einen Knoten in die Mitte.",
+          "achte": "Klicke auf »⬭ Start/Ende«, doppelklicke den neuen Knoten und schreibe deine Spielidee in wenigen Worten hinein."
+        },
+        {
+          "id": "aeste",
+          "titel": "Äste wachsen lassen",
+          "text": "Klicke einen Knoten an, dann klicke bei »Hinzufügen« auf einen Baustein, zum Beispiel »▭ Schritt«. Der neue Knoten hängt dann gleich am angeklickten.",
+          "achte": "Wovon handelt dein Spiel, wer spielt mit, was will man erreichen? Mache für jede Frage einen Ast und tippe den Text hinein."
+        },
+        {
+          "id": "unteraeste",
+          "titel": "Tiefer gehen",
+          "text": "Zu jedem Ast gibt es weitere Gedanken. Klicke den Ast an und hänge neue Knoten daran. So wird aus einer Idee ein Plan.",
+          "achte": "Wie viele Ebenen hat deine Mindmap? Findest du eine Stelle, die noch zu ungenau ist?"
+        },
+        {
+          "id": "farben",
+          "titel": "Farben und Ordnung",
+          "text": "Mit einer Farbe zeigst du, was zusammengehört. Wähle einen Knoten und stelle die »Füllfarbe« ein.",
+          "achte": "Gib allen Knoten zu einem Thema dieselbe Farbe. Unter »Aussehen« ändert »Richtung« die Anordnung."
+        }
+      ]
+    },
+    {
+      "id": "ablauf",
+      "titel": "Ein Ablaufdiagramm für die Regeln",
+      "ort": "bausteine",
+      "schritte": [
+        {
+          "id": "formen",
+          "titel": "Die Formen",
+          "text": "In einem Ablaufdiagramm hat jede Form eine feste Bedeutung. Das Oval ist Start oder Ende, das Rechteck ein Schritt, die Raute eine Frage mit Ja oder Nein. Das Parallelogramm steht für Ein- oder Ausgabe.",
+          "achte": "Schau dir unter »Hinzufügen« die vier Bausteine an: »⬭ Start/Ende«, »▭ Schritt«, »◇ Entscheidung« und »▱ Ein-/Ausgabe«."
+        },
+        {
+          "id": "beispiel",
+          "titel": "Ein Beispiel ansehen",
+          "text": "Oben bei »＋ Neu …« gibt es die Vorlage »Ablaufdiagramm«. Sie ist ein fertiges Beispiel, an dem du sehen kannst, wie es aussehen soll.",
+          "achte": "Lege das Beispiel an und schau es dir an. Wo beginnt es, und wo gibt es mehr als einen Weg?"
+        },
+        {
+          "id": "eigenes",
+          "titel": "Dein eigenes Spiel",
+          "text": "Jetzt zeichnest du die Regeln deines Spiels. Lege ein neues Diagramm mit »Leeres Blatt« an und beginne mit »⬭ Start/Ende«.",
+          "achte": "Welche Regel kommt als Erstes? Klicke den Start an und hänge mit einem Baustein den ersten Schritt daran."
+        },
+        {
+          "id": "frage",
+          "titel": "Wenn etwas passiert",
+          "text": "Eine Regel ist oft eine Frage: Wenn etwas passiert, dann gilt das eine, sonst das andere. Dafür nimmst du die Raute, und aus ihr gehen zwei Wege heraus.",
+          "achte": "Hänge eine »◇ Entscheidung« an, zum Beispiel »Hat der Spieler gewonnen?«. Klicke dann eine Verbindung an und schreibe bei »Beschriftung« ja oder nein."
+        },
+        {
+          "id": "zurueck",
+          "titel": "Zurück zu einem Schritt",
+          "text": "Viele Spiele wiederholen etwas. Dann geht ein Pfeil zurück zu einem früheren Schritt. Klicke den Knoten an, von dem der Pfeil ausgehen soll, dann auf »🔗 Verbinden mit …« und danach auf den Zielknoten.",
+          "achte": "Mit Esc brichst du das Verbinden ab. Wo wiederholt sich in deinem Spiel etwas?"
+        },
+        {
+          "id": "pruefen",
+          "titel": "Gehe die Wege durch",
+          "text": "Ein gutes Ablaufdiagramm hat keine Sackgassen. Jeder Weg führt irgendwann zum Ende, und jede Raute hat mindestens zwei Ausgänge.",
+          "achte": "Fahre mit dem Finger jeden Weg ab. Endet jeder Weg bei »Start/Ende«? Zeige das Diagramm danach einem anderen Kind, ob es dein Spiel versteht."
+        }
+      ]
+    },
+    {
+      "id": "speichern",
+      "titel": "Als Datei speichern",
+      "ort": "bausteine",
+      "schritte": [
+        {
+          "id": "dateien",
+          "titel": "Drei Dateiarten",
+          "text": "Oben rechts kannst du dein Diagramm als Datei herunterladen. »⬇ PNG« ist ein Bild für Texte und Folien, »⬇ SVG« ein Bild, das sich ohne Qualitätsverlust vergrößern lässt. »⬇ .d2« ist der Text, aus dem das Diagramm entsteht.",
+          "achte": "Gib dem Diagramm zuerst einen guten Namen, denn er wird zum Dateinamen."
+        },
+        {
+          "id": "ablegen",
+          "titel": "Wo landet die Datei?",
+          "text": "Der Browser legt die Datei meist im Ordner »Downloads« ab. Dort musst du sie suchen und in deinen Schulordner oder auf einen USB-Stick schieben.",
+          "achte": "Lade dein Diagramm als »⬇ PNG« herunter und suche die Datei im Explorer. Wie heißt sie?"
+        },
+        {
+          "id": "oeffnen",
+          "titel": "Wieder aufmachen",
+          "text": "Nur die Datei mit der Endung .d2 lässt sich später wieder bearbeiten. Das PNG ist nur ein Bild und lässt sich nicht mehr ändern.",
+          "achte": "Lade auch »⬇ .d2« herunter. Mit »📂 Öffnen« holst du sie später zurück und kannst weiterarbeiten."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Der Maus-Führerschein",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du Schritt für Schritt, wie man einen Computer bedient: erst die Maus, dann Tastatur, Dateien und Fenster, dann Suchen und Apps, zuletzt das Handy. Du gehst in deinem Tempo.",
+          "achte": "Oben stehen die Stufen als Reiter. Jeder Teil endet mit einer Urkunde, die du speichern kannst."
+        },
+        {
+          "id": "knoepfe",
+          "titel": "Hilfe, wenn du sie brauchst",
+          "text": "Bei jeder Stufe steht oben der Auftrag. Mit »▶ Vorführen« zeige ich dir, wie es geht, mit »Weiter →« geht es zur nächsten Stufe.",
+          "achte": "Versuche es erst selbst. Wenn es nach einer Weile nicht klappt, schau dir die Vorführung an und mach es dann noch einmal allein."
+        },
+        {
+          "id": "system",
+          "titel": "Welcher Computer?",
+          "text": "Oben kannst du wählen, welches System nachgebildet wird: Windows, Ubuntu oder macOS. Die Aufgaben sind gleich, nur Aussehen und Tastenkürzel ändern sich. Wer Hilfe beim Treffen der Ziele braucht, schaltet »🤝 Hilfsmodus« ein.",
+          "achte": "Welches System steht bei dir zu Hause oder in der Schule? Wähle das, das du am meisten benutzt."
+        },
+        {
+          "id": "pruefung",
+          "titel": "Mehr Rundgänge und die Prüfung",
+          "text": "Für die wichtigsten Stufen gibt es einen eigenen Rundgang. Du findest ihn, wenn du mich anklickst. Wenn du einen Teil geübt hast, kannst du dich an der »🎓 Prüfung« versuchen.",
+          "achte": "In der Prüfung gibt es keine Vorführung. Überlege vorher: Welche Stufen fallen dir noch schwer?"
+        }
+      ]
+    },
+    {
+      "id": "tastatur",
+      "titel": "Tastatur: Tasten, die helfen",
+      "ort": "tastatur",
+      "schritte": [
+        {
+          "id": "ziel",
+          "titel": "Mehr als Buchstaben",
+          "text": "Auf der Tastatur gibt es Tasten, die nichts schreiben, sondern etwas tun: große Buchstaben machen, Fehler löschen oder den Cursor bewegen. Der Cursor ist der blinkende Strich im Text.",
+          "achte": "Lies den Auftrag oben. Welche Taste brauchst du dafür? Du darfst sie auf der Tastatur suchen."
+        },
+        {
+          "id": "fehler",
+          "titel": "Fehler korrigieren",
+          "text": "Mit der Rücktaste löschst du das Zeichen vor dem Cursor, mit Entf das Zeichen dahinter. Pfeiltasten, Pos1 und Ende bringen den Cursor an die richtige Stelle.",
+          "achte": "Hast du zu viel gelöscht? Unter dem Feld gibt es einen Knopf, der den Starttext zurückholt."
+        },
+        {
+          "id": "retter",
+          "titel": "Die Retter: Strg + Z, X, V",
+          "text": "Mit Strg + Z machst du den letzten Schritt rückgängig. Mit Strg + X schneidest du aus, mit Strg + V fügst du wieder ein. Am Mac heißt die Taste ⌘ statt Strg.",
+          "achte": "Mache absichtlich einen Fehler und rette dich mit Strg + Z. Das ist die wichtigste Tastenkombination überhaupt."
+        }
+      ]
+    },
+    {
+      "id": "explorer",
+      "titel": "Dateien ordnen",
+      "ort": "explorer",
+      "schritte": [
+        {
+          "id": "ordner",
+          "titel": "Ordner und Dateien",
+          "text": "Ein Computer speichert alles als Dateien. Ordner sind wie Schubladen, in denen Dateien zusammenliegen. Der Dateimanager zeigt dir, wo was liegt.",
+          "achte": "Links in der Seitenleiste siehst du Orte wie »Dokumente« und »Bilder«. Klicke sie an und schau, was jeweils drin ist."
+        },
+        {
+          "id": "neu",
+          "titel": "Neu und umbenennen",
+          "text": "Einen neuen Ordner legst du mit »＋ Neu« oder per Rechtsklick auf eine freie Stelle an. Umbenennen kannst du ihn, wenn er markiert ist.",
+          "achte": "Warum ist es klug, einem Ordner einen Namen zu geben, den du in einem Jahr noch verstehst?"
+        },
+        {
+          "id": "markieren",
+          "titel": "Mehrere Dateien markieren",
+          "text": "Es gibt zwei Wege: mit gehaltener Strg-Taste einzeln anklicken oder mit gehaltener Umschalt-Taste einen ganzen Bereich nehmen. Die Hinweise unter dem Auftrag zeigen den Unterschied.",
+          "achte": "Schau nach dem Klicken genau hin: Welche Dateien sind markiert, welche nicht? Das ist bei beiden Wegen verschieden."
+        },
+        {
+          "id": "verschieben",
+          "titel": "Verschieben",
+          "text": "Dateien kannst du mit der Maus in einen Ordner ziehen. Es geht auch mit Ausschneiden und Einfügen.",
+          "achte": "Was passiert mit der Datei im alten Ordner, nachdem du sie verschoben hast?"
+        }
+      ]
+    },
+    {
+      "id": "datei",
+      "titel": "Speichern und USB-Stick",
+      "ort": "datei",
+      "schritte": [
+        {
+          "id": "speichern",
+          "titel": "Text speichern",
+          "text": "Was du schreibst, ist weg, wenn du den Editor schließt, außer du speicherst. Bei »Speichern unter …« gibst du der Datei einen Namen und einen Ort.",
+          "achte": "Warum sollte die Datei einen eigenen Namen bekommen und nicht »Unbenannt« heißen?"
+        },
+        {
+          "id": "frage",
+          "titel": "Die Frage beim Schließen",
+          "text": "Wenn du etwas geändert hast und das Programm schließt, fragt es, ob es speichern soll. Diese Frage schützt deine Arbeit.",
+          "achte": "Lies die Auswahl in Ruhe. Was geschieht mit deinem neuen Satz bei jeder Antwort?"
+        },
+        {
+          "id": "stick",
+          "titel": "Der USB-Stick",
+          "text": "Ein USB-Stick ist ein kleiner Speicher zum Mitnehmen. Im Dateimanager erscheint er in der Seitenleiste als eigener Ort.",
+          "achte": "Wenn du eine Datei auf den Stick ziehst: Ist sie danach auch noch im Ordner Dokumente? Was bedeutet das für deine Sicherung?"
+        },
+        {
+          "id": "aus",
+          "titel": "Richtig ausschalten",
+          "text": "Am Ende fährst du den Computer richtig herunter. Schlafen oder Sperren ist etwas anderes als Ausschalten.",
+          "achte": "Lies die Namen im Menü genau. Welcher Eintrag schaltet wirklich aus?"
+        }
+      ]
+    },
+    {
+      "id": "fenster",
+      "titel": "Fenster bedienen",
+      "ort": "fenster",
+      "schritte": [
+        {
+          "id": "knoepfe",
+          "titel": "Die drei Fensterknöpfe",
+          "text": "Jedes Fenster hat Knöpfe für Minimieren, Maximieren und Schließen. Minimieren legt das Fenster weg, Maximieren macht es riesig, Schließen beendet es.",
+          "achte": "Schau auf die Knöpfe, bevor du klickst. Am Mac sind sie farbige Punkte, bei Windows und Ubuntu Symbole."
+        },
+        {
+          "id": "zurueck",
+          "titel": "Wo ist es hin?",
+          "text": "Ein minimiertes Fenster ist nicht weg. Es wartet unten in der Taskleiste oder im Dock auf dich.",
+          "achte": "Wo siehst du, dass das Programm noch läuft?"
+        },
+        {
+          "id": "ziehen",
+          "titel": "Schieben und Größe ändern",
+          "text": "Ein Fenster schiebst du an der Titelleiste. Die Größe änderst du an der Ecke unten rechts.",
+          "achte": "Greife wirklich die Titelleiste, nicht den Inhalt. Du erkennst die richtige Stelle am Zeiger."
+        },
+        {
+          "id": "wechseln",
+          "titel": "Zwischen Programmen wechseln",
+          "text": "Mit Alt + Tab springst du zum anderen Programm, am Mac mit ⌘ + Tab. Das ist viel schneller als suchen und klicken.",
+          "achte": "Halte die erste Taste fest, während du Tab drückst. Lass erst los, wenn du am Ziel bist."
+        }
+      ]
+    },
+    {
+      "id": "suche",
+      "titel": "Suchen statt Klicken",
+      "ort": "suche",
+      "schritte": [
+        {
+          "id": "warum",
+          "titel": "Die Suche spart Zeit",
+          "text": "Statt durch viele Ordner zu klicken, tippst du einfach einen Teil des Namens. Der Computer findet Dateien, Programme und Einstellungen.",
+          "achte": "Wie viele Klicks würdest du ohne Suche brauchen? Zähle sie mit."
+        },
+        {
+          "id": "kurz",
+          "titel": "Wenige Buchstaben reichen",
+          "text": "Du musst nicht das ganze Wort tippen. Die ersten Buchstaben genügen, und mit der Eingabetaste öffnest du den ersten Treffer.",
+          "achte": "Prüfe, ob der erste Treffer wirklich der ist, den du meinst, bevor du Enter drückst."
+        },
+        {
+          "id": "einstellung",
+          "titel": "Auch Einstellungen findest du",
+          "text": "Die Suche kennt nicht nur Dateien. Sie findet auch Einstellungen, zum Beispiel für einen dunklen Hintergrund.",
+          "achte": "Wenn dir ein Wort nicht einfällt: Tippe ein anderes Wort, das dazu passt, und schau, was erscheint."
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "titel": "Welche App passt?",
+      "ort": "apps",
+      "schritte": [
+        {
+          "id": "endung",
+          "titel": "Die Endung verrät viel",
+          "text": "Hinter dem Punkt im Dateinamen steht die Endung, zum Beispiel .jpg oder .txt. Sie sagt dem Computer und dir, was für eine Datei es ist: Bild, Text, Musik und so weiter.",
+          "achte": "Schau dir die Endungen in der ersten Runde an. Welche Art gehört zu welcher Endung?"
+        },
+        {
+          "id": "apps",
+          "titel": "Jede App kann etwas anderes",
+          "text": "Es gibt Programme zum Schreiben, Rechnen, Malen, Hören und mehr. Die richtige App spart Arbeit.",
+          "achte": "Fahre mit der Maus über eine App: Dort steht, was sie kann und welche Dateien zu ihr gehören."
+        },
+        {
+          "id": "mehr",
+          "titel": "Manchmal passen mehrere",
+          "text": "Für manche Aufgaben sind mehrere Apps richtig. Dann zeigt dir der Hinweis die anderen Möglichkeiten.",
+          "achte": "Du kannst Karten ziehen oder erst die Karte und dann die Kachel anklicken. Wähle, was dir leichter fällt."
+        }
+      ]
+    },
+    {
+      "id": "handy",
+      "titel": "Das Handy bedienen",
+      "ort": "handy",
+      "schritte": [
+        {
+          "id": "wischen",
+          "titel": "Wischen mit der Maus",
+          "text": "Am Handy bedienst du vieles mit Wischen. Hier geht das mit der Maus: Taste drücken, ziehen, loslassen.",
+          "achte": "Hast du ein Handy mit Android oder ein iPhone? Wähle oben dein System, die Wischbewegungen sind verschieden."
+        },
+        {
+          "id": "schnell",
+          "titel": "Schnell schalten",
+          "text": "In den Schnelleinstellungen oder im Kontrollzentrum schaltest du Dinge wie Bluetooth oder »Nicht stören« an und aus.",
+          "achte": "Schalte etwas ein und aus. Woran siehst du, dass es an ist?"
+        },
+        {
+          "id": "foto",
+          "titel": "Bildschirmfoto und Sperren",
+          "text": "Ein Bildschirmfoto machst du mit zwei Tasten. Eine Maus kann nicht gleichzeitig drücken, deshalb reicht hier kurz nacheinander.",
+          "achte": "Warum ist es wichtig, das Handy zu sperren, wenn du es weglegst?"
+        }
+      ]
+    },
+    {
+      "id": "appstore",
+      "titel": "Apps sicher installieren",
+      "ort": "appstore",
+      "schritte": [
+        {
+          "id": "suchen",
+          "titel": "Im Store suchen",
+          "text": "Apps holst du dir aus dem Store. Die Suche zeigt dir mehrere Treffer, und nicht alle sind gleich gut.",
+          "achte": "Vergleiche die Treffer: Altersfreigabe, Entwickler, Bewertungen. Welche Zeichen sprechen für eine gute App?"
+        },
+        {
+          "id": "daten",
+          "titel": "Welche Daten will die App?",
+          "text": "Jede App zeigt, welche Daten sie sammelt. Lies das, bevor du installierst.",
+          "achte": "Passt das, was die App wissen will, zu dem, was sie tut? Ein Malprogramm braucht zum Beispiel keine Kontakte."
+        },
+        {
+          "id": "eltern",
+          "titel": "Eltern fragen",
+          "text": "Bei Kinderkonten fragt das Handy die Eltern um Erlaubnis. Das ist kein Misstrauen, sondern Schutz.",
+          "achte": "Beim Kaufangebot: Brauchst du das wirklich? Du darfst auch ablehnen."
+        },
+        {
+          "id": "aufraeumen",
+          "titel": "Alte Apps löschen",
+          "text": "Apps, die du nicht mehr brauchst, löschst du. So sammeln sie keine Daten mehr und brauchen keinen Platz.",
+          "achte": "Welche Apps auf deinem Handy hast du lange nicht benutzt?"
+        }
+      ]
+    },
+    {
+      "id": "berechtigungen",
+      "titel": "Berechtigungen: Wer darf was?",
+      "ort": "berechtigungen",
+      "schritte": [
+        {
+          "id": "frage",
+          "titel": "Die App fragt",
+          "text": "Eine App darf Kamera, Mikrofon oder Standort nur nutzen, wenn du es erlaubst. Das nennt man Berechtigung.",
+          "achte": "Frage dich bei jeder Anfrage: Braucht die App das wirklich für das, was sie tun soll?"
+        },
+        {
+          "id": "erklaerung",
+          "titel": "Du bekommst eine Erklärung",
+          "text": "Nach jeder Antwort steht, was sie bedeutet. Manchmal ist Ablehnen richtig, manchmal macht es die App unbrauchbar.",
+          "achte": "Lies die Erklärung auch dann, wenn du richtig lagst. Oft steht noch etwas Neues darin."
+        },
+        {
+          "id": "genau",
+          "titel": "Genau oder ungefähr",
+          "text": "Beim Standort kannst du oft wählen, ob die App ihn genau oder nur ungefähr kennt. Für das Wetter reicht ungefähr.",
+          "achte": "Wann braucht eine App wirklich deinen genauen Ort?"
+        },
+        {
+          "id": "zurueck",
+          "titel": "Rechte zurücknehmen",
+          "text": "Eine Erlaubnis ist nicht für immer. In den Einstellungen kannst du sie jederzeit wieder wegnehmen.",
+          "achte": "Suche in den Einstellungen die App und überlege, welches Recht du ihr wegnimmst."
+        }
+      ]
+    },
+    {
+      "id": "privatsphaere",
+      "titel": "Privatsphäre einstellen",
+      "ort": "privatsphaere",
+      "schritte": [
+        {
+          "id": "privat",
+          "titel": "Was ist privat?",
+          "text": "Privatsphäre heißt: Du bestimmst, wer etwas über dich erfährt. Dein Handy verrät mehr, als du denkst, zum Beispiel über Fotos und Werbung.",
+          "achte": "Der Weg steht nicht im Auftrag, du suchst ihn in den Einstellungen. Das gehört zur Aufgabe."
+        },
+        {
+          "id": "weg",
+          "titel": "Wenn du nicht weiterkommst",
+          "text": "Du darfst »Wo finde ich das?« aufklappen oder dir die Vorführung ansehen. Versuche aber vorher selbst zu suchen.",
+          "achte": "Welche Wörter in den Einstellungen könnten zum Thema passen?"
+        },
+        {
+          "id": "sperre",
+          "titel": "Sperre und Vorschau",
+          "text": "Eine Displaysperre schützt dein Handy, wenn es jemand in die Hand nimmt. Auch Nachrichten, die auf dem gesperrten Bildschirm stehen, können fremde Augen lesen.",
+          "achte": "Wer könnte dein Handy in die Hand bekommen, wenn du nicht hinsiehst?"
+        }
+      ]
+    },
+    {
+      "id": "risiken",
+      "titel": "Risiken erkennen",
+      "ort": "risiken",
+      "schritte": [
+        {
+          "id": "lagen",
+          "titel": "Zehn Lagen aus dem Alltag",
+          "text": "Hier geht es um Situationen mit dem Handy, zum Beispiel Fremde im Spiele-Chat, Kettenbriefe oder Betrugs-SMS. Du wählst, was du tun würdest.",
+          "achte": "Lies die Lage ganz. Was wird verlangt, und woran erkennst du, dass etwas nicht stimmt?"
+        },
+        {
+          "id": "ich",
+          "titel": "Was kann ich tun?",
+          "text": "Die Frage ist immer, was du selbst tun kannst. Du darfst falsch antworten und noch einmal wählen. Jede Antwort wird erklärt.",
+          "achte": "Lies auch die Erklärungen der falschen Antworten. Dort steht oft, woran man einen Trick erkennt."
+        },
+        {
+          "id": "hilfe",
+          "titel": "Hilfe holen ist stark",
+          "text": "Am Ende steht, wo es Hilfe gibt. Wenn dir etwas Angst macht oder dich unter Druck setzt, sprich mit einem Erwachsenen, dem du vertraust.",
+          "achte": "Wen aus deinem Leben würdest du fragen? Überlege dir das schon jetzt."
+        }
+      ]
+    }
+  ]
+}

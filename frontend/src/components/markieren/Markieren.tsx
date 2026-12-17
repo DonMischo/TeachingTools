@@ -25,8 +25,9 @@ import Quellen from "./Quellen";
 import Schreiben from "./Schreiben";
 import { SPICKZETTEL, speichereSpickzettelPdf } from "@/lib/markieren/spickzettel";
 import { SimKopf } from "@/components/SimKopf";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "techniken", icon: "📘", label: "Techniken" },
   { id: "schreiben", icon: "🔤", label: "Schreiben" },
   { id: "challenge", icon: "⏱️", label: "Challenge" },
@@ -107,6 +108,8 @@ export default function Markieren({ action, rangliste, vorgabe, speicherSchluess
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "techniken");
+  // Lexis Rundgänge (src/module/markieren/lexi.json): welches Blatt
+  useLexiOrt(blatt);
   const zugang = rangliste?.zugang;
   const { stand, aendern } = useStand(speicherSchluessel);
   const [aktuell, setAktuell] = useState<string | null>(null);

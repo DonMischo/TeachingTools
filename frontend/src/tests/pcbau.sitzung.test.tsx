@@ -27,4 +27,10 @@ describe("PC-Werkstatt in der Sitzung", () => {
     expect(a.log!(daten).at(-1)).toMatchObject({ ok: false });
     expect(a.log!(daten).at(-1)!.text).toMatch(new RegExp(`^${pc.name} eingeschaltet: `));
   });
+
+  it("führt jede Aufgabe und jedes Spiel genau einmal", () => {
+    const ids = pcbauAnsicht().aufgaben!.map(a => a.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toContain("evas-kaputt");
+  });
 });

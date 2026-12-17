@@ -23,8 +23,11 @@ import { Projekte } from "./Projekte";
 import { Werkzeuge } from "./Werkzeuge";
 import type { Sprungziel } from "./AktivWeg";
 import type { WerkstattTeil } from "./Werkstatt";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Reiter = "start" | "raster" | "fuehrerschein" | "portfolio" | "projekte" | "workflows" | "werkzeuge" | "lehrkraft";
+/** Die Reiter der Sim (für Lexis Rundgänge und deren Test). */
+export const KIKOMPASS_REITER: readonly Reiter[] = ["start", "raster", "fuehrerschein", "portfolio", "projekte", "workflows", "werkzeuge", "lehrkraft"];
 const LEER: KiKompassStand = { einschaetzungen: [], stationen: {} };
 
 function lokalLaden(schluessel: string): KiKompassStand {
@@ -52,6 +55,8 @@ export default function KiKompass({ action, name = "", konto, verwaltung = false
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", ["start", "raster", "fuehrerschein", "portfolio", "projekte", "workflows", "werkzeuge"] as const);
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "start");
+  // Lexis Rundgang (src/module/kikompass/lexi.json): welcher Reiter
+  useLexiOrt(reiter);
   const [lehrUnter, setLehrUnter] = useState<LehrUnter>("uebersicht");
   const [werkstattTeil, setWerkstattTeil] = useState<WerkstattTeil>("material");
   const [stand, setStand] = useState<KiKompassStand>(LEER);

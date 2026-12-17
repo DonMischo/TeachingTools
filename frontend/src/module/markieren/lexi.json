@@ -1,0 +1,233 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Text bearbeiten mit Maus und Tastatur",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier übst du, Text zu markieren, zu kopieren, zu verschieben und zu löschen. Das brauchst du für jedes Referat und jede Hausaufgabe am Computer. Du arbeitest in deinem Tempo, und ich sage dir bei jedem Reiter, worauf du achten sollst.",
+          "achte": "Oben stehen die Reiter. Jeder hat eigene Rundgänge. Du findest sie, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »Techniken« an, dort lernst du Lektion für Lektion. Mit »Schreiben« übst du Sonderzeichen. In der »Challenge« testest du dich auf Zeit. Bei »Quellen« übst du, richtig zu zitieren.",
+          "achte": "Die Reiter »Bestenliste« und »Spickzettel« helfen dir dabei. Der Spickzettel zeigt alle Kürzel auf einen Blick."
+        },
+        {
+          "id": "echt",
+          "titel": "Ein echtes Textfeld",
+          "text": "Das Textfeld hier verhält sich wie in Word oder LibreOffice. Was du hier lernst, kannst du später in jedem Programm benutzen.",
+          "achte": "Du brauchst eine Tastatur. Am Handy geht das nicht richtig."
+        }
+      ]
+    },
+    {
+      "id": "techniken-markieren",
+      "titel": "Markieren: schnell zur richtigen Stelle",
+      "ort": "techniken",
+      "schritte": [
+        {
+          "id": "aufbau",
+          "titel": "So läuft eine Lektion",
+          "text": "Links wählst du eine Technik. Rechts steht, wie sie geht. Darunter folgen drei Aufgaben. Gezählt wird nur, wenn du die geübte Technik wirklich benutzt.",
+          "achte": "Lies zuerst die nummerierten Schritte. Erst danach die Aufgabe."
+        },
+        {
+          "id": "klicken",
+          "titel": "Doppelklick und Dreifachklick",
+          "text": "Ein Doppelklick markiert ein Wort. Ein Dreifachklick markiert eine ganze Zeile. So bist du viel schneller, als wenn du ziehst.",
+          "achte": "Klicke mehrmals schnell hintereinander. Kommt es auf das Tempo der Klicks an?"
+        },
+        {
+          "id": "ziehen",
+          "titel": "Ziehen und Umschalt + Klick",
+          "text": "Mit gedrückter Maustaste ziehst du über mehrere Wörter. Bei langen Stücken geht es leichter mit »Umschalt + Klick«: Erst klickst du an den Anfang, dann hältst du Umschalt und klickst ans Ende.",
+          "achte": "Probiere beides bei einem langen Stück. Bei welchem Weg verrutschst du weniger?"
+        },
+        {
+          "id": "rand",
+          "titel": "Zum Zeilenrand",
+          "text": "Mit Pos1 springt der Cursor an den Zeilenanfang, mit Ende ans Zeilenende. Hältst du dabei Umschalt, wird alles dazwischen markiert.",
+          "achte": "Wo steht dein Cursor, bevor du die Taste drückst? Das bestimmt, was markiert wird."
+        },
+        {
+          "id": "tasten",
+          "titel": "Mit Tasten Wort für Wort",
+          "text": "Mit Strg + Pfeil springst du von Wort zu Wort. Kommt Umschalt dazu, markierst du dabei. Mit Strg + A markierst du den ganzen Text.",
+          "achte": "Mit »▶ Vorführen« siehst du den schnellsten Weg mit Maus und Tastatur. Danach bist du dran."
+        }
+      ]
+    },
+    {
+      "id": "techniken-bearbeiten",
+      "titel": "Bearbeiten: löschen, kopieren, verschieben",
+      "ort": "techniken",
+      "schritte": [
+        {
+          "id": "loeschen",
+          "titel": "Löschen und Überschreiben",
+          "text": "Mit Entf und Rücktaste löschst du Text. Markierten Text kannst du auch einfach überschreiben: Du tippst, und der markierte Teil ist weg.",
+          "achte": "Was ist der Unterschied zwischen Entf und Rücktaste? Probiere es an einem Wort."
+        },
+        {
+          "id": "kopieren",
+          "titel": "Kopieren und Einfügen",
+          "text": "Mit Strg + C kopierst du Markiertes. Mit Strg + V fügst du es an der Cursorstelle ein. Das Original bleibt dabei stehen.",
+          "achte": "Wo muss der Cursor stehen, bevor du Strg + V drückst?"
+        },
+        {
+          "id": "ausschneiden",
+          "titel": "Ausschneiden und verschieben",
+          "text": "Mit Strg + X schneidest du aus. Das Stück verschwindet und liegt in der Zwischenablage. Mit Strg + V setzt du es woanders wieder ein. So verschiebst du Text.",
+          "achte": "Was passiert mit dem Text, wenn du Strg + X drückst, aber nicht einfügst?"
+        },
+        {
+          "id": "zurueck",
+          "titel": "Rückgängig",
+          "text": "Ein Fehler ist nicht schlimm. Mit Strg + Z nimmst du die letzte Änderung zurück. Das ist die wichtigste Taste am Computer.",
+          "achte": "Mach absichtlich etwas kaputt und hol es mit Strg + Z zurück. Wie oft kannst du das wiederholen?"
+        },
+        {
+          "id": "weiter",
+          "titel": "Geschafft!",
+          "text": "Wer eine Lektion fertig hat, bekommt ein Häkchen. Das merkt sich das Programm für dich.",
+          "achte": "Mit »↺ Noch eine Runde« übst du dieselbe Technik mit neuen Aufgaben."
+        }
+      ]
+    },
+    {
+      "id": "schreiben",
+      "titel": "Schreiben: Sonderzeichen finden",
+      "ort": "schreiben",
+      "schritte": [
+        {
+          "id": "abtippen",
+          "titel": "Satz für Satz abtippen",
+          "text": "Hier tippst du Sätze ab. Es geht um Großbuchstaben, Umlaute, Satzzeichen und Sonderzeichen. Kopieren geht hier nicht, denn Abtippen heißt tippen.",
+          "achte": "Wähle links eine Lektion, zum Beispiel »Großbuchstaben«. Beginne mit der ersten."
+        },
+        {
+          "id": "tastatur",
+          "titel": "Die Bildschirmtastatur",
+          "text": "Unter dem Feld zeigt eine Tastatur, welche Taste als Nächstes dran ist. Bei manchen Zeichen brauchst du zwei Tasten zugleich, zum Beispiel Umschalt oder Alt Gr. Darüber steht ein Satz, den du abtippst.",
+          "achte": "Schau erst, welche Tasten leuchten, und drücke sie dann. Findest du das @ ohne Hilfe?"
+        },
+        {
+          "id": "fehler",
+          "titel": "Fehler gehören dazu",
+          "text": "Richtig getippte Buchstaben werden grün. Wird etwas rot, stimmt es ab dieser Stelle nicht mehr, und du gehst mit der Rücktaste zurück. In der Lektion »Rechtschreibung« verbesserst du einen Satz, statt abzutippen.",
+          "achte": "Tippst du lieber schnell oder genau? Probiere beides und schau, was weniger Rücktaste braucht."
+        }
+      ]
+    },
+    {
+      "id": "challenge",
+      "titel": "Challenge: schnell und richtig",
+      "ort": "challenge",
+      "schritte": [
+        {
+          "id": "modi",
+          "titel": "Vier Runden",
+          "text": "Du wählst einen Modus: »Markier-Sprint«, »Bearbeiten«, »Profi-Mix« oder »Nur Tastatur«. Jede Runde hat mehrere Aufgaben, und die Uhr läuft.",
+          "achte": "Beginne mit dem »Markier-Sprint«. Er ändert keinen Text, nur die Markierung."
+        },
+        {
+          "id": "technik",
+          "titel": "Jede Technik ist erlaubt",
+          "text": "Schnell ist, wer die richtige Technik wählt. Überspringen kostet Zeit, und diese Runde zählt dann nicht als Bestzeit.",
+          "achte": "Soll ich ein Wort ziehen oder doppelklicken? Überlege vor jedem Klick kurz, welcher Weg am kürzesten ist."
+        },
+        {
+          "id": "tipps",
+          "titel": "Am Ende lernst du",
+          "text": "Nach der Runde siehst du deine Zeit. Bei Aufgaben, bei denen du mehr Aktionen gebraucht hast als nötig, zeigt dir die Challenge den schnelleren Weg.",
+          "achte": "Lies die Profi-Tipps. Bei welcher Aufgabe hättest du weniger Klicks gebraucht?"
+        },
+        {
+          "id": "ehrlich",
+          "titel": "Gegen dich selbst",
+          "text": "Deine Bestzeit merkt sich das Programm. Der beste Gegner bist du selbst von gestern.",
+          "achte": "Mit »↺ Nochmal« versuchst du es noch einmal. Kannst du deine Bestzeit schlagen?"
+        }
+      ]
+    },
+    {
+      "id": "quellen-warum",
+      "titel": "Quellen: warum man sie nennt",
+      "ort": "quellen",
+      "schritte": [
+        {
+          "id": "warum",
+          "titel": "Wem gehört der Text?",
+          "text": "Wenn du für ein Referat einen Satz aus einem Buch oder von einer Website übernimmst, hat ihn jemand anderes geschrieben. Das ist erlaubt, aber du musst es sagen. Sonst wirkt es, als hättest du es selbst geschrieben.",
+          "achte": "Frag dich: Würdest du es mögen, wenn jemand deine Idee als seine ausgibt?"
+        },
+        {
+          "id": "zitat",
+          "titel": "Ein Zitat",
+          "text": "Ein wörtliches Zitat steht in Anführungszeichen und stimmt Buchstabe für Buchstabe mit dem Original überein. Dahinter steht ein kurzer Beleg.",
+          "achte": "Oben im Reiter stehen Beispiele. Was haben das Buch und die Website gemeinsam, was ist verschieden?"
+        },
+        {
+          "id": "verzeichnis",
+          "titel": "Das Literaturverzeichnis",
+          "text": "Am Ende des Referats steht das Literaturverzeichnis. Dort steht von jeder Quelle, wer sie geschrieben hat, wann, und wo man sie findet.",
+          "achte": "Wozu braucht jemand, der dein Referat liest, diese Angaben?"
+        }
+      ]
+    },
+    {
+      "id": "quellen-wie",
+      "titel": "Quellen: so übst du das Zitieren",
+      "ort": "quellen",
+      "schritte": [
+        {
+          "id": "quelle",
+          "titel": "Die Quelle lesen",
+          "text": "Links siehst du eine Quelle, zum Beispiel ein Buch, eine Webseite oder eine Zeitung. Alle sind erfunden. Die Angaben, die du brauchst, stehen oft an ungewohnten Stellen.",
+          "achte": "Beim Buch lohnt sich ein Blick auf das Impressum. Bei der Webseite achte auf die Adresszeile."
+        },
+        {
+          "id": "kopieren",
+          "titel": "Markieren, kopieren, einfügen",
+          "text": "Rechts steht »Mein Referat« mit Lücken. Die Teile holst du aus der Quelle: markieren, mit Strg + C kopieren, ins Feld klicken, mit Strg + V einfügen. Genau das, was du eben geübt hast.",
+          "achte": "Das Zitat muss wörtlich stimmen. Hast du nichts abgeschnitten oder dazugetippt?"
+        },
+        {
+          "id": "pruefen",
+          "titel": "Prüfen und verstehen",
+          "text": "Mit »Prüfen« werden die Felder gefärbt. Bei einem Fehler steht, was verwechselt wurde. Das passiert oft: Seitenzahl und Kapitelnummer, Name der Website und Überschrift.",
+          "achte": "Lies den Hinweis genau. Beim Abrufdatum zählt der Tag, an dem du die Seite besucht hast."
+        },
+        {
+          "id": "naechste",
+          "titel": "Nächste Quelle",
+          "text": "Jede Art von Quelle hat ihre eigenen Besonderheiten: beim Video die Zeitangabe, beim Lexikon das Stichwort. Mit »Nächste Quelle« übst du weitere.",
+          "achte": "Welche Quellenart fällt dir am leichtesten, welche am schwersten?"
+        }
+      ]
+    },
+    {
+      "id": "spick",
+      "titel": "Spickzettel",
+      "ort": "spick",
+      "schritte": [
+        {
+          "id": "kuerzel",
+          "titel": "Alle Kürzel auf einen Blick",
+          "text": "Hier stehen alle Tastenkürzel, nach Gruppen sortiert. Du darfst spicken, so oft du willst.",
+          "achte": "Suche ein Kürzel heraus, das du noch nicht kennst. Probiere es gleich bei den Techniken aus."
+        },
+        {
+          "id": "pdf",
+          "titel": "Zum Mitnehmen",
+          "text": "Mit »Als PDF herunterladen« bekommst du den Zettel zum Ausdrucken oder fürs Heft.",
+          "achte": "Frag deine Lehrkraft, ob du ihn auch in einer Klassenarbeit benutzen darfst."
+        }
+      ]
+    }
+  ]
+}

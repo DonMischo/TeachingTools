@@ -1,0 +1,281 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Vom Automaten zum eigenen Programm",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du, was ein Algorithmus ist: eine Anleitung, die jemand Wort für Wort ausführen kann. Du arbeitest in deinem Tempo, und ich sage dir bei jedem Reiter, worauf du achten sollst.",
+          "achte": "Oben stehen die Reiter. Jeder hat eigene Rundgänge. Du findest sie, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »Automat« an. Dort ordnest du Karten, bis ein Roboter den Automaten richtig bedient. Danach zeichnest du Abläufe im »Flussdiagramm«. Zum Schluss programmierst du im »Code-Abenteuer« eine Figur.",
+          "achte": "Du musst nichts in dieser Reihenfolge machen. Aber das Programmieren fällt leichter, wenn du die ersten beiden Reiter kennst."
+        },
+        {
+          "id": "hilfe",
+          "titel": "Wenn du nicht weiterkommst",
+          "text": "Fast überall gibt es einen Tipp, dann einen Hinweis, und zuletzt kannst du dir die Lösung vorführen lassen. Oben rechts gibt es außerdem den »Hilfsmodus«: Er gibt dir mehr Zeit und zeigt Hilfen früher.",
+          "achte": "Probiere es erst ohne Hilfe. Wenn du dir etwas vorführen lässt, schau genau zu: Warum macht die Figur das so?"
+        },
+        {
+          "id": "ziel",
+          "titel": "Wohin das führt",
+          "text": "Im Code-Abenteuer baust du Programme aus bunten Blöcken. Das ist dasselbe Prinzip wie in Scratch. So baust du später dein eigenes Spiel.",
+          "achte": "Was du hier über Reihenfolge, Wiederholen und Entscheiden lernst, brauchst du in jedem Spiel."
+        }
+      ]
+    },
+    {
+      "id": "automat-regeln",
+      "titel": "Was ist ein Algorithmus?",
+      "ort": "automat",
+      "schritte": [
+        {
+          "id": "aufgabe",
+          "titel": "Der Automat und die Karten",
+          "text": "Du siehst einen Automaten, zum Beispiel den Kaugummiautomaten. Lege die Handlungskarten in die richtige Reihenfolge. Das Ergebnis heißt Algorithmus: eine Anleitung für ein Problem.",
+          "achte": "Nicht jede Karte ist brauchbar. Welche Karten klingen ungenau? Lies jede einzelne genau."
+        },
+        {
+          "id": "selbst",
+          "titel": "Erst selbst überlegen",
+          "text": "Bevor du Karten legst, kannst du die Schritte in Stichpunkten selbst aufschreiben. Danach vergleichst du mit den Karten.",
+          "achte": "Klicke auf »Erst selbst aufschreiben« und schreib los. Hast du etwas vergessen, das der Automat braucht?"
+        },
+        {
+          "id": "ausfuehren",
+          "titel": "Wörtlich nehmen",
+          "text": "Robo und Zorp tun genau das, was auf der Karte steht, nicht mehr. Sie raten nichts. Mit »▶ Ausführen« startest du den Ablauf und siehst jede Karte nacheinander.",
+          "achte": "Du kannst oben wählen, wer ausführt (»Wer führt aus?«). Merkst du einen Unterschied zwischen Robo und Zorp?"
+        },
+        {
+          "id": "merkmale",
+          "titel": "Drei Merkmale",
+          "text": "Ein Algorithmus muss eindeutig sein: Jeder Schritt sagt genau, was zu tun ist. Er muss ausführbar sein: Man kann ihn wirklich tun. Und er muss endlich sein: Irgendwann ist er fertig.",
+          "achte": "Scheitert dein Ablauf, steht ein rotes Wort dabei, zum Beispiel »nicht eindeutig«. Welche Karte war schuld?"
+        },
+        {
+          "id": "ab",
+          "titel": "Automat A und B",
+          "text": "Derselbe Algorithmus soll an zwei Automaten klappen. Dann ist er allgemein gültig, nicht nur für einen Fall.",
+          "achte": "Wechsle bei »An welchem Automaten?« zwischen den Automaten. Welche Karte klappt an A, aber nicht an B?"
+        },
+        {
+          "id": "innen",
+          "titel": "Und von innen?",
+          "text": "Unter der Aufgabe steht, was der Automat selbst tut. Auch er folgt einem Algorithmus, mit Entscheiden und Wiederholen. Spielt es zu zweit nach: eine Person ist die Kundschaft, eine der Automat.",
+          "achte": "Bringe die Schritte des Automaten in die richtige Reihenfolge. Danach kannst du dir den Ablauf als Flussdiagramm ansehen."
+        }
+      ]
+    },
+    {
+      "id": "fluss-formen",
+      "titel": "Flussdiagramm: die vier Figuren",
+      "ort": "fluss",
+      "schritte": [
+        {
+          "id": "idee",
+          "titel": "Ein Ablauf als Bild",
+          "text": "Ein Flussdiagramm zeigt einen Algorithmus als Bild: Kästen für die Schritte, Pfeile für die Reihenfolge. So kann man einen Ablauf sehen, statt ihn nur zu lesen.",
+          "achte": "Links stehen die Aufgaben, die Beispiele und »Frei zeichnen«. Beginne mit der ersten Aufgabe."
+        },
+        {
+          "id": "figuren",
+          "titel": "Vier Grundfiguren",
+          "text": "Das Oval ist Start und Ende. Das Parallelogramm ist Ein- und Ausgabe. Das Rechteck ist eine Anweisung. Die Raute ist eine Entscheidung mit ja und nein.",
+          "achte": "Unter der Liste steht »Die vier Grundfiguren«. Ordne in Aufgabe 1 jedem Kasten seine Form zu. Woran erkennst du eine Entscheidung?"
+        },
+        {
+          "id": "pfeile",
+          "titel": "Pfeile setzen",
+          "text": "Ein Pfeil sagt, welcher Schritt als Nächstes kommt. Bei einer Entscheidung gehen zwei Pfeile weg, einer für ja und einer für nein.",
+          "achte": "Wähle einen Kasten durch Anklicken. Der blaue Knopf ➜ zieht einen Pfeil. Welcher Kasten braucht zwei Pfeile?"
+        },
+        {
+          "id": "bug",
+          "titel": "Fehler finden",
+          "text": "In Aufgabe 3 steckt ein falscher Pfeil. Einen Fehler im Ablauf nennt man Bug.",
+          "achte": "Geh das Diagramm mit dem Finger durch. Was passiert, wenn es etwas Besonderes gibt, zum Beispiel keine Flaschen mehr?"
+        }
+      ]
+    },
+    {
+      "id": "fluss-ablauf",
+      "titel": "Flussdiagramm: einen Ablauf verfolgen",
+      "ort": "fluss",
+      "schritte": [
+        {
+          "id": "starten",
+          "titel": "Den Ablauf starten",
+          "text": "Ein Diagramm kann man ablaufen lassen, genau wie ein Computer. Du bist dabei der Rechner und gehst Schritt für Schritt.",
+          "achte": "Öffne ein Beispiel und klicke auf »Ablauf starten«. Welcher Kasten leuchtet gerade?"
+        },
+        {
+          "id": "entscheiden",
+          "titel": "Entscheidungen",
+          "text": "An einer Raute fragt das Diagramm dich. Du antwortest mit ja oder nein, und der Ablauf geht auf dem passenden Pfeil weiter.",
+          "achte": "Gehe denselben Ablauf zweimal und antworte einmal anders. Wie ändert sich der Weg?"
+        },
+        {
+          "id": "werte",
+          "titel": "Werte merken",
+          "text": "Beim Rechnen merkt sich der Ablauf Zahlen. Sie erscheinen als kleine Felder, zum Beispiel x = 3. Das Diagramm gibt am Ende etwas aus.",
+          "achte": "Schau in Aufgabe 4 (»Was kommt heraus?«) nach jedem Schritt auf die Felder. Welche Zahl ändert sich wann?"
+        },
+        {
+          "id": "algo",
+          "titel": "Ist das ein Algorithmus?",
+          "text": "In Aufgabe 5 prüfst du ein Diagramm mit den drei Merkmalen von vorhin: eindeutig, ausführbar, endlich.",
+          "achte": "Gibt es einen Weg, der nie zum Ende kommt? Dann ist etwas nicht endlich."
+        },
+        {
+          "id": "bauen",
+          "titel": "Selbst bauen",
+          "text": "Ab Aufgabe 6 baust du ein Diagramm selbst. Mit »Prüfen« siehst du, was noch fehlt. Eigene Ideen zeichnest du bei »Frei zeichnen«.",
+          "achte": "Beginne mit Start und Ende. Ziehe erst alle Pfeile, dann prüfe. Fehlt eine Anweisung, sagt dir die Prüfung, wo."
+        }
+      ]
+    },
+    {
+      "id": "abenteuer-start",
+      "titel": "Code-Abenteuer: die Spielwelt",
+      "ort": "abenteuer",
+      "schritte": [
+        {
+          "id": "thema",
+          "titel": "Wähle dein Thema",
+          "text": "Oben wählst du ein Thema, zum Beispiel Bug-Jagd, Mars-Mission oder Labyrinthien. Das ändert nur das Aussehen, nicht die Aufgabe.",
+          "achte": "Wähle ein Thema, das dir gefällt. Die Level bleiben gleich."
+        },
+        {
+          "id": "karte",
+          "titel": "Acht Welten",
+          "text": "In der Weltkarte stehen die Level. Jede Welt bringt eine neue Idee: von »Direkt steuern« bis zum Endgegner. Die Sterne zeigen, wie gut du ein Level geschafft hast.",
+          "achte": "Fange bei Level 1-1 an. Sterne gibt es für kurze Programme, nicht fürs Raten."
+        },
+        {
+          "id": "direkt",
+          "titel": "Direkt steuern",
+          "text": "In Welt 1 steuerst du die Figur mit den Pfeiltasten. Jeder Tastendruck ist ein Schritt. Ein Programm ist nichts anderes als viele solche Schritte in einer festen Reihenfolge.",
+          "achte": "Zähle deine Tastendrücke. Gibt es einen kürzeren Weg zum Ziel?"
+        },
+        {
+          "id": "zukunft",
+          "titel": "Später kommt dein Spiel",
+          "text": "Was du hier mit Blöcken baust, funktioniert in echten Spielen genauso. Wer hier Schleifen und Bedingungen versteht, kann später sein eigenes Spiel in Scratch bauen.",
+          "achte": "Merke dir, was jede neue Welt Neues kann. Das sind deine Werkzeuge."
+        }
+      ]
+    },
+    {
+      "id": "abenteuer-planen",
+      "titel": "Erst planen, dann starten",
+      "ort": "abenteuer",
+      "schritte": [
+        {
+          "id": "plan",
+          "titel": "Das Programm steht vorher fest",
+          "text": "Ab Welt 2 baust du erst das ganze Programm. Erst dann startest du es. Gute Planer brauchen keinen zweiten Versuch.",
+          "achte": "Bevor du auf »▶ Start« klickst: Geh dein Programm mit dem Finger durch. Landet die Figur dort, wo du es willst?"
+        },
+        {
+          "id": "baustein",
+          "titel": "Blöcke einrasten",
+          "text": "Du ziehst Blöcke aus der Palette in den Editor. Sie rasten untereinander ein. Der Zähler zeigt dir, wie viele Bausteine du brauchst.",
+          "achte": "Weniger Bausteine geben mehr Sterne. Geht dein Programm auch mit weniger?"
+        },
+        {
+          "id": "schritt",
+          "titel": "Einzeln durchgehen",
+          "text": "Mit »⏭ Schritt« siehst du jeden Block einzeln. So findest du, wo etwas schiefgeht. Mit »⟲ Zurück« beginnst du von vorn.",
+          "achte": "Bei welchem Block läuft die Figur das erste Mal in die falsche Richtung?"
+        },
+        {
+          "id": "lesen",
+          "titel": "Programme lesen",
+          "text": "Bei »Was passiert hier?« und »Kommt es an?« baust du nichts. Du liest ein Programm und sagst voraus, wo die Figur landet.",
+          "achte": "Klicke das Endfeld an, bevor du den Ablauf ansiehst. Stimmt deine Vorhersage?"
+        },
+        {
+          "id": "bugs",
+          "titel": "Fehler jagen",
+          "text": "Bei »Fehlersuche« ist ein Programm schon fertig, aber es hat einen Bug. Bugs sind ganz normal. Gute Programmierer suchen sie Schritt für Schritt.",
+          "achte": "Lass das Programm laufen und schau, wo es vom Weg abkommt. Der Fehler liegt meistens davor."
+        }
+      ]
+    },
+    {
+      "id": "abenteuer-schleifen",
+      "titel": "Schleifen und Bedingungen",
+      "ort": "abenteuer",
+      "schritte": [
+        {
+          "id": "drehen",
+          "titel": "Links, rechts, vor",
+          "text": "In Welt 3 kennt die Figur keine Himmelsrichtungen mehr. Sie dreht sich nach links oder rechts und geht dann vor, immer aus ihrer eigenen Sicht.",
+          "achte": "Stell dir vor, du bist die Figur. Wohin zeigt deine Nase, wenn du dich nach links drehst?"
+        },
+        {
+          "id": "schleife",
+          "titel": "Schleifen",
+          "text": "Was sich wiederholt, schreibst du nur einmal und sagst, wie oft. Das nennt man Schleife. Der Block heißt »wiederhole«.",
+          "achte": "Such in einer Aufgabe das Muster, das sich wiederholt. Was kommt in die Schleife, was nicht?"
+        },
+        {
+          "id": "bedingung",
+          "titel": "Bedingungen",
+          "text": "Ab Welt 5 schaut die Figur nach und entscheidet. Mit »wenn« tut sie etwas nur dann, wenn eine Bedingung stimmt. Dasselbe Programm löst so mehrere Karten.",
+          "achte": "Wähle in einem Level oben die verschiedenen Karten (»Karte 1«, »Karte 2«). Klappt dein Programm bei allen?"
+        },
+        {
+          "id": "sensor",
+          "titel": "Das Radar",
+          "text": "Wenn die Figur nachschaut, zeigt ein Strahl, wohin sie blickt. Grün heißt ja, rot heißt nein.",
+          "achte": "Lass ein Programm langsam laufen und beobachte den Strahl. Wann ist er rot?"
+        },
+        {
+          "id": "labyrinth",
+          "titel": "Eine Regel für alles",
+          "text": "In Welt 6 kommt die Figur mit einer einzigen Regel durch jedes Labyrinth. Sie heißt »Die Rechte-Hand-Regel«. Eine gute Regel löst nicht nur einen Fall, sondern alle.",
+          "achte": "Warum klappt die Regel auch in einem Labyrinth, das du noch nie gesehen hast?"
+        }
+      ]
+    },
+    {
+      "id": "abenteuer-unterprogramme",
+      "titel": "Unterprogramme und Endgegner",
+      "ort": "abenteuer",
+      "schritte": [
+        {
+          "id": "namen",
+          "titel": "Einem Ablauf einen Namen geben",
+          "text": "In Welt 7 baust du ein Unterprogramm. Das ist ein Ablauf mit einem eigenen Startblock, den du im Hauptprogramm immer wieder aufrufen kannst.",
+          "achte": "Welcher Teil kommt mehrfach vor? Genau der gehört in das Unterprogramm."
+        },
+        {
+          "id": "ende",
+          "titel": "Alles zusammen",
+          "text": "In Welt 8 brauchst du Schleifen, Bedingungen und Unterprogramme gleichzeitig. Die Gegner bewegen sich nach festen Regeln. Mit »warte« kannst du einen Takt aussetzen.",
+          "achte": "Lies die Aufgabe zweimal. Welche Gegner kreuzen deinen Weg, und wann?"
+        },
+        {
+          "id": "hilfe",
+          "titel": "Wenn es hängt",
+          "text": "Wer lange nicht weiterkommt, bekommt Hilfe. Zuerst ist es ein Tipp, dann ein Hinweis, dann kannst du dir das Level vorführen lassen. Mit »🎬 Vorführen« gibt es dafür halbe Punkte.",
+          "achte": "Probiere erst selbst, dann hole dir einen Tipp. Merke dir, was du ohne Hilfe nicht gesehen hast."
+        },
+        {
+          "id": "duell",
+          "titel": "Zum Schluss: Duell",
+          "text": "Bei »⚔️ Duell zu zweit« spielen zwei Kinder an einem Gerät. Eines führt die Figur, das andere den Gegner. Jeder Zug steht in einer Tabelle.",
+          "achte": "Was machst du als Gegner anders, wenn du die Tabelle der Züge liest?"
+        }
+      ]
+    }
+  ]
+}

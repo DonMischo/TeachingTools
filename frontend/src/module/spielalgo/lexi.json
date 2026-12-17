@@ -1,0 +1,138 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Wie Spiele gebaut sind",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hinter den Kulissen",
+          "text": "Hier siehst du, welche Tricks in Computerspielen stecken. Manche kannst du gleich in deinem eigenen Scratch-Spiel benutzen.",
+          "achte": "Klickst du mich auf einem Blatt an, zeige ich dir, worauf du dort achten kannst."
+        },
+        {
+          "id": "stufen",
+          "titel": "Drei Stufen",
+          "text": "Die Blätter sind nach Schwierigkeit geordnet. Fang bei »Einsteiger« an: »Springen«, »Parallax« und »Labyrinthe«. »Fortgeschrittene« und »Profis« laufen dir nicht weg.",
+          "achte": "Du darfst überall hineinschauen. Verstehen musst du am Anfang nur die Einsteiger-Blätter."
+        },
+        {
+          "id": "genauer",
+          "titel": "Noch mehr für Neugierige",
+          "text": "Auf jedem Blatt kannst du »Genauer hinschauen« aufklappen. Dort stehen Code und viele Regler. Das ist schon recht schwer, du brauchst es nicht.",
+          "achte": "Verstellst du etwas, mach immer nur eine Sache auf einmal. Sonst weißt du nicht, was gewirkt hat."
+        }
+      ]
+    },
+    {
+      "id": "springen",
+      "titel": "Warum sich Springen gut anfühlt",
+      "ort": "sprung",
+      "schritte": [
+        {
+          "id": "spielen",
+          "titel": "Erst mal spielen",
+          "text": "Lauf mit den Pfeiltasten und spring mit der Leertaste. Dein Ziel ist die Fahne.",
+          "achte": "Zähl mit: Wie oft stürzt du ab, bis du im Ziel bist?",
+          "bei": "erkundet:sprung"
+        },
+        {
+          "id": "frueher",
+          "titel": "Wie früher",
+          "text": "Stelle die Physik auf »wie früher (ohne Hilfen)« und versuch dieselbe Strecke noch einmal. Physik heißt hier: die Regeln, nach denen die Figur steigt und fällt.",
+          "achte": "Welche Stelle ist jetzt schwerer als vorher? Beschreibe, was sich anders anfühlt."
+        },
+        {
+          "id": "hilfen",
+          "titel": "Heimliche Hilfen",
+          "text": "Moderne Spiele helfen dir, ohne es zu sagen. Bei »Coyote-Zeit« darfst du noch springen, obwohl du schon knapp über die Kante gelaufen bist.",
+          "achte": "Schalte immer nur eine Hilfe ein. Welche hilft dir am meisten?"
+        },
+        {
+          "id": "scratch",
+          "titel": "Selbst nachbauen",
+          "text": "Weiter unten findest du die Blöcke für Scratch und ein fertiges Projekt zum Herunterladen. Nimm zuerst das einfache Beispiel.",
+          "achte": "Öffne es in Scratch und ändere genau eine Zahl. Springt deine Figur jetzt höher, tiefer oder länger?"
+        }
+      ]
+    },
+    {
+      "id": "parallax",
+      "titel": "Tiefe aus flachen Bildern",
+      "ort": "parallax",
+      "schritte": [
+        {
+          "id": "laufen",
+          "titel": "Durch die Welt laufen",
+          "text": "Klicke ins Bild und lauf mit den Pfeiltasten. Berge und Häuser bewegen sich verschieden schnell. Diesen Trick nennt man Parallax.",
+          "achte": "Was bewegt sich am schnellsten, was steht fast still? Denk an eine Fahrt im Zug."
+        },
+        {
+          "id": "aufklappen",
+          "titel": "Den Trick sehen",
+          "text": "Klicke auf »Ebenen aufklappen«. Jetzt siehst du, dass die Welt nur aus flachen Bildern besteht, die hintereinander stehen.",
+          "achte": "Zähl die Ebenen. Welche liegt hinter der Spielfigur, welche davor?",
+          "bei": "erkundet:parallax"
+        },
+        {
+          "id": "flach",
+          "titel": "Den Trick kaputt machen",
+          "text": "Stelle die Regel auf »alle gleich schnell« und lauf noch einmal.",
+          "achte": "Woran merkst du, dass die Welt jetzt flach wirkt?"
+        },
+        {
+          "id": "scratch",
+          "titel": "Für dein eigenes Spiel",
+          "text": "In Scratch brauchst du dafür eine Variable, die zählt, wie weit du gelaufen bist. Eine Variable ist ein Kästchen mit Namen, in dem eine Zahl steht. Die Blöcke dazu stehen weiter unten.",
+          "achte": "Überlege dir drei Ebenen für dein Spiel: Was ist ganz hinten, was in der Mitte, was ganz vorn?"
+        }
+      ]
+    },
+    {
+      "id": "labyrinthe",
+      "titel": "Vier Baumeister im Vergleich",
+      "ort": "labyrinth",
+      "schritte": [
+        {
+          "id": "zuschauen",
+          "titel": "Alle bauen gleichzeitig",
+          "text": "Hier bauen mehrere Verfahren je ein Labyrinth. Ein solches Verfahren mit festen Schritten heißt Algorithmus. Lass sie laufen und schau zu.",
+          "achte": "Such dir einen Baumeister aus. Kannst du in einem Satz sagen, wie er vorgeht?",
+          "bei": "erkundet:labyrinth"
+        },
+        {
+          "id": "weg",
+          "titel": "Den Weg finden",
+          "text": "Such mit dem Finger selbst den Weg von oben links nach unten rechts. Danach schaltest du »Lösungsweg zeigen« ein.",
+          "achte": "In welchem Labyrinth hast du dich am häufigsten verlaufen?"
+        },
+        {
+          "id": "tabelle",
+          "titel": "Zahlen dazu",
+          "text": "In der Tabelle steht, wie viele Sackgassen und Kreuzungen jedes Labyrinth hat.",
+          "achte": "Passt dein Gefühl zu den Zahlen? Welches Labyrinth würdest du für dein eigenes Spiel nehmen, und warum?"
+        }
+      ]
+    },
+    {
+      "id": "hoehlen",
+      "titel": "Höhlen wachsen lassen",
+      "ort": "hoehle",
+      "schritte": [
+        {
+          "id": "zufall",
+          "titel": "Am Anfang ist Durcheinander",
+          "text": "Zuerst ist jedes Feld zufällig Fels oder frei. Dann schaut jedes Feld auf seine Nachbarn und entscheidet neu. Das passiert Runde für Runde.",
+          "achte": "Geh einzelne Schritte. Nach wie vielen Runden erkennst du die ersten Höhlen?",
+          "bei": "erkundet:hoehle"
+        },
+        {
+          "id": "regel",
+          "titel": "Einfache Regel, große Wirkung",
+          "text": "Niemand hat diese Höhle gezeichnet. Sie entsteht nur aus einer kleinen Regel, die überall gleich gilt.",
+          "achte": "Probier eine andere Vorlage aus. Was ändert sich an der Form?"
+        }
+      ]
+    }
+  ]
+}

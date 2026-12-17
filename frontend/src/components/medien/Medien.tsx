@@ -29,11 +29,12 @@ import { SimKopf } from "@/components/SimKopf";
 import { useSimStand, mitLog } from "@/hooks/useSimStand";
 import { leererMedienStand, medienTexte, mitFortschritt } from "@/lib/medien/sitzung";
 import { kontoSchluessel } from "@/lib/person";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 /** Lehrkraft: alles freischalten gilt nur für diese Browser-Sitzung (Tab), gespeichert wird nichts */
 const ALLES_FREI = "hp_medien_alles_frei";
 
-const REITER = [
+export const REITER = [
   { id: "zeitreise", ebene: "kennen", icon: "🕰️", label: "Zeitreise" },
   { id: "vergleich", ebene: "kennen", icon: "📈", label: "Vergleich" },
   { id: "flops", ebene: "kennen", icon: "🪦", label: "Flop-Museum" },
@@ -80,6 +81,7 @@ export default function Medien({ action, vorgabe, speicher, live, sitzungFrei }:
   const fest = wahl(vorgabe, "reiter", REITER.map(r => r.id));
   const station = wahl(vorgabe, "station", MEDIEN.map(m => m.id));
   const [reiter, setReiter] = useState<Reiter>(fest ?? "zeitreise");
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/medien/lexi.json)
   const [f, setF] = useState<Fortschritt>(leer);
   const aktuell = useRef(f);
   const [status, setStatus] = useState<"laedt" | "ok" | "fehler">("laedt");

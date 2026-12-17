@@ -1,0 +1,209 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Geschichte der Medien",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Ein Medium bringt eine Nachricht von einem Menschen zu einem anderen. Hier reist du durch die Geschichte vom Höhlenbild bis zum KI-Chatbot und schaust, wie das immer besser wurde.",
+          "achte": "Frage dich bei jedem Medium: Wie weit kommt die Nachricht, wie schnell und zu wie vielen Menschen?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit der »🕰️ Zeitreise« an. Danach kommen »📈 Vergleich«, »🪦 Flop-Museum« und »📷 Galerie«. Zum Üben gibt es »🏃 Eilbote« und »🧩 Wer war zuerst?«.",
+          "achte": "Oben sind die Reiter in zwei Gruppen geteilt: Kennenlernen und Anwenden. Starte bei Kennenlernen."
+        },
+        {
+          "id": "massen",
+          "titel": "Für alle oder für einen?",
+          "text": "Ein Brief geht an eine Person. Eine Zeitung erreicht Tausende. Medien für viele nennt man Massenmedien, Medien für einzelne Menschen Individualmedien.",
+          "achte": "Sortiere beim Durchgehen im Kopf: Zu welcher Gruppe gehört das Medium? Manche gehören zu beiden."
+        },
+        {
+          "id": "mehr",
+          "titel": "Mehr Rundgänge",
+          "text": "Für jeden Reiter habe ich einen eigenen Rundgang. Du findest ihn, wenn du mich anklickst.",
+          "achte": "Wenn du eine Station geschafft hast, wird in der Galerie ein Foto freigeschaltet."
+        }
+      ]
+    },
+    {
+      "id": "zeitreise",
+      "titel": "Die Zeitreise",
+      "ort": "zeitreise",
+      "schritte": [
+        {
+          "id": "strahl",
+          "titel": "Der Zeitstrahl",
+          "text": "Oben siehst du alle Stationen in der Reihenfolge ihrer Zeit. Mit »‹ Früher« und »Später ›« gehst du hin und her. Spätere Stationen sind gesperrt, bis du die davor geschafft hast.",
+          "achte": "Wie viele Stationen liegen vor der Erfindung der Schrift, wie viele nach dem Computer?"
+        },
+        {
+          "id": "station",
+          "titel": "Eine Station lesen",
+          "text": "Jede Station erklärt, was das Medium ist, was es besser machte und wo sein Haken war. Das sind die Fragen, um die es immer geht.",
+          "achte": "Für welches Bedürfnis war das Medium gut: schneller, weiter, haltbarer oder für mehr Menschen? Such es in »Besser fürs Übertragen«."
+        },
+        {
+          "id": "ausprobieren",
+          "titel": "Probier's aus",
+          "text": "Bei vielen Medien gibt es etwas zum Mitmachen, zum Beispiel Morsetaste, Wählscheibe oder Setzkasten. So spürst du, wie mühsam oder schnell es war.",
+          "achte": "Wie lange hast du gebraucht, um eine kurze Nachricht zu senden? Wäre das heute noch zumutbar?"
+        },
+        {
+          "id": "profil",
+          "titel": "Das Übertragungs-Profil",
+          "text": "Das Profil zeigt in fünf Balken: Reichweite, Tempo, Haltbarkeit, Publikum und Zugang. So kannst du Medien vergleichen.",
+          "achte": "Wenn der Balken »Publikum« hoch ist: Ist das eher ein Massenmedium oder ein Individualmedium?"
+        },
+        {
+          "id": "frage",
+          "titel": "Die Frage zur Station",
+          "text": "Zum Schluss jeder Station gibt es eine Frage. Wenn du sie richtig beantwortest, geht die nächste Station auf.",
+          "achte": "Lies die Erklärung, auch wenn du richtig geantwortet hast. Mit »Weiter in der Zeit ›« geht es weiter."
+        }
+      ]
+    },
+    {
+      "id": "vergleich",
+      "titel": "Medien vergleichen",
+      "ort": "vergleich",
+      "schritte": [
+        {
+          "id": "tempo",
+          "titel": "Wie schnell war was?",
+          "text": "Die Balken zeigen, wie lange eine Nachricht für 1000 Kilometer braucht. Die Skala ist logarithmisch: Ein Schritt nach rechts heißt zehnmal so lange.",
+          "achte": "Vergleiche das langsamste mit dem schnellsten Medium. Wie viele Zehnerschritte liegen dazwischen?"
+        },
+        {
+          "id": "duell",
+          "titel": "Zwei Medien im Duell",
+          "text": "Hier stellst du zwei Medien gegeneinander. Für fünf Eigenschaften siehst du, wer vorne liegt.",
+          "achte": "Wähle zum Beispiel Buchdruck gegen Smartphone. Bei welcher Eigenschaft ist der Unterschied am kleinsten?"
+        },
+        {
+          "id": "warum",
+          "titel": "Es gibt nicht das beste",
+          "text": "Fast kein Medium ist bei allem besser. Eine Zeitung bleibt lange erhalten, ein Telefonat erreicht schnell nur eine Person.",
+          "achte": "Finde ein Paar, bei dem keines klar gewinnt. Was bräuchtest du für eine bestimmte Nachricht?"
+        }
+      ]
+    },
+    {
+      "id": "flops",
+      "titel": "Flop-Museum",
+      "ort": "flops",
+      "schritte": [
+        {
+          "id": "flops",
+          "titel": "Nicht jedes Medium gewinnt",
+          "text": "Hier liegen Medien, die sich nicht durchgesetzt haben, obwohl die Technik gut war. Zu jedem gibt es einen Grabspruch und die Frage, warum es scheiterte.",
+          "achte": "Lies die Grabsprüche. Welcher gefällt dir am besten?"
+        },
+        {
+          "id": "gruende",
+          "titel": "Warum scheitert etwas?",
+          "text": "Unten stehen fünf Gründe, etwa zu früh oder zu geschlossen. Sie passen auch auf neue Erfindungen von heute.",
+          "achte": "Ordne zwei Flops je einem Grund zu. Welcher Grund war der häufigste?"
+        },
+        {
+          "id": "nachdenken",
+          "titel": "Und heute?",
+          "text": "Technik allein reicht nicht. Entscheidend ist auch, was die Menschen brauchen und ob viele es nutzen können.",
+          "achte": "Fällt dir ein Gerät oder eine App ein, die bald niemand mehr braucht? Woran würdest du es merken?"
+        }
+      ]
+    },
+    {
+      "id": "galerie",
+      "titel": "Die Galerie",
+      "ort": "galerie",
+      "schritte": [
+        {
+          "id": "fotos",
+          "titel": "Echte Fotos der Medien",
+          "text": "Hier hängen Fotos der Geräte, die du in der Zeitreise kennenlernst. Ein Foto wird frei, wenn du die passende Station geschafft hast.",
+          "achte": "Oben steht, wie viele Fotos schon frei sind. Welche Station fehlt dir für ein gesperrtes Foto?"
+        },
+        {
+          "id": "anschauen",
+          "titel": "Genau hinschauen",
+          "text": "Auf den Fotos siehst du, wie die Medien wirklich aussahen. Klicke eines an und schau genau hin.",
+          "achte": "Welches Gerät wäre heute am schwersten zu bedienen, wenn du es nie gesehen hättest?"
+        }
+      ]
+    },
+    {
+      "id": "eilbote",
+      "titel": "Eilbote: Welches Medium passt?",
+      "ort": "eilbote",
+      "schritte": [
+        {
+          "id": "auftrag",
+          "titel": "Du bist der Bote",
+          "text": "Du bekommst einen Auftrag aus der Geschichte. Du wählst das Medium, das die Nachricht am besten ans Ziel bringt. Falsche Wege werden kurz erklärt.",
+          "achte": "Lies den Auftrag genau: Wer soll die Nachricht bekommen, wie viele sind es, wie eilig ist sie?"
+        },
+        {
+          "id": "abwaegen",
+          "titel": "Passend wählen",
+          "text": "Ein Medium kann schnell sein und trotzdem falsch, wenn es nur eine Person erreicht. Oder umgekehrt.",
+          "achte": "Ist die Nachricht für alle oder nur für einen? Das hilft dir bei der Wahl zwischen Massen- und Individualmedium."
+        },
+        {
+          "id": "punkte",
+          "titel": "Punkte und Sterne",
+          "text": "Mit dem ersten Versuch gibt es die meisten Punkte. Am Ende bekommst du Sterne.",
+          "achte": "Mit »Noch einmal« kannst du dein Ergebnis verbessern. Welche Aufträge waren schwer?"
+        }
+      ]
+    },
+    {
+      "id": "sortieren",
+      "titel": "Wer war zuerst?",
+      "ort": "sortieren",
+      "schritte": [
+        {
+          "id": "sortieren",
+          "titel": "Bring Ordnung in die Zeit",
+          "text": "Du bekommst mehrere Medien durcheinander und bringst sie mit ▲ und ▼ in die richtige Reihenfolge. Danach klickst du auf »Prüfen«.",
+          "achte": "Beginne mit dem, was du sicher weißt, ganz oben oder unten. Überlege dann, was dazwischen passt."
+        },
+        {
+          "id": "zusammenhang",
+          "titel": "Ein Medium baut auf das andere",
+          "text": "Oft gab es ein Medium erst, weil ein anderes schon da war. Ohne Strom kein Telegraf, ohne Telefon kein Internet im Haus.",
+          "achte": "Welches Medium war nötig, damit das nächste entstehen konnte?"
+        },
+        {
+          "id": "jahr",
+          "titel": "Das Jahr der Station",
+          "text": "Viele Medien wurden früher erfunden, als sie bekannt wurden. Es zählt das Jahr der Zeitreise-Station.",
+          "achte": "Nach dem Prüfen stehen die Jahre dabei. Welches Ergebnis hat dich überrascht?"
+        }
+      ]
+    },
+    {
+      "id": "erfolge",
+      "titel": "Erfolge",
+      "ort": "erfolge",
+      "schritte": [
+        {
+          "id": "erfolge",
+          "titel": "Das hast du schon geschafft",
+          "text": "Hier stehen alle Erfolge, die du sammeln kannst. Für Stationen, Mitmach-Demos und gute Ergebnisse in den Spielen gibt es welche.",
+          "achte": "Such dir einen Erfolg aus, den du noch nicht hast, und überlege, in welchem Reiter du ihn bekommst."
+        },
+        {
+          "id": "uebersicht",
+          "titel": "Sammeln im eigenen Tempo",
+          "text": "Du musst nicht alle auf einmal holen. Komm später wieder und sammle weiter.",
+          "achte": "Welcher Erfolg gehört zu einem Medium, das du gern selbst ausprobiert hast?"
+        }
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@
  * Rauschens. Und deshalb ist es *ein* Werkzeug mit einem Code — wer den QR
  * scannt, kommt in beide Hälften.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { api } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -20,12 +20,16 @@ import { Bilder } from "@/components/ki/Bilder";
 import { Lernen } from "@/components/ki/Lernen";
 import { EchtOderKi } from "@/components/ki/EchtOderKi";
 import { SimKopf } from "@/components/SimKopf";
-import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 
 /** Woran die Tafel hängt: der Sitzungscode und, bei Gästen, ihr Token. */
 export type KiZugang = { code: string; token?: string | null; name?: string };
 
 type Reiter = "sprache" | "bilder" | "lernen" | "echt";
+/** Die Reiter der Sim (für Lexis Rundgänge und deren Test). */
+export const KI_REITER: readonly Reiter[] = ["sprache", "bilder", "lernen", "echt"];
 const REITER_TITEL: Record<Reiter, string> = { sprache: "Sprachmodell", bilder: "Bilder", lernen: "Lernen", echt: "Echt oder KI" };
 
 /**
@@ -43,8 +47,16 @@ export default function KiWerkstatt({ action, zugang, vorgabe }: {
   const [signatur, setSignatur] = useState<string | null>(null);
   const [eigene, setEigene] = useState<KiZugang | undefined>(undefined);
 
-  const { melden } = useStandMelden("ki", REITER_TITEL[reiter],
+  // Lexis Rundgang (src/module/ki/lexi.json): welcher Reiter, und was die Lernenden geschafft haben
+  useLexiOrt(reiter);
+  const lexi = useLexiEreignis();
+  const { melden: fuerSitzung } = useStandMelden("ki", REITER_TITEL[reiter],
     zugang ? { code: zugang.code, token: zugang.token ?? null } : undefined);
+  const melden = useMemo<Melden>(() => ({
+    ...fuerSitzung,
+    geloest: (id, ok, text) => { fuerSitzung.geloest(id, ok, text); if (ok) lexi(ereignisName("geloest", id)); },
+    erkundet: (text, zaehler) => { fuerSitzung.erkundet(text, zaehler); if (zaehler) lexi(ereignisName("erkundet", zaehler)); },
+  }), [fuerSitzung, lexi]);
 
   const istLehrkraft = auth?.role === "teacher" || auth?.role === "admin";
   const name = zugang?.name

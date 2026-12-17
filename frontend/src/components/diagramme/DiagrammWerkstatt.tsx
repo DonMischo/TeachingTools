@@ -20,6 +20,7 @@ import { zeichne, fehlerLesen, type D2Fehler, type Ergebnis } from "@/lib/diagra
 import { DIAGRAMM_IMPORT, FARBEN, FORMEN, RICHTUNGEN, THEMEN, VORLAGEN } from "@/lib/diagramm/vorlagen";
 import { CodeFeld } from "./CodeFeld";
 import { Spickzettel } from "./Spickzettel";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 import { KiPrompt } from "./KiPrompt";
 import { SimKopf } from "@/components/SimKopf";
 import { mitLog, useSimStand } from "@/hooks/useSimStand";
@@ -106,11 +107,16 @@ function viewBoxBreite(svg: string): number {
   return m ? Number(m[1]) : 800;
 }
 
+/** Die Modi der Sim (für Lexis Rundgänge und deren Test). */
+export const DIAGRAMM_MODI = ["bausteine", "code"] as const;
+
 export default function DiagrammWerkstatt({ action }: { action?: ReactNode }) {
   const [ablage, setAblage] = useState<Ablage>(ladeAblage);
   const blatt = ablage.liste.find(b => b.id === ablage.aktiv)!;
   const code = blatt.code;
   const [modus, setModus] = useState<"bausteine" | "code">("bausteine");
+  // Lexis Rundgang (src/module/diagramme/lexi.json): Bausteine oder Code
+  useLexiOrt(modus);
   const [auswahl, setAuswahl] = useState<Auswahl>(null);
   const [verbinden, setVerbinden] = useState<string | null>(null);
   const [ergebnis, setErgebnis] = useState<Ergebnis | null>(null);

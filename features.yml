@@ -107,7 +107,7 @@ kern:
       - "Aussehen im Menü: »Pixel« (Standard) oder »Gezeichnet« (Brustbild aus KI-Bögen, scripts/begleiterin/illustriert.py, mit Blinzeln in Ruhe), je Browser gemerkt; gezeichnet spielt sie dieselben Momente mit ihren Abläufen (Winken, Blättern, Umschauen, Freuen, Staunen, Schlafen), die Augen folgen der Maus nur bei der Pixelfigur"
       - "Animationen (Sprite-Sheet aus scripts/begleiterin/zeichne.py): Tipps und Fragen kündigt sie mit »Hi! Listen!« an (hüpft, Ausrufezeichen, winkt), Begrüßungen mit Winken, dann redet sie; Klick blättert, viele schnelle Klicks machen sie schwindelig; Menü offen: sie hört zu; Maus über ihr: sie schmunzelt; die Augen folgen der Maus, nach ein paar Sekunden ohne Bewegung schaut sie sich um und blinzelt, nach 25 s liest sie, nach 80 s schläft sie (Zzz) und wacht bei der nächsten Eingabe mit Schreck auf. Gelöster Tipp oder »Nein, ich schaff das«: sie freut sich; »Ja«: sie nickt; »Was kann ich hier machen?«: sie erklärt mit Zeigefinger"
       - "Play-Along: Lexi tanzt auf der Bühne (und klein auf den Handys) im Takt der gemeinsamen Uhr, Outfit und Tanz je Groove: Hard Rock (Lederjacke mit Nieten, Bandana, Headbangen mit Pommesgabel), Disco, Hip-Hop, Reggae, Latin, Marsch, Walzer, sonst Schuluniform mit Buch (scripts/begleiterin/musik.py)"
-      - "Rundgänge (src/module/<slug>/lexi.json): Schritt für Schritt durch ein Blatt einer Sim, mit »Achte auf …« je Schritt; im Menü unter 🧭; Weiter/Zurück im eigenen Tempo, optional Vorlesen (Sprachausgabe des Browsers, deutsch) und »Weiter, wenn ich etwas tue« (Schritt geht von selbst weiter, wenn die Sim das Ereignis meldet); beide Schalter standardmäßig aus, je Person gemerkt; die Blase lässt sich nach links schieben. Erster Rundgang: Digitale Bilder (Überblick und je Blatt)"
+      - "Rundgänge (src/module/<slug>/lexi.json): Schritt für Schritt durch ein Blatt einer Sim, mit »Achte auf …« je Schritt; im Menü unter 🧭; Weiter/Zurück im eigenen Tempo, optional Vorlesen (Sprachausgabe des Browsers, deutsch) und »Weiter, wenn ich etwas tue« (Schritt geht von selbst weiter, wenn die Sim das Ereignis meldet); beide Schalter standardmäßig aus, je Person gemerkt; die Blase lässt sich nach links schieben. Rundgänge haben: Digitale Bilder, Uhrzeit, PC-Werkstatt, Maus-Führerschein, Geschichte der Medien, Algorithmen-Werkstatt, Spielalgorithmen, Markieren & Bearbeiten, Stellenwerttafeln, 10-Finger-Trainer, Schichtenmodell, KI-Kompass, KI-Werkstatt, Diagramm-Werkstatt"
 
 aktivitaeten:
   - id: knallduell
@@ -912,6 +912,7 @@ simulationen:
   - id: spielalgo
     name: Spielalgorithmen
     kann:
+      - Reiter in drei Stufen – Einsteiger (Springen, Parallax, Labyrinthe), Fortgeschrittene (Höhlen, BSP-Räume, Verteilen, Gelände), Profis (Wegsuche, Ablauf-Graph)
       - Prozedurale Spielwelten zum Zuschauen, je Reiter Erklärung, Abspielen, Einzelschritt, bis zum Ende, Tempo und Seed (gleicher Seed = gleiche Welt)
       - Labyrinthe – Backtracker, Prim, Kruskal und Wilson bauen gleichzeitig, danach Vergleich von Sackgassen, Kreuzungen, Geraden, Ganglänge und Lösungsweg
       - BSP-Räume – Fläche teilen, Räume setzen, Geschwister verbinden, mit Baumansicht; Regler für kleinstes Stück, Tiefe und Raumgröße
@@ -1094,8 +1095,10 @@ simulationen:
       - Realistische Ansicht und Schaltplan, auch nebeneinander
       - Teile erkennen und Quiz für alle Geräte inklusive Smartphone
       - Smartphone in vier Schichten zerlegen (Rückseite, Bleche, Akku)
+      - EVAS – am laufenden PC tippen und dem Signal von der Eingabe über Verarbeitung und Arbeitsspeicher bis zum Monitor folgen, speichern, ausschalten, Teile herausziehen
+      - Was ist kaputt? (sieben Fälle), Geräte im Alltag in E, V, A, S einteilen, EVAS-Karte fürs eigene Scratch-Spiel als Datei speichern und öffnen
       - Damals & heute — Kennzahlen der Geräte im Vergleich
-      - "Sitzungs-Dashboard: Bauen je Gerät (jedes Einschalten ein Versuch), Teile erkennen, Quiz-Punkte je Gerät, Verlauf"
+      - "Sitzungs-Dashboard: Bauen je Gerät (jedes Einschalten ein Versuch), Teile erkennen, EVAS-Aufträge und Geräte, Punkte je Quiz und aus »Was ist kaputt?«, Verlauf"
   - id: medien
     name: Geschichte der Medien
     faehigkeiten: {use: [true, true]}

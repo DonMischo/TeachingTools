@@ -1,0 +1,123 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Wie kommt ein Foto nach Tokio?",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Lena schickt ein Katzenfoto an ihren Bruder in Tokio. Dazu braucht ein Computersystem ein Netzwerk. Das ist der Teil, der es mit anderen verbindet, hier über WLAN, Kabel und das Internet.",
+          "achte": "Stell oben bei den drei Stufen »🌱 Einsteiger« ein. Dort ist alles in einfachen Worten erklärt."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Gute Reihenfolge",
+          "text": "Fang mit »Reise« an und schau dem Foto zu. Danach zeigt »Weg« die Karte, und »Pakete« erklärt, was bei Verlust passiert. In der »Fehlersuche« bist du dann selbst dran.",
+          "achte": "Prüfsummen und Verschlüsselung brauchst du jetzt noch nicht. Die gehören zu den höheren Stufen."
+        },
+        {
+          "id": "mehr",
+          "titel": "Mehr Rundgänge",
+          "text": "Jeder Reiter hat einen eigenen Rundgang. Du startest ihn, wenn du mich anklickst.",
+          "achte": "Wechsle den Reiter und klick mich noch einmal an."
+        }
+      ]
+    },
+    {
+      "id": "reise",
+      "titel": "Die Reise des Fotos",
+      "ort": "reise",
+      "schritte": [
+        {
+          "id": "schichten",
+          "titel": "Schicht für Schicht",
+          "text": "Das Foto wird nicht einfach losgeschickt. Es durchläuft Schichten, und jede macht eine eigene Aufgabe. Oben zeigt dir der Stapel, wo du gerade bist.",
+          "achte": "Klick auf »Weiter ▶« und lies bei jedem Schritt die Überschrift. In welcher Schicht beginnt Lena?"
+        },
+        {
+          "id": "umschlag",
+          "titel": "Umschlag im Umschlag",
+          "text": "Unter dem Text siehst du Umschläge, die ineinander stecken. Jede Schicht packt das Foto in einen neuen Umschlag mit einer eigenen Aufschrift. Das nennt man Kapselung.",
+          "achte": "Wie ändert sich das Bild der Umschläge von Schritt zu Schritt? Wann kommt der äußerste Umschlag dazu?"
+        },
+        {
+          "id": "bits",
+          "titel": "Am Ende nur Nullen und Einsen",
+          "text": "Ganz unten wird alles zu Bits, also 0 und 1. Das Bild zeigt es als Kästchen: Licht an ist 1, Licht aus ist 0. Das Foto besteht aus Millionen davon.",
+          "achte": "Spring mit den kleinen Zahlenfeldern rechts zu Schicht 1. Wie viele Bits hat das ganze Foto etwa?"
+        },
+        {
+          "id": "tokio",
+          "titel": "Auspacken in Tokio",
+          "text": "In Tokio läuft alles rückwärts. Jede Schicht öffnet genau ihren Umschlag, bis das Foto wieder dasteht.",
+          "achte": "Schau dir an, ob das Foto am Ende noch genauso aussieht. Probier auch »📷 Eigenes Foto«. Es bleibt in deinem Browser."
+        }
+      ]
+    },
+    {
+      "id": "weg",
+      "titel": "Der Weg um die halbe Welt",
+      "ort": "weg",
+      "schritte": [
+        {
+          "id": "karte",
+          "titel": "Die Karte",
+          "text": "Hier siehst du den Weg von Erfurt nach Tokio. An jedem Punkt steht ein Router, das ist eine Art Postverteiler. Er liest die Adresse und schickt das Paket in die richtige Richtung.",
+          "achte": "Zähl die Punkte auf der Karte. Wie oft wird das Foto weitergereicht?"
+        },
+        {
+          "id": "kabel",
+          "titel": "Luft, Kupfer, Glasfaser",
+          "text": "Die Strecken sind verschieden gefärbt, je nach Medium. Das Foto fährt erst durch die Luft, dann durch Kabel und am Meeresboden als Licht durch Glasfaser.",
+          "achte": "Tippe verschiedene Strecken an. Welche ist die längste, und wie lange braucht das Licht dafür?"
+        }
+      ]
+    },
+    {
+      "id": "pakete",
+      "titel": "Wenn ein Teil verloren geht",
+      "ort": "pakete",
+      "schritte": [
+        {
+          "id": "puzzle",
+          "titel": "Puzzleteile",
+          "text": "Ein Foto ist zu groß für einen Umschlag, darum wird es in Teile zerlegt. Unterwegs kann ein Teil verloren gehen. Tokio meldet sich dann und fragt nach dem Teil, das fehlt.",
+          "achte": "Setz den Regler »Paketverlust« auf 0 und schau, wie glatt alles läuft. Was ist anders, wenn du ihn hochziehst?"
+        },
+        {
+          "id": "nochmal",
+          "titel": "Noch einmal schicken",
+          "text": "Fehlt etwas, schickt Lena das Teil noch einmal. Das ist in der Zeichnung orange. Das Netz ist also nicht perfekt, aber die Regeln darin fangen Fehler ab.",
+          "achte": "Mit »🎲 Anderer Zufall« gehen andere Teile verloren. Finde die orangen Pfeile. Wie viel länger dauert es mit Verlust?"
+        }
+      ]
+    },
+    {
+      "id": "fehler",
+      "titel": "Fehlersuche: Wo klemmt es?",
+      "ort": "fehler",
+      "schritte": [
+        {
+          "id": "fall",
+          "titel": "Das Foto kommt nicht an",
+          "text": "Hier ist etwas kaputt, und du suchst, in welcher Schicht der Fehler steckt. Das macht ein Netzwerk-Profi jeden Tag.",
+          "achte": "Lies den Fall. Welche Hinweise stehen dort, zum Beispiel zum WLAN oder zum Router?"
+        },
+        {
+          "id": "werkzeug",
+          "titel": "Werkzeuge ausprobieren",
+          "text": "Unter »Werkzeuge — ausprobieren:« sind Befehle zum Anklicken. Sie zeigen dir, was das System meldet.",
+          "achte": "Klick sie nacheinander an und lies jede Ausgabe in Ruhe. Prüf von unten nach oben, jede Schicht braucht die darunter.",
+          "bei": "geloest:fehlersuche"
+        },
+        {
+          "id": "weiter",
+          "titel": "Fall geschafft",
+          "text": "Wenn du die Schicht richtig getippt hast, lies, warum sie es war. Das ist wichtiger als der Punkt.",
+          "achte": "Mit »Nächster Fall ▶« geht es weiter. Kannst du erklären, warum die anderen Schichten nicht gemeint waren?"
+        }
+      ]
+    }
+  ]
+}

@@ -19,20 +19,29 @@ import Parallax from "./Parallax";
 import Springen from "./Springen";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 
-const REITER = [
+/** Alle Reiter, vom Leichten zum Schweren; die Stufen dazu stehen in STUFEN. */
+export const REITER = [
+  { id: "sprung", icon: "🦘", label: "Springen" },
+  { id: "parallax", icon: "🏞️", label: "Parallax" },
   { id: "labyrinth", icon: "🌀", label: "Labyrinthe" },
-  { id: "bsp", icon: "🏢", label: "BSP-Räume" },
   { id: "hoehle", icon: "🕳️", label: "Höhlen" },
+  { id: "bsp", icon: "🏢", label: "BSP-Räume" },
   { id: "verteilen", icon: "🌳", label: "Verteilen" },
   { id: "gelaende", icon: "🏔️", label: "Gelände" },
   { id: "wege", icon: "🧭", label: "Wegsuche" },
   { id: "zyklus", icon: "🔁", label: "Ablauf-Graph" },
-  { id: "parallax", icon: "🏞️", label: "Parallax" },
-  { id: "sprung", icon: "🦘", label: "Springen" },
   { id: "mehr", icon: "➕", label: "Mehr davon" },
 ] as const;
 type Reiter = (typeof REITER)[number]["id"];
+
+const STUFEN: { label: string; fuer: string; reiter: Reiter[] }[] = [
+  { label: "🟢 Einsteiger", fuer: "spielen und in Scratch nachbauen", reiter: ["sprung", "parallax", "labyrinth"] },
+  { label: "🟡 Fortgeschrittene", fuer: "Welten bauen lassen", reiter: ["hoehle", "bsp", "verteilen", "gelaende"] },
+  { label: "🔴 Profis", fuer: "Wege und Abenteuer berechnen", reiter: ["wege", "zyklus", "mehr"] },
+];
 
 const chip = (an: boolean) =>
   `px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${an ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`;
@@ -40,11 +49,15 @@ const chip = (an: boolean) =>
 /** `vorgabe` (TaskCrawler-Station): { reiter: "labyrinth" | "bsp" | … } */
 export default function Spielalgorithmen({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
   const fest = wahl(vorgabe, "reiter", REITER.map(r => r.id));
-  const [reiter, setReiter] = useState<Reiter>(fest ?? "labyrinth");
+  const [reiter, setReiter] = useState<Reiter>(fest ?? "sprung");
   const r = REITER.find(x => x.id === reiter)!;
   const { melden } = useStandMelden("spielalgo", r.label);
   // Jeder Lauf zählt für seinen Reiter und steht mit dessen Namen im Verlauf.
-  const imReiter = useMemo<Melden>(() => ({ ...melden, erkundet: text => melden.erkundet(`${r.label}: ${text}`, r.id) }), [melden, r]);
+  useLexiOrt(reiter);
+  const lexi = useLexiEreignis();
+  const imReiter = useMemo<Melden>(() => ({
+    ...melden, erkundet: text => { melden.erkundet(`${r.label}: ${text}`, r.id); lexi(ereignisName("erkundet", r.id)); },
+  }), [melden, r, lexi]);
   return (
     <SimMelden.Provider value={imReiter}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
@@ -52,9 +65,16 @@ export default function Spielalgorithmen({ action, vorgabe }: { action?: ReactNo
         Wie bauen Spiele ihre Welten selbst, und warum fühlen sie sich gut an? Labyrinthe, Räume, Höhlen, Wälder, Gebirge, Wege, Abenteuer, Parallax und Sprünge – zum Zuschauen, Ausprobieren und Nachbauen in Scratch.
       </SimKopf>
       {!fest && (
-        <div className="inline-flex flex-wrap self-start rounded-xl border border-line p-1 bg-surface" role="tablist">
-          {REITER.map(r => (
-            <button key={r.id} role="tab" aria-selected={reiter === r.id} onClick={() => setReiter(r.id)} className={chip(reiter === r.id)}>{r.icon} {r.label}</button>
+        <div className="flex flex-wrap gap-3" role="tablist">
+          {STUFEN.map(s => (
+            <div key={s.label} role="group" aria-label={s.label} className="flex flex-col gap-1">
+              <span className="text-xs text-muted"><b className="text-fg">{s.label}</b> · {s.fuer}</span>
+              <div className="inline-flex flex-wrap self-start rounded-xl border border-line p-1 bg-surface">
+                {REITER.filter(r => s.reiter.includes(r.id)).map(r => (
+                  <button key={r.id} role="tab" aria-selected={reiter === r.id} onClick={() => setReiter(r.id)} className={chip(reiter === r.id)}>{r.icon} {r.label}</button>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       )}

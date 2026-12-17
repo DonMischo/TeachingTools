@@ -18,10 +18,11 @@ import FlussReiter from "./FlussReiter";
 import AlgoUebersicht from "./AlgoUebersicht";
 import type { SitzungWahl } from "@/components/SitzungWahl";
 import { SimKopf } from "@/components/SimKopf";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Reiter = "automat" | "fluss" | "abenteuer" | "uebersicht";
 
-const REITER: { id: Reiter; icon: string; label: string }[] = [
+export const REITER: { id: Reiter; icon: string; label: string }[] = [
   { id: "automat", icon: "🍬", label: "Automat" },
   { id: "fluss", icon: "🔀", label: "Flussdiagramm" },
   { id: "abenteuer", icon: "🎮", label: "Code-Abenteuer" },
@@ -45,6 +46,8 @@ export default function Algorithmen({ action, vorgabe, speicherSchluessel = "hp_
 }) {
   const festerReiter = vorWahl(vorgabe, "reiter", REITER.map(r => r.id));
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "automat");
+  // Lexis Rundgänge (src/module/algo/lexi.json): welcher Reiter
+  useLexiOrt(reiter);
   const [stand, setStand] = useState<AlgoStand>(LEER_STAND);
   const [flussStart, setFlussStart] = useState<string | null>(null);
   useEffect(() => { setStand(ladeStand(speicherSchluessel)); }, [speicherSchluessel]);

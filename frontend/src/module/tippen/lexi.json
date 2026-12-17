@@ -1,0 +1,97 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Zehn Finger, kein Gucken",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du das Zehnfingersystem. Jeder Finger hat seine Tasten und du musst nicht mehr auf die Tastatur schauen. Das spart später viel Zeit.",
+          "achte": "Setz dich gerade hin, die Füße stehen auf dem Boden. Die Handgelenke liegen locker und schweben leicht über der Tastatur."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Gute Reihenfolge",
+          "text": "Fang bei »Lektionen« an. Wenn die ersten Tasten sitzen, machen »Wortregen« und »Tastenjagd« Spaß als Training.",
+          "achte": "Sauber tippen ist wichtiger als schnell. Schnell wirst du von ganz allein."
+        },
+        {
+          "id": "mehr",
+          "titel": "Mehr Rundgänge",
+          "text": "Jeder Modus hat einen eigenen Rundgang. Du startest ihn, wenn du mich anklickst.",
+          "achte": "Wechsle den Modus und klick mich noch einmal an."
+        }
+      ]
+    },
+    {
+      "id": "lektionen",
+      "titel": "Lektionen: Die Grundstellung",
+      "ort": "lektionen",
+      "schritte": [
+        {
+          "id": "grund",
+          "titel": "Die Grundstellung",
+          "text": "Deine Finger ruhen auf der mittleren Reihe, links auf A S D F, rechts auf J K L Ö. Die kleinen Striche auf F und J fühlst du mit den Zeigefingern, ohne hinzusehen.",
+          "achte": "Such die Striche auf deiner echten Tastatur. Lass nach jeder Taste den Finger wieder in die Grundstellung zurück."
+        },
+        {
+          "id": "farben",
+          "titel": "Farben und Leuchten",
+          "text": "Auf der Bildschirmtastatur leuchtet die nächste Taste auf. Die Farbe zeigt, welcher Finger sie drücken soll.",
+          "achte": "Schau dir an, welche Farbe zu welchem Finger gehört. Merkst du dir nach ein paar Zeilen schon, wohin welcher Finger will?"
+        },
+        {
+          "id": "sperre",
+          "titel": "Fehler gibt es nicht gratis",
+          "text": "Tippst du eine falsche Taste, rückt der Text nicht weiter. Die richtige Taste muss kommen. So prägt sich nichts Falsches ein, und eine Rücktaste brauchst du nicht.",
+          "achte": "Beobachte oben die »Fehlerquote«. Unter 5 Prozent wird sie grün. Schaffst du das, bevor du auf »Anschläge/Min« achtest?"
+        },
+        {
+          "id": "weiter",
+          "titel": "Wenn die Lektion fertig ist",
+          "text": "Am Ende siehst du deine Tasten, bei denen du die meisten Fehler hattest. Die sind dein Trainingsplan für das nächste Mal.",
+          "achte": "Drück »↺ Nochmal«, wenn die Lektion noch wackelt, und »Weiter →«, wenn sie sitzt. Wähle die Lektion oben mit der Liste."
+        }
+      ]
+    },
+    {
+      "id": "wortregen",
+      "titel": "Wortregen: Tippen unter Druck",
+      "ort": "wortregen",
+      "schritte": [
+        {
+          "id": "regel",
+          "titel": "So geht das Spiel",
+          "text": "Wörter fallen von oben herunter. Tippe ein Wort fertig, bevor es unten ankommt. Drei Wörter dürfen durchkommen.",
+          "achte": "Drück »▶ Los« und leg die Finger vorher in die Grundstellung. Ein begonnenes Wort bleibt dran, bis du es fertig hast."
+        },
+        {
+          "id": "genau",
+          "titel": "Genauigkeit vor Tempo",
+          "text": "Wer hastig tippt, macht Fehler und verliert Zeit. Es regnen nur Buchstaben, die du in den Lektionen schon hattest.",
+          "achte": "Wie viele Prozent Fehler stehen am Ende? Probier eine Runde bewusst langsamer. Klappt es dann besser?"
+        }
+      ]
+    },
+    {
+      "id": "tastenjagd",
+      "titel": "Tastenjagd: Welche Taste ist zäh?",
+      "ort": "tastenjagd",
+      "schritte": [
+        {
+          "id": "jagd",
+          "titel": "Eine Taste, so schnell du kannst",
+          "text": "Ein Zeichen erscheint und du triffst die Taste. Gemessen wird, wie lange du dafür brauchst, in Millisekunden. Eine Millisekunde ist ein Tausendstel einer Sekunde.",
+          "achte": "Drück »▶ Los« und schau nicht auf deine Finger. Suchst du die Taste mit den Augen oder mit dem Finger?"
+        },
+        {
+          "id": "zaeh",
+          "titel": "Die zähesten Tasten",
+          "text": "Am Ende steht, welche Tasten dich am meisten Zeit gekostet haben. Genau die solltest du in den Lektionen weiter üben.",
+          "achte": "Merk dir die zähesten Tasten und mach nach der Runde die passende Lektion. Ist es beim nächsten Mal besser?"
+        }
+      ]
+    }
+  ]
+}

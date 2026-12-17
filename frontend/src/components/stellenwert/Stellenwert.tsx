@@ -16,8 +16,9 @@ import { Eingang, useGeheimpost, type Empfangen, type Geheimpost } from "./spiel
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 import { BinaerrechnerKnopf } from "@/components/bausteine/Binaerrechner";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "tafel", icon: "🧱", label: "Tafel" },
   { id: "verstehen", icon: "💡", label: "Verstehen" },
   { id: "ueben", icon: "✍️", label: "Üben" },
@@ -40,6 +41,7 @@ export default function Stellenwert({ action, zugang, vorgabe }: { action?: Reac
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "tafel");
+  useLexiOrt(blatt); // Lexis Rundgang (src/module/stellenwert/lexi.json)
   // Geheimpost: anwesend ist, wer die Simulation offen hat — egal welches Blatt
   const geheimpost = useGeheimpost(zugang);
   const post = geheimpost.code ? geheimpost : undefined;
