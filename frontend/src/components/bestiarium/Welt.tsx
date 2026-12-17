@@ -11,6 +11,7 @@ import { Sprite } from "@/components/challenge/pixel/Sprite";
 import { Passend } from "@/components/challenge/pixel/Passend";
 import { THEMES } from "@/lib/challenge/themes";
 import { useLauf, type WeltProps } from "./lauf";
+import type { Detail } from "./drei/leicht";
 import { kachelSchluessel, kacheln } from "./umlandBild";
 import { STREIF_MS } from "@/lib/bestiarium/weltbau";
 import { figurBogen, REIHEN } from "./FigurWahl";
@@ -24,11 +25,13 @@ export type { WeltObjekt } from "./lauf";
 const T = 32; // Feld auf der Bühne (16-px-Kachel × 2)
 const VB = 21, VH = 13;
 const klemme = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-/** Maske für die Dunkelheit: Um die Figur (Fackel) ist es hell; --px, --py und --pr setzt der Bildschritt */
+/** Maske für die Dunkelheit: Um die Figur (Fackel) ist es hell; --px, --py und --pr (im Ausschnitt, nicht auf der Karte) setzt der Bildschritt */
 const FACKEL_MASKE = "radial-gradient(circle at var(--px, -999px) var(--py, -999px), transparent 0, transparent calc(var(--pr, 0px) * .3), rgba(0,0,0,.6) calc(var(--pr, 0px) * .72), #000 var(--pr, 0px))";
 
-export default function Welt(props: WeltProps) {
+/** `detail` 0 = sparsam (Schulrechner, Tablets): schlichtere Nacht, Fackel ohne Flackern und Schein, nur etwa 15-mal je Sekunde nachgeführt */
+export default function Welt(props: WeltProps & { detail?: Detail }) {
   const { karte, objekte, pausiert } = props;
+  const fein = props.detail !== 0;
   const sp = THEMES.klassisch.spieler;
   const { pos, dir, geht, nah, ruhig, lage, begleiterLage, schleicht, schritt, ansprechen, zuObjekt, schleichen, maus } = useLauf(props);
   const ebene = useRef<HTMLDivElement>(null);
@@ -79,17 +82,20 @@ export default function Welt(props: WeltProps) {
     const w = LEUCHTEND[o.id.slice(2)];
     return { x: o.p[0] + 0.5, y: o.p[1] + 0.2, r: w.reichweite, farbe: w.farbe, flackern: true };
   }), [objekte]);
-  const dunkelRef = useRef<HTMLCanvasElement>(null), scheinRef = useRef<HTMLCanvasElement>(null);
+  const dunkelRef = useRef<HTMLCanvasElement>(null), scheinRef = useRef<HTMLCanvasElement>(null), buehne = useRef<HTMLDivElement>(null);
+  const nachtAn = nachtStufe > 0 && !karte.innen;
   const fackelR = useRef(props.fackel);
   fackelR.current = props.fackel;
   useEffect(() => {
     const d = dunkelRef.current, s = scheinRef.current;
     if (!d || !s) return;
     const G = 8, w = karte.breite * G, h = karte.hoehe * G;
-    for (const c of [d, s]) { c.width = w; c.height = h; c.getContext("2d")!.clearRect(0, 0, w, h); }
-    if (nachtStufe <= 0 || karte.innen) return;
+    // Bei Tag liegen keine Leinwände im Speicher (und nichts, was der Browser jedes Bild mitzeichnen müsste)
+    if (!nachtAn) { d.width = d.height = s.width = s.height = 0; return; }
+    d.width = w; d.height = h;
+    if (fein) { s.width = w; s.height = h; } else s.width = s.height = 0;
     const x = d.getContext("2d")!;
-    x.fillStyle = finster ? "rgba(2,2,6,0.985)" : `rgba(14,22,66,${(0.7 * nachtStufe).toFixed(3)})`;   // tiefes Nachtblau über allem (in Höhlen fast schwarz)
+    x.fillStyle = finster ? "rgba(2,2,6,0.985)" : `rgba(6,10,26,${(0.66 * nachtStufe).toFixed(3)})`;   // tiefes Nachtblau über allem (in Höhlen fast schwarz); gewöhnlich überblendet, ohne mix-blend-mode und ohne filter
     x.fillRect(0, 0, w, h);
     x.globalCompositeOperation = "destination-out";   // Lichter schneiden die Dunkelheit weich auf
     const y = s.getContext("2d")!;
@@ -99,29 +105,38 @@ export default function Welt(props: WeltProps) {
       const st = (li as { st?: number }).st ?? 1;   // Stärke des Lichtlochs (Haustüren schwächer)
       loch.addColorStop(0, `rgba(0,0,0,${(0.92 * st * nachtStufe).toFixed(3)})`); loch.addColorStop(0.35, `rgba(0,0,0,${(0.62 * st * nachtStufe).toFixed(3)})`); loch.addColorStop(0.7, `rgba(0,0,0,${(0.16 * st * nachtStufe).toFixed(3)})`); loch.addColorStop(1, "rgba(0,0,0,0)");
       x.fillStyle = loch; x.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+      if (!fein) continue;   // sparsam: nur die Lichtlöcher, kein warmer Schein
       const f = li.farbe, schein = y.createRadialGradient(cx, cy, 0, cx, cy, r);
-      schein.addColorStop(0, `rgba(${f[0]},${f[1]},${f[2]},${(0.55 * nachtStufe).toFixed(3)}`); schein.addColorStop(0.6, `rgba(${f[0]},${f[1]},${f[2]},${(0.16 * nachtStufe).toFixed(3)})`); schein.addColorStop(1, `rgba(${f[0]},${f[1]},${f[2]},0)`);
+      schein.addColorStop(0, `rgba(${f[0]},${f[1]},${f[2]},${(0.4 * nachtStufe).toFixed(3)})`); schein.addColorStop(0.6, `rgba(${f[0]},${f[1]},${f[2]},${(0.12 * nachtStufe).toFixed(3)})`); schein.addColorStop(1, `rgba(${f[0]},${f[1]},${f[2]},0)`);
       y.fillStyle = schein; y.fillRect(cx - r, cy - r, 2 * r, 2 * r);
     }
-  }, [nachtStufe, finster, lichter, wesenLichter, karte.breite, karte.hoehe, karte.innen]);
+  }, [nachtStufe, nachtAn, fein, finster, lichter, wesenLichter, karte.breite, karte.hoehe, karte.innen]);
 
   // Figur und Ausschnitt folgen der Lage je Bild (ohne React neu zu zeichnen)
   useEffect(() => {
-    let an = true, anfrage = 0;
+    let an = true, anfrage = 0, letzte = "", letzteFackel = 0;
     const bild = () => {
       if (!an) return;
       anfrage = requestAnimationFrame(bild);
       const L = lage.current;
       let kx = klemme(L.x - VB / 2, 0, Math.max(0, karte.breite - VB)), ky = klemme(L.y - VH / 2, 0, Math.max(0, karte.hoehe - VH));
       if (ruhig) { kx = Math.round(kx); ky = Math.round(ky); }   // weniger Bewegung: Der Ausschnitt rückt feldweise
-      if (ebene.current) {
-        ebene.current.style.transform = `translate(${-kx * T}px, ${-ky * T}px)`;
-        // Fackel: Lichtkreis um die Figur (Werte für die Masken in CSS, siehe unten); flackert leicht
-        if (fackelR.current) {
-          const t = performance.now() / 1000, r = FACKEL_REICHWEITE * T * (1 + 0.035 * Math.sin(t * 9) + 0.02 * Math.sin(t * 17));
-          ebene.current.style.setProperty("--px", `${L.x * T}px`);
-          ebene.current.style.setProperty("--py", `${(L.y - 0.35) * T}px`);
-          ebene.current.style.setProperty("--pr", `${r}px`);
+      // Nur schreiben, wenn sich etwas ändert: Steht die Figur still, bleibt der Browser ruhig
+      const tf = `translate(${-kx * T}px, ${-ky * T}px)`;
+      if (tf !== letzte) {
+        letzte = tf;
+        if (ebene.current) ebene.current.style.transform = tf;
+        if (dunkelRef.current) dunkelRef.current.style.transform = tf;   // die Dunkelheit liegt über dem Ausschnitt, damit die Fackelmaske klein bleibt
+      }
+      // Fackel: Lichtkreis um die Figur, im Ausschnitt gemessen. Fein: jedes Bild und mit leichtem Flackern; sparsam: ruhig und nur etwa 15-mal je Sekunde
+      if (fackelR.current && buehne.current) {
+        const jetzt = performance.now();
+        if (fein || jetzt - letzteFackel > 66) {
+          letzteFackel = jetzt;
+          const t = jetzt / 1000, r = FACKEL_REICHWEITE * T * (fein ? 1 + 0.035 * Math.sin(t * 9) + 0.02 * Math.sin(t * 17) : 1);
+          buehne.current.style.setProperty("--px", `${(L.x - kx) * T}px`);
+          buehne.current.style.setProperty("--py", `${(L.y - 0.35 - ky) * T}px`);
+          buehne.current.style.setProperty("--pr", `${r}px`);
         }
       }
       if (figur.current) {
@@ -136,7 +151,7 @@ export default function Welt(props: WeltProps) {
     };
     bild();
     return () => { an = false; cancelAnimationFrame(anfrage); };
-  }, [karte, ruhig, lage, begleiterLage, sh, sp.fuss]);
+  }, [karte, ruhig, lage, begleiterLage, sh, sp.fuss, fein]);
 
   /** Zeiger → Punkt der Karte in Feldern */
   const punkt = (e: React.PointerEvent<HTMLDivElement>): [number, number] => {
@@ -167,9 +182,9 @@ export default function Welt(props: WeltProps) {
   return (
     <div className="flex flex-col gap-2">
       <Passend breite={VB * T} hoehe={VH * T}>
-        <div className="relative overflow-hidden rounded-xl border border-line select-none" style={{ width: VB * T, height: VH * T, background: karte.innen ? "#100c14" : "#3a7d2c", isolation: "isolate" }}
+        <div ref={buehne} className="relative overflow-hidden rounded-xl border border-line select-none" style={{ width: VB * T, height: VH * T, background: karte.innen ? "#100c14" : "#3a7d2c", isolation: "isolate" }}
           role="application" aria-label="Karte" onContextMenu={e => e.preventDefault()}>
-          <div ref={ebene} className="absolute left-0 top-0" style={nachtStufe > 0 && !karte.innen ? { filter: `saturate(${(1 - 0.5 * nachtStufe).toFixed(2)}) brightness(${(1 - 0.1 * nachtStufe).toFixed(2)})` } : undefined}>
+          <div ref={ebene} className="absolute left-0 top-0" style={{ willChange: "transform" }}>
             <div onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); maus.runter(punkt(e)); }} onPointerMove={e => maus.bewegt(punkt(e))}
               onPointerUp={e => maus.hoch(punkt(e))} onPointerCancel={() => maus.weg()}
               style={{ position: "relative", width: karte.breite * T, height: karte.hoehe * T, backgroundImage: umland ? undefined : `url(${karte.bild})`, backgroundSize: "100% 100%", imageRendering: "pixelated", cursor: "pointer", touchAction: "none" }}>
@@ -187,21 +202,22 @@ export default function Welt(props: WeltProps) {
               style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 1, backgroundImage: umland ? undefined : `url(${karte.bild.replace(/\.png$/, "_oben.png")})`, backgroundSize: "100% 100%", imageRendering: "pixelated" }}>
               {umland && <canvas ref={obenRef} className="absolute left-0 top-0" style={{ width: karte.breite * T, height: karte.hoehe * T, imageRendering: "pixelated" }} />}
             </div>
-            {/* Nacht: Dunkelheit (multipliziert) mit Lichtlöchern, darüber der warme Schein */}
-            <canvas ref={dunkelRef} className="absolute left-0 top-0 pointer-events-none" aria-hidden
-              style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 4, mixBlendMode: "multiply", opacity: nachtStufe > 0 ? 1 : 0,
-                ...(props.fackel ? { WebkitMaskImage: FACKEL_MASKE, maskImage: FACKEL_MASKE } : {}) }} />
-            {props.fackel && nachtStufe > 0 && (
-              <div className="absolute left-0 top-0 pointer-events-none" aria-hidden
-                style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 5, mixBlendMode: "screen", opacity: nachtStufe,
-                  background: "radial-gradient(circle at var(--px) var(--py), rgba(255,172,84,.55) 0, rgba(255,150,60,.24) calc(var(--pr) * .5), rgba(255,140,50,0) var(--pr))" }} />
-            )}
-            <canvas ref={scheinRef} className="absolute left-0 top-0 pointer-events-none" aria-hidden
-              style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 5, mixBlendMode: "screen", opacity: nachtStufe > 0 ? 1 : 0 }} />
+            {/* Nacht: der warme Schein der Lichter (gewöhnlich überblendet; die Dunkelheit selbst liegt unten über dem Ausschnitt) */}
+            <canvas ref={scheinRef} hidden={!(nachtAn && fein)} className="absolute left-0 top-0 pointer-events-none" aria-hidden
+              style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 5 }} />
             {/* Über den Pfeilern: der Nexus des Teleportsteins */}
             {sortiert.filter(o => o.ueber).map(zeichne)}
             {umland && !gemalt && <div className="absolute left-0 top-0 flex items-center justify-center text-sm" style={{ width: VB * T, height: VH * T, color: "#f4ecd8", zIndex: karte.hoehe + 2 }} role="status">Die Landschaft wird gemalt …</div>}
           </div>
+          {/* Nacht: Dunkelheit mit Lichtlöchern. Sie liegt über dem Ausschnitt (nicht in der Karte), damit die Fackelmaske nur Ausschnittgröße hat */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden hidden={!nachtAn}
+            style={props.fackel ? { WebkitMaskImage: FACKEL_MASKE, maskImage: FACKEL_MASKE } : undefined}>
+            <canvas ref={dunkelRef} className="absolute left-0 top-0" style={{ width: karte.breite * T, height: karte.hoehe * T }} />
+          </div>
+          {fein && props.fackel && nachtAn && (
+            <div className="absolute inset-0 pointer-events-none" aria-hidden
+              style={{ opacity: nachtStufe, background: "radial-gradient(circle at var(--px) var(--py), rgba(255,172,84,.4) 0, rgba(255,150,60,.16) calc(var(--pr) * .5), rgba(255,140,50,0) var(--pr))" }} />
+          )}
         </div>
       </Passend>
       <Leiste pausiert={pausiert} nahLabel={nah?.label} schleicht={schleicht} schritt={schritt} ansprechen={ansprechen} schleichen={schleichen} />

@@ -1258,12 +1258,10 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
                 {kamera === "hinter" ? (de ? "🎥 Dritte Person" : "🎥 Third person") : de ? "🎥 Von oben" : "🎥 Overhead"}
               </button>
             )}
-            {drei && (
-              <button type="button" onClick={() => setDetail(detail === 1 ? 0 : 1)} aria-pressed={detail === 1} className="px-2 py-0.5 rounded-lg border-l border-line"
-                title={de ? "Details: »fein« mit Schatten, »sparsam« für Tablets und ältere Geräte" : "Detail: “fine” with shadows, “light” for tablets and older devices"}>
-                {detail === 1 ? (de ? "✨ fein" : "✨ fine") : de ? "🍃 sparsam" : "🍃 light"}
-              </button>
-            )}
+            <button type="button" onClick={() => setDetail(detail === 1 ? 0 : 1)} aria-pressed={detail === 1} className="px-2 py-0.5 rounded-lg border-l border-line"
+              title={de ? "Details: »fein« mit Schatten und Fackelschein, »sparsam« für Schulrechner, Tablets und ältere Geräte (3D: keine Schatten; Kacheln: schlichtere Nacht und ruhige Fackel)" : "Detail: “fine” with shadows and torch glow, “light” for school PCs, tablets and older devices (3D: no shadows; tiles: simpler night and a steady torch)"}>
+              {detail === 1 ? (de ? "✨ fein" : "✨ fine") : de ? "🍃 sparsam" : "🍃 light"}
+            </button>
           </div>
         )}
         <button type="button" className="text-sm text-muted" title={de ? "Tasche öffnen (I)" : "Open bag (I)"} onClick={() => setPopup("tasche")}>
@@ -1462,7 +1460,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           {drei && webglDa()
             ? <Welt3D key={ortId + welt.saat + (stil === "iso" ? ":iso" : "")} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} steinAn={inStadt || !!stand.steine?.includes(region)} wirbel={wirbel3d} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={stil === "iso" ? "iso" : kamera} onKamera={k => { if (k !== "iso") setKamera(k); }} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
                 hinweis={{ laden: de ? "Die Welt wird aufgebaut …" : "Building the world …", fehler: de ? "Die 3D-Ansicht lässt sich hier nicht starten. Wähle oben »Kacheln«." : "The 3D view cannot start here. Choose “Tiles” above." }} />
-            : <Welt figur={figurId} nacht={dunkel} fackel={fackelAn(stand)} traegt={getragenSichtbar(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={kachelKarte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
+            : <Welt figur={figurId} nacht={dunkel} fackel={fackelAn(stand)} traegt={getragenSichtbar(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} detail={detail} karte={kachelKarte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}
         </div>
       ) : (
