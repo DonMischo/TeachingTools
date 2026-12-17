@@ -102,7 +102,9 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
     const glieder = puppe(z, w, h, g, g.manuell ? dekodiere(g.manuell, w * h) : undefined, abtoenTabelle(p.palette, -1));
     return Array.from({ length: info.bilder }, (_, k) => stellen(glieder, w, h, g, bewegungsPose(info.id, k, g, hoehe, winkArm)));
   }, [z, w, h, p.palette, info, hoehe, winkArm]);
-  const bilder = useMemo(() => berechne(fest), [berechne, fest]);
+  // nach einem Wechsel des Bauplans hängt »fest« einen Durchlauf hinterher: nie die Bewegung des einen Baus am Gerippe des anderen rechnen
+  const festPasst = (fest.art ?? "zweibein") === (r.art ?? "zweibein");
+  const bilder = useMemo(() => berechne(festPasst ? fest : r), [berechne, festPasst, fest, r]);
 
   useEffect(() => {
     const c = vorschau.current, ctx = c?.getContext("2d");
