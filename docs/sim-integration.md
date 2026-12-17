@@ -124,15 +124,8 @@ Lückentext-Lücken (`gap.sim`).
   und dem GitHub-Wiki erzeugt (`scripts/wiki/wiki_inhalt.py`, Ablauf in
   `data/wiki/README.md`).
 - Lexi steht automatisch in jedem Werkzeug und zeigt `hilfe` aus dem Manifest.
-  Tipps der Sim gehen über `<Tipp>`, Angebote beim Festhängen über
-  `useHilfeAngebot` (`docs/styleguide.md` §10). Ganz ohne Lexi: Slug in
-  `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`).
-- **Rundgang** (Lexi führt durchs Blatt, ohne Lehrkraft): `src/module/<slug>/lexi.json`,
-  Form und Grenzen in `lib/lexi/rundgang.ts`. Nach dem Anlegen oder Ändern
-  `node scripts/module-index.mjs` (erzeugt `lexi.gen.ts`). Die Sim sagt mit
-  `useLexiOrt(blatt)`, wo sie steht, und meldet mit `useLexiEreignis()`, was
-  geschafft ist (`geloest:<id>`, `erkundet:<zähler>`); Vorbild: `DigitaleBilder.tsx`
-  und `module/bildformate/lexi.json`. Der Test `lexi.dateien` prüft jede Datei.
+  Was sie sonst für eine Sim tun kann (Tipps, Hilfe anbieten, Rundgänge,
+  Vorlesen), steht in Abschnitt 10.
 
 ## 7. Sonderfälle (nur wenn nötig)
 
@@ -196,6 +189,90 @@ Module; sie stehen von Hand in `api/tool_catalog.py` (`_EIGENE`) und
   bleibt die Sim, und Querverweise aus anderen Sims führen auf den Hinweis
   »ausgeschaltet«.
 
+## 10. Lexi: was sie für deine Sim tun kann
+
+Lexi (Code: `begleiterin`) kommt aus der `AppShell`; keine Sim baut sie ein.
+Sie ist ein kleiner Helfer, kein Frage-Antwort-Bot: Sie erklärt, gibt Tipps und
+bietet Hilfe an. Details und Beispiele: `docs/styleguide.md` §10.
+
+| Ich will … | Dann … |
+|---|---|
+| eine Kurzhilfe, die Lexi und das (?) zeigen | `hilfe` im Manifest (`intro`, `sections`) |
+| einen Hinweis nach einem Fehler | `<Tipp text={hinweis}>` statt einer eigenen Zeile; Lexi sagt ihn, ist sie aus, steht `children` in der Sim |
+| Hilfe anbieten, wenn jemand festhängt | `useHilfeAngebot({ wann, schluessel, text, ja, onJa })` (Ja/Nein in der Blase, je Schlüssel einmal) |
+| dass sie sich mitfreut oder staunt | `const { zeige } = useBegleiterin(); zeige("freuen")`; Aktionen: `AKTIONEN` in `lib/begleiterin.ts` |
+| dass sie Schüler Schritt für Schritt durch ein Blatt führt | **Rundgang**, siehe unten |
+| dass sie dort steht, wo der Pfad keinen Slug hat (`/play/...`) | `useBegleiterFeature(slug)` |
+| dass sie in der Sim selbst auftritt (Tanz, Bühne) | `useLexiAufDerBuehne()` blendet die Eck-Lexi aus; Figur: `LexiFigur` |
+| dass sie in diesem Werkzeug fehlt (z. B. Umfrage) | Slug in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`) |
+
+Eine eigene Sprechblase per `sage()` nur in Ausnahmefällen: Sie gibt es einmal;
+`<Tipp>` und `useHilfeAngebot` kümmern sich um Aufräumen und Vorrang.
+
+### Rundgang: Lexi führt durchs Blatt
+
+Zweck: Schüler arbeiten im eigenen Tempo, die Lehrkraft muss weniger vorsagen.
+Lexi sagt je Schritt kurz, worum es geht und **worauf man achten soll**.
+
+1. **Datei** `frontend/src/module/<slug>/lexi.json`, danach
+   `node scripts/module-index.mjs` (erzeugt `src/module/lexi.gen.ts`, mit einchecken):
+
+```json
+{
+  "rundgaenge": [
+    {
+      "id": "farben",
+      "titel": "Wie mischt der Computer Farben?",
+      "ort": "farben",
+      "schritte": [
+        {
+          "id": "rgb",
+          "titel": "Drei Lichter",
+          "text": "Ein Bildschirm mischt jede Farbe aus Rot, Grün und Blau.",
+          "achte": "Wähle eine Farbe und schau, wie sie in RGB und CMYK aussieht.",
+          "bei": "geloest:farbmischer",
+          "ton": "Anderer Wortlaut nur fürs Vorlesen (selten nötig)"
+        }
+      ]
+    }
+  ]
+}
+```
+
+   - `ort`: Blatt/Reiter, zu dem der Rundgang gehört; ohne `ort` erscheint er auf jedem Blatt (Überblick).
+   - `achte`: der Kern. Was soll man sehen oder ausprobieren? Mit den Beschriftungen, wie sie in der Sim stehen.
+   - `bei`: Ereignis, bei dem der Schritt von selbst weitergeht (nur wenn die Lernenden »⚡ Weiter, wenn ich etwas tue« eingeschaltet haben). Weglassen, wenn nichts Messbares passiert; dann gilt »Weiter«.
+   - Der letzte Schritt hat kein `bei` (ein Schluss, den man liest); ein Test prüft das.
+   - Texte: zwei, drei Sätze, »du«, nur Text. Keine HTML-Tags, Links oder LaTeX; die Prüfung (`lib/lexi/rundgang.ts`, `GRENZEN`) wirft Unpassendes weg. Zahlen, Zeichen und Abkürzungen (×, ÷, →, PNG …) spricht `lib/lexi/stimme.ts` selbst aus; bei Bedarf in `GESPROCHEN` ergänzen statt `ton` zu pflegen.
+
+2. **Anschluss in der Sim**, einmal in der Hauptkomponente (Vorbild `components/bilder/DigitaleBilder.tsx`):
+
+```tsx
+useLexiOrt(blatt);                       // wo die Lernenden gerade sind
+const lexi = useLexiEreignis();          // lexi(ereignisName("geloest", id)) bei Erfolg
+```
+
+   Ereignisse nicht neu erfinden: Die Sim meldet ohnehin `geloest(id, ok)`,
+   `gespielt` und `erkundet(text, zähler)` an die Sitzung. Dort leitet man sie
+   (bei `ok`, bzw. mit Zähler) an `lexi(...)` weiter. Keine zusätzlichen
+   `melden`-Aufrufe nur für Lexi, sie landen im Dashboard und im Log.
+
+3. **Test:** `src/tests/lexi.dateien.test.ts` prüft jede `lexi.json` (Form, kein Tag,
+   Schluss ohne `bei`, `featureAusPfad(pfad) === slug`). Pro Sim kommt ein kleiner
+   Test dazu: jeder `ort` ist ein echtes Blatt, jedes `bei` ein Ereignis, das die
+   Sim wirklich meldet (Beispiel: der Block »lexi.json von Digitale Bilder«).
+
+Was Lexi dabei selbst übernimmt: Menü-Eintrag »🧭 …« (Rundgänge des Blatts, dann
+die ohne `ort`), Begrüßung mit Hinweis, Vorlesen mit der Browser-Stimme (Standard
+aus), Blase links/rechts, Vorrang für Tipps, Ende beim Blatt- oder Werkzeugwechsel.
+
+Fallen: Ein Rundgang ohne `ort` überlebt den Blattwechsel, einer mit `ort` nicht.
+Der Fortschritt bleibt nicht über ein Neuladen. `ort` und Blatt-Kennung müssen
+genau gleich heißen (bei fester `vorgabe.reiter` meldet die Sim das feste Blatt).
+Heißt die Seite anders als der Slug (`/simulationen/bilder` → `bildformate`),
+löst `featureAusPfad` das über `pfad` im Manifest auf; ohne passendes `pfad`
+findet Lexi weder Hilfe noch Rundgänge.
+
 ## Checkliste
 
 - [ ] `npm run neu-sim`, Inhalt und Texte ersetzt
@@ -203,6 +280,7 @@ Module; sie stehen von Hand in `api/tool_catalog.py` (`_EIGENE`) und
 - [ ] Stand gemeldet, `sitzung.ts` passt dazu
 - [ ] `station` und `vorgabe` passen zusammen (oder `station` entfernt)
 - [ ] `speicher` genutzt oder entfernt
+- [ ] Lexi: `hilfe` im Manifest, `<Tipp>` statt eigener Hinweiszeilen, ggf. Rundgang (`lexi.json`, Abschnitt 10)
 - [ ] `README.md`, `features.yml`, Wiki-JSON neu erzeugen
 - [ ] Quellen/Lizenzen, ggf. Offline-Datei und Erfolge
 - [ ] Tests grün: `module.konform`, `module.index`, eigene; im Container `test_module.py`

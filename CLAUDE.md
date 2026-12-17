@@ -4,7 +4,7 @@ Before building or changing any page, sim, game or activity UI, follow docs/styl
 
 ## Adding or changing a simulation
 
-Read docs/sim-integration.md first. A sim is one folder and one manifest (`frontend/src/module/<slug>/modul.json`); start a new one with `npm run neu-sim <slug>` in frontend/. No central registry is edited. The doc also covers how a sim is structured and known pitfalls.
+Read docs/sim-integration.md first. A sim is one folder and one manifest (`frontend/src/module/<slug>/modul.json`); start a new one with `npm run neu-sim <slug>` in frontend/. No central registry is edited. The doc also covers how a sim is structured and known pitfalls. Section 10 covers what Lexi (the helper) can do for a sim: tips, help offers, voice-over and guided tours (`lexi.json`).
 
 ## graphify
 

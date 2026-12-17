@@ -31,6 +31,8 @@ describe("lexi.json der Sims", () => {
     const { datei, fehler } = pruefeLexi(roh);
     expect(fehler).toEqual([]);
     expect(datei.rundgaenge.length).toBeGreaterThan(0);
+    // Der Schluss wird gelesen, er schaltet nie von selbst weiter
+    for (const r of datei.rundgaenge) expect(r.schritte[r.schritte.length - 1].bei, `${slug}/${r.id}`).toBeUndefined();
     // Nichts wurde stillschweigend verändert: dieselben Schritte wie in der Datei
     expect(datei.rundgaenge.map(r => r.schritte.length)).toEqual(roh.rundgaenge.map((r: { schritte: unknown[] }) => r.schritte.length));
   });
