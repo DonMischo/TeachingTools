@@ -1,0 +1,266 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Von Pixeln zu Dateien",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du, wie aus Pixeln, Bits und Farben ein Bild wird und wie daraus eine Datei. Du gehst in deinem Tempo; ich sage dir bei jedem Blatt, worauf du achten sollst.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »Auflösung & Farbtiefe« an, dann »Farben«, »Pixel & Bits« und »Codieren«. Danach wird es praktisch: »Formate & Packen« und »Bearbeiten«.",
+          "achte": "Du musst nichts in dieser Reihenfolge machen. Aber später baut vieles auf den ersten Blättern auf."
+        },
+        {
+          "id": "bildfunk",
+          "titel": "Zum Schluss: Bildfunk",
+          "text": "Im Spiel »Bildfunk« funkst du mit der Sonde Pixi Bilder vom Mond. Dort brauchst du alles, was du vorher gelernt hast: Auflösung, Farbtiefe und Packen.",
+          "achte": "Sterne gibt es für kleine Dateien, die trotzdem gut aussehen."
+        }
+      ]
+    },
+    {
+      "id": "aufloesung",
+      "titel": "Wie groß wird ein Bild?",
+      "ort": "aufloesung",
+      "schritte": [
+        {
+          "id": "pixel",
+          "titel": "Pixel zählen",
+          "text": "Ein digitales Bild ist ein Raster aus kleinen Quadraten, den Pixeln. Die Auflösung sagt, wie viele es in der Breite und Höhe gibt.",
+          "achte": "Klicke erst auf eine kleine Pixelzahl, zum Beispiel 8 × 8, dann auf eine große. Was passiert mit den Kanten?"
+        },
+        {
+          "id": "farbtiefe",
+          "titel": "Farbtiefe",
+          "text": "Die Farbtiefe sagt, wie viele Bit jedes Pixel für seine Farbe bekommt. Mit 1 Bit gibt es nur 2 Farben, mit 24 Bit über 16 Millionen.",
+          "achte": "Stelle die Farbtiefe langsam höher. Ab wann siehst du kaum noch einen Unterschied?"
+        },
+        {
+          "id": "rastern",
+          "titel": "Mogeln mit Punkten",
+          "text": "Mit wenigen Farben hilft ein Trick: Rastern setzt Punktmuster, die Zwischentöne vortäuschen. So arbeitet auch der Zeitungsdruck.",
+          "achte": "Wähle eine kleine Farbtiefe und schalte »Rastern« ein und aus. Was sieht dein Auge, was ändert sich wirklich?"
+        },
+        {
+          "id": "speicher",
+          "titel": "Wie viel Platz braucht das?",
+          "text": "Der Speicherbedarf ist Breite mal Höhe mal Bit, geteilt durch 8. Dann hast du Byte.",
+          "achte": "Der Balken »Speicherbedarf« und die Rechnung darunter ändern sich mit jedem Klick auf Auflösung oder Farbtiefe."
+        },
+        {
+          "id": "tabelle",
+          "titel": "Alle Kombinationen",
+          "text": "In der Tabelle stehen alle Größen und Farbtiefen nebeneinander.",
+          "achte": "Klicke ein Feld an: Auflösung und Farbtiefe springen mit. Welche Kombination ist am teuersten, welche am billigsten?"
+        },
+        {
+          "id": "selbst",
+          "titel": "Du bist dran",
+          "text": "Jetzt rechnest du selbst. Rechne zuerst die Bit aus, dann teile durch 8.",
+          "achte": "Trage das Ergebnis in Byte ein und klicke auf »Prüfen«.",
+          "bei": "geloest:speicher"
+        },
+        {
+          "id": "geschafft",
+          "titel": "Geschafft!",
+          "text": "Jetzt kannst du für jedes Bild ausrechnen, wie viel Platz es ungepackt braucht. Im Blatt »Formate & Packen« siehst du, wie viel davon Packen sparen kann.",
+          "achte": "Probiere »Neue Aufgabe«, bis du die Rechnung im Kopf kannst."
+        }
+      ]
+    },
+    {
+      "id": "farben",
+      "titel": "Wie mischt der Computer Farben?",
+      "ort": "farben",
+      "schritte": [
+        {
+          "id": "rgb",
+          "titel": "Drei Lichter",
+          "text": "Ein Bildschirm mischt jede Farbe aus Rot, Grün und Blau. Jeder der drei Anteile geht von 0 bis 255.",
+          "achte": "Wähle im Reiter »🌈 Farbmodelle« eine Farbe. Du siehst sie als RGB, CMYK, HSV und HSL. Es ist immer dieselbe Farbe, nur anders beschrieben."
+        },
+        {
+          "id": "hex",
+          "titel": "Die Kurzschreibweise",
+          "text": "Im Netz steht eine Farbe oft als #RRGGBB: zwei Hex-Ziffern für Rot, zwei für Grün, zwei für Blau.",
+          "achte": "Im Reiter »🔢 Hex ↔ Dez« zeigt dir der Rechenweg, wie aus 255 die Hex-Zahl FF wird."
+        },
+        {
+          "id": "mischer",
+          "titel": "Selbst mischen",
+          "text": "Im Spiel »Farbmischer« bekommst du eine Zielfarbe und mischst sie nach. Es gibt drei Stufen.",
+          "achte": "Überlege zuerst, welcher der drei Anteile groß ist, bevor du etwas einstellst."
+        }
+      ]
+    },
+    {
+      "id": "pixel",
+      "titel": "Ein Bild, das aus Zahlen besteht",
+      "ort": "pixel",
+      "schritte": [
+        {
+          "id": "text",
+          "titel": "Bild als Text",
+          "text": "Bei den Formaten PBM, PGM und PPM steht das ganze Bild als Text in der Datei. Links siehst du die Zahlen, rechts das Bild.",
+          "achte": "Ändere links eine Zahl. Welches Pixel rechts ändert sich?"
+        },
+        {
+          "id": "sw",
+          "titel": "Schwarz oder weiß",
+          "text": "Bei PBM ist jedes Pixel eine 0 oder eine 1: ein einziges Bit.",
+          "achte": "Klicke ins Bild: Die Zahl links springt zwischen 0 und 1. Fahre mit der Maus über ein Pixel, dann steht darunter sein Wert als Bitmuster."
+        },
+        {
+          "id": "grau-farbe",
+          "titel": "Grau und Farbe",
+          "text": "PGM kennt Grauwerte von 0 bis 255, also 8 Bit je Pixel. PPM speichert für jedes Pixel drei Zahlen: Rot, Grün und Blau.",
+          "achte": "Wechsle zu »PGM« und »PPM« und male mit dem Grauwert-Regler und den Farbknöpfen."
+        },
+        {
+          "id": "aufraeumen",
+          "titel": "Ordnung schaffen",
+          "text": "Der Computer liest eine Zahl nach der anderen, die Zeilenumbrüche sind für uns. Fehlen Zahlen, ist das Bild unvollständig.",
+          "achte": "Lösche ein paar Zahlen und klicke auf »↹ Aufräumen«. Die Statuszeile zeigt, wie viele Werte erwartet werden."
+        }
+      ]
+    },
+    {
+      "id": "codieren",
+      "titel": "Bilder in Bits übersetzen",
+      "ort": "codieren",
+      "schritte": [
+        {
+          "id": "bits-bild",
+          "titel": "Bits → Bild",
+          "text": "Eine Bitfolge ist erst mit einer Vorschrift ein Bild. Die Vorschrift sagt, welche Bits zu welcher Farbe gehören und wie breit die Zeilen sind.",
+          "achte": "Male das Bild, das die Bitfolge sagt, und klicke auf »Prüfen«. Falsche Pixel sind rot umrandet.",
+          "bei": "geloest:decodieren"
+        },
+        {
+          "id": "bild-bits",
+          "titel": "Bild → Bits",
+          "text": "Jetzt andersherum: Du bekommst ein Bild und schreibst die Bits auf.",
+          "achte": "Unter dem Eingabefeld zeigt »Deine Bits als Bild« sofort, was deine Folge malen würde.",
+          "bei": "geloest:codieren"
+        },
+        {
+          "id": "vorschrift",
+          "titel": "Gleiche Bits, andere Vorschrift",
+          "text": "Dieselben Bits können ganz verschiedene Bilder sein. Daten werden erst mit der Vorschrift zu Information.",
+          "achte": "Wechsle zwischen »Breite 4«, »Breite 8«, »Breite 16« und zwischen 1 und 2 Bit je Pixel. Das Bild ändert sich, die Bits nicht."
+        },
+        {
+          "id": "geheim",
+          "titel": "Geheimbild",
+          "text": "Male ein Bild mit 8 × 8 Pixeln und 4 Farben. Es wird zu einem Code aus 32 Hex-Ziffern, den du einem anderen Kind geben kannst.",
+          "achte": "Kopiere deinen Code und lass ihn entschlüsseln. Oder tippe einen fremden Code ein: Das Bild erscheint, sobald er gültig ist.",
+          "bei": "erkundet:geheim"
+        },
+        {
+          "id": "geschafft",
+          "titel": "Geschafft!",
+          "text": "Jetzt weißt du: Ein Bild ist nur eine Folge von Bits, und erst die Vorschrift macht daraus Information. Im Blatt »Formate & Packen« geht es darum, diese Bits klein zu halten.",
+          "achte": "Wenn du magst, male ein neues Geheimbild und schicke es weiter."
+        }
+      ]
+    },
+    {
+      "id": "formate",
+      "titel": "Dateiformate und Packen",
+      "ort": "formate",
+      "schritte": [
+        {
+          "id": "speichern",
+          "titel": "Dasselbe Bild, fünf Dateien",
+          "text": "Ein Bild lässt sich als BMP, PNG, GIF, JPG und WebP speichern. Die Dateigröße ist bei jedem Format echt.",
+          "achte": "Klicke die Formate nacheinander an. Welches ist am kleinsten, welches am größten? Die Balken zeigen den Anteil an den Rohdaten."
+        },
+        {
+          "id": "qualitaet",
+          "titel": "Qualität gegen Größe",
+          "text": "JPG und WebP packen kleiner, indem sie Feinheiten weglassen. Das nennt man verlustbehaftet.",
+          "achte": "Ziehe den Regler »Qualität« nach unten und schaue mit der Lupe auf Original und Format. Ab wann stört dich der Unterschied?"
+        },
+        {
+          "id": "endungen",
+          "titel": "Endungen erkennen",
+          "text": "An der Dateiendung erkennt man, was in einer Datei steckt. Im Reiter »🏷️ Steckbriefe & Endungen« steht, wofür welches Format gut ist.",
+          "achte": "Danach kommt ein Spiel: Ordne Endungen der richtigen Art zu, zum Beispiel Bild, Musik, Video oder Archiv.",
+          "bei": "geloest:endungen"
+        },
+        {
+          "id": "packen-auf",
+          "titel": "So wird gepackt",
+          "text": "Wie wird eine Datei kleiner, ohne dass man es sieht? Dafür gibt es fünf Tricks. Sie stehen im Reiter »🧮 So wird gepackt«.",
+          "achte": "Öffne den Reiter und klicke den ersten Trick an.",
+          "bei": "erkundet:packen"
+        },
+        {
+          "id": "packen-tricks",
+          "titel": "Die fünf Tricks",
+          "text": "Zählen statt Aufschreiben, Malen nach Zahlen, der Augen-Trick, JPG-Kacheln und das Wörterbuch. Jeder Trick hilft bei einer anderen Art von Bild.",
+          "achte": "Probiere beim Zählen das »Schachbrett« aus: Warum klappt es hier nicht? Und beim »Augen-Trick«: Wie grob darf die Farbe sein, ohne dass es auffällt?"
+        }
+      ]
+    },
+    {
+      "id": "bearbeiten",
+      "titel": "Bilder bearbeiten und prüfen",
+      "ort": "bearbeiten",
+      "schritte": [
+        {
+          "id": "zoom",
+          "titel": "Bis zum Pixel zoomen",
+          "text": "Jedes Foto besteht aus Pixeln, aber man sieht sie erst, wenn man nahe genug heranzoomt.",
+          "achte": "Zoome mit + oder dem Mausrad. Ab 1 200 % erscheint ein Pixelgitter, ab 4 000 % stehen die RGB-Werte in jedem Pixel.",
+          "bei": "erkundet:zoom"
+        },
+        {
+          "id": "irfan",
+          "titel": "Wie in IrfanView",
+          "text": "Im Reiter »🛠️ IrfanView-Trainer« übst du Bildbearbeitung an einem Nachbau des Programms, mit deutschen Menüs und Tastenkürzeln.",
+          "achte": "Dort steht die Liste der Aufträge. Erledige einen davon, er hakt sich von selbst ab.",
+          "bei": "geloest:irfan"
+        },
+        {
+          "id": "echt",
+          "titel": "Echt oder bearbeitet?",
+          "text": "Im Reiter »🕵️ Echt oder bearbeitet?« siehst du Bilder und entscheidest, ob jemand daran gearbeitet hat. Das ist wichtig, um Fälschungen zu erkennen.",
+          "achte": "Nach deiner Antwort zeigt der Vorher/Nachher-Regler, was verändert wurde. Lies auch die Spur und die Diskussionsfrage."
+        }
+      ]
+    },
+    {
+      "id": "bildfunk",
+      "titel": "Bildfunk: Missionen von Pixi",
+      "ort": "bildfunk",
+      "schritte": [
+        {
+          "id": "auftrag",
+          "titel": "Der Auftrag",
+          "text": "Die Sonde Pixi funkt Bilder vom Mond Pixelon zur Erde. Funken kostet Daten, und die sind knapp. Es gibt acht Missionen.",
+          "achte": "Starte mit Mission 1 und lies, was die Bodenstation im Bild sehen will."
+        },
+        {
+          "id": "funkpult",
+          "titel": "Das Funkpult",
+          "text": "Du stellst Auflösung, Farbtiefe und Packen ein, bei JPG auch die Qualität. Alles verändert die Funkgröße.",
+          "achte": "Die Anzeige »Funkgröße« und die Marke im Balken zeigen dein Budget. Klicke dann auf »📡 Funken!«.",
+          "bei": "erkundet:funksprueche"
+        },
+        {
+          "id": "sterne",
+          "titel": "Sterne verdienen",
+          "text": "Das Bild muss die wichtigen Merkmale zeigen. Die Sterne gibt es für eine kleine Datei im Vergleich zur kleinsten möglichen Lösung.",
+          "achte": "Jede Mission hat eine Lehre. Zum Beispiel: Wann gewinnt JPG, wann verliert es? Versuche, mehr Sterne zu bekommen."
+        }
+      ]
+    }
+  ]
+}

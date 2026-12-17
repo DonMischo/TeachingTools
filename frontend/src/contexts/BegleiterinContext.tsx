@@ -16,6 +16,9 @@
  *   sagen ihr, welches Werkzeug läuft.
  * - `zeige(aktion)`: sie spielt eine Aktion vor, z. B. `zeige("freuen")`, wenn eine
  *   Aufgabe gelöst ist (Aktionen: AKTIONEN in lib/begleiterin.ts).
+ * - `ort` / `ereignis`: für Rundgänge (src/module/<slug>/lexi.json). Die Sim sagt mit
+ *   `useLexiOrt(blatt)`, wo sie gerade steht, und meldet mit `useLexiEreignis()`, was die Lernenden
+ *   getan haben; ein Schritt mit passendem `bei` geht dann von selbst weiter.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
@@ -46,6 +49,12 @@ interface Wert {
   /** Zuletzt gewünschte Aktion; `id` ändert sich bei jedem Wunsch. */
   wunsch: { id: number; name: BegleitAktion } | null;
   zeige: (aktion: BegleitAktion) => void;
+  /** Blatt/Reiter der Sim, auf dem die Lernenden gerade sind (für Rundgänge). */
+  ort: string | null;
+  setOrt: (ort: string | null) => void;
+  /** Letztes gemeldetes Ereignis der Sim (»geloest:speicher«); `id` ändert sich bei jedem. */
+  ereignis: { id: number; name: string } | null;
+  meldeEreignis: (name: string) => void;
 }
 
 const Ctx = createContext<Wert | null>(null);
@@ -58,6 +67,8 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
   const [featureOverride, setFeature] = useState<string | null>(null);
   const [buehne, setAufDerBuehne] = useState(0);
   const [wunsch, setWunsch] = useState<Wert["wunsch"]>(null);
+  const [ort, setOrt] = useState<string | null>(null);
+  const [ereignis, setEreignis] = useState<Wert["ereignis"]>(null);
   const zaehler = useRef(0);
 
   // Nur lesen; geschrieben wird beim Umschalten (sonst überschreibt StrictMode den Stand).
@@ -95,12 +106,14 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
     setWunsch({ id: ++zaehler.current, name });
   }, []);
 
+  const meldeEreignis = useCallback((name: string) => setEreignis({ id: ++zaehler.current, name }), []);
+
   const sichtbar = begleiterinSichtbar(pfad);
   const feature = featureOverride ?? featureAusPfad(pfad);
   const wert = useMemo<Wert>(() => ({
     an, umschalten, aussehen, setAussehen, sichtbar, bereit: an && sichtbar, feature, nachricht, sage, verstumme, setFeature,
-    aufDerBuehne: buehne > 0, setAufDerBuehne, wunsch, zeige,
-  }), [an, umschalten, aussehen, setAussehen, sichtbar, feature, nachricht, sage, verstumme, buehne, wunsch, zeige]);
+    aufDerBuehne: buehne > 0, setAufDerBuehne, wunsch, zeige, ort, setOrt, ereignis, meldeEreignis,
+  }), [an, umschalten, aussehen, setAussehen, sichtbar, feature, nachricht, sage, verstumme, buehne, wunsch, zeige, ort, ereignis, meldeEreignis]);
   return <Ctx.Provider value={wert}>{children}</Ctx.Provider>;
 }
 
@@ -108,6 +121,7 @@ const AUS: Wert = {
   an: false, umschalten: () => {}, aussehen: "pixel", setAussehen: () => {}, sichtbar: false, bereit: false, feature: null, nachricht: null,
   sage: () => 0, verstumme: () => {}, setFeature: () => {},
   aufDerBuehne: false, setAufDerBuehne: () => {}, wunsch: null, zeige: () => {},
+  ort: null, setOrt: () => {}, ereignis: null, meldeEreignis: () => {},
 };
 
 /** Ohne Provider (Tests, Standalone) ist sie einfach aus. */

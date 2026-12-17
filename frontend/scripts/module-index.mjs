@@ -5,6 +5,7 @@
  *   src/module/daten.gen.ts   nur die Manifeste (Karten, Fächer, Pfade)
  *   src/module/index.gen.ts   je Modul die Ladefunktion für Komponente und Ansicht
  *   src/module/standalone.gen.ts  die Komponenten der Offline-Datei ("standalone": true)
+ *   src/module/lexi.gen.ts    je Modul mit lexi.json (Lexis Rundgänge) die Ladefunktion
  *
  * Alle sind eingecheckt; src/tests/module.index.test.ts fällt, wenn sie alt sind.
  * Läuft vor `next dev`/`next build`/`build:standalone`, von Hand: node scripts/module-index.mjs
@@ -70,7 +71,14 @@ export function erzeuge(ordner = ORDNER) {
     + offline.map((m, i) => `  ${s(m.slug)}: k${i},\n`).join("")
     + "};\n";
 
-  return { "daten.gen.ts": daten, "index.gen.ts": index, "standalone.gen.ts": standalone };
+  const lexi = module.filter(m => existsSync(join(ordner, m.slug, "lexi.json")));
+  const lexiDatei = KOPF
+    + "/** Lexis Rundgänge je Sim (lexi.json), erst beim Öffnen von Lexi geladen. */\n"
+    + "export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {\n"
+    + lexi.map(m => `  ${s(m.slug)}: () => import(${s(`./${m.slug}/lexi.json`)}),\n`).join("")
+    + "};\n";
+
+  return { "daten.gen.ts": daten, "index.gen.ts": index, "standalone.gen.ts": standalone, "lexi.gen.ts": lexiDatei };
 }
 
 export function schreibe(ordner = ORDNER) {

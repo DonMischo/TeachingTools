@@ -127,6 +127,12 @@ Lückentext-Lücken (`gap.sim`).
   Tipps der Sim gehen über `<Tipp>`, Angebote beim Festhängen über
   `useHilfeAngebot` (`docs/styleguide.md` §10). Ganz ohne Lexi: Slug in
   `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`).
+- **Rundgang** (Lexi führt durchs Blatt, ohne Lehrkraft): `src/module/<slug>/lexi.json`,
+  Form und Grenzen in `lib/lexi/rundgang.ts`. Nach dem Anlegen oder Ändern
+  `node scripts/module-index.mjs` (erzeugt `lexi.gen.ts`). Die Sim sagt mit
+  `useLexiOrt(blatt)`, wo sie steht, und meldet mit `useLexiEreignis()`, was
+  geschafft ist (`geloest:<id>`, `erkundet:<zähler>`); Vorbild: `DigitaleBilder.tsx`
+  und `module/bildformate/lexi.json`. Der Test `lexi.dateien` prüft jede Datei.
 
 ## 7. Sonderfälle (nur wenn nötig)
 

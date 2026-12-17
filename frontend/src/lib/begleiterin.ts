@@ -4,6 +4,7 @@
  * (Übersicht aller Animationen: `python zeichne.py uebersicht.png`).
  */
 import sprite from "./begleiterinSprite.json";
+import { modulZuPfad } from "@/module/register";
 
 export const SPRITE_URL = "/begleiterin/begleiterin.png";
 
@@ -65,10 +66,13 @@ export function begleiterinSichtbar(pfad: string): boolean {
   return teile[0] === "play" || (BEREICHE.includes(teile[0]) && teile.length >= 2);
 }
 
-/** Feature-ID aus dem Pfad, z. B. /simulationen/vulkan → "vulkan". */
+/** Feature-ID aus dem Pfad, z. B. /simulationen/vulkan → "vulkan". Heißt die Seite anders als ihr
+ *  Modul (/simulationen/bilder → "bildformate"), gilt der Slug des Moduls: nach ihm sind Kurzhilfe,
+ *  Wiki-Eintrag und Rundgänge benannt. */
 export function featureAusPfad(pfad: string): string | null {
   const [bereich, slug] = pfad.split("/").filter(Boolean);
-  return bereich && slug && BEREICHE.includes(bereich) ? slug : null;
+  if (!bereich || !slug || !BEREICHE.includes(bereich)) return null;
+  return modulZuPfad(`/${bereich}/${slug}`)?.slug ?? slug;
 }
 
 /** Wie lange sie beim Sprechen den Mund bewegt: grob nach Textlänge. */

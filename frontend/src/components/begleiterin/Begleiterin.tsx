@@ -2,8 +2,9 @@
 /**
  * Die Begleiterin unten rechts in Werkzeugen. Sie sagt Tipps der Sims in einer
  * Sprechblase (components/begleiterin/Tipp.tsx). Ein Klick auf sie öffnet ihr
- * Menü: Kurzhilfe zum Werkzeug (lib/featureHelp.ts), den Wiki-Eintrag zum
- * Feature in einer Schublade und den Weg ins Wiki. An/aus in der Seitenleiste, ihr
+ * Menü: Rundgänge durchs Blatt (src/module/<slug>/lexi.json, Rundgang.tsx), Kurzhilfe
+ * zum Werkzeug (lib/featureHelp.ts), den Wiki-Eintrag zum Feature in einer Schublade
+ * und den Weg ins Wiki. An/aus in der Seitenleiste, ihr
  * Aussehen (Pixel oder gezeichnet, LexiFigur.tsx) unten in ihrem Menü.
  *
  * Was sie gerade spielt (Bilder: scripts/begleiterin/zeichne.py), in dieser Reihenfolge:
@@ -28,9 +29,13 @@ import {
   LESEN_AB, SCHLAFEN_AB, UMSCHAUEN_AB, SCHWINDEL_KLICKS, SCHWINDEL_MS, blickZu, redeDauer,
   type AnimationName, type Aussehen, type BegleitAktion, type Blick,
 } from "@/lib/begleiterin";
+import { useGemerkt } from "@/hooks/useGemerkt";
+import { rundgaengeFuer } from "@/lib/lexi/rundgang";
 import { Schublade } from "@/components/sitzung/Schublade";
 import { WikiAnsicht } from "@/components/wiki/WikiAnsicht";
 import { LexiFigur } from "./LexiFigur";
+import { RundgangBlase } from "./Rundgang";
+import { useRundgaenge } from "./useRundgaenge";
 
 const GRUSS_KEY = "hp_begleiterin_gruss";
 const MENUE_FRAGE = "Wobei kann ich helfen?";
@@ -49,10 +54,14 @@ function schonGegruesst(feature: string): boolean {
 }
 
 export function Begleiterin() {
-  const { bereit, feature, nachricht, sage, verstumme, umschalten, aussehen, setAussehen, aufDerBuehne, wunsch } = useBegleiterin();
+  const { bereit, feature, nachricht, sage, verstumme, umschalten, aussehen, setAussehen, aufDerBuehne, wunsch, ort } = useBegleiterin();
   const { auth } = useAuth();
   const [menue, setMenue] = useState<"zu" | "menue" | "hilfe">("zu");
   const [wiki, setWiki] = useState(false);
+  /** Läuft gerade ein Rundgang (Kennung); er gehört zum Blatt, auf dem er gestartet wurde. */
+  const [rundgangId, setRundgangId] = useState<string | null>(null);
+  /** Bubble während eines Rundgangs links statt rechts, damit sie die Bedienelemente der Sim freigibt. */
+  const [links, setLinks] = useGemerkt("hp_lexi_links", false);
   const [aktion, setAktion] = useState<{ id: number; name: BegleitAktion } | null>(null);
   /** Nach der laufenden Aktion so lange reden (ms); `redet`: der Mund geht gerade. */
   const [redeMs, setRedeMs] = useState(0);
@@ -71,6 +80,10 @@ export function Begleiterin() {
   }
 
   const hilfe = feature ? hilfeZu(feature) : undefined;
+  const geladen = useRundgaenge(feature, bereit);
+  const alleRundgaenge = geladen ?? [];
+  const rundgaenge = rundgaengeFuer(alleRundgaenge, ort);
+  const rundgang = rundgaenge.find(r => r.id === rundgangId) ?? null;
   const { data: seite } = useQuery({
     queryKey: ["wiki-feature", feature],
     queryFn: () => api.wiki.zumFeature(feature!),
@@ -149,11 +162,20 @@ export function Begleiterin() {
 
   // Einmal je Tab und Werkzeug sagt sie, dass sie helfen kann.
   useEffect(() => {
-    if (!bereit || !feature || (!seite && !hilfe) || schonGegruesst(feature)) return;
-    sage({ text: "Brauchst du Hilfe? Klick mich an, dann zeige ich dir Tipps und den Wiki-Eintrag.", titel: "Hallo, ich bin Lexi! 👋" });
-  }, [bereit, feature, seite, hilfe, sage]);
+    if (!bereit || !feature || geladen === null || (!seite && !hilfe && !geladen.length) || schonGegruesst(feature)) return;
+    sage({
+      text: geladen.length
+        ? "Klick mich an, dann führe ich dich Schritt für Schritt durchs Blatt. Dazu gibt es Tipps und den Wiki-Eintrag."
+        : "Brauchst du Hilfe? Klick mich an, dann zeige ich dir Tipps und den Wiki-Eintrag.",
+      titel: "Hallo, ich bin Lexi! 👋",
+    });
+  }, [bereit, feature, seite, hilfe, geladen, sage]);
 
   useEffect(() => { setMenue("zu"); setWiki(false); }, [feature]);
+  // Ein Rundgang endet mit dem Werkzeugwechsel und wenn Lexi ausgeschaltet wird. Einer, der zu einem Blatt
+  // gehört, endet auch mit dem Blattwechsel; einer ohne Blatt (Überblick) läuft weiter, wenn man Blätter anklickt.
+  useEffect(() => { setRundgangId(null); }, [feature, bereit]);
+  useEffect(() => { if (geladen && rundgangId && !rundgang) setRundgangId(null); }, [geladen, rundgangId, rundgang]);
 
   // Tanzt sie gerade im Play-Along auf der Bühne, steht sie nicht noch einmal unten rechts.
   if (!bereit || aufDerBuehne) return null;
@@ -162,6 +184,11 @@ export function Begleiterin() {
     setMenue("zu");
     setWiki(true);
     spiele("blaettern");
+  }
+
+  function rundgangStarten(id: string) {
+    setMenue("zu");
+    setRundgangId(id);
   }
 
   function hilfeAuf() {
@@ -183,7 +210,10 @@ export function Begleiterin() {
   }
 
   const zeigtMenue = menue !== "zu";
-  const blase = zeigtMenue || nachricht;
+  // Tipps und Fragen der Sim gehen vor; der Rundgang bleibt dahinter stehen und kommt danach zurück.
+  const nachrichtZeigen = !!nachricht && !zeigtMenue && (!rundgang || nachricht.art !== "info");
+  const rundgangZeigen = !!rundgang && !zeigtMenue && !(nachricht && nachricht.art !== "info");
+  const blase = zeigtMenue || nachrichtZeigen || !!rundgang;
   // Tooltip: ihr Name, darunter, was sie gerade sagt.
   const gesagt = zeigtMenue ? MENUE_FRAGE : nachricht?.text;
   const tooltip = gesagt ? `Lexi\n${gesagt}` : "Lexi";
@@ -196,17 +226,21 @@ export function Begleiterin() {
       <div className="fixed bottom-3 right-3 z-80 flex flex-col items-end pointer-events-none max-sm:scale-75 origin-bottom-right">
         {blase && (
           <div role="status" aria-live="polite"
-            className="pointer-events-auto relative mb-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border-2 border-line bg-surface text-fg shadow-xl p-3 text-sm">
+            className={`pointer-events-auto relative mb-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border-2 border-line bg-surface text-fg shadow-xl p-3 text-sm ${
+              rundgangZeigen && links ? "sm:fixed sm:left-16 sm:bottom-28 sm:mb-0" : ""}`}>
             <button type="button" aria-label="Sprechblase schließen"
-              onClick={() => (zeigtMenue ? setMenue("zu") : verstumme(nachricht?.id))}
+              onClick={() => (zeigtMenue ? setMenue("zu") : rundgangZeigen ? setRundgangId(null) : verstumme(nachricht?.id))}
               className="absolute top-1.5 right-2 text-muted hover:text-fg text-lg leading-none">×</button>
 
             {menue === "menue" && (
               <div className="flex flex-col gap-1.5 pr-4">
                 <p className="font-bold">Lexi: {MENUE_FRAGE}</p>
+                {rundgaenge.map(r => (
+                  <button key={r.id} type="button" className="text-left text-accent hover:underline" onClick={() => rundgangStarten(r.id)}>🧭 {r.titel}</button>
+                ))}
                 {hilfe && <button type="button" className="text-left text-accent hover:underline" onClick={hilfeAuf}>💡 Was kann ich hier machen?</button>}
                 {seite && <button type="button" className="text-left text-accent hover:underline" onClick={wikiAuf}>📖 Wiki: {seite.titel}</button>}
-                {!hilfe && !seite && <p className="text-muted">Zu diesem Werkzeug habe ich noch nichts gesammelt.</p>}
+                {!hilfe && !seite && !rundgaenge.length && <p className="text-muted">Zu diesem Werkzeug habe ich noch nichts gesammelt.</p>}
                 {auth && <Link href="/wiki" className="text-accent hover:underline" onClick={() => setMenue("zu")}>🔎 Im Wiki stöbern</Link>}
                 <div role="group" aria-label="Aussehen" className="flex items-center gap-1.5 mt-1">
                   <span className="text-xs text-muted">Aussehen:</span>
@@ -233,7 +267,13 @@ export function Begleiterin() {
               </div>
             )}
 
-            {!zeigtMenue && nachricht && (
+            {rundgang && (
+              <div className={rundgangZeigen ? undefined : "hidden"}>
+                <RundgangBlase key={rundgang.id} rundgang={rundgang} onEnde={() => setRundgangId(null)} links={links} onSeite={() => setLinks(l => !l)} />
+              </div>
+            )}
+
+            {nachrichtZeigen && nachricht && (
               <div className="flex flex-col gap-1 pr-4">
                 <p className="font-bold">{nachricht.titel ?? (nachricht.art === "tipp" ? "💡 Tipp" : "")}</p>
                 <p>{nachricht.text}</p>
@@ -249,7 +289,7 @@ export function Begleiterin() {
               </div>
             )}
 
-            <span aria-hidden className="absolute -bottom-2 right-14 w-4 h-4 rotate-45 bg-surface border-r-2 border-b-2 border-line" />
+            <span aria-hidden className={`absolute -bottom-2 right-14 ${rundgangZeigen && links ? "sm:hidden" : ""} w-4 h-4 rotate-45 bg-surface border-r-2 border-b-2 border-line`} />
           </div>
         )}
         <button ref={figur} type="button" aria-label="Lexi: Hilfe öffnen" aria-expanded={zeigtMenue}

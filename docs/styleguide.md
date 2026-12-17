@@ -219,6 +219,12 @@ useEffect(() => { if (geschafft) zeige("freuen"); }, [geschafft, zeige]);
 
 Aktionen: `AKTIONEN` in `lib/begleiterin.ts` (hallo, hiListen, blaettern, freuen, staunen, nicken, erklaeren, nachdenken, schwindelig, aufwachen, umschauen). Neue Bilder und Animationen entstehen in `scripts/begleiterin/zeichne.py`, nicht von Hand im Sheet.
 
+**Rundgang durch ein Blatt:** Lexi führt Schritt für Schritt durch eine Sim und sagt, worauf man achten soll; die Lernenden bestimmen das Tempo, die Lehrkraft muss nicht jeden Schritt vorsagen. Sie ist keine Fragen-Maschine, sie erklärt nur.
+
+- Inhalt: `src/module/<slug>/lexi.json` (`rundgaenge` → `schritte` mit `titel`, `text`, `achte`, optional `bei`, `ton`). Ein Rundgang mit `ort` erscheint nur auf diesem Blatt, einer ohne überall. Texte kurz halten (zwei, drei Sätze), in der Ansprache der Sim (»du«), nur Text: keine HTML-Tags, Links oder Formeln mit Backslash. `lib/lexi/rundgang.ts` wirft alles weg, was nicht passt.
+- Anschluss in der Sim: `useLexiOrt(blatt)` einmal im Kopf der Sim, `useLexiEreignis()` für `geloest:<id>`/`erkundet:<zähler>`. Meldungen an die Sitzung (`melden`) leitet man dafür weiter, es gibt keine zusätzlichen Meldungen nur für Lexi.
+- Bedienung: ein Klick auf Lexi, dann »🧭 <Rundgang>«. »Weiter«/»Zurück« im eigenen Tempo; Schalter »🔊 Vorlesen« (Sprachausgabe des Browsers, Standard aus) und »⚡ Weiter, wenn ich etwas tue« (nur Schritte mit `bei`, Standard aus), je Person gemerkt. Ein Tipp der Sim geht vor, der Rundgang kommt danach zurück. Verdeckt die Blase etwas, lässt sie sich nach links schieben.
+
 ## 11. Unterrichtssperre: `components/unterricht/`
 
 Kein Werkzeug baut dafür etwas selbst.

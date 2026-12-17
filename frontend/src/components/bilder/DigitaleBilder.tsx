@@ -25,6 +25,8 @@ import Merkblatt from "./Merkblatt";
 import { ErfolgeBlatt, ErfolgsMelder, useBilderErfolg } from "./Erfolge";
 import { loest, sieht } from "@/lib/bilder/erfolge";
 import { useGemerkt, usePerson } from "@/hooks/useGemerkt";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 
 export const BLAETTER = [
   { id: "aufloesung", icon: "📐", label: "Auflösung & Farbtiefe", lp: "Kl. 5/6 · Auflösung, Farbtiefe und Speicherbedarf" },
@@ -64,17 +66,21 @@ function Sim({ action, vorgabe, start }: Props) {
     if (b && BLAETTER.some(x => x.id === b)) setBlatt(b as Blatt);
   }, [festesBlatt, start]);
   const info = BLAETTER.find(b => b.id === blatt)!;
+  // Lexis Rundgang (src/module/bildformate/lexi.json): welches Blatt, und was die Lernenden geschafft haben
+  useLexiOrt(blatt);
+  const lexi = useLexiEreignis();
   const { melden: fuerSitzung } = useStandMelden("bildformate", info.label);
   // Jede Meldung geht an die Sitzung und zugleich in die Erfolge (lib/bilder/erfolge.ts)
   const merken = useBilderErfolg();
   const melden = useMemo<Melden>(() => ({
-    geloest: (id, ok, text) => { fuerSitzung.geloest(id, ok, text); merken(s => loest(s, id, ok, text)); },
+    geloest: (id, ok, text) => { fuerSitzung.geloest(id, ok, text); merken(s => loest(s, id, ok, text)); if (ok) lexi(ereignisName("geloest", id)); },
     gespielt: (id, punkte, text) => { fuerSitzung.gespielt(id, punkte, text); merken(); },
     erkundet: (text, zaehler) => {
       fuerSitzung.erkundet(text, zaehler);
       merken(zaehler === "zoom" || zaehler === "geheim" ? s => sieht(s, zaehler, text) : undefined);
+      if (zaehler) lexi(ereignisName("erkundet", zaehler));
     },
-  }), [fuerSitzung, merken]);
+  }), [fuerSitzung, merken, lexi]);
   // auch das Blatt, mit dem die Sim startet, zählt als angesehen (die Erfolge selbst nicht)
   useEffect(() => { if (blatt !== "erfolge") merken(s => sieht(s, "blatt", blatt)); }, [blatt, merken]);
   // Geheimpost fürs Geheimbild: anwesend ist, wer die Sim offen hat — egal welches Blatt
