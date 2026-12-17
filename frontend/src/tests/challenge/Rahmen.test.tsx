@@ -18,6 +18,7 @@ vi.mock("@/lib/api", () => ({
   },
 }));
 vi.mock("@/components/ToolSessionBar", () => ({ ToolSessionBar: () => null }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
 
 const brett = { stufe: 2, etappe: 1, leben: 3, fertig: false, spiel: "normal", deck: null, etappen: [], challenges: [], fakten: [] };
 
