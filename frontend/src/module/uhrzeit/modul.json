@@ -1,0 +1,54 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "uhrzeit",
+  "titel": "Uhrzeit",
+  "icon": "🕒",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/uhrzeit",
+  "beschreibung": "Die Uhr lesen und stellen (analog, digital, 24 h oder AM/PM), den Tag mit Bildern planen und die Tageszeit erleben.",
+  "farbe": "#f59e0b",
+  "reihenfolge": 900,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/uhrzeit/Uhrzeit",
+  "ansicht": "@/lib/uhrzeit/sitzung#uhrzeitAnsicht",
+  "speicher": {
+    "maxKB": 16
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "uhr|tag|ueben",
+      "stufe?": "1|2|3|4|5",
+      "anzeige?": "24|12"
+    },
+    "objekt": "kuckucksuhr"
+  },
+  "hilfe": {
+    "intro": "Eine Uhr zeigt dir, wie spät es ist – und der Tag hat Teile: Morgen, Mittag, Abend, Nacht.",
+    "sections": [
+      {
+        "label": "🕒 Uhr",
+        "text": "Zieh an den Zeigern. Der kurze rote Zeiger zeigt die Stunde, der lange blaue die Minuten. Daneben stehen die Digitalzeit, der Satz zum Vorlesen und der Teil des Tages."
+      },
+      {
+        "label": "🌅 Tag",
+        "text": "Plane deinen Tag mit Bildern. Die Uhr zeigt deine Schritte als bunten Ring, die Zeitscheibe zeigt, wie viel Zeit noch bleibt. Dein Plan wandert mit dem Konto."
+      },
+      {
+        "label": "✏️ Üben",
+        "text": "Uhr lesen, Uhr stellen, Tageszeit und AM/PM – in fünf Stufen von vollen Stunden bis zur Minute. Es gibt keine Zeitgrenze."
+      },
+      {
+        "label": "⚙ Anzeige",
+        "text": "Wähle 24 Stunden oder AM/PM, die Sprechweise (Viertel nach drei oder viertel vier) und Hilfen wie Farben und Minutenzahlen."
+      }
+    ]
+  }
+}

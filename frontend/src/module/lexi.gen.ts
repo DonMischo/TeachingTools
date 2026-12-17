@@ -2,4 +2,5 @@
 /** Lexis Rundgänge je Sim (lexi.json), erst beim Öffnen von Lexi geladen. */
 export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "bildformate": () => import("./bildformate/lexi.json"),
+  "uhrzeit": () => import("./uhrzeit/lexi.json"),
 };

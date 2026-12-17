@@ -1,0 +1,125 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Zeit verstehen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du die Uhr kennen und wie du deinen Tag planst. Du gehst in deinem Tempo. Bei jedem Blatt sage ich dir, worauf du achten sollst.",
+          "achte": "Oben stehen drei Blätter: Uhr, Tag und Üben. Du findest meinen Rundgang für jedes Blatt, wenn du mich anklickst."
+        },
+        {
+          "id": "zeiger",
+          "titel": "Zwei Zeiger",
+          "text": "Jede Uhr hat zwei Zeiger. Der kurze, dicke Zeiger ist rot und zeigt die Stunde. Der lange, dünne Zeiger ist blau und zeigt die Minuten.",
+          "achte": "Rot ist kurz, blau ist lang. Merke dir die Farben."
+        },
+        {
+          "id": "tag",
+          "titel": "Der Tag hat Teile",
+          "text": "Der Tag hat Morgen, Vormittag, Mittag, Nachmittag, Abend und Nacht. Am Himmel siehst du Sonne, Mond und Sterne.",
+          "achte": "Wenn die Uhr eine Zeit zeigt, schau auf den Himmel hinter dem Zifferblatt. Ist es hell oder dunkel?"
+        }
+      ]
+    },
+    {
+      "id": "uhr",
+      "titel": "Die Uhr kennenlernen",
+      "ort": "uhr",
+      "schritte": [
+        {
+          "id": "ziehen",
+          "titel": "Zieh am Zeiger",
+          "text": "Du kannst die Zeiger mit dem Finger oder der Maus ziehen. Dann ändert sich die Zeit neben der Uhr.",
+          "achte": "Zieh den blauen Zeiger einmal ganz um die Uhr herum. Was macht der rote Zeiger dabei?",
+          "bei": "erkundet:uhr"
+        },
+        {
+          "id": "sagen",
+          "titel": "Digital und gesprochen",
+          "text": "Dieselbe Zeit kann man auf drei Arten zeigen: mit Zeigern, mit Ziffern und mit Worten. Rechts steht, wie man sie sagt.",
+          "achte": "Tippe auf den Lautsprecher, dann liest sie dir die Zeit vor. Bei den Ziffern ist die Stunde rot und die Minute blau."
+        },
+        {
+          "id": "ampm",
+          "titel": "Vormittag und Nachmittag",
+          "text": "Die Uhr zeigt zweimal am Tag dasselbe Bild. Darum gibt es AM für die Zeit vor 12 Uhr mittags und PM für die Zeit danach.",
+          "achte": "Tippe auf »auf PM (Nachmittag)«. Was ändert sich am Himmel und an der Digitalzeit?",
+          "bei": "erkundet:ampm"
+        },
+        {
+          "id": "streifen",
+          "titel": "Der ganze Tag",
+          "text": "Der Streifen unten zeigt den ganzen Tag von Mitternacht bis Mitternacht. Die rote Linie ist die Zeit der Uhr.",
+          "achte": "Tippe auf den Streifen, zum Beispiel mitten in den hellen Teil. Wie spät ist es dann?"
+        }
+      ]
+    },
+    {
+      "id": "tag",
+      "titel": "Deinen Tag planen",
+      "ort": "tag",
+      "schritte": [
+        {
+          "id": "vorlage",
+          "titel": "Ein Plan aus Bildern",
+          "text": "Jeder Schritt im Plan hat ein Bild, eine Farbe, einen Beginn und eine Dauer. Du kannst mit einer Vorlage anfangen.",
+          "achte": "Tippe unter »Mein Tag« auf »Schultag«. Dein Tag füllt sich mit Bildern.",
+          "bei": "erkundet:plan"
+        },
+        {
+          "id": "ring",
+          "titel": "Der bunte Ring",
+          "text": "Rund um die Uhr liegt dein Plan als bunter Ring. Ein voller Kreis ist eine Stunde. Wo der Zeiger gerade steht, läuft der Schritt.",
+          "achte": "Wähle »Zeit selbst wählen« und schiebe den Regler. Schau, wie der Zeiger über die Farben wandert."
+        },
+        {
+          "id": "jetzt",
+          "titel": "Jetzt und Als Nächstes",
+          "text": "Oben steht, was jetzt dran ist und was danach kommt. Die runde Scheibe wird kleiner, bis die Zeit um ist.",
+          "achte": "Je kleiner die Scheibe, desto weniger Zeit bleibt. Wie viele Minuten sind es noch?"
+        },
+        {
+          "id": "haken",
+          "titel": "Fertig? Stern!",
+          "text": "Wenn du einen Schritt geschafft hast, tippst du auf »Fertig?«. Dafür bekommst du einen Stern.",
+          "achte": "Tippe beim Schritt, der jetzt läuft, auf »Fertig?«. Oder hake einen Schritt in der Liste ab.",
+          "bei": "erkundet:abgehakt"
+        },
+        {
+          "id": "selbst",
+          "titel": "Jetzt du",
+          "text": "Mit »Etwas planen« baust du eigene Schritte. Du wählst ein Bild, stellst den Beginn an der Uhr und tippst die Dauer an.",
+          "achte": "Plane etwas, das du gern machst, zum Beispiel Spielen. Wann soll es anfangen?"
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Üben ohne Stress",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "stufe",
+          "titel": "Such dir eine Stufe",
+          "text": "Oben wählst du, wie schwer es sein soll. Bei den vollen Stunden zeigt der lange Zeiger immer nach oben.",
+          "achte": "Fang mit »volle Stunden« oder »halbe« an. Du kannst jederzeit eine andere Stufe wählen."
+        },
+        {
+          "id": "antippen",
+          "titel": "Antippen genügt",
+          "text": "Du musst nichts tippen. Du wählst eine Karte oder stellst die Uhr. Es gibt keine Zeitgrenze, und ein Fehler ist nicht schlimm.",
+          "achte": "Ist eine Karte grau, war sie nicht richtig. Probiere eine andere."
+        },
+        {
+          "id": "hilfe",
+          "titel": "Ich helfe dir",
+          "text": "Wenn du nicht weiterkommst, sage ich dir einen Tipp. Auf Wunsch zeige ich dir auch die richtige Antwort.",
+          "achte": "Du kannst die Aufgaben auswählen, die du üben willst, zum Beispiel »Uhr stellen« oder »AM oder PM?«."
+        }
+      ]
+    }
+  ]
+}

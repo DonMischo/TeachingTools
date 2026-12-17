@@ -62,15 +62,16 @@ import m58 from "./strukturformeln/modul.json";
 import m59 from "./tippen/modul.json";
 import m60 from "./trigonometrie/modul.json";
 import m61 from "./uebung/modul.json";
-import m62 from "./verkehr/modul.json";
-import m63 from "./vierecke/modul.json";
-import m64 from "./vokabeln/modul.json";
-import m65 from "./vulkan/modul.json";
-import m66 from "./wfc/modul.json";
-import m67 from "./wilson/modul.json";
-import m68 from "./zahlenbereiche/modul.json";
-import m69 from "./zeitstrahl/modul.json";
-import m70 from "./zettelbombe/modul.json";
+import m62 from "./uhrzeit/modul.json";
+import m63 from "./verkehr/modul.json";
+import m64 from "./vierecke/modul.json";
+import m65 from "./vokabeln/modul.json";
+import m66 from "./vulkan/modul.json";
+import m67 from "./wfc/modul.json";
+import m68 from "./wilson/modul.json";
+import m69 from "./zahlenbereiche/modul.json";
+import m70 from "./zeitstrahl/modul.json";
+import m71 from "./zettelbombe/modul.json";
 
 export const MANIFESTE = [
   m0,
@@ -144,4 +145,5 @@ export const MANIFESTE = [
   m68,
   m69,
   m70,
+  m71,
 ] as unknown as Modul[];

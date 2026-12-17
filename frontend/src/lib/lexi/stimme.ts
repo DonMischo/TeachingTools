@@ -32,6 +32,8 @@ const GESPROCHEN: [RegExp, string][] = [
   [/[»«„“”"]/g, ""],
   [/(\d) ?%/g, "$1 Prozent"],
   [/(\d) ?px\b/gi, "$1 Pixel"],
+  [/\bAM\b/g, "A M"],
+  [/\bPM\b/g, "P M"],
   [/\bRGB\b/g, "R G B"],
   [/\bCMYK\b/g, "C M Y K"],
   [/\bHSV\b/g, "H S V"],

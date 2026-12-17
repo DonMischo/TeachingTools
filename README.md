@@ -77,6 +77,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 
 - **Gleichungswaage** — Äquivalenzumformungen an der Waage, von Äpfeln bis Reaktionsgleichungen
 - **Nachbarzahlen** — Vorgänger und Nachfolger ausprobieren und üben (zugleich das Muster für neue Simulationen)
+- **Uhrzeit** — Uhr lesen und stellen (analog, digital, 24 h oder AM/PM, gesprochen), Tagesplan mit Symbolen nach dem Dayroutinator (Jetzt/Als Nächstes, Zeitscheibe, Ring auf der Uhr) und Übungen in fünf Stufen; bewusst bildgestützt, ohne Zeitdruck
 - **Abakus** — Rechenrahmen zum Schieben
 - **Rechenregeln** — Punkt vor Strich am Obstkorb
 - **Rechenzeichen** — ein Bild zu jedem Zeichen, von + bis ∫ und f′
