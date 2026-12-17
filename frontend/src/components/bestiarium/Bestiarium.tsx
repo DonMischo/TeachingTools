@@ -18,7 +18,7 @@ import { abgeben, aufheben, begegnungBeimErscheinen, begleiterRadius, begleiterW
 import Tausch from "./Tausch";
 import Duelle, { DuellRuf } from "./Duelle";
 import SpielerDuell from "./SpielerDuell";
-import { BuchIcon } from "./BuchIcon";
+import { FackelIcon, Optionen, PokalIcon, Reiter as ReiterLeiste, SymbolKnopf, WitterHud } from "./KopfLeiste";
 import { hausVon, imUmland } from "@/lib/bestiarium/weltbau";
 import { fokusText, HUETER_FOKUS, HUETER_RANG, PRUEFUNG_FOKUS, PRUEFUNG_PLUS, pruefungKey, REGION_TIEFE, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBeute, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { ersetzeAlteKarten, fangJeRegion, zuHaben } from "@/lib/bestiarium/stand";
@@ -30,7 +30,7 @@ import { dunkelheit, nachtAm, ZEIT_SCHRITT_MS, phase, tageszeit, uhrzeit, zeitAb
 import { abstandZu, aufstieg, gebieteDerStufe, naechsterHueter, kartenLimit, pruefungNachtragen, pruefungOffen, stufeNr, stufeVon, trainerStufe, type StufeNr } from "@/lib/bestiarium/stufen";
 import { useGeteilteWelt } from "./geteilteWelt";
 import { ankunftAmStein, begehbar, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, ortName, regionVon, STADT, steinZiele, wegOffen, zufallAus, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
-import { brauchtGeruecht, durchsuche, imFreien, FEUER_GABE, fundort, PFEILE, rufe, sichtbareWesen, SCHRITT_MS, spuersinn, STANDARD_SAAT, stellen, BEWEGT_MAX, BEWEGT_RADIUS, STREIF_MS, streife, truhen as truhenAuf, WANDER_MS, weltFuer, wesenPlan, wittert, type Stelle } from "@/lib/bestiarium/weltbau";
+import { brauchtGeruecht, durchsuche, imFreien, FEUER_GABE, fundort, rufe, sichtbareWesen, SCHRITT_MS, spuersinn, STANDARD_SAAT, stellen, BEWEGT_MAX, BEWEGT_RADIUS, STREIF_MS, streife, truhen as truhenAuf, WANDER_MS, weltFuer, wesenPlan, wittert, type Stelle } from "@/lib/bestiarium/weltbau";
 import { BIOTOP } from "@/lib/bestiarium/umland";
 import { gangIn, SCHWEREN, verlassen, verliesFuer, type Verlies } from "@/lib/bestiarium/verlies";
 import Aufstellung from "./Aufstellung";
@@ -170,6 +170,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const [studiere, setStudiere] = useState<string | null>(null);
   const [buchAnsicht, setBuchAnsicht] = useState<"sammlung" | "deck">("sammlung");
   const [popup, setPopup] = useState<Popup | null>(null);
+  const [optionenAuf, setOptionenAuf] = useState(false);
   /** Auftrag von der Karte: dorthin gehen */
   const [gehZu, setGehZu] = useState<{ p: Punkt; nr: number } | undefined>();
   /** ist ein anderes Fenster (Gespräch, Duell, Händler …) offen? Dann öffnen die Tasten kein Popup */
@@ -182,15 +183,27 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       const k = e.key.toLowerCase();
       if (k === "escape") {
         if (document.querySelector(".be-wk-gross")) return;   // eine aufgeklappte Region der Karte schließt zuerst
+        // Esc führt immer zurück in die Welt: Karte, Tasche, Erfolge, Einstellungen und jeder Reiter sind nur Fenster darüber.
+        // Läuft gerade ein Gespräch, Duell oder Händlerfenster, schließt Esc nur die Fenster darüber (die haben ihre eigenen Wege)
+        setOptionenAuf(a => { if (a) e.preventDefault(); return false; });
+        setErfolgeAuf(a => { if (a) e.preventDefault(); return false; });
         setPopup(p => { if (p) e.preventDefault(); return null; });
+        if (!fensterRef.current) setReiter(r => { if (r !== "welt") e.preventDefault(); return "welt"; });
         return;
       }
-      if (k === "c") {
-        // C: Sammlung & Deck; nochmal C geht zurück in die Welt
+      // Reiter wechseln: dieselbe Taste geht zurück in die Welt (C: Sammlung & Deck, T: Tausch, K: Kampf/Duelle)
+      const reiterZiel: Reiter | null = k === "c" ? "buch" : k === "t" ? "tausch" : k === "k" ? "duelle" : null;
+      if (reiterZiel) {
         if (fensterRef.current) return;
         e.preventDefault();
-        setPopup(null);
-        setReiter(r => (r === "buch" ? "welt" : "buch"));
+        setPopup(null); setOptionenAuf(false);
+        setReiter(r => (r === reiterZiel ? "welt" : reiterZiel));
+        return;
+      }
+      if (k === "f" || k === "o") {
+        if (fensterRef.current) return;
+        e.preventDefault();
+        if (k === "f") { setOptionenAuf(false); setErfolgeAuf(a => !a); } else setOptionenAuf(a => !a);
         return;
       }
       const ziel: Popup | null = k === "m" ? "karte" : k === "i" || k === "b" ? "tasche" : null;
@@ -1204,73 +1217,36 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           : "Meet mythical creatures from around the world, win their cards and bring their pages back to the bestiary."}
       </SimKopf>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="inline-flex rounded-xl border border-line p-1 bg-surface">
-          {([["welt", de ? "🗺️ Welt" : "🗺️ World"], ["karte", de ? "🧭 Karte (M)" : "🧭 Map (M)"], ["buch", <span key="b" className="inline-flex items-center gap-1"><BuchIcon ganz groesse={18} /> {de ? "Sammlung & Deck (C)" : "Cards & deck (C)"}</span>], ["tausch", de ? "🔁 Tausch" : "🔁 Trade"], ["duelle", de ? "⚔️ Duelle" : "⚔️ Duels"], ["tasche", de ? "🎒 Tasche (I)" : "🎒 Bag (I)"]] as [Reiter | Popup, ReactNode][]).map(([r, l]) => {
-            const istPopup = r === "karte" || r === "tasche";
-            const an = istPopup ? popup === r : reiter === r && !popup;
-            return <button key={r} type="button" onClick={() => (istPopup ? setPopup(p => (p === r ? null : (r as Popup))) : (setPopup(null), setReiter(r as Reiter)))} className={`px-3 py-1.5 rounded-lg text-sm ${an ? "bg-accent text-accent-fg" : ""}`}>{l}</button>;
-          })}
-        </div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <ReiterLeiste de={de} an={id => (id === "karte" || id === "tasche" ? popup === id : reiter === id && !popup)}
+          onWahl={id => {
+            setOptionenAuf(false);
+            if (id === "karte" || id === "tasche") setPopup(pp => (pp === id ? null : (id as Popup)));
+            else { setPopup(null); setReiter(id as Reiter); }
+          }} />
         <span className="text-sm">
-          <b>{ortsName}</b>{ortsName !== regionsName && <span className="text-muted"> ({regionsName})</span>}: <span className="cursor-help" title={de ? "Karten sammeln: Sprich mit Wesen und gewinne ihre Begegnung oder ihr Duell. Auch Trainer, Mimiken und Truhen können Karten bringen." : "Collecting cards: talk to creatures and win their encounter or duel. Trainers, mimics and chests can give cards, too."}>{z.getroffen}/{z.gesamt} {de ? "Karten" : "cards"}</span> · <span className="cursor-help" title={de ? "Studierte Karten (⭐): Öffne eine gesammelte Karte im Sammelbuch und beantworte zwei Fragen zu ihrem Wiki-Text. Je mehr du studierst, desto mehr Sterne darf dein Deck haben." : "Studied cards (⭐): open a collected card in the collection and answer two questions about its wiki text. The more you study, the more stars your deck may hold."}>{z.studiert} ⭐</span>
+          <b>{ortsName}</b>{ortsName !== regionsName && <span className="text-muted"> ({regionsName})</span>}: <span className="cursor-help" title={de ? "Karten sammeln: Sprich mit Wesen und gewinne ihre Begegnung oder ihr Duell. Auch Trainer, Mimiken und Truhen können Karten bringen." : "Collecting cards: talk to creatures and win their encounter or duel. Trainers, mimics and chests can give cards, too."}>{z.getroffen}/{z.gesamt} {de ? "Karten" : "cards"}</span>
         </span>
-        {/* Uhr der Spielwelt und Bettrolle (draußen rasten: bis zum Morgen oder bis zur Nacht) */}
-        <button type="button" onClick={() => setErfolgeAuf(true)} className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums" title={de ? "Erfolge" : "Achievements"}>🏆 {ERFOLGE.filter(e => hatErfolg(stand, e.id)).length}/{ERFOLGE.filter(e => !e.geheim || hatErfolg(stand, e.id)).length}</button>
-        {(stand.geruechtBis ?? 0) > uhr && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums text-muted" title={de ? "Gerüchte: Nach jedem Gerücht erzählt niemand für kurze Zeit etwas Neues. Jede Person hat zusätzlich ihre eigene Pause." : "Rumours: after each rumour nobody tells you anything new for a short time. Each person also has their own pause."}>
-            🗣️ {Math.ceil(((stand.geruechtBis ?? 0) - uhr) / 1000)} s</span>
-        )}
-        <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums" title={de ? "Uhrzeit der Spielwelt: alle 2 Sekunden vergehen 5 Spielminuten (ein Tag dauert knapp 10 Minuten). Nachtwesen zeigen sich nur nachts, Tagwesen nur am Tag." : "In-game time: every 2 seconds pass 5 in-game minutes (a day lasts almost 10 minutes). Night creatures only show at night, day creatures only by day."}>
-          {{ morgen: "🌅", tag: "☀️", abend: "🌇", nacht: "🌙" }[tageszeit(tagPhase)]} {uhrzeit(tagPhase)}
-        </span>
-        {stand.tasche.includes("fackel") && (
-          <button type="button" aria-pressed={fackelAn(stand)} onClick={() => setStand(s => ({ ...s, fackelAus: !s.fackelAus }))}
-            className={`rounded-full border px-2 py-0.5 text-sm ${fackelAn(stand) ? "border-accent bg-accent/10 font-semibold" : "border-line text-muted"}`}
-            title={de ? "Fackel an/aus: Nachts und in den Höhlen leuchtet sie rund um dich" : "Torch on/off: at night and in the caves it lights the area around you"}>🔥 {de ? "Fackel" : "Torch"}</button>
-        )}
-        {/* Einstellung: schwerer Modus (jederzeit ein- und ausschaltbar) */}
-        <button type="button" aria-pressed={!!stand.schwer} onClick={() => setStand(s => ({ ...s, schwer: !s.schwer, erschoepft: undefined }))}
-          className={`rounded-full border px-2 py-0.5 text-sm ${stand.schwer ? "border-bad bg-bad/10 font-semibold" : "border-line text-muted"}`}
-          title={de ? "Schwerer Modus (an/aus): Gegner spielen mit +0,25 Sternen je Karte und studieren mehr Karten, Dreisterne-Karten, die du gespielt hast, sind im nächsten Duell erschöpft. Dafür gibt es 50 % mehr Taler für gewonnene Duelle." : "Hard mode (on/off): opponents play with +0.25 stars per card and study more cards; three-star cards you played are exhausted in the next duel. In return you earn 50 % more thalers from won duels."}>
-          🔥 {de ? "Schwer" : "Hard"}{stand.schwer ? (de ? " an" : " on") : ""}</button>
-        {reiter === "welt" && !karte.innen && stand.tasche.includes("bettrolle") && !(stand.lager && stand.lager.ort === ortId) && (
-          <button type="button" className="btn-secondary px-2 py-1 text-sm" disabled={fenster}
-            title={de ? "Bettrolle ausrollen und ein Lager mit Feuer aufschlagen; am Lager schläfst du bis zum Morgen (nachts) oder bis zur Nacht (tagsüber)" : "Unroll your bedroll and set up a camp with a fire; at the camp you sleep until morning (at night) or until night (by day)"}
-            onClick={lagerAufbauen}>
-            🏕️ {de ? "Lager aufschlagen" : "Make camp"}</button>
-        )}
-        {reiter === "welt" && drei && <AvatarWahl avatar={avatar} onWahl={a => setAvatar(alsMensch(a))} nurMenschen rechts />}
-        {reiter === "welt" && !drei && <FigurWahl figur={figurId} sprache={sprache} onWahl={setFigurId} />}
-        {reiter === "welt" && (
-          <div className="inline-flex items-center gap-1 rounded-xl border border-line p-1 bg-surface text-sm ml-auto" role="group" aria-label={de ? "Darstellung" : "View"}>
-            {([["3d", "3D"], ["iso", "Iso"], ["kachel", de ? "Kacheln" : "Tiles"]] as [Stil, string][]).map(([x, l]) => (
-              <button key={x} type="button" onClick={() => setStil(x)} aria-pressed={stil === x} className={`px-2 py-0.5 rounded-lg ${stil === x ? "bg-accent text-accent-fg" : ""}`}
-                title={x === "3d" ? (de ? "3D-Bühne im Bilderbuch-Stil" : "3D stage in storybook style") : x === "iso" ? (de ? "Isometrisch im Pixelstil wie Diablo: dieselbe 3D-Welt schräg von oben, mit Höhen und Treppen (Mausrad zoomt)" : "Isometric pixel style like Diablo: the same 3D world from above at an angle, with heights and stairs (wheel zooms)") : de ? "Ruhige Kachelkarte: weniger Bewegung, alles auf einen Blick" : "Calm tile map: less motion, everything at a glance"}>{l}</button>
-            ))}
-            <button type="button" onClick={() => setPixelLook(pixelLook === "neu" ? "klassisch" : "neu")} aria-pressed={pixelLook === "klassisch"} className="px-2 py-0.5 rounded-lg border-l border-line"
-              title={de ? "Pixelbilder: »neu« mit Chibi-Figuren und eigenen Bauten in den neuen Gebieten, »klassisch« wie vorher" : "Pixel art: “new” with chibi figures and their own buildings in the new regions, “classic” as before"}>
-              {pixelLook === "klassisch" ? (de ? "👾 klassisch" : "👾 classic") : de ? "👾 neu" : "👾 new"}
-            </button>
-            {stil === "3d" && (
-              <button type="button" onClick={() => setKamera(kamera === "hinter" ? "schraeg" : "hinter")} aria-pressed={kamera === "hinter"} className="px-2 py-0.5 rounded-lg border-l border-line"
-                title={de ? "Kamera (V): hinter der Figur wie im TaskCrawler (W/S laufen, A/D drehen, rechte Maustaste ziehen, Mausrad zoomt) oder von oben." : "Camera (V): behind the character like in TaskCrawler (W/S walk, A/D turn, right-drag, wheel zooms) or overhead."}>
-                {kamera === "hinter" ? (de ? "🎥 Dritte Person" : "🎥 Third person") : de ? "🎥 Von oben" : "🎥 Overhead"}
-              </button>
-            )}
-            <button type="button" onClick={() => setDetail(detail === 1 ? 0 : 1)} aria-pressed={detail === 1} className="px-2 py-0.5 rounded-lg border-l border-line"
-              title={de ? "Details: »fein« mit Schatten und Fackelschein, »sparsam« für Schulrechner, Tablets und ältere Geräte (3D: keine Schatten; Kacheln: schlichtere Nacht und ruhige Fackel)" : "Detail: “fine” with shadows and torch glow, “light” for school PCs, tablets and older devices (3D: no shadows; tiles: simpler night and a steady torch)"}>
-              {detail === 1 ? (de ? "✨ fein" : "✨ fine") : de ? "🍃 sparsam" : "🍃 light"}
-            </button>
-          </div>
-        )}
-        <button type="button" className="text-sm text-muted" title={de ? "Tasche öffnen (I)" : "Open bag (I)"} onClick={() => setPopup("tasche")}>
-          🪙 {stand.taler ?? 0} · 🎒 {stand.tasche.length}
-        </button>
-        {gefaehrte && <span className="text-sm text-muted" title={(de ? `Begleiter: holt Gegenstände im Umkreis von ${begleiterRadius(gefaehrte)} Feldern` : `Companion: fetches items within ${begleiterRadius(gefaehrte)} cells`)
-          + (nase ? (de ? ` und wittert Wesen im Umkreis von ${nase} Feldern` : ` and senses creatures within ${nase} cells`) : "")}>
-          🐾 {t(gefaehrte.name, sprache)}{nase > 0 && reiter === "welt" && <b className={spur ? "text-fg" : ""}> · {spur ? `${de ? "wittert etwas" : "senses something"} ${PFEILE[spur.richtung]}${spur.nah ? (de ? " ganz nah" : " very close") : ""}` : de ? "wittert nichts" : "senses nothing"}</b>}
-        </span>}
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          {(stand.geruechtBis ?? 0) > uhr && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums text-muted" title={de ? "Gerüchte: Nach jedem Gerücht erzählt niemand für kurze Zeit etwas Neues. Jede Person hat zusätzlich ihre eigene Pause." : "Rumours: after each rumour nobody tells you anything new for a short time. Each person also has their own pause."}>
+              🗣️ {Math.ceil(((stand.geruechtBis ?? 0) - uhr) / 1000)} s</span>
+          )}
+          <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums" title={de ? "Uhrzeit der Spielwelt: alle 2 Sekunden vergehen 5 Spielminuten (ein Tag dauert knapp 10 Minuten). Nachtwesen zeigen sich nur nachts, Tagwesen nur am Tag." : "In-game time: every 2 seconds pass 5 in-game minutes (a day lasts almost 10 minutes). Night creatures only show at night, day creatures only by day."}>
+            {{ morgen: "🌅", tag: "☀️", abend: "🌇", nacht: "🌙" }[tageszeit(tagPhase)]} {uhrzeit(tagPhase)}
+          </span>
+          {reiter === "welt" && !karte.innen && stand.tasche.includes("bettrolle") && !(stand.lager && stand.lager.ort === ortId) && (
+            <SymbolKnopf titel={de ? "Lager aufschlagen" : "Make camp"} disabled={fenster} onClick={lagerAufbauen}>🏕️</SymbolKnopf>
+          )}
+          {stand.tasche.includes("fackel") && (
+            <SymbolKnopf titel={de ? "Fackel an/aus: Nachts und in den Höhlen leuchtet sie rund um dich" : "Torch on/off: at night and in the caves it lights the area around you"} an={fackelAn(stand)} ton="accent" onClick={() => setStand(s => ({ ...s, fackelAus: !s.fackelAus }))}><FackelIcon /></SymbolKnopf>
+          )}
+          <SymbolKnopf titel={`${de ? "Erfolge" : "Achievements"} ${ERFOLGE.filter(e => hatErfolg(stand, e.id)).length}/${ERFOLGE.filter(e => !e.geheim || hatErfolg(stand, e.id)).length}`} taste="F" an={erfolgeAuf} onClick={() => { setOptionenAuf(false); setErfolgeAuf(a => !a); }}><PokalIcon /></SymbolKnopf>
+          <Optionen de={de} offen={optionenAuf} setOffen={setOptionenAuf} weltAn={reiter === "welt"} drei={drei}
+            figur={drei ? <AvatarWahl avatar={avatar} onWahl={a => setAvatar(alsMensch(a))} nurMenschen rechts /> : <FigurWahl figur={figurId} sprache={sprache} onWahl={setFigurId} />}
+            stil={stil} setStil={setStil} pixelLook={pixelLook} setPixelLook={setPixelLook} kamera={kamera} setKamera={setKamera} detail={detail} setDetail={setDetail}
+            schwer={!!stand.schwer} setSchwer={an => setStand(s => ({ ...s, schwer: an, erschoepft: undefined }))} />
+        </div>
       </div>
 
       {partie && spielerDuell !== partie.id && (partie.status === "angefragt" || partie.ich_da) && (
@@ -1457,6 +1433,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-xl"
               style={{ opacity: istDunkel(stand, ortId) ? 1 : dunkel, background: istDunkel(stand, ortId) ? "radial-gradient(ellipse at center, rgba(8,10,28,.55) 0%, rgba(4,6,18,.86) 100%)" : "rgba(14,18,52,.42)", mixBlendMode: "multiply", transition: "opacity .6s" }} />
           )}
+          {/* Wittert der Begleiter etwas, zeigt ein Hinweis über der Karte, in welcher Richtung (Achtel, 0 = oben) und ob es nah ist */}
+          {begleiter && gefaehrte && spur && !fenster && <WitterHud bild={begleiter.bild} richtung={spur.richtung} nah={spur.nah} de={de} name={t(gefaehrte.name, sprache)} />}
           {drei && webglDa()
             ? <Welt3D key={ortId + welt.saat + (stil === "iso" ? ":iso" : "")} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} steinAn={inStadt || !!stand.steine?.includes(region)} wirbel={wirbel3d} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={stil === "iso" ? "iso" : kamera} onKamera={k => { if (k !== "iso") setKamera(k); }} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
                 hinweis={{ laden: de ? "Die Welt wird aufgebaut …" : "Building the world …", fehler: de ? "Die 3D-Ansicht lässt sich hier nicht starten. Wähle oben »Kacheln«." : "The 3D view cannot start here. Choose “Tiles” above." }} />
