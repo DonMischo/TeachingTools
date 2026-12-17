@@ -4,7 +4,10 @@
  * denselben Funktionen wie im Studio (Gelenke, Bewegung auf Bildern, Umformen), die Demo zeigt also, was wirklich passiert.
  */
 import { bewegungAufBereich, STANDARD_BEWEGUNG } from "./animation";
-import { neuesProjekt } from "./dokument";
+import { neueId, neuesProjekt, zusammensetzenIndex, type Projekt } from "./dokument";
+import { FORM_EINST, type Koerper } from "./formen";
+import { koerperEffektEinfuegen, STANDARD_KOERPER, type KoerperEffekt, type KoerperOptionen } from "./koerperEffekte";
+import { formAusRahmen, rastern, zelleZeichnen, type FormWerkzeug } from "./vektor";
 import {
   aktiveGelenke, bauplan, bewegungsPose, neuesGerippe, puppe, schwanzSetzen, stellen, umfang, type Gerippe,
 } from "./gerippe";
@@ -47,11 +50,14 @@ export const DEMO_LISTE: { id: string; icon: string; titel: string }[] = [
   { id: "schwanz", icon: "🐎", titel: "Schwanz mit mehreren Haken" },
   { id: "auswahl", icon: "🌳", titel: "Nur ein Teil bewegt sich" },
   { id: "transformieren", icon: "🔄", titel: "Spiegeln, Drehen, Skalieren" },
+  { id: "vektor", icon: "◇", titel: "Vektor-Modus: Formen bleiben veränderbar" },
+  { id: "koerper", icon: "🧊", titel: "Körper-Effekte: Würfel, Kugel, Prisma" },
 ];
 
 // Farben der Demo-Bilder (Index + 1 in den Zellen)
-const FARBEN = ["#ffffff", "#bcd0ea", "#2b2b3a", "#9a6330", "#5b3a1a", "#3f9d4d", "#86d996", "#e04b4b", "#e2b27a"];
-const [WEISS, BLAU, DUNKEL, BRAUN, DBRAUN, GRUEN, HGRUEN, ROT, HAUT] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const FARBEN = ["#ffffff", "#bcd0ea", "#2b2b3a", "#9a6330", "#5b3a1a", "#3f9d4d", "#86d996", "#e04b4b", "#e2b27a",
+  "#f2c94c", "#ee8b2f", "#9b59b6", "#3fc1d9", "#4f7fd6", "#274a8f"];
+const [WEISS, BLAU, DUNKEL, BRAUN, DBRAUN, GRUEN, HGRUEN, ROT, HAUT, GELB, , , , MBLAU] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 
 class Mal {
   z: Uint8Array;
@@ -301,8 +307,94 @@ function demoTransformieren(): Demo {
   };
 }
 
+// ---------- Vektor und Körper ----------
+
+const VW = 40, VH = 34;
+
+/** Projekt mit einer Hintergrundebene (optional Streifen) und einer Formen-Ebene; `formen` sind die Formen auf Bild 1 */
+function formenProjekt(streifen: boolean) {
+  const p = neuesProjekt(VW, VH, FARBEN), bg = p.ebenen[0].id, fid = neueId();
+  p.ebenen.push({ id: fid, name: "Formen", sichtbar: true, deckkraft: 1 });
+  p.zellen[fid] = [new Uint8Array(VW * VH)];
+  if (streifen) for (let y = 0; y < VH; y++) for (let x = 0; x < VW; x++) p.zellen[bg][0][y * VW + x] = (Math.floor(x / 4) + Math.floor(y / 4)) % 2 ? GELB : 0;
+  return { p, bg, fid };
+}
+
+function neueForm(werkzeug: FormWerkzeug, a: [number, number], b: [number, number], mehr: { koerper?: Koerper; fuell?: number; id?: string } = {}) {
+  return formAusRahmen(werkzeug, a, b, {
+    id: mehr.id ?? "f1", rand: DUNKEL, fuell: mehr.fuell ?? ROT, palette: FARBEN, form2d: "stern", koerper: mehr.koerper ?? "quader", einst: FORM_EINST,
+  })!;
+}
+
+function demoVektor(): Demo {
+  const wuerfel = (b: [number, number]) => rastern([neueForm("koerper", [8, 6], b)], VW, VH);
+  const ellipse = neueForm("ellipse", [26, 20], [36, 30], { id: "f2", fuell: HGRUEN });
+  const punkte = (b: [number, number]) => [{ x: 8, y: 6, farbe: "#e04b4b" }, { x: b[0], y: b[1], farbe: "#e04b4b" }];
+  const leer = new Uint8Array(VW * VH);
+  const bilder: DemoBild[] = [
+    halten(leer, 0, 1300),
+    ...([[12, 10], [17, 15], [22, 20], [26, 24]] as [number, number][]).map(b => halten(wuerfel(b), 0, 350)),
+    halten(wuerfel([26, 24]), 1, 800, { punkte: punkte([26, 24]) }),
+    ...([[26, 24], [30, 24], [34, 24], [34, 28]] as [number, number][]).map(b => halten(wuerfel(b), 1, 450, { punkte: punkte(b) })),
+    halten(rastern([neueForm("koerper", [8, 6], [34, 28]), ellipse], VW, VH), 2, 1800),
+    halten(rastern([neueForm("koerper", [8, 6], [34, 28]), ellipse], VW, VH), 3, 1800),
+  ];
+  return {
+    id: "vektor", titel: "Vektor-Modus: Formen bleiben veränderbar",
+    kurz: "Eine Linie, ein Rechteck oder ein Würfel bleibt eine Form, die du später noch ziehen kannst. Erst »Rastern« macht daraus Pixel.",
+    wo: "Haken »◇ Vektor« bei Linie, Rechteck, Ellipse, Formen und 3D-Körper; danach die Formen-Feder.",
+    schritte: [
+      "Haken »◇ Vektor« setzen und die Form auf der Leinwand aufziehen, hier ein Würfel.",
+      "Mit der Formen-Feder die Eckpunkte ziehen: Die Form wächst mit, nichts muss neu gemalt werden.",
+      "Weitere Formen liegen auf derselben Vektor-Ebene. Gibt es keine, legt das Studio die Ebene »Formen« an und sagt es dir.",
+      "»Rastern« macht aus allen Formen dieser Ebene normale Pixel, die du mit Pinsel und Radierer weitermalen kannst.",
+    ],
+    tipp: "Wähle eine Vektorform aus und öffne »Effekte …«: Dann wirken die Effekte nur auf diese Form, und ein Würfel dreht sich wirklich.",
+    w: VW, h: VH, palette: FARBEN, bilder,
+  };
+}
+
+/** Körper-Effekt als Bilderfolge: das Studio rechnet die Bilder mit derselben Funktion wie im Fenster »Effekte« */
+function koerperFolge(art: Koerper, effekt: KoerperEffekt, schritt: number, ms: number, runden: number, mehr: { streifen?: boolean; fuell?: number; rahmen?: [[number, number], [number, number]]; o?: Partial<KoerperOptionen> } = {}): DemoBild[] {
+  const { p, fid } = formenProjekt(!!mehr.streifen);
+  const [a, b] = mehr.rahmen ?? [[6, 4], [33, 31]], form = neueForm("koerper", a, b, { koerper: art, fuell: mehr.fuell });
+  p.bilder[0].formen = { [fid]: [form] };
+  zelleZeichnen(p, fid, 0);
+  koerperEffektEinfuegen(p, 0, fid, form, effekt, { ...STANDARD_KOERPER, ...mehr.o }, ms);
+  const folge = p.bilder.map((_, i) => zusammensetzenIndex(p as Projekt, i));
+  return Array.from({ length: runden }, () => folge.map(zelle => halten(zelle, schritt, ms))).flat();
+}
+
+function demoKoerper(): Demo {
+  const { p, fid } = formenProjekt(false), still = neueForm("koerper", [6, 4], [33, 31], { koerper: "quader", fuell: MBLAU });
+  p.bilder[0].formen = { [fid]: [still] };
+  zelleZeichnen(p, fid, 0);
+  const bilder: DemoBild[] = [
+    halten(zusammensetzenIndex(p, 0), 0, 1500),
+    ...koerperFolge("quader", "drehen", 1, 100, 2, { fuell: MBLAU }),
+    ...koerperFolge("quader", "seiten", 2, 110, 2, { fuell: MBLAU, o: { farbVon: 6 } }),
+    ...koerperFolge("kugel", "linse", 3, 110, 2, { streifen: true, fuell: BLAU }),
+    ...koerperFolge("prisma", "prisma", 4, 110, 2, { fuell: BLAU, rahmen: [[12, 9], [26, 25]] }),
+  ];
+  return {
+    id: "koerper", titel: "Körper-Effekte: Würfel, Kugel, Prisma",
+    kurz: "Ein 3D-Körper als Vektorform kennt seine Seiten. Darum dreht er sich wirklich, statt nur sein Bild zu drehen.",
+    wo: "3D-Körper mit Haken »◇ Vektor« aufziehen, mit der Formen-Feder wählen, Knopf »Effekte …«, Zeile »Körper«.",
+    schritte: [
+      "Ziehe mit »◇ Vektor« einen Würfel auf und wähle ihn aus. Im Fenster »Effekte« erscheint die Zeile »Körper«.",
+      "»Drehen« dreht den Würfel um die senkrechte Achse (»Kippen« um die waagrechte): Man sieht jede Seite in echter Sicht.",
+      "»Seiten« färbt jede Seite des Würfels in einer eigenen Palettenfarbe und dreht ihn Viertel für Viertel weiter.",
+      "Die Kugel wird zur Linse: Sie vergrößert, was auf den Ebenen dahinter liegt, und ein Lichtfleck wandert über das Glas.",
+      "Das Prisma bricht einen weißen Strahl: links fällt er ein, rechts fächert er sich in Spektralfarben auf.",
+    ],
+    tipp: "Für die Linse zeichne erst etwas auf einer Ebene dahinter, zum Beispiel ein Muster oder Text: Das sieht man dann vergrößert.",
+    w: VW, h: VH, palette: FARBEN, bilder,
+  };
+}
+
 const BAUER: Record<string, () => Demo> = {
   gelenke: demoGelenke, glieder: demoGlieder, schwanz: demoSchwanz, auswahl: demoAuswahl, transformieren: demoTransformieren,
+  vektor: demoVektor, koerper: demoKoerper,
 };
 
 /** Demo `id` bauen (die Bilder werden erst jetzt gerechnet); unbekannte Namen geben null */

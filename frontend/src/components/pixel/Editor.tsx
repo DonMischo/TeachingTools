@@ -1383,7 +1383,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       { text: "🔍 Pixel-Prüfung", titel: "sucht typische Fehler im aktuellen Bild: Einzelpixel, unruhige Treppen, Banding, Kissen-Schattierung, ähnliche Farben", tun: pruefenJetzt },
     ] },
     { titel: "Hilfe", eintraege: [{ text: "⌨️ Tasten und Maus …", tun: () => setHilfe(true) },
-      { text: "🎬 Kurze Demos: Wie geht das? …", titel: "animierte Anleitungen für Gelenke, Auswahl + Effekte und Transformieren", tun: () => setDemoOffen(true) },
+      { text: "🎬 Kurze Demos: Wie geht das? …", titel: "animierte Anleitungen für Gelenke, Auswahl + Effekte, Transformieren, Vektor-Modus und Körper-Effekte", tun: () => setDemoOffen(true) },
       { text: "🎯 Hitboxen und Anker erklärt …", tun: () => setBoxHilfe(true) }] },
   ];
 
@@ -1494,6 +1494,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                     </>}
                   </>}
                   {FORM_WERKZEUGE.includes(wz as FormWerkzeug) && <Haken an={opt.vektorModus} setze={v => setOpt({ ...opt, vektorModus: v })} titel="Vektor: die Form bleibt veränderbar (Punkte ziehen mit der Formen-Feder) und liegt auf einer Vektor-Ebene – der aktiven, wenn sie Formen hat, sonst einer vorhandenen oder einer neuen. Spiegeln und Dither gelten dabei nicht.">◇ Vektor</Haken>}
+                  {FORM_WERKZEUGE.includes(wz as FormWerkzeug) && <DemoKnopf id="vektor" />}
                   {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
                   {wz === "vieleck" && <>
                     <div className="flex gap-0.5" role="group" aria-label="Form">
@@ -2250,6 +2251,7 @@ function BewegungsFeld({ p, bild, ebene, auswahl: auswahlWahl, form, bereich, wa
           <span className="text-xs text-muted w-20 shrink-0">Körper</span>
           {koerperEffekteFuer(form.form.koerper.art).map(d => <button key={d.id} className={`chip ${ke === d.id ? "chip-on" : ""}`} title={d.text}
             onClick={() => { setKe(d.id); setKo({ ...ko, bilder: d.bilder }); setDauer(d.dauer); }}>{d.icon} {d.label}</button>)}
+          <DemoKnopf id="koerper" />
         </div>}
         {keDef && <div className="flex flex-wrap items-center gap-3 text-xs">
           {zahl("Bilder", ko.bilder, v => setKo({ ...ko, bilder: v }), 4, 48)}

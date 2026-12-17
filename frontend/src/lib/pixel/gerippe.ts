@@ -177,8 +177,73 @@ export const VIER_VORLAGEN: { id: string; label: string; fern: [number, number];
   } },
 ];
 
-/** Anfangsstellung: eine stehende Figur von vorn (Vierbeiner: von der Seite), in den Umriss des Gezeichneten gelegt */
-export function standardGelenke(z: Uint8Array, w: number, h: number, art?: Art, vorlage = "pferd"): Gelenke {
+/**
+ * Schaut ein Vierbeiner nach links? Kopf und Hals ragen oben nach vorn: dort liegt der Schwerpunkt der oberen Pixel
+ * deutlich weiter vorn als der Schwerpunkt der ganzen Figur. Unsicher heißt rechts.
+ */
+export function schautNachLinks(z: Uint8Array, w: number): boolean {
+  const k = umfang(z, w);
+  if (!k) return false;
+  const b = k.x1 - k.x0 + 1, grenze = k.y0 + Math.ceil((k.y1 - k.y0 + 1) * 0.4);
+  let sa = 0, na = 0, so = 0, no = 0;
+  for (let y = k.y0; y <= k.y1; y++) for (let x = k.x0; x <= k.x1; x++) if (z[y * w + x]) { sa += x; na++; if (y < grenze) { so += x; no++; } }
+  return no > 0 && so / no - sa / na < -0.05 * b;
+}
+
+interface Beine { x: number; fuss: number }
+/**
+ * Die vier Beine einer stehenden Figur aus dem Umriss: unten am Rand liegen getrennte Läufe von Pixeln (die Beine); die
+ * Bauchlinie ist die Höhe, auf der sich die größte Lücke zwischen ihnen schließt. Ergebnis von hinten nach vorn in
+ * Blickrichtung (je Paar von hinten nach vorn), `fuss` = unterstes Pixel. null, wenn der Umriss keine Beine hergibt.
+ */
+function beineErkennen(z: Uint8Array, w: number, k: Kasten, links: boolean): { beine: Beine[]; bauch: number } | null {
+  const hh = k.y1 - k.y0 + 1, voll = (x: number, y: number) => z[y * w + x] !== 0;
+  const laeufe = (y: number) => {
+    const r: [number, number][] = []; let s = -1;
+    for (let x = k.x0; x <= k.x1 + 1; x++) {
+      const f = x <= k.x1 && voll(x, y);
+      if (f && s < 0) s = x;
+      if (!f && s >= 0) { r.push([s, x - 1]); s = -1; }
+    }
+    return r;
+  };
+  const yb = k.y1 - Math.max(1, Math.round(hh * 0.08));
+  const hoch = ([a, b]: [number, number]) => { const c = Math.round((a + b) / 2); let n = 0; for (let y = yb; y >= k.y0 && voll(c, y); y--) n++; return n; };
+  let rs = laeufe(yb).filter(r => hoch(r) >= hh * 0.2).map(([a, b]) => ({ a, b }));
+  if (rs.length < 2) return null;
+  // Bauchlinie: dort, wo sich die breiteste Lücke von unten her zur Hälfte füllt
+  let lueck = 0, gi = 0;
+  for (let i = 0; i + 1 < rs.length; i++) if (rs[i + 1].a - rs[i].b > lueck) { lueck = rs[i + 1].a - rs[i].b; gi = i; }
+  const g0 = rs[gi].b + 1, g1 = rs[gi + 1].a - 1;
+  let bauch = -1;
+  for (let y = yb; y >= k.y0 && bauch < 0; y--) {
+    let n = 0;
+    for (let x = g0; x <= g1; x++) if (voll(x, y)) n++;
+    if (n >= (g1 - g0 + 1) * 0.6) bauch = y;
+  }
+  if (bauch < 0) return null;
+  // auf vier Beine bringen: das breiteste Stück teilen (zwei Beine dicht beieinander), überzählige Läufe fallen weg
+  if (rs.length > 4) rs = [...rs].sort((p, q) => (q.b - q.a) - (p.b - p.a)).slice(0, 4).sort((p, q) => p.a - q.a);
+  while (rs.length < 4) {
+    let i = 0;
+    rs.forEach((r, j) => { if (r.b - r.a > rs[i].b - rs[i].a) i = j; });
+    const { a, b } = rs[i], m = a + Math.floor((b - a + 1) / 2);
+    if (b - a >= 1) rs.splice(i, 1, { a, b: m - 1 }, { a: m, b }); else rs.splice(i, 0, { a, b });
+  }
+  const beine = rs.map(({ a, b }) => {
+    const x = Math.round((a + b) / 2);
+    let f = yb; while (f + 1 <= k.y1 && voll(x, f + 1)) f++;
+    return { x, fuss: f };
+  });
+  if (links) beine.reverse();
+  return { beine, bauch };
+}
+
+/**
+ * Anfangsstellung: eine stehende Figur von vorn (Vierbeiner: von der Seite), in den Umriss des Gezeichneten gelegt.
+ * `links`: ein Vierbeiner, der nach links schaut. Bei Pferd und Pony sitzen die Beine an den Beinen des Umrisses.
+ */
+export function standardGelenke(z: Uint8Array, w: number, h: number, art?: Art, vorlage = "pferd", links = false): Gelenke {
   const k = umfang(z, w) ?? { x0: 0, y0: 0, x1: w - 1, y1: h - 1 };
   const b = k.x1 - k.x0 + 1, hh = k.y1 - k.y0 + 1;
   const p = (fx: number, fy: number): [number, number] => [Math.round(k.x0 + fx * (b - 1)), Math.round(k.y0 + fy * (hh - 1))];
@@ -189,7 +254,19 @@ export function standardGelenke(z: Uint8Array, w: number, h: number, art?: Art, 
       const fern = g.endsWith("R"), q = v[fern ? g.slice(0, -1) + "L" : g];
       aus[g] = p(q[0] + (fern ? vl.fern[/^(bug|vknie|vfuss)/.test(g) ? 0 : 1] : 0), q[1]);
     }
-    return aus;
+    const bein = vorlage === "hase" ? null : beineErkennen(z, w, k, links);
+    // schaut die Figur nach links, werden die Vorlagen-Punkte gespiegelt; die Beine kommen aus dem Umriss
+    const g = links ? gelenkeSpiegeln(aus, z, w) : aus;
+    if (bein) {
+      const oben = bein.bauch - Math.max(1, Math.round(hh * 0.1)), [h1, h2, v1, v2] = bein.beine;
+      const setze = (seite: "L" | "R", paar: "h" | "v", b: Beine) => {
+        const l = b.fuss - oben, y = (t: number) => Math.round(oben + l * t);
+        if (paar === "v") { g["bug" + seite] = [b.x, oben]; g["vknie" + seite] = [b.x, y(0.5)]; g["vfuss" + seite] = [b.x, b.fuss]; }
+        else { g["huefte" + seite] = [b.x, oben]; g["sprung" + seite] = [b.x, y(0.55)]; g["hfuss" + seite] = [b.x, b.fuss]; }
+      };
+      setze("L", "h", h1); setze("R", "h", h2); setze("L", "v", v1); setze("R", "v", v2);
+    }
+    return g;
   }
   return {
     kopf: p(0.5, 0), hals: p(0.5, 0.3), becken: p(0.5, 0.62),
@@ -234,7 +311,7 @@ export function schwanzSetzen(r: Gerippe, n: number): Gerippe {
 
 export const neuesGerippe = (z: Uint8Array, w: number, h: number, art?: Art, vorlage?: string): Gerippe =>
   art === "vierbein"
-    ? { art, vorlage: VIER_VORLAGEN.some(v => v.id === vorlage) ? vorlage : VIER_VORLAGEN[0].id, gelenke: standardGelenke(z, w, h, art, vorlage), manuell: "", ansicht: "seite", links: false, hinten: "L", aus: SCHWANZ_GLIEDER.slice(1), dunkel: true }
+    ? { art, vorlage: VIER_VORLAGEN.some(v => v.id === vorlage) ? vorlage : VIER_VORLAGEN[0].id, gelenke: standardGelenke(z, w, h, art, vorlage, schautNachLinks(z, w)), manuell: "", ansicht: "seite", links: schautNachLinks(z, w), hinten: "L", aus: SCHWANZ_GLIEDER.slice(1), dunkel: true }
     : { gelenke: standardGelenke(z, w, h), manuell: "", ansicht: "vorn", links: false, hinten: "L", aus: [], dunkel: false };
 
 /** gespeichertes Gerippe tolerant einlesen */

@@ -177,7 +177,7 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
               <button className={`chip ${modus === "teile" ? "chip-on" : ""}`} onClick={() => setModus("teile")}>🖌️ Pixel zuordnen</button>
               <span className="flex-1" />
               <DemoKnopf id="gelenke" />
-              <button className="chip" title="Gelenke und Zuordnung auf den Anfang" onClick={() => setR({ ...r, gelenke: standardGelenke(z, w, h, r.art, r.vorlage), manuell: "" })}>↺</button>
+              <button className="chip" title="Gelenke und Zuordnung auf den Anfang" onClick={() => setR({ ...r, gelenke: standardGelenke(z, w, h, r.art, r.vorlage, !!r.links), manuell: "" })}>↺</button>
             </div>
             <div className="rounded border border-line self-center" style={SCHACH}>
               <canvas ref={canvas} className="touch-none block" style={{ width: w * zoom, height: h * zoom, cursor: modus === "teile" ? "crosshair" : "grab" }}
@@ -197,7 +197,7 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
             <div className="flex flex-wrap gap-2 items-center">
               {wahl<Art>(r.art ?? "zweibein", [["zweibein", "Zweibeiner (Mensch, Zwerg …)"], ["vierbein", "Vierbeiner (Pferd, Wolf, Hase …)"]], artWechseln, "Bauplan")}
               {vier && wahl(r.vorlage ?? VIER_VORLAGEN[0].id, VIER_VORLAGEN.map(v => [v.id, v.label] as [string, string]),
-                v => setR({ ...r, vorlage: v, gelenke: standardGelenke(z, w, h, "vierbein", v), manuell: "" }), "Vorlage")}
+                v => setR({ ...r, vorlage: v, gelenke: standardGelenke(z, w, h, "vierbein", v, !!r.links), manuell: "" }), "Vorlage")}
               {!vier && wahl(r.ansicht, [["vorn", "von vorn"], ["seite", "von der Seite"]], v => setR({ ...r, ansicht: v }), "Figur")}
               {r.ansicht === "seite" && <>
                 {wahl(r.links ? "links" : "rechts", [["rechts", "nach rechts"], ["links", "nach links"]],

@@ -23,7 +23,7 @@ function pferd(links = false) {
 }
 const anzahl = (z: Uint8Array) => z.filter(v => v).length;
 const zeichne = (r: Gerippe, z: Uint8Array, pose = {}) => stellen(puppe(z, W, H, r, undefined), W, H, r, pose);
-const rig = (links = false) => { const z = pferd(links), r = neuesGerippe(z, W, H, "vierbein", "pferd"); r.links = links; if (links) r.gelenke = gelenkeSpiegeln(r.gelenke, z, W); return { z, r, hoehe: umfang(z, W)!.y1 - umfang(z, W)!.y0 + 1 }; };
+const rig = (links = false) => { const z = pferd(links), r = neuesGerippe(z, W, H, "vierbein", "pferd"); expect(r.links, "Blickrichtung erkannt").toBe(links); /* neuesGerippe spiegelt die Gelenke selbst */ return { z, r, hoehe: umfang(z, W)!.y1 - umfang(z, W)!.y0 + 1 }; };
 
 describe("Vierbeiner", () => {
   it("hat 20 Gelenke und 15 Glieder, Eltern stehen vor ihren Kindern", () => {
