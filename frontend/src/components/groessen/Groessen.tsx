@@ -10,8 +10,9 @@ import Umrechnen from "./Umrechnen";
 import Dimensionen from "./Dimensionen";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "umrechnen", icon: "🔁", label: "Umrechnen" },
   { id: "dimensionen", icon: "📐", label: "Länge · Fläche · Volumen" },
 ] as const;
@@ -20,6 +21,7 @@ export default function Groessen({ action, vorgabe }: { action?: ReactNode; vorg
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<(typeof BLAETTER)[number]["id"]>(festerReiter ?? "umrechnen");
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/groessen/lexi.json)
   const b = BLAETTER.find(x => x.id === blatt)!;
   const { melden } = useStandMelden("groessen", `${b.icon} ${b.label}`);
   return (

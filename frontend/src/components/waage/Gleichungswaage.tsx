@@ -8,7 +8,7 @@
  *
  * Der Rahmen (Ständer, Balken, Schalen, Neigung) steckt in components/waage.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { WaageStyles } from "@/components/bausteine/Balance";
 import ZahlenModus from "./ZahlenModus";
 import VariablenModus from "./VariablenModus";
@@ -16,9 +16,11 @@ import ChemieModus from "./ChemieModus";
 import RechnenModus from "./RechnenModus";
 import { text, wahl, zahlen, type Vorgabe } from "@/lib/vorgabe";
 import { SimKopf } from "@/components/SimKopf";
-import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 
-const MODES = [
+export const MODES = [
   { id: "rechnen", icon: "🍎", label: "Rechnen", sub: "Dinge zusammenlegen, wegnehmen und vergleichen — in der Mitte steht <, = oder >." },
   { id: "zahlen", icon: "🔢", label: "Zahlen", sub: "Gleichungen mit x — dazu die Klammerregel." },
   { id: "variablen", icon: "🔤", label: "Variablen", sub: "Formeln nach einer Größe umstellen — jede Größe hat ihre Farbe." },
@@ -60,7 +62,14 @@ export default function Gleichungswaage({ action, vorgabe, start }: { action?: R
   }, [msg]);
 
   const active = MODES.find(m => m.id === mode)!;
-  const { melden } = useStandMelden("gleichungswaage", `${active.icon} ${active.label}`);
+  const { melden: fuerSitzung } = useStandMelden("gleichungswaage", `${active.icon} ${active.label}`);
+  // Lexis Rundgänge (src/module/gleichungswaage/lexi.json): welcher Modus, und was gelöst wurde
+  useLexiOrt(mode);
+  const lexi = useLexiEreignis();
+  const melden = useMemo<Melden>(() => ({
+    ...fuerSitzung,
+    geloest: (id, ok, text) => { fuerSitzung.geloest(id, ok, text); if (ok) lexi(ereignisName("geloest", id)); },
+  }), [fuerSitzung, lexi]);
 
   return (
     <SimMelden.Provider value={melden}>

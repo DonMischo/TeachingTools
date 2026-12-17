@@ -12,9 +12,10 @@ import Funktionen from "./Funktionen";
 import KoordinatenLauf from "@/components/koordinaten/KoordinatenLauf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Reiter = "graphen" | "lauf";
-const REITER: { id: Reiter; label: string }[] = [
+export const REITER: { id: Reiter; label: string }[] = [
   { id: "graphen", label: "📈 Graphen" },
   { id: "lauf", label: "🏃 Koordinaten-Lauf" },
 ];
@@ -29,6 +30,7 @@ export default function FunktionenWerkzeug({ action, vorgabe, speicherSchluessel
   const [reiter, setReiter] = useState<Reiter>(fest ?? "graphen");
   // Ein Klick auf den Reiter »Koordinaten-Lauf« führt immer zur Weltkarte.
   const [zurKarte, setZurKarte] = useState(0);
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/funktionen/lexi.json)
 
   return (
     <MatheStandGeben slug="funktionen" aktuell={REITER.find(r => r.id === reiter)!.label} zugang={zugang}>

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { SimKopf } from "@/components/SimKopf";
 import { useStandMelden } from "@/hooks/useSimStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 const ROWS = 10;
 const COLS = 10;
@@ -35,6 +36,7 @@ export default function Abakus({ action, vorgabe }: { action?: ReactNode; vorgab
   // One physical abacus: how many beads are pushed to the active (left) side per row.
   const [active, setActive] = useState<number[]>(() => Array(ROWS).fill(0));
   const [mode, setMode] = useState<Mode>(festerModus ?? "single");
+  useLexiOrt(mode); // Lexis Rundgänge (src/module/abacus/lexi.json)
 
   // Value per bead for a given row. Bottom row = ones, magnitude grows upward.
   const perBead = (row: number) => (mode === "single" ? 1 : Math.pow(10, ROWS - 1 - row));

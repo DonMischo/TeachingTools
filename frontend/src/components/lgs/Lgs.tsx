@@ -18,8 +18,9 @@ import Tarife from "./Tarife";
 import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "grafisch", icon: "📈", label: "Grafisch" },
   { id: "addition", icon: "➕", label: "Additionsverfahren" },
   { id: "gleichsetzung", icon: "🟰", label: "Gleichsetzungsverfahren" },
@@ -51,6 +52,7 @@ export default function Lgs({ action, vorgabe, zugang }: { action?: ReactNode; v
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "grafisch");
   const [systeme, setSysteme] = useState<Record<VerfahrenId, System>>(START);
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/lgs/lexi.json)
   const verfahren = blatt === "addition" || blatt === "gleichsetzung" || blatt === "einsetzung";
   const aktiv = BLAETTER.find(x => x.id === blatt);
   return (

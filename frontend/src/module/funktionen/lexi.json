@@ -1,0 +1,102 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Funktionen und Koordinatensystem",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du das Koordinatensystem kennen und siehst, wie aus einem Term eine Tabelle und ein Graph wird. Es gibt zwei Reiter, ein Spiel und ein Werkzeug zum Ausprobieren.",
+          "achte": "Oben stehen die beiden Reiter. Jeder hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Wenn Punkte im Koordinatensystem für dich noch neu sind, starte mit dem »🏃 Koordinaten-Lauf«. Wer schon Punkte setzen kann, geht gleich zu »📈 Graphen«.",
+          "achte": "Beide Reiter helfen sich: Im Lauf übst du Punkte und Geraden, bei den Graphen siehst du, welche Terme dahinterstecken."
+        }
+      ]
+    },
+    {
+      "id": "graphen",
+      "titel": "Term, Tabelle und Graph",
+      "ort": "graphen",
+      "schritte": [
+        {
+          "id": "term",
+          "titel": "Der Term macht den Graphen",
+          "text": "Hinter f(x) = steht der Funktionsterm. Er sagt, wie du aus jedem x das passende y ausrechnest. Zeichnen musst du nichts, der Graph entsteht beim Tippen.",
+          "achte": "Ändere die Zahl im Term, zum Beispiel von 2x + 1 zu 2x + 3. Was bewegt sich im Koordinatensystem, und was bleibt gleich?"
+        },
+        {
+          "id": "tabelle",
+          "titel": "Die Wertetabelle",
+          "text": "Unter dem Koordinatensystem steht die Tabelle. Jede Spalte ist ein Punkt: oben das x, darunter das ausgerechnete y. Mit »von«, »bis« und »Schritt« legst du fest, welche x-Werte vorkommen.",
+          "achte": "Fahre mit der Maus über eine Spalte. Wo leuchtet der Punkt im Graphen auf, und welche Koordinaten stehen dort?"
+        },
+        {
+          "id": "rechenweg",
+          "titel": "Wie kommt der Wert zustande?",
+          "text": "In der Zeile »Rechnung« siehst du, wie x in den Term eingesetzt wird. Ein Klick auf das Fragezeichen oder auf einen Punkt im Graphen öffnet »Woher kommt der Wert?«. Dort wird Schritt für Schritt ausgerechnet.",
+          "achte": "Gib einen Term mit Klammer oder Hochzahl ein, zum Beispiel (x + 1)^2 - 3, und klicke einen Punkt an. Was wird zuerst gerechnet, was zuletzt?"
+        },
+        {
+          "id": "vorlagen",
+          "titel": "Vorlagen: Linear und mehr",
+          "text": "Im Menü »Vorlage …« stehen typische Funktionen. Bei »Linear« gilt y = m · x + n. Die Zahl m ist die Steigung, n der y-Achsenabschnitt. Wählst du dieselbe Vorlage nochmal, würfelt sie neue Zahlen.",
+          "achte": "Wähle »Linear«. Wo schneidet der Graph die y-Achse, und welche Zahl im Term gehört dazu? Wie viele Einheiten geht es nach oben, wenn du 1 nach rechts gehst?"
+        },
+        {
+          "id": "zwei",
+          "titel": "Zwei Funktionen vergleichen",
+          "text": "Mit »＋ weitere Funktion« kommt ein zweiter Graph dazu. Wo sich beide Graphen kreuzen, markiert die Sim einen Schnittpunkt. Dort haben beide Funktionen dasselbe x und dasselbe y.",
+          "achte": "Gib f(x) = 2x + 1 und g(x) = x + 3 ein. Lies den Schnittpunkt ab und hake bei »In der Tabelle:« beide Funktionen an. Stimmen die y-Werte in der Spalte dieses x überein?"
+        },
+        {
+          "id": "ansicht",
+          "titel": "Den Ausschnitt verändern",
+          "text": "Der Ausschnitt passt sich meistens von selbst an. Du kannst aber mit dem Mausrad zoomen, den Graphen mit gedrückter Maus verschieben und die x- und y-Achse einzeln dehnen. Dann musst du bei steilen oder flachen Graphen nicht raten.",
+          "achte": "Wähle die Vorlage »Parabel« und stauche die y-Achse mit dem »−« hinter y. Wie verändert sich die Form? Mit »Passend« kommst du zurück."
+        }
+      ]
+    },
+    {
+      "id": "lauf",
+      "titel": "Erst laufen, dann springen",
+      "ort": "lauf",
+      "schritte": [
+        {
+          "id": "karte",
+          "titel": "Die Weltkarte",
+          "text": "Das Spiel hat mehrere Welten. Jede beginnt mit einem »Infohappen«, einer kleinen Erklärung. Danach kommen die Level, in denen du Punkte setzt. Gesperrt ist nichts, du darfst überall anfangen.",
+          "achte": "Klicke einen Infohappen an und drücke auf »▶ Vorführen«. Welche Reihenfolge benutzt die Figur: zuerst x oder zuerst y?"
+        },
+        {
+          "id": "laufen",
+          "titel": "Laufen und springen",
+          "text": "Ein Punkt hat zwei Zahlen, P(x|y). Die Figur läuft zuerst x Schritte nach rechts und springt dann y hoch. Mit den Pfeiltasten oder den Knöpfen unter dem Feld stellst du ein, wie weit sie läuft und wie hoch sie springen soll. Gesprungen wird erst mit »Springen«.",
+          "achte": "Öffne ein Level und drücke ein paarmal ▶ und ▲. Welche Zahlen unter dem Spielfeld ändern sich bei welcher Taste?"
+        },
+        {
+          "id": "fehler",
+          "titel": "Wenn ein Sprung danebengeht",
+          "text": "Nach einem Fehlsprung erklärt dir eine Meldung rechts, was nicht passt. Ohne Fehlsprung bekommst du drei Sterne, mit ein oder zwei Fehlern zwei Sterne, sonst einen. Du darfst jedes Level wiederholen.",
+          "achte": "Springe absichtlich an die falsche Stelle und lies die Meldung. Welchen Tipp gibt sie dir? Wenn du gar nicht weiterkommst, hilft »▶ Vorführen«. Dein Stand bleibt dabei erhalten."
+        },
+        {
+          "id": "spiegeln",
+          "titel": "Spiegeln in Welt 3",
+          "text": "Beim Spiegeln liegt der Bildpunkt auf der anderen Seite der Achse, genau so weit entfernt wie das Original. Bei jedem Level steht im »Auftrag«, an welcher Achse oder an welchem Punkt gespiegelt wird.",
+          "achte": "Überlege, bevor du springst: Welche der beiden Zahlen wechselt das Vorzeichen, wenn du an der y-Achse spiegelst? Prüfe deine Idee mit einem Punkt."
+        },
+        {
+          "id": "steigung",
+          "titel": "Steigung und Geraden",
+          "text": "In den letzten Welten läufst du nicht mehr von der x-Achse los, sondern vom letzten Punkt aus. Die Steigung m ist ein Bruch: Der Nenner sagt, wie weit du nach rechts läufst, der Zähler, wie hoch du springst.",
+          "achte": "Vergleiche zwei Level mit verschiedenem m. Welches ist steiler, und woran erkennst du das schon am Bruch?"
+        }
+      ]
+    }
+  ]
+}

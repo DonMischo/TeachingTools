@@ -14,6 +14,7 @@ import { AbspielKnopf, Dinge, Regler, Wuerfel, feld, useZaehler, wuerfelMass } f
 import { Ableitung, Integral } from "./Analysis";
 import { SimKopf } from "@/components/SimKopf";
 import { useStandMelden } from "@/hooks/useSimStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 export type Id = "plus" | "minus" | "mal" | "geteilt" | "quadrat" | "hoch3" | "wurzel" | "vergleich" | "zahlenstrahl" | "integral" | "ableitung";
 
@@ -360,6 +361,7 @@ export default function Rechenzeichen({ action, vorgabe }: { action?: ReactNode;
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", ZEICHEN.map(x => x.id));
   const [id, setId] = useState<Id>(festerReiter ?? "plus");
+  useLexiOrt(id); // Lexis Rundgänge (src/module/rechenzeichen/lexi.json)
   const z = ZEICHEN.find(x => x.id === id)!;
   // Sitzung: nur Erkunden — welches Zeichen angesehen wurde
   const { melden } = useStandMelden("rechenzeichen", `${z.zeichen} — ${z.name}`);

@@ -1,0 +1,184 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Prozente verstehen und rechnen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier geht es um Prozente: was sie bedeuten, wie du mit ihnen rechnest und wo man sich leicht verrechnet.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit »Anschauen« an, dann kommt »Dreisatz«. Danach passen »Denkwege & Tipps« und »Zinsen«.",
+          "achte": "Welche Blätter hast du schon gesehen? Schau in die Reihe oben, dann weißt du, was noch fehlt."
+        },
+        {
+          "id": "zum-schluss",
+          "titel": "Zum Üben und Spielen",
+          "text": "Im Blatt »Üben« löst du Sachaufgaben, im Blatt »Spiele« gibt es vier Spiele. Beides kommt am besten zum Schluss.",
+          "achte": "Leg dir Papier und Stift bereit, denn bei manchen Aufgaben brauchst du Nebenrechnungen."
+        }
+      ]
+    },
+    {
+      "id": "anschauen",
+      "titel": "Prozente sehen",
+      "ort": "anschauen",
+      "schritte": [
+        {
+          "id": "bilder",
+          "titel": "Ein Prozentsatz, vier Bilder",
+          "text": "Alle Bilder zeigen dieselbe Zahl. Oben wählst du »Kreis«, »Prozentstreifen«, »Hunderterfeld« oder »Dinge zählen«.",
+          "achte": "Wähle »Hunderterfeld«. Wie viele der hundert Kästchen sind gefärbt, wenn p auf 25 steht?"
+        },
+        {
+          "id": "ganze",
+          "titel": "100 % ist das Ganze",
+          "text": "Der Grundwert G ist das Ganze, und 100 % ist immer das Ganze. Das gilt, egal wie groß G ist.",
+          "achte": "Wähle »Prozentstreifen« und ändere G von 40 auf 400. Was steht unten bei 100 %?"
+        },
+        {
+          "id": "zaehlen",
+          "titel": "Mit Dingen zählen",
+          "text": "Bei »Dinge zählen« ist jedes Ding ein Stück vom Ganzen. Der Grundwert muss dann eine ganze Zahl bis 60 sein.",
+          "achte": "Wähle »Dinge zählen« mit G = 40 und p = 25. Wie viele Dinge sind markiert, und wie viel Prozent ist eins davon?"
+        }
+      ]
+    },
+    {
+      "id": "dreisatz",
+      "titel": "Mit dem Dreisatz rechnen",
+      "ort": "dreisatz",
+      "schritte": [
+        {
+          "id": "gesucht",
+          "titel": "Was ist gesucht?",
+          "text": "Oben wählst du die gesuchte Größe: den Prozentwert W, den Grundwert G oder den Prozentsatz p. Die beiden anderen gibst du ein.",
+          "achte": "Wähle »Grundwert G gesucht«. Welche zwei Zahlen trägst du jetzt ein?"
+        },
+        {
+          "id": "auf-eins",
+          "titel": "Immer erst auf 1",
+          "text": "Im Dreisatz rechnest du zuerst auf 1 herunter und dann auf das Gesuchte hoch. Mit »▶ Nächster Schritt« geht es Zeile für Zeile.",
+          "achte": "Klicke einmal auf »▶ Nächster Schritt«. Was steht nun in der mittleren Zeile?"
+        },
+        {
+          "id": "zweimal",
+          "titel": "Dieselbe Rechnung zweimal",
+          "text": "Rechts steht die Rechnung als Formel und noch einmal mit der Dezimalzahl. Alle Wege führen zum selben Ergebnis.",
+          "achte": "Wähle »Prozentsatz p gesucht« und klicke auf »Alles zeigen«. Findest du die rote Zahl aus dem Dreisatz in beiden Rechnungen wieder?"
+        }
+      ]
+    },
+    {
+      "id": "denkwege",
+      "titel": "Denkwege und Tipps",
+      "ort": "denkwege",
+      "schritte": [
+        {
+          "id": "kopf",
+          "titel": "Tipps zum Kopfrechnen",
+          "text": "Jede Karte rechnet mit der Zahl, die du oben einstellst. Mit »🎲 neues Beispiel« bekommst du eine andere Zahl.",
+          "achte": "Klicke auf »🎲 neues Beispiel« und rechne den Prozentwert zuerst im Kopf, bevor du in die Karten schaust."
+        },
+        {
+          "id": "merkprozente",
+          "titel": "Merkprozente",
+          "text": "Manche Prozentsätze sind einfache Brüche vom Ganzen, zum Beispiel 50 %, 25 % oder 10 %. Aus ihnen baust du die anderen zusammen.",
+          "achte": "Suche in der Karte »Merkprozente« den Bruch zu 10 %. Warum lässt sich 10 % so leicht ausrechnen?"
+        },
+        {
+          "id": "zerlegen",
+          "titel": "Krumme Prozente zerlegen",
+          "text": "Ein Prozentsatz wie 35 % lässt sich aus Merkprozenten zusammensetzen. Man kann auch von 100 % etwas wegnehmen.",
+          "achte": "Ändere den »Beispiel-Prozentsatz« auf eine Zahl ohne Merkprozent. Welche Bausteine zeigt die Karte »Zerlegen in Bausteine« jetzt?"
+        },
+        {
+          "id": "falle",
+          "titel": "Eine typische Falle",
+          "text": "Wenn etwas erst um 20 % teurer und danach um 20 % billiger wird, ist es nicht wieder so teuer wie am Anfang. Der zweite Prozentsatz bezieht sich auf den höheren Preis.",
+          "achte": "Lies das Beispiel in der Karte mit dieser Falle. Wie viel Euro sind die 20 % beim Erhöhen, und wie viel sind sie beim Senken?"
+        }
+      ]
+    },
+    {
+      "id": "zinsen",
+      "titel": "Zinsen rechnen",
+      "ort": "zinsen",
+      "schritte": [
+        {
+          "id": "jahr",
+          "titel": "Zinsen sind Prozente mit Zeit",
+          "text": "Das Kapital ist das Ganze, der Zinssatz ist der Prozentsatz und die Zinsen sind der Prozentwert. Die Rechnung gilt für ein Jahr.",
+          "achte": "Rechne im Kopf: Wie viel sind 3 % von 2400 €? Vergleiche dann mit der Zeile »Jahreszinsen«."
+        },
+        {
+          "id": "kuerzer",
+          "titel": "Kürzer als ein Jahr",
+          "text": "Für Monate teilst du den Jahreszins durch 12, für Tage durch 360. Banken rechnen oft mit 30 Tagen pro Monat.",
+          "achte": "Wähle »Monate«. Wie viele Zinsen gibt es für einen Monat, und wie viele für alle eingestellten Monate?"
+        },
+        {
+          "id": "zinseszins",
+          "titel": "Zinseszins",
+          "text": "Beim Zinseszins werden die Zinsen mitverzinst. Jedes Jahr wird das Kapital mit demselben Faktor malgenommen.",
+          "achte": "Wähle »Zinseszins«. Am Anfang sind 1000 € und 5 % eingestellt. Ab welchem Jahr steht die Säule über der roten Linie »doppelt so viel«?"
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Üben mit Sachaufgaben",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "selbst",
+          "titel": "Du rechnest selbst",
+          "text": "Hier bekommst du Sachaufgaben, die du selbst lösen sollst. Oben wählst du die Aufgabenarten und die Stufe mit den Sternen.",
+          "achte": "Schalte oben alle Aufgabenarten außer »Prozentwert W« aus. Lies die Aufgabe genau: Welche Zahl ist das Ganze?"
+        },
+        {
+          "id": "pruefen",
+          "titel": "Erst rechnen, dann prüfen",
+          "text": "Schreib die Formel auf und setz die Zahlen ein. Erst dann tippst du deine Antwort ein und klickst auf »Prüfen«.",
+          "achte": "Schätze vor dem »Prüfen«: Muss dein Ergebnis größer oder kleiner sein als die Zahl in der Aufgabe?"
+        },
+        {
+          "id": "erster-versuch",
+          "titel": "Der erste Versuch zählt",
+          "text": "Nur der erste Versuch zählt für den Punktestand. Wer vorher »💡 Lösungsweg« öffnet, bekommt die Aufgabe nicht gezählt.",
+          "achte": "Löse die nächste Aufgabe ohne den Lösungsweg. Wie viele richtige Antworten zeigt der Zähler oben danach?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Spiele zur Prozentrechnung",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "vier",
+          "titel": "Vier Spiele",
+          "text": "Oben wählst du ein Spiel aus: »Prozent-Blitz«, »Saftbar«, »Handy-Check« oder »Mein Kiosk«. Jedes hat eigene Regeln.",
+          "achte": "Wähle »Prozent-Blitz« und lies den Startbildschirm. Wie viele Sekunden hast du für eine Runde?"
+        },
+        {
+          "id": "lesen",
+          "titel": "Erst lesen, dann klicken",
+          "text": "Im Prozent-Blitz bringt jede richtige Antwort Punkte. Ein Fehler kostet Punkte und Zeit. Wer klickt, ohne zu lesen, bekommt weniger Punkte.",
+          "achte": "Lies die Regeln, bevor du auf »▶ Los geht’s« klickst. Was kostet dich mehr, kurz nachzudenken oder ein Fehler?"
+        },
+        {
+          "id": "alltag",
+          "titel": "Prozente im Alltag",
+          "text": "Saftbar, Handy-Check und Mein Kiosk rechnen mit denselben Prozenten, nur mit Saftmischungen, Handyraten und Verkaufspreisen.",
+          "achte": "Lies die Aufgabe in einem dieser Spiele zuerst ganz durch. Welche Zahl ist das Ganze, und welche ist der Prozentsatz?"
+        }
+      ]
+    }
+  ]
+}
