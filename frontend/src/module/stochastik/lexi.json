@@ -1,0 +1,468 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Daten und Zufall",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier geht es um Daten und Zufall, von der Strichliste bis zur Wahrscheinlichkeit. Ich zeige dir Schritt für Schritt, wie die Lektionen zusammenhängen.",
+          "achte": "Schau auf die Zeile mit »Klasse«. Welche Klassenstufen kannst du dort auswählen?"
+        },
+        {
+          "id": "niveau",
+          "titel": "Klasse und Niveau",
+          "text": "Oben wählst du deine Klassenstufe und dein Niveau. H steht für Hauptschulniveau, R für Realschulniveau und G für Gymnasium.",
+          "achte": "Wähle die Klasse 5/6. Welche Lektionen werden blass, und welche bleiben kräftig?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Die Lektionen sind von 1 bis 12 nummeriert, in der Reihenfolge der Klassen. Fang mit »Daten erfassen« an, denn fast alles baut auf der Strichliste auf.",
+          "achte": "Manche Lektionen haben einen Knopf mit »kennst du aus«. Wohin führt er dich bei »Diagramme«?"
+        },
+        {
+          "id": "erfolge",
+          "titel": "Üben, Spielen, Erfolge",
+          "text": "Unter »Üben« rechnest du mit neuen Zahlen, unter »Spiele« warten fünf Spiele. »Erfolge« zeigt, was du schon geschafft hast.",
+          "achte": "Jede Lektion und die Blätter »Üben« und »Spiele« haben einen eigenen Rundgang. Du findest ihn, wenn du mich anklickst."
+        }
+      ]
+    },
+    {
+      "id": "erfassen",
+      "titel": "Daten erfassen",
+      "ort": "erfassen",
+      "schritte": [
+        {
+          "id": "urliste",
+          "titel": "Urliste und Strichliste",
+          "text": "Die Urliste sind die Antworten in der Reihenfolge, in der sie gesammelt wurden. Mit der Strichliste zählst du sie aus, Antwort für Antwort.",
+          "achte": "Zähle drei Antworten mit »Nächste Antwort zählen«. Welche Antworten sind jetzt in der Urliste durchgestrichen?"
+        },
+        {
+          "id": "haeufigkeit",
+          "titel": "Häufigkeitstabelle",
+          "text": "Die absolute Häufigkeit ist die Anzahl einer Antwort. Die relative Häufigkeit ist ihr Anteil an allen Antworten.",
+          "achte": "Klicke auf »Alle zählen« und hake »relative Häufigkeit zeigen« an. Wie hängen Anzahl und Anteil zusammen?"
+        },
+        {
+          "id": "rangliste",
+          "titel": "Die Rangliste",
+          "text": "Bei Zahlen ordnest du die Antworten der Größe nach. Diese Reihenfolge heißt Rangliste, und du brauchst sie später für den Median.",
+          "achte": "Wähle »👫 Geschwister«. Kommt in der Rangliste eine Zahl mehrmals vor?"
+        },
+        {
+          "id": "eigene",
+          "titel": "Eigene Daten",
+          "text": "Unter »Eigene Daten« legst du selbst eine Frage und Antworten an. Danach zählst du mit einem Klick pro Antwort.",
+          "achte": "Wähle »Eigene Daten«, klicke auf »Fertig – jetzt zählen« und tippe zweimal auf dieselbe Antwort. Was zeigt die Tabelle?"
+        }
+      ]
+    },
+    {
+      "id": "diagramme",
+      "titel": "Diagramme",
+      "ort": "diagramme",
+      "schritte": [
+        {
+          "id": "gleiche-daten",
+          "titel": "Dieselben Daten, andere Bilder",
+          "text": "Oben wählst du einen Datensatz. Darunter zeigt das Diagramm die Häufigkeiten, und du kannst die Darstellung wechseln.",
+          "achte": "Wähle »🚲 Schulweg«. Welche Säule ist am höchsten?"
+        },
+        {
+          "id": "art",
+          "titel": "Welches Diagramm wozu?",
+          "text": "Säulen und Balken vergleichen Werte. Kreis und Ring zeigen Anteile an einem Ganzen, und der Winkel eines Stücks gehört zu seinem Anteil.",
+          "achte": "Wähle »Kreis«. Wie viel Grad hat ein Stück, das ein Viertel des Ganzen ist?"
+        },
+        {
+          "id": "ablesen",
+          "titel": "Richtig ablesen",
+          "text": "Der Kasten »Ablesen« nennt den größten und den kleinsten Wert. Schau bei jedem Diagramm auch auf die Achse: Beginnt sie nicht bei 0, wirken Unterschiede größer, als sie sind.",
+          "achte": "Lies im Kasten »Ablesen« den größten und den kleinsten Wert ab. Wie viele Antworten gehören jeweils dazu?"
+        },
+        {
+          "id": "prozent",
+          "titel": "In Prozent",
+          "text": "Mit dem Kästchen »relative Häufigkeiten (in %)« rechnet das Diagramm jeden Wert in einen Anteil um.",
+          "achte": "Haken es an. Was ergeben alle Prozentwerte zusammen, wenn du sie addierst?"
+        }
+      ]
+    },
+    {
+      "id": "kenngroessen",
+      "titel": "Kenngrößen",
+      "ort": "kenngroessen",
+      "schritte": [
+        {
+          "id": "punktstrahl",
+          "titel": "Der Punktstrahl",
+          "text": "Jeder Punkt auf dem Strahl ist ein Wert aus der Liste. Die farbigen Marken zeigen die Kenngrößen, die du mit den Knöpfen einschaltest.",
+          "achte": "Wähle »🏃 Weitsprung 6a (m)«. Liegt das Mittel rechts oder links vom Median?"
+        },
+        {
+          "id": "kachel",
+          "titel": "Kennzahlen ablesen",
+          "text": "Die Spannweite ist das Maximum minus das Minimum, also der Abstand zwischen dem größten und dem kleinsten Wert. Der Rechenweg steht unter »So rechnest du«.",
+          "achte": "Lies die Spannweite auf der Kachel ab, und rechne sie dann mit dem Rechenweg nach. Stimmt es?"
+        },
+        {
+          "id": "ausreisser",
+          "titel": "Ein Ausreißer",
+          "text": "Ausreißer sind Werte, die weit weg von allen anderen liegen. Mit »➕ Ausreißer dazu« fügst du einen hinzu.",
+          "achte": "Klicke auf »➕ Ausreißer dazu« und vergleiche Median und Mittel. Welche der beiden Kenngrößen ändert sich stark?"
+        },
+        {
+          "id": "quartile",
+          "titel": "Quartile und Boxplot",
+          "text": "Das Quartil Q₁ ist die Mitte der unteren Hälfte der Rangliste, Q₃ ist die Mitte der oberen Hälfte. Der Boxplot zeigt sie als Kasten.",
+          "achte": "Ist der Kasten nicht zu sehen, wähle oben das Niveau R oder G. Welche Zahlen stehen dann auf der Kachel »Quartile«?"
+        }
+      ]
+    },
+    {
+      "id": "umfrage",
+      "titel": "Eigene Umfrage",
+      "ort": "umfrage",
+      "schritte": [
+        {
+          "id": "planen",
+          "titel": "Gute Fragen planen",
+          "text": "Eine Umfrage beginnt mit einer klaren Frage und festen Antworten. Die Antworten dürfen sich nicht überschneiden.",
+          "achte": "Lies den Kasten »Gute Fragen«. Warum ist es unsauber, wenn sich zwei Antworten überschneiden, etwa eine Zahl bis 5 und eine Spanne von 4 bis 8?"
+        },
+        {
+          "id": "erfassen",
+          "titel": "Strich für Strich",
+          "text": "Für jede Antwort tippst du einmal auf ihren Knopf. Das ist wie ein Strich auf der Strichliste.",
+          "achte": "Tippe zehnmal auf die Antworten. Wie viele Striche stehen danach insgesamt da?"
+        },
+        {
+          "id": "darstellen",
+          "titel": "Passendes Diagramm",
+          "text": "Kreis und Ring zeigen Anteile an einem Ganzen. Sie passen nur, wenn jede Person genau eine Antwort gibt.",
+          "achte": "Wähle »🥧 Kreis«. Ergeben die Anteile der Stücke zusammen 100 %?"
+        },
+        {
+          "id": "auswerten",
+          "titel": "Auswerten",
+          "text": "Im Schritt »Auswerten« stehen Kacheln mit Kenngrößen, wenn deine Antworten Zahlen sind. Der »Ergebnissatz« fasst das Wichtigste in einem Satz zusammen.",
+          "achte": "Stimmt der Modalwert auf der Kachel mit der Antwort mit den meisten Strichen überein?"
+        }
+      ]
+    },
+    {
+      "id": "experimente",
+      "titel": "Zufallsexperimente",
+      "ort": "experimente",
+      "schritte": [
+        {
+          "id": "versuch",
+          "titel": "Ein Versuch",
+          "text": "Ein Zufallsexperiment hat mehrere mögliche Ergebnisse, und vorher weiß man nicht, welches eintritt. Mit »▶ Einmal« wirfst du die Münze einmal.",
+          "achte": "Klicke mehrmals auf »▶ Einmal«. Kommt jedes Mal dasselbe Ergebnis?"
+        },
+        {
+          "id": "zehnmal",
+          "titel": "Zehnmal werfen",
+          "text": "Mit »10-mal« wiederholst du das Experiment zehnmal. Die Ergebnisse zählst du in der Strichliste unter »Ergebnisse zählen«.",
+          "achte": "Kommt Kopf genauso oft vor wie Zahl? Lies es in der Strichliste ab."
+        },
+        {
+          "id": "zweistufig",
+          "titel": "Zweistufig",
+          "text": "Bei einem zweistufigen Experiment passiert das zweimal nacheinander. Jeder Weg im Baumdiagramm von links nach rechts ist ein mögliches Ergebnis.",
+          "achte": "Wähle »zweistufig« und zähle die Wege im Baumdiagramm. Wie viele sind es bei einer Münze?"
+        },
+        {
+          "id": "geraet",
+          "titel": "Andere Geräte",
+          "text": "Im Kasten »1 · Planen« wählst du das Gerät: Würfel, Münze, Glücksrad oder Urne. Bei der Urne ziehst du Kugeln aus einem Behälter.",
+          "achte": "Wähle »🎡 Glücksrad« und drehe zehnmal. Welche Farbe kommt am häufigsten vor?"
+        }
+      ]
+    },
+    {
+      "id": "labor",
+      "titel": "Zufallslabor",
+      "ort": "labor",
+      "schritte": [
+        {
+          "id": "schaetzung",
+          "titel": "Erst schätzen",
+          "text": "Mit dem Regler gibst du eine Schätzung ab, wie oft das Ereignis in Prozent vorkommt. Die lila Linie im Diagramm zeigt deine Schätzung.",
+          "achte": "Wähle beim Würfel die 6 als Ereignis. Stell den Regler auf deine Schätzung, bevor du würfelst."
+        },
+        {
+          "id": "wiederholen",
+          "titel": "Wiederholen",
+          "text": "Mit den Plus-Knöpfen lässt du das Würfeln laufen. Der hervorgehobene Knopf startet 10 Versuche, die anderen starten mehr.",
+          "achte": "Klicke erst auf den Knopf mit 10, dann auf den mit 100. Was ändert sich an der blauen Linie?"
+        },
+        {
+          "id": "gesetz",
+          "titel": "Das Gesetz der großen Zahlen",
+          "text": "Je öfter man würfelt, desto weniger schwankt die relative Häufigkeit. Sie pendelt sich bei der Wahrscheinlichkeit ein, das ist das Gesetz der großen Zahlen.",
+          "achte": "Würfle mit den Plus-Knöpfen über 1 000 Mal. Was erscheint dann auf der Kachel »Wahrscheinlichkeit« und als grüne Linie?"
+        },
+        {
+          "id": "tabelle",
+          "titel": "Zufallsdaten als Tabelle",
+          "text": "Unter dem Diagramm stehen eine Tabelle und ein Säulendiagramm mit allen Ergebnissen. Nur beim Niveau H sind sie ausgeblendet.",
+          "achte": "Welche Augenzahl kommt am häufigsten vor? Kommt bei den anderen in der Klasse dieselbe heraus?"
+        }
+      ]
+    },
+    {
+      "id": "laplace",
+      "titel": "Ereignisse und Laplace",
+      "ort": "laplace",
+      "schritte": [
+        {
+          "id": "ergebnis",
+          "titel": "Ergebnis und Ereignis",
+          "text": "Ein Ergebnis ist ein möglicher Ausgang, zum Beispiel eine 4 beim Würfeln. Ein Ereignis fasst mehrere Ergebnisse zusammen, zum Beispiel »gerade Zahl«.",
+          "achte": "Klicke im Würfelfeld eine Zahl an und schau auf die Überschrift darunter. Was steht dort jetzt?"
+        },
+        {
+          "id": "laplace",
+          "titel": "Gleich wahrscheinlich",
+          "text": "Bei einem fairen Würfel sind alle Ergebnisse gleich wahrscheinlich. Dann gilt: Anzahl der günstigen Ergebnisse geteilt durch Anzahl aller Ergebnisse.",
+          "achte": "Wähle »Primzahl« und rechne die Kachel »P(E)« selbst nach. Wie viele Ergebnisse sind günstig?"
+        },
+        {
+          "id": "gegen",
+          "titel": "Das Gegenereignis",
+          "text": "Das Gegenereignis enthält alle Ergebnisse, die nicht zu E gehören. Die Wahrscheinlichkeiten von E und vom Gegenereignis ergeben zusammen immer 1.",
+          "achte": "Wähle »kleiner als 7«. Was zeigt das Gegenereignis dann, und was steht bei P(E)?"
+        },
+        {
+          "id": "unmoeglich",
+          "titel": "Sicher und unmöglich",
+          "text": "Ein sicheres Ereignis tritt immer ein, seine Wahrscheinlichkeit ist 1. Ein unmögliches Ereignis tritt nie ein, seine Wahrscheinlichkeit ist 0.",
+          "achte": "Wähle »eine 7« und lies den Satz unter der Kachel. Warum steht dort »unmögliches Ereignis«?"
+        }
+      ]
+    },
+    {
+      "id": "baum",
+      "titel": "Baumdiagramm und Pfadregeln",
+      "ort": "baum",
+      "schritte": [
+        {
+          "id": "aeste",
+          "titel": "Die Äste",
+          "text": "An jedem Ast stehen Wahrscheinlichkeiten. In der Urne liegen am Anfang drei rote und zwei blaue Kugeln.",
+          "achte": "Zähle die Kugeln in der Urne. Welcher Bruch steht am ersten Ast für Rot?"
+        },
+        {
+          "id": "pfadregel",
+          "titel": "Erste Pfadregel",
+          "text": "Die Wahrscheinlichkeit eines Pfades ist das Produkt der Brüche entlang des Pfades. Klicke einen Pfad an, dann erscheint seine Rechnung rechts.",
+          "achte": "Rechne das Produkt für einen Pfad selbst aus und vergleiche es mit der Rechnung rechts."
+        },
+        {
+          "id": "ohne",
+          "titel": "Ohne Zurücklegen",
+          "text": "Wird die Kugel nicht zurückgelegt, fehlt sie beim nächsten Zug. Dann ändern sich die Brüche an den Ästen der zweiten Stufe.",
+          "achte": "Schalte zwischen »mit Zurücklegen« und »ohne Zurücklegen« hin und her. Welche Brüche ändern sich, und welche bleiben gleich?"
+        },
+        {
+          "id": "zweite",
+          "titel": "Zweite Pfadregel",
+          "text": "Gehören mehrere Pfade zu einem Ereignis, addierst du ihre Wahrscheinlichkeiten. Das ist die zweite Pfadregel.",
+          "achte": "Wähle »alle gleiche Farbe«. Welche Pfade gehören dazu, und wie addierst du sie?"
+        }
+      ]
+    },
+    {
+      "id": "venn",
+      "titel": "Verknüpfte Ereignisse",
+      "ort": "venn",
+      "schritte": [
+        {
+          "id": "mengen",
+          "titel": "Zwei Ereignisse",
+          "text": "Die Kreise A und B zeigen zwei Ereignisse bei den Zahlen 1 bis 12. Eine Zahl im Kreis gehört zu diesem Ereignis.",
+          "achte": "Bei A ist »gerade« gewählt, bei B »größer als 6«. Welche Zahlen liegen in beiden Kreisen?"
+        },
+        {
+          "id": "verknuepfen",
+          "titel": "Und, oder, nicht",
+          "text": "Mit »und« müssen beide Ereignisse gleichzeitig gelten, mit »oder« mindestens eines. »Nicht« ist das Gegenereignis.",
+          "achte": "Wähle »A ∩ B« und dann »A ∪ B«. Warum ist die Liste bei »A ∪ B« länger?"
+        },
+        {
+          "id": "selbst",
+          "titel": "Selbst markieren",
+          "text": "Im Modus »Selbst markieren« klickst du die Bereiche im Diagramm an. Danach prüfst du mit »Prüfen«.",
+          "achte": "Wähle »Selbst markieren«, dann ein Ereignis, und markiere die passenden Bereiche. Stimmt es?"
+        },
+        {
+          "id": "worte",
+          "titel": "Ohne Symbole",
+          "text": "Auf dem Realschulniveau (R) stehen die Verknüpfungen in Worten. Die Symbole ∩ und ∪ sind Stoff für das Gymnasium.",
+          "achte": "Stell oben das Niveau R ein. Welche Knöpfe bleiben, und wie sind sie beschriftet?"
+        }
+      ]
+    },
+    {
+      "id": "vierfelder",
+      "titel": "Vierfeldertafel und bedingte Wahrscheinlichkeit",
+      "ort": "vierfelder",
+      "schritte": [
+        {
+          "id": "tafel",
+          "titel": "Die Vierfeldertafel",
+          "text": "Die Tafel ordnet zwei Merkmale in vier Felder. Die Summen in den Zeilen und Spalten heißen Randsummen.",
+          "achte": "Wähle »🚲 Radfahren« und ändere eines der vier inneren Felder. Welche Randsummen ändern sich mit?"
+        },
+        {
+          "id": "anteil",
+          "titel": "Anteile in Prozent",
+          "text": "Mit »relativ / Wahrscheinlichkeit« rechnest du jedes Feld in einen Anteil am Ganzen um. Die vier Felder ergeben zusammen 100 %.",
+          "achte": "Schalte um und lies die Kachel für den Schnitt beider Merkmale ab. Wie viel Prozent sind das beim Radfahren?"
+        },
+        {
+          "id": "bedingt",
+          "titel": "Wenn man schon weiß",
+          "text": "Eine bedingte Wahrscheinlichkeit fragt nur innerhalb einer Zeile oder Spalte. Der Nenner ist dann die Summe dieser Zeile oder Spalte, nicht die Summe aller vier Felder.",
+          "achte": "Lies die Rechnung im Kasten »Bedingte Wahrscheinlichkeit« beim ersten Knopf. Warum steht im Nenner nicht die Gesamtzahl?"
+        },
+        {
+          "id": "baum",
+          "titel": "Baum und Tafel",
+          "text": "Der Baum zeigt dieselben Zahlen wie die Tafel, nur als Pfade. Im Kasten »Baum ↔ Tafel« wählst du, welches Merkmal zuerst im Baum steht.",
+          "achte": "Schalte um. Vergleiche die Zahlen an den Ästen und am Ende der Pfade. Welche findest du in beiden Bäumen wieder, und welche sind neu?"
+        }
+      ]
+    },
+    {
+      "id": "kombinatorik",
+      "titel": "Kombinatorik",
+      "ort": "kombinatorik",
+      "schritte": [
+        {
+          "id": "zaehlen",
+          "titel": "Wie viele Möglichkeiten?",
+          "text": "Du ziehst k-mal aus n Dingen. Ob du zurücklegst und ob die Reihenfolge zählt, entscheidet über die Anzahl.",
+          "achte": "Ändere k mit dem Regler und schau auf die Rechnung unter »Zählen«. Was passiert mit der Anzahl, wenn k größer wird?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Mit oder ohne Reihenfolge",
+          "text": "Bei einem Griff zählt die Reihenfolge nicht. Deshalb gibt es weniger Möglichkeiten als mit Reihenfolge.",
+          "achte": "Wähle erst »ohne Zurücklegen, mit Reihenfolge«, dann »mit einem Griff (ohne Reihenfolge)«. Welche Möglichkeiten fallen weg?"
+        },
+        {
+          "id": "produktregel",
+          "titel": "Produktregel",
+          "text": "Für jede Stufe schreibst du die Anzahl der Möglichkeiten auf und multiplizierst. Das ist wie die Äste im Baumdiagramm.",
+          "achte": "Lies die Rechnung unter »Zählen« ab. Wie viele Möglichkeiten gibt es bei der ersten Stufe und wie viele bei der zweiten?"
+        },
+        {
+          "id": "griff",
+          "titel": "Mit einem Griff teilen",
+          "text": "Zählst du mit Reihenfolge, kommt jede Gruppe mehrfach vor, einmal für jede Reihenfolge. Beim Griff zählt sie nur einmal. Darum teilst du durch die Anzahl der Reihenfolgen.",
+          "achte": "Wähle »mit einem Griff (ohne Reihenfolge)« und stelle k auf 2. Warum steht unten 2 · 1?"
+        }
+      ]
+    },
+    {
+      "id": "zufallsgroessen",
+      "titel": "Zufallsgrößen",
+      "ort": "zufallsgroessen",
+      "schritte": [
+        {
+          "id": "groesse",
+          "titel": "Eine Zufallsgröße",
+          "text": "Eine Zufallsgröße X ordnet jedem Ergebnis eine Zahl zu. Die Säulen zeigen, mit welcher Wahrscheinlichkeit welcher Wert vorkommt.",
+          "achte": "Wähle »🎲🎲 Augensumme«. Welche Augensumme hat die höchste Säule, und warum gerade diese?"
+        },
+        {
+          "id": "spiel",
+          "titel": "Ein Glücksspiel",
+          "text": "Beim Glücksspiel zahlst du einen Einsatz und bekommst eine Auszahlung. Die Zufallsgröße ist dann Gewinn minus Einsatz.",
+          "achte": "Wähle »🎡 Glücksspiel« und erhöhe den Einsatz um 1 €. Sieh dabei auf die Kachel »E(X)«. Was passiert mit dem Wert?"
+        },
+        {
+          "id": "erwartung",
+          "titel": "Erwartungswert",
+          "text": "Der Erwartungswert E(X) ist der Mittelwert auf lange Sicht. Dafür multiplizierst du jeden Wert mit seiner Wahrscheinlichkeit und addierst alles.",
+          "achte": "Lies die Kachel »E(X)« ab. Ist das Spiel fair, oder ist es günstig für die Spielenden oder für die Bank?"
+        },
+        {
+          "id": "lange",
+          "titel": "Auf lange Sicht",
+          "text": "Im Kasten »Auf lange Sicht« lässt der Computer das Spiel viele Male laufen. Der Mittelwert kommt dem Erwartungswert näher, je öfter gespielt wird.",
+          "achte": "Drücke die Knöpfe mit der Anzahl der Runden mehrmals. Wie nah kommt der Mittelwert an E(X)?"
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Üben",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "lektionen",
+          "titel": "Welche Lektionen?",
+          "text": "Oben siehst du die Lektionen als Knöpfe. Die Lektionen, die zu deiner Klasse und deinem Niveau passen, sind schon ausgewählt.",
+          "achte": "Schalte alle Lektionen bis auf eine ab. Welche Aufgaben kommen danach noch?"
+        },
+        {
+          "id": "stufe",
+          "titel": "Die Stufe",
+          "text": "Mit den Sternen stellst du die Schwierigkeit ein. Du kannst zwischen Grundlagen, Standard und knifflig wählen.",
+          "achte": "Wähle »⭐⭐⭐ knifflig«. Was ändert sich an den Zahlen in der Aufgabe?"
+        },
+        {
+          "id": "pruefen",
+          "titel": "Erst denken, dann prüfen",
+          "text": "Lies die Aufgabe genau. Antworten darfst du als Bruch, Dezimalzahl oder Prozent schreiben. Mit »✔ Prüfen« wird jedes falsche Feld rot.",
+          "achte": "Gib eine Antwort ein und klicke auf »✔ Prüfen«. Welche Felder werden rot?"
+        },
+        {
+          "id": "hilfe",
+          "titel": "Tipp und Lösungsweg",
+          "text": "Mit »💡 Tipp« kommt ein Hinweis nach dem anderen. »📖 Lösungsweg« zeigt die ganze Rechnung. Mit Tipp oder Lösungsweg zählt die Aufgabe nicht für den Punktestand.",
+          "achte": "Löse eine Aufgabe zuerst ohne Hilfe. Nur wenn du festhängst, holst du dir einen Tipp. Reicht dir schon der erste?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Spiele",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "wahl",
+          "titel": "Fünf Spiele",
+          "text": "Es gibt den Kenngrößen-Blitz, »Welches Diagramm passt?«, das Schätzen gegen die Simulation, das Baum-Puzzle und den Vierfelder-Sprint. Ein Klick auf eine Karte wählt das Spiel.",
+          "achte": "Lies die Karten. Welche Klassenstufe steht unter dem Kenngrößen-Blitz?"
+        },
+        {
+          "id": "uhr",
+          "titel": "Auf die Uhr",
+          "text": "Der Kenngrößen-Blitz, das Diagramm-Spiel, das Baum-Puzzle und der Vierfelder-Sprint laufen auf Zeit. Schätzen gegen die Simulation hat keine Uhr.",
+          "achte": "Starte den Kenngrößen-Blitz über den Startknopf. Wie viele Sekunden zeigt die Uhr am Anfang?"
+        },
+        {
+          "id": "schaetzen",
+          "titel": "Schätzen und Simulation",
+          "text": "Beim Schätzen gibst du zuerst eine Wahrscheinlichkeit ab. Dann lässt der Computer das Experiment 1 000 Mal laufen. Je näher deine Schätzung an der echten Wahrscheinlichkeit liegt, desto mehr Punkte gibt es.",
+          "achte": "Starte eine Simulation und warte, bis sie fertig ist. Warum wird die Trefferquote mit mehr Versuchen genauer?"
+        },
+        {
+          "id": "puzzle",
+          "titel": "Puzzle und Tafel",
+          "text": "Beim Baum-Puzzle ergänzt du fehlende Äste. Die Äste an einem Punkt ergeben zusammen immer 1.",
+          "achte": "Addiere die bekannten Äste an einem Punkt, bevor du eine Lücke füllst. Welche Zahl fehlt dann noch?"
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,7 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "rechenregeln": () => import("./rechenregeln/lexi.json"),
   "rechenzeichen": () => import("./rechenzeichen/lexi.json"),
   "schriftlich": () => import("./schriftlich/lexi.json"),
+  "stochastik": () => import("./stochastik/lexi.json"),
   "strahlensaetze": () => import("./strahlensaetze/lexi.json"),
   "trigonometrie": () => import("./trigonometrie/lexi.json"),
   "uhrzeit": () => import("./uhrzeit/lexi.json"),
