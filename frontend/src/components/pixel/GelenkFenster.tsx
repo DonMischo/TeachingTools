@@ -10,6 +10,7 @@ import {
   type Art, type Bewegung, type Gerippe, type Seite,
 } from "@/lib/pixel/gerippe";
 import { abtoenTabelle } from "@/lib/pixel/abtoenen";
+import { DemoKnopf } from "./WieGehtDas";
 import { Fenster } from "./Dialog";
 import { rgbaCanvas } from "./leinwand";
 import { SCHACH } from "./PixelStudio";
@@ -175,6 +176,7 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
               <button className={`chip ${modus === "gelenke" ? "chip-on" : ""}`} onClick={() => setModus("gelenke")}>● Gelenke ziehen</button>
               <button className={`chip ${modus === "teile" ? "chip-on" : ""}`} onClick={() => setModus("teile")}>🖌️ Pixel zuordnen</button>
               <span className="flex-1" />
+              <DemoKnopf id="gelenke" />
               <button className="chip" title="Gelenke und Zuordnung auf den Anfang" onClick={() => setR({ ...r, gelenke: standardGelenke(z, w, h, r.art, r.vorlage), manuell: "" })}>↺</button>
             </div>
             <div className="rounded border border-line self-center" style={SCHACH}>

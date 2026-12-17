@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { DemoKnopf } from "./WieGehtDas";
 import { DREHEN_180, DREHEN_LINKS, DREHEN_RECHTS, drehenUm, SPIEGELN_H, SPIEGELN_V, skalierenAuf, type Umformung } from "@/lib/pixel/umformen";
 
 const MAX_KANTE = 512;
@@ -35,7 +36,8 @@ export function UmformFeld({ art, e, setze, bereich, auswahl, bilder, ebenen, tu
   const knopf = (text: string, titel: string, f: Umformung) => <button className="chip px-1.5" title={titel} disabled={!bereich} onClick={() => tun(f, modus)}>{text}</button>;
   return (
     <div className="flex flex-col gap-1.5 text-xs w-full">
-      <span className="text-muted">
+      <span className="text-muted flex items-center gap-2">
+        <DemoKnopf id="transformieren" />
         {auswahl ? "auf die Auswahl" : art === "spiegeln" ? "auf die ganze Leinwand" : "auf den Inhalt der Ebene"}
         {bereich ? ` (${bereich.w} × ${bereich.h} px)` : " – leer"}
       </span>

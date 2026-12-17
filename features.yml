@@ -945,6 +945,7 @@ simulationen:
       - Klassen-Challenge: Thema mit Größe und Farbregeln, je ein Bild einreichen, anonyme Abstimmung (eine Stimme, nicht fürs eigene Bild), Ergebnis mit Namen und Medaillen
       - Werkzeugkasten wie in GIMP: Werkzeuggruppen mit Ausklappmenü (Dreieck, Rechtsklick, langes Drücken), Einstellungen als schwebendes Feld mit ✕, Esc → Standardwerkzeug (Hand, per Strg+Klick wählbar), Malhilfen Symmetrie und Dither im Kasten, als Leiste oder schwebendes Fenster; Bilderreihe einklappbar
       - Formen-Feder (Vektor) – Linien, Kurven und Flächen, deren Punkte veränderbar bleiben, pixelgenau gerechnet; Zwischenbilder zwischen zwei Stellungen; Rastern macht normale Pixel daraus
+      - Kurze Demos »Wie geht das?« (Hilfe-Menü und 🎬-Knöpfe an Gelenke, Bewegung, Transformieren) – animierte Anleitungen mit Schritten zum Anklicken für Gelenke, Glieder abwählen, Schwanz mit Haken, Nur-ein-Teil-bewegen und Spiegeln/Drehen/Skalieren; gerechnet mit den echten Funktionen des Studios
       - Schwanz mit bis zu 4 Haken (Vierbeiner) – die Spitze bleibt, die Haken verteilen sich gleichmäßig; Wedeln und Gangarten lassen die Spitze nachschwingen; ältere Dateien bleiben gültig
       - Drehen um einen Winkel (−360° bis 360°) im Werkzeug Transformieren – Ausschnitt wächst mit, ohne Glätten, 90°-Vielfache exakt
       - Menü Bild wirkt auf die gewählten Bilder – Spiegeln, Umriss, Schatten, Verschieben gelten für alle Bilder, die in der Zeitleiste gewählt sind (Shift+Klick), sonst für das aktuelle

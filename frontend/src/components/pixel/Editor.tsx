@@ -30,6 +30,7 @@ import { LospecFenster } from "./LospecFenster";
 import { gruppeVon, lageLesen, lageMerken, standardLesen, standardMerken, Werkzeugkasten, WERKZEUGE, werkzeugInfo, type Werkzeug } from "./Werkzeugkasten";
 import { FarbKorrekturFeld } from "./FarbKorrektur";
 import { HitboxHilfe } from "./HitboxHilfe";
+import { DemoKnopf, WieGehtDas } from "./WieGehtDas";
 import { korrigierePalette, NEUTRAL as KORR_NEUTRAL, type Korrektur } from "@/lib/pixel/farbkorrektur";
 import { KartenFenster } from "./KartenFenster";
 import { AUTO_BILDER, randKacheln } from "@/lib/pixel/karte";
@@ -162,6 +163,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [zeitOffen, setZeitOffen] = useState(true);
   const [bilderZu, setBilderZu] = useState(false);
   const [boxHilfe, setBoxHilfe] = useState(false);
+  const [demoOffen, setDemoOffen] = useState(false);
   // Esc wechselt zum Standardwerkzeug (Strg+Klick im Werkzeugkasten legt es fest)
   const [standard, setStandard0] = useState(standardLesen);
   const standardRef = useRef(standard);
@@ -1334,6 +1336,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       { text: "🔍 Pixel-Prüfung", titel: "sucht typische Fehler im aktuellen Bild: Einzelpixel, unruhige Treppen, Banding, Kissen-Schattierung, ähnliche Farben", tun: pruefenJetzt },
     ] },
     { titel: "Hilfe", eintraege: [{ text: "⌨️ Tasten und Maus …", tun: () => setHilfe(true) },
+      { text: "🎬 Kurze Demos: Wie geht das? …", titel: "animierte Anleitungen für Gelenke, Auswahl + Bewegung und Transformieren", tun: () => setDemoOffen(true) },
       { text: "🎯 Hitboxen und Anker erklärt …", tun: () => setBoxHilfe(true) }] },
   ];
 
@@ -1687,6 +1690,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       {lospecOffen && <LospecFenster zugang={zugang} schliessen={() => setLospecOffen(false)} ersetzen={paletteLaden}
         anhaengen={farben => aendern(() => { const q = pRef.current; q.palette.push(...farben.filter(c => !q.palette.includes(c)).slice(0, MAX_FARBEN - q.palette.length)); })} />}
       {boxHilfe && <HitboxHilfe schliessen={() => setBoxHilfe(false)} />}
+      {demoOffen && <WieGehtDas start="gelenke" schliessen={() => setDemoOffen(false)} />}
       {zeitraffer && <ZeitrafferFenster daten={zeitraffer} name={name} schliessen={() => setZeitraffer(null)} />}
       <input ref={referenzEingabe} type="file" accept="image/*" hidden aria-label="Referenzbild laden" onChange={e => {
         const f = e.target.files?.[0]; e.target.value = "";
@@ -2162,6 +2166,7 @@ function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los
   );
   return (
     <div className="rounded-lg border border-line p-2 flex flex-col gap-2 text-sm bg-surface-hover/40">
+      <div className="flex justify-end"><DemoKnopf id="auswahl" text="🎬 Nur ein Teil bewegen – zeig mir" /></div>
       <div className="flex flex-col gap-1">
         {BEWEGUNGS_GRUPPEN.map(g => (
           <div key={g.id} className="flex flex-wrap items-center gap-1">
