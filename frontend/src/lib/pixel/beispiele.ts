@@ -8,6 +8,7 @@ import { bewegungEinfuegen, STANDARD_BEWEGUNG } from "./animation";
 import { bildEinfuegen } from "./werkzeuge";
 import BIBLIOTHEKARIN from "./bibliothekarin.json";
 import WOLPERTINGER from "./wolpertinger.json";
+import { neuesGerippe } from "./gerippe";
 
 /** Zeichenraster → Zelle; Zeichen laut `farben` (Zeichen → Palettenwert), alles andere durchsichtig */
 function raster(zeilen: string[], w: number, h: number, farben: Record<string, number>): Uint8Array {
@@ -142,7 +143,9 @@ function wolpertinger(): Projekt {
   p.ebenen[0].name = "Wolpertinger";
   const wert = Object.fromEntries([...W.alphabet].map((z, i) => [z, i + 1]));
   p.bilder = []; p.zellen[id] = []; p.tags = [];
-  for (const [tag, a] of Object.entries(W.animationen)) {
+  // »huepfen« zuerst: Bild 1 steht auf allen vieren, dazu passen die Gelenke (Vierbeiner, Vorlage Hase)
+  const tags = Object.entries(W.animationen).sort(([a], [b]) => Number(b === "huepfen") - Number(a === "huepfen"));
+  for (const [tag, a] of tags) {
     p.tags.push({ name: tag, von: p.bilder.length, bis: p.bilder.length + a.bilder.length - 1 });
     a.bilder.forEach((b, i) => {
       const oben = Array(Math.max(0, extra - (a.dy[i] ?? 0))).fill("");
@@ -150,12 +153,13 @@ function wolpertinger(): Projekt {
       p.zellen[id].push(raster([...oben, ...W.bilder[b]], W.breite, W.hoehe + extra, wert));
     });
   }
+  p.gerippe = neuesGerippe(p.zellen[id][0], p.breite, p.hoehe, "vierbein", "hase");
   return p;
 }
 
 export const BEISPIELE: { id: string; name: string; text: string; bauen: () => Projekt }[] = [
   { id: "bibliothekarin", name: "Lexi, unsere Bibliothekarin", text: "Die Begleiterin unten rechts: 64×64, Tags von »idle« über »hallo« und »umschauen« bis »schlafen«. Als Kopie bearbeiten und ihr ein neues Outfit malen!", bauen: bibliothekarin },
-  { id: "wolpertinger", name: "Wolpertinger", text: "Aus einem 4×4-Tilesheet aufbereitet: Tags »sitzen«, »huepfen«, »fliegen«, »ruhen« mit eigener Dauer je Bild und Sprungbogen. Läuft auch in der Ruhe-Safari (Fantasie, Pixel-Stil).", bauen: wolpertinger },
+  { id: "wolpertinger", name: "Wolpertinger", text: "Aus einem 4×4-Tilesheet aufbereitet: Tags »huepfen«, »sitzen«, »fliegen«, »ruhen« mit eigener Dauer je Bild und Sprungbogen. Bild 1 steht auf allen vieren: 🦴 Gelenke hat dafür schon den Vierbeiner (Vorlage Hase) eingestellt — Hoppeln, Grasen und Schwanz wedeln erzeugen neue Bilder. Läuft auch in der Ruhe-Safari (Fantasie, Pixel-Stil).", bauen: wolpertinger },
   { id: "schleim", name: "Schleim", text: "Zwei Ebenen (Figur und halbdurchsichtiger Schatten), Tags »stehen« und »hüpfen«, Umriss als Modifier.", bauen: schleim },
   { id: "feuer", name: "Lagerfeuer", text: "Farbzyklus: Rot, Orange und Gelb wandern im Kreis — die Flamme flackert, ohne dass ein Pixel sich bewegt.", bauen: feuer },
   { id: "wasser", name: "Wasser-Kachel", text: "Nahtlose 16×16-Kachel (Kachel 3×3 in der Vorschau), die per Verschieben mit Umlauf strömt.", bauen: wasser },

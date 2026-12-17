@@ -16,6 +16,7 @@
  */
 import DATEN from "./kreaturen.json";
 import { neuesProjekt, type Projekt } from "./dokument";
+import { neuesGerippe } from "./gerippe";
 import type { Seltenheit } from "@/lib/bausteine/seltenheit";
 
 export interface Kreatur {
@@ -57,6 +58,8 @@ export interface Kreatur {
 }
 
 export const KREATUR_SEITE = 64;
+/** Vierbeiner unter den Wesen (nach Namen): Vorlage für 🦴 Gelenke im Pixel-Studio (gerippe.ts, VIER_VORLAGEN) */
+const VIERBEINER: Record<string, string> = { Einhorn: "pony" };
 /** Bilder je Ablauf */
 export const KREATUR_SPALTEN = DATEN.spalten as number;
 export const KREATUREN = DATEN.kreaturen as Kreatur[];
@@ -123,6 +126,9 @@ export function kreaturProjekt(name: string, rgba: Uint8ClampedArray, breite = K
     p.tags.push({ name: zeile === 4 && zweit ? zweit : KREATUR_ZEILEN[zeile], von, bis: von + KREATUR_SPALTEN - 1 });
   }
   p.palette = farben;
+  // Vierbeiner: Gelenke für Gehen, Trab, Galopp … am ersten Ruhebild vorbereiten
+  const vorlage = name && VIERBEINER[name];
+  if (vorlage && p.zellen[id].length) p.gerippe = neuesGerippe(p.zellen[id][0], S, S, "vierbein", vorlage);
   return p;
 }
 

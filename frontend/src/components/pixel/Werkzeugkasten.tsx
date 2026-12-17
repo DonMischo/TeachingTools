@@ -1,56 +1,45 @@
 "use client";
 /**
  * Pixel-Studio: Werkzeugkasten wie in GIMP. Verwandte Werkzeuge liegen in Gruppen; der Knopf einer Gruppe zeigt
- * das zuletzt benutzte, die übrigen öffnet das Dreieck, ein Rechtsklick oder langes Drücken (Tablet). Darunter
+ * immer sein festes erstes Werkzeug (das Symbol wechselt nie, das aktive Werkzeug ist nur hervorgehoben), die übrigen
+ * öffnet das Dreieck, ein Rechtsklick oder langes Drücken (Tablet). Alle Symbole kommen aus Symbole.tsx. Darunter
  * die Malhilfen (Symmetrie, Dither) und die beiden Farben. Der Kasten steht links als Leiste oder schwebt als
  * verschiebbares Fenster über der Leinwand. Esc wechselt zum Standardwerkzeug (anfangs die Hand zum Verschieben
  * der Ansicht); Strg+Klick auf ein Werkzeug macht es zum Standard.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PixelSymbol } from "./Symbole";
 
-export type Werkzeug = "hand" | "vieleck" | "koerper" | "stift" | "radierer" | "abtoenen" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen" | "box" | "vektor";
-
-/** Pipette als Bild: Gummiball, Glasröhrchen mit Farbe und ein Tropfen (kein passendes Emoji vorhanden) */
-export function PipetteIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden className="inline-block align-[-0.2em]">
-      <g transform="rotate(45 12 12)">
-        <rect x="8.8" y="0.6" width="6.4" height="7.2" rx="3.2" fill="#64748b" />
-        <rect x="7.6" y="7" width="8.8" height="2.4" rx="1.1" fill="#334155" />
-        <path d="M10 9.3h4v8.2l-2 3.4-2-3.4z" fill="#f1f5f9" stroke="#94a3b8" strokeWidth="0.8" />
-        <path d="M10.7 13h2.6v4.3l-1.3 2.3-1.3-2.3z" fill="#3b82f6" />
-      </g>
-      <path d="M4.1 21.4c0-1 1-2.2 1-2.2s1 1.2 1 2.2a1 1 0 0 1-2 0z" fill="#3b82f6" />
-    </svg>
-  );
-}
+export type Werkzeug = "hand" | "vieleck" | "koerper" | "stift" | "radierer" | "abtoenen" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen" | "spiegeln" | "transformieren" | "box" | "vektor";
 
 export const WERKZEUGE: { id: Werkzeug; icon: ReactNode; label: string; taste: string }[] = [
-  { id: "hand", icon: "🖐️", label: "Hand (Ansicht verschieben)", taste: "N" },
-  { id: "stift", icon: "✏️", label: "Stift", taste: "B" },
-  { id: "radierer", icon: "🧽", label: "Radierer", taste: "E" },
-  { id: "abtoenen", icon: "🌗", label: "Abtönen", taste: "U" },
-  { id: "fuellen", icon: "🪣", label: "Füllen", taste: "G" },
-  { id: "linie", icon: "📏", label: "Linie", taste: "L" },
-  { id: "rechteck", icon: "⬜", label: "Rechteck", taste: "R" },
-  { id: "ellipse", icon: "⭕", label: "Ellipse", taste: "O" },
-  { id: "vieleck", icon: "⭐", label: "Formen (Stern, Vieleck, Herz …)", taste: "P" },
-  { id: "koerper", icon: "🧊", label: "3D-Körper (Würfel, Kugel …)", taste: "K" },
-  { id: "vektor", icon: "✒️", label: "Formen-Feder (Vektor)", taste: "F" },
-  { id: "pipette", icon: <PipetteIcon />, label: "Pipette", taste: "I" },
-  { id: "auswahl", icon: "⬚", label: "Auswahl", taste: "M" },
-  { id: "lasso", icon: "➰", label: "Lasso", taste: "Q" },
-  { id: "zauberstab", icon: "🪄", label: "Zauberstab", taste: "W" },
-  { id: "verschieben", icon: "✥", label: "Verschieben", taste: "V" },
-  { id: "drehen", icon: "🔄", label: "Drehen", taste: "T" },
-  { id: "verformen", icon: "🌀", label: "Verformen", taste: "D" },
-  { id: "box", icon: "🎯", label: "Hitbox und Anker", taste: "H" },
+  { id: "hand", icon: <PixelSymbol id="hand" />, label: "Hand (Ansicht verschieben)", taste: "N" },
+  { id: "stift", icon: <PixelSymbol id="stift" />, label: "Stift", taste: "B" },
+  { id: "radierer", icon: <PixelSymbol id="radierer" />, label: "Radierer", taste: "E" },
+  { id: "abtoenen", icon: <PixelSymbol id="abtoenen" />, label: "Abtönen", taste: "U" },
+  { id: "fuellen", icon: <PixelSymbol id="fuellen" />, label: "Füllen", taste: "G" },
+  { id: "linie", icon: <PixelSymbol id="linie" />, label: "Linie", taste: "L" },
+  { id: "rechteck", icon: <PixelSymbol id="rechteck" />, label: "Rechteck", taste: "R" },
+  { id: "ellipse", icon: <PixelSymbol id="ellipse" />, label: "Ellipse", taste: "O" },
+  { id: "vieleck", icon: <PixelSymbol id="vieleck" />, label: "Formen (Stern, Vieleck, Herz …)", taste: "P" },
+  { id: "koerper", icon: <PixelSymbol id="koerper" />, label: "3D-Körper (Würfel, Kugel …)", taste: "K" },
+  { id: "vektor", icon: <PixelSymbol id="vektor" />, label: "Formen-Feder (Vektor)", taste: "F" },
+  { id: "pipette", icon: <PixelSymbol id="pipette" />, label: "Pipette", taste: "I" },
+  { id: "auswahl", icon: <PixelSymbol id="auswahl" />, label: "Auswahl", taste: "M" },
+  { id: "lasso", icon: <PixelSymbol id="lasso" />, label: "Lasso", taste: "Q" },
+  { id: "zauberstab", icon: <PixelSymbol id="zauberstab" />, label: "Zauberstab", taste: "W" },
+  { id: "verschieben", icon: <PixelSymbol id="verschieben" />, label: "Verschieben", taste: "V" },
+  { id: "drehen", icon: <PixelSymbol id="drehen" />, label: "Drehen", taste: "T" },
+  { id: "verformen", icon: <PixelSymbol id="verformen" />, label: "Verformen", taste: "D" },
+  { id: "spiegeln", icon: <PixelSymbol id="spiegeln" />, label: "Spiegeln", taste: "S" },
+  { id: "transformieren", icon: <PixelSymbol id="transformieren" />, label: "Transformieren (Skalieren, 90°-Drehen, Spiegeln)", taste: "X" },
+  { id: "box", icon: <PixelSymbol id="box" />, label: "Hitbox und Anker", taste: "H" },
 ];
 
 export const GRUPPEN: { id: string; label: string; werkzeuge: Werkzeug[] }[] = [
   { id: "hand", label: "Ansicht", werkzeuge: ["hand"] },
   { id: "auswahl", label: "Auswählen", werkzeuge: ["auswahl", "lasso", "zauberstab"] },
-  { id: "trafo", label: "Verschieben und Umformen", werkzeuge: ["verschieben", "drehen", "verformen"] },
+  { id: "trafo", label: "Verschieben und Umformen", werkzeuge: ["verschieben", "drehen", "verformen", "spiegeln", "transformieren"] },
   { id: "malen", label: "Malen", werkzeuge: ["stift", "abtoenen"] },
   { id: "radierer", label: "Radieren", werkzeuge: ["radierer"] },
   { id: "fuellen", label: "Füllen", werkzeuge: ["fuellen"] },
@@ -84,10 +73,6 @@ export function Werkzeugkasten({ wz, setWz, standard, setStandard, hilfen, setHi
   wz: Werkzeug; setWz: (w: Werkzeug) => void; standard: Werkzeug; setStandard: (w: Werkzeug) => void; hilfen: Malhilfen; setHilfen: (h: Malhilfen) => void;
   lage: Lage; setLage: (l: Lage) => void; farben: ReactNode;
 }) {
-  // je Gruppe das zuletzt benutzte Werkzeug (abgeleiteter Zustand, beim Rendern nachgeführt)
-  const [zuletzt, setZuletzt] = useState<Record<string, Werkzeug>>({});
-  const g0 = gruppeVon(wz).id;
-  if (zuletzt[g0] !== wz) setZuletzt({ ...zuletzt, [g0]: wz });
   const [offen, setOffen] = useState<{ gruppe: string; x: number; y: number } | null>(null);
   const lang = useRef<{ t: number; ausgeloest: boolean } | null>(null);
   const kasten = useRef<HTMLDivElement>(null);
@@ -105,7 +90,8 @@ export function Werkzeugkasten({ wz, setWz, standard, setStandard, hilfen, setHi
   const oeffne = (gruppe: string, el: Element) => { const r = el.getBoundingClientRect(); setOffen({ gruppe, x: r.right + 4, y: r.top }); };
 
   const knopf = (g: typeof GRUPPEN[number]) => {
-    const w = g.werkzeuge.includes(wz) ? wz : zuletzt[g.id] ?? g.werkzeuge[0];
+    // fest: Symbol und Wirkung des Knopfs hängen nicht davon ab, was zuletzt gewählt war
+    const w = g.werkzeuge[0];
     const i = werkzeugInfo(w), mehr = g.werkzeuge.length > 1, aktiv = g.werkzeuge.includes(wz);
     return (
       <div key={g.id} className="relative">
@@ -120,7 +106,7 @@ export function Werkzeugkasten({ wz, setWz, standard, setStandard, hilfen, setHi
           }}
           onPointerUp={() => { if (lang.current) window.clearTimeout(lang.current.t); window.setTimeout(() => { lang.current = null; }, 0); }}
           onPointerLeave={() => { if (lang.current && !lang.current.ausgeloest) { window.clearTimeout(lang.current.t); lang.current = null; } }}
-          className={`w-9 h-8 shrink-0 rounded-md text-base flex items-center justify-center ${aktiv ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{i.icon}</button>
+          className={`w-9 h-8 shrink-0 rounded-md text-lg flex items-center justify-center ${aktiv ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{i.icon}</button>
         {g.werkzeuge.includes(standard) && <span className="absolute left-0.5 top-0.5 w-1.5 h-1.5 rounded-full bg-amber-400 pointer-events-none" title="Standardwerkzeug (Esc)" />}
         {mehr && <button aria-label={`${g.label}: weitere Werkzeuge`} title={`${g.label}: ${g.werkzeuge.map(x => werkzeugInfo(x).label).join(", ")}`}
           onClick={e => oeffne(g.id, e.currentTarget.parentElement!)}
@@ -133,7 +119,7 @@ export function Werkzeugkasten({ wz, setWz, standard, setStandard, hilfen, setHi
 
   const hilfe = (an: boolean, setze: () => void, icon: string, titel: string) => (
     <button title={titel} aria-label={titel} aria-pressed={an} onClick={setze}
-      className={`w-9 h-7 rounded-md text-sm ${an ? "bg-accent/20 ring-1 ring-accent" : "hover:bg-surface-hover text-muted"}`}>{icon}</button>
+      className={`w-9 h-7 rounded-md text-base flex items-center justify-center ${an ? "bg-accent/20 ring-1 ring-accent" : "hover:bg-surface-hover text-muted"}`}><PixelSymbol id={icon} /></button>
   );
 
   const flyout = offen && GRUPPEN.find(g => g.id === offen.gruppe);
@@ -141,9 +127,9 @@ export function Werkzeugkasten({ wz, setWz, standard, setStandard, hilfen, setHi
     <div className={s ? "grid grid-cols-2 gap-0.5" : "flex flex-col items-center gap-0.5"}>{GRUPPEN.map(knopf)}</div>
     <span className={`bg-line ${s ? "h-px w-full my-1" : "h-px w-8 my-1 shrink-0"}`} />
     <div className={s ? "grid grid-cols-2 gap-0.5" : "flex flex-col items-center gap-0.5"} role="group" aria-label="Malhilfen">
-      {hilfe(hilfen.spiegelX, () => setHilfen({ ...hilfen, spiegelX: !hilfen.spiegelX }), "⇆", "Symmetrie links/rechts: jeder Strich wird gespiegelt")}
-      {hilfe(hilfen.spiegelY, () => setHilfen({ ...hilfen, spiegelY: !hilfen.spiegelY }), "⇅", "Symmetrie oben/unten: jeder Strich wird gespiegelt")}
-      {hilfe(hilfen.dither, () => setHilfen({ ...hilfen, dither: !hilfen.dither }), "▚", "Dither: nur jedes zweite Pixel (Schachbrett) – für Verläufe")}
+      {hilfe(hilfen.spiegelX, () => setHilfen({ ...hilfen, spiegelX: !hilfen.spiegelX }), "hilfe:spiegelX", "Symmetrie links/rechts: jeder Strich wird gespiegelt")}
+      {hilfe(hilfen.spiegelY, () => setHilfen({ ...hilfen, spiegelY: !hilfen.spiegelY }), "hilfe:spiegelY", "Symmetrie oben/unten: jeder Strich wird gespiegelt")}
+      {hilfe(hilfen.dither, () => setHilfen({ ...hilfen, dither: !hilfen.dither }), "hilfe:dither", "Dither: nur jedes zweite Pixel (Schachbrett) – für Verläufe")}
     </div>
     <span className={`bg-line ${s ? "h-px w-full my-1" : "h-px w-8 my-1 shrink-0"}`} />
     <div className="flex flex-col items-center gap-0.5">{farben}</div>

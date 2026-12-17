@@ -23,11 +23,15 @@ describe("Werkzeugkasten", () => {
     expect(p.setWz).toHaveBeenCalledWith("zauberstab");
   });
 
-  it("die Gruppe zeigt das aktive Werkzeug, das Dreieck öffnet die anderen", () => {
+  it("der Gruppenknopf bleibt beim ersten Werkzeug, das Dreieck öffnet die anderen", () => {
     kasten({ wz: "ellipse" });
-    expect(screen.queryByRole("button", { name: "Linie" })).toBeNull();
+    // fester Knopf: zeigt und wählt immer »Linie«, auch wenn die Ellipse aktiv ist
+    expect(screen.getByRole("button", { name: /^Linie/ })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Formen: weitere Werkzeuge" }));
-    expect(screen.getAllByRole("menuitemradio").map(b => b.textContent)).toEqual(["📏LinieL", "⬜RechteckR", "⭕EllipseO", "⭐Formen (Stern, Vieleck, Herz …)P", "🧊3D-Körper (Würfel, Kugel …)K"]);
+    const punkte = screen.getAllByRole("menuitemradio");
+    expect(punkte.map(b => b.textContent)).toEqual(["LinieL", "RechteckR", "EllipseO", "Formen (Stern, Vieleck, Herz …)P", "3D-Körper (Würfel, Kugel …)K"]);
+    expect(punkte.every(b => b.querySelector("svg"))).toBe(true);
+    expect(punkte.map(b => b.getAttribute("aria-checked"))).toEqual(["false", "false", "true", "false", "false"]);
   });
 
   it("Malhilfen schalten Symmetrie und Dither", () => {

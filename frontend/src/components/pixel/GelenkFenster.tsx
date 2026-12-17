@@ -6,28 +6,36 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { dekodiere, hexZuRgb, kodiere, MAX_BILDER, type Projekt } from "@/lib/pixel/dokument";
 import {
-  BEWEGUNGEN_GELENK, bewegungsPose, GELENKE, GLIEDER, neuesGerippe, puppe, stellen, TEILE, umfang, zuordnen,
-  type Bewegung, type GelenkId, type Gerippe, type Seite, type TeilId,
+  bauplan, bewegungenFuer, gelenkeSpiegeln, bewegungInfo, bewegungsPose, neuesGerippe, puppe, standardGelenke, stellen, umfang, VIER_VORLAGEN, zuordnen,
+  type Art, type Bewegung, type Gerippe, type Seite,
 } from "@/lib/pixel/gerippe";
 import { abtoenTabelle } from "@/lib/pixel/abtoenen";
 import { Fenster } from "./Dialog";
 import { rgbaCanvas } from "./leinwand";
 import { SCHACH } from "./PixelStudio";
 
-const KNOCHEN: [GelenkId, GelenkId][] = [
+const KNOCHEN_ZWEI: [string, string][] = [
   ["kopf", "hals"], ["hals", "becken"], ["hals", "schulterL"], ["hals", "schulterR"], ["becken", "huefteL"], ["becken", "huefteR"],
-  ...(["L", "R"] as const).flatMap(s => [[`schulter${s}`, `ellbogen${s}`], [`ellbogen${s}`, `hand${s}`], [`huefte${s}`, `knie${s}`], [`knie${s}`, `fuss${s}`]] as [GelenkId, GelenkId][]),
+  ...(["L", "R"] as const).flatMap(s => [[`schulter${s}`, `ellbogen${s}`], [`ellbogen${s}`, `hand${s}`], [`huefte${s}`, `knie${s}`], [`knie${s}`, `fuss${s}`]] as [string, string][]),
 ];
-const GELENK_NAME: Record<GelenkId, string> = {
+/** Linien zwischen den Gelenken: beim Vierbeiner die Strecken der Glieder, dazu Bug–Rumpf und Hüfte–Rumpf */
+const KNOCHEN_VIER: [string, string][] = [
+  ...Object.values(bauplan("vierbein").bau).flatMap(b => (b.b ? [[b.a, b.b] as [string, string]] : [])),
+  ["bugL", "widerrist"], ["bugR", "widerrist"], ["huefteL", "kruppe"], ["huefteR", "kruppe"],
+];
+const GELENK_NAME: Record<string, string> = {
+  nase: "Nase", genick: "Genick", widerrist: "Widerrist (Halsansatz)", kruppe: "Kruppe (Hüfte)", schwanz: "Schwanzspitze",
+  bugL: "Bug links (Schulter)", vknieL: "Vorderknie links", vfussL: "Vorderhuf links", bugR: "Bug rechts (Schulter)", vknieR: "Vorderknie rechts", vfussR: "Vorderhuf rechts",
+  sprungL: "Sprunggelenk links", hfussL: "Hinterhuf links", sprungR: "Sprunggelenk rechts", hfussR: "Hinterhuf rechts",
   kopf: "Scheitel", hals: "Hals", becken: "Becken",
   schulterL: "Schulter links", ellbogenL: "Ellbogen links", handL: "Handgelenk links", schulterR: "Schulter rechts", ellbogenR: "Ellbogen rechts", handR: "Handgelenk rechts",
   huefteL: "Hüfte links", knieL: "Knie links", fussL: "Fuß links", huefteR: "Hüfte rechts", knieR: "Knie rechts", fussR: "Fuß rechts",
 };
-const teilName = (t: TeilId) => {
+const teilName = (t: string) => {
   const s = t.endsWith("L") ? " links" : t.endsWith("R") ? " rechts" : "", n = s ? t.slice(0, -1) : t;
-  return ({ rumpf: "Rumpf", kopf: "Kopf", oberarm: "Oberarm", unterarm: "Unterarm", hand: "Hand", oberschenkel: "Oberschenkel", unterschenkel: "Unterschenkel" } as Record<string, string>)[n] + s;
+  return ({ rumpf: "Rumpf", kopf: "Kopf", hals: "Hals", schwanz: "Schwanz", oberarm: "Oberarm", unterarm: "Unterarm", hand: "Hand", oberschenkel: "Oberschenkel", unterschenkel: "Unterschenkel",
+    oberV: "Vorderbein oben", unterV: "Vorderbein unten", oberH: "Hinterbein oben", unterH: "Hinterbein unten" } as Record<string, string>)[n] + s;
 };
-const farbeVon = (t: TeilId) => GLIEDER.find(g => g.teile.includes(t))!.farbe;
 /** Kantenlänge der Figurenansicht in Bildschirmpixeln */
 const ANSICHT = 384;
 
@@ -37,16 +45,20 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
 }) {
   const w = p.breite, h = p.hoehe, z = p.zellen[ebene][bild];
   const [r, setR] = useState<Gerippe>(() => p.gerippe ?? neuesGerippe(z, w, h));
+  const plan = bauplan(r.art), vier = r.art === "vierbein";
+  const farbeVon = (t: string) => plan.glieder.find(g => g.teile.includes(t))!.farbe;
   const manuell = useMemo(() => (r.manuell ? dekodiere(r.manuell, w * h) : new Uint8Array(w * h)), [r.manuell, w, h]);
   const [modus, setModus] = useState<"gelenke" | "teile">("gelenke");
-  const [teil, setTeil] = useState<TeilId>("unterarmL");
-  const [bewegung, setBewegung] = useState<Bewegung>("gehen");
+  const [teil0, setTeil] = useState("unterarmL");
+  const teil = plan.teile.includes(teil0) ? teil0 : plan.teile[1];
+  const [bewegung0, setBewegung] = useState<Bewegung>("gehen");
+  const liste = bewegungenFuer(r.art), bewegung = liste.some(b => b.id === bewegung0) ? bewegung0 : liste[0].id;
   const [winkArm, setWinkArm] = useState<Seite>("R");
-  const [zeige, setZeige] = useState<GelenkId | null>(null);
-  const zug = useRef<GelenkId | "malen" | null>(null);
+  const [zeige, setZeige] = useState<string | null>(null);
+  const zug = useRef<string | "malen" | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null), vorschau = useRef<HTMLCanvasElement>(null);
   const zoom = ANSICHT / Math.max(w, h);
-  const info = BEWEGUNGEN_GELENK.find(b => b.id === bewegung)!;
+  const info = bewegungInfo(bewegung);
   const kasten = useMemo(() => umfang(z, w), [z, w]);
   const hoehe = kasten ? kasten.y1 - kasten.y0 + 1 : h;
 
@@ -66,21 +78,21 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
     c.width = Math.round(w * zoom); c.height = Math.round(h * zoom);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(rgba(z), 0, 0, c.width, c.height);
-    const zu = zuordnen(z, w, r.gelenke, manuell);
+    const zu = zuordnen(z, w, r.gelenke, manuell, r.art);
     ctx.globalAlpha = modus === "teile" ? 0.65 : 0.35;
-    zu.forEach((n, i) => { if (n) { ctx.fillStyle = farbeVon(TEILE[n - 1]); ctx.fillRect((i % w) * zoom, Math.floor(i / w) * zoom, Math.ceil(zoom), Math.ceil(zoom)); } });
+    zu.forEach((n, i) => { if (n) { ctx.fillStyle = farbeVon(plan.teile[n - 1]); ctx.fillRect((i % w) * zoom, Math.floor(i / w) * zoom, Math.ceil(zoom), Math.ceil(zoom)); } });
     ctx.globalAlpha = 1;
-    const mitte = (g: GelenkId) => r.gelenke[g].map(v => (v + 0.5) * zoom) as [number, number];
-    for (const [a, b] of KNOCHEN) {
+    const mitte = (g: string) => r.gelenke[g].map(v => (v + 0.5) * zoom) as [number, number];
+    for (const [a, b] of vier ? KNOCHEN_VIER : KNOCHEN_ZWEI) {
       ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(...mitte(a)); ctx.lineTo(...mitte(b)); ctx.stroke();
       ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.stroke();
     }
-    for (const g of GELENKE) {
+    for (const g of plan.gelenke) {
       ctx.fillStyle = g === zeige ? "#facc15" : g.endsWith("L") ? "#fca5a5" : g.endsWith("R") ? "#93c5fd" : "#fff";
       ctx.strokeStyle = "#000"; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(...mitte(g), g === zeige ? 7 : 5, 0, 7); ctx.fill(); ctx.stroke();
     }
-  }, [r, manuell, modus, zeige, z, w, h, zoom, rgba]);
+  }, [r, manuell, modus, zeige, z, w, h, zoom, rgba, plan, vier]);
 
   // große Leinwände: die Vorschau erst nach dem Ziehen neu rechnen, sonst stockt es
   const [zieht, setZieht] = useState(false);
@@ -115,19 +127,19 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
     if (x < 0 || y < 0 || x >= w || y >= h || !z[y * w + x]) return;
     setR(alt => {
       const m = alt.manuell ? dekodiere(alt.manuell, w * h) : new Uint8Array(w * h);
-      m[y * w + x] = weg ? 0 : TEILE.indexOf(teil) + 1;
+      m[y * w + x] = weg ? 0 : plan.teile.indexOf(teil) + 1;
       return { ...alt, manuell: kodiere(m) };
     });
   };
-  const setze = (g: GelenkId, [x, y]: [number, number]) =>
+  const setze = (g: string, [x, y]: [number, number]) =>
     setR(alt => ({ ...alt, gelenke: { ...alt.gelenke, [g]: [Math.max(0, Math.min(w - 1, x)), Math.max(0, Math.min(h - 1, y))] } }));
   const runter = (e: RPointerEvent<HTMLCanvasElement>) => {
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     const pt = punkt(e);
     if (modus === "teile") { zug.current = "malen"; setZieht(true); male(pt, e.button === 2); return; }
-    let best: GelenkId | null = null, bd = Math.max(1.5, 14 / zoom);
-    for (const g of GELENKE) { const d = Math.hypot(r.gelenke[g][0] - pt[0], r.gelenke[g][1] - pt[1]); if (d <= bd) { bd = d; best = g; } }
+    let best: string | null = null, bd = Math.max(1.5, 14 / zoom);
+    for (const g of plan.gelenke) { const d = Math.hypot(r.gelenke[g][0] - pt[0], r.gelenke[g][1] - pt[1]); if (d <= bd) { bd = d; best = g; } }
     zug.current = best; setZeige(best); setZieht(!!best);
   };
   const bewegen = (e: RPointerEvent<HTMLCanvasElement>) => {
@@ -143,6 +155,8 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
   );
   const kopie = (feld: "arm" | "bein", label: string) => wahl(r[feld] ?? "", [["", "wie gezeichnet"], ["L", "links → auch rechts"], ["R", "rechts → auch links"]],
     v => setR({ ...r, [feld]: v || undefined }), label);
+  /** Bauplan wechseln: Gelenke und Zuordnung beginnen neu */
+  const artWechseln = (art: Art) => { if (art !== (r.art ?? "zweibein")) setR(neuesGerippe(z, w, h, art === "vierbein" ? art : undefined, art === "vierbein" ? r.vorlage : undefined)); };
   const zuSchmal = bewegung === "hinlegen" && w < hoehe;
   const voll = p.bilder.length + info.bilder > MAX_BILDER;
 
@@ -155,7 +169,7 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
               <button className={`chip ${modus === "gelenke" ? "chip-on" : ""}`} onClick={() => setModus("gelenke")}>● Gelenke ziehen</button>
               <button className={`chip ${modus === "teile" ? "chip-on" : ""}`} onClick={() => setModus("teile")}>🖌️ Pixel zuordnen</button>
               <span className="flex-1" />
-              <button className="chip" title="Gelenke und Zuordnung auf den Anfang" onClick={() => setR({ ...r, gelenke: neuesGerippe(z, w, h).gelenke, manuell: "" })}>↺</button>
+              <button className="chip" title="Gelenke und Zuordnung auf den Anfang" onClick={() => setR({ ...r, gelenke: standardGelenke(z, w, h, r.art, r.vorlage), manuell: "" })}>↺</button>
             </div>
             <div className="rounded border border-line self-center" style={SCHACH}>
               <canvas ref={canvas} className="touch-none block" style={{ width: w * zoom, height: h * zoom, cursor: modus === "teile" ? "crosshair" : "grab" }}
@@ -164,7 +178,7 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
             </div>
             {modus === "teile" ? <>
               <div className="flex flex-wrap gap-1" role="group" aria-label="Glied zum Malen">
-                {TEILE.map(t => <button key={t} className={`chip py-0 text-xs ${teil === t ? "chip-on" : ""}`} onClick={() => setTeil(t)}>
+                {plan.teile.map(t => <button key={t} className={`chip py-0 text-xs ${teil === t ? "chip-on" : ""}`} onClick={() => setTeil(t)}>
                   <span className="inline-block w-2 h-2 rounded-full mr-1" style={{ background: farbeVon(t) }} />{teilName(t)}</button>)}
               </div>
               <p className="text-xs text-muted">Links malt Pixel zum gewählten Glied, rechts gibt sie an die Automatik zurück.</p>
@@ -173,15 +187,19 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
 
           <div className="flex-1 min-w-[18rem] flex flex-col gap-3">
             <div className="flex flex-wrap gap-2 items-center">
-              {wahl(r.ansicht, [["vorn", "von vorn"], ["seite", "von der Seite"]], v => setR({ ...r, ansicht: v }), "Figur")}
+              {wahl<Art>(r.art ?? "zweibein", [["zweibein", "Zweibeiner (Mensch, Zwerg …)"], ["vierbein", "Vierbeiner (Pferd, Wolf, Hase …)"]], artWechseln, "Bauplan")}
+              {vier && wahl(r.vorlage ?? VIER_VORLAGEN[0].id, VIER_VORLAGEN.map(v => [v.id, v.label] as [string, string]),
+                v => setR({ ...r, vorlage: v, gelenke: standardGelenke(z, w, h, "vierbein", v), manuell: "" }), "Vorlage")}
+              {!vier && wahl(r.ansicht, [["vorn", "von vorn"], ["seite", "von der Seite"]], v => setR({ ...r, ansicht: v }), "Figur")}
               {r.ansicht === "seite" && <>
-                {wahl(r.links ? "links" : "rechts", [["rechts", "nach rechts"], ["links", "nach links"]], v => setR({ ...r, links: v === "links" }), "schaut")}
+                {wahl(r.links ? "links" : "rechts", [["rechts", "nach rechts"], ["links", "nach links"]],
+                  v => setR({ ...r, links: v === "links", ...(vier && (v === "links") !== !!r.links ? { gelenke: gelenkeSpiegeln(r.gelenke, z, w) } : {}) }), "schaut")}
                 {wahl(r.hinten, [["L", "links (rot)"], ["R", "rechts (blau)"]], v => setR({ ...r, hinten: v }), "hinten liegt")}
               </>}
             </div>
             <fieldset className="flex flex-wrap gap-x-3 gap-y-1">
               <legend className="text-xs font-bold text-muted">Sichtbare Glieder</legend>
-              {GLIEDER.map(g => (
+              {plan.glieder.map(g => (
                 <label key={g.id} className="flex items-center gap-1">
                   <input type="checkbox" checked={!g.teile.every(t => r.aus.includes(t))}
                     onChange={e => setR({ ...r, aus: e.target.checked ? r.aus.filter(t => !g.teile.includes(t)) : [...r.aus, ...g.teile] })} />
@@ -190,11 +208,11 @@ export function GelenkFenster({ p, ebene, bild, schliessen, erzeugen }: {
             </fieldset>
             <fieldset className="flex flex-wrap gap-2 items-center">
               <legend className="text-xs font-bold text-muted">Von der anderen Seite übernehmen</legend>
-              {kopie("arm", "Arm")}{kopie("bein", "Bein")}
+              {plan.paare.map(q => <span key={q.feld}>{kopie(q.feld, q.label)}</span>)}
               <label className="flex items-center gap-1" title="das übernommene Glied eine Stufe dunkler, wenn es hinten liegt"><input type="checkbox" checked={r.dunkel} onChange={e => setR({ ...r, dunkel: e.target.checked })} />dunkler</label>
             </fieldset>
             <div className="flex flex-wrap items-center gap-1">
-              {BEWEGUNGEN_GELENK.map(b => <button key={b.id} className={`chip ${bewegung === b.id ? "chip-on" : ""}`} onClick={() => setBewegung(b.id)}>{b.icon} {b.label}</button>)}
+              {liste.map(b => <button key={b.id} className={`chip ${bewegung === b.id ? "chip-on" : ""}`} onClick={() => setBewegung(b.id)}>{b.icon} {b.label}</button>)}
               {bewegung === "winken" && r.ansicht === "vorn" && wahl(winkArm, [["R", "rechter Arm"], ["L", "linker Arm"]], setWinkArm, "")}
             </div>
             <div className="rounded self-start p-1 border border-line" style={SCHACH}>

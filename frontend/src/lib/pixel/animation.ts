@@ -5,6 +5,8 @@
  */
 import { karteBilder } from "./karte";
 import type { Projekt } from "./dokument";
+import { ausschnittAuswahl, leeren, type Auswahl } from "./auswahl";
+import { einsetzen } from "./werkzeuge";
 import { ansichtenDrehen, drehen3d, scale2x, type Koerper, type Teil } from "./verformen";
 import { EFFEKTE, effektBild, effektEinfuegen, effektPhasen, effektRahmen, istEffekt, STANDARD_FARBEN, type Effekt, type EffektWahl } from "./effekte";
 
@@ -292,12 +294,33 @@ export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsO
 }
 
 /**
+ * Wie weit die Bewegung über die Auswahl (w × h, Inhalt `z`) hinausragt: je Seite Pixel. Gerechnet auf einer
+ * Leinwand mit Rand rundum (die Mitte bleibt gleich), über alle Bilder. Mit Umlauf bleibt alles in der Auswahl.
+ * `mehr`: die Bewegung reicht bis an den Rand der Probe, der wahre Bedarf ist größer.
+ */
+export function bewegungsPlatz(z: Uint8Array, w: number, h: number, o: BewegungsOptionen, seite?: Uint8Array) {
+  const leer = { links: 0, rechts: 0, oben: 0, unten: 0, mehr: false };
+  if (istEffekt(o.art) || (o.art === "verschieben" && o.umlauf)) return leer;
+  const rand = Math.max(16, Math.min(48, Math.max(w, h))), W = w + 2 * rand, H = h + 2 * rand;
+  const gross = (q: Uint8Array) => { const n = new Uint8Array(W * H); for (let y = 0; y < h; y++) n.set(q.subarray(y * w, (y + 1) * w), (y + rand) * W + rand); return n; };
+  const G = gross(z), S = seite && gross(seite);
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let k = 0; k < Math.max(1, o.bilder); k++) {
+    const b = bewegungsBild(G, W, H, o, k, S);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (b[y * W + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0) return leer;
+  const links = Math.max(0, rand - x0), rechts = Math.max(0, x1 + 1 - (rand + w)), oben = Math.max(0, rand - y0), unten = Math.max(0, y1 + 1 - (rand + h));
+  return { links, rechts, oben, unten, mehr: x0 === 0 || y0 === 0 || x1 === W - 1 || y1 === H - 1 };
+}
+
+/**
  * Die Bewegung ins Projekt schreiben: Bild `bild` wird Bild 1 der Bewegung, dahinter kommen n − 1 neue
  * Bilder. Gewählte Ebenen bewegen sich, die übrigen werden kopiert. Ein Tag mit dem Namen der Bewegung
  * markiert die Bilder. Effekte (Teleport, Heilen, Zauberkreis) haben eigene Abschnitte und Tags und malen
- * nur auf `malEbene` (die aktive Ebene).
+ * nur auf `malEbene` (die aktive Ebene). Mit `auswahl` bewegt sich nur deren Inhalt (im Rechteck, Rest bleibt stehen).
  */
-export function bewegungEinfuegen(p: Projekt, bild: number, ebenen: string[], o: BewegungsOptionen, dauer: number, tag: string, malEbene?: string) {
+export function bewegungEinfuegen(p: Projekt, bild: number, ebenen: string[], o: BewegungsOptionen, dauer: number, tag: string, malEbene?: string, auswahl?: Auswahl | null) {
   if (istEffekt(o.art)) return effektEinfuegen(p, bild, ebenen, o.art, o, dauer, malEbene);
   const n = Math.max(2, Math.min(o.bilder, 64 - p.bilder.length + 1));
   const quelle = Object.fromEntries(p.ebenen.map(e => [e.id, p.zellen[e.id][bild].slice()]));
@@ -306,8 +329,19 @@ export function bewegungEinfuegen(p: Projekt, bild: number, ebenen: string[], o:
   const seite = Object.fromEntries(p.ebenen.map(e => [e.id, mitSeite ? p.zellen[e.id][o.seitenBild].slice() : undefined]));
   p.bilder.splice(bild + 1, 0, ...Array.from({ length: n - 1 }, () => ({ dauer })));
   p.bilder[bild].dauer = dauer;
+  // in der Auswahl: ihr Inhalt wird bewegt (einmal herausgeschnitten, damit Rechnungen je Quelle gemerkt bleiben)
+  const teil = auswahl ? Object.fromEntries(p.ebenen.map(e => [e.id, ausschnittAuswahl(quelle[e.id], p.breite, auswahl)])) : null;
+  const seitenTeil = auswahl ? Object.fromEntries(p.ebenen.map(e => [e.id, seite[e.id] && ausschnittAuswahl(seite[e.id]!, p.breite, auswahl)])) : null;
+  const bewege = (id: string, k: number) => {
+    const op = { ...o, bilder: n };
+    if (!auswahl || !teil || !seitenTeil) return bewegungsBild(quelle[id], p.breite, p.hoehe, op, k, seite[id]);
+    const erg = bewegungsBild(teil[id], auswahl.w, auswahl.h, op, k, seitenTeil[id]), z = quelle[id].slice();
+    leeren(z, p.breite, auswahl);
+    einsetzen(z, p.breite, p.hoehe, erg, auswahl.w, auswahl.h, auswahl.x, auswahl.y);
+    return z;
+  };
   for (const e of p.ebenen) {
-    const neu = Array.from({ length: n }, (_, k) => ebenen.includes(e.id) ? bewegungsBild(quelle[e.id], p.breite, p.hoehe, { ...o, bilder: n }, k, seite[e.id]) : quelle[e.id].slice());
+    const neu = Array.from({ length: n }, (_, k) => ebenen.includes(e.id) ? bewege(e.id, k) : quelle[e.id].slice());
     p.zellen[e.id].splice(bild, 1, ...neu);
   }
   for (const t of p.tags) { if (t.von > bild) t.von += n - 1; if (t.bis >= bild) t.bis += n - 1; }
