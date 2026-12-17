@@ -63,8 +63,20 @@ export function hoehlenLandschaft(e: FreiEbene, seed: number, extra?: (setze: Ho
   // ── Boden: dunkler Fels, heller ausgetretener Weg, Bachbett ────────────
   const FELS = [0x2a3036, 0x31383e, 0x262c30, 0x353b3c], ROST = [0x4a3a2c, 0x5a4230];
   const WEGSTEIN = [0x5a5650, 0x645f56, 0x4f4c48, 0x6b6458], HALLE = [0x4a4844, 0x55524c, 0x433f3a];
+  // Unterwelt des Bestiariums: drei Reiche nach Spalten (griechisch, Hel, Hölle), je mit eigenem Fels, Weg und Tupfern
+  const reiche = (e as FreiEbene & { reiche?: [number, number] }).reiche;
+  const reich = (x: number) => (!reiche ? -1 : x < reiche[0] ? 0 : x < reiche[1] ? 1 : 2);
+  const REICH: { fels: number[]; weg: number[]; halle: number[]; wasser: number[]; tupfer: string[] }[] = [
+    { fels: [0x2e2e2c, 0x353532, 0x282826], weg: [0x66645c, 0x706e66, 0x5c5a54], halle: [0x56544e, 0x5e5c56], wasser: [0x10241a, 0x14301f, 0x0e1f16], tupfer: ["#ece8d4", "#f0d478", "#e4e2d0"] },
+    { fels: [0x26303c, 0x2c3846, 0x222a34], weg: [0x6a7a8c, 0x748496, 0x607080], halle: [0x5a6878, 0x627284], wasser: [0x1a2a38, 0x203242, 0x162430], tupfer: ["#e8f4ff", "#cfe6ff", "#ffffff"] },
+    { fels: [0x2a1614, 0x321a16, 0x24120f], weg: [0x5a2c22, 0x663428, 0x4e2620], halle: [0x4a241c, 0x542a20], wasser: [0x3a1008, 0x441408, 0x300c06], tupfer: ["#ff9a3a", "#e2cc3c", "#ff6a20"] },
+  ];
   g.add(boden(e, (ctx, px) => {
-    striche(ctx, e, px, r, 6, (a, x, y) => (istWasser(x, y) ? [0x10242a, 0x16303a, 0x0f2026] : a === WAND ? (r() < 0.2 ? ROST : FELS) : a === PLATZ ? HALLE : WEGSTEIN));
+    striche(ctx, e, px, r, 6, (a, x, y) => {
+      const rr = REICH[reich(x)];
+      if (rr) return istWasser(x, y) ? rr.wasser : a === WAND ? rr.fels : a === PLATZ ? rr.halle : rr.weg;
+      return istWasser(x, y) ? [0x10242a, 0x16303a, 0x0f2026] : a === WAND ? (r() < 0.2 ? ROST : FELS) : a === PLATZ ? HALLE : WEGSTEIN;
+    });
     for (let y = 0; y < e.h; y++) for (let x = 0; x < e.b; x++) {
       if (!frei(x, y) || istWasser(x, y)) continue;
       // Steinplatten und Kiesel auf dem Weg, Kristallsplitter als helle Tupfer
@@ -73,8 +85,8 @@ export function hoehlenLandschaft(e: FreiEbene, seed: number, extra?: (setze: Ho
         strich(ctx, cx + px * 0.04, cy + px * 0.05, w, w * 0.7, r() * 3, "#1a1c1e", 0.5);
         strich(ctx, cx, cy, w, w * 0.7, r() * 3, aus(["#6e6a62", "#7a7468", "#625e58"], r));
       }
-      if (r() < 0.12) {
-        ctx.fillStyle = aus(["#6fd8f0", "#a080f0", "#5ab0ff"], r);
+      if (r() < (reiche ? 0.22 : 0.12)) {
+        ctx.fillStyle = aus(REICH[reich(x)]?.tupfer ?? ["#6fd8f0", "#a080f0", "#5ab0ff"], r);
         ctx.beginPath();
         ctx.arc((x + r()) * px, (y + r()) * px, px * 0.04, 0, Math.PI * 2);
         ctx.fill();
@@ -83,7 +95,13 @@ export function hoehlenLandschaft(e: FreiEbene, seed: number, extra?: (setze: Ho
   }, 0x262c30, gelaende));
   // Glut (Unterwelt des Bestiariums): Felder, die `glut` markiert, sind ein Lavasee statt Wasser
   const lavaFelder = (e as FreiEbene & { glut?: Uint8Array }).glut;
-  const nurWasser = lavaFelder && e.wasser ? { ...e, wasser: e.wasser.map((w, i) => (lavaFelder[i] ? 0 : w)) } : e;
+  // Eis (Hel in der Unterwelt): gefrorene Seen, eine matte, helle Fläche statt Wasser
+  const eisFelder = (e as FreiEbene & { eis?: Uint8Array }).eis;
+  const nurWasser = (lavaFelder || eisFelder) && e.wasser ? { ...e, wasser: e.wasser.map((w, i) => (lavaFelder?.[i] || eisFelder?.[i] ? 0 : w)) } : e;
+  if (eisFelder) {
+    const eis = wasserFlaeche({ ...e, wasser: eisFelder }, 0.04, new THREE.MeshPhongMaterial({ color: 0xbfe2f4, specular: 0xffffff, shininess: 60, emissive: 0x2a4a60, emissiveIntensity: 0.6 }));
+    if (eis) g.add(eis);
+  }
   if (lavaFelder) {
     // leuchtet wie die Glutteile des Bausatzes (glutStoff): Alpha 2 sagt dem Malfilter, dass Nacht und Dunkel es nicht dämpfen
     const lavaStoff = new THREE.MeshBasicMaterial({ color: 0xff4a08, fog: false, toneMapped: false });   // kein Nebel: sonst wird die Glut in der Ferne dunkel und der Malfilter färbt sie kühl
@@ -91,13 +109,19 @@ export function hoehlenLandschaft(e: FreiEbene, seed: number, extra?: (setze: Ho
     const lava = wasserFlaeche({ ...e, wasser: lavaFelder }, 0.05, lavaStoff);   // knapp über dem Boden (das Bachbett liegt hier nicht tiefer)
     if (lava) g.add(lava);
   }
-  const wm = wasserFlaeche(nurWasser, BETT * 0.4, new THREE.MeshPhongMaterial({ color: 0x1f5f6e, specular: 0x9fe8f0, shininess: 100, emissive: 0x0f4a58, emissiveIntensity: 0.9, transparent: true, opacity: 0.85 }));
+  // in der Unterwelt ist das Wasser der Styx: trüb und grünlich
+  const wm = wasserFlaeche(nurWasser, BETT * 0.4, reiche
+    ? new THREE.MeshPhongMaterial({ color: 0x1e4a34, specular: 0x9fe0b0, shininess: 80, emissive: 0x0c3020, emissiveIntensity: 0.9, transparent: true, opacity: 0.9 })
+    : new THREE.MeshPhongMaterial({ color: 0x1f5f6e, specular: 0x9fe8f0, shininess: 100, emissive: 0x0f4a58, emissiveIntensity: 0.9, transparent: true, opacity: 0.85 }));
   if (wm) g.add(wm);
 
   const auf = kitAufsteller(K, gelaende, FUSS);
   const lichtOrte: HoehlenLicht[] = [];
   // Die Glut leuchtet: ein warmes Licht über jedem vierten Lavafeld
   if (lavaFelder) for (let i = 0, n = 0; i < lavaFelder.length; i++) if (lavaFelder[i] && n++ % 4 === 0) lichtOrte.push({ p: new THREE.Vector3(((i % e.b) + 0.5) * Z, 1.2, (Math.floor(i / e.b) + 0.5) * Z), f: 0xff6a28, staerke: 6 });
+  // Eis schimmert kalt, der Styx fahlgrün
+  if (eisFelder) for (let i = 0, n = 0; i < eisFelder.length; i++) if (eisFelder[i] && n++ % 5 === 0) lichtOrte.push({ p: new THREE.Vector3(((i % e.b) + 0.5) * Z, 1.4, (Math.floor(i / e.b) + 0.5) * Z), f: 0x9fd0ff, staerke: 4 });
+  if (reiche && e.wasser) for (let i = 0, n = 0; i < e.wasser.length; i++) if (e.wasser[i] && reich(i % e.b) === 0 && n++ % 9 === 0) lichtOrte.push({ p: new THREE.Vector3(((i % e.b) + 0.5) * Z, 1.2, (Math.floor(i / e.b) + 0.5) * Z), f: 0x7ae0a0, staerke: 3 });
   const setze = auf.setze;
 
   // ── Wände: je Kante Gang/Fels ein Wandstück, mit Abstand zum letzten gleicher Richtung ──

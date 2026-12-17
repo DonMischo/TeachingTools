@@ -37,6 +37,10 @@
         "text": "Titel und Fach oben eintragen, dann je Karte Symbol, Thema, Überschrift und die Fakten (ein Fakt pro Zeile). Karten mit gleichem Thema haben dieselbe Farbe. Mit ↑ ↓ verschieben, ⧉ duplizieren, ✕ löschen. Der Entwurf bleibt in diesem Browser gespeichert."
       },
       {
+        "label": "√ Formeln",
+        "text": "Überschrift und Fakten dürfen LaTeX enthalten: $a^2 + b^2 = c^2$ im Satz, $$\\frac{1}{2}$$ in eigener Zeile. Ein echtes Dollarzeichen als \\$ schreiben. Vorschau, Lern-HTML, PDF und Word setzen die Formeln; die Vorlage für die KI erklärt die Schreibweise."
+      },
+      {
         "label": "📚 Bibliothek",
         "text": "»In Bibliothek speichern« legt den Satz auf dem Server ab, damit du ihn auf jedem Gerät und in späteren Stunden wieder öffnest. Mit »Für alle Lehrkräfte teilen« sehen und kopieren ihn auch Kolleg·innen; ändern darfst nur du."
       },

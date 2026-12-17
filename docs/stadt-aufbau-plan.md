@@ -192,7 +192,7 @@ Zwei Märkte näher als 600 m teilen sich die Kunden; das Kärtchen zeigt dann �
 
 1. **Geld (Phase 5):** wirklich mit Steuern und Kosten, oder nur Nahrung, Versorgung und Personal als Grenzen? Mit Geld wird es ein echtes Aufbauspiel, aber schwerer für jüngere Klassen.
 2. **Warenkette:** vollständig mit Lager und Transport, oder vereinfacht als »Betrieb versorgt Häuser in Reichweite, wenn er Personal und Rohstoff hat«? Ich empfehle die vereinfachte Fassung.
-3. **Bisheriger Bau-Modus (2D):** bleibt er, oder geht er im Aufbau auf, sobald der fertig ist?
+3. **Bisheriger Bau-Modus (2D):** bleibt er, oder geht er im Aufbau auf, sobald der fertig ist? — **Entschieden (2026-12-16): entfernt**, der Reiter »Bauen« ist ausgebaut.
 
 ---
 

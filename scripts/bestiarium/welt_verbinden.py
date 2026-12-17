@@ -16,7 +16,7 @@ import random
 
 WURZEL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KARTEN = os.path.join(WURZEL, "frontend", "src", "lib", "bestiarium", "karten")
-BODEN = ".,:*sbfxyu"
+BODEN = ".,:*sbfxyu/"
 
 # Region → (Seite, Ziel, Abschnitt der Seite als Anteil von–bis)
 AUSGAENGE = {
@@ -30,6 +30,8 @@ AUSGAENGE = {
     "waters": [("W", "village", 0.3, 0.7), ("S", "moor", 0.1, 0.5), ("E", "village_africa", 0.2, 0.8), ("S", "village_oceania", 0.6, 0.95), ("N", "sea", 0.3, 0.9)],
     "moor": [("W", "forest", 0.3, 0.7), ("N", "waters", 0.1, 0.45), ("E", "village_southeast_asia", 0.3, 0.8)],
     "caves": [("W", "graveyard", 0.3, 0.7), ("N", "dark_forest", 0.1, 0.4), ("E", "village_india", 0.2, 0.8)],
+    # Die Wege mountains ↔ sky bleiben eingetragen, obwohl das Spiel sie abschaltet (welt.ts OHNE_WEG): An ihnen hängen
+    # Umland, Verstecke und Truhen
     "mountains": [("W", "forest", 0.3, 0.7), ("S", "castle", 0.1, 0.45), ("N", "village_japan", 0.0, 0.45), ("E", "village_steppe", 0.2, 0.8), ("N", "sky", 0.55, 0.95), ("E", "ice", 0.84, 0.98)],
     # Kulturdörfer (lib/bestiarium/kulturen.ts)
     "village_japan": [("S", "forest", 0.0, 0.3), ("S", "mountains", 0.5, 1.0), ("E", "village_china", 0.2, 0.6)],

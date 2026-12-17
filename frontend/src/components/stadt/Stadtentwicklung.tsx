@@ -5,10 +5,10 @@
  *
  * Reiter:
  *   Wachstum   — die Stadt wächst Epoche für Epoche, dazu ein Quiz
- *   Bauen      — wichtige Orte setzen, Häuser und Straßen wachsen von selbst (2D)
- *   Aufbau     — dasselbe in 2,5D auf einem Raster, drehbar, Zoom vom Haus bis zur Stadt (wie Anno)
- *   Planen     — Aufträge: selbst gründen, dann prüfen lassen
- *   Sandkasten — frei bauen, optional prüfen
+ *   Aufbau     — wichtige Gebäude setzen, Häuser und Straßen wachsen von selbst (wie Anno);
+ *                »neu« mit Warenketten (europäische Stadt), »klassisch« für alle Stadttypen
+ *   Planen     — Aufträge: selbst gründen, dann prüfen lassen; »neu« im Aufbauspiel, »klassisch« zum Zeichnen
+ *   Sandkasten — frei bauen; »neu« im Aufbauspiel ohne Kosten, »klassisch« zum Zeichnen mit Regelprüfung
  *   So geht's  — Stadttypen im Vergleich, Quellen
  * Vorbilder: MapGenerator (Straßen aus Tensorfeldern), Voxel Space (3D-Flug),
  * terrain-erosion-3-ways (Erosion) — alles neu geschrieben.
@@ -23,8 +23,9 @@ import GelaendeLeiste from "@/components/gelaende/GelaendeLeiste";
 import { erodiereNebenbei, gelaendeLeinwand, wasserLeinwand, type GelaendeBilder } from "@/components/gelaende/leinwand";
 import { waldMaske } from "@/lib/gelaende/wald";
 import WachstumAnsicht from "./WachstumAnsicht";
-import BauModus from "./BauModus";
 import Aufbau from "./aufbau/Aufbau";
+import AufbauNeu from "./neu/AufbauNeu";
+import NeuPlanen from "./neu/NeuPlanen";
 import Planen from "./Planen";
 import Erklaerung from "./Erklaerung";
 import { SimKopf } from "@/components/SimKopf";
@@ -33,7 +34,6 @@ import { stadtGeprueft, stadtLeer, stadtQuiz } from "@/lib/stadt/sitzung";
 
 const REITER = [
   { id: "wachstum", icon: "🕰️", label: "Wachstum" },
-  { id: "bauen", icon: "🏗️", label: "Bauen" },
   { id: "aufbau", icon: "🏰", label: "Aufbau" },
   { id: "planen", icon: "📐", label: "Planen" },
   { id: "sandkasten", icon: "🧱", label: "Sandkasten" },
@@ -41,18 +41,46 @@ const REITER = [
 ] as const;
 type Reiter = (typeof REITER)[number]["id"];
 
+/** Reiter mit zwei Fassungen und was man in jeder tut */
+const FASSUNGEN = {
+  aufbau: { neu: "Europäische Stadt mit Warenketten: Du setzt Markt und Betriebe, die Häuser wachsen darum herum.", klassisch: "Alle Stadttypen mit Dörfern, Berufen und Handel. »neu« gibt es für die europäische Stadt." },
+  planen: { neu: "Fünf Aufträge im neuen Aufbauspiel: Stadt gründen, Warenketten anlegen, prüfen lassen.", klassisch: "Sieben Aufträge zum Zeichnen: von der Römerkolonie bis zum Nahverkehr." },
+  sandkasten: { neu: "Alles frei und umsonst: Gebäude setzen und sehen, wie die Stadt darum wächst.", klassisch: "Zeichnen mit allen Werkzeugen und zwölf Stadttypen, mit Regelprüfung." },
+} as const;
+type MitFassung = keyof typeof FASSUNGEN;
+type Fassung = "neu" | "klassisch";
+
 const chip = (an: boolean) =>
   `px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${an ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`;
 
 /** `vorgabe` (TaskCrawler-Station): { reiter, stil } */
 /** `speicherSchluessel`: wem der Aufbau-Spielstand gehört (Konto oder Gastname), sonst »geraet« */
 export default function Stadtentwicklung({ action, vorgabe, speicherSchluessel }: { action?: ReactNode; vorgabe?: Vorgabe; speicherSchluessel?: string }) {
-  const fest = vorgabeWahl(vorgabe, "reiter", REITER.map(r => r.id));
+  // alte Stationen mit dem früheren Reiter »Bauen« öffnen den Aufbau
+  const fest = vorgabe?.reiter === "bauen" ? "aufbau" : vorgabeWahl(vorgabe, "reiter", REITER.map(r => r.id));
   const [reiter, setReiter] = useState<Reiter>(fest ?? "wachstum");
   const [stil, setStil] = useState<Stil>(vorgabeWahl(vorgabe, "stil", STILE.map(x => x.id)) ?? "europaeisch");
   // Gelände passend zum Stadttyp planen (Quellsee, Erzberg, Bucht …) oder frei wählen
   const [passend, setPassend] = useState(true);
   const [wahl, setWahl] = useState<GelaendeWahl>(() => passendeWahl(stil, 12));
+  // Aufbau, Planen, Sandkasten: »neu« (Aufbauspiel mit Warenketten) oder »klassisch«.
+  // Eine Station, die Planen oder Sandkasten fest vorgibt, meint die Zeichen-Fassung.
+  const [fassung, setFassung] = useState<Record<MitFassung, Fassung>>({ aufbau: "neu", planen: fest === "planen" ? "klassisch" : "neu", sandkasten: fest === "sandkasten" ? "klassisch" : "neu" });
+  useEffect(() => {
+    try {
+      for (const r of Object.keys(FASSUNGEN) as MitFassung[]) if (localStorage.getItem(`hp_${r}_fassung`) === "klassisch") setFassung(f => ({ ...f, [r]: "klassisch" }));
+    } catch { /* kein Speicher */ }
+  }, []);
+  const waehleFassung = (r: MitFassung, neu: Fassung) => {
+    setFassung(f => ({ ...f, [r]: neu }));
+    // nur der Aufbau braucht dafür die europäische Stadt; Planen und Sandkasten lassen Stil und Gelände stehen
+    if (r === "aufbau" && neu === "neu" && stil !== "europaeisch") waehleStil("europaeisch");
+    try { localStorage.setItem(`hp_${r}_fassung`, neu); } catch { /* egal */ }
+  };
+  // der neue Aufbau zeigt nur die europäische Stadt; Aufträge und Sandkasten hängen nicht am gewählten Stadttyp
+  const neuAn: Record<MitFassung, boolean> = { aufbau: fassung.aufbau === "neu" && stil === "europaeisch", planen: fassung.planen === "neu", sandkasten: fassung.sandkasten === "neu" };
+  // eine fest vorgegebene Zeichen-Station bietet keinen Wechsel an
+  const mitFassung = reiter in FASSUNGEN && fest !== "planen" && fest !== "sandkasten" ? (reiter as MitFassung) : null;
   const { aendern } = useSimStand("stadt", stadtLeer,
     `${REITER.find(r => r.id === reiter)!.label} · ${STILE.find(x => x.id === stil)?.label ?? stil}`);
   const geprueft = (p: Parameters<typeof stadtGeprueft>[1]) => aendern(s => stadtGeprueft(s, p));
@@ -99,10 +127,25 @@ export default function Stadtentwicklung({ action, vorgabe, speicherSchluessel }
         <>
           {/* Planen und Sandkasten bleiben eingehängt, damit Pläne beim Reiterwechsel erhalten bleiben */}
           <div hidden={reiter !== "wachstum"}>{reiter === "wachstum" && <WachstumAnsicht g={g} bild={bild} stil={stil} setStil={waehleStil} quizGemeldet={quizGemeldet} />}</div>
-          <div hidden={reiter !== "bauen"}><BauModus g={g} bild={bild} stil={stil} setStil={waehleStil} aktiv={reiter === "bauen"} /></div>
-          {reiter === "aufbau" && <Aufbau g={g} stil={stil} setStil={waehleStil} speicherSchluessel={speicherSchluessel} />}
-          <div hidden={reiter !== "planen"}><Planen g={g} bild={bild} aktiv={reiter === "planen"} geprueft={geprueft} /></div>
-          <div hidden={reiter !== "sandkasten"}><Planen g={g} bild={bild} sandkasten aktiv={reiter === "sandkasten"} geprueft={geprueft} /></div>
+          {mitFassung && (
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <div className="inline-flex rounded-xl border border-line p-1 bg-surface">
+                {(["neu", "klassisch"] as const).map(f => {
+                  const an = (f === "neu") === neuAn[mitFassung];
+                  return <button key={f} onClick={() => waehleFassung(mitFassung, f)} aria-pressed={an} className={chip(an)}>{f === "neu" ? "✨ neu" : "🏛️ klassisch"}</button>;
+                })}
+              </div>
+              <span className="text-muted">{FASSUNGEN[mitFassung][neuAn[mitFassung] ? "neu" : "klassisch"]}</span>
+            </div>
+          )}
+          {/* die neuen Fassungen rechnen und zeichnen in 3D: nur der offene Reiter wird eingehängt */}
+          {reiter === "aufbau" && (neuAn.aufbau
+            ? <AufbauNeu key="aufbau" g={g} speicherSchluessel={speicherSchluessel} melde={text => aendern(s => mitLog(s, text))} />
+            : <Aufbau g={g} stil={stil} setStil={waehleStil} speicherSchluessel={speicherSchluessel} />)}
+          {reiter === "planen" && neuAn.planen && <NeuPlanen g={g} speicherSchluessel={speicherSchluessel} geprueft={geprueft} />}
+          {reiter === "sandkasten" && neuAn.sandkasten && <AufbauNeu key="sandkasten" g={g} speicherSchluessel={speicherSchluessel} sandkasten platzZusatz="sandkasten" />}
+          <div hidden={reiter !== "planen" || neuAn.planen}><Planen g={g} bild={bild} aktiv={reiter === "planen" && !neuAn.planen} geprueft={geprueft} /></div>
+          <div hidden={reiter !== "sandkasten" || neuAn.sandkasten}><Planen g={g} bild={bild} sandkasten aktiv={reiter === "sandkasten" && !neuAn.sandkasten} geprueft={geprueft} /></div>
           {reiter === "erklaerung" && <Erklaerung />}
         </>
       )}

@@ -45,6 +45,10 @@ export interface RegionKarte {
   breite: number;
   hoehe: number;
   raster: string[];
+  /** Höhenstufe je Feld (Ziffern 0–3, topografie.py); an den Stufenkanten liegen Klippen »K« (sperren) und Treppen »/« im Raster */
+  stufen?: string[];
+  /** Das Raster ohne Klippen und Treppen (nur für topografie.py und die Maler) */
+  raster_eben?: string[];
   /** Gebiet → Rechteck [x0, y0, x1, y1] einschließlich */
   gebiete: Record<string, [number, number, number, number]>;
   objekte: { art: string; x: number; y: number }[];
@@ -53,6 +57,8 @@ export interface RegionKarte {
   /** Teleportstein der Karte */
   stein?: Punkt;
   ausgaenge?: Ausgang[];
+  /** Das Raster vor dem Zuwachsen geschlossener Wege (umland.ts), nur auf Karten mit so einem Stumpf; siehe platzKarte */
+  platzRaster?: string[];
   tueren?: Tuer[];
   /** nur Innenräume: zu welcher Region und welchem Gebiet sie gehören, wie sie heißen */
   innen?: unknown;
@@ -69,6 +75,8 @@ export interface RegionKarte {
   gleise?: Punkt[];
   /** Unterwelt: Wasser ab dieser Spalte ist Glut (2D gemalt in karte_malen.py, 3D in hoehlenwelt.ts) */
   glut_ab?: number;
+  /** Unterwelt: ab dieser Spalte (Kernkarte) beginnt Hel, die nordische Unterwelt (bis glut_ab); Wasser dort ist Eis */
+  hel_ab?: number;
 }
 
 export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
@@ -117,7 +125,7 @@ export const regionVon = (ort: string) => ORTE[ort]?.region ?? ort;
 export const ortName = (ort: string): Text | undefined => (ort === STADT ? STADT_NAME : ORTE[ort]?.name);
 
 // s Pflaster, x/y Knochen, u Höhlenboden
-const BEGEHBAR = new Set([".", ",", "b", "f", ":", "*", "s", "x", "y", "u"]);
+const BEGEHBAR = new Set([".", ",", "b", "f", ":", "*", "s", "x", "y", "u", "/"]);
 export const begehbar = (k: RegionKarte, [x, y]: Punkt) => BEGEHBAR.has(k.raster[y]?.[x] ?? "T");
 
 export function gebietVon(k: RegionKarte, [x, y]: Punkt): string | undefined {
@@ -196,9 +204,22 @@ export function erreichbar(k: RegionKarte): Uint8Array {
 const abstand = (a: Punkt, b: Punkt) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
 
 /** Freie Felder für Figuren: Gras oder Feld, nicht auf Wegen/Brücken, nicht am Start, frei nach unten (Figur steht davor). */
+const VOR_DEM_ZUWACHS = new WeakMap<RegionKarte, RegionKarte>();
+/**
+ * Worauf Plätze gewürfelt werden: das Raster von vor dem Zuwachsen. Aus den freien Feldern wird der Reihe nach gezogen, schon
+ * wenige geänderte Felder würden sonst Wesen und Fundstücke der ganzen Karte umsetzen.
+ */
+export function platzKarte(k: RegionKarte): RegionKarte {
+  if (!k.platzRaster) return k;
+  let p = VOR_DEM_ZUWACHS.get(k);
+  if (!p) VOR_DEM_ZUWACHS.set(k, p = { ...k, raster: k.platzRaster, platzRaster: undefined });
+  return p;
+}
+
 /** Boden, auf dem Wesen und Gegenstände stehen dürfen (keine Wege und Brücken). */
 const STELLPLATZ = new Set([".", "f", ":", "*", "s", "u"]);
-export function plaetze(k: RegionKarte, gebiet?: string): Punkt[] {
+export function plaetze(karte: RegionKarte, gebiet?: string): Punkt[] {
+  const k = platzKarte(karte);
   const r: Punkt[] = [];
   const da = erreichbar(k);
   for (let y = 1; y < k.hoehe - 1; y++) for (let x = 1; x < k.breite - 1; x++) {
@@ -344,7 +365,8 @@ function innenFelder(k: RegionKarte): Punkt[] {
  * dort, wo man sie natürlich findet: der Hammer in der Schmiede, die Milch im Haus, der Fisch am Wasser, das Feuerholz am Stumpf.
  * `ort` fehlt für Stücke, die draußen auf der Regionskarte liegen, sonst ist es der Innenraum.
  */
-export function gegenstandPlaetze(k: RegionKarte, region: string, texte: Record<string, WesenText>, wesenOrt: Map<string, Punkt>, leute: Punkt[] = leuteAuf(region)): { schluessel: string; gegenstand: string; p: Punkt; ort?: string }[] {
+export function gegenstandPlaetze(karte: RegionKarte, region: string, texte: Record<string, WesenText>, wesenOrt: Map<string, Punkt>, leute: Punkt[] = leuteAuf(region)): { schluessel: string; gegenstand: string; p: Punkt; ort?: string }[] {
+  const k = platzKarte(karte);
   const rnd = zufallAus(region + ":dinge");
   // nichts liegt auf oder neben Leuten und Wesen; untereinander halten die Gegenstände Abstand (Poisson-Scheiben)
   const belegt: Punkt[] = [...leute, ...wesenOrt.values()];
@@ -561,7 +583,7 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; /** 3D-Figur
       satz: { de: "Unter dem Eis liegt eine zweite Welt. Wenn es knackt, ruft sie.", en: "Beneath the ice lies a second world. When it cracks, it is calling." } },
     { id: "hueter", figur: "bes_hueter_ice", look: "waechter_w", p: [58, 35], name: { de: "Gletscherhüterin Anuk", en: "Anuk, keeper of the glacier" } },
   ],
-  // Himmel (Stufe 5): vom Gipfel des Gebirges aus; Plätze wie SKY_LEUTE
+  // Himmel (Stufe 5): nur durch das Himmelstor (himmel.ts); Plätze wie SKY_LEUTE
   sky: [
     { id: "haendler", figur: "merchant", look: "haendler_w", p: [12, 29], name: { de: "Wolkenhändlerin Zephyra", en: "Zephyra the cloud trader" }, laden: "waren",
       satz: { de: "Ich handle mit Dingen, die leichter sind als Luft. Die Preise dagegen sind schwer.", en: "I trade in things lighter than air. The prices, however, are heavy." } },
@@ -580,7 +602,7 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; /** 3D-Figur
     { id: "seelenfuehrerin", figur: "mage", look: "gelehrte_w", p: [24, 12], name: { de: "Seelenführerin Ianthe", en: "Ianthe the soul guide" },
       satz: { de: "In fast jeder Kultur bringt jemand die Seelen hinüber: ein Hund, ein Fährmann, ein Bote in Schwarz und Weiß.", en: "In almost every culture someone guides the souls across: a dog, a ferryman, a messenger in black and white." } },
     { id: "knochenleser", figur: "alchemist", look: "druide_m", p: [32, 26], name: { de: "Knochenleser Morten", en: "Morten the bone reader" },
-      satz: { de: "In der Halle wird gewogen, was ein Leben wert war. Ägypten wog das Herz gegen eine Feder.", en: "In the hall they weigh what a life was worth. Egypt weighed the heart against a feather." } },
+      satz: { de: "Das hier ist Hels Halle. Wer nicht im Kampf fiel, kam in den Nebel. Hör genau hin: Unter dem Eis nagt Nidhöggr an den Wurzeln der Welt.", en: "This is Hel's hall. Whoever did not fall in battle came into the mist. Listen closely: beneath the ice, Nidhogg gnaws at the roots of the world." } },
     { id: "glutwaechter", figur: "townsfolk_m", look: "schmied_m", p: [42, 10], name: { de: "Glutwächter Brann", en: "Brann the ember warden" },
       satz: { de: "Bleib vom Glutsee weg. Was dort unten liegt, hat sich selbst in den Schwanz gebissen, um nicht wieder aufzuwachen.", en: "Keep away from the ember lake. What lies down there bit its own tail so it would not wake again." } },
     { id: "hueter", figur: "bes_hueter_underworld", look: "adlige_w", p: [49, 19], name: { de: "Schattenfürstin Nyx", en: "Nyx, princess of shadows" } },
@@ -616,7 +638,7 @@ export const NACHBARN: Record<string, string[]> = {
   rainforest: ["village_southeast_asia", "village_americas"],   // Stufe 4
   sea: ["waters", "village_oceania"],                          // Stufe 4: vom Hafen aus, mit dem Boot
   ice: ["mountains", "village_steppe"],                        // Stufe 5
-  sky: ["mountains"],                                          // Stufe 5: vom Gipfel aus
+  sky: ["mountains"],                                          // Stufe 5: kein Weg (OHNE_WEG), zählt nur für Decks und Verliese
 };
 
 // Kulturdörfer: Nachbarn aus kulturdaten.ts, in beide Richtungen
@@ -629,8 +651,13 @@ for (const d of KULTURDOERFER) {
  * Wege gelten in beide Richtungen, auch wenn NACHBARN nur eine nennt (die neuen Gebiete wie Wüste oder Eis). NACHBARN selbst bleibt
  * so: Daraus ziehen auch die Gegnerdecks und die Angreifer der Verliese ihre Wesen.
  */
-const WEGE: Record<string, string[]> = Object.fromEntries(Object.keys(NACHBARN).map(r =>
-  [r, [...new Set([...NACHBARN[r], ...Object.keys(NACHBARN).filter(o => NACHBARN[o].includes(r))])]]));
+/**
+ * Dorthin führt kein Weg am Kartenrand: in den Himmel nur das Himmelstor (himmel.ts). Die Kartendateien behalten den Pfad zum Rand,
+ * weil Umland und Verstecke daran hängen; der Ausgang fällt weg (weltbau.ts), das Stück hinter dem Rundweg wächst zu (umland.ts).
+ */
+export const OHNE_WEG = new Set(["sky"]);
+export const WEGE: Record<string, string[]> = Object.fromEntries(Object.keys(NACHBARN).map(r =>
+  [r, OHNE_WEG.has(r) ? [] : [...new Set([...NACHBARN[r], ...Object.keys(NACHBARN).filter(o => NACHBARN[o].includes(r))])].filter(o => !OHNE_WEG.has(o))]));
 
 /** Darf man den Weg am Kartenrand von `hier` nach `ziel` schon gehen? Hauptstadt und Dorf sind immer verbunden. */
 export function wegOffen(s: Stand, hier: string, ziel: string): boolean {
@@ -652,6 +679,7 @@ export function reiseZiele(s: Stand, hier: string): { region: string; offen: boo
   const besiegt = s.hueter ?? [];
   const ziele = new Set([...(WEGE[hier] ?? []), ...besiegt.flatMap(r => WEGE[r] ?? []), ...besiegt, "village"]);
   ziele.delete(hier);
+  for (const o of OHNE_WEG) ziele.delete(o);
   return [...ziele].map(region => {
     const ueber = besiegt.find(r => r === region || WEGE[r]?.includes(region));
     return { region, offen: region === "village" || !!ueber, gebaut: (SPIELBARE_REGIONEN as readonly string[]).includes(region), ueber: ueber ?? hier };

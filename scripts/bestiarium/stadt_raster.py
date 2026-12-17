@@ -25,7 +25,7 @@ import os
 import random
 
 B, H = 76, 58
-BODEN = set(".,bf:*sxyu")
+BODEN = set(".,bf:*sxyu/")
 rnd = random.Random(1203)
 g = [["." for _ in range(B)] for _ in range(H)]
 objekte = []

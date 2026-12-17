@@ -5,9 +5,11 @@
  *
  * Ablauf in der Datei: Vorderseite = Thema und Überschrift, Klick deckt die Fakten auf;
  * »Gewusst« / »Nochmal« sortiert, am Ende lassen sich die »Nochmal«-Karten wiederholen.
- * Das Skript baut alles mit textContent, Kartentexte werden nie als HTML gelesen.
+ * Das Skript baut alles mit textContent, Kartentexte werden nie als HTML gelesen. Ausnahme: Texte
+ * mit Formeln werden hier schon als MathML gesetzt (alsHtml maskiert alles andere) und liegen in `mathe`.
  */
 import { farbe, themenFarben, type Kartensatz } from "./satz";
+import { alsHtml } from "./formel";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -39,6 +41,8 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .strich{width:44px;height:4px;border-radius:2px;margin:0 0 14px}
 .hinweis{color:#5a6880;font-size:.9rem;margin-top:14px}
 ul{margin:0;padding:0;list-style:none}
+li>span{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;padding:.3em 0;margin:-.15em 0}
+math{font-size:1.05em}
 li{display:flex;gap:10px;font-size:1.15rem;line-height:1.4;margin:0 0 10px}
 li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);margin-top:.5em}
 .knoepfe{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -58,6 +62,8 @@ const SKRIPT = `
   var D = JSON.parse(document.getElementById("daten").textContent);
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  // Text mit Formeln steht fertig gesetzt in D.mathe, alles andere bleibt reiner Text.
+  function setze(e, text) { if (Object.prototype.hasOwnProperty.call(D.mathe, text)) e.innerHTML = D.mathe[text]; else e.textContent = text; return e; }
 
   var themen = [];
   D.karten.forEach(function (k) { if (themen.indexOf(k.thema) < 0) themen.push(k.thema); });
@@ -132,9 +138,9 @@ const SKRIPT = `
     karte.appendChild(band);
     var inh = el("div", "inhalt");
     var kopf = k.titel || (zeigeFakten ? "" : k.thema);
-    if (kopf) { inh.appendChild(el("h2", "titel", kopf)); var st = el("div", "strich"); st.style.background = k.farbe; inh.appendChild(st); }
+    if (kopf) { inh.appendChild(setze(el("h2", "titel"), kopf)); var st = el("div", "strich"); st.style.background = k.farbe; inh.appendChild(st); }
     if (zeigeFakten) {
-      var ul = el("ul"); k.fakten.forEach(function (f) { ul.appendChild(el("li", null, f)); }); inh.appendChild(ul);
+      var ul = el("ul"); k.fakten.forEach(function (f) { var li = el("li"); li.appendChild(setze(el("span"), f)); ul.appendChild(li); }); inh.appendChild(ul);
     } else inh.appendChild(el("div", "hinweis", "Was weißt du dazu? Tippen zum Aufdecken."));
     karte.appendChild(inh);
     karte.onclick = function () { if (!gleich) { offen = !offen; zeigen(); } };
@@ -203,8 +209,10 @@ const SKRIPT = `
 /** Der ganze Kartensatz als eine HTML-Datei zum Lernen. */
 export function kartenHtml(satz: Kartensatz): string {
   const farben = themenFarben(satz.karten);
+  const texte = satz.karten.flatMap(k => [k.titel, ...k.fakten]);
   const daten = {
     titel: satz.titel, fach: satz.fach,
+    mathe: Object.fromEntries(texte.filter(t => t.includes("$")).map(t => [t, alsHtml(t)])),
     karten: satz.karten.map(k => ({ id: k.id, thema: k.thema, titel: k.titel, icon: k.icon, fakten: k.fakten, farbe: `rgb(${farbe(farben, k).join(",")})` })),
   };
   return `<!DOCTYPE html>

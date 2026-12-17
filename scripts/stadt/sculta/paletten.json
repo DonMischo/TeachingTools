@@ -1,0 +1,18 @@
+{
+  "haus1_siedler": {
+    "lehm": { "wand_putz": "#e8b979", "laden_holz": "#2f7d4f", "tuer_holz": "#8a3b23" },
+    "kalk": { "wand_putz": "#f4efe2", "laden_holz": "#2b63b8", "tuer_holz": "#2b63b8", "dach_stroh": "#d99a2b" }
+  },
+  "haus2_handwerker": {
+    "ocker": { "wand_putz": "#f6cf6a", "tuer_holz": "#2f7d4f", "laden_holz": "#2f7d4f" },
+    "himmel": { "wand_putz": "#a9d4ee", "tuer_holz": "#8a3b23", "laden_holz": "#c8382c", "dach_ziegel": "#c9432a" }
+  },
+  "haus3_buerger": {
+    "salbei": { "wand_putz": "#8fc4a0", "tuer_holz": "#7a2f2f" },
+    "veilchen": { "wand_putz": "#b7a2d8", "tuer_holz": "#2f5c4a", "dach_schiefer": "#3b4f86" }
+  },
+  "haus4_patrizier": {
+    "rosenrot": { "wand_putz": "#d9685c", "tuer_holz": "#20345e" },
+    "meerblau": { "wand_putz": "#6fa8d6", "tuer_holz": "#5a2a20" }
+  }
+}

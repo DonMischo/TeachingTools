@@ -93,7 +93,7 @@ type Reiter = "welt" | "buch" | "tausch" | "duelle";
 /** Tasche und Karte sind Fenster über der Welt: I oder B öffnet und schließt die Tasche, M die Karte, Esc schließt beides */
 type Popup = "karte" | "tasche";
 /** Darstellung der Welt: 3D im Bilderbuch-Stil oder die ruhige Kachelkarte (weniger Reize, alles auf einen Blick) */
-type Stil = "3d" | "kachel";
+type Stil = "3d" | "iso" | "kachel";
 /** Wer einem gegenübersteht: Wesen, Hüter, Trainer, Mimik oder das Wesen im Innersten eines Verlieses */
 type Gegner = { gegner: string; /** eine Jagd hat dich eingeholt: Duell mit Nachteil (jagd.ts) */ nachteil?: boolean; legende?: string; stufe: Stufe; wesen?: Karte; hueter?: boolean; /** Stufenprüfung (Stufe, die man besteht): der vierte Hüter */ pruefung?: number; /** Truhe, in der die Mimik sitzt */ truhe?: string;
   /** Stufe des Gegners (1 Lehrling … 5 Erzmeister) und sein Schwerpunkt */ rang?: StufeNr; fokus?: Wert; /** Kennung des Trainers (Meister in der Welt): "<ort>:<id>" */ trainer?: string;
@@ -156,6 +156,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const [stand, setStand] = useGemerkt<Stand>("hp_bestiarium", leererStand());
   const [sprache, setSprache] = useGemerkt<Sprache>("hp_bestiarium_sprache", "de");
   const [stil, setStil] = useGemerkt<Stil>("hp_bestiarium_stil", "3d");
+  /** 3D-Bühne: frei (3D) oder isometrisch im Pixelstil wie Diablo (Iso); beide zeigen dieselbe Welt */
+  const drei = stil !== "kachel";
   const [pixelLook, setPixelLook] = useGemerkt<PixelLook>("hp_bestiarium_pixel", "neu");
   useEffect(() => { setzePixelLook(pixelLook); }, [pixelLook]);
   const [figurId, setFigurId] = useGemerkt<string>("hp_bestiarium_figur2d", STANDARD_FIGUR);
@@ -608,7 +610,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
 
   /** 3D: Wirbel in den Ruinenbögen, die in ein Verlies führen. Mitte des Bogens wie in der Szene: Ecke des Verstecks + halber Grundriss */
   const wirbel3d = useMemo(() => {
-    if (stil !== "3d") return undefined;
+    if (!drei) return undefined;
     const aus: { x: number; y: number; an: boolean }[] = [];
     for (const st of stellenHier) {
       const v = welt.umland[region]?.verstecke[st.nr];
@@ -661,23 +663,23 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     // Verstecke: Man kann sie untersuchen; eine Marke daneben zeigt, was es dort zu tun gibt
     for (const st of stellenHier) {
       const ruht = (stand.gesucht?.[`${region}:${st.nr}`]?.zeit ?? 0) + SUCH_PAUSE_MS > jetzt;
-      os.push({ id: `v:${st.nr}`, p: st.marke, art: "person", modell: stil === "3d" && st.tat === "verlies" && st.art !== "ruinenbogen", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
-        render: nah => (stil === "3d" && st.tat === "verlies" && st.art !== "ruinenbogen")
+      os.push({ id: `v:${st.nr}`, p: st.marke, art: "person", modell: drei && st.tat === "verlies" && st.art !== "ruinenbogen", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
+        render: nah => (drei && st.tat === "verlies" && st.art !== "ruinenbogen")
           // 3D: Der Höhleneingang steht als Modell auf dem Boden. Statt eines schwebenden 🕳️ ist das Modell selbst die Fläche zum Anklicken
           ? <span aria-hidden style={{ display: "block", width: 64, height: 52, borderRadius: "50%", boxShadow: nah ? "0 0 14px 4px rgba(160,140,255,.55)" : "none", transition: "box-shadow .2s" }} />
           : <span aria-hidden style={{ fontSize: 18, opacity: nah ? 1 : ruht && !st.tat ? 0.3 : 0.7, filter: "drop-shadow(0 1px 1px rgba(0,0,0,.6))" }}>{(st.tat && STELLEN_ICON[st.tat]) || "🔍"}</span> });
       // Ruinenbogen, der in ein Verlies führt: im Bogen steht derselbe Wirbel wie am Teleportstein (ruhend: dunkel und träge).
       // 3D: Den Wirbel zeichnet die Szene flach in den Durchgang (wirbel3d); hier bleibt nur die Fläche zum Anklicken
       if (st.art === "ruinenbogen" && st.tat === "verlies")
-        os.push({ id: `v:${st.nr}:wirbel`, p: [st.p[0], st.p[1] - 1], art: "person", modell: stil === "3d", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
-          render: nah => stil === "3d"
+        os.push({ id: `v:${st.nr}:wirbel`, p: [st.p[0], st.p[1] - 1], art: "person", modell: drei, label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
+          render: nah => drei
             ? <span aria-hidden style={{ display: "block", width: 40, height: 48, borderRadius: "40%", boxShadow: nah ? "0 0 14px 4px rgba(160,140,255,.5)" : "none", transition: "box-shadow .2s" }} />
             : <Nexus an={!ruht} bogen /> });
     }
     // Teleportstein (gemalt in der Karte): leuchtet, sobald er berührt wurde
     // 3D: Den Wirbel zeichnet die Szene über dem Becken des Portals (drei/nexus.ts); hier bleibt nur die Fläche zum Anklicken
     if (karte.stein) os.push({ id: "r:stein", p: karte.stein, art: "person", label: de ? "Teleportstein" : "Teleport stone", ueber: true,
-      render: nah => stil === "3d"
+      render: nah => drei
         ? <span aria-hidden style={{ display: "block", width: 72, height: 56, borderRadius: "50%", boxShadow: nah ? "0 0 16px 5px rgba(104,192,255,.55)" : "none", transition: "box-shadow .2s" }} />
         : <Nexus an={inStadt || !!stand.steine?.includes(region)} /> });
     // Ritualkreis auf dem Friedhof (gemalt bzw. Modell in 3D): Er glimmt, sobald man stark genug ist und Totenkerzen dabeihat
@@ -692,8 +694,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     for (const tor of HIMMELSTORE) {
       if (tor.ort !== ortId) continue;
       const offen = torZustand(stand, tor) === "offen";
-      os.push({ id: "g:tor", p: imUmland(welt, ortId, [tor.x + 1, tor.y]), art: "person", modell: stil === "3d", label: de ? "Himmelstor" : "Gate of heaven",
-        render: nah => stil === "3d"
+      os.push({ id: "g:tor", p: imUmland(welt, ortId, [tor.x + 1, tor.y]), art: "person", modell: drei, label: de ? "Himmelstor" : "Gate of heaven",
+        render: nah => drei
           ? <span aria-hidden style={{ display: "block", width: 56, height: 56, borderRadius: "40%", boxShadow: nah ? "0 0 16px 5px rgba(255,235,170,.55)" : "none", transition: "box-shadow .2s" }} />
           : <span aria-hidden style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", width: 56, height: 62, border: "6px solid #e6b94f", borderBottom: "none", borderRadius: "28px 28px 0 0", boxShadow: offen || nah ? "0 0 0 2px #6b5220, 0 0 14px 5px rgba(255,205,80,.65)" : "0 0 0 2px #6b5220" }}><Nexus an={offen} bogen /></span> });
     }
@@ -722,7 +724,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     // Lager in der Wildnis: Bettrolle und Feuer (Kachelbild; in 3D steht es in der Szene). Ansprechen: schlafen oder abbauen
     if (stand.lager && stand.lager.ort === ortId) {
       os.push({ id: "l:lager", p: stand.lager.p, art: "person", label: de ? "Lager" : "Camp",
-        render: () => stil === "3d" ? <span aria-hidden style={{ display: "block", width: 40, height: 28 }} /> : <LagerBild /> });
+        render: () => drei ? <span aria-hidden style={{ display: "block", width: 40, height: 28 }} /> : <LagerBild /> });
     }
     // Türen und Wege zum Kartenrand: wer darauf tritt, geht hindurch
     for (const tu of karte.tueren ?? []) {
@@ -1238,13 +1240,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             onClick={lagerAufbauen}>
             🏕️ {de ? "Lager aufschlagen" : "Make camp"}</button>
         )}
-        {reiter === "welt" && stil === "3d" && <AvatarWahl avatar={avatar} onWahl={a => setAvatar(alsMensch(a))} nurMenschen rechts />}
-        {reiter === "welt" && stil !== "3d" && <FigurWahl figur={figurId} sprache={sprache} onWahl={setFigurId} />}
+        {reiter === "welt" && drei && <AvatarWahl avatar={avatar} onWahl={a => setAvatar(alsMensch(a))} nurMenschen rechts />}
+        {reiter === "welt" && !drei && <FigurWahl figur={figurId} sprache={sprache} onWahl={setFigurId} />}
         {reiter === "welt" && (
           <div className="inline-flex items-center gap-1 rounded-xl border border-line p-1 bg-surface text-sm ml-auto" role="group" aria-label={de ? "Darstellung" : "View"}>
-            {([["3d", "3D"], ["kachel", de ? "Kacheln" : "Tiles"]] as [Stil, string][]).map(([x, l]) => (
+            {([["3d", "3D"], ["iso", "Iso"], ["kachel", de ? "Kacheln" : "Tiles"]] as [Stil, string][]).map(([x, l]) => (
               <button key={x} type="button" onClick={() => setStil(x)} aria-pressed={stil === x} className={`px-2 py-0.5 rounded-lg ${stil === x ? "bg-accent text-accent-fg" : ""}`}
-                title={x === "3d" ? (de ? "3D-Bühne im Bilderbuch-Stil" : "3D stage in storybook style") : de ? "Ruhige Kachelkarte: weniger Bewegung, alles auf einen Blick" : "Calm tile map: less motion, everything at a glance"}>{l}</button>
+                title={x === "3d" ? (de ? "3D-Bühne im Bilderbuch-Stil" : "3D stage in storybook style") : x === "iso" ? (de ? "Isometrisch im Pixelstil wie Diablo: dieselbe 3D-Welt schräg von oben, mit Höhen und Treppen (Mausrad zoomt)" : "Isometric pixel style like Diablo: the same 3D world from above at an angle, with heights and stairs (wheel zooms)") : de ? "Ruhige Kachelkarte: weniger Bewegung, alles auf einen Blick" : "Calm tile map: less motion, everything at a glance"}>{l}</button>
             ))}
             <button type="button" onClick={() => setPixelLook(pixelLook === "neu" ? "klassisch" : "neu")} aria-pressed={pixelLook === "klassisch"} className="px-2 py-0.5 rounded-lg border-l border-line"
               title={de ? "Pixelbilder: »neu« mit Chibi-Figuren und eigenen Bauten in den neuen Gebieten, »klassisch« wie vorher" : "Pixel art: “new” with chibi figures and their own buildings in the new regions, “classic” as before"}>
@@ -1256,7 +1258,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
                 {kamera === "hinter" ? (de ? "🎥 Dritte Person" : "🎥 Third person") : de ? "🎥 Von oben" : "🎥 Overhead"}
               </button>
             )}
-            {stil === "3d" && (
+            {drei && (
               <button type="button" onClick={() => setDetail(detail === 1 ? 0 : 1)} aria-pressed={detail === 1} className="px-2 py-0.5 rounded-lg border-l border-line"
                 title={de ? "Details: »fein« mit Schatten, »sparsam« für Tablets und ältere Geräte" : "Detail: “fine” with shadows, “light” for tablets and older devices"}>
                 {detail === 1 ? (de ? "✨ fein" : "✨ fine") : de ? "🍃 sparsam" : "🍃 light"}
@@ -1457,8 +1459,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-xl"
               style={{ opacity: istDunkel(stand, ortId) ? 1 : dunkel, background: istDunkel(stand, ortId) ? "radial-gradient(ellipse at center, rgba(8,10,28,.55) 0%, rgba(4,6,18,.86) 100%)" : "rgba(14,18,52,.42)", mixBlendMode: "multiply", transition: "opacity .6s" }} />
           )}
-          {stil === "3d" && webglDa()
-            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} steinAn={inStadt || !!stand.steine?.includes(region)} wirbel={wirbel3d} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={kamera} onKamera={setKamera} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
+          {drei && webglDa()
+            ? <Welt3D key={ortId + welt.saat + (stil === "iso" ? ":iso" : "")} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} steinAn={inStadt || !!stand.steine?.includes(region)} wirbel={wirbel3d} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={stil === "iso" ? "iso" : kamera} onKamera={k => { if (k !== "iso") setKamera(k); }} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
                 hinweis={{ laden: de ? "Die Welt wird aufgebaut …" : "Building the world …", fehler: de ? "Die 3D-Ansicht lässt sich hier nicht starten. Wähle oben »Kacheln«." : "The 3D view cannot start here. Choose “Tiles” above." }} />
             : <Welt figur={figurId} nacht={dunkel} fackel={fackelAn(stand)} traegt={getragenSichtbar(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={kachelKarte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}

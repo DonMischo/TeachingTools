@@ -49,11 +49,11 @@
       },
       {
         "label": "📐 Planen",
-        "text": "Sieben Aufträge: römische Kolonie, mittelalterliche Marktstadt, Eisenbahnstadt im Westen der USA, Altstadt ins Industriezeitalter bringen, Straßenbahnstadt zur Autostadt machen, Residenzstadt planen, Festungsstadt bauen. Links Werkzeuge (Straßenarten, Mauer, Rechteck-Mauer, Straßenraster, Bauwerke, Entfernen). »✔ Prüfen« bewertet jede Regel mit ✅/❌, Hinweis und »Warum?« — aufklappen markiert die Stelle in der Karte. »💡 Beispiel« zeigt die gewachsene Stadt auf demselben Gelände."
+        "text": "»neu«: Fünf Aufträge im Aufbauspiel — Marktflecken gründen, Tuchmacherstadt, Bürger mit Kirche und Rathaus am Markt, Stadt der kurzen Wege, Domstadt. Jeder beginnt auf leerem Land und hat seinen eigenen Spielstand; »✔ Prüfen« bewertet die Stadt, wie sie gerade dasteht (Sterne, Hinweis, »Warum?«). »klassisch« zum Zeichnen: Sieben Aufträge: römische Kolonie, mittelalterliche Marktstadt, Eisenbahnstadt im Westen der USA, Altstadt ins Industriezeitalter bringen, Straßenbahnstadt zur Autostadt machen, Residenzstadt planen, Festungsstadt bauen. Links Werkzeuge (Straßenarten, Mauer, Rechteck-Mauer, Straßenraster, Bauwerke, Entfernen). »✔ Prüfen« bewertet jede Regel mit ✅/❌, Hinweis und »Warum?« — aufklappen markiert die Stelle in der Karte. »💡 Beispiel« zeigt die gewachsene Stadt auf demselben Gelände."
       },
       {
         "label": "🧱 Sandkasten",
-        "text": "Frei bauen mit allen Werkzeugen und Bauwerken des gewählten Stils, auch Viertel malen (Altstadt, Gründerzeit, CBD, Suburbs …) — die Häuser entstehen passend dazu. »Prüfen als …« vergleicht den Plan mit einem Regelsatz."
+        "text": "»neu«: das Aufbauspiel ohne Kosten — alle Gebäude sind von Anfang an frei, Waren und Siedler gehen nie aus. Die Dienste zählen weiter: Ohne Kapelle, Kirche oder Badehaus in der Nähe steigen die Häuser nicht auf. So probiert man aus, was ein Standort bewirkt. »klassisch«: Frei bauen mit allen Werkzeugen und Bauwerken des gewählten Stils, auch Viertel malen (Altstadt, Gründerzeit, CBD, Suburbs …) — die Häuser entstehen passend dazu. »Prüfen als …« vergleicht den Plan mit einem Regelsatz."
       },
       {
         "label": "✏️ Zeichnen",
@@ -66,6 +66,10 @@
       {
         "label": "🛩️ 3D-Flug",
         "text": "Die Stadt als Voxel-Landschaft (2048² Pixel): W/A/S/D fliegen, Q/E Höhe, Maus ziehen schaut, »Rundflug« kreist von selbst. Häuser mit Satteldach und Fassade (Fenster ab vier Geschossen), Wälder, ebene Wasserflächen, Licht aus Südwesten."
+      },
+      {
+        "label": "🏰 Aufbau",
+        "text": "»neu« (europäische Stadt): Du setzt Marktplatz, Brunnen, Betriebe und öffentliche Gebäude, die Häuser und Wege entstehen darum herum. Waren laufen in Ketten (Schäferei → Weberei, Bauernhof → Mühle → Bäckerei, Lehmgrube → Ziegelei). Sind Dienste und Waren da, steigen die Häuser auf: Siedler, Handwerker, Bürger, Patrizier; die Dachfarbe zeigt den Stand, am Ende steht der Dom. Ein Klick auf ein Haus zeigt, was zum Aufstieg fehlt, ein Klick auf ein Gebäude Erzeugung und Einzugsbereich. Der Spielstand bleibt je Gelände auf dem Gerät. »klassisch« ist der bisherige Aufbau mit allen Stadttypen, Dörfern, Berufen und Handel. Tasten: Ziehen oder W/A/S/D verschiebt, rechte Maustaste oder Q/E dreht, Mausrad zoomt, Leertaste Pause, 1/2/3 Tempo, Entf reißt Gewähltes ab."
       },
       {
         "label": "📱 Mitmachen",

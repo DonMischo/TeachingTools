@@ -192,34 +192,101 @@ SKY_START, SKY_STEIN = (3, 30), (7, 27)
 SKY_LEUTE = {"haendler": (12, 29), "wolkenhirtin": (24, 14), "torwaechter": (35, 21), "mondwaechter": (50, 9), "hueter": (56, 21)}
 
 
+#: Ausgang am Südrand (welt_verbinden.py, zum Gebirge): Das Spiel schaltet ihn ab (welt.ts OHNE_WEG), Umland und Verstecke hängen daran
+SKY_AUSGANG = (18, H - 1)
+#: Himmelstor (lib/bestiarium/himmel.ts): Bogen ab (12, 19), drei Felder breit, Ankunft (13, 20)
+SKY_TOR = (12, 19)
+
+
+def _wolkenbank(r, cx, cy, rx, ry, z=".", zacken=0.22):
+    """Eine Wolkenbank bzw. Plattform: eine Ellipse mit ausgefranstem Rand (je Winkel ein anderer Radius)"""
+    import math
+    wellen = [(r.rnd.uniform(0.5, 1.5), r.rnd.uniform(0, 6.3)) for _ in range(3)]
+    for y in range(max(1, cy - ry - 2), min(H - 1, cy + ry + 3)):
+        for x in range(max(1, cx - rx - 2), min(B - 1, cx + rx + 3)):
+            a = math.atan2((y - cy) / ry, (x - cx) / rx)
+            f = 1 + zacken * sum(math.sin(a * (i + 2) * k + p) for i, (k, p) in enumerate(wellen)) / 3
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= f * f:
+                r.g[y][x] = z
+
+
+def _steg(r, punkte, z=".", breit=3):
+    """Ein Steg (Wolkenbrücke oder schwebender Steinpfad) über die Leere, `breit` Felder breit, durch die Punkte"""
+    for (x0, y0), (x1, y1) in zip(punkte, punkte[1:]):
+        n = max(abs(x1 - x0), abs(y1 - y0), 1)
+        for i in range(n + 1):
+            x, y = round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n)
+            for dy in range(-(breit // 2), breit - breit // 2):
+                for dx in range(-(breit // 2), breit - breit // 2):
+                    if 0 < x + dx < B - 1 and 0 < y + dy < H - 1:
+                        r.g[y + dy][x + dx] = z
+
+
 def himmel():
-    r = Raster(B, H, 8484, lambda x: ".")
-    rand(r, baum=0.9)
-    r.weg([(1, 30), (34, 30), (34, 21), (60, 21)])
-    r.weg([(12, 30), (12, 38)])
-    r.weg([(24, 30), (24, 14)])
-    r.weg([(34, 21), (34, 8), (50, 8)])
-    # Tempelhof des Himmelreichs
-    rechteck(r, 40, 7, 58, 34, "s", fuellen="s")
-    for y in range(10, 33, 4):
-        for x in (43, 55):
-            r.objekt("statue" if (x + y) % 2 else "statue2", x, y)
+    """Himmel: Im Westen Wolkenfelder am hellen Taghimmel, nach Osten werden die Wolken zu Inseln, und hinter dem Torwächter führen
+    schwebende Steinpfade über die sternklare Leere zum Himmelreich. `T` ist hier Luft: nicht begehbar, gemalt als offener Himmel
+    (karte_malen.py himmel_luft, im Umland umlandBild.ts), im Westen taghell, nach Osten (LEERE_AB) die Leere mit Sternen."""
+    r = Raster(B, H, 8484, lambda x: "T")
+    # ── Wolkenfelder (Westen) ──
+    _wolkenbank(r, 7, 29, 7, 6)                                     # Ankunft: Start, Teleportstein, Händlerin
+    _wolkenbank(r, 6, 9, 6, 4)                                      # das Wolkenhaus im Nordwesten
+    _wolkenbank(r, 13, 19, 5, 4)                                    # das Himmelstor
+    _wolkenbank(r, 19, 37, 6, 4)                                    # der Wolkenhof
+    _wolkenbank(r, 24, 14, 6, 5)                                    # die Wolkenhirtin und ihre Herde
+    _wolkenbank(r, 25, 28, 5, 4)
+    _wolkenbank(r, 16, 5, 4, 2)
+    _steg(r, [(9, 26), (12, 22)])                                   # Ankunft → Tor
+    _steg(r, [(8, 13), (11, 17)])                                   # Haus → Tor
+    _steg(r, [(17, 18), (20, 16)])                                  # Tor → Hirtin
+    _steg(r, [(12, 30), (16, 34)])                                  # Ankunft → Hof
+    _steg(r, [(13, 29), (21, 28)])                                  # Ankunft → Wolkenbank in der Mitte
+    _steg(r, [(24, 24), (24, 19)])                                  # Mitte → Hirtin
+    _steg(r, [(10, 7), (13, 5)])
+    _steg(r, [(18, 41), (18, H - 2)])                               # zum Südrand (Ausgang zum Gebirge)
+    # ── Übergang: Die Wolken zerfallen in Inseln, dahinter beginnt der Stein ──
+    _wolkenbank(r, 30, 21, 3, 2)
+    _wolkenbank(r, 29, 9, 3, 2)
+    _steg(r, [(28, 25), (30, 22), (33, 21)])                        # Wolkeninsel → Plattform des Torwächters
+    _steg(r, [(28, 12), (29, 10)])
+    _steg(r, [(31, 9), (36, 9), (39, 11)], breit=2)
+    _wolkenbank(r, 35, 21, 3, 3, "s", zacken=0.08)                  # Plattform des Torwächters
+    # ── Himmelreich (Osten): schwebende Steinpfade, drei Felder breit, und Plattformen ──
+    _steg(r, [(37, 21), (59, 21)], "s", breit=5)                     # Prachtstraße zur Hüterin, Statuen an ihren Rändern
+    _steg(r, [(48, 7), (48, 34)], "s")                              # Längsweg
+    _wolkenbank(r, 50, 8, 6, 3, "s", zacken=0.06)                   # Mondplattform (Mondwächter)
+    _wolkenbank(r, 49, 15, 4, 2, "s", zacken=0.06)                  # Brunnenplattform
+    _wolkenbank(r, 56, 21, 4, 4, "s", zacken=0.06)                  # Thron der Hüterin
+    _wolkenbank(r, 52, 28, 5, 3, "s", zacken=0.06)                  # Gruftplattform
+    _wolkenbank(r, 41, 14, 3, 3, "s", zacken=0.06)                  # Turmplattform Nord
+    _wolkenbank(r, 41, 30, 3, 3, "s", zacken=0.06)                  # Turmplattform Süd
+    _steg(r, [(43, 14), (47, 14)], "s")
+    _steg(r, [(43, 30), (47, 30)], "s")
+    _steg(r, [(48, 34), (48, 36), (55, 36), (55, 31)], "s", breit=2)   # Rundgang im Süden
+    _steg(r, [(39, 11), (41, 11)], "s", breit=2)                    # Wolkensteg im Norden landet an der Turmplattform
     r.objekt("turm", 39, 12)
     r.objekt("turm", 39, 28)
     r.objekt("brunnen", 48, 14)
     r.objekt("gruft", 51, 26)
-    r.objekt("statue", 48, 20)
-    r.objekt("statue2", 51, 20)
-    oeffnen(r, [(x, 21) for x in (36, 37, 38, 39, 40)], "s")
-    ellipse_frei(r, 8, 16, 3, 2, "~")
-    ellipse_frei(r, 28, 36, 4, 2, "~")
-    ellipse_frei(r, 20, 6, 2, 1, "~")
+    for x in (44, 52):
+        r.objekt("statue" if x % 4 else "statue2", x, 19)
+        r.objekt("statue2" if x % 4 else "statue", x, 23)
+    r.objekt("statue", 46, 7); r.objekt("statue2", 54, 7)
+    # Häuser der Wolkenfelder
     r.objekt("haus", 3, 8)
     r.objekt("hof", 17, 36)
-    frei = {SKY_START, SKY_STEIN, *SKY_LEUTE.values()}
-    streuen(r, 1, 37, 1, H - 2, "T", 0.13, auf=".")
-    streuen(r, 38, B - 2, 1, H - 2, "T", 0.0, auf=".")
-    schutz(r, frei)
+    # Feste Felder: Wolke unter allen, die dort stehen, und unter dem Tor
+    frei = {SKY_START, SKY_STEIN, *SKY_LEUTE.values(), (13, 20), (12, 20), (14, 20)}
+    for x, y in {(x + dx, y + dy) for x, y in frei for dx in (-1, 0, 1) for dy in (-1, 0, 1)}:
+        if r.g[y][x] == "T":
+            r.g[y][x] = "s" if x >= 33 else "."
+    for x in range(SKY_TOR[0], SKY_TOR[0] + 3):
+        r.g[SKY_TOR[1]][x] = "."
+    # Rand: Luft, nur der Ausgang bleibt offen
+    for x in range(B):
+        r.g[0][x] = r.g[H - 1][x] = "T"
+    for y in range(H):
+        r.g[y][0] = r.g[y][B - 1] = "T"
+    r.g[SKY_AUSGANG[1]][SKY_AUSGANG[0]] = ","
     return r, SKY_START, SKY_STEIN, SKY_LEUTE, {"clouds": [1, 1, 37, H - 2], "heavens": [38, 1, B - 2, H - 2]}
 
 

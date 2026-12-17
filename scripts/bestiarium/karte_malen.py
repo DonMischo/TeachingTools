@@ -36,7 +36,7 @@ T, F, SPALTEN = 16, 2, 40
 S = T * F
 
 # Wie welt.ts: Felder, auf denen man gehen kann
-BEGEHBAR = set(".,bf:*sxyu")
+BEGEHBAR = set(".,bf:*sxyu/")
 GRAS = [0, 0, 0, 0, 360, 361, 400]
 DUNKELGRAS = [1177, 1178, 1217, 1218]
 KACHELN = {"weg": [1201], "feld": [1360, 1361], "pflaster": [63], "hoehle": [HB + 127], "fels": [HB + 42],
@@ -295,6 +295,12 @@ class Maler:
         self.dorn = BUSCH.get(region, "dorn")   # Buschart der kahlen Landschaften
         self.K = karte or json.load(open(os.path.join(KARTEN, f"{region}.json"), encoding="utf-8"))
         self.R, self.B, self.H = self.K["raster"], self.K["breite"], self.K["hoehe"]
+        # Topografie (topografie.py): Der Boden wird eben gemalt (Klippen »K« wie das Feld darunter, Treppen wie Weg), Klippen und Treppen legt
+        # klippen() danach darüber
+        self.stufen = self.K.get("stufen")
+        self.Rtopo = self.R
+        if self.stufen and self.K.get("raster_eben"):
+            self.R = ["".join(e if r == "K" else "," if r == "/" else r for r, e in zip(zr, ze)) for zr, ze in zip(self.R, self.K["raster_eben"])]
         self.PW, self.PH = self.B * S, self.H * S
         self.rnd = random.Random(region)
         self.nr = np.random.default_rng(sum(map(ord, region)))
@@ -882,6 +888,24 @@ class Maler:
                 elif z == "D":
                     self.pflanze(pflanzen.busch("dunkel", rnd), cx + rnd.randint(-6, 6), fy + rnd.randint(-8, 0))
                     self.pflanze(pflanzen.baum(rnd.choice(["dunkeltanne", "dunkel", "dunkeltanne"]), rnd.choice(["s", "m", "m", "l"]), rnd), cx + rnd.randint(-8, 8), fy + rnd.randint(-2, 3))
+        # Kanten der Höhenstufen (klippen): Büsche, Steine und Grasbüschel, zur tieferen Seite gerückt
+        for x, y, seiten in getattr(self, "kanten_deko", []):
+            if R[y][x] in "TD" or not seiten:
+                continue
+            dx = sum(d[0] for d in seiten) * 7
+            dy = -6 if (0, -1) in seiten else 0
+            cx, fy = x * S + 16 + dx + rnd.randint(-3, 3), y * S + 28 + dy + rnd.randint(-3, 2)
+            w = rnd.random()
+            if w > 0.85:   # die Kante zeigt der Umriss; fast überall dazu ein Busch, Stein oder Büschel, damit man sieht: hier geht es nicht weiter
+                continue
+            if w < 0.45:
+                farbton = self.dorn if self.region in TROCKEN else "dunkel" if self.dunkel_bei(cx, fy) else rnd.choice(["linde", "eiche", "linde"])
+                self.pflanze(pflanzen.busch(farbton, rnd, rnd.choice([None, None, None, "#e83838", "#f8f8f8"])), cx, fy)
+            elif w < 0.65:
+                self.schattenfleck(cx, fy - 2, 11, 4, 60)
+                bild.alpha_composite(self.kachel(rnd.choice([207, 208, 209])), (cx - 16, fy - 30))
+            else:
+                bild.alpha_composite(self.kachel(rnd.choice([320, 321, 482, 483])), (x * S + dx, y * S))
         for o in self.K["objekte"]:
             if o["art"] == "ritualkreis":   # auf den Boden gemalt (begehbar), 3 × 3 Felder
                 self.ritualkreis(o["x"], o["y"])
@@ -1194,6 +1218,134 @@ class Maler:
             weiss_alle &= ~wand
         self.felsstufe, self.felsschnee = stufe, weiss_alle
         return Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGBA")
+
+    def klippen(self):
+        """Höhenstufen als natürliche Klippen im Pixelstil. Die Umrisse jeder Stufe werden weich gerundet (nicht Feld für Feld), und wo der
+        Umriss nach Süden schaut, hängt eine Wand von einem Feld Höhe darunter: die Wand folgt dem Umriss, schräge Kanten werden schräge Wände.
+        Mal ist die Wand Fels (Textur der Felswand aus Overworld.png, oben überhängendes Gras, unten ein dunkler Fuß), mal eine Grasböschung.
+        Nach Norden, Osten und Westen nur ein dunkler Umriss mit heller Kante und Schatten. Treppen: die Steintreppe aus dem Tileset.
+        Gemalt in 16 px je Feld, dann auf die Pixelgröße der Karte verdoppelt."""
+        self.kanten_deko = []
+        if not self.stufen:
+            return
+        st = np.array([[int(c) for c in z] for z in self.stufen])
+        H, W = st.shape
+        P, FH = 16, 16
+        bogen = self.bogen[""]
+        rgb = lambda box: np.asarray(bogen.crop(box).convert("RGB")).astype("float32")
+        fels = rgb((5 * 16, 13 * 16, 6 * 16, 14 * 16))
+        # Gestein je Gegend: Eis blaugrau, Friedhof grau (aus der Helligkeit neu getönt), Wüste wärmerer Sandstein
+        grau = {"ice": (0.86, 0.96, 1.12), "graveyard": (0.9, 0.9, 0.95), "mountains": (0.95, 0.95, 1.0)}
+        if self.region in grau:
+            fels = fels.mean(axis=-1, keepdims=True) * np.array(grau[self.region], "float32") * (1.25 if self.region == "ice" else 1.0)
+        elif self.region == "desert":
+            fels = fels * np.array((1.22, 1.02, 0.78), "float32")
+        fels = np.clip(fels, 0, 255)
+        dunkel = np.array((38, 30, 28), "float32")
+        klein = np.asarray(self.bild.convert("RGB").resize((W * P, H * P), Image.NEAREST)).astype("float32")
+        bild = klein.copy()
+        geaendert = np.zeros((H * P, W * P), bool)
+        zufall = np.random.default_rng(sum(map(ord, self.region)) + 77)
+        grob = Image.fromarray((zufall.random((H // 3 + 3, W // 3 + 3)) * 255).astype("uint8")).resize((W * P + 3 * P * 3, H * P + 3 * P * 3), Image.BICUBIC)
+        yy, xx = np.indices((H * P, W * P))
+        # hier eine Grasböschung statt Fels; der Übergang gestreut (Bayer-Raster), damit Fels und Gras ineinander auslaufen
+        bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], "float32") / 16 - 0.5
+        boeschung = (np.asarray(grob).astype("float32")[:H * P, :W * P] / 255) + bayer[yy % 4, xx % 4] * 0.12 > 0.58
+        kron = lambda m: np.kron(m, np.ones((P, P), dtype=bool))
+
+        def setze(maske, farbe):
+            bild[maske] = farbe[maske] if farbe.ndim == 3 else farbe
+            geaendert[maske] = True
+
+        glatt = lambda u: np.clip(u, 0, 1) ** 2 * (3 - 2 * np.clip(u, 0, 1))
+        for L in range(1, st.max() + 1):
+            A = st >= L
+            sued = np.zeros_like(A)
+            sued[:-1] = A[:-1] & (st[1:] < L)   # Kantenfelder mit tieferem Boden im Süden: darin hängt die Wand
+            # weich gerundeter Umriss (Ecken mit etwa einem halben Feld Radius), leicht gewellt
+            f = np.asarray(Image.fromarray((kron(A & ~sued) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(5.5))).astype("float32")
+            f = f + (np.asarray(grob).astype("float32")[7:7 + H * P, 5:5 + W * P] - 128) * 0.35
+            oben = f > 127
+            # Blickrichtung des Umrisses: wie sehr er nach Süden schaut (0 bis 1); danach die Höhe der Wand, die so zu den Enden hin ausläuft
+            fg = np.asarray(Image.fromarray(np.clip(f, 0, 255).astype("uint8")).filter(ImageFilter.GaussianBlur(4))).astype("float32")
+            gy, gx = np.gradient(fg)
+            sued_blick = np.clip(-gy / (np.hypot(gx, gy) + 1e-3), 0, 1)
+            kante_unten = oben & ~np.roll(oben, -1, 0)
+            hoehe = np.zeros(W * P, int)
+            k = np.zeros(oben.shape, int)
+            hm = np.zeros(oben.shape, int)
+            ys, xs = np.nonzero(kante_unten)
+            for y0, x0 in zip(ys, xs):
+                h = int(round(FH * glatt((sued_blick[y0, x0] - 0.12) / 0.55)))
+                for d in range(1, h + 1):
+                    y1 = y0 + d
+                    if y1 >= H * P or oben[y1, x0]:
+                        break
+                    if k[y1, x0] == 0 or d < k[y1, x0]:
+                        k[y1, x0], hm[y1, x0] = d, h
+            wand = k > 0
+            v = np.where(wand, k / np.maximum(hm, 1), 0)   # 0 oben … 1 am Fuß
+            # Fels: Textur der Felswand; oben das überhängende Gras, darunter eine helle, gerundete Lippe, nach unten dunkler (vier Töne)
+            tex = fels[np.clip((v * 15).astype(int), 0, 15), xx % 16]
+            ton = np.select([v < 0.3, v < 0.55, v < 0.8], [1.12, 0.98, 0.84], 0.7)
+            fels_farbe = tex * ton[..., None]
+            gras_oben = klein.copy()
+            for d in range(1, FH + 1):   # Farbe des Grases über der Oberkante
+                gras_oben[k == d] = np.roll(klein, d, axis=0)[k == d]
+            lippe = (k <= 2) | ((k == 3) & ((xx * 7 + yy) % 5 < 2))
+            fels_farbe = np.where(lippe[..., None], gras_oben * 0.82, fels_farbe)
+            # Böschung: das Gras darüber, zur Tiefe hin dunkler, mit Halmstreifen
+            gras = gras_oben * (0.9 - 0.3 * v)[..., None] * np.where(((xx + k // 3) % 6 == 0)[..., None], 0.9, 1.0)
+            farbe = np.where(boeschung[..., None], gras, fels_farbe)
+            fuss = wand & ~np.roll(wand, -1, 0)
+            farbe = np.where(fuss[..., None], farbe * 0.6, farbe)
+            setze(wand, farbe)
+            # weicher Schatten am Fuß (nach Südosten versetzt), dazu ein schmaler Schatten östlich der Kante
+            schatten = np.zeros(oben.shape, "float32")
+            for d in range(1, 7):
+                unter = np.zeros_like(wand)
+                unter[d:, 1:] = fuss[:-d, :-1]
+                schatten = np.maximum(schatten, unter * (1 - d / 7))
+            for d in range(1, 4):
+                rechts = np.zeros_like(oben)
+                rechts[:, d:] = oben[:, :-d]
+                schatten = np.maximum(schatten, (rechts & ~oben & ~wand) * (0.6 - d * 0.15))
+            m = (schatten > 0) & ~wand & ~oben
+            setze(m, bild * (1 - 0.4 * schatten)[..., None])
+            # Umriss der Oberfläche, wo keine Wand anschließt: ein Pixel dunkler, innen eine weiche helle Kante
+            rand = oben & ~(np.roll(oben, 1, 0) & np.roll(oben, -1, 0) & np.roll(oben, 1, 1) & np.roll(oben, -1, 1))
+            unter_wand = np.zeros_like(oben)
+            unter_wand[:-1] = wand[1:]
+            setze(rand & ~unter_wand, bild * 0.62)
+            hell = oben & ~rand & (np.roll(rand, 1, 0) | np.roll(rand, -1, 0) | np.roll(rand, 1, 1) | np.roll(rand, -1, 1))
+            setze(hell, np.clip(bild * 1.1, 0, 255))
+
+        # Treppen: die Steintreppe aus dem Tileset, quer zur Richtung, in der es hinabgeht
+        tr = Image.new("RGBA", (16, 16))
+        tr.alpha_composite(bogen.crop((300, 322, 305, 338)), (0, 0))
+        tr.alpha_composite(bogen.crop((306, 322, 312, 338)), (5, 0))
+        tr.alpha_composite(bogen.crop((318, 322, 323, 338)), (11, 0))
+        TREPPE = {(0, 1): tr, (0, -1): tr.transpose(Image.FLIP_TOP_BOTTOM), (1, 0): tr.transpose(Image.ROTATE_90), (-1, 0): tr.transpose(Image.ROTATE_270)}
+        s0 = lambda x, y: st[min(H - 1, max(0, y)), min(W - 1, max(0, x))]
+        tiefer = lambda x, y, dx, dy: s0(x + dx, y + dy) < s0(x, y)
+        kante = lambda x, y: any(tiefer(x, y, dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+        ueber = Image.fromarray(np.clip(bild, 0, 255).astype("uint8"), "RGB").convert("RGBA")
+        for y in range(H):
+            for x in range(W):
+                if not kante(x, y):
+                    continue
+                if self.Rtopo[y][x] == "/":
+                    runter = next(((dx, dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)) if tiefer(x, y, dx, dy)
+                                   and not kante(x + dx, y + dy)), (0, 1))
+                    ueber.alpha_composite(TREPPE[runter], (x * P, y * P))
+                    geaendert[y * P:(y + 1) * P, x * P:(x + 1) * P] = True
+                elif not tiefer(x, y, 0, 1):   # Kanten nach Ost, West, Nord: ab und zu Busch oder Stein (hohes)
+                    self.kanten_deko.append((x, y, tuple(d for d in ((-1, 0), (1, 0), (0, -1)) if tiefer(x, y, *d))))
+        gross = ueber.resize((W * S, H * S), Image.NEAREST)
+        maske = Image.fromarray((geaendert * 255).astype("uint8")).resize((W * S, H * S), Image.NEAREST)
+        basis = self.bild.convert("RGBA")
+        basis.paste(gross, (0, 0), maske)
+        self.bild = basis
 
     def fertig(self):
         region, rnd = self.region, self.rnd
@@ -1615,7 +1767,7 @@ def male_boden(ort, karte=None):
         wasserfelder = ist("~l") | m.feldmaske(lambda x, y: R[y][x] == "b" and any(m.z(x + dx, y + dy, ".") in "~l" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
         hart = m.weich(wasserfelder, rund=12, wackel=0.30, verzug=4, erweitern=0.06) & ~(m.trocken() > 0.45)
         wasser = np.asarray(Image.fromarray((hart * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(2))).astype("float32") / 255
-        wegm = weich(ist(",b"), rund=6, wackel=0.10, verzug=5, erweitern=0.04) * (1 - wasser)
+        wegm = weich(ist(",b"), rund=7, wackel=0.10, verzug=5, erweitern=0.2)   # breiter als die Felder: Wege sind von schräg oben gut zu sehen * (1 - wasser)
         rand = np.asarray(Image.fromarray((wegm * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(5))).astype("float32") / 255
         bild = _mische(bild, bodenfarbe("weg_rand", "erdweg_rand"), np.clip(rand * 1.6, 0, 1) * 0.55)
         bild = _mische(bild, bodenfarbe("weg", "erdweg"), np.clip((wegm - 0.35) * 2.2, 0, 1))
@@ -1638,47 +1790,228 @@ def male(region, karte=None, mit_rand=False):
     m = Maler(region, karte)
     m.boden()
     m.kleines()
+    m.klippen()
     m.hohes()
     m.stein()
     bild, oben = m.fertig()
     return (bild, oben, m.rand, m.stand) if mit_rand else (bild, oben)
 
 
-def unterwelt_toenen(bild, karte, maske=False):
-    """Unterwelt: gemalt wie eine Höhle, dann umgefärbt. Fels und Boden zu Basalt (dunkler, ins Rote), der Styx westlich von
-    `glut_ab` grünlich trüb, Wasser östlich davon Glut (Helligkeit auf einen Verlauf Dunkelrot → Orange → Gelb). Mit maske=True ist
-    `bild` die Wassermaske: Dort verschwindet die Glut (sie glänzt nicht wie Wasser)."""
-    R, ab = karte["raster"], karte.get("glut_ab", 10 ** 6)
+def unterwelt_toenen(bild, karte, maske=False, saat=666):
+    """Unterwelt: gemalt wie eine Höhle, dann je Spalte in eines von drei Reichen umgefärbt, mit weichen Säumen (je drei Felder):
+      Westen (bis `hel_ab`)   griechisch: aschgrauer Fels, der Styx grünlich trüb, bleiche Asphodelosblüten am Boden
+      Mitte (bis `glut_ab`)   nordisch, Hel: frostblauer Fels, Reif, Wasser wird Eis (mit Sprüngen), Nebelschwaden
+      Osten                   Hölle: Basalt ins Rote, Wasser wird Glut (Dunkelrot → Orange → Gelb), Schwefel und Glutschein
+    Mit maske=True ist `bild` die Wassermaske: Eis und Glut glänzen nicht wie Wasser, dort verschwindet sie."""
+    R, FB = karte["raster"], karte["breite"]
+    hel_ab, glut_ab = karte.get("hel_ab", 10 ** 6), karte.get("glut_ab", 10 ** 6)
     a = np.asarray(bild.convert("RGBA") if not maske else bild).astype("float32").copy()
-    q = a.shape[1] // karte["breite"]
-    glut = np.zeros(a.shape[:2], dtype=bool)
-    styx = np.zeros(a.shape[:2], dtype=bool)
+    PH, PW = a.shape[:2]
+    q = PW // FB
+    wasser = np.zeros(a.shape[:2], dtype=bool)
+    wand = np.zeros(a.shape[:2], dtype=bool)
     for y, zeile in enumerate(R):
         for x, z in enumerate(zeile):
             if z == "~":
-                (glut if x >= ab else styx)[y * q:(y + 1) * q, x * q:(x + 1) * q] = True
+                wasser[y * q:(y + 1) * q, x * q:(x + 1) * q] = True
+            elif z == "V":
+                wand[y * q:(y + 1) * q, x * q:(x + 1) * q] = True
+    rng = np.random.default_rng(saat)
+    # Anteil der Reiche je Pixel: Spalte mit gewelltem Saum
+    xs = np.arange(PW, dtype="float32")[None, :] / q + (_weich_rauschen(rng, PH, PW, max(2, q * 2), q * 0.6) - 0.5) * 2.5
+    stufe = lambda ab: np.clip((xs - ab + 1.5) / 3, 0, 1)
+    hel_t, glut_t = stufe(hel_ab), stufe(glut_ab)
+    w_glut = glut_t
+    w_hel = hel_t * (1 - glut_t)
+    w_gr = 1 - hel_t
+    # Wasser gehört dem Reich seiner Feldspalte (kein Mischwasser): der Styx, das Eis, die Glut
+    feld_x = np.broadcast_to((np.arange(PW) // q)[None, :], (PH, PW))
+    glut = wasser & (feld_x >= glut_ab)
+    eis = wasser & (feld_x >= hel_ab) & ~glut
+    styx = wasser & ~glut & ~eis
     if maske:
-        a[glut] = 0
+        a[glut | eis] = 0
         return Image.fromarray(a.astype("uint8"), bild.mode)
     rgb = a[..., :3]
-    rgb *= np.asarray((0.80, 0.66, 0.70), dtype="float32")
-    rgb[styx] *= np.asarray((0.55, 1.0, 0.72), dtype="float32")
-    # Ufer der Glut: blaue Uferpixel des Höhlensees in der Nähe der Glut werden mitgefärbt
+    ton_gr, ton_hel, ton_glut = (np.asarray(t, dtype="float32") for t in ((0.84, 0.84, 0.80), (0.70, 0.82, 1.02), (0.86, 0.58, 0.56)))
+    ton = w_gr[..., None] * ton_gr + w_hel[..., None] * ton_hel + w_glut[..., None] * ton_glut
+    hell = (a[..., 0] * 0.3 + a[..., 1] * 0.59 + a[..., 2] * 0.11) / 255
+    # Grünes Ufer des Höhlensees (Moos am Rand): in jedem Reich umgefärbt, im Westen zu Schlamm, in Hel zu Reif, in der Hölle zu Glut
+    am_wasser = np.asarray(Image.fromarray((wasser * 255).astype("uint8")).filter(ImageFilter.MaxFilter(q // 2 * 2 + 1))) > 0
+    ufer = am_wasser & ~wasser & (a[..., 1] > a[..., 0] + 8) & (a[..., 1] >= a[..., 2])
+    # Griechisch und Hel: der Höhlenboden wird grau (Asche) bzw. kalt, statt braun
+    grau = hell[..., None] * 255
+    entsaett = (w_gr * 0.7 + w_hel * 0.75)[..., None]
+    rgb[:] = rgb * (1 - entsaett) + grau * entsaett
+    rgb *= ton
+    rgb[ufer] = (w_gr[..., None] * np.asarray((70, 74, 64), dtype="float32") + w_hel[..., None] * np.asarray((214, 232, 246), dtype="float32")
+                 + w_glut[..., None] * np.asarray((150, 50, 20), dtype="float32"))[ufer]
+    # Der Styx: trüb, dunkelgrün, mit hellen Schlieren
+    styxfarbe = np.asarray((18, 44, 36), dtype="float32") + (np.asarray((86, 132, 100), dtype="float32") - (18, 44, 36)) * np.clip(hell * 1.5, 0, 1)[..., None]
+    rgb[styx] = styxfarbe[styx]
+    boden = ~wasser & ~wand & (a[..., 3] > 0)
+    # Griechisch: Asphodelos, kleine bleiche Blüten mit gelbem Herz in Grüppchen
+    gruppen = _weich_rauschen(rng, PH, PW, max(2, q), q * 0.2) > 0.6
+    n = int(PW * PH / (q * q) * 2.5)
+    k = max(1, q // 16)   # Pixel je Bildpunkt der Blüte
+    bx, by = rng.integers(0, PW - 4 * k, n), rng.integers(4 * k, PH - 4 * k, n)
+    # nur auf blankem Höhlenboden: nicht auf und vor Objekten, Knochen, dem Teleportstein und dem Rückweg
+    blank = np.asarray([[z == "u" for z in zeile] for zeile in R], dtype=bool) if R else np.zeros((1, FB), dtype=bool)
+    sperre = [(o["x"], o["y"]) for o in karte.get("objekte", [])] + [tuple(p) for p in [karte.get("stein")] if p]
+    for ox, oy in sperre:
+        blank[max(0, oy - 3):oy + 3, max(0, ox - 2):ox + 3] = False
+    for x, y in zip(bx, by):
+        if gruppen[y, x] and boden[y, x] and w_gr[y, x] > 0.6 and blank[min(y // q, len(R) - 1), min(x // q, FB - 1)]:
+            rgb[y - 3 * k:y, x + k:x + 2 * k] = (90, 112, 74)                      # Stängel
+            for ex, ey in ((0, -4), (2, -4), (1, -5), (1, -3)):                    # Blütenblätter
+                rgb[y + ey * k:y + (ey + 1) * k, x + ex * k:x + (ex + 1) * k] = (236, 234, 220)
+            rgb[y - 4 * k:y - 3 * k, x + k:x + 2 * k] = (236, 200, 96)              # gelbes Herz
+    # Hel: Reif auf dem Boden, Eis statt Wasser, Nebel
+    reif = (rng.random((PH, PW)) < 0.03) & boden & (w_hel > 0.5)
+    rgb[reif] = rgb[reif] * 0.4 + np.asarray((230, 242, 255), dtype="float32") * 0.6
+    sprung = np.abs(np.sin(_weich_rauschen(rng, PH, PW, max(2, q // 2), q * 0.1) * 40)) < 0.08
+    eisfarbe = np.asarray((92, 132, 168), dtype="float32") + (np.asarray((206, 232, 248), dtype="float32") - (92, 132, 168)) * np.clip(hell * 1.6, 0, 1)[..., None]
+    eisfarbe[sprung] = (236, 248, 255)
+    rgb[eis] = eisfarbe[eis]
+    nebel = np.clip((_weich_rauschen(rng, PH, PW, q * 3, q) - 0.45) * 1.2, 0, 0.26) * w_hel * np.where(wand, 0.35, 1)
+    rgb[:] = rgb * (1 - nebel[..., None]) + np.asarray((196, 210, 226), dtype="float32") * nebel[..., None]
+    # Hölle: Ufer der Glut mitfärben, Glut als Verlauf, Schwefel, Glutschein ringsum
     nah = np.zeros_like(glut)
     for dy in range(-q // 2, q // 2 + 1, 4):
         for dx in range(-q // 2, q // 2 + 1, 4):
             nah |= np.roll(np.roll(glut, dy, 0), dx, 1)
-    glut = glut | (nah & (a[..., 2] > a[..., 0] + 12))
-    hell = (a[..., 0] * 0.3 + a[..., 1] * 0.59 + a[..., 2] * 0.11) / 255
+    glut = glut | (nah & ((a[..., 2] > a[..., 0] + 12) | (a[..., 1] > a[..., 0] + 8)))
     t = np.clip(hell * 2.2, 0, 1)[..., None]
     verlauf = np.where(t < 0.5, np.asarray((110, 18, 8)) + (np.asarray((240, 96, 20)) - np.asarray((110, 18, 8))) * (t * 2),
                        np.asarray((240, 96, 20)) + (np.asarray((255, 220, 110)) - np.asarray((240, 96, 20))) * ((t - 0.5) * 2))
     rgb[glut] = verlauf[glut]
+    schwefel = (rng.random((PH, PW)) < 0.012) & boden & ~glut & (w_glut > 0.6)
+    rgb[schwefel] = (226, 204, 60)
+    schein = np.asarray(Image.fromarray((glut * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(q * 0.9))).astype("float32") / 255
+    schein = np.clip(schein * 2.2, 0, 1) * ~glut
+    rgb[:] = rgb + schein[..., None] * np.asarray((120, 40, 0), dtype="float32")
     a[..., :3] = np.clip(rgb, 0, 255)
     return Image.fromarray(a.astype("uint8"), "RGBA")
 
 
+#: Himmel: ab dieser Spalte (Felder) wird der Taghimmel unter den Wolken zur sternklaren Leere, über LEERE_BREIT Felder hinweg
+LEERE_AB, LEERE_BREIT = 25, 13
+
+
+def _weich_rauschen(rng, h, w, zelle, sigma=None):
+    """Weiches Rauschen 0 … 1 in h × w Pixeln, Körnung etwa `zelle` Pixel"""
+    klein = rng.random((max(2, h // zelle + 2), max(2, w // zelle + 2))).astype("float32")
+    gross = Image.fromarray((klein * 255).astype("uint8")).resize(((w // zelle + 2) * zelle, (h // zelle + 2) * zelle), Image.BICUBIC)
+    if sigma:
+        gross = gross.filter(ImageFilter.GaussianBlur(sigma))
+    return np.asarray(gross).astype("float32")[:h, :w] / 255
+
+
+def himmel_luft(bild, karte, saat=4711):
+    """Himmel: Die Felder `T` sind Luft. Gemalt wurde die Karte mit Wolkenboden statt `T` (male_himmel); hier wird die Luft darüber
+    gelegt: im Westen der Taghimmel tief unter den Wolken (hellblau, mit Wolkenschleiern), nach Osten die sternklare Leere (ab LEERE_AB).
+    Unter jeder Kante liegt die Unterseite der Insel: Wolkenbausch im Westen, Felsgestein im Osten, so schweben die Wege. Die Ränder des
+    Landes sind ausgefranst statt eckig. `bild` darf jede Auflösung haben, die ein Vielfaches der Feldzahl ist."""
+    R, FB, FH = karte["raster"], karte["breite"], karte["hoehe"]
+    a = np.asarray(bild.convert("RGBA")).astype("float32").copy()
+    PH, PW = a.shape[:2]
+    q = PW // FB
+    rng = np.random.default_rng(saat)
+    land_feld = np.asarray([[z != "T" for z in zeile] for zeile in R], dtype="uint8") * 255
+    weich = np.asarray(Image.fromarray(land_feld).resize((PW, PH), Image.NEAREST).filter(ImageFilter.GaussianBlur(q * 0.32))).astype("float32") / 255
+    rand_rauschen = _weich_rauschen(rng, PH, PW, max(2, q // 3), q * 0.08) - 0.5
+    land = weich + rand_rauschen * 0.35 > 0.5
+    # Wo man stehen kann, ist sicher Land (die Feldmitte samt Rand von einem Viertel Feld)
+    kern = np.asarray(Image.fromarray(land_feld).resize((FB * 4, FH * 4), Image.NEAREST).filter(ImageFilter.MinFilter(3)).resize((PW, PH), Image.NEAREST)) > 0
+    land |= kern
+    # Tag → Nacht je Spalte, leicht gewellt
+    xs = (np.arange(PW, dtype="float32") / q)[None, :] + (_weich_rauschen(rng, PH, PW, q * 3, q) - 0.5) * 3
+    t = np.clip((xs - LEERE_AB) / LEERE_BREIT, 0, 1)
+    t = t * t * (3 - 2 * t)
+    # Taghimmel: Blau mit Wolkenschleiern tief unten
+    schleier = _weich_rauschen(rng, PH, PW, q * 2, q * 0.6)
+    schleier = np.clip((schleier - 0.45) * 2.6, 0, 1)
+    tag = np.asarray((122, 170, 232), dtype="float32") * (1 - schleier[..., None]) + np.asarray((236, 242, 255), dtype="float32") * schleier[..., None]
+    tag *= (0.92 + _weich_rauschen(rng, PH, PW, q, q * 0.4) * 0.12)[..., None]
+    # Nacht: tiefes Indigo mit Nebelschwaden in Violett und Blau
+    neb1 = _weich_rauschen(rng, PH, PW, q * 3, q * 1.2)
+    neb2 = _weich_rauschen(rng, PH, PW, q * 2, q * 0.8)
+    nacht = np.asarray((8, 8, 26), dtype="float32") + np.clip(neb1 - 0.5, 0, 1)[..., None] * np.asarray((90, 40, 120), dtype="float32") \
+        + np.clip(neb2 - 0.55, 0, 1)[..., None] * np.asarray((30, 70, 140), dtype="float32")
+    # Sterne: viele kleine, einige große mit Kreuzglanz
+    sterne = np.zeros((PH, PW), dtype="float32")
+    n = int(PW * PH / (q * q) * 3)
+    sx, sy = rng.integers(0, PW, n), rng.integers(0, PH, n)
+    sterne[sy, sx] = rng.random(n) * 0.7 + 0.3
+    gross = rng.random(n) < 0.06
+    for gx, gy in zip(sx[gross], sy[gross]):
+        for d in range(1, max(2, q // 10) + 1):
+            for ex, ey in ((d, 0), (-d, 0), (0, d), (0, -d)):
+                if 0 <= gx + ex < PW and 0 <= gy + ey < PH:
+                    sterne[gy + ey, gx + ex] = max(sterne[gy + ey, gx + ex], 1 - d / (q / 10 + 1.5))
+    sterne = np.asarray(Image.fromarray((sterne * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.4))).astype("float32") / 255 * 1.6
+    farbe = rng.random((PH, PW)) < 0.3
+    stern_rgb = np.where(farbe[..., None], np.asarray((255, 226, 170), dtype="float32"), np.asarray((220, 232, 255), dtype="float32"))
+    nacht = nacht * (1 - np.clip(sterne, 0, 1)[..., None]) + stern_rgb * np.clip(sterne, 0, 1)[..., None]
+    luft = tag * (1 - t[..., None]) + nacht * t[..., None]
+    # Unterseite der Inseln: Abstand nach unten zur nächsten Landkante
+    tiefe = np.full((PH, PW), 10 ** 6, dtype="int32")
+    gefunden = np.zeros((PH, PW), dtype=bool)
+    D = int(q * 1.1)
+    for d in range(1, D + 1):
+        unter = np.zeros_like(land)
+        unter[d:] = land[:-d]
+        neu = unter & ~land & ~gefunden
+        tiefe[neu] = d
+        gefunden |= neu
+    reichweite = q * (0.45 + 0.6 * _weich_rauschen(rng, PH, PW, max(2, q // 4), q * 0.1)) * (0.75 + 0.35 * t)   # Fels hängt tiefer als Wolken
+    unten = gefunden & (tiefe <= reichweite)
+    f = np.clip(tiefe / np.maximum(reichweite, 1), 0, 1)
+    wolke_u = np.asarray((236, 238, 250), dtype="float32") * (1 - f[..., None]) + np.asarray((168, 180, 222), dtype="float32") * f[..., None]
+    bausch = _weich_rauschen(rng, PH, PW, max(2, q // 5), q * 0.05)
+    wolke_u *= (0.9 + 0.16 * bausch)[..., None]
+    schicht = np.sin(np.arange(PH, dtype="float32")[:, None] / max(1.5, q / 9) + _weich_rauschen(rng, PH, PW, q, q * 0.3) * 4) * 0.5 + 0.5
+    fels_u = np.asarray((126, 112, 118), dtype="float32") * (1 - f[..., None]) + np.asarray((44, 36, 58), dtype="float32") * f[..., None]
+    fels_u *= (0.86 + 0.18 * schicht)[..., None]
+    unterseite = wolke_u * (1 - t[..., None]) + fels_u * t[..., None]
+    # Weicher Übergang am Ende der Unterseite in die Luft
+    blende = np.clip((reichweite - tiefe) / max(2, q * 0.12), 0, 1) * unten
+    luft = luft * (1 - blende[..., None]) + unterseite * blende[..., None]
+    # Lichtkante oben am Land (Westen weiß, Osten goldener Saum am Stein)
+    oben_luft = np.zeros_like(land)
+    k = max(1, q // 12)
+    oben_luft[k:] = ~land[:-k]
+    saum = land & oben_luft
+    rgb = a[..., :3]
+    saumfarbe = np.asarray((255, 255, 255), dtype="float32") * (1 - t[..., None]) + np.asarray((255, 226, 150), dtype="float32") * t[..., None]
+    rgb[saum] = rgb[saum] * 0.4 + saumfarbe[saum] * 0.6
+    rgb[~land] = luft[~land]
+    a[..., :3] = np.clip(rgb, 0, 255)
+    return Image.fromarray(a.astype("uint8"), "RGBA"), land
+
+
+def male_himmel(region="sky"):
+    """Himmel: wie jede Region gemalt, aber mit Wolkenboden statt `T` (sonst stünden dort Wolkenbüsche), dann die Luft darüber"""
+    karte = json.load(open(os.path.join(KARTEN, "sky.json"), encoding="utf-8"))
+    maler_karte = {**karte, "raster": [z.replace("T", ".") for z in karte["raster"]]}
+    bild, oben, rand, stand = male(region, maler_karte, mit_rand=True)
+    bild, land = himmel_luft(bild, karte)
+    # Im Oberbild nichts über der Luft außer dem, was von Bauten nach Norden ragt; der Randstreifen (Kronen über der Kante) bleibt leer
+    rand = Image.new("RGBA", rand.size, (0, 0, 0, 0))
+    os.makedirs(ZIEL, exist_ok=True)
+    rand.save(os.path.join(ZIEL, f"{region}_rand.png"), optimize=True)
+    stand.save(os.path.join(ZIEL, f"{region}_stand.png"), optimize=True)
+    for b, name in ((bild.convert("RGB"), f"{region}.png"), (oben, f"{region}_oben.png")):
+        b.save(os.path.join(ZIEL, name), optimize=True)
+        print(name, b.size, os.path.getsize(os.path.join(ZIEL, name)) // 1024, "KB")
+    boden, wasser = male_boden(region, maler_karte)
+    himmel_luft(boden, karte)[0].convert("RGB").save(os.path.join(ZIEL, f"{region}_boden.jpg"), quality=86)
+    wasser.save(os.path.join(ZIEL, f"{region}_wasser.png"), optimize=True)
+
+
 def main(region):
+    if region == "sky":
+        return male_himmel()
     if region == "underworld":   # Unterwelt: eine Höhle aus Basalt mit Styx und Glut (unterwelt_raster.py)
         karte = json.load(open(os.path.join(KARTEN, "underworld.json"), encoding="utf-8"))
         bild, oben, rand, stand = male("caves", karte, mit_rand=True)

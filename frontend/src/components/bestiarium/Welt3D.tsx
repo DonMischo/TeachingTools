@@ -91,7 +91,7 @@ export default function Welt3D(props: WeltProps & {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
       if (k === "q") szene.current?.dreheKamera(1); else if (k === "r") szene.current?.dreheKamera(-1);
-      else if (k === "v" && !e.repeat && onKameraRef.current) { e.preventDefault(); onKameraRef.current(kameraRef.current === "hinter" ? "schraeg" : "hinter"); }
+      else if (k === "v" && !e.repeat && onKameraRef.current && kameraRef.current !== "iso") { e.preventDefault(); onKameraRef.current(kameraRef.current === "hinter" ? "schraeg" : "hinter"); }
     };
     const hoch = (e: KeyboardEvent) => { const k = e.key.toLowerCase(); if (k === "q" || k === "r") szene.current?.dreheKamera(0); };
     window.addEventListener("keydown", runter); window.addEventListener("keyup", hoch);
