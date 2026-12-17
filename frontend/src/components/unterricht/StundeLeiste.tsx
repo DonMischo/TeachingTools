@@ -27,6 +27,16 @@ function Zeile({ stunde: s, tue }: { stunde: Stunde; tue: ReturnType<typeof useS
   const [auswahl, setAuswahl] = useState(false);
   const holen = (slug: string) => tue(() => stundeApi.alleHierher(s.id, { slug }));
 
+  // Derselbe Schlüssel, den die ToolSessionBar liest: öffnet die Lehrkraft die Sim,
+  // sitzt sie in der Sitzung der Stunde und sieht die Lernenden dort.
+  const codes = s.werkzeuge.map(w => `${w.slug}:${w.code ?? ""}`).join();
+  useEffect(() => {
+    s.werkzeuge.forEach(w => {
+      if (!w.code) return;
+      try { sessionStorage.setItem(`hp_tool_sitzung_${w.slug}`, w.code); } catch { /* nur für diesen Tab */ }
+    });
+  }, [codes]); // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <div className="flex flex-wrap items-center gap-2 px-3 py-1.5 text-sm">
       <span className="font-black">🔒 <span>{s.klasse}</span></span>

@@ -227,6 +227,58 @@ def test_code_bestimmt_den_slug_und_den_weg(client, db, teacher, klass):
     assert (w["slug"], w["code"], w["join_url"], w["bereich"]) == ("pixel", "PIX123", "/play/simulation/PIX123", "simulationen")
 
 
+def test_werkzeug_ohne_code_bekommt_die_sitzung_der_klasse(client, db, teacher, klass):
+    kind = _schueler(db, klass)
+    vorhanden = _sitzung(db, teacher, "KLA123", "dla", klass)
+    stunde = _binden(client, teacher, class_id=klass.id, slug="dla").json()
+    w = stunde["werkzeuge"][0]
+    assert (w["code"], w["join_url"]) == ("KLA123", "/play/simulation/KLA123")
+    assert db.query(ToolSession).count() == 1 and vorhanden.status == "open"
+    assert _mein(client, kind)["werkzeuge"][0]["code"] == "KLA123"
+    # Die Sperre hängt nicht an dieser Sitzung: sie endet nicht mit ihr
+    assert db.query(Unterricht).one().quelle_code is None
+
+
+def test_werkzeug_ohne_code_legt_die_sitzung_an_und_nutzt_sie_wieder(client, db, teacher, klass):
+    kopf = auth(_token(teacher))
+    stunde = _binden(client, teacher, class_id=klass.id, slug="dla").json()
+    angelegt = db.query(ToolSession).one()
+    assert (angelegt.tool_slug, angelegt.class_id, angelegt.created_by, angelegt.status) == ("dla", klass.id, teacher.id, "open")
+    assert stunde["werkzeuge"][0]["code"] == angelegt.code
+
+    # Ein zweites Werkzeug bekommt eine eigene, dasselbe noch einmal keine neue
+    client.post(f"/api/unterricht/{stunde['id']}/werkzeuge", headers=kopf, json={"slug": "ki"})
+    client.put(f"/api/unterricht/{stunde['id']}/aktiv", headers=kopf, json={"slug": "dla"})
+    assert sorted(s.tool_slug for s in db.query(ToolSession)) == ["dla", "ki"]
+
+
+def test_geschlossene_sitzung_wird_nicht_wiederverwendet(client, db, teacher, klass):
+    _sitzung(db, teacher, "ALT123", "dla", klass).status = "closed"
+    db.flush()
+    w = _binden(client, teacher, class_id=klass.id, slug="dla").json()["werkzeuge"][0]
+    assert w["code"] != "ALT123"
+
+
+def test_sitzung_je_gruppe_und_fremde_bleibt_unberuehrt(client, db, teacher, klass):
+    gruppe = StudentGroup(group_type="ab_gruppe", name="A", class_id=klass.id)
+    db.add(gruppe)
+    db.flush()
+    fremd = _sitzung(db, _lehrkraft(db), "FRE123", "dla", klass)
+    code = _binden(client, teacher, group_id=gruppe.id, slug="dla").json()["werkzeuge"][0]["code"]
+    neu = db.query(ToolSession).filter_by(code=code).one()
+    assert (neu.group_id, neu.class_id, neu.created_by) == (gruppe.id, None, teacher.id)
+    assert code != fremd.code
+
+
+def test_altes_werkzeug_ohne_code_bekommt_ihn_bei_alle_hierher(client, db, teacher, klass):
+    u = _binden(client, teacher, class_id=klass.id, slug="dla").json()
+    row = db.get(Unterricht, u["id"])
+    row.werkzeuge = [{"slug": "dla"}]
+    db.flush()
+    r = client.put(f"/api/unterricht/{u['id']}/aktiv", headers=auth(_token(teacher)), json={"slug": "dla"})
+    assert r.json()["werkzeuge"][0]["code"]
+
+
 def test_alle_hierher_setzt_einen_neuen_ruf(client, db, teacher, klass):
     kind = _schueler(db, klass)
     kopf = auth(_token(teacher))

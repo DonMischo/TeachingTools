@@ -55,6 +55,17 @@ describe("StundeLeiste", () => {
     expect(screen.getByText(/noch 84 min/)).toBeInTheDocument();
   });
 
+  it("merkt sich die Sitzung der Stunde, damit die Sim der Lehrkraft sie wählt", async () => {
+    sessionStorage.clear();
+    const mitCode = stunde();
+    mitCode.werkzeuge[0] = { ...mitCode.werkzeuge[0], code: "DLA123", join_url: "/play/simulation/DLA123" };
+    ruf.liste.mockResolvedValue([mitCode]);
+    zeige(<StundeLeiste />);
+    await screen.findByText("24 von 28 verbunden");
+    expect(sessionStorage.getItem("hp_tool_sitzung_dla")).toBe("DLA123");
+    expect(sessionStorage.getItem("hp_tool_sitzung_ki")).toBeNull();
+  });
+
   it("ist für Lernende und für fremde Stunden unsichtbar", async () => {
     ruf.liste.mockResolvedValue([stunde({ mein: false })]);
     zeige(<StundeLeiste />);

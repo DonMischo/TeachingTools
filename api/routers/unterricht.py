@@ -12,9 +12,11 @@ from .. import availability, scoping, tool_catalog
 from ..auth import get_current_teacher, get_current_user
 from ..database import get_db
 from ..join_codes import BY_KEY, find_sessions
-from ..models import Class, Student, StudentGroupMember, Teacher
+from ..models import Class, Student, StudentGroupMember, Teacher, ToolSession
 from ..unterricht import DAUER, Unterricht, code_zu, gesehen, jetzt, laeuft, offene_fuer, utc
+from ..utils import gen_code
 from .play import normalize_code
+from .tool_sessions import OHNE_INHALT_MOEGLICH, REF_TOOLS, SESSION_TOOLS
 
 router = APIRouter(prefix="/api/unterricht", tags=["unterricht"])
 
@@ -134,6 +136,29 @@ def _aufraeumen(db: Session, sperren: list[Unterricht]) -> list[Unterricht]:
     return offen
 
 
+def sitzungsfaehig(slug: str) -> bool:
+    """Gibt es für das Werkzeug eine Beitritts-Sitzung, die sich ohne Inhalt anlegen lässt?"""
+    return slug in SESSION_TOOLS and (slug not in REF_TOOLS or slug in OHNE_INHALT_MOEGLICH)
+
+
+def sitzung_der_klasse(db: Session, teacher: Teacher, slug: str, class_id: int | None, group_id: int | None) -> ToolSession:
+    """Die offene Sitzung dieser Lehrkraft für Klasse bzw. Gruppe — oder eine neue.
+    Lernende, die die Sim öffnen, landen über /fuer-mich in genau dieser."""
+    sitzung = (
+        db.query(ToolSession)
+        .filter_by(created_by=teacher.id, tool_slug=slug, ref_id=None, class_id=class_id, group_id=group_id)
+        .filter(ToolSession.status != "closed")
+        .order_by(ToolSession.created_at.desc(), ToolSession.id.desc())
+        .first()
+    )
+    if sitzung is None:
+        sitzung = ToolSession(code=gen_code(db, ToolSession), tool_slug=slug, created_by=teacher.id,
+                              class_id=class_id, group_id=group_id)
+        db.add(sitzung)
+        db.flush()
+    return sitzung
+
+
 def _eintrag(db: Session, teacher: Teacher, body: WerkzeugIn, class_id: int | None, group_id: int | None) -> dict:
     """Prüft ein Werkzeug und macht daraus den Eintrag der Sperre."""
     if body.code:
@@ -162,6 +187,9 @@ def _eintrag(db: Session, teacher: Teacher, body: WerkzeugIn, class_id: int | No
     # Mit Code kommen Lernende über die Spielerseite hinein, ohne nur über die Verfügbarkeit.
     if "code" not in eintrag and slug not in availability.pool_erlaubt(db, class_id, group_id):
         raise HTTPException(422, f"»{tool.label}« ist für diese Klasse nicht freigeschaltet.")
+    if "code" not in eintrag and sitzungsfaehig(slug):
+        # Alle in einer Sitzung: sonst arbeitet jede·r für sich und die Lehrkraft sieht niemanden.
+        eintrag = {"slug": slug, "tool": "simulation", "code": sitzung_der_klasse(db, teacher, slug, class_id, group_id).code}
     return eintrag
 
 
@@ -233,7 +261,8 @@ def binden(body: StartIn, db: Session = Depends(get_db), teacher: Teacher = Depe
     u = Unterricht(
         teacher_id=teacher.id, class_id=body.class_id, group_id=body.group_id,
         werkzeuge=[eintrag], aktiv=eintrag["slug"], gerufen_am=nun, beginn=nun, bis=nun + DAUER,
-        quelle_tool=eintrag.get("tool"), quelle_code=eintrag.get("code"),
+        # Nur eine Sitzung, aus der heraus gebunden wurde, beendet die Stunde mit sich
+        quelle_tool=eintrag.get("tool") if body.code else None, quelle_code=eintrag.get("code") if body.code else None,
     )
     db.add(u)
     return _speichern(db, u, teacher)
@@ -304,7 +333,8 @@ def alle_hierher(uid: int, body: WerkzeugIn, db: Session = Depends(get_db),
                  teacher: Teacher = Depends(get_current_teacher)):
     """Alle Lernenden zu diesem Werkzeug holen; fehlt es, kommt es dazu."""
     u = _eigene(db, uid, teacher)
-    if not body.code and any(w["slug"] == body.slug for w in u.werkzeuge):
+    # Ein Werkzeug ohne Code (noch aus der Zeit davor) bekommt hier seine Sitzung nach
+    if not body.code and any(w["slug"] == body.slug and (w.get("code") or not sitzungsfaehig(w["slug"])) for w in u.werkzeuge):
         slug = body.slug
     else:
         eintrag = _eintrag(db, teacher, body, u.class_id, u.group_id)
