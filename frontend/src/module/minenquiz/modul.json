@@ -36,12 +36,16 @@
         "text": "Dieselben Fragen ohne Minenfeld, eine nach der anderen. Falsche kommen später wieder, fertig ist, wer alle einmal richtig hatte. Umschalten jederzeit über die Reiter; Lexi bietet es nach zwei Explosionen an."
       },
       {
-        "label": "✏️ Erstellen",
-        "text": "Nur Lehrkräfte, der erste Reiter. Die Sitzung (Klasse/Kurs) wählst du wie überall über »📱 Zum Mitmachen« bzw. ☰ → »Sitzung wechseln«; jede hat ihren eigenen Fragensatz. Breite 5–30, Höhe 5–20, womit die Lernenden starten (Minenfeld oder Textquiz) und die Fragen mit Stufe leicht/mittel/schwer. Bearbeiten im Formular, als Text (eine Frage je Zeile: »2: Frage | richtig | falsch | falsch«, ohne falsche Antworten Freitext) oder als JSON; JSON auch als Datei importieren und exportieren. Erst »Speichern« gibt die Fragen frei, »▶ Ausprobieren« spielt sie gleich selbst. Ohne eigene Fragen laufen Beispielfragen."
+        "label": "📚 Fragensätze",
+        "text": "Nur Lehrkräfte. Die Bibliothek zeigt deine und die geteilten Fragensätze. »＋ Neuer Satz« oder ein Satz öffnet die Satzseite: Titel, Fach, Teilen mit allen Lehrkräften und die Fragen mit Stufe leicht/mittel/schwer. Bearbeiten im Formular, als Text (eine Frage je Zeile: »2: Frage | richtig | falsch | falsch«, ohne falsche Antworten Freitext) oder als JSON; JSON auch als Datei importieren und exportieren. Ein fremder Satz lässt sich als Kopie in die eigene Bibliothek übernehmen."
+      },
+      {
+        "label": "▶ Sitzung starten",
+        "text": "Auf der Satzseite unter »Sitzungen zu diesem Satz« wählst du Klasse oder Kurs und legst die Sitzung an; sie führt auf die Host-Seite mit Code, QR und Gastzugang. Dort stellst du unter »⚙️ Optionen« Breite 5–30, Höhe 5–20 und die Startform (Minenfeld oder Textquiz) ein und kannst mit »▶ Ausprobieren« selbst spielen. Jede Sitzung hat ihre eigenen Optionen, der Satz gilt immer so, wie er gespeichert ist. Ohne Satz laufen Beispielfragen."
       },
       {
         "label": "📊 Dashboard",
-        "text": "Je Person: richtige Antworten, Trefferquote, Explosionen, geräumte Felder, Bestzeit, aktuelle Stufe und der Verlauf jeder Antwort. Hinweis: Die Fragen stehen in den Sitzungs-Einstellungen und sind damit für Lernende lesbar — für Klassenarbeiten ungeeignet."
+        "text": "Je Person: richtige Antworten, Trefferquote, Explosionen, geräumte Felder, Bestzeit, aktuelle Stufe und der Verlauf jeder Antwort. Hinweis: Die Fragen samt richtigen Antworten werden zum Spielen an die Geräte geschickt und sind damit für Lernende lesbar — für Klassenarbeiten ungeeignet."
       }
     ]
   }

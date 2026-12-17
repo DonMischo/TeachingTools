@@ -24,7 +24,12 @@ type Bearbeitung = { satz: Fragensatz; id?: number; geteilt: boolean } | null;
 
 const ANTWORT_FARBEN = ["bg-antwort-1", "bg-antwort-2", "bg-antwort-3", "bg-antwort-4"];
 
-export function Fragen({ eigene, onArena }: { eigene: KnallduellSatz[]; onArena: (s: Fragensatz) => void }) {
+export function Fragen({ eigene, onArena, startText = "▶ In die Arena" }: {
+  eigene: KnallduellSatz[];
+  /** Satz wählen; `id` steht bei gespeicherten Sätzen (eigene und geteilte), nicht bei den eingebauten */
+  onArena: (s: Fragensatz, id?: number) => void;
+  startText?: string;
+}) {
   const qc = useQueryClient();
   const [bearb, setBearb] = useState<Bearbeitung>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
@@ -83,7 +88,7 @@ export function Fragen({ eigene, onArena }: { eigene: KnallduellSatz[]; onArena:
 
       <Abschnitt titel="Meine Fragensätze" leer="Noch keine eigenen Fragen. Neu anlegen, eine Datei hochladen oder ein Caputh übernehmen.">
         {meine.map(e => (
-          <Karte key={e.id} satz={e.daten} zusatz={e.geteilt ? "👥 geteilt" : undefined} onArena={() => onArena(e.daten)}
+          <Karte key={e.id} satz={e.daten} zusatz={e.geteilt ? "👥 geteilt" : undefined} startText={startText} onArena={() => onArena(e.daten, e.id)}
             aktionen={<>
               <button className="chip" onClick={() => setBearb({ satz: e.daten, id: e.id, geteilt: e.geteilt })}>✏️ Bearbeiten</button>
               <button className="chip" title="Als Datei herunterladen" onClick={() => vorlageSpeichern(zumExport(e.daten), dateiname(e.daten))}>⬇</button>
@@ -99,7 +104,7 @@ export function Fragen({ eigene, onArena }: { eigene: KnallduellSatz[]; onArena:
       {geteilte.length > 0 && (
         <Abschnitt titel="Von Kolleg·innen">
           {geteilte.map(e => (
-            <Karte key={e.id} satz={e.daten} zusatz={e.von ? `von ${e.von}` : undefined} onArena={() => onArena(e.daten)}
+            <Karte key={e.id} satz={e.daten} zusatz={e.von ? `von ${e.von}` : undefined} startText={startText} onArena={() => onArena(e.daten, e.id)}
               aktionen={<button className="chip" onClick={() => setBearb({ satz: { ...e.daten, titel: `${e.daten.titel} (Kopie)` }, geteilt: false })}>⧉ Kopieren</button>} />
           ))}
         </Abschnitt>
@@ -107,7 +112,7 @@ export function Fragen({ eigene, onArena }: { eigene: KnallduellSatz[]; onArena:
 
       <Abschnitt titel="Eingebaut">
         {EINGEBAUT.map(e => (
-          <Karte key={e.id} satz={e.satz} onArena={() => onArena(e.satz)}
+          <Karte key={e.id} satz={e.satz} startText={startText} onArena={() => onArena(e.satz)}
             aktionen={<>
               <button className="chip" onClick={() => setBearb({ satz: { ...e.satz, titel: `${e.satz.titel} (eigene Fassung)` }, geteilt: false })}>⧉ Anpassen</button>
               <button className="chip" title="Als Datei herunterladen" onClick={() => vorlageSpeichern(zumExport(e.satz), dateiname(e.satz))}>⬇</button>
@@ -130,7 +135,7 @@ function Abschnitt({ titel, leer, children }: { titel: string; leer?: string; ch
   );
 }
 
-function Karte({ satz, zusatz, aktionen, onArena }: { satz: Fragensatz; zusatz?: string; aktionen?: React.ReactNode; onArena: () => void }) {
+function Karte({ satz, zusatz, aktionen, onArena, startText }: { satz: Fragensatz; zusatz?: string; aktionen?: React.ReactNode; onArena: () => void; startText: string }) {
   return (
     <div className="card p-3 flex flex-col gap-1">
       <div className="font-black">{satz.titel}</div>
@@ -138,7 +143,7 @@ function Karte({ satz, zusatz, aktionen, onArena }: { satz: Fragensatz; zusatz?:
       {satz.info && <p className="text-sm text-muted line-clamp-2">{satz.info}</p>}
       <p className="text-sm line-clamp-2 italic text-muted">»{satz.fragen[0]?.frage}« …</p>
       <div className="flex flex-wrap gap-1 mt-auto pt-2">
-        <button className="chip chip-on" onClick={onArena}>▶ In die Arena</button>
+        <button className="chip chip-on" onClick={onArena}>{startText}</button>
         {aktionen}
       </div>
     </div>

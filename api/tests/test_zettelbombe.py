@@ -6,7 +6,9 @@ import pytest
 
 from api.main import app
 from api.auth import create_guest_token
-from api.routers import zettelbombe
+import importlib
+
+zettelbombe = importlib.import_module("api.aktivitaeten.zettelbombe.live")
 from api.zettelbombe_satz import SatzFehler, pruefe_satz
 from api.zettelbombe_spiel import Spiel
 from .conftest import auth

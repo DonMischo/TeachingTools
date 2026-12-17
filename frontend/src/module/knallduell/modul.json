@@ -32,7 +32,7 @@
     "sections": [
       {
         "label": "🎮 Arena",
-        "text": "Sitzung öffnen, Fragensatz wählen, »▶ Duelle starten«. Der Server teilt alle in Paare ein; wer übrig ist, spielt nach ein paar Sekunden gegen den Bot Robo. Alle Paare laufen als kleine Spielfelder live mit — gut für den Beamer. »🔀 Neue Runde« lost neu aus, »🎮 Selbst gegen Robo« zum Ausprobieren."
+        "text": "Auf der Host-Seite der Sitzung (Satz in der Bibliothek wählen → »▶ Sitzung« → Klasse oder Kurs) steht der Satz der Sitzung schon in der Arena; mit »▶ Duelle starten« geht es los. Der Server teilt alle in Paare ein; wer übrig ist, spielt nach ein paar Sekunden gegen den Bot Robo. Alle Paare laufen als kleine Spielfelder live mit — gut für den Beamer. »🔀 Neue Runde« lost neu aus, »🎮 Selbst gegen Robo« zum Ausprobieren."
       },
       {
         "label": "⚙️ Regeln",
@@ -40,7 +40,7 @@
       },
       {
         "label": "❓ Fragen",
-        "text": "Eigene Fragensätze im Editor (2–4 Antworten, eine oder mehrere richtig, LaTeX zwischen $…$), mit Kolleg·innen teilen, als JSON herunterladen und hochladen. Hochladen nimmt auch Caputh-Dateien; »🦉 Aus Caputh« übernimmt ein eigenes Caputh. »📄 Vorlage« lädt ein Beispiel samt Anleitung für eine KI."
+        "text": "Die Bibliothek zeigt eigene, geteilte und eingebaute Fragensätze; ein Satz hat seine Sitzungen (je Klasse oder Kurs ein Code mit QR). Eigene Fragensätze im Editor (2–4 Antworten, eine oder mehrere richtig, LaTeX zwischen $…$), mit Kolleg·innen teilen, als JSON herunterladen und hochladen. Hochladen nimmt auch Caputh-Dateien; »🦉 Aus Caputh« übernimmt ein eigenes Caputh. »📄 Vorlage« lädt ein Beispiel samt Anleitung für eine KI."
       },
       {
         "label": "🕹 Steuerung",

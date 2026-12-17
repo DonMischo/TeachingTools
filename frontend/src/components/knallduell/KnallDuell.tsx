@@ -4,8 +4,11 @@
  * und alle paar Sekunden eine Frage der Lehrkraft. Wer zuerst richtig
  * antwortet, bekommt ein Power-up.
  *
- * Lehrkraft: Arena (Fragen wählen, Regeln, starten, alle Paare live) und
- * Fragen (Sammlung, Editor, Import/Export, Caputh übernehmen).
+ * Lehrkraft: Die Sammlung der Fragensätze steht in der Bibliothek (Seite
+ * /aktivitaeten/knallduell, `Bibliothek.tsx`); ein Satz hat seine Sitzungen, jede
+ * führt zur Host-Seite (`sitzung`): Arena mit dem Satz der Sitzung (Fragen
+ * tauschen, Regeln, starten, alle Paare live). Ohne `sitzung` (alter Aufruf mit
+ * `wahl`): Arena und Fragen als Reiter.
  * Lernende mit Sitzung: das eigene Duell (Spieler.tsx).
  * Lernende ohne Sitzung: Hinweis, wie man hineinkommt — gespielt wird nur zu zweit.
  */
@@ -14,7 +17,7 @@ import { useQuery } from "@tanstack/react-query";
 import { SimKopf } from "@/components/SimKopf";
 import { SitzungStart, type SitzungWahl } from "@/components/SitzungWahl";
 import { useSimZugang } from "@/contexts/SimSitzungContext";
-import { api } from "@/lib/api";
+import { api, type ToolSessionOut } from "@/lib/api";
 import type { Fragensatz } from "@/lib/knallduell/typen";
 import { EINGEBAUT } from "@/lib/knallduell/fragen";
 import { Arena, type BibEintrag } from "./Arena";
@@ -33,8 +36,8 @@ const REITER: { id: Reiter; name: string }[] = [
 const BESCHREIBUNG = "Zu zweit auf dem Spielfeld: Knaller legen, Kisten sprengen, die Gegner·in erwischen. "
   + "Alle 20 Sekunden erscheint eine Frage — wer zuerst richtig antwortet, bekommt ein Power-up.";
 
-export default function KnallDuell({ action, wahl, lehrkraft = false }: {
-  action?: ReactNode; wahl?: SitzungWahl; lehrkraft?: boolean; vorgabe?: Record<string, unknown>;
+export default function KnallDuell({ action, wahl, sitzung, lehrkraft = false }: {
+  action?: ReactNode; wahl?: SitzungWahl; sitzung?: ToolSessionOut; lehrkraft?: boolean; vorgabe?: Record<string, unknown>;
 }) {
   const zugang = useSimZugang();
   if (!lehrkraft && zugang) {
@@ -57,15 +60,15 @@ export default function KnallDuell({ action, wahl, lehrkraft = false }: {
       </div>
     );
   }
-  return <Lehrkraft action={action} wahl={wahl} />;
+  return <Lehrkraft action={action} wahl={wahl} sitzung={sitzung} />;
 }
 
-function Lehrkraft({ action, wahl }: { action?: ReactNode; wahl?: SitzungWahl }) {
+function Lehrkraft({ action, wahl, sitzung }: { action?: ReactNode; wahl?: SitzungWahl; sitzung?: ToolSessionOut }) {
   const [reiter, setReiter] = useState<Reiter>("arena");
   const [einladen, setEinladen] = useState(false);
-  const code = wahl?.sitzung?.code;
+  const code = sitzung?.code ?? wahl?.sitzung?.code;
   const raum = useDuellRaum(code ? { code } : null);
-  const { data: eigene = [] } = useQuery({ queryKey: SAETZE_SCHLUESSEL, queryFn: api.knallduell.liste });
+  const { data: eigene = [], isSuccess: geladen } = useQuery({ queryKey: SAETZE_SCHLUESSEL, queryFn: api.knallduell.liste });
 
   const bibliothek: BibEintrag[] = useMemo(() => [
     ...eigene.map(e => ({ key: `db-${e.id}`, titel: e.titel, satz: e.daten, quelle: e.mein ? "Meine Fragensätze" : "Von Kolleg·innen" })),
@@ -79,27 +82,31 @@ function Lehrkraft({ action, wahl }: { action?: ReactNode; wahl?: SitzungWahl })
     setReiter("arena");
   }
 
-  // Nach dem Verbinden (oder Neuladen) den zuletzt gewählten Satz wieder in den Raum
+  // Nach dem Verbinden (oder Neuladen) in den Raum: der Satz der Sitzung, sonst der zuletzt gewählte
+  const vorgabe = sitzung?.ref_id != null ? eigene.find(e => e.id === sitzung.ref_id) : undefined;
   useEffect(() => {
     if (!verbunden || !leiter || fragensatz) return;
+    if (vorgabe) { setzeFragen(vorgabe.daten); return; }
+    // Satz der Sitzung noch nicht geladen; ist er gelöscht oder nicht mehr geteilt, gilt der zuletzt gewählte
+    if (sitzung?.ref_id != null && !geladen) return;
     try {
       const alt = sessionStorage.getItem(MERK);
       if (alt) setzeFragen(JSON.parse(alt));
     } catch { /* nichts gemerkt */ }
-  }, [verbunden, leiter, fragensatz, setzeFragen]);
+  }, [verbunden, leiter, fragensatz, setzeFragen, vorgabe, sitzung?.ref_id, geladen]);
   useEffect(() => { if (code) setEinladen(false); }, [code]);
 
   return (
     <div className="flex flex-col gap-4 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="💥 Knall-Duell" action={action}>{BESCHREIBUNG}</SimKopf>
-      <div className="inline-flex rounded-xl border border-line p-1 bg-surface w-fit">
+      {!sitzung && <div className="inline-flex rounded-xl border border-line p-1 bg-surface w-fit">
         {REITER.map(r => (
           <button key={r.id} onClick={() => setReiter(r.id)}
             className={`px-4 py-1.5 rounded-lg text-sm font-semibold ${reiter === r.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>
             {r.name}
           </button>
         ))}
-      </div>
+      </div>}
 
       {reiter === "arena" && (
         code ? (

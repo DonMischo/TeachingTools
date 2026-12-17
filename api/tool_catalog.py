@@ -88,10 +88,6 @@ _EIGENE: list[CatalogTool] = [
         "create": _cap(True, True),
         "upload": _cap(True, True),
     }),
-    # Karteikarten-Builder: Werkzeug ohne Sitzung, alles im Browser (JSON, PDF, Word).
-    CatalogTool("karteikarten", "🗂️ Karteikarten-Builder", "🗂️", "aktivitaeten", {
-        "use": _cap(True, True),
-    }),
     CatalogTool("schreibraum", "📝 Schreibraum", "📝", "tools", {
         "use": _cap(True, False),
         "create": _cap(True, False),

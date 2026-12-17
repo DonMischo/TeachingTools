@@ -5,9 +5,10 @@
  * fängt von vorn an. Die Fragenauswahl passt sich an (DDA, lib/minenquiz/dda.ts).
  * Wer lieber ohne Feld spielt, nimmt das schlichte Textquiz mit denselben Fragen.
  *
- * Fragen, Feldgröße und Startform legt die Lehrkraft je Sitzung fest
- * (Reiter »Erstellen«, für sie der erste); Lernende lesen sie über den Code.
- * Die Sitzung wählt die Lehrkraft wie überall in der ToolSessionBar.
+ * Die Fragen kommen aus dem Satz der Sitzung (Bibliothek, `ref_id`); ältere
+ * Sitzungen tragen sie noch in den Einstellungen. Feldgröße und Startform legt
+ * die Lehrkraft je Sitzung fest (Reiter »Optionen« auf der Host-Seite, für sie
+ * der erste); Lernende lesen alles über den Code.
  */
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -21,9 +22,9 @@ import { anpassen } from "@/lib/minenquiz/dda";
 import { beantwortet, explodiert, gewonnen, leererMinenStand, quizFertig } from "@/lib/minenquiz/sitzung";
 import { Minenfeld } from "./Minenfeld";
 import { Textquiz } from "./Textquiz";
-import { Erstellen } from "./Erstellen";
+import { Optionen } from "./Optionen";
 
-type Reiter = Modus | "erstellen";
+type Reiter = Modus | "optionen";
 
 export default function Minenquiz({ action, code: codeProp, sitzung, onSitzung, lehrkraft = false }: {
   action?: ReactNode;
@@ -31,7 +32,7 @@ export default function Minenquiz({ action, code: codeProp, sitzung, onSitzung, 
   code?: string | null;
   /** Lehrkraft (Seite): die Sitzung, die ihre ToolSessionBar gerade führt — sie bekommt die Fragen */
   sitzung?: ToolSessionOut | null;
-  /** Nach dem Speichern: die Sitzung mit den neuen Einstellungen. Ohne diesen Rückweg kein »Erstellen«. */
+  /** Nach dem Speichern: die Sitzung mit den neuen Einstellungen. Ohne diesen Rückweg keine »Optionen«. */
   onSitzung?: (s: ToolSessionOut) => void;
   lehrkraft?: boolean;
 }) {
@@ -43,15 +44,22 @@ export default function Minenquiz({ action, code: codeProp, sitzung, onSitzung, 
     enabled: !!code && !sitzung,
     staleTime: 30_000,
   });
-  const settings = sitzung ? sitzung.settings : geholt?.settings;
-  const e = einstellungenAus(settings);
+  const sess = sitzung ?? geholt;
+  const refId = sess?.ref_id ?? null;
+  const { data: satz, isError: satzFehlt } = useQuery({
+    queryKey: ["minenquiz-satz", code, refId],
+    queryFn: () => api.minenquiz.satz(code!, zugang?.token),
+    enabled: !!code && refId != null,
+    staleTime: 30_000,
+  });
+  const e = einstellungenAus(satz ? { ...(sess?.settings ?? {}), fragen: satz.fragen } : sess?.settings);
   // Neue Fragen oder neue Maße → neues Spiel
   const spielKey = JSON.stringify([e.breite, e.hoehe, e.fragen.map(f => f.id)]);
 
-  // Die Lehrkraft beginnt beim Bearbeiten, Lernende mit der Startform der Lehrkraft
+  // Die Lehrkraft beginnt bei den Optionen, Lernende mit der Startform der Lehrkraft
   const bearbeiten = lehrkraft && !!onSitzung;
   const [reiter, setReiter] = useState<Reiter | null>(null);
-  const aktiv: Reiter = reiter ?? (bearbeiten ? "erstellen" : e.modus);
+  const aktiv: Reiter = reiter ?? (bearbeiten ? "optionen" : e.modus);
 
   const { stand, aendern } = useSimStand("minenquiz", leererMinenStand,
     aktiv === "minen" ? "💣 Minenfeld" : aktiv === "quiz" ? "📝 Textquiz" : null);
@@ -74,10 +82,13 @@ export default function Minenquiz({ action, code: codeProp, sitzung, onSitzung, 
   });
 
   const REITER: { id: Reiter; text: string }[] = [
-    ...(bearbeiten ? [{ id: "erstellen" as const, text: "✏️ Erstellen" }] : []),
+    ...(bearbeiten ? [{ id: "optionen" as const, text: "⚙️ Optionen" }] : []),
     { id: "minen", text: "💣 Minenfeld" },
     { id: "quiz", text: "📝 Textquiz" },
   ];
+
+  // Der Satz der Sitzung ist unterwegs: nicht erst mit Beispielfragen starten
+  if (refId != null && !satz && !satzFehlt) return <p className="p-6 text-sm text-muted">Lade die Fragen …</p>;
 
   return (
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
@@ -95,16 +106,16 @@ export default function Minenquiz({ action, code: codeProp, sitzung, onSitzung, 
       </div>
 
       {/* bleibt beim Reiterwechsel stehen: ein ungespeicherter Entwurf geht so nicht verloren */}
-      {bearbeiten && (
-        <div hidden={aktiv !== "erstellen"}>
-          <Erstellen sitzung={sitzung ?? null} onGespeichert={onSitzung!} onSpielen={m => setReiter(m)} />
+      {bearbeiten && sitzung && (
+        <div hidden={aktiv !== "optionen"}>
+          <Optionen sitzung={sitzung} fragen={e.fragen} onGespeichert={onSitzung!} onSpielen={m => setReiter(m)} />
         </div>
       )}
-      {aktiv !== "erstellen" && (
+      {aktiv !== "optionen" && (
         <>
           {!e.eigene && (
             <p className="text-xs text-muted">
-              {lehrkraft ? "Beispielfragen — eigene legst du unter »✏️ Erstellen« fest." : "Beispielfragen — deine Lehrkraft hat noch keine eigenen festgelegt."}
+              {lehrkraft ? "Beispielfragen — dieser Sitzung ist noch kein eigener Fragensatz zugeordnet." : "Beispielfragen — deine Lehrkraft hat noch keine eigenen festgelegt."}
             </p>
           )}
           {aktiv === "minen" ? (

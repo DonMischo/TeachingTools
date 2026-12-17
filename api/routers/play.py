@@ -195,7 +195,8 @@ def _ref_title(session) -> str | None:
     if model is None or ref_id is None:
         return None
     row = object_session(session).get(model, ref_id)
-    return row.title if row else None
+    # Zeitleisten heißen »title«, Kartensätze und Lehrwerke »titel«
+    return (getattr(row, "title", None) or getattr(row, "titel", None)) if row else None
 
 
 def _owner_name(session, tool: JoinCodeTool) -> str | None:

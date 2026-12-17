@@ -23,16 +23,16 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 from sqlalchemy.orm import Session
 
-from ..auth import get_current_teacher
-from ..database import get_db
-from ..display_names import short_name
-from ..freigabe import darf_sitzung
-from ..models import Student, Teacher, ToolSession
-from .. import vorlage_ki
-from ..ws_auth import ws_guest, ws_identity
-from ..ws_manager import receive_json, reject
-from ..zettelbombe_satz import SatzFehler, pruefe_satz
-from ..zettelbombe_spiel import Spiel
+from ...auth import get_current_teacher
+from ...database import get_db
+from ...display_names import short_name
+from ...freigabe import darf_sitzung
+from ...models import Student, Teacher, ToolSession
+from ... import vorlage_ki
+from ...ws_auth import ws_guest, ws_identity
+from ...ws_manager import receive_json, reject
+from ...zettelbombe_satz import SatzFehler, pruefe_satz
+from ...zettelbombe_spiel import Spiel
 
 router = APIRouter(prefix="/api/zettelbombe", tags=["zettelbombe"])
 

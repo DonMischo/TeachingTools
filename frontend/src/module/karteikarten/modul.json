@@ -1,0 +1,65 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "karteikarten",
+  "titel": "Karteikarten-Builder",
+  "icon": "🗂️",
+  "bereich": "aktivitaeten",
+  "pfad": "/aktivitaeten/karteikarten",
+  "beschreibung": "Lernkarten mit Thema und Fakten bauen und in der Bibliothek speichern: im Editor oder per JSON, per QR zum Lernen teilen, sechs Karten je A4-Seite als PDF oder Word zum Ausdrucken.",
+  "farbe": "#0891b2",
+  "reihenfolge": 140,
+  "braucht": [
+    "bildformate"
+  ],
+  "faecher": [
+    "Deutsch",
+    "Mathematik",
+    "Geografie",
+    "Biologie",
+    "Sozialkunde",
+    "Informatik"
+  ],
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    },
+    "host": {
+      "teacher": true,
+      "student": false
+    }
+  },
+  "hilfe": {
+    "intro": "Lernkarten bauen, speichern, teilen und ausdrucken. Jede Karte hat ein Thema (bestimmt die Farbe), eine optionale Überschrift und kurze Fakten. Sechs Karten passen auf eine A4-Seite.",
+    "sections": [
+      {
+        "label": "✏️ Karten",
+        "text": "Titel und Fach oben eintragen, dann je Karte Symbol, Thema, Überschrift und die Fakten (ein Fakt pro Zeile). Karten mit gleichem Thema haben dieselbe Farbe. Mit ↑ ↓ verschieben, ⧉ duplizieren, ✕ löschen. Der Entwurf bleibt in diesem Browser gespeichert."
+      },
+      {
+        "label": "📚 Bibliothek",
+        "text": "»In Bibliothek speichern« legt den Satz auf dem Server ab, damit du ihn auf jedem Gerät und in späteren Stunden wieder öffnest. Mit »Für alle Lehrkräfte teilen« sehen und kopieren ihn auch Kolleg·innen; ändern darfst nur du."
+      },
+      {
+        "label": "📱 Zum Mitmachen",
+        "text": "Ein gespeicherter Satz lässt sich über »Zum Mitmachen« als Code oder QR an die Klasse geben (auch Gäste ohne Konto). Die Lernenden bekommen den Satz zum Durchklicken. Änderungen am Satz gelten sofort, speichere sie vorher."
+      },
+      {
+        "label": "👀 Vorschau",
+        "text": "Zeigt die A4-Seiten mit je sechs Karten, so wie sie gedruckt werden."
+      },
+      {
+        "label": "🎓 Lernen",
+        "text": "Karten durchklicken: Vorderseite zeigt Thema und Überschrift, Tippen oder Leertaste deckt die Fakten auf. »Gewusst« (2) und »Nochmal« (1) sortieren, am Ende lassen sich die Nochmal-Karten wiederholen. Themen filtern, mischen, ←/→ blättern. »⬇ Lern-HTML« speichert dasselbe als eine Datei, die Lernende ohne Internet auf ihrem Gerät öffnen."
+      },
+      {
+        "label": "{ } JSON",
+        "text": "»Übernehmen« prüft alles auf einmal und übernimmt nichts, solange ein Fehler offen ist. »Datei importieren« liest eine JSON-Datei, »Als JSON sichern« speichert den Satz, »Vorlage für die KI« lädt ein Beispiel mit Anleitung."
+      },
+      {
+        "label": "⬇ PDF und Word",
+        "text": "Beide Knöpfe oben drucken dieselben Seiten (2 × 3 Karten). Das PDF passt die Schrift je Karte an; in Word lassen sich die Karten danach noch bearbeiten."
+      }
+    ]
+  }
+}

@@ -1,15 +1,14 @@
 "use client";
 /**
- * Lehrkraft: Feldgröße, Startform und Fragen der Sitzung festlegen.
- * Bearbeiten im Formular, als Text (eine Frage je Zeile) oder direkt als
- * JSON; JSON lässt sich auch als Datei importieren und exportieren.
- * Gespeichert wird in den Sitzungs-Einstellungen (erst mit »Speichern«).
+ * Lehrkraft: die Fragen eines Satzes bearbeiten. Im Formular, als Text (eine
+ * Frage je Zeile) oder direkt als JSON; JSON lässt sich auch als Datei importieren
+ * und exportieren. Gespeichert wird erst mit »Speichern« (`onSpeichern`);
+ * Feldgröße und Startform sind Sache der Sitzung (Optionen.tsx).
  */
 import { useEffect, useRef, useState } from "react";
-import { api, type ToolSessionOut } from "@/lib/api";
 import {
-  GRENZEN, STUFEN, alsJson, alsText, ausJson, ausText, einstellungenAus, hoechstensMinen, klemmeMass, minenZahl, neueId,
-  type Einstellungen, type Frage, type Modus, type Stufe,
+  STANDARD, STUFEN, alsJson, alsText, ausJson, ausText, neueId,
+  type Einstellungen, type Frage, type Stufe,
 } from "@/lib/minenquiz/fragen";
 
 type Ansicht = "formular" | "text" | "json";
@@ -60,7 +59,7 @@ function FrageZeile({ frage, nr, aendern, loeschen, schieben }: {
 }
 
 /** Zahl erst beim Verlassen begrenzen — sonst wird aus »1« beim Tippen von »12« sofort 5. */
-function ZahlFeld({ wert, setze, grenzen, label }: { wert: number; setze: (n: number) => void; grenzen: readonly [number, number]; label: string }) {
+export function ZahlFeld({ wert, setze, grenzen, label }: { wert: number; setze: (n: number) => void; grenzen: readonly [number, number]; label: string }) {
   const [roh, setRoh] = useState(String(wert));
   useEffect(() => { setRoh(String(wert)); }, [wert]);
   const fertig = () => {
@@ -77,41 +76,22 @@ function ZahlFeld({ wert, setze, grenzen, label }: { wert: number; setze: (n: nu
   );
 }
 
-export function Erstellen({ sitzung, onGespeichert, onSpielen }: {
-  /** die Sitzung aus der ToolSessionBar (Klasse/Kurs) — ohne sie kein Speichern */
-  sitzung: ToolSessionOut | null;
-  onGespeichert: (s: ToolSessionOut) => void;
-  /** zum Spiel wechseln, um den gespeicherten Satz auszuprobieren */
-  onSpielen: (modus: Modus) => void;
+export function Erstellen({ start, onSpeichern, dateiname = "minenquiz", speichernText = "💾 Speichern" }: {
+  /** die gespeicherten Fragen des Satzes */
+  start: Frage[];
+  /** speichert die geprüften Fragen; wirft bei Fehlern (der Text erscheint unter dem Knopf) */
+  onSpeichern: (fragen: Frage[]) => Promise<void>;
+  /** Name der Exportdatei ohne Endung */
+  dateiname?: string;
+  /** Beschriftung des Knopfs, z. B. bei einem fremden Satz »Als Kopie speichern« */
+  speichernText?: string;
 }) {
-  const gespeichert = einstellungenAus(sitzung?.settings);
-  const [entwurf, setEntwurf] = useState<Einstellungen>(gespeichert);
+  const [entwurf, setEntwurf] = useState<Einstellungen>({ ...STANDARD, fragen: start });
   const [ansicht, setAnsicht] = useState<Ansicht>("formular");
   const [roh, setRoh] = useState("");
   const [meldung, setMeldung] = useState<{ ok: boolean; text: string } | null>(null);
   const [geaendert, setGeaendert] = useState(false);
   const datei = useRef<HTMLInputElement>(null);
-
-  // Andere Sitzung gewählt → deren Stand laden
-  useEffect(() => {
-    setEntwurf(einstellungenAus(sitzung?.settings));
-    setGeaendert(false);
-    setMeldung(null);
-    // nur beim Wechsel der Sitzung, nicht bei jedem Speichern
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sitzung?.code]);
-
-  if (!sitzung) {
-    return (
-      <div className="flex flex-col gap-3 text-sm">
-        <p className="card p-4 text-muted">
-          Für welche Klasse bzw. welchen Kurs sind die Fragen? Jede Sitzung hat ihren eigenen Fragensatz und Code.
-          Wähle sie oben über <b>»📱 Zum Mitmachen«</b> oder im ☰-Menü unter <b>»Sitzung wechseln«</b>.
-          Bis dahin kannst du das Spiel mit den Beispielfragen ausprobieren.
-        </p>
-      </div>
-    );
-  }
 
   const setze = (e: Einstellungen) => { setEntwurf(e); setGeaendert(true); setMeldung(null); };
   const wechsle = (a: Ansicht) => {
@@ -141,7 +121,6 @@ export function Erstellen({ sitzung, onGespeichert, onSpielen }: {
     if (alsJson(neu) !== alsJson(entwurf)) setze(neu);
   }
 
-  const fertigeFragen = entwurf.fragen.filter(f => f.text.trim() && f.richtig.length);
   const speichern = async () => {
     if (ansicht !== "formular" && !uebernehmen()) return;
     // nach uebernehmen() ist der State erst im nächsten Rendern da — darum neu lesen
@@ -151,11 +130,10 @@ export function Erstellen({ sitzung, onGespeichert, onSpielen }: {
     const fragen = e.fragen.filter(f => f.text.trim() && f.richtig.length);
     if (fragen.length === 0) { setMeldung({ ok: false, text: "Mindestens eine vollständige Frage ist nötig." }); return; }
     try {
-      onGespeichert(await api.toolSessions.einstellungen(sitzung.code, {
-        ...(sitzung.settings ?? {}), breite: e.breite, hoehe: e.hoehe, modus: e.modus, fragen,
-      }));
+      await onSpeichern(fragen);
+      setEntwurf({ ...entwurf, fragen });
       setGeaendert(false);
-      setMeldung({ ok: true, text: `Gespeichert: ${fragen.length} Fragen, ${e.breite} × ${e.hoehe} Felder. Wer gerade spielt, bekommt sie beim nächsten Laden. Mit »▶ Ausprobieren« spielst du sie selbst.` });
+      setMeldung({ ok: true, text: `Gespeichert: ${fragen.length} Fragen. Wer gerade spielt, bekommt sie beim nächsten Laden.` });
     } catch (err) {
       setMeldung({ ok: false, text: (err as Error).message || "Speichern ging nicht." });
     }
@@ -166,7 +144,7 @@ export function Erstellen({ sitzung, onGespeichert, onSpielen }: {
     const blob = new Blob([alsJson(e)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `minenquiz-${sitzung.code.toLowerCase()}.json`;
+    a.download = `${dateiname}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   };
@@ -179,33 +157,8 @@ export function Erstellen({ sitzung, onGespeichert, onSpielen }: {
     setMeldung({ ok: true, text: `${r.einstellungen.fragen.length} Fragen aus ${f.name} geladen — noch nicht gespeichert.` });
   };
 
-  const minen = minenZahl({ ...entwurf, fragen: fertigeFragen.length ? fertigeFragen : entwurf.fragen });
-  const passen = hoechstensMinen(entwurf.breite, entwurf.hoehe);
-
   return (
     <div className="flex flex-col gap-4">
-      <div className="card p-4 flex flex-wrap items-end gap-4 text-sm">
-        <ZahlFeld label="Breite" grenzen={GRENZEN.breite} wert={entwurf.breite}
-          setze={n => setze({ ...entwurf, ...klemmeMass(n, entwurf.hoehe) })} />
-        <ZahlFeld label="Höhe" grenzen={GRENZEN.hoehe} wert={entwurf.hoehe}
-          setze={n => setze({ ...entwurf, ...klemmeMass(entwurf.breite, n) })} />
-        <fieldset className="flex flex-col gap-1">
-          <legend className="label">Lernende starten mit</legend>
-          <div className="flex gap-3">
-            <label className="flex items-center gap-1.5">
-              <input type="radio" name="minenquiz-modus" checked={entwurf.modus === "minen"} onChange={() => setze({ ...entwurf, modus: "minen" })} /> 💣 Minenfeld
-            </label>
-            <label className="flex items-center gap-1.5">
-              <input type="radio" name="minenquiz-modus" checked={entwurf.modus === "quiz"} onChange={() => setze({ ...entwurf, modus: "quiz" })} /> 📝 Textquiz
-            </label>
-          </div>
-        </fieldset>
-        <p className="text-muted">
-          💣 <b>{minen}</b> {minen === 1 ? "Mine" : "Minen"} = Anzahl der Fragen
-          {entwurf.fragen.length > passen && <> · nur {passen} passen aufs Feld, die übrigen Fragen bleiben im Vorrat</>}
-        </p>
-      </div>
-
       <div className="flex flex-wrap items-center gap-2">
         <div className="inline-flex rounded-xl border border-line p-1 bg-surface" role="tablist" aria-label="Bearbeiten als">
           {([["formular", "🧾 Formular"], ["text", "📄 Text"], ["json", "{ } JSON"]] as const).map(([id, text]) => (
@@ -222,23 +175,17 @@ export function Erstellen({ sitzung, onGespeichert, onSpielen }: {
         <span className="ml-auto flex gap-2">
           {geaendert && (
             <button type="button" className="btn-secondary" onClick={() => {
-              const e = einstellungenAus(sitzung.settings);
+              const e = { ...STANDARD, fragen: start };
               setEntwurf(e); setGeaendert(false); setMeldung(null);
               if (ansicht === "text") setRoh(alsText(e.fragen));
               if (ansicht === "json") setRoh(alsJson(e));
             }}>Verwerfen</button>
           )}
-          {!geaendert && gespeichert.eigene && (
-            <button type="button" className="btn-secondary" onClick={() => onSpielen(entwurf.modus)}>▶ Ausprobieren</button>
-          )}
-          <button type="button" className="btn-primary" onClick={speichern}>💾 Speichern{geaendert ? " *" : ""}</button>
+          <button type="button" className="btn-primary" onClick={speichern}>{speichernText}{geaendert ? " *" : ""}</button>
         </span>
       </div>
 
       {meldung && <p className={`text-sm ${meldung.ok ? "text-ok" : "text-bad"}`} role="status">{meldung.text}</p>}
-      {!gespeichert.eigene && !geaendert && (
-        <p className="text-sm text-muted">Noch keine eigenen Fragen gespeichert — bis dahin spielen alle mit den Beispielfragen unten.</p>
-      )}
 
       {ansicht === "formular" && (
         <>
@@ -268,7 +215,7 @@ export function Erstellen({ sitzung, onGespeichert, onSpielen }: {
           <p className="text-xs text-muted">
             {ansicht === "text"
               ? <>Eine Frage je Zeile: <code>Stufe: Frage | richtig | falsch | falsch</code>. Mehrere richtige Antworten mit <code>;</code> trennen, ohne falsche wird es Freitext. Stufe 1 = leicht, 2 = mittel, 3 = schwer (ohne Angabe mittel). Zeilen mit # sind Kommentare.</>
-              : <>Das ganze Quiz als JSON: <code>breite</code>, <code>hoehe</code>, <code>modus</code> (»minen« oder »quiz«) und <code>fragen</code> mit <code>text</code>, <code>richtig</code>, <code>falsch</code> (Listen) und <code>stufe</code> (1–3). Eine bloße Liste von Fragen geht auch.</>}
+              : <>Der ganze Fragensatz als JSON: <code>fragen</code> mit <code>text</code>, <code>richtig</code>, <code>falsch</code> (Listen) und <code>stufe</code> (1–3). Eine bloße Liste von Fragen geht auch.</>}
           </p>
           <textarea className="input font-mono text-xs min-h-[24rem]" spellCheck={false} value={roh}
             aria-label={ansicht === "text" ? "Fragen als Text" : "Quiz als JSON"}

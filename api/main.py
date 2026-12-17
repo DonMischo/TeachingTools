@@ -69,6 +69,8 @@ from .routers import bestenlisten as bestenlisten_router
 app.include_router(bestenlisten_router.router)
 app.include_router(seating_router.router)
 app.include_router(availability_router.router)
+from .routers import aktivitaeten_admin as aktivitaeten_admin_router
+app.include_router(aktivitaeten_admin_router.router)
 from .routers import admin_access as admin_access_router
 app.include_router(admin_access_router.router)
 from .routers import guest as guest_router
@@ -122,10 +124,6 @@ from .routers import sonnensystem as sonnensystem_router
 app.include_router(sonnensystem_router.router)
 from .routers import playalong as playalong_router
 app.include_router(playalong_router.router)
-from .routers import knallduell as knallduell_router
-app.include_router(knallduell_router.router)
-from .routers import zettelbombe as zettelbombe_router
-app.include_router(zettelbombe_router.router)
 from .routers import leben as leben_router
 app.include_router(leben_router.router)
 from .routers import algo as algo_router
@@ -138,6 +136,9 @@ from .routers import karten_quiz as karten_quiz_router
 app.include_router(karten_quiz_router.router)
 from .routers import vokabeln as vokabeln_router
 app.include_router(vokabeln_router.router)
+# Aktivitäten mit eigenen Tabellen (api/aktivitaeten/<slug>/): Router einhängen
+from .aktivitaeten import binde_ein as binde_aktivitaeten_ein
+binde_aktivitaeten_ein(app)
 from .routers import challenge as challenge_router
 app.include_router(challenge_router.router)
 

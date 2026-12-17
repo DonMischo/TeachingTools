@@ -39,12 +39,14 @@ export function useWerkzeugSitzung(werkzeug: string, aktiv: boolean,
   async function waehle(code: string) {
     try { setze(await api.toolSessions.get(code)); setFehler(""); } catch { setFehler("Die Sitzung ließ sich nicht laden."); }
   }
-  async function neu(scope: Scope) {
+  async function neu(scope: Scope): Promise<ToolSessionOut | null> {
     try {
-      setze(await api.toolSessions.create(werkzeug, refId, scopeBody(scope)));
+      const s = await api.toolSessions.create(werkzeug, refId, scopeBody(scope));
+      setze(s);
       setFehler("");
       qc.invalidateQueries({ queryKey: liste });
-    } catch (e) { setFehler((e as Error).message || "Die Sitzung ließ sich nicht anlegen."); }
+      return s;
+    } catch (e) { setFehler((e as Error).message || "Die Sitzung ließ sich nicht anlegen."); return null; }
   }
 
   // Anderer Inhalt, andere Sitzungen

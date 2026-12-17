@@ -17,6 +17,7 @@ const Algorithmen = lazy(() => import("@/components/algo/Algorithmen"));
 const ChallengeSpiel = lazy(() => import("@/components/challenge/ChallengeSpiel"));
 const DigitaleBilder = lazy(() => import("@/components/bilder/DigitaleBilder"));
 const ElemonSpiel = lazy(() => import("@/components/elemon/ElemonSpiel"));
+const KartenSpieler = lazy(() => import("@/components/karteikarten/KartenSpieler"));
 const Karten = lazy(() => import("@/components/karten/Karten"));
 const KartenQuizSpiel = lazy(() => import("@/components/karten/KartenQuizSpiel"));
 const KiKompass = lazy(() => import("@/components/kikompass/KiKompass"));
@@ -97,6 +98,8 @@ export const SONDERFAELLE: Record<string, Sonderfall> = {
       ? <KartenQuizSpiel code={k.code} token={zugang(k).token} />
       : <Karten zugang={zugang(k)} />,
   },
+  // Der gespeicherte Kartensatz der Sitzung zum Lernen, auch für Gäste.
+  karteikarten: { node: k => <div className="max-w-3xl mx-auto w-full"><KartenSpieler code={k.code} token={zugang(k).token} /></div> },
   challenge: { node: k => <ChallengeSpiel code={k.code} token={zugang(k).token} /> },
   // Übung holt ihre Aufgaben vom Server und braucht dafür Code und Gast-Token.
   uebung: { node: k => <Uebung zugang={k.guest.token ? { code: k.code, token: k.guest.token } : undefined} /> },

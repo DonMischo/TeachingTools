@@ -3,6 +3,10 @@
  * Alle Module (src/module/<slug>/modul.json) mit einem Schalter für die ganze
  * Schule. »Aus« steht über allen Regeln unter Verfügbarkeit; die bleiben
  * liegen und gelten wieder, sobald das Modul an ist.
+ *
+ * Aktivitäten mit eigenen Tabellen (api/aktivitaeten) lassen sich außerdem
+ * entfernen (Tabellen und Daten löschen) und wieder einrichten; beides wirkt
+ * nach einem Neustart der API.
  */
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -10,7 +14,7 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
-import { api, AudienceKind } from "@/lib/api";
+import { api, AudienceKind, type AktivitaetAdmin } from "@/lib/api";
 import { MODUL, MODULE } from "@/module/register";
 import type { Bereich, Modul } from "@/module/typen";
 
@@ -54,6 +58,35 @@ export default function ModulSeite() {
     queryFn: api.availability.catalog,
     enabled: admin,
   });
+
+  const { data: aktivitaeten = [] } = useQuery({
+    queryKey: ["admin-aktivitaeten"], queryFn: api.aktivitaeten.liste, enabled: admin,
+  });
+  const nachAktivitaet = () => Promise.all(["admin-aktivitaeten", "availability-catalog", "availability-me", "availability-gast"]
+    .map(k => qc.invalidateQueries({ queryKey: [k] })));
+  const entfernen = useMutation({
+    mutationFn: (slug: string) => api.aktivitaeten.entfernen(slug, slug),
+    onSuccess: r => {
+      const n = Object.values(r.geloescht).reduce((a, b) => a + b, 0);
+      toast(`Entfernt: ${n} Einträge und ${r.sitzungen} Sitzungen gelöscht. Starte die API neu, dann ist es ganz weg.`, "success");
+    },
+    onSettled: nachAktivitaet,
+    onError: (e: unknown) => toast(e instanceof Error ? e.message : "Entfernen ging nicht", "error"),
+  });
+  const einrichten = useMutation({
+    mutationFn: (slug: string) => api.aktivitaeten.einrichten(slug),
+    onSuccess: () => toast("Eingerichtet. Mit dem nächsten Neustart der API entstehen die Tabellen neu.", "success"),
+    onSettled: nachAktivitaet,
+    onError: (e: unknown) => toast(e instanceof Error ? e.message : "Einrichten ging nicht", "error"),
+  });
+  function entferne(a: AktivitaetAdmin) {
+    const n = a.tabellen.reduce((s, t) => s + t.zeilen, 0);
+    const eingabe = window.prompt(
+      `»${a.titel}« entfernen?\n\nGelöscht werden unwiderruflich: ${n} Einträge in ${a.tabellen.length} Tabelle(n) `
+      + `(${a.tabellen.map(t => t.name).join(", ")}) und ${a.sitzungen} Sitzung(en).\n\nZur Bestätigung den Namen »${a.slug}« eintippen:`);
+    if (eingabe === a.slug) entfernen.mutate(a.slug);
+    else if (eingabe !== null) toast("Der Name stimmt nicht, nichts wurde gelöscht.", "error");
+  }
 
   const schalten = useMutation({
     mutationFn: ({ slug, an }: { slug: string; an: boolean }) => api.availability.modul(slug, an),
@@ -99,8 +132,10 @@ export default function ModulSeite() {
                 const an = !katalog?.find(t => t.slug === m.slug)?.abgeschaltet;
                 const gitter = lehr && lern ? "alle" : lern ? "Lernende" : lehr ? "Lehrkräfte" : "";
                 const zustand = !an ? "aus" : gitter ? `unter Verfügbarkeit für ${gitter} gesperrt` : "";
+                const akt = aktivitaeten.find(a => a.slug === m.slug);
                 return (
-                  <label key={m.slug} data-modul={m.slug} className="card p-3 flex items-start gap-3 cursor-pointer">
+                  <div key={m.slug} className="flex flex-col gap-1">
+                  <label data-modul={m.slug} className="card p-3 flex items-start gap-3 cursor-pointer">
                     <span className={`text-2xl ${an ? "" : "grayscale opacity-50"}`}>{m.icon}</span>
                     <span className="flex-1 min-w-0">
                       <span className="block text-sm font-semibold">{m.titel}</span>
@@ -111,6 +146,20 @@ export default function ModulSeite() {
                       checked={an} disabled={!katalog || schalten.isPending}
                       onChange={() => schalten.mutate({ slug: m.slug, an: !an })} />
                   </label>
+                  {akt && (
+                    <div className="text-xs text-muted px-3 flex flex-wrap items-center gap-x-3 gap-y-1" data-aktivitaet={akt.slug}>
+                      {akt.entfernt
+                        ? <>
+                            <span className="font-bold text-red-400">entfernt (Tabellen gelöscht)</span>
+                            <button className="underline" disabled={einrichten.isPending} onClick={() => einrichten.mutate(akt.slug)}>Wieder einrichten</button>
+                          </>
+                        : <>
+                            <span>🗄 {akt.tabellen.map(t => `${t.name}: ${t.zeilen}`).join(", ")} · {akt.sitzungen} Sitzung(en)</span>
+                            <button className="text-red-400 underline" disabled={entfernen.isPending} onClick={() => entferne(akt)}>Entfernen …</button>
+                          </>}
+                    </div>
+                  )}
+                  </div>
                 );
               })}
             </div>

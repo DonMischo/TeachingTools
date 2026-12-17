@@ -21,6 +21,7 @@ from ..utils import gen_code
 from .. import availability, scoping, tool_catalog
 from ..freigabe import darf_sitzung, darf_vertreten
 from ..module import MODULE
+from ..aktivitaeten import REF_MODELLE
 
 router = APIRouter(prefix="/api/tool-sessions", tags=["tool-sessions"])
 
@@ -30,10 +31,14 @@ SESSION_TOOLS = tuple(MODULE)
 # Werkzeuge, die einen konkreten Inhalt teilen statt nur sich selbst. Der
 # Zeitstrahl ist eine Bibliothek: geteilt wird immer *eine* Zeitleiste, also
 # gehoert ihre Id zur Sitzung — und je Zeitleiste gibt es einen eigenen Code.
-REF_TOOLS = {"zeitstrahl": TimelineSet, "karten": KartenSatz, "challenge": ChallengeSet, "vokabeln": VokabelLehrwerk}
+# Aktivitäten als Paket (api/aktivitaeten) tragen ihr Inhaltsmodell selbst bei.
+REF_TOOLS = {"zeitstrahl": TimelineSet, "karten": KartenSatz, "challenge": ChallengeSet, "vokabeln": VokabelLehrwerk,
+             **REF_MODELLE}
 # Werkzeuge, die auch ohne Inhalt einen Code bekommen: Karten ohne Kartensatz
 # ist das ganze Kartentool zum Erkunden (routers/karten.py, /sitzung/{code}).
-OHNE_INHALT_MOEGLICH = ("karten",)
+# Knall-Duell, Minen-Quiz und Zettelbombe: ältere Sitzungen (Fragen in den Einstellungen) und der Aufruf aus der
+# TaskCrawler-Station haben keinen Satz.
+OHNE_INHALT_MOEGLICH = ("karten", "knallduell", "minenquiz", "zettelbombe")
 # Werkzeuge, deren geteilter Satz über /content an Spieler gehen darf (ein Challenge-Satz enthält die Lösungen)
 OEFFENTLICHER_INHALT = ("zeitstrahl", "karten")
 

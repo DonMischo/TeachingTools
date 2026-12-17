@@ -32,16 +32,17 @@ from pydantic import BaseModel
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
-from ..auth import get_current_teacher
-from ..database import get_db
-from ..display_names import short_name
-from ..freigabe import darf_sitzung
-from ..knallduell_fragen import FragenFehler, pruefe_fragensatz
-from ..knallduell_spiel import POWERUPS, Duell, einstellungen
-from ..models import KnallduellFragensatz, Student, Teacher, ToolSession
-from .. import vorlage_ki
-from ..ws_auth import ws_guest, ws_identity
-from ..ws_manager import receive_json, reject
+from ...auth import get_current_teacher
+from ...database import get_db
+from ...display_names import short_name
+from ...freigabe import darf_sitzung
+from ...knallduell_fragen import FragenFehler, pruefe_fragensatz
+from ...knallduell_spiel import POWERUPS, Duell, einstellungen
+from .modelle import KnallduellFragensatz
+from ...models import Student, Teacher, ToolSession
+from ... import vorlage_ki
+from ...ws_auth import ws_guest, ws_identity
+from ...ws_manager import receive_json, reject
 
 router = APIRouter(prefix="/api/knallduell", tags=["knallduell"])
 

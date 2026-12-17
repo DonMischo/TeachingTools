@@ -26,11 +26,11 @@ export function Arena({ raum, satz, onVorlagen }: { raum: ZettelRaum; satz: Satz
         <div className="flex-1 min-w-48">
           <div className="font-black">{s?.satz ? `💣 ${s.satz.titel}` : "Noch keine Vorlage gewählt"}</div>
           <div className="text-xs text-muted">
-            {s?.satz ? `${s.satz.anzahl} Paare` : satz ? "Wird übertragen …" : "Unter »📂 Vorlagen« eine Vorlage in die Zettelbombe laden."}
+            {s?.satz ? `${s.satz.anzahl} Paare` : satz ? "Wird übertragen …" : "Dieser Sitzung ist keine Vorlage zugeordnet."}
             {" · "}{s?.wartende ?? 0} in der Sitzung
           </div>
         </div>
-        {!s?.satz && <button className="btn-secondary" onClick={onVorlagen}>📂 Vorlage wählen</button>}
+        {!s?.satz && <button className="btn-secondary" onClick={onVorlagen}>📂 Zur Bibliothek</button>}
         {s?.satz && !laeuft && (
           <button className="btn-primary" disabled={!s.wartende} onClick={s.phase === "ende" ? raum.neu : raum.start}
             title={s.wartende ? undefined : "Erst muss jemand in der Sitzung sein"}>

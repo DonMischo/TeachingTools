@@ -1782,6 +1782,26 @@ export interface PlayalongStueckKurz { id: number; titel: string; geteilt: boole
 export interface KnallduellSatz { id: number; titel: string; geteilt: boolean; mein: boolean; von: string | null; fragen: number; daten: import("@/lib/knallduell/typen").Fragensatz }
 export interface PlayalongStueckOut { id: number; titel: string; geteilt: boolean; mein: boolean; daten: import("@/lib/playalong/typen").Stueck }
 
+/** Satz der Karteikarten-Bibliothek (api/routers/karteikarten.py); `inhalt` nur in der Einzelansicht. */
+export interface KarteikartenSatzKurz { id: number; titel: string; fach: string; geteilt: boolean; eigen: boolean; autor: string; karten: number; aktualisiert_am: string }
+export interface KarteikartenSatzVoll extends KarteikartenSatzKurz { inhalt: { karten: import("@/lib/karteikarten/satz").Karte[] } }
+/** Was Lernende über den Sitzungs-Code bekommen. */
+export interface KarteikartenSpielSatz { id: number; titel: string; fach: string; karten: import("@/lib/karteikarten/satz").Karte[] }
+
+/** Fragensatz der Minen-Quiz-Bibliothek (api/aktivitaeten/minenquiz); `inhalt` nur in der Einzelansicht. */
+export interface MinenquizSatzKurz { id: number; titel: string; fach: string; geteilt: boolean; eigen: boolean; autor: string; fragen: number; aktualisiert_am: string }
+export interface MinenquizSatzVoll extends Omit<MinenquizSatzKurz, "fragen"> { fragen: number; inhalt: { fragen: import("@/lib/minenquiz/fragen").Frage[] } }
+/** Was Lernende über den Sitzungs-Code bekommen. */
+export interface MinenquizSpielSatz { id: number; titel: string; fach: string; fragen: import("@/lib/minenquiz/fragen").Frage[] }
+
+/** Vorlage der Zettelbomben-Bibliothek (api/aktivitaeten/zettelbombe); `inhalt` nur in der Einzelansicht. */
+export interface ZettelbombeSatzKurz { id: number; titel: string; fach: string; geteilt: boolean; eigen: boolean; autor: string; paare: number; aktualisiert_am: string }
+export interface ZettelbombeSatzVoll extends ZettelbombeSatzKurz { inhalt: { paare: import("@/lib/zettelbombe/typen").Paar[] } }
+export interface ZettelbombeSpielSatz { id: number; titel: string; fach: string; paare: import("@/lib/zettelbombe/typen").Paar[] }
+
+/** Aktivität mit eigenen Tabellen, wie sie Admin → Module sieht. */
+export interface AktivitaetAdmin { slug: string; titel: string; entfernt: boolean; tabellen: { name: string; zeilen: number }[]; sitzungen: number }
+
 export const api = {
   // Playhub: Beitrittscode ohne Werkzeugnamen auflösen (siehe api/routers/play.py)
   play: {
@@ -2359,10 +2379,60 @@ export const api = {
     template: () => apiFetch<Record<string, unknown>>("knallduell/template"),
   },
 
+  // Admin → Module: Aktivitäten mit eigenen Tabellen (api/routers/aktivitaeten_admin.py)
+  aktivitaeten: {
+    liste: () => apiFetch<AktivitaetAdmin[]>("admin/aktivitaeten"),
+    entfernen: (slug: string, bestaetigung: string) =>
+      apiFetch<{ slug: string; geloescht: Record<string, number>; sitzungen: number; neustart: boolean }>(
+        `admin/aktivitaeten/${encodeURIComponent(slug)}/entfernen`, { method: "POST", body: JSON.stringify({ bestaetigung }) }),
+    einrichten: (slug: string) =>
+      apiFetch<{ slug: string; neustart: boolean }>(`admin/aktivitaeten/${encodeURIComponent(slug)}/einrichten`, { method: "POST" }),
+  },
+
+  // Karteikarten-Builder: Bibliothek der Lehrkräfte + Satz zur Sitzung (api/routers/karteikarten.py)
+  karteikarten: {
+    liste: () => apiFetch<KarteikartenSatzKurz[]>("karteikarten"),
+    lies: (id: number) => apiFetch<KarteikartenSatzVoll>(`karteikarten/${id}`),
+    anlegen: (b: { titel: string; fach: string; inhalt: unknown; geteilt: boolean }) =>
+      apiFetch<KarteikartenSatzVoll>("karteikarten", { method: "POST", body: JSON.stringify(b) }),
+    aendern: (id: number, b: { titel: string; fach: string; inhalt: unknown; geteilt: boolean }) =>
+      apiFetch<KarteikartenSatzVoll>(`karteikarten/${id}`, { method: "PUT", body: JSON.stringify(b) }),
+    loeschen: (id: number) => apiFetch<void>(`karteikarten/${id}`, { method: "DELETE" }),
+    /** Spielansicht: der Satz hinter dem Code; Gäste mit Token. */
+    satz: (code: string, gastToken?: string | null) =>
+      apiFetch<KarteikartenSpielSatz>(`karteikarten/${encodeURIComponent(code)}/satz`, {
+        headers: gastToken ? { Authorization: `Bearer ${gastToken}` } : undefined,
+      }),
+  },
+
+  minenquiz: {
+    liste: () => apiFetch<MinenquizSatzKurz[]>("minenquiz"),
+    lies: (id: number) => apiFetch<MinenquizSatzVoll>(`minenquiz/${id}`),
+    anlegen: (b: { titel: string; fach: string; inhalt: unknown; geteilt: boolean }) =>
+      apiFetch<MinenquizSatzVoll>("minenquiz", { method: "POST", body: JSON.stringify(b) }),
+    aendern: (id: number, b: { titel: string; fach: string; inhalt: unknown; geteilt: boolean }) =>
+      apiFetch<MinenquizSatzVoll>(`minenquiz/${id}`, { method: "PUT", body: JSON.stringify(b) }),
+    loeschen: (id: number) => apiFetch<void>(`minenquiz/${id}`, { method: "DELETE" }),
+    /** Spielansicht: der Satz hinter dem Code; Gäste mit Token. */
+    satz: (code: string, gastToken?: string | null) =>
+      apiFetch<MinenquizSpielSatz>(`minenquiz/${encodeURIComponent(code)}/satz`, {
+        headers: gastToken ? { Authorization: `Bearer ${gastToken}` } : undefined,
+      }),
+  },
+
   // Zettelbombe: nur die KI-Vorlage; Sätze liegen als Datei vor (api/routers/zettelbombe.py)
   zettelbombe: {
     /** Beispiel samt KI-Anleitung */
     template: () => apiFetch<Record<string, unknown>>("zettelbombe/template"),
+    liste: () => apiFetch<ZettelbombeSatzKurz[]>("zettelbombe"),
+    lies: (id: number) => apiFetch<ZettelbombeSatzVoll>(`zettelbombe/${id}`),
+    anlegen: (b: { titel: string; fach: string; inhalt: unknown; geteilt: boolean }) =>
+      apiFetch<ZettelbombeSatzVoll>("zettelbombe", { method: "POST", body: JSON.stringify(b) }),
+    aendern: (id: number, b: { titel: string; fach: string; inhalt: unknown; geteilt: boolean }) =>
+      apiFetch<ZettelbombeSatzVoll>(`zettelbombe/${id}`, { method: "PUT", body: JSON.stringify(b) }),
+    loeschen: (id: number) => apiFetch<void>(`zettelbombe/${id}`, { method: "DELETE" }),
+    /** Die Vorlage der Sitzung (für das Gerät der Lehrkraft, das sie in den Live-Raum schickt). */
+    satz: (code: string) => apiFetch<ZettelbombeSpielSatz>(`zettelbombe/${encodeURIComponent(code)}/satz`),
   },
 
   // Hochgeladenes Tippmaterial (siehe api/routers/tipptexte.py)

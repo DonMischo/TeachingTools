@@ -33,7 +33,7 @@
     "sections": [
       {
         "label": "▶ Start",
-        "text": "Vorlage wählen (»📂 Vorlagen« → »▶ In die Zettelbombe«), Sitzung für die Klasse öffnen und über »📱 Zum Mitmachen« einladen, dann »▶ Zettelbombe starten«. Jede Person bekommt zufällig eine Antwort; gibt es mehr Paare als Personen, werden nur so viele Fragen gestellt, wie Zettel da sind. Wer später dazukommt, bekommt einen freien Zettel, falls einer übrig ist."
+        "text": "Vorlage in der Bibliothek wählen, unter »Sitzungen zu dieser Vorlage« Klasse oder Kurs wählen; die Host-Seite zeigt Code und QR (»📱 Zum Mitmachen«) und überträgt die Vorlage in die Arena. Dann »▶ Zettelbombe starten«. Jede Person bekommt zufällig eine Antwort; gibt es mehr Paare als Personen, werden nur so viele Fragen gestellt, wie Zettel da sind. Wer später dazukommt, bekommt einen freien Zettel, falls einer übrig ist."
       },
       {
         "label": "🙋 Melden und Vorlesen",
@@ -48,8 +48,8 @@
         "text": "Die Lehrkraft bestätigt mit »✓ Richtig« oder markiert »🚩 Falsch«, hebt ein Flag auf, das zu Unrecht kam, ruft eine andere Person aus der Reihe auf oder überspringt die Frage. Der Server zeigt als Hinweis, ob die vorgelesene Antwort zur Frage passt; eine Antwort, die zu einer anderen Frage gehört, lässt sich nicht als richtig bestätigen."
       },
       {
-        "label": "📂 Vorlagen",
-        "text": "Eine Vorlage ist ein Satz aus Frage-Antwort-Paaren. Im Editor anlegen, bearbeiten und verschieben; »⬆ Importieren« oder »📋 JSON einfügen« prüft alles auf einmal und übernimmt nichts, solange ein Fehler offen ist; »⬇« sichert als Datei. »📄 Vorlage für die KI« lädt ein Beispiel mit Anleitung. Auf dem Server wird nichts gespeichert: Vorlagen liegen als Datei vor und in diesem Browser. Während eine Runde läuft, lässt sich nichts tauschen."
+        "label": "📂 Bibliothek",
+        "text": "Eine Vorlage ist ein Satz aus Frage-Antwort-Paaren und liegt in deiner Bibliothek (auf Wunsch mit allen Lehrkräften geteilt; ändern darf nur, wer sie angelegt hat, kopieren alle). Im Editor anlegen, bearbeiten und verschieben; »⬆ Importieren« oder »📋 JSON einfügen« prüft alles auf einmal und übernimmt nichts, solange ein Fehler offen ist; »⬇ Als Datei« sichert eine Kopie. »📄 Vorlage für die KI« lädt ein Beispiel mit Anleitung. Vorlagen aus der Zeit vor der Bibliothek, die noch in diesem Browser liegen, übernimmst du mit einem Klick."
       },
       {
         "label": "📊 Dashboard",

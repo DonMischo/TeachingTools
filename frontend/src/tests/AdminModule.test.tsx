@@ -4,8 +4,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 
-const { overrides, catalog, modul: schaltung, setOverride, me, anmeldung, pfad } = vi.hoisted(() => ({
+const { overrides, catalog, modul: schaltung, setOverride, me, anmeldung, pfad, aktListe, aktEntfernen, aktEinrichten } = vi.hoisted(() => ({
   overrides: vi.fn(), catalog: vi.fn(), modul: vi.fn(), setOverride: vi.fn(), me: vi.fn(),
+  aktListe: vi.fn(), aktEntfernen: vi.fn(), aktEinrichten: vi.fn(),
   anmeldung: { auth: null as unknown, ready: true },
   pfad: { jetzt: "/" },
 }));
@@ -14,7 +15,8 @@ vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => anmeldung }));
 vi.mock("next/navigation", () => ({ usePathname: () => pfad.jetzt, useParams: () => ({}), useRouter: () => ({ replace: () => {} }) }));
 vi.mock("@/lib/api", async original => {
   const echt = await original<typeof import("@/lib/api")>();
-  return { ...echt, api: { ...echt.api, availability: { ...echt.api.availability, me, overrides, catalog, modul: schaltung, setOverride } } };
+  return { ...echt, api: { ...echt.api, availability: { ...echt.api.availability, me, overrides, catalog, modul: schaltung, setOverride },
+    aktivitaeten: { liste: aktListe, entfernen: aktEntfernen, einrichten: aktEinrichten } } };
 });
 
 import ModulSeite from "@/app/admin/module/page";
@@ -36,6 +38,9 @@ beforeEach(() => {
   catalog.mockReset().mockResolvedValue([{ slug: "nachbarzahlen", abgeschaltet: true }, { slug: "dreiecke", abgeschaltet: false }]);
   schaltung.mockReset().mockResolvedValue(undefined);
   setOverride.mockReset();
+  aktListe.mockReset().mockResolvedValue([]);
+  aktEntfernen.mockReset().mockResolvedValue({ slug: "karteikarten", geloescht: { karteikarten_saetze: 3 }, sitzungen: 1, neustart: true });
+  aktEinrichten.mockReset().mockResolvedValue({ slug: "karteikarten", neustart: true });
   me.mockReset().mockResolvedValue({ karten: { use: false }, "ruhe-safari": { use: false }, zeitstrahl: { use: true } });
 });
 
@@ -92,5 +97,42 @@ describe("direkte Adresse von Aktivitäten und Tools", () => {
     pfad.jetzt = "/aktivitaeten/caputh";
     zeigen(<AktivitaetenLayout><p>Inhalt</p></AktivitaetenLayout>);
     expect(screen.getByText("Inhalt")).toBeInTheDocument();
+  });
+});
+
+describe("Admin → Module: Aktivitäten mit eigenen Tabellen", () => {
+  const eintrag = (slug: string) => document.querySelector<HTMLElement>(`[data-aktivitaet="${slug}"]`)!;
+  const karteikarten = { slug: "karteikarten", titel: "Karteikarten-Builder", entfernt: false, sitzungen: 2, tabellen: [{ name: "karteikarten_saetze", zeilen: 3 }] };
+
+  it("zeigt Tabellen und Zeilen, nur bei Modulen mit Paket", async () => {
+    aktListe.mockResolvedValue([karteikarten]);
+    zeigen(<ModulSeite />);
+    expect(await screen.findByText(/karteikarten_saetze: 3/)).toBeInTheDocument();
+    expect(eintrag("karteikarten")).toBeInTheDocument();
+    expect(document.querySelector('[data-aktivitaet="abacus"]')).toBeNull();
+  });
+
+  it("entfernt erst, wenn der Name eingetippt wurde", async () => {
+    aktListe.mockResolvedValue([karteikarten]);
+    const prompt = vi.spyOn(window, "prompt");
+    zeigen(<ModulSeite />);
+    await screen.findByText(/karteikarten_saetze: 3/);
+
+    prompt.mockReturnValueOnce("ja");
+    fireEvent.click(within(eintrag("karteikarten")).getByText(/Entfernen/));
+    await new Promise(r => setTimeout(r, 20));
+    expect(aktEntfernen).not.toHaveBeenCalled();
+    expect(prompt.mock.calls[0][0]).toContain("3 Einträge");
+
+    prompt.mockReturnValueOnce("karteikarten");
+    fireEvent.click(within(eintrag("karteikarten")).getByText(/Entfernen/));
+    await waitFor(() => expect(aktEntfernen).toHaveBeenCalledWith("karteikarten", "karteikarten"));
+  });
+
+  it("ein entferntes Modul lässt sich wieder einrichten", async () => {
+    aktListe.mockResolvedValue([{ ...karteikarten, entfernt: true, tabellen: [] }]);
+    zeigen(<ModulSeite />);
+    fireEvent.click(await screen.findByText("Wieder einrichten"));
+    await waitFor(() => expect(aktEinrichten).toHaveBeenCalledWith("karteikarten"));
   });
 });

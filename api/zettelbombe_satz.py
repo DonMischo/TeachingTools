@@ -2,7 +2,7 @@
 
 Eine Vorlage ist ein Satz aus Frage-Antwort-Paaren. Dasselbe JSON geht aus dem
 Editor in eine Datei und vom Gerät der Lehrkraft in den Live-Raum
-(api/routers/zettelbombe.py). Auf dem Server wird nichts gespeichert.
+(api/aktivitaeten/zettelbombe/live.py); gespeichert wird die Vorlage in der Bibliothek (api/aktivitaeten/zettelbombe/router.py).
 
 Form (Spiegel von frontend/src/lib/zettelbombe/satz.ts):
 

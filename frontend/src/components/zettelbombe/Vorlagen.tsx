@@ -1,139 +1,15 @@
 "use client";
 /**
- * Zettelbombe: die Vorlagen (Sätze aus Frage-Antwort-Paaren) — importieren,
- * exportieren, bearbeiten.
- *
- * Auf dem Server wird nichts gespeichert. Vorlagen liegen als JSON-Datei
- * vor und als Komfort im Browser der Lehrkraft. Import prüft alles auf einmal
- * und übernimmt nichts, solange ein Fehler offen ist; der Editor prüft live
- * mit denselben Regeln. »📄 Vorlage« lädt ein Beispiel mit Anleitung für eine KI.
- *
- * `gesperrt`: Läuft eine Runde, lässt sich nichts tauschen oder ändern.
+ * Zettelbombe: der Editor einer Vorlage (Sätze aus Frage-Antwort-Paaren).
+ * Er prüft live mit denselben Regeln wie der Server (lib/zettelbombe/satz.ts,
+ * api/zettelbombe_satz.py). Gespeichert wird in der Bibliothek (SatzSeite.tsx).
  */
-import { useRef, useState } from "react";
-import { api } from "@/lib/api";
+import { useState } from "react";
 import { vorlageSpeichern } from "@/components/vorlagen/VorlageDialog";
-import {
-  BEISPIEL, MAX_PAARE, ausText, dateiname, lokalLaden, lokalLoeschen, lokalSpeichern, neuerSatz, neuesPaar, pruefeEditor, zumExport,
-  type LokalerSatz,
-} from "@/lib/zettelbombe/satz";
+import { MAX_PAARE, dateiname, neuesPaar, pruefeEditor, zumExport } from "@/lib/zettelbombe/satz";
 import type { Satz } from "@/lib/zettelbombe/typen";
 
-type Bearbeitung = { satz: Satz; id?: string } | null;
-
-export function Vorlagen({ onWahl, gesperrt }: { onWahl: (s: Satz) => void; gesperrt: boolean }) {
-  const [eigene, setEigene] = useState<LokalerSatz[]>(() => (typeof window === "undefined" ? [] : lokalLaden()));
-  const [bearb, setBearb] = useState<Bearbeitung>(null);
-  const [meldung, setMeldung] = useState<string | null>(null);
-  const [fehler, setFehler] = useState<string[]>([]);
-  const [einfuegen, setEinfuegen] = useState<string | null>(null);
-  const datei = useRef<HTMLInputElement>(null);
-
-  const neuLaden = () => setEigene(lokalLaden());
-
-  function importiere(roh: string, woher: string) {
-    const p = ausText(roh);
-    if (!p.satz) { setFehler(p.fehler); setMeldung(null); return; }
-    lokalSpeichern(p.satz);
-    neuLaden();
-    setFehler([]);
-    setMeldung(`»${p.satz.titel}« (${p.satz.paare.length} Paare) ${woher} — steht unter »Meine Vorlagen«.`);
-  }
-
-  async function hochladen(f: File | undefined) {
-    if (!f) return;
-    importiere(await f.text(), "importiert");
-    if (datei.current) datei.current.value = "";
-  }
-
-  if (bearb) {
-    return (
-      <Editor start={bearb.satz} onAbbrechen={() => setBearb(null)}
-        onSpeichern={s => { lokalSpeichern(s, bearb.id); neuLaden(); setBearb(null); setMeldung(`»${s.titel}« gespeichert.`); }} />
-    );
-  }
-
-  return (
-    <div className="flex flex-col gap-5">
-      {gesperrt && <p className="card p-3 text-sm text-muted">🔒 Während die Runde läuft, lässt sich keine Vorlage tauschen. Beenden Sie die Runde in der Arena.</p>}
-      <div className="flex flex-wrap gap-2 items-center">
-        <button className="btn-primary" onClick={() => setBearb({ satz: neuerSatz() })}>✨ Neue Vorlage</button>
-        <button className="btn-secondary" onClick={() => datei.current?.click()} title="Zettelbomben-Datei (.json)">⬆ Importieren</button>
-        <button className="btn-secondary" onClick={() => setEinfuegen(einfuegen === null ? "" : null)}>📋 JSON einfügen</button>
-        <button className="btn-secondary" title="Beispiel-JSON mit Anleitung für eine KI"
-          onClick={async () => vorlageSpeichern(await api.zettelbombe.template(), "zettelbombe_vorlage.json")}>📄 Vorlage für die KI</button>
-        <input ref={datei} type="file" accept=".json,application/json" hidden onChange={e => hochladen(e.target.files?.[0])} />
-        {meldung && <span role="status" className="text-sm text-muted">{meldung}</span>}
-      </div>
-
-      {einfuegen !== null && (
-        <div className="card p-3 flex flex-col gap-2">
-          <label className="label" htmlFor="zb-einfuegen">JSON einfügen</label>
-          <textarea id="zb-einfuegen" className="input font-mono text-xs min-h-40" value={einfuegen} onChange={e => setEinfuegen(e.target.value)} />
-          <div className="flex gap-2">
-            <button className="btn-primary" disabled={!einfuegen.trim()} onClick={() => { importiere(einfuegen, "importiert"); }}>Importieren</button>
-            <button className="btn-secondary" onClick={() => { setEinfuegen(null); setFehler([]); }}>Schließen</button>
-          </div>
-        </div>
-      )}
-
-      {fehler.length > 0 && (
-        <div role="alert" className="card p-3 border-bad">
-          <div className="font-black text-bad mb-1">Das passt noch nicht — es wurde nichts übernommen:</div>
-          <ul className="list-disc pl-5 text-sm">{fehler.slice(0, 20).map((f, i) => <li key={i}>{f}</li>)}</ul>
-          {fehler.length > 20 && <p className="text-xs text-muted mt-1">… und {fehler.length - 20} weitere.</p>}
-        </div>
-      )}
-
-      <section>
-        <h2 className="text-lg font-black mb-2">Meine Vorlagen</h2>
-        {eigene.length === 0
-          ? <p className="text-sm text-muted">Noch keine eigenen Vorlagen. Neu anlegen oder eine Datei importieren. Sie werden in diesem Browser gemerkt — mit »⬇« als Datei sichern.</p>
-          : (
-            <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
-              {eigene.map(e => (
-                <Karte key={e.id} satz={e.satz} gesperrt={gesperrt} onWahl={() => onWahl(e.satz)}
-                  aktionen={<>
-                    <button className="chip" onClick={() => setBearb({ satz: e.satz, id: e.id })}>✏️ Bearbeiten</button>
-                    <button className="chip" title="Als Datei herunterladen" onClick={() => vorlageSpeichern(zumExport(e.satz), dateiname(e.satz))}>⬇</button>
-                    <button className="chip text-bad" aria-label={`${e.satz.titel} löschen`} onClick={() => {
-                      if (confirm(`»${e.satz.titel}« endgültig löschen? (Nur in diesem Browser, Datei-Kopien bleiben.)`)) { lokalLoeschen(e.id); neuLaden(); }
-                    }}>🗑</button>
-                  </>} />
-              ))}
-            </div>
-          )}
-      </section>
-
-      <section>
-        <h2 className="text-lg font-black mb-2">Eingebaut</h2>
-        <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
-          <Karte satz={BEISPIEL} gesperrt={gesperrt} onWahl={() => onWahl(BEISPIEL)}
-            aktionen={<>
-              <button className="chip" onClick={() => setBearb({ satz: { ...BEISPIEL, titel: `${BEISPIEL.titel} (eigene Fassung)` } })}>⧉ Anpassen</button>
-              <button className="chip" title="Als Datei herunterladen" onClick={() => vorlageSpeichern(zumExport(BEISPIEL), dateiname(BEISPIEL))}>⬇</button>
-            </>} />
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function Karte({ satz, aktionen, onWahl, gesperrt }: { satz: Satz; aktionen: React.ReactNode; onWahl: () => void; gesperrt: boolean }) {
-  return (
-    <div className="card p-3 flex flex-col gap-1">
-      <div className="font-black">{satz.titel}</div>
-      <div className="text-xs text-muted">💣 {satz.paare.length} Paare{satz.fach ? ` · ${satz.fach}` : ""}</div>
-      <p className="text-sm line-clamp-2 italic text-muted">»{satz.paare[0]?.frage}« …</p>
-      <div className="flex flex-wrap gap-1 mt-auto pt-2">
-        <button className="chip chip-on" disabled={gesperrt} onClick={onWahl}>▶ In die Zettelbombe</button>
-        {aktionen}
-      </div>
-    </div>
-  );
-}
-
-function Editor({ start, onAbbrechen, onSpeichern }: { start: Satz; onAbbrechen: () => void; onSpeichern: (s: Satz) => void }) {
+export function Editor({ start, onAbbrechen, onSpeichern }: { start: Satz; onAbbrechen: () => void; onSpeichern: (s: Satz) => void }) {
   const [s, setS] = useState<Satz>(start);
   const pr = pruefeEditor(s);
   const ok = !pr.satz && !Object.keys(pr.paare).length;

@@ -8,7 +8,9 @@ from api.main import app
 from api.auth import create_guest_token
 from api.knallduell_fragen import FragenFehler, pruefe_fragensatz
 from api.knallduell_spiel import BREITE, HOEHE, ZUENDZEIT, Duell, Knaller, bewege, einstellungen
-from api.routers import knallduell
+import importlib
+
+knallduell = importlib.import_module("api.aktivitaeten.knallduell.router")
 from .conftest import auth
 from .ws_test_helper import bearer_headers, connect_ws
 
@@ -73,6 +75,16 @@ def test_satz_anlegen_teilen_loeschen(client, teacher_token):
     assert client.post("/api/knallduell/fragen", json={"daten": _satz(fragen=[])}, headers=auth(teacher_token)).status_code == 422
     assert client.delete(f"/api/knallduell/fragen/{sid}", headers=auth(teacher_token)).status_code == 204
     assert client.get("/api/knallduell/fragen", headers=auth(teacher_token)).json() == []
+
+
+def test_sitzung_haengt_am_fragensatz(client, teacher_token):
+    sid = client.post("/api/knallduell/fragen", json={"daten": _satz()}, headers=auth(teacher_token)).json()["id"]
+    r = client.post("/api/tool-sessions", json={"tool_slug": "knallduell", "ref_id": sid}, headers=auth(teacher_token))
+    assert r.status_code in (200, 201), r.text
+    assert r.json()["ref_id"] == sid
+    # ein Satz, den es nicht gibt, wird abgelehnt; ganz ohne Satz bleibt möglich (ältere Sitzungen)
+    assert client.post("/api/tool-sessions", json={"tool_slug": "knallduell", "ref_id": sid + 99}, headers=auth(teacher_token)).status_code in (404, 422)
+    assert client.post("/api/tool-sessions", json={"tool_slug": "knallduell"}, headers=auth(teacher_token)).status_code in (200, 201)
 
 
 def test_vorlage_ist_selbst_gueltig(client, teacher_token):

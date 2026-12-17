@@ -24,7 +24,7 @@ Zwei Uhren:
 - ``jetzt`` ist die echte Zeit (Sekunden, monoton) aus dem Aufrufer. Die
   Antwortzeit einer Frage und die Ergebnisanzeige laufen in echter Zeit.
 
-Der Router (routers/knallduell.py) ruft ``schritt(jetzt)`` etwa 20-mal je
+Der Router (aktivitaeten/knallduell/router.py) ruft ``schritt(jetzt)`` etwa 20-mal je
 Sekunde und schickt ``fuer(key, jetzt)`` an die Geräte. Zufall kommt aus
 einem ``random.Random`` — in den Tests mit festem Startwert.
 """

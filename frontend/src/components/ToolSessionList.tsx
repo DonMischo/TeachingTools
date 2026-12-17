@@ -13,9 +13,13 @@
  *
  * Schließen nimmt Gäste heraus, lässt den Code aber stehen — ein gedruckter QR
  * funktioniert nach dem Wiederöffnen weiter.
+ *
+ * Mit `hostPfad` (Aktivitäten mit Host-Seite nach dem Vorbild des TaskCrawlers)
+ * führt »Neue Sitzung« gleich dorthin, und jede Zeile bekommt »Öffnen« statt »Wählen«.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { api, type PlaySessionRow } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
@@ -24,12 +28,15 @@ import type { SitzungWahl } from "@/components/SitzungWahl";
 import { Schublade } from "@/components/sitzung/Schublade";
 import { SitzungTeilen } from "@/components/sitzung/SitzungTeilen";
 
-export function ToolSessionList({ slug, wahl, titel, text }: {
+export function ToolSessionList({ slug, wahl, titel, text, hostPfad }: {
   slug: string;
   wahl?: SitzungWahl;
   titel?: ReactNode;
   text?: ReactNode;
+  /** Host-Seite einer Sitzung, z. B. `c => `/aktivitaeten/karteikarten/host/${c}`` */
+  hostPfad?: (code: string) => string;
 }) {
+  const router = useRouter();
   const { auth } = useAuth();
   const qc = useQueryClient();
   const { toast } = useToast();
@@ -74,7 +81,13 @@ export function ToolSessionList({ slug, wahl, titel, text }: {
       text={text}
       laedt={wahl ? wahl.laedt : isLoading}
       leer={wahl ? "Noch keine Sitzung — starte oben eine." : "Für dieses Werkzeug läuft gerade keine Sitzung."}
-      neu={wahl && { onStart: wahl.neu, ohneKlasse: true }}
+      neu={wahl && {
+        ohneKlasse: true,
+        onStart: async scope => {
+          const s = await wahl.neu(scope);
+          if (s && hostPfad) router.push(hostPfad(s.code));
+        },
+      }}
       eintraege={sessions.map((s): SitzungEintrag => ({
         code: s.code,
         status: s.closed ? { label: "geschlossen", ton: "aus" } : { label: "offen", ton: "live" },
@@ -88,9 +101,11 @@ export function ToolSessionList({ slug, wahl, titel, text }: {
         gewaehlt: s.code === gewaehlt,
         aktionen: (
           <>
-            {wahl
-              ? s.code !== gewaehlt && <SitzungAktion art="haupt" onClick={() => wahl.waehle(s.code)}>Wählen</SitzungAktion>
-              : <SitzungAktion art="haupt" href={s.join_url}>Ansehen</SitzungAktion>}
+            {hostPfad
+              ? <SitzungAktion art="haupt" href={hostPfad(s.code)}>Öffnen</SitzungAktion>
+              : wahl
+                ? s.code !== gewaehlt && <SitzungAktion art="haupt" onClick={() => wahl.waehle(s.code)}>Wählen</SitzungAktion>
+                : <SitzungAktion art="haupt" href={s.join_url}>Ansehen</SitzungAktion>}
             {(s.mine || s.geteilt) && (
               <SitzungAktion
                 disabled={toggleMut.isPending}

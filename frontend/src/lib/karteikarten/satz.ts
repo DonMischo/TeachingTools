@@ -3,7 +3,7 @@
  *
  * Eine Karte hat ein Thema (Kopf, bestimmt die Farbe), optional eine Überschrift
  * und eine kurze Liste Fakten. Sechs Karten passen auf einen A4-Bogen (2 × 3).
- * Auf dem Server wird nichts gespeichert: Sätze liegen als Datei vor und im Browser.
+ * Sätze liegen in der Bibliothek der Lehrkraft (api/aktivitaeten/karteikarten), als Datei oder, ohne Konto, als Entwurf im Browser.
  */
 export const VERSION = 1;
 export const PRO_SEITE = 6;

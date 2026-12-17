@@ -4,8 +4,8 @@
  * Dieselben Regeln wie api/zettelbombe_satz.py (Spiegel). Der Editor prüft
  * live, der Import zeigt alle Fehler auf einmal, der Server prüft noch einmal.
  *
- * Auf dem Server wird nichts gespeichert: Sätze liegen als Datei vor
- * (Import/Export) und, als Komfort, im Browser der Lehrkraft (`lokal*`).
+ * Sätze liegen in der Bibliothek der Lehrkraft (api/aktivitaeten/zettelbombe) und als Datei vor
+ * (Import/Export); `lokal*` liest nur noch Vorlagen aus der Zeit vor der Bibliothek.
  */
 import type { Paar, Satz } from "./typen";
 

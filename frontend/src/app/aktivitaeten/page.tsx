@@ -52,15 +52,6 @@ const EIGENE: Karte[] = [
     description: "Lückentexte mit Wortbank, Freitext und Multiple Choice — Schüler treten via Code bei, live Rangliste.",
     color: "#c084fc",
   },
-  {
-    reihenfolge: 140,
-    slug: "karteikarten",
-    href: "/aktivitaeten/karteikarten",
-    icon: "🗂️",
-    title: "Karteikarten-Builder",
-    description: "Lernkarten mit Thema und Fakten bauen: im Editor oder per JSON (Import, Export, Bearbeiten), sechs Karten je A4-Seite als PDF oder Word zum Ausdrucken.",
-    color: "#0891b2",
-  },
 ];
 
 const ALL_CARDS = nachPlatz([...EIGENE, ...kartenFuer("aktivitaeten")]);

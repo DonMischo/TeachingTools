@@ -115,6 +115,7 @@ aktivitaeten:
     kann:
       - "Duell zu zweit auf einem Raster: Knaller legen, Kisten sprengen; alle paar Sekunden dieselbe Frage für beide, wer zuerst richtig antwortet, bekommt ein Power-up"
       - Der Server bildet die Paare, wer übrig ist, spielt gegen den Bot Robo; alle Felder laufen als kleine Ansichten live mit (Beamer)
+      - "Bibliothek der Fragensätze (eingebaute, eigene, geteilte) → Sitzung je Klasse/Kurs mit QR → Host-Seite mit der Arena; der Satz hängt an der Sitzung"
       - Eigene Fragensätze mit LaTeX, teilen, JSON-Import/-Export, Caputh übernehmen, Vorlage mit KI-Anleitung
       - "Dashboard je Person: Siege, richtige Antworten, wie oft schneller, schnellste Antwort, Treffer und Verlauf"
   - id: caputh
@@ -161,6 +162,7 @@ aktivitaeten:
       - "Wer sich fälschlich meldet, liest seine Antwort trotzdem vor; alle anderen flaggen sie mit »Falsch«, danach dürfen sich alle wieder melden"
       - "Die Lehrkraft bestätigt »Richtig«, markiert Falsches, hebt ein Flag auf, ruft jemand anderen auf oder überspringt die Frage; der Server zeigt als Hinweis, ob die Antwort zur Frage passt"
       - "Ende, wenn alle Fragen gelöst oder übersprungen sind; mehr Fragen als Lernende: nur so viele wie Zettel da sind; Spät-Einsteiger bekommen einen freien Zettel"
+      - "Bibliothek der Vorlagen (eigene, mit allen Lehrkräften teilbar) → Sitzung je Klasse/Kurs mit QR → Host-Seite; die Vorlage der Sitzung geht von selbst in die Arena; alte Browser-Vorlagen lassen sich übernehmen"
       - "JSON-Vorlage: importieren (Datei oder eingefügt, alle Fehler auf einmal, nichts wird halb übernommen), exportieren und im Editor bearbeiten; Vorlage mit KI-Anleitung"
       - "Dashboard: angenommene Antworten, als falsch markierte, Meldungen, gesetzte und aufgehobene Flags, Verlauf je Person"
   - id: vokabeln
@@ -176,10 +178,11 @@ aktivitaeten:
       - "KI-Export: Wortschatz bis Kapitel X (kumulativ) mit Grammatik und fertigem Prompt, ohne Schülerdaten"
   - id: karteikarten
     name: Karteikarten-Builder
-    faehigkeiten: {use: [true, true]}
+    faehigkeiten: {use: [true, true], host: [true, false]}
     kann:
       - "Lernkarten mit Thema, Überschrift, Symbol und kurzen Fakten; Karten mit gleichem Thema haben dieselbe Farbe"
-      - "Editor mit Verschieben, Duplizieren und Löschen; der Satz bleibt im Browser gespeichert"
+      - "Bibliothek der Sätze (eigene, mit allen Lehrkräften teilbar, Kopie eines fremden Satzes) → Sitzung je Klasse/Kurs mit QR und Gastzugang → Host-Seite; Lernende bekommen den Satz über den Code (/play/simulation/<code>)"
+      - "Editor mit Verschieben, Duplizieren und Löschen; Lernende ohne Sitzung arbeiten lokal (Entwurf im Browser)"
       - "JSON-Import (Datei oder eingefügt, alle Fehler auf einmal, nichts wird halb übernommen), Export und Bearbeiten; Vorlage mit KI-Anleitung"
       - "Lernen: Karten durchklicken, Fakten aufdecken, »Gewusst«/»Nochmal«, Themenfilter, Mischen, Tastatur und Wischen; als eine eigenständige HTML-Datei ladbar, die offline auf jedem Gerät läuft"
       - "Vorschau der A4-Seiten; Druck als PDF und Word mit sechs Karten je Seite im TT-Druckdesign (wie die Digitalen Bilder)"
@@ -329,7 +332,8 @@ aktivitaeten:
       - Auf eine Mine treten heißt von vorn beginnen (neues Feld, alle Minen scharf)
       - Fuzzy-DDA wählt die Frage nach Fehlerquote und Antwortzeit (leicht, mittel, schwer) und hilft bei vielen Fehlern
       - Schlichtes Textquiz mit denselben Fragen als Ausweichform, Startform legt die Lehrkraft fest
-      - Erstellen zuerst - Feldgröße (5–30 × 5–20) und Fragen je Sitzung (Klassenwahl wie bei allen Werkzeugen) - Formular, Text (eine Frage je Zeile) oder JSON, JSON-Import und -Export
+      - "Bibliothek der Fragensätze (eigene, mit allen Lehrkräften teilbar) → Sitzung je Klasse/Kurs mit QR → Host-Seite; Fragen im Formular, als Text (eine Frage je Zeile) oder als JSON, JSON-Import und -Export"
+      - "Optionen je Sitzung auf der Host-Seite: Feldgröße (5–30 × 5–20) und Startform; ältere Sitzungen tragen ihre Fragen weiter in den Einstellungen"
       - Dashboard - richtig, Quote, Explosionen, geräumte Felder, Bestzeit, Stufe, Verlauf
 
 # Übersicht /simulationen: Fächer je Simulation (mehrere möglich), Filter nach

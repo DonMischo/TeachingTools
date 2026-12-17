@@ -26,7 +26,6 @@ export const FAECHER: { name: string; farbe: string }[] = [
 /** Voreinstellung: welche Fächer ein Werkzeug hat, solange niemand sie ändert.
  *  Module nennen ihre Fächer selbst (module/<slug>/modul.json). */
 export const STANDARD_FAECHER: Record<string, string[]> = {
-  karteikarten: ["Deutsch", "Mathematik", "Geografie", "Biologie", "Sozialkunde", "Informatik"],
   ...Object.fromEntries(MODULE.flatMap(m => (m.faecher ? [[m.slug, m.faecher]] : []))),
 };
 

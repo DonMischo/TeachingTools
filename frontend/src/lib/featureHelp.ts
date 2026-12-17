@@ -83,17 +83,6 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "🧑‍🏫 Selbst mitspielen", text: "»▶ Selbst mitspielen« an der Steuerung öffnet dasselbe Spiel wie bei den Schülern. Über »← Steuerung« geht es zurück, der eigene Stand bleibt erhalten. Für die Klasse bist du unsichtbar: keine Rangliste, keine Lobby, keine Hauspunkte; nur in der eigenen Auswertung stehst du, markiert als »Lehrkraft«." },
     ],
   },
-  karteikarten: {
-    title: "Karteikarten-Builder",
-    intro: "Lernkarten bauen und ausdrucken. Jede Karte hat ein Thema (bestimmt die Farbe), eine optionale Überschrift und kurze Fakten. Sechs Karten passen auf eine A4-Seite.",
-    sections: [
-      { label: "✏️ Karten", text: "Titel und Fach oben eintragen, dann je Karte Symbol, Thema, Überschrift und die Fakten (ein Fakt pro Zeile). Karten mit gleichem Thema haben dieselbe Farbe. Mit ↑ ↓ verschieben, ⧉ duplizieren, ✕ löschen. Der Satz bleibt in diesem Browser gespeichert." },
-      { label: "👀 Vorschau", text: "Zeigt die A4-Seiten mit je sechs Karten, so wie sie gedruckt werden." },
-      { label: "🎓 Lernen", text: "Karten durchklicken: Vorderseite zeigt Thema und Überschrift, Tippen oder Leertaste deckt die Fakten auf. »Gewusst« (2) und »Nochmal« (1) sortieren, am Ende lassen sich die Nochmal-Karten wiederholen. Themen filtern, mischen, ←/→ blättern. »⬇ Lern-HTML« speichert dasselbe als eine Datei, die Lernende ohne Internet auf ihrem Gerät öffnen." },
-      { label: "{ } JSON", text: "»Übernehmen« prüft alles auf einmal und übernimmt nichts, solange ein Fehler offen ist. »Datei importieren« liest eine JSON-Datei, »Als JSON sichern« speichert den Satz, »Vorlage für die KI« lädt ein Beispiel mit Anleitung." },
-      { label: "⬇ PDF und Word", text: "Beide Knöpfe oben drucken dieselben Seiten (2 × 3 Karten). Das PDF passt die Schrift je Karte an; in Word lassen sich die Karten danach noch bearbeiten." },
-    ],
-  },
   schreibraum: {
     title: "Schreibraum",
     intro: "Kollaborativer Schreibraum — die Klasse schreibt gemeinsam an einem Text.",

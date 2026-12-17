@@ -6,6 +6,10 @@ Before building or changing any page, sim, game or activity UI, follow docs/styl
 
 Read docs/sim-integration.md first. A sim is one folder and one manifest (`frontend/src/module/<slug>/modul.json`); start a new one with `npm run neu-sim <slug>` in frontend/. No central registry is edited. The doc also covers how a sim is structured and known pitfalls. Section 10 covers what Lexi (the helper) can do for a sim: tips, help offers, voice-over and guided tours (`lexi.json`).
 
+## Activities with their own data
+
+Sets of questions, cards or templates follow one flow (library → session → host page) and live in a package `api/aktivitaeten/<slug>/` with their own tables, removable from Admin → Module. Read docs/aktivitaeten-pakete.md before adding or changing one.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

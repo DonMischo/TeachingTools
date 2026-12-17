@@ -2,7 +2,9 @@
 /**
  * Karteikarten-Builder: Karten mit Thema und Fakten bauen, als JSON importieren/exportieren/bearbeiten
  * und als PDF oder Word drucken (sechs Karten je A4-Seite, Druckdesign wie die Digitalen Bilder).
- * Alles läuft im Browser; der Satz bleibt zusätzlich in diesem Browser gespeichert.
+ * Ohne `start` (Lernende, Gäste): alles läuft im Browser, der Entwurf bleibt in diesem Browser.
+ * Mit `start` (Lehrkraft, Satz aus der Bibliothek): die Seite speichert auf dem Server; hier
+ * wird nur bearbeitet und jede Änderung über `onAendern` gemeldet.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { SimKopf } from "@/components/SimKopf";
@@ -26,20 +28,31 @@ function laden(): Kartensatz {
   return BEISPIEL;
 }
 
-export default function Karteikarten({ action }: { action?: ReactNode }) {
-  const [satz, setSatz] = useState<Kartensatz>(BEISPIEL);
-  const [bereit, setBereit] = useState(false);
+export default function Karteikarten({ action, start, onAendern, knoepfe }: {
+  action?: ReactNode;
+  /** Satz aus der Bibliothek; ohne: lokaler Entwurf im Browser */
+  start?: Kartensatz;
+  onAendern?: (s: Kartensatz) => void;
+  /** Weitere Knöpfe in der Leiste (Speichern, Teilen …) */
+  knoepfe?: ReactNode;
+}) {
+  const [satz, setSatz] = useState<Kartensatz>(start ?? BEISPIEL);
+  const [bereit, setBereit] = useState(!!start);
   const [reiter, setReiter] = useState<Reiter>("karten");
   const [meldung, setMeldung] = useState<string | null>(null);
   const [arbeitet, setArbeitet] = useState(false);
 
   // Laden im Effekt, Schreiben nur beim Ändern (StrictMode löscht sonst den Stand).
-  useEffect(() => { setSatz(laden()); setBereit(true); }, []);
+  useEffect(() => { if (!start) { setSatz(laden()); setBereit(true); } }, [start]);
   const aendern = (f: (s: Kartensatz) => Kartensatz) => setSatz(s => {
     const n = f(s);
-    try { localStorage.setItem(SCHLUESSEL, alsText(n)); } catch { /* voll oder gesperrt */ }
+    if (!start) { try { localStorage.setItem(SCHLUESSEL, alsText(n)); } catch { /* voll oder gesperrt */ } }
     return n;
   });
+  // Der Seite den Stand melden (nicht im Updater: der läuft im StrictMode doppelt)
+  const melde = useRef(onAendern);
+  melde.current = onAendern;
+  useEffect(() => { if (start) melde.current?.(satz); }, [satz, start]);
 
   const pruefung = useMemo(() => pruefeEditor(satz), [satz]);
   const offen = (pruefung.satz ? 1 : 0) + Object.keys(pruefung.karten).length;
@@ -74,6 +87,7 @@ export default function Karteikarten({ action }: { action?: ReactNode }) {
           <input className="input w-full" value={satz.fach} maxLength={60} onChange={e => aendern(s => ({ ...s, fach: e.target.value }))} />
         </label>
         <div className="flex gap-2 flex-wrap">
+          {knoepfe}
           <button className="btn-primary" disabled={arbeitet} onClick={() => ausgeben("pdf")}>⬇ PDF</button>
           <button className="btn-secondary" disabled={arbeitet} title="Vorderseite (Thema, Überschrift) und Rückseite (Fakten) zum beidseitigen Drucken" onClick={() => ausgeben("pdf2")}>⬇ PDF Vor-/Rückseite</button>
           <button className="btn-secondary" disabled={arbeitet} onClick={() => ausgeben("docx")}>⬇ Word</button>
@@ -196,8 +210,8 @@ function Vorschau({ satz }: { satz: Kartensatz }) {
 
 // ── Lernen ───────────────────────────────────────────────────────────────────
 
-/** Dieselbe Datei wie der Download »Lern-HTML«, hier im iframe. */
-function Lernen({ satz }: { satz: Kartensatz }) {
+/** Dieselbe Datei wie der Download »Lern-HTML«, hier im iframe. Auch die Spielansicht der Sitzung. */
+export function Lernen({ satz }: { satz: Kartensatz }) {
   const sauber = useMemo(() => bereinigt(satz), [satz]);
   const [html, setHtml] = useState<string | null>(null);
   useEffect(() => {
