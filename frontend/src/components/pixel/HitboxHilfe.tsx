@@ -49,7 +49,7 @@ treffer.y < koerper.y + koerper.h  und  koerper.y < treffer.y + treffer.h`}</pre
             <li>Körperboxen etwas kleiner als die Figur machen – das fühlt sich fairer an.</li>
             <li>»⇢ vom vorigen« übernimmt Boxen und Anker, dann nur anpassen. »⇉ auf alle Bilder« für Figuren, die sich kaum bewegen.</li>
             <li>Treffer-Boxen nur in den Bildern, in denen der Schlag wirklich trifft – nicht beim Ausholen.</li>
-            <li>Waffen-Schwünge aus 🎬 Bewegung bekommen ihre Treffer-Boxen automatisch.</li>
+            <li>Waffen-Schwünge aus 🎬 Effekte bekommen ihre Treffer-Boxen automatisch.</li>
           </ul>
         </section>
       </div>

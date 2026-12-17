@@ -28,8 +28,8 @@ describe("Demos", () => {
     render(<WieGehtDas start="auswahl" schliessen={() => {}} />);
     const aktiv = () => screen.getByRole("button", { current: "step" }).textContent ?? "";
     expect(aktiv()).toMatch(/Krone/);
-    fireEvent.click(screen.getByRole("button", { name: /Öffne »Bewegung/ }));
-    expect(aktiv()).toMatch(/Öffne »Bewegung/);
+    fireEvent.click(screen.getByRole("button", { name: /Öffne »Effekte/ }));
+    expect(aktiv()).toMatch(/Öffne »Effekte/);
     fireEvent.click(screen.getByRole("tab", { name: /Gelenke: eine Figur/ }));
     expect(screen.getByRole("tab", { name: /Gelenke: eine Figur/ }).getAttribute("aria-selected")).toBe("true");
     expect(aktiv()).toMatch(/Zeichne die Figur/);

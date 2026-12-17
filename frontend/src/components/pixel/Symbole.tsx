@@ -65,6 +65,7 @@ export const SYMBOLE: Record<string, ReactNode> = {
   "koerper:pyramide": <><path d="M12 4L3.5 16.5 12 20.5z" {...K(C.gelb)} /><path d="M12 4v16.5l8.5-4z" {...K("#d97706")} /></>,
   "koerper:kugel": <><circle cx="12" cy="12" r="8.5" {...K(C.rosa)} /><ellipse cx="12" cy="12" rx="8.5" ry="3" /><circle cx="9" cy="8.6" r="1.7" {...F(C.weiss)} fillOpacity="0.8" /></>,
   "koerper:zylinder": <><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6z" {...K(C.lila)} /><ellipse cx="12" cy="6" rx="7" ry="2.8" {...K("#ddd6fe")} /></>,
+  "koerper:prisma": <><path d="M9 5.5L17 7.5l3.5 12h-6z" {...K("#7c3aed")} /><path d="M3.5 19.5L9 5.5l5.5 14z" {...K("#ddd6fe")} /></>,
   "koerper:kegel": <><path d="M5 18c0 1.7 3.1 3 7 3s7-1.3 7-3L12 3.5z" {...K(C.gruen)} /><path d="M5 18c0-1.7 3.1-3 7-3s7 1.3 7 3" /></>,
 
   // ---- Pinselformen (flächig: so sieht die Spitze aus)

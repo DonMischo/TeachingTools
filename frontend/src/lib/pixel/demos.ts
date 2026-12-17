@@ -259,11 +259,11 @@ function demoAuswahl(): Demo {
   return {
     id: "auswahl", titel: "Nur ein Teil bewegt sich",
     kurz: "Der Stamm bleibt stehen, nur die Krone wiegt sich im Wind: Eine Auswahl sagt der Bewegung, wo sie wirken soll.",
-    wo: "Werkzeug »Auswahl« (M), Zeitleiste mit Shift+Klick, Knopf »Bewegung …«.",
+    wo: "Werkzeug »Auswahl« (M), Zeitleiste mit Shift+Klick, Knopf »Effekte …«.",
     schritte: [
       "Wähle mit dem Auswahl-Werkzeug nur den Teil, der sich bewegen soll, hier die Krone.",
       "Dupliziere das Bild und wähle mehrere Bilder mit Shift+Klick in der Zeitleiste.",
-      "Öffne »Bewegung …«, wähle »Wiegen« und lass »In den gewählten Bildern anwenden« an.",
+      "Öffne »Effekte …«, wähle »Wiegen« und lass »In den gewählten Bildern anwenden« an.",
       "Nur der gewählte Teil bewegt sich, in jedem Bild mit seinem eigenen Inhalt. Es entstehen keine neuen Bilder.",
     ],
     tipp: "Das Fenster zeigt, wie groß die Auswahl mindestens sein muss. Ragt die Bewegung darüber hinaus, wird sie abgeschnitten.",

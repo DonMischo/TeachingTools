@@ -49,7 +49,8 @@ import { MusterEditor } from "./MusterEditor";
 import { RundumFenster } from "./RundumFenster";
 import { rundumEinfuegen } from "@/lib/pixel/rundum";
 import { RampeFenster } from "./RampeFenster";
-import { formBei, formenPruefen, formenVon, formenZwischen, formFarben, mitten, zelleZeichnen } from "@/lib/pixel/vektor";
+import { koerperEffekteFuer, koerperEffektEinfuegen, KOERPER_EFFEKTE, STANDARD_KOERPER, type KoerperEffekt, type KoerperOptionen } from "@/lib/pixel/koerperEffekte";
+import { formAusRahmen, FORM_WERKZEUGE, formBei, formenPruefen, formenVon, formenZwischen, formFarben, mitten, rastern, zelleZeichnen, type FormWerkzeug } from "@/lib/pixel/vektor";
 import { formenKopie, formKopie, MAX_FORMEN, MAX_KNOTEN, type Form } from "@/lib/pixel/formdaten";
 import { VektorFeld } from "./VektorFeld";
 import { PixelSymbol } from "./Symbole";
@@ -115,7 +116,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const alleMuster = [...MUSTER, ...eigeneMuster];
   const [ablageVer, setAblageVer] = useState(0);
   const pngStempel = useRef<HTMLInputElement>(null);
-  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, magnet: true, groesse: 1, dichte: 25, global: false, raster: true, zwiebel: false, kachel3: false, boxen: false, boxArt: "koerper" as BoxArt | "anker", vektorRund: true,
+  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, magnet: true, groesse: 1, dichte: 25, global: false, raster: true, zwiebel: false, kachel3: false, boxen: false, boxArt: "koerper" as BoxArt | "anker", vektorRund: true, vektorModus: false,
     formArt: "stern" as Form2D, koerperArt: "quader" as Koerper3D, ...FORM_EINST });
   const [ansicht, setAnsicht] = useState({ zoom: 8, ox: 0, oy: 0 });
   const [abspielen, setAbspielen] = useState(false);
@@ -584,7 +585,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     if (!ebeneObj.sichtbar && ["stift", "radierer", "abtoenen", "fuellen", "linie", "rechteck", "ellipse", "vieleck", "koerper", "verschieben", "drehen", "verformen"].includes(wz)) {
       setFehler("Diese Ebene ist ausgeblendet — erst einblenden (👁), dann zeichnen."); return;
     }
-    if (formenVon(p, ebeneOk, bildOk) && ["stift", "radierer", "abtoenen", "fuellen", "linie", "rechteck", "ellipse", "vieleck", "koerper", "verschieben"].includes(wz) && !e.altKey) {
+    if (formenVon(p, ebeneOk, bildOk) && ["stift", "radierer", "abtoenen", "fuellen", "linie", "rechteck", "ellipse", "vieleck", "koerper", "verschieben"].includes(wz) && !e.altKey && !vektorAn) {
       setFehler("Hier liegen Vektorformen. Mit der Formen-Feder (F) ändern, dort »▦ Rastern« wählen oder auf einer anderen Ebene malen."); return;
     }
     // Alt bei den Mal- und Formwerkzeugen: kurz Pipette (links die linke, rechts die rechte Farbe)
@@ -688,7 +689,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const formWeg = () => { if (!wahl) return; formenAendern(l => l.filter(x => x.id !== wahl.id)); setWahl(null); };
   const punktWeg = () => {
     const f = gewaehlteForm();
-    if (!f || !wahl || wahl.punkt < 0) return;
+    if (!f || !wahl || wahl.punkt < 0 || f.koerper) return;
     if (f.punkte.length <= 2) return formWeg();
     formAendern(x => { x.punkte.splice(wahl.punkt, 1); });
     setWahl({ ...wahl, punkt: -1 });
@@ -714,6 +715,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     if (akt) {
       const k = trifft(akt.punkte, e);
       if (k >= 0 && e.altKey) {
+        if (akt.koerper) return;
         if (akt.punkte.length <= 2) return formWeg();
         formAendern(x => { x.punkte.splice(k, 1); }); setWahl({ id: akt.id, punkt: -1, baut: false, wo: hier }); return;
       }
@@ -746,6 +748,48 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     }
     formenAendern(l => [...l, form]);
     setWahl({ id, punkt: 0, baut: true, wo: hier });
+  }
+
+  /** die gewählte Vektorform dieser Zelle, mit ihren Pixeln als Auswahl (für »Effekte erzeugen«); sonst null */
+  const formWahl = bewegungOffen ? (() => {
+    const f = gewaehlteForm();
+    const a = f && ausMaske(rastern([f], p.breite, p.hoehe).map(v => (v ? 1 : 0)), p.breite, p.hoehe);
+    return f && a ? { form: f, auswahl: a } : null;
+  })() : null;
+  /** Vektormodus der Form-Werkzeuge ist an (Linie, Rechteck, Ellipse, Form, Körper) */
+  const vektorAn = opt.vektorModus && FORM_WERKZEUGE.includes(wz as FormWerkzeug);
+  /**
+   * Ebene für eine neue Vektorform: die aktive, wenn sie schon Formen hat; sonst eine andere sichtbare Ebene mit Formen,
+   * dann die leere aktive Ebene, zuletzt eine neue Ebene »Formen« darüber (`neu`).
+   */
+  function vektorZiel(q: Projekt): { id: string; neu: boolean; hinweis?: string } {
+    const hat = (id: string) => !!formenVon(q, id, bildOk);
+    if (hat(ebeneOk)) return { id: ebeneOk, neu: false };
+    const andere = q.ebenen.find(e => e.sichtbar && hat(e.id));
+    if (andere) return { id: andere.id, neu: false, hinweis: `Form auf Ebene »${andere.name}«, die schon Vektorformen enthält.` };
+    if (!q.zellen[ebeneOk][bildOk].some(v => v)) return { id: ebeneOk, neu: false };
+    return { id: "", neu: true, hinweis: "Neue Ebene »Formen« für Vektorformen angelegt." };
+  }
+  function vektorFormSetzen(z: { start: Punkt; ende: Punkt; wert: number; wert2: number }) {
+    const q = pRef.current;
+    const form = formAusRahmen(wz as FormWerkzeug, z.start, z.ende, { id: neueId(), rand: z.wert, fuell: z.wert2, palette: q.palette, form2d: opt.formArt, koerper: opt.koerperArt, einst: opt });
+    if (!form) { zeichne(); return; }
+    const ziel = vektorZiel(q);
+    if (ziel.neu && q.ebenen.length >= MAX_EBENEN) { setFehler("Für Vektorformen braucht es eine freie Ebene, aber mehr Ebenen gehen nicht."); zeichne(); return; }
+    if ((formenVon(q, ziel.id, bildOk)?.length ?? 0) >= MAX_FORMEN) { setFehler(`Mehr als ${MAX_FORMEN} Formen je Ebene gehen nicht.`); zeichne(); return; }
+    let id = ziel.id;
+    aendern(() => {
+      if (ziel.neu) {
+        id = neueId();
+        q.ebenen.splice(q.ebenen.findIndex(x => x.id === ebeneOk) + 1, 0, { id, name: "Formen", sichtbar: true, deckkraft: 1 });
+        q.zellen[id] = q.bilder.map(() => leereZelle(q));
+      }
+      const b = q.bilder[bildOk];
+      (b.formen ??= {})[id] = [...(b.formen[id] ?? []), form];
+      zelleZeichnen(q, id, bildOk);
+    });
+    if (id !== ebeneOk) setEbene(id);
+    if (ziel.hinweis) setHinweis(ziel.hinweis);
   }
 
   /** die Formen dieser Zelle werden normale Pixel */
@@ -895,9 +939,12 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     if (!z) return;
     const q = pRef.current;
     if (z.art === "form") {
-      merke();
-      formSetzen(zelle(), q, z);
-      neu();
+      if (vektorAn) vektorFormSetzen(z);
+      else {
+        merke();
+        formSetzen(zelle(), q, z);
+        neu();
+      }
     } else if (z.art === "auswahl" && zeiger.current) {
       const r = rahmenAus(z.start, zeiger.current), k = schneide(r, q);
       // ein einzelner Klick ohne Shift/Alt hebt die Auswahl auf
@@ -1041,7 +1088,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const malErst = useRef(true);
   useEffect(() => {
     if (malErst.current) { malErst.current = false; return; }
-    if (nurLesen || !MAL_WERKZEUGE.includes(wz) || !formenVon(p, ebeneOk, bildOk)) return;
+    if (nurLesen || !MAL_WERKZEUGE.includes(wz) || !formenVon(p, ebeneOk, bildOk) || vektorAn) return;
     const i = p.ebenen.findIndex(e => e.id === ebeneOk), alt = p.ebenen[i];
     const ziel = [...p.ebenen.slice(i + 1), ...p.ebenen.slice(0, i).reverse()].find(e => e.sichtbar && !formenVon(p, e.id, bildOk));
     if (ziel) { setEbene(ziel.id); setHinweis(`Weiter auf Ebene »${ziel.name}« – »${alt.name}« enthält Vektorformen.`); return; }
@@ -1323,7 +1370,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         { text: gewaehlt.length > 1 ? `🗑 ${gewaehlt.length} Bilder löschen` : "🗑 Bild löschen", aus: p.bilder.length <= 1, tun: bilderWeg },
         "-",
         { text: "🦴 Gelenke: gehen, winken, knien …", tun: () => setGelenkeOffen(true), titel: "Gelenke auf die Figur setzen; Arme und Beine bewegen sich um Ellbogen, Knie und Schultern" },
-        { text: "🎬 Bewegung erzeugen …", tun: () => setBewegungOffen(true), titel: "aus diesem Bild eine Animation: hüpfen, drehen, Portal, Waffen-Schwünge …" },
+        { text: "🎬 Effekte erzeugen …", tun: () => setBewegungOffen(true), titel: "aus diesem Bild eine Animation: hüpfen, drehen, Portal, Waffen-Schwünge, Körper drehen, Linse, Prisma …" },
         { text: "🧭 Rundum-Ansichten erzeugen …", aus: p.bilder.length < 2, tun: () => setRundumOffen(true), titel: "aus der Ansicht von vorn (dieses Bild) und einer von der Seite die Figur in 4, 8 oder 16 Blickrichtungen, jede mit eigenem Tag" },
       ] as Eintrag[] : []),
     ] },
@@ -1336,7 +1383,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       { text: "🔍 Pixel-Prüfung", titel: "sucht typische Fehler im aktuellen Bild: Einzelpixel, unruhige Treppen, Banding, Kissen-Schattierung, ähnliche Farben", tun: pruefenJetzt },
     ] },
     { titel: "Hilfe", eintraege: [{ text: "⌨️ Tasten und Maus …", tun: () => setHilfe(true) },
-      { text: "🎬 Kurze Demos: Wie geht das? …", titel: "animierte Anleitungen für Gelenke, Auswahl + Bewegung und Transformieren", tun: () => setDemoOffen(true) },
+      { text: "🎬 Kurze Demos: Wie geht das? …", titel: "animierte Anleitungen für Gelenke, Auswahl + Effekte und Transformieren", tun: () => setDemoOffen(true) },
       { text: "🎯 Hitboxen und Anker erklärt …", tun: () => setBoxHilfe(true) }] },
   ];
 
@@ -1446,6 +1493,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                       </span>}
                     </>}
                   </>}
+                  {FORM_WERKZEUGE.includes(wz as FormWerkzeug) && <Haken an={opt.vektorModus} setze={v => setOpt({ ...opt, vektorModus: v })} titel="Vektor: die Form bleibt veränderbar (Punkte ziehen mit der Formen-Feder) und liegt auf einer Vektor-Ebene – der aktiven, wenn sie Formen hat, sonst einer vorhandenen oder einer neuen. Spiegeln und Dither gelten dabei nicht.">◇ Vektor</Haken>}
                   {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
                   {wz === "vieleck" && <>
                     <div className="flex gap-0.5" role="group" aria-label="Form">
@@ -1614,16 +1662,26 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       </div>
 
       {dlg.element}
-      {bewegungOffen && !nurLesen && <Fenster titel="🎬 Bewegung erzeugen" breite="max-w-3xl" schliessen={() => setBewegungOffen(false)}>
-        <BewegungsFeld p={p} bild={bildOk} ebene={ebeneOk} auswahl={auswahl.current} frei={MAX_BILDER - p.bilder.length + 1}
+      {bewegungOffen && !nurLesen && <Fenster titel="🎬 Effekte erzeugen" breite="max-w-3xl" schliessen={() => setBewegungOffen(false)}>
+        <BewegungsFeld p={p} bild={bildOk} ebene={ebeneOk} auswahl={auswahl.current} form={formWahl} frei={MAX_BILDER - p.bilder.length + 1}
+          koerperLos={(art, ko, dauer) => {
+            const f = formWahl?.form;
+            if (!f) return;
+            let n = 0;
+            aendern(() => { n = koerperEffektEinfuegen(p, bildOk, ebeneOk, f, art, ko, dauer); });
+            if (!n) return setFehler("Der Effekt ließ sich nicht erzeugen: für die Form fehlt ein Körper oder es ist kein Platz für neue Bilder.");
+            setBereich([bildOk, bildOk + n - 1]); setAbspielen(true); setBewegungOffen(false);
+          }}
           bereich={[Math.min(...bereich, p.bilder.length - 1), Math.min(Math.max(...bereich), p.bilder.length - 1)]}
           waffeEbene={auswahl.current && p.ebenen.length < MAX_EBENEN ? () => auswahlAufEbene("Waffe") : undefined}
-          los={(o, alle, dauer, auf, neueEbene, innen) => {
+          los={(o, alle, dauer, auf, neueEbene, innen, mitForm) => {
             const art = BEWEGUNGEN.find(b => b.id === o.art)!;
+            // Auswahl für die Bewegung: auf Wunsch die gewählte Vektorform
+            const sel = mitForm && formWahl ? formWahl.auswahl : auswahl.current;
             if (innen) {
               // Bewegung in den gewählten Bildern selbst (mit Auswahl nur deren Teil), keine neuen Bilder
               const [a, b] = [Math.min(...bereich), Math.min(Math.max(...bereich), p.bilder.length - 1)];
-              aendern(() => { bewegungAufBereich(p, a, b, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, auswahl.current); });
+              aendern(() => { bewegungAufBereich(p, a, b, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, sel); });
               setBild(a); setBereich([a, b]); setAbspielen(true); setBewegungOffen(false);
               return;
             }
@@ -1653,7 +1711,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                 mal = nid;
                 ziel = alle ? p.ebenen.map(e => e.id) : [nid];
               }
-              n = bewegungEinfuegen(p, bildOk, ziel, o, dauer, art.label.toLowerCase(), mal, auswahl.current);
+              n = bewegungEinfuegen(p, bildOk, ziel, o, dauer, art.label.toLowerCase(), mal, sel);
               // Waffe auf eigener Ebene: in jedem Bild des Schwungs eine Trefferbox um die Waffe
               if (WAFFEN.includes(o.art) && !alle && p.ebenen.length > 1) for (let k = bildOk; k < bildOk + n; k++) {
                 const b = boxUm(p.zellen[ebeneOk][k], p.breite, p.hoehe, "treffer"), bb = p.bilder[k];
@@ -1974,7 +2032,7 @@ function Zeitleiste({ zu, setZu, dlg, p, ver, bild, setBild, bereich, setBereich
             <input type="number" className="input w-16 py-0 text-xs" min={20} max={5000} step={10} value={p.bilder[bild].dauer}
               onChange={e => { const v = Math.max(20, Math.min(5000, +e.target.value || 100)); aendern(() => { p.bilder[bild].dauer = v; }); }} /> ms</label>
         </>}
-        {!nurLesen && <button className="chip" title="aus diesem Bild eine Animation erzeugen" onClick={bewegungOeffnen}>🎬 Bewegung …</button>}
+        {!nurLesen && <button className="chip" title="aus diesem Bild eine Animation erzeugen" onClick={bewegungOeffnen}>🎬 Effekte …</button>}
         {!nurLesen && <button className="chip" title="Figur mit Gelenken bewegen: gehen, winken, nicken, knien, hinlegen" onClick={gelenkeOeffnen}>🦴 Gelenke …</button>}
         <span className="w-px self-stretch bg-line mx-1" />
         <TagLeiste p={p} waehle={t => { setBereich([t.von, t.bis]); setBild(t.von); }} loeschen={nurLesen ? undefined : i => aendern(() => { p.tags.splice(i, 1); })} />
@@ -2114,15 +2172,24 @@ function exportEintraege(p: Projekt, name: string, bild: number, melde?: (text: 
 }
 
 /** Bewegung aus dem aktuellen Bild: Art, Bilderzahl, Werte, Ebenen */
-function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los }: {
+function BewegungsFeld({ p, bild, ebene, auswahl: auswahlWahl, form, bereich, waffeEbene, frei, los, koerperLos }: {
   p: Projekt; bild: number; waffeEbene?: () => void; frei: number;
   /** aktive Ebene und Auswahl (sonst wirkt die Bewegung auf das ganze Bild) */
   ebene: string; auswahl: Auswahl | null;
+  /** die gewählte Vektorform dieser Zelle mit ihren Pixeln als Auswahl; sie kann die Auswahl ersetzen, 3D-Körper haben eigene Effekte */
+  form: { form: Form; auswahl: Auswahl } | null;
+  /** Effekt eines 3D-Körpers erzeugen */
+  koerperLos: (art: KoerperEffekt, o: KoerperOptionen, dauer: number) => void;
   /** gewählte Bilder der Zeitleiste (Shift+Klick), von…bis */
   bereich: [number, number];
   /** `auf`: Effekt über die gewählten Bilder legen, mit so vielen Zwischenbildern je Lücke */
-  los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number, auf?: { zwischen: number }, neueEbene?: boolean, innen?: boolean) => void;
+  los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number, auf?: { zwischen: number }, neueEbene?: boolean, innen?: boolean, mitForm?: boolean) => void;
 }) {
+  const [formWahlAn, setFormWahlAn] = useState<boolean | null>(null);
+  const mitForm = !!form && (formWahlAn ?? true);
+  const auswahl = mitForm ? form!.auswahl : auswahlWahl;
+  const [ke, setKe] = useState<KoerperEffekt | null>(null);
+  const [ko, setKo] = useState<KoerperOptionen>(STANDARD_KOERPER);
   const [neueEbene, setNeueEbene] = useState(true);
   const [o, setO] = useState<BewegungsOptionen>({ ...STANDARD_BEWEGUNG, farbBis: Math.min(4, p.palette.length) });
   const [alle, setAlle] = useState(false);
@@ -2131,7 +2198,7 @@ function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los
   const [zwischen, setZwischen] = useState(0);
   const [von, bis] = bereich, mehrere = bis > von;
   const art = BEWEGUNGEN.find(b => b.id === o.art)!;
-  const effekt = EFFEKTE.find(e => e.id === o.art);
+  const effekt = ke ? undefined : EFFEKTE.find(e => e.id === o.art);
   const phasen = effekt ? PHASEN[effekt.gruppe] : [];
   const abschnitte = effekt && phasen.length > 1 && (o.phasen ?? "beide") === "beide" ? 2 : 1;
   // füllt die Figur (alle sichtbaren Ebenen) die Leinwand fast aus, ist für Licht und Ringe kein Platz
@@ -2155,7 +2222,9 @@ function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los
     return { b: auswahl.w + l + r, h: auswahl.h + ob + u, mehr, zuKlein: l + r + ob + u > 0 };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- p ist veränderlich, der Dialog sperrt die Leinwand
   }, [auswahl, effekt, alle, ebene, bild, o]);
+  const keDef = ke ? KOERPER_EFFEKTE.find(x => x.id === ke)! : null;
   const waehle = (id: BewegungsOptionen["art"]) => {
+    setKe(null);
     const e = EFFEKTE.find(x => x.id === id);
     if (e) { setO({ ...o, art: id, bilder: e.bilder, farbe: e.farbe, phasen: "beide" }); setDauer(e.dauer); }
     else setO({ ...o, ...WAFFEN_START[id], art: id });
@@ -2171,11 +2240,27 @@ function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los
         {BEWEGUNGS_GRUPPEN.map(g => (
           <div key={g.id} className="flex flex-wrap items-center gap-1">
             <span className="text-xs text-muted w-20 shrink-0">{g.label}</span>
-            {BEWEGUNGEN.filter(b => (b.gruppe ?? "bewegung") === g.id).map(b => <button key={b.id} className={`chip ${o.art === b.id ? "chip-on" : ""}`} title={b.text} onClick={() => waehle(b.id)}>{b.icon} {b.label}</button>)}
+            {BEWEGUNGEN.filter(b => (b.gruppe ?? "bewegung") === g.id).map(b => <button key={b.id} className={`chip ${!ke && o.art === b.id ? "chip-on" : ""}`} title={b.text} onClick={() => waehle(b.id)}>{b.icon} {b.label}</button>)}
           </div>
         ))}
+        {form && <div className="flex flex-wrap items-center gap-1 text-xs">
+          <Haken an={mitForm} setze={setFormWahlAn} titel="statt einer Auswahl: Bewegungen wirken nur auf die Pixel der gewählten Vektorform">Nur die gewählte Form ({form.auswahl.w} × {form.auswahl.h} px)</Haken>
+        </div>}
+        {form?.form.koerper && <div className="flex flex-wrap items-center gap-1">
+          <span className="text-xs text-muted w-20 shrink-0">Körper</span>
+          {koerperEffekteFuer(form.form.koerper.art).map(d => <button key={d.id} className={`chip ${ke === d.id ? "chip-on" : ""}`} title={d.text}
+            onClick={() => { setKe(d.id); setKo({ ...ko, bilder: d.bilder }); setDauer(d.dauer); }}>{d.icon} {d.label}</button>)}
+        </div>}
+        {keDef && <div className="flex flex-wrap items-center gap-3 text-xs">
+          {zahl("Bilder", ko.bilder, v => setKo({ ...ko, bilder: v }), 4, 48)}
+          {keDef.id === "seiten" && zahl("Farbe Nr.", ko.farbVon, v => setKo({ ...ko, farbVon: v }), 1, p.palette.length)}
+          {keDef.id === "linse" && <label className="flex items-center gap-1" title="wie stark die Linse vergrößert">Stärke
+            <input type="range" min={0.1} max={0.9} step={0.05} value={ko.staerke} onChange={e => setKo({ ...ko, staerke: +e.target.value })} /></label>}
+        </div>}
       </div>
-      <p className="text-xs text-muted">{art.text} Das aktuelle Bild wird Bild 1, dahinter kommen die neuen Bilder; {effekt && phasen.length > 1 ? "jeder Abschnitt bekommt einen eigenen Tag." : "ein Tag markiert sie."}</p>
+      <p className="text-xs text-muted">{keDef
+        ? `${keDef.text} Bild 1 bleibt die Form, dahinter kommen die neuen Bilder; ein Tag markiert sie.`
+        : `${art.text} Das aktuelle Bild wird Bild 1, dahinter kommen die neuen Bilder; ${effekt && phasen.length > 1 ? "jeder Abschnitt bekommt einen eigenen Tag." : "ein Tag markiert sie."}`}</p>
       {effekt && <div className="text-xs rounded border border-line px-2 py-1 text-muted flex flex-col gap-0.5">
         {effekt.gruppe === "teleport" && <span>Teleport verändert die Figur auf der aktiven Ebene (mit »alle Ebenen« auf allen). »weg« endet mit leerem Bild, »an« mit der Figur – im Spiel: »weg« abspielen, Figur versetzen, »an« abspielen.</span>}
         {effekt.gruppe === "heilen" && <span>Zeichen, Ringe und Licht kommen auf die aktive Ebene, ausgerichtet an der Figur auf allen sichtbaren Ebenen. Tipp: erst eine leere Ebene »Effekt« über der Figur anlegen, dann bleibt die Figur unberührt.</span>}
@@ -2183,28 +2268,28 @@ function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los
         <span>Fehlende Farben (hell, dunkel, Weiß) kommen in die Palette.</span>
         {eng && <span className="text-bad">Die Figur füllt die Leinwand fast aus. Licht, Ringe und Pluszeichen brauchen Platz drumherum: erst Bild → Leinwandgröße vergrößern (etwa aufs Doppelte), sonst werden sie abgeschnitten.</span>}
       </div>}
-      {auswahl && (effekt
-        ? <p className="text-xs text-muted rounded border border-line px-2 py-1">Es ist etwas ausgewählt, aber Effekte wirken auf das ganze Bild. Nur Bewegungen und Waffen bleiben in der Auswahl.</p>
+      {auswahl && !ke && (effekt
+        ? <p className="text-xs text-muted rounded border border-line px-2 py-1">Es ist etwas ausgewählt, aber Teleport, Heilen, Zauberkreis und Elemente wirken auf das ganze Bild. Nur Bewegungen, Waffen und Körper-Effekte bleiben in der Auswahl.</p>
         : <p className={`text-xs rounded border px-2 py-1 ${platz?.zuKlein ? "border-bad text-bad" : "border-line text-muted"}`}>
           Wirkt nur auf die Auswahl ({auswahl.w} × {auswahl.h} px), alles andere bleibt stehen.{" "}
           {platz?.zuKlein
             ? <>Die Bewegung braucht mindestens {platz.mehr ? "mehr als " : ""}{platz.b} × {platz.h} px; was darüber hinausragt, wird abgeschnitten. Wähle ein größeres Stück aus.</>
             : <>Die Bewegung bleibt in der Auswahl.</>}
         </p>)}
-      {WAFFEN.includes(o.art) && <div className="flex flex-wrap items-center gap-2 text-xs rounded border border-line px-2 py-1">
+      {!ke && WAFFEN.includes(o.art) && <div className="flex flex-wrap items-center gap-2 text-xs rounded border border-line px-2 py-1">
         <span className="text-muted flex-1">Die Waffe bewegt die ganze aktive Ebene. Wähl sie mit dem Zauberstab (W) oder Lasso und leg sie auf eine eigene Ebene — dann bleibt die Figur stehen.</span>
         <button className="chip" disabled={!waffeEbene} title={waffeEbene ? "die Auswahl aus diesem Bild auf eine neue Ebene »Waffe« legen" : "erst die Waffe auswählen"} onClick={waffeEbene}>✂️ Auswahl → Ebene »Waffe«</button>
       </div>}
       <div className="flex flex-wrap gap-3 items-center">
-        {!auf && !innen && zahl(abschnitte > 1 ? "Bilder je Abschnitt" : "Bilder", o.bilder, v => setO({ ...o, bilder: v }), 2, Math.max(2, Math.min(32, Math.floor(frei / abschnitte))))}
+        {!ke && !auf && !innen && zahl(abschnitte > 1 ? "Bilder je Abschnitt" : "Bilder", o.bilder, v => setO({ ...o, bilder: v }), 2, Math.max(2, Math.min(32, Math.floor(frei / abschnitte))))}
         {!innen && zahl("Dauer (ms)", dauer, setDauer, 20, 2000, 10)}
-        {o.art === "verschieben" && <>{zahl("dx", o.dx, v => setO({ ...o, dx: v }), -256, 256)}{zahl("dy", o.dy, v => setO({ ...o, dy: v }), -256, 256)}
+        {!ke && o.art === "verschieben" && <>{zahl("dx", o.dx, v => setO({ ...o, dx: v }), -256, 256)}{zahl("dy", o.dy, v => setO({ ...o, dy: v }), -256, 256)}
           <Haken an={o.umlauf} setze={v => setO({ ...o, umlauf: v })} titel="was hinausgleitet, kommt gegenüber wieder herein">Umlauf</Haken></>}
-        {(o.art === "huepfen" || o.art === "wackeln" || o.art === "portal" || o.art === "wiegen") && zahl(o.art === "huepfen" ? "Höhe (px)" : o.art === "portal" ? "Ausschlag (px)" : "Weite (px)", o.weite, v => setO({ ...o, weite: v }), 1, 64)}
-        {(o.art === "stich" || o.art === "piek") && zahl("Weite (px)", o.weite, v => setO({ ...o, weite: v }), 1, 64)}
-        {(o.art === "hieb" || o.art === "ueberkopf" || o.art === "wirbeln") && zahl("Winkel (°, minus = andersherum)", o.winkel, v => setO({ ...o, winkel: v }), -720, 720, 10)}
-        {WAFFEN.includes(o.art) && o.art !== "wirbeln" && <Haken an={o.griffTauschen} setze={v => setO({ ...o, griffTauschen: v })} titel="sonst ist das untere (bei waagrechter Waffe das linke) Ende der Griff">Griff am anderen Ende</Haken>}
-        {WAFFEN.includes(o.art) && <Haken an={o.spur} setze={v => setO({ ...o, spur: v })} titel="gerasterte Zwischenlagen bei schnellen Bewegungen">Wischspur</Haken>}
+        {!ke && (o.art === "huepfen" || o.art === "wackeln" || o.art === "portal" || o.art === "wiegen") && zahl(o.art === "huepfen" ? "Höhe (px)" : o.art === "portal" ? "Ausschlag (px)" : "Weite (px)", o.weite, v => setO({ ...o, weite: v }), 1, 64)}
+        {!ke && (o.art === "stich" || o.art === "piek") && zahl("Weite (px)", o.weite, v => setO({ ...o, weite: v }), 1, 64)}
+        {!ke && (o.art === "hieb" || o.art === "ueberkopf" || o.art === "wirbeln") && zahl("Winkel (°, minus = andersherum)", o.winkel, v => setO({ ...o, winkel: v }), -720, 720, 10)}
+        {!ke && WAFFEN.includes(o.art) && o.art !== "wirbeln" && <Haken an={o.griffTauschen} setze={v => setO({ ...o, griffTauschen: v })} titel="sonst ist das untere (bei waagrechter Waffe das linke) Ende der Griff">Griff am anderen Ende</Haken>}
+        {!ke && WAFFEN.includes(o.art) && <Haken an={o.spur} setze={v => setO({ ...o, spur: v })} titel="gerasterte Zwischenlagen bei schnellen Bewegungen">Wischspur</Haken>}
         {o.art === "portal" && zahl("Wellen", o.wellen, v => setO({ ...o, wellen: v }), 0.5, 8, 0.5)}
         {o.art === "kreiseln" && <KoerperWahl wert={o.koerper} setze={k => setO({ ...o, koerper: k })}
           bilder={p.bilder.length} bild={bild} seite={o.seitenBild} setzeSeite={s => setO({ ...o, seitenBild: s })}
@@ -2226,9 +2311,10 @@ function BewegungsFeld({ p, bild, ebene, auswahl, bereich, waffeEbene, frei, los
           </select></label>}
         {o.art === "heilzahl" && zahl("Zahl", o.zahl ?? 30, v => setO({ ...o, zahl: v }), 0, 9999)}
         {effekt?.richtung && <Haken an={!!o.links} setze={v => setO({ ...o, links: v })} titel="sonst nach rechts">nach links</Haken>}
-        <Haken an={alle} setze={setAlle} titel="sonst bewegt sich nur die aktive Ebene, die anderen bleiben stehen">alle Ebenen</Haken>
+        {!ke && <Haken an={alle} setze={setAlle} titel="sonst bewegt sich nur die aktive Ebene, die anderen bleiben stehen">alle Ebenen</Haken>}
         {effekt && effekt.gruppe !== "teleport" && <Haken an={neueEbene} setze={setNeueEbene} titel="legt eine leere Ebene »Effekt« über der aktiven an und malt den Effekt dorthin; sonst wird auf die aktive Ebene gemalt">Effekt auf neue Ebene</Haken>}
-        <button className="btn-primary py-1" disabled={zuWenig} onClick={() => los(o, alle, dauer, auf ? { zwischen } : undefined, effekt && effekt.gruppe !== "teleport" ? neueEbene : undefined, innen)}>{auf || innen ? `Auf Bilder ${von + 1}–${bis + 1} anwenden` : "Erzeugen"}</button>
+        <button className="btn-primary py-1" disabled={ke ? frei < 3 : zuWenig}
+          onClick={() => (ke ? koerperLos(ke, ko, dauer) : los(o, alle, dauer, auf ? { zwischen } : undefined, effekt && effekt.gruppe !== "teleport" ? neueEbene : undefined, innen, mitForm))}>{!ke && (auf || innen) ? `Auf Bilder ${von + 1}–${bis + 1} anwenden` : "Erzeugen"}</button>
       </div>
       {innenMoeglich && <div className="flex flex-wrap items-center gap-3 text-xs rounded border border-line px-2 py-1">
         <Haken an={innen} setze={setInnenWahl} titel="sonst entstehen neue Bilder hinter dem aktuellen Bild">In den gewählten Bildern {von + 1}–{bis + 1} anwenden{auswahl ? " (nur die Auswahl)" : ""}</Haken>

@@ -1,5 +1,5 @@
 /**
- * Pixel-Studio: Effekte für »🎬 Bewegung erzeugen«, in drei Gruppen.
+ * Pixel-Studio: Effekte für »🎬 Effekte erzeugen«, in drei Gruppen.
  * - Teleport: die Figur verschwindet (Abschnitt »weg«) und erscheint (»an«): verwischt, gescannt,
  *   in Streifen zerschnitten, wie ein alter Fernseher, in den Himmel und zurück oder in Rauch.
  * - Heilen: aufsteigende Pluszeichen, Heilzahl, Glanz, Bodenkreis, Lebensbalken, Lichtstrahl.
