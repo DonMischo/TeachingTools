@@ -192,36 +192,41 @@ export function schautNachLinks(z: Uint8Array, w: number): boolean {
 
 interface Beine { x: number; fuss: number }
 /**
- * Die vier Beine einer stehenden Figur aus dem Umriss: unten am Rand liegen getrennte Läufe von Pixeln (die Beine); die
- * Bauchlinie ist die Höhe, auf der sich die größte Lücke zwischen ihnen schließt. Ergebnis von hinten nach vorn in
- * Blickrichtung (je Paar von hinten nach vorn), `fuss` = unterstes Pixel. null, wenn der Umriss keine Beine hergibt.
+ * Die vier Beine einer stehenden Figur aus dem Umriss. Je Spalte zählt die Unterkante: Spalten, deren Unterkante deutlich
+ * über dem Boden liegt, sind Lücken, was dazwischen bleibt, sind Läufe (Beine). Beine enden oft in verschiedener Höhe und
+ * Hufe berühren sich; darum wird die Schwelle von streng zu locker probiert und die mit den meisten Läufen genommen.
+ * Die Bauchlinie ist die höchste Lückenkante zwischen zwei Läufen. Ergebnis von hinten nach vorn in Blickrichtung,
+ * `fuss` = unterstes Pixel; null, wenn der Umriss keine Beine hergibt.
  */
 function beineErkennen(z: Uint8Array, w: number, k: Kasten, links: boolean): { beine: Beine[]; bauch: number } | null {
   const hh = k.y1 - k.y0 + 1, voll = (x: number, y: number) => z[y * w + x] !== 0;
-  const laeufe = (y: number) => {
-    const r: [number, number][] = []; let s = -1;
-    for (let x = k.x0; x <= k.x1 + 1; x++) {
-      const f = x <= k.x1 && voll(x, y);
-      if (f && s < 0) s = x;
-      if (!f && s >= 0) { r.push([s, x - 1]); s = -1; }
+  const unten = (x: number) => { for (let y = k.y1; y >= k.y0; y--) if (voll(x, y)) return y; return -1; };
+  const ub: number[] = [];
+  for (let x = k.x0; x <= k.x1; x++) ub.push(unten(x));
+  let rs: { a: number; b: number }[] = [];
+  for (const schwelle of [1, 2, 3, 5]) {
+    const lauf: { a: number; b: number }[] = [];
+    let a = -1;
+    for (let i = 0; i <= ub.length; i++) {
+      const bein = i < ub.length && k.y1 - ub[i] <= schwelle;
+      if (bein && a < 0) a = i;
+      if (!bein && a >= 0) { lauf.push({ a: k.x0 + a, b: k.x0 + i - 1 }); a = -1; }
     }
-    return r;
-  };
-  const yb = k.y1 - Math.max(1, Math.round(hh * 0.08));
-  const hoch = ([a, b]: [number, number]) => { const c = Math.round((a + b) / 2); let n = 0; for (let y = yb; y >= k.y0 && voll(c, y); y--) n++; return n; };
-  let rs = laeufe(yb).filter(r => hoch(r) >= hh * 0.2).map(([a, b]) => ({ a, b }));
-  if (rs.length < 2) return null;
-  // Bauchlinie: dort, wo sich die breiteste Lücke von unten her zur Hälfte füllt
-  let lueck = 0, gi = 0;
-  for (let i = 0; i + 1 < rs.length; i++) if (rs[i + 1].a - rs[i].b > lueck) { lueck = rs[i + 1].a - rs[i].b; gi = i; }
-  const g0 = rs[gi].b + 1, g1 = rs[gi + 1].a - 1;
-  let bauch = -1;
-  for (let y = yb; y >= k.y0 && bauch < 0; y--) {
-    let n = 0;
-    for (let x = g0; x <= g1; x++) if (voll(x, y)) n++;
-    if (n >= (g1 - g0 + 1) * 0.6) bauch = y;
+    if (lauf.length > rs.length) rs = lauf;
+    if (rs.length >= 4) break;
   }
-  if (bauch < 0) return null;
+  if (rs.length < 2) return null;
+  // Bauchlinie: in den Lückenspalten zwischen den Läufen die oberste leere Stelle unter der Körpermitte, mindestens zwei Zeilen lang (Hufe oder
+  // Bänder am Fuß dürfen die Lücke unten schließen); die höchste gilt
+  let bauch = Infinity;
+  for (let i = 0; i + 1 < rs.length; i++) for (let x = rs[i].b + 1; x < rs[i + 1].a; x++) {
+    let gefuellt = false;
+    for (let y = k.y0; y <= k.y1; y++) {
+      if (voll(x, y)) gefuellt = true;
+      else if (gefuellt && y >= k.y0 + hh * 0.5 && (y === k.y1 || !voll(x, y + 1))) { bauch = Math.min(bauch, y); break; }
+    }
+  }
+  if (!isFinite(bauch)) return null;
   // auf vier Beine bringen: das breiteste Stück teilen (zwei Beine dicht beieinander), überzählige Läufe fallen weg
   if (rs.length > 4) rs = [...rs].sort((p, q) => (q.b - q.a) - (p.b - p.a)).slice(0, 4).sort((p, q) => p.a - q.a);
   while (rs.length < 4) {
@@ -231,9 +236,9 @@ function beineErkennen(z: Uint8Array, w: number, k: Kasten, links: boolean): { b
     if (b - a >= 1) rs.splice(i, 1, { a, b: m - 1 }, { a: m, b }); else rs.splice(i, 0, { a, b });
   }
   const beine = rs.map(({ a, b }) => {
-    const x = Math.round((a + b) / 2);
-    let f = yb; while (f + 1 <= k.y1 && voll(x, f + 1)) f++;
-    return { x, fuss: f };
+    let f = -1;
+    for (let x = a; x <= b; x++) f = Math.max(f, ub[x - k.x0]);
+    return { x: Math.round((a + b) / 2), fuss: f };
   });
   if (links) beine.reverse();
   return { beine, bauch };

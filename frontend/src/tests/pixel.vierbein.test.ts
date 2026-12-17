@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ausDaten, klonen, neuesProjekt, schnappschuss, zuDaten } from "@/lib/pixel/dokument";
 import {
   bauplan, BEWEGUNGEN_GELENK, BEWEGUNGEN_VIERBEIN, bewegungenFuer, bewegungsPose, gerippeLesen, neuesGerippe, puppe, standardGelenke,
-  stellen, umfang, gelenkeSpiegeln, schwanzHaken, schwanzSetzen, aktiveGelenke, VIER_GELENKE, VIER_TEILE, VIER_VORLAGEN, zuordnen, type Gerippe,
+  stellen, umfang, schwanzHaken, schwanzSetzen, aktiveGelenke, VIER_GELENKE, VIER_TEILE, VIER_VORLAGEN, zuordnen, type Gerippe,
 } from "@/lib/pixel/gerippe";
 import { BEISPIELE } from "@/lib/pixel/beispiele";
 import { kreaturProjekt } from "@/lib/pixel/kreaturen";
