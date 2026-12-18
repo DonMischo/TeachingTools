@@ -15,6 +15,8 @@ const zumFeature = vi.fn(async (f: string) => {
   return { slug: "vulkane", titel: "Vulkane verstehen", kategorie: "Sims", feature: "vulkan", inhalt: "# Vulkane", geaendert_am: "", autor: "", geaendert_von: "", darf_loeschen: false };
 });
 vi.mock("@/lib/api", () => ({ api: { wiki: { zumFeature: (f: string) => zumFeature(f), lesen: vi.fn() } } }));
+// Ohne Rundgänge: die echte Vulkan-Sim hat welche, hier geht es um Lexi ohne sie (Rundgänge prüft Rundgang.test.tsx)
+vi.mock("@/module/lexi.gen", () => ({ LEXI_LADEN: {} }));
 vi.mock("@/lib/featureHelp", () => ({
   hilfeZu: (slug: string) => (slug === "vulkan" ? { title: "Vulkane", intro: "Schild oder Schicht?", sections: [{ label: "🌋 Ausbruch", text: "Gas und SiO₂ einstellen." }] } : undefined),
 }));

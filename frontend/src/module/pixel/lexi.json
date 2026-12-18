@@ -145,7 +145,7 @@
           "id": "bilder",
           "titel": "Bilder in einer Reihe",
           "text": "Ein Bild ist ein einzelnes Standbild, im Spiel nennt man es auch Frame. Viele Bilder hintereinander ergeben eine Animation. Unten in der Zeitleiste »🎞️ Bilder« stehen sie in einer Reihe.",
-          "achte": "Klick auf das zweite Bild der Reihe. Welche Nummer steht danach unten in der Statusleiste?"
+          "achte": "Wie viele Bilder hat dein Projekt gerade? Die Zahl steht unten in der Statusleiste hinter dem Wort Bild."
         },
         {
           "id": "kopie",

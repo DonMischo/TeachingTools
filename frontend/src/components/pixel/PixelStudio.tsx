@@ -40,7 +40,7 @@ export default function PixelStudio({ action, zugang }: { action?: ReactNode; zu
     aendern(s => mitLog({ ...s, angelegt: s.angelegt + (wie === "angelegt" ? 1 : 0) },
       `${o.fremd ? "Angesehen" : wie === "angelegt" ? "Neues Projekt" : "Geöffnet"}: »${o.name}« (${o.daten.breite}×${o.daten.hoehe})`));
   };
-  useLexiOrt(offen ? "editor" : "bibliothek"); // Lexis Rundgänge (src/module/pixel/lexi.json)
+  useLexiOrt(!offen ? "bibliothek" : offen.fremd ? "ansehen" : "editor"); // Lexis Rundgänge (src/module/pixel/lexi.json); ein Beispiel ist nur zum Ansehen
 
   if (offen) return (
     <Editor key={offen.id} id={offen.id} name={offen.name} daten={offen.daten} geteilt={offen.geteilt} nurLesen={offen.fremd}

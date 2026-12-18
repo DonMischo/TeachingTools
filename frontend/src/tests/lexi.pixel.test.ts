@@ -5,7 +5,7 @@ import { join } from "path";
 import { pruefeLexi } from "@/lib/lexi/rundgang";
 
 const { datei, fehler } = pruefeLexi(JSON.parse(readFileSync(join(process.cwd(), "src/module/pixel/lexi.json"), "utf8")));
-// Das Studio hat zwei Ansichten (PixelStudio.tsx: offen ? "editor" : "bibliothek"); der Test importiert die Komponente nicht
+// Das Studio hat zwei Ansichten (PixelStudio.tsx), ein nur angesehenes Beispiel hat den Ort "ansehen" ohne eigene Rundgänge; der Test importiert die Komponente nicht
 const ORTE: string[] = ["bibliothek", "editor"];
 // Die Komponente meldet nichts an Lexi (kein bei)
 const EREIGNISSE: string[] = [];
@@ -22,6 +22,6 @@ describe("lexi.json: pixel", () => {
   });
 
   it("PixelStudio ruft den Hook mit den beiden Orten auf", () => {
-    expect(QUELLE).toContain('useLexiOrt(offen ? "editor" : "bibliothek");');
+    expect(QUELLE).toContain('useLexiOrt(!offen ? "bibliothek" : offen.fremd ? "ansehen" : "editor");');
   });
 });
