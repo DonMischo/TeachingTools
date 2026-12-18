@@ -8,7 +8,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ergaenze, klassenZeit, klassenZiel, neuerStand, starte, zeit, zumSpiegel } from "@/lib/klikk/motor";
 import { api, type KlikkUhr } from "@/lib/api";
 import { TAGE } from "@/lib/klikk/geschichte";
-import type { Stand } from "@/lib/klikk/typen";
+import type { Phase, Stand } from "@/lib/klikk/typen";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 import Handy from "./Handy";
 import Tag, { Nacht } from "./Tag";
 import JonasSicht from "./JonasSicht";
@@ -25,6 +26,13 @@ import { kontoSchluessel } from "@/lib/person";
 
 const SCHLUESSEL = "hp_klikk_stand";
 
+/** Welcher Bereich gerade zu sehen ist; die Ids gehören zu src/module/klikk/lexi.json. Der Perspektivwechsel steht über allem. */
+export const ORT_JE_PHASE: Record<Phase, string> = { start: "anmeldung", onboarding: "anmeldung", woche: "woche", morgen: "woche", nacht: "woche", schlaf: "woche", jonas: "jonas", spiegel: "spiegel" };
+export function klikkOrt(phase: Phase | null | undefined, opfer: boolean): string {
+  if (opfer) return "opfer";
+  return phase ? ORT_JE_PHASE[phase] : "anmeldung";
+}
+
 /**
  * `zugang`: über Code/QR beigetreten — dann gibt es im Datenspiegel die Werbeauktion.
  * `verwaltung`: Lehrkraft auf der Werkzeugseite — sie führt die Auktion.
@@ -36,6 +44,8 @@ export default function Klikk({ action, zugang, verwaltung, konto }: { action?: 
   const [stand, setStand] = useState<Stand | null>(null);
   const [ansicht, setAnsicht] = useState<"spiel" | "auktion">("spiel");
   const [opfer, setOpfer] = useState(false);
+  // Lexis Rundgänge (src/module/klikk/lexi.json): welcher Bereich gerade zu sehen ist
+  useLexiOrt(klikkOrt(stand?.phase, opfer));
 
   // Laden nach dem Mounten, Speichern erst danach — sonst überschreibt der
   // leere Anfangsstand den gespeicherten (StrictMode führt Effekte doppelt aus).

@@ -1,0 +1,172 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Ein Land regieren",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier regierst du ein erfundenes Land. Jede Runde verteilst du Punkte auf sechs Bereiche, und das Land reagiert darauf. Eine Runde dauert zwei Jahre.",
+          "achte": "Auf der Startseite stehen die Ländertypen. Lies bei einem Typ den Abschnitt »Gefahr«. Welche Gefahr nennt er?"
+        },
+        {
+          "id": "spielseite",
+          "titel": "Die Spielseite",
+          "text": "Oben stehen Land, Jahr und Runde. Darunter folgen die Leviathan-Anzeige, die Lebensqualität, deine Entscheidungen, die Lage im Land und die Bevölkerung. Ganz unten stehen die Nachrichten.",
+          "achte": "Im laufenden Land: Welche Karte steht ganz unten, und welche Überschrift hat sie?"
+        },
+        {
+          "id": "themen",
+          "titel": "Die Themen",
+          "text": "Zu den Bereichen, dem Wirkungsnetz, den Schocks und dem Ende gibt es eigene Rundgänge. Klick mich an, dann findest du sie.",
+          "achte": "Überleg, was dich am meisten interessiert: die Zahlen, die Ereignisse oder das Netz. Welches Thema nimmst du zuerst?"
+        },
+        {
+          "id": "quellen",
+          "titel": "Die Quellen",
+          "text": "Oben im Kopf steht der Knopf »Quellen«. Dort ist jede Regel mit ihrem Beleg aufgelistet, mit Literaturangabe und Link zum Aufsatz. Außerdem steht dort, an welcher Stelle im Spiel die Quelle wirkt.",
+          "achte": "Öffne »Quellen« und wähle ein Thema. Welche Quelle wird dort genannt?"
+        }
+      ]
+    },
+    {
+      "id": "bereiche",
+      "titel": "Hebel und Lage im Land",
+      "schritte": [
+        {
+          "id": "hebel",
+          "titel": "Deine Hebel",
+          "text": "Mit den Knöpfen + und − verteilst du Aktionspunkte auf sechs Bereiche: Wirtschaft, Energiewende, Bildung & Medienkompetenz, Soziales & Gesundheit, Rechtsstaat & Transparenz und Familie & Integration. Was du nicht verteilst, tilgt Schulden.",
+          "achte": "Im laufenden Land: Setz einen Punkt in einen Bereich und lies die kleine Zeile darunter. Was steht dort?"
+        },
+        {
+          "id": "folgen",
+          "titel": "Die Lage im Land",
+          "text": "Im Kasten »Lage im Land« stehen acht Größen, zum Beispiel Vertrauen, Gleichheit oder Korruption. Du setzt sie nicht direkt, sie reagieren auf deine Hebel und aufeinander. Bei Klima- & Umweltlast, Desinformation und Korruption ist ein hoher Wert schlecht.",
+          "achte": "Fahr mit der Maus über den Namen »Klima- & Umweltlast«. Was steht im Hinweis?"
+        },
+        {
+          "id": "warum",
+          "titel": "Warum ändert sich das?",
+          "text": "Neben jeder Größe steht ein kleiner runder Knopf mit einem Fragezeichen. Er zeigt, welche Bereiche auf diese Größe wirken, ob mit Verzögerung, und nach welcher Studie.",
+          "achte": "Klick bei »Vertrauen« auf das Fragezeichen. Welcher Bereich wirkt darauf erst nach einer Verzögerung?"
+        },
+        {
+          "id": "kredit",
+          "titel": "Kredit und Schulden",
+          "text": "Unter »Kredit aufnehmen« kannst du zusätzliche Punkte leihen. Die Schulden bleiben stehen und kosten in jeder Runde Zinsen, die vom Haushalt abgehen.",
+          "achte": "Lies im Kasten »Kredit aufnehmen« die Schulden ab. Was passiert mit der Zahl, wenn du einen Punkt leihst?"
+        }
+      ]
+    },
+    {
+      "id": "runde",
+      "titel": "Wie eine Runde abläuft",
+      "schritte": [
+        {
+          "id": "runde",
+          "titel": "Eine Runde",
+          "text": "Eine Runde dauert zwei Jahre. Du verteilst Punkte, dann rechnet das Spiel: Die Punkte wirken, die Bereiche beeinflussen einander, Ereignisse passieren und manchmal wird gewählt.",
+          "achte": "Im laufenden Land: Schau oben in die Zeile mit Jahr und Runde. Welches Jahr steht dort?"
+        },
+        {
+          "id": "haushalt",
+          "titel": "Der Haushalt",
+          "text": "Deine Punkte kommen aus dem Haushalt dieser Runde. Dort stehen Steuern, Rohstoffe und internationale Hilfe, abgezogen werden Korruption, Renten und Zinsen. Ein Kredit gibt dir mehr Punkte, die Schulden bleiben aber.",
+          "achte": "Im laufenden Land: Lies den Kasten »Haushalt dieser Runde«. Welcher Posten ist bei dir der größte?"
+        },
+        {
+          "id": "beenden",
+          "titel": "Runde beenden",
+          "text": "Mit »Runde beenden« rechnet das Spiel die Runde. Ist mehr verteilt, als frei ist, lässt sich die Runde nicht beenden. Was am Ende übrig bleibt, tilgt die Schulden.",
+          "achte": "Im laufenden Land: Lies die Schulden im Kasten »Kredit aufnehmen« ab. Lass einen Punkt frei, beende die Runde und vergleiche die Zahl danach."
+        },
+        {
+          "id": "rechenweg",
+          "titel": "Zeitlupe und Rechenweg",
+          "text": "Unter »Wie hängt alles zusammen?« gibt es drei Ansichten: das Wirkungsnetz, die Zeitlupe und den Rechenweg. Die Zeitlupe spielt die letzte Runde Takt für Takt ab. Der Rechenweg zeigt, wie jede Zahl zustande kam.",
+          "achte": "Im laufenden Land, nach einer Runde: Öffne den Rechenweg und klick auf den Schritt »Haushalt«. Welche Aktionspunkte stehen dort?"
+        }
+      ]
+    },
+    {
+      "id": "netz",
+      "titel": "Das Wirkungsnetz",
+      "schritte": [
+        {
+          "id": "aufbau",
+          "titel": "Der Kreis mit Pfeilen",
+          "text": "Die Bereiche stehen im Kreis, jeder Pfeil ist eine Wirkung. Grüne Pfeile drücken in die gute Richtung, rote in die schlechte. Ein gestrichelter Pfeil wirkt erst nach Jahren.",
+          "achte": "Im laufenden Land: Wähle oben den Reiter »Regeln«. Welche Pfeile sind gestrichelt?"
+        },
+        {
+          "id": "tippen",
+          "titel": "Ein Bereich und seine Pfeile",
+          "text": "Wenn du auf einen Bereich tippst, siehst du seine Pfeile: was er antreibt und was er beeinflusst. Dabei steht auch die Quelle jeder Wirkung.",
+          "achte": "Im laufenden Land: Tippe auf den Bereich »Vertrauen«. Welche Pfeile gehen von ihm aus?"
+        },
+        {
+          "id": "im-netz",
+          "titel": "Punkte direkt im Netz",
+          "text": "Du kannst deine Punkte auch im Netz verteilen: An den eckigen Bereichen gibt es die Knöpfe + und −. Wo Punkte liegen, leuchten der Bereich und seine Folgen auf.",
+          "achte": "Im laufenden Land: Setz im Netz einen Punkt auf einen eckigen Bereich. Welche Pfeile leuchten danach auf?"
+        }
+      ]
+    },
+    {
+      "id": "schocks-wahlen",
+      "titel": "Schocks, Wahlen und Krisenstufe",
+      "schritte": [
+        {
+          "id": "schocks",
+          "titel": "Schocks",
+          "text": "Jede Runde kann etwas passieren: eine Krise, ein Skandal oder eine gute Nachricht. Die meisten Schocks werden wahrscheinlicher, wenn das Land sie vorbereitet hat. Ein starker Bereich federt sie ab.",
+          "achte": "Im laufenden Land, falls es in der letzten Runde eine Nachricht gab: Welcher Bereich wurde dadurch getroffen?"
+        },
+        {
+          "id": "wahl",
+          "titel": "Wahlen",
+          "text": "Alle vier Jahre wird gewählt, also nach jeder zweiten Runde. In der Kopfzeile steht »Nach dieser Runde wird gewählt«, wenn es so weit ist. Ist ein Autokrat an der Macht, nennt der Rechenweg auch die Chance auf eine Abwahl.",
+          "achte": "Wenn in der Kopfzeile »Nach dieser Runde wird gewählt« steht: Welche Chance nennt der Schritt »Wahl« im Rechenweg?"
+        },
+        {
+          "id": "krisenstufe",
+          "titel": "Die Krisenstufe",
+          "text": "Die Krisenstufe bestimmt, wie stürmisch es zugeht. Sie reicht von »Ruhige Zeiten« bis zum Szenario »Zusammenbruch«, bei dem die Krisen nach festem Drehbuch kommen. Hat die Lehrkraft eine Stufe vorgegeben, wählst du nichts.",
+          "achte": "Lies auf der Startseite den Text unter den Krisenstufen. Welche Stufe ist dort beschrieben?"
+        }
+      ]
+    },
+    {
+      "id": "ende",
+      "titel": "Leviathan, Kipppunkte und das Ende",
+      "schritte": [
+        {
+          "id": "leviathan",
+          "titel": "Die Leviathan-Anzeige",
+          "text": "Die Anzeige zeigt, ob der Staat zu schwach ist, der Gesellschaft gegenüber zu stark oder genau dazwischen liegt. Der grüne Streifen ist der Korridor. Sind Staat und Gesellschaft beide stark, wird er schmaler.",
+          "achte": "Im laufenden Land: Schau auf die Anzeige »Leviathan« und lies den Zeiger. In welcher Zone steht er, und wie breit ist der grüne Streifen?"
+        },
+        {
+          "id": "kipppunkte",
+          "titel": "Kipppunkte",
+          "text": "Bei der Klima- & Umweltlast gibt es Schwellen. Ist eine überschritten, sinkt die Klimalast nicht mehr darunter. Die Striche im Balken zeigen diese Schwellen.",
+          "achte": "Im laufenden Land: Schau in der Lage im Land auf die Striche bei der Klima- & Umweltlast. Wo liegt der erste?"
+        },
+        {
+          "id": "lebensqualitaet",
+          "titel": "Lebensqualität und Zusammenbruch",
+          "text": "Die Lebensqualität fasst Wirtschaft, Gesundheit, Zusammenhalt und einiges mehr zusammen. Fällt sie zwei Runden lang auf 12 oder darunter, bricht das Land zusammen. Auch ein sehr schwacher Staat kann dazu führen.",
+          "achte": "Im laufenden Land: Lies die große Zahl in der Karte »Lebensqualität«. Wie weit ist sie von 12 entfernt?"
+        },
+        {
+          "id": "ende",
+          "titel": "Das Ende",
+          "text": "Nach der letzten Runde erscheint die Nachbesprechung mit Punkten, Wendepunkt und Schleifen. Eine Schleife ist ein Kreislauf, der sich selbst verstärkt oder ausgleicht. Nach einem Zusammenbruch geht es im Wiederaufbau weiter, solange noch Runden übrig sind.",
+          "achte": "Falls ein Land schon am Ende ist: Lies den Abschnitt »Wendepunkt«. Welche Ereignisse standen in dieser Runde?"
+        }
+      ]
+    }
+  ]
+}

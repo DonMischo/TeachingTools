@@ -1,0 +1,183 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Eine Woche Klikk",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier spielst du eine Schulwoche mit einer Social-Media-App. Die Woche geht von Montag bis Freitag, und du entscheidest selbst, wie du sie verbringst.",
+          "achte": "Schau auf die Uhrzeit im Handy. Ändert sie sich, wenn du nichts tust?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit der Anmeldung an, dann kommt die Woche. Zu jedem Bereich gibt es einen eigenen Rundgang, den du findest, wenn du mich anklickst.",
+          "achte": "Klick mich an. Welcher Rundgang passt zu dem, was du gerade auf dem Bildschirm siehst?"
+        },
+        {
+          "id": "ende",
+          "titel": "Am Ende: der Spiegel",
+          "text": "Nach der Woche kommt der Datenspiegel. Auch dafür gibt es einen eigenen Rundgang.",
+          "achte": "Denk schon jetzt an eine Frage: Was würdest du über dich zeigen, wenn es jemand anderes sehen könnte?"
+        }
+      ]
+    },
+    {
+      "id": "anmeldung",
+      "titel": "Vor der Woche und bei der Anmeldung",
+      "ort": "anmeldung",
+      "schritte": [
+        {
+          "id": "vorbereitung",
+          "titel": "Deine Woche vorbereiten",
+          "text": "Bevor du das Handy einschaltest, stellst du ein, wie deine Woche aussieht: die Regeln deiner Eltern, ein Handy-Limit und der Wecker. Diesen Teil siehst du nur vor dem Einschalten.",
+          "achte": "Lies die Karten bei »Deine Eltern«. Welche Regel würdest du am wenigsten gut finden, und warum?"
+        },
+        {
+          "id": "name",
+          "titel": "Wer bist du?",
+          "text": "Du wählst einen Benutzernamen und gibst dein Alter an. Die App schlägt dir Namen vor. Unter 16 Jahren braucht man die Zustimmung der Eltern.",
+          "achte": "Probier zwei Vorschläge aus. Welche Angaben aus deinem echten Leben könnten einen Namen verraten?"
+        },
+        {
+          "id": "agb",
+          "titel": "Die Nutzungsbedingungen",
+          "text": "Die Nutzungsbedingungen sind die Regeln, nach denen die App mit deinen Daten umgeht. Privatsphäre heißt: wer welche Informationen über dich bekommt. Erst mit »Akzeptieren & weiter« stimmst du zu.",
+          "achte": "Such im Text nach den Wörtern Daten, Partner und Werbung. Was steht in den Abschnitten, in denen sie vorkommen?"
+        },
+        {
+          "id": "rechte",
+          "titel": "Erlaubnisse",
+          "text": "Danach fragt die App nach Erlaubnissen für Kontakte, Standort, Mikrofon und Mitteilungen. Du wählst »Erlauben« oder »Nicht erlauben«.",
+          "achte": "Lies den Satz über den Knöpfen. Was bekommst du, wenn du erlaubst, und was gibst du dafür her?"
+        }
+      ]
+    },
+    {
+      "id": "woche",
+      "titel": "Die Woche am Handy",
+      "ort": "woche",
+      "schritte": [
+        {
+          "id": "handy",
+          "titel": "Startbildschirm und Feed",
+          "text": "Links liegt dein Handy. Ein Tipp auf ein App-Symbol öffnet die App, mit »● Startbildschirm« kommst du zurück. Der Feed ist die Liste mit Beiträgen. Ein Algorithmus, also eine Rechenvorschrift, wählt aus, was als Nächstes kommt.",
+          "achte": "Öffne Klikk und schau dir drei Beiträge an. Bei welchem bleibst du am längsten, und warum?"
+        },
+        {
+          "id": "posten",
+          "titel": "Was du postest",
+          "text": "Mit »Posten« zeigst du etwas von dir: ein Foto oder ein Video. Was du postest, können andere sehen, auch Leute, die du nicht kennst.",
+          "achte": "Öffne »Posten« und schau dir die Motive an. Wer könnte dein Motiv sehen, außer deinen Freunden?"
+        },
+        {
+          "id": "einstellungen",
+          "titel": "Was die App messen darf",
+          "text": "Tracking heißt: Apps messen, was du dir ansiehst und wie lange. Werbung ist eine Anzeige, für die jemand bezahlt. In der App Einstellungen steht unter Datenschutz der Schalter »Apps erlauben, mich zu tracken«.",
+          "achte": "Schalte diesen Schalter einmal aus und wieder an. Was steht unter ihm, während er aus ist?"
+        },
+        {
+          "id": "tag",
+          "titel": "Der Nachmittag",
+          "text": "Rechts steht der Tag mit der Uhrzeit (auf schmalen Bildschirmen darunter). Die Zeit läuft weiter, wenn du etwas tust. Der Balken zeigt, wie weit der Nachmittag schon vergangen ist.",
+          "achte": "Tipp eine Sache am Handy an und schau danach auf die Uhrzeit und den Balken. Wie viel Zeit ist vergangen?"
+        },
+        {
+          "id": "schlafen",
+          "titel": "Schlafen und Morgen",
+          "text": "Mit »Schlafen gehen« endet dein Tag. Nachts kann das Handy aufleuchten, dann wählst du zwischen »Liegen lassen« und »Kurz nachsehen«. Am Morgen entscheidest du, was du vor dem Bus erledigst.",
+          "achte": "Welche Uhrzeit steht bei deinem Wecker, in der Zeile unter dem Knopf Schlafen gehen? Vergleiche sie am Morgen mit der Uhrzeit oben im Handy."
+        }
+      ]
+    },
+    {
+      "id": "jonas",
+      "titel": "Dieselbe Woche auf einem anderen Handy",
+      "ort": "jonas",
+      "schritte": [
+        {
+          "id": "lesen",
+          "titel": "Ein anderes Handy",
+          "text": "Hier siehst du, was auf einem anderen Handy ankam. Du klickst nichts an, du liest nur mit. Die Uhrzeiten stehen klein am Rand jeder Zeile.",
+          "achte": "Lies langsam. Wie würdest du dich fühlen, wenn das dein Handy wäre?"
+        },
+        {
+          "id": "weiter",
+          "titel": "Zeile für Zeile",
+          "text": "Mit dem Knopf »Weiter« unter dem Text erscheint eine Zeile nach der anderen. »Alles zeigen« zeigt sofort den ganzen Verlauf.",
+          "achte": "Klick einmal Weiter und halte an. Was fällt dir an den Uhrzeiten auf, wenn du die Zeilen liest?"
+        }
+      ]
+    },
+    {
+      "id": "spiegel",
+      "titel": "Der Datenspiegel",
+      "ort": "spiegel",
+      "schritte": [
+        {
+          "id": "blaetter",
+          "titel": "Die Blätter",
+          "text": "Oben stehen mehrere Blätter, jedes zeigt einen anderen Blick auf deine Woche. Du wechselst mit einem Klick. Die Zahlen gehören immer zu der Woche, die du eben gespielt hast.",
+          "achte": "Klick auf »Was Klikk weiß«. Was ist auf dieser Seite der erste Wert, den du siehst?"
+        },
+        {
+          "id": "belege",
+          "titel": "Belege",
+          "text": "Auf dem Blatt »Was Klikk weiß« steht unter jeder Karte ein Wert. Mit »Belege zeigen« klappst du auf, aus welchen Handlungen er stammt.",
+          "achte": "Klapp eine Karte auf. Welche deiner Handlungen steht darin? Hättest du sie anders gemacht, wenn du es vorher gewusst hättest?"
+        },
+        {
+          "id": "werbung",
+          "titel": "Deine Werbung",
+          "text": "Auf dem Blatt »Deine Werbung« steht, warum du bestimmte Anzeigen gesehen hast. Im Feed ist eine Anzeige mit »Gesponsert« markiert.",
+          "achte": "Lies den Satz über der Liste. Stimmt er für dich, oder findest du dort keine Anzeige?"
+        },
+        {
+          "id": "mitlesen",
+          "titel": "Wer mitliest",
+          "text": "Das Blatt »Wer mitliest« fragt, wer außer Klikk noch etwas über dich erfahren kann. Erinnere dich an den Schalter zum Tracking in den Einstellungen.",
+          "achte": "Was müsstest du in deinem echten Handy ändern, damit andere Apps weniger von dir erfahren?"
+        },
+        {
+          "id": "unten",
+          "titel": "Ganz unten",
+          "text": "Unten stehen der Knopf »Dieselbe Woche als Jonas oder Emma erleben« und der Knopf zum Löschen. Mit dem Löschknopf verschwinden alle Daten dieser Woche.",
+          "achte": "Lies beide Knöpfe. Was willst du als Nächstes wissen, bevor du einen davon drückst?"
+        }
+      ]
+    },
+    {
+      "id": "opfer",
+      "titel": "Perspektivwechsel",
+      "ort": "opfer",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Die andere Seite",
+          "text": "Hier erlebst du dieselbe Woche aus der Sicht einer anderen Person. Die Seite sagt vorher, was sie zeigt, und nennt Hilfe. Du wählst die Person über die Knöpfe unter dem Text.",
+          "achte": "Lies den Hinweis zum Inhalt. Wo findest du Hilfe, wenn dir eine Szene zu nahe geht?"
+        },
+        {
+          "id": "szene",
+          "titel": "Links die Nachrichten, rechts die Gedanken",
+          "text": "Links stehen die Nachrichten der Szene. Rechts stehen die Gedanken der Person und Balken für ihre Gefühle. Darunter stehen die Antworten, die du wählen kannst.",
+          "achte": "Lies die Gefühle-Balken. Ändern sie sich, wenn du eine Antwort wählst?"
+        },
+        {
+          "id": "erzaehlen",
+          "titel": "Erzählen",
+          "text": "Eine Antwort mit der Sprechblase 💬 bedeutet, dass die Person es jemandem erzählt. Dann erscheint ein Regler, den du nach rechts ziehst. Manchmal springt er zurück, und der Zähler darunter zählt das.",
+          "achte": "Wähle einmal eine Antwort mit 💬. Klick dann auf »Lieber doch nicht«. Was steht danach wieder unter dem Text?"
+        },
+        {
+          "id": "ende",
+          "titel": "Am Ende",
+          "text": "Wenn alle Szenen durch sind, zeigt die Seite deinen Weg und Stellen für Hilfe. Mit »Zurück« gehst du wieder zu der Seite, von der du gekommen bist.",
+          "achte": "Wer aus deinem Umfeld könnte dir in so einer Lage helfen, und an wen würdest du dich wenden?"
+        }
+      ]
+    }
+  ]
+}
