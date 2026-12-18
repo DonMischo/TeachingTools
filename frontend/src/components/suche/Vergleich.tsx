@@ -62,7 +62,7 @@ export default function Vergleich() {
       <div className="card p-3 overflow-x-auto">
         <h3 className="font-black mb-2">🔒 Was passiert mit deinen Daten?</h3>
         <table className="w-full text-sm min-w-[32rem]">
-          <thead><tr className="text-left text-muted"><th className="py-1 pr-2" /> {MASCHINEN.map(m => <th key={m.id} className="py-1 pr-2 font-black text-fg">{m.icon} {m.name}</th>)}</tr></thead>
+          <thead><tr className="text-left text-muted"><th className="py-1 pr-2" />{MASCHINEN.map(m => <th key={m.id} className="py-1 pr-2 font-black text-fg">{m.icon} {m.name}</th>)}</tr></thead>
           <tbody>
             {ZEILEN.map(z => (
               <tr key={z.id} className="border-t border-line align-top">
