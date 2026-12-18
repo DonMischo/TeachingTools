@@ -94,7 +94,7 @@
           "id": "pfeile",
           "titel": "Pfeile setzen",
           "text": "Ein Pfeil sagt, welcher Schritt als Nächstes kommt. Bei einer Entscheidung gehen zwei Pfeile weg, einer für ja und einer für nein.",
-          "achte": "Wähle einen Kasten durch Anklicken. Der blaue Knopf ➜ zieht einen Pfeil. Welcher Kasten braucht zwei Pfeile?"
+          "achte": "Klicke erst den Kasten an, von dem der Pfeil ausgeht, dann den Zielkasten. Welcher Kasten braucht zwei Pfeile?"
         },
         {
           "id": "bug",

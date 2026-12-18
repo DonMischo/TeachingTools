@@ -99,7 +99,7 @@ export function HilfeLeiste({ m, tipp, hinweis, onVorfuehren, vorfuehrenText = "
 export function Sterne({ n, gross }: { n: number; gross?: boolean }) {
   return (
     <span className={gross ? "text-4xl tracking-widest" : ""}>
-      <span className="text-amber-400">{"★".repeat(n)}</span><span className="text-muted">{"☆".repeat(3 - n)}</span>
+      <span className="text-accent">{"★".repeat(n)}</span><span className="text-muted">{"☆".repeat(3 - n)}</span>
     </span>
   );
 }

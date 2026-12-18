@@ -170,7 +170,7 @@ function Frei() {
     <div className="flex flex-col gap-3">
       <section className="card p-4 text-sm flex flex-col gap-2">
         <h2 className="text-lg font-black">✏️ Frei zeichnen</h2>
-        <p>Zeichne dein eigenes Flussdiagramm — zum Beispiel für das Zubereiten eines Toasts. Ein Kasten wird ausgewählt, indem du ihn anklickst; der blaue Knopf ➜ zieht einen Pfeil.</p>
+        <p>Zeichne dein eigenes Flussdiagramm — zum Beispiel für das Zubereiten eines Toasts. Pfeile ziehst du im Pfeil-Modus: erst den Kasten anklicken, dann den Zielkasten. Den angeklickten Kasten beschriftest du unter der Zeichenfläche.</p>
         <label className="flex items-center gap-2">Beispiel laden:
           <select className="input w-auto" value="" onChange={e => { const b = beispiel(e.target.value); if (b) aendern(b.diagramm); }}>
             <option value="">—</option>
@@ -320,7 +320,7 @@ function VerbindenAufgabe({ a, onGeloest, fehler, demo }: KindProps) {
   };
   return (
     <div className="flex flex-col gap-3">
-      <FlussEditor d={d} onChange={x => { setD(x); setErgebnis(null); }} modus="verbinden" pfeilStart />
+      <FlussEditor d={d} onChange={x => { setD(x); setErgebnis(null); }} modus="verbinden" />
       <div className="flex gap-2 items-center flex-wrap">
         <button type="button" className="btn-primary" onClick={pruefen}>Prüfen</button>
         {ergebnis && (ergebnis.falsch || ergebnis.fehlt

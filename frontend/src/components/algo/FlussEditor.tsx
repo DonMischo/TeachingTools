@@ -5,9 +5,12 @@
  *   verbinden  — nur Pfeile setzen/ändern (Knoten stehen fest)
  *   lesen      — nur ansehen; Klicks auf Knoten/Pfeile gehen an den Aufrufer
  *
+ * Pfeile zieht man im Pfeil-Modus (von Anfang an eingeschaltet): Kasten
+ * anklicken, dann den Zielkasten. Ausgeschaltet lassen sich Kästen verschieben.
+ *
  * Pfeile werden rechtwinklig in »Flussrichtung« geführt: vorwärts gerade,
  * Rücksprünge außen links (waagerecht: oben), Sprünge über andere Kästen auf
- * der anderen Seite. Die waagerechte Ansicht ist nur eine Anzeige: gespeichert
+ * der anderen Seite, zu einem Kasten daneben von Seite zu Seite. Die waagerechte Ansicht ist nur eine Anzeige: gespeichert
  * wird immer die senkrechte Lage (`kippe` / `zurueckKippen`).
  */
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
@@ -33,6 +36,20 @@ export function weg(s: Knoten, t: Knoten, alle: Knoten[], nr: number, quer = fal
   const ank = (k: Knoten, seite: "vor" | "nach" | "links" | "rechts"): Punkt =>
     seite === "vor" ? P(C(k), A(k) - hA(k)) : seite === "nach" ? P(C(k), A(k) + hA(k)) : seite === "links" ? P(C(k) - hC(k), A(k)) : P(C(k) + hC(k), A(k));
 
+  // Ziel steht daneben und nicht deutlich tiefer: auf der zugewandten Seite hinaus und seitlich hinein.
+  // (Sonst liefe der Pfeil erst außen herum und dann quer durch den eigenen Kasten.)
+  const dC = C(t) - C(s);
+  if (Math.abs(dC) >= hC(s) + hC(t)) {
+    const rechts = dC > 0;
+    const vonOben = rechts ? A(t) - hA(t) >= A(s) + 12 : A(t) - hA(t) - 16 >= A(s) + hA(s);
+    // Nach links nur auf gleicher Höhe: Rücksprünge aus einem Seitenast bleiben außen links.
+    if (!vonOben && (rechts || A(t) > A(s) - hA(s) - hA(t))) {
+      const von = ank(s, rechts ? "rechts" : "links"), nach = ank(t, rechts ? "links" : "rechts");
+      if (A(s) === A(t)) return [von, nach];
+      const m = (C(s) + C(t) + (rechts ? hC(s) - hC(t) : hC(t) - hC(s))) / 2;
+      return [von, P(m, A(s)), P(m, A(t)), nach];
+    }
+  }
   if (A(t) <= A(s) + 4) {
     const c0 = Math.min(C(s) - hC(s), C(t) - hC(t)) - 22 - nr * 14;
     return [ank(s, "links"), P(c0, A(s)), P(c0, A(t)), ank(t, "links")];
@@ -133,7 +150,7 @@ function D2Ansicht({ d, wahl, quer, aktiv, markiert }: { d: Diagramm; wahl: D2Wa
 }
 
 export default function FlussEditor({
-  d, onChange, modus, aktiv, formen, markiertKante, markiertKnoten, onKnotenKlick, onKanteKlick, kommentare: kommentareStart = false, pfeilStart = false,
+  d, onChange, modus, aktiv, formen, markiertKante, markiertKnoten, onKnotenKlick, onKanteKlick, kommentare: kommentareStart = false,
 }: {
   d: Diagramm;
   onChange?: (d: Diagramm) => void;
@@ -148,14 +165,12 @@ export default function FlussEditor({
   onKanteKlick?: (i: number) => void;
   /** Erklärungen als Randnotizen zeigen (sonst nur beim Darüberfahren) */
   kommentare?: boolean;
-  /** Pfeil-Modus von Anfang an eingeschaltet */
-  pfeilStart?: boolean;
 }) {
   const uid = useId().replace(/:/g, "");
   const svg = useRef<SVGSVGElement>(null);
   const [wahl, setWahl] = useState<{ knoten?: string; kante?: number }>({});
   const [verbindeVon, setVerbindeVon] = useState<string | null>(null);
-  const [pfeilModus, setPfeilModus] = useState(pfeilStart);
+  const [pfeilModus, setPfeilModus] = useState(true);
   const [ueber, setUeberRoh] = useState<number | null>(null);
   // Die Knöpfe am Pfeil verschwinden erst mit kurzer Verzögerung, damit die Maus sie sicher erreicht
   const ueberUhr = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -258,12 +273,14 @@ export default function FlussEditor({
   const knotenKlick = (id: string) => {
     const k = anzeige.knoten.find(x => x.id === id)!;
     if (verbindeVon) {
-      if (verbindeVon !== id) verbinde(verbindeVon, id);
+      if (verbindeVon !== id) { verbinde(verbindeVon, id); setWahl({}); }
       setVerbindeVon(null);
       return;
     }
     if (pfeilModus && darfVerbinden) {
       if (k.typ !== "ende") setVerbindeVon(id);
+      // Beim Bauen ist der Kasten zugleich ausgewählt: Text, Form und Löschen bleiben erreichbar
+      if (modus === "bearbeiten") setWahl({ knoten: id });
       return;
     }
     setWahl({ knoten: id });
@@ -308,11 +325,16 @@ export default function FlussEditor({
   const loeschen = () => {
     if (gewaehlt) aendere({ knoten: anzeige.knoten.filter(k => k.id !== gewaehlt.id), kanten: anzeige.kanten.filter(e => e.von !== gewaehlt.id && e.nach !== gewaehlt.id) });
     else if (wahl.kante !== undefined) aendere({ ...anzeige, kanten: anzeige.kanten.filter((_, i) => i !== wahl.kante) });
+    setVerbindeVon(null);
     setWahl({});
   };
 
-  const setzeKnoten = (patch: Partial<Knoten>) =>
-    gewaehlt && aendere({ ...anzeige, knoten: anzeige.knoten.map(k => (k.id === gewaehlt.id ? { ...k, ...patch } : k)) });
+  /** Wer den Kasten bearbeitet, will gerade keinen Pfeil ziehen: der Pfeilanfang wird zurückgenommen. */
+  const setzeKnoten = (patch: Partial<Knoten>) => {
+    if (!gewaehlt) return;
+    setVerbindeVon(null);
+    aendere({ ...anzeige, knoten: anzeige.knoten.map(k => (k.id === gewaehlt.id ? { ...k, ...patch } : k)) });
+  };
 
   const schalter = (an: boolean) => `text-xs px-2.5 py-1.5 rounded-lg border font-bold ${an ? "bg-accent text-accent-fg border-transparent" : "border-line text-muted hover:text-fg"}`;
 
@@ -325,7 +347,7 @@ export default function FlussEditor({
         <span className="ml-auto flex flex-wrap gap-1.5">
           {darfVerbinden && !d2An && (
             <button type="button" className={schalter(pfeilModus)} onClick={() => { setPfeilModus(!pfeilModus); setVerbindeVon(null); }}
-              title="Pfeil-Modus: erst Startkasten, dann Zielkasten anklicken; ein Klick auf einen Pfeil löscht ihn">
+              title="An: erst Startkasten, dann Zielkasten anklicken; ein Klick auf einen Pfeil löscht ihn. Aus: Kästen verschieben">
               ➜ Pfeil-Modus {pfeilModus ? "an" : "aus"}
             </button>
           )}
@@ -342,7 +364,7 @@ export default function FlussEditor({
       </div>
       {verbindeVon
         ? <p className="text-sm text-accent font-bold">➜ Jetzt den Kasten anklicken, zu dem der Pfeil zeigen soll. (Esc oder Klick ins Leere bricht ab.)</p>
-        : darfVerbinden && <p className="text-xs text-muted">{pfeilModus ? "Pfeil-Modus: Kasten anklicken, dann den Zielkasten." : "Pfeil ziehen: Kasten anklicken, dann den blauen Knopf ➜ und den Zielkasten — oder den Pfeil-Modus einschalten."} Maus auf einen Pfeil: 🗑 löscht ihn, ⇄ tauscht »ja« und »nein«. Bei einer Raute wird der erste Pfeil »ja«, der zweite »nein«.</p>}
+        : darfVerbinden && <p className="text-xs text-muted">{pfeilModus ? `Pfeil-Modus: Kasten anklicken, dann den Zielkasten.${modus === "bearbeiten" ? " Zum Verschieben den Pfeil-Modus ausschalten." : ""}` : "Pfeil-Modus aus: Kästen lassen sich verschieben. Für neue Pfeile den Pfeil-Modus einschalten."} Maus auf einen Pfeil: 🗑 löscht ihn, ⇄ tauscht »ja« und »nein«. Bei einer Raute wird der erste Pfeil »ja«, der zweite »nein«.</p>}
       {d2An && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <label className="flex items-center gap-1.5">Thema
@@ -468,18 +490,12 @@ export default function FlussEditor({
                 {k.erklaerung && !kommentare && (
                   <text x={k.x + W - 10} y={k.y - h / 2 + 12} textAnchor="middle" style={{ fontSize: 11, pointerEvents: "none" }}>💬</text>
                 )}
-                {darfVerbinden && !pfeilModus && wahl.knoten === k.id && k.typ !== "ende" && (
-                  <g onPointerDown={ev => { ev.stopPropagation(); }} onPointerUp={ev => { ev.stopPropagation(); setVerbindeVon(k.id); }} style={{ cursor: "crosshair" }}>
-                    <circle cx={k.x + W - 4} cy={k.y + h / 2} r={11} style={{ fill: "#2563eb" }} />
-                    <text x={k.x + W - 4} y={k.y + h / 2 + 4} textAnchor="middle" style={{ fontSize: 12, fill: "white", pointerEvents: "none" }}>➜</text>
-                  </g>
-                )}
               </g>
             );
           })}
         </svg>
       </div>
-      {modus !== "lesen" && !pfeilModus && !d2An && (gewaehlt || kante) && (
+      {!d2An && ((gewaehlt && modus === "bearbeiten") || kante) && modus !== "lesen" && (
         <div className="card p-3 flex flex-wrap items-end gap-3 text-sm">
           {gewaehlt && modus === "bearbeiten" && (
             <>
@@ -504,9 +520,6 @@ export default function FlussEditor({
                 </label>
               )}
             </>
-          )}
-          {gewaehlt && gewaehlt.typ !== "ende" && (
-            <button type="button" className="btn-secondary" onClick={() => setVerbindeVon(gewaehlt.id)}>➜ Pfeil von hier</button>
           )}
           {kante && anzeige.knoten.find(k => k.id === kante.von)?.typ === "entscheidung" && (
             <label className="flex flex-col gap-1">

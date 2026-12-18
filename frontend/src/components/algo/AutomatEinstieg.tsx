@@ -139,7 +139,7 @@ function AutomatAufgabe({ a, onGeloest, onFluss }: { a: Automat; onGeloest: (w: 
             </div>
             {fertig && schritt?.art === "fehler" && (
               <div className="rounded-lg border border-bad/60 bg-bad/10 p-3 text-sm flex flex-col gap-1" role="alert">
-                <span className="self-start rounded px-1.5 py-0.5 text-xs font-black bg-bad text-white">{MERKMAL[schritt.fehler.art]}</span>
+                <span className="self-start rounded px-1.5 py-0.5 text-xs font-black bg-red-600 text-white">{MERKMAL[schritt.fehler.art]}</span>
                 <span>{schritt.fehler.text}</span>
               </div>
             )}

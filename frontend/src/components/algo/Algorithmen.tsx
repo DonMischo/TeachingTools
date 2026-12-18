@@ -76,7 +76,7 @@ export default function Algorithmen({ action, vorgabe, speicherSchluessel = "hp_
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel={<>🔀 Algorithmen-Werkstatt</>}
         action={<>
-          <span className="chip" title="Punkte und Sterne aus allen drei Reitern" data-testid="algo-gesamt">🏆 {gesamt.punkte} Punkte · <span className="text-amber-400">★</span> {gesamt.sterne}</span>
+          <span className="chip" title="Punkte und Sterne aus allen drei Reitern" data-testid="algo-gesamt">🏆 {gesamt.punkte} Punkte · <span className="text-accent">★</span> {gesamt.sterne}</span>
           <button type="button" className={`chip ${hilfsmodus ? "chip-on" : ""}`}
             title="Hilfsmodus: mehr Zeit, Hinweise kommen früher, »Vorführen« ist immer da"
             onClick={() => { const n = !hilfsmodus; setHilfsmodus(n); try { localStorage.setItem("hp_algo_hilfsmodus", n ? "1" : "0"); } catch { /* egal */ } }}>

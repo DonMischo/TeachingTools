@@ -179,7 +179,7 @@ function FehlerZeile({ f }: { f: Fehler }) {
   const merkmal = f.art === "ausfuehrbar" || f.art === "endlich";
   return (
     <div className="rounded-lg border border-bad/60 bg-bad/10 p-2 text-sm flex items-center gap-2 flex-wrap" role="alert">
-      <span className={`rounded px-1.5 py-0.5 text-xs font-black ${merkmal ? "bg-bad text-white" : "bg-surface-hover"}`}>{FEHLER_MARKE[f.art]}</span>
+      <span className={`rounded px-1.5 py-0.5 text-xs font-black ${merkmal ? "bg-red-600 text-white" : "bg-surface-hover"}`}>{FEHLER_MARKE[f.art]}</span>
       <span>{f.text}</span>
     </div>
   );
