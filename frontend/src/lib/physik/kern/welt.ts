@@ -610,6 +610,11 @@ export class Welt {
     return this.kreis.messung(teil);
   }
 
+  /** Der Wert eines Teils im Versuch: bedient, sonst wie aufgebaut. */
+  teilWert(teil: string, schluessel: string): number | undefined {
+    return this.bedienung.get(teil)?.[schluessel] ?? this.aufbau.teile.find(t => t.id === teil)?.werte[schluessel];
+  }
+
   /** Stellt ein Bedienelement eines Teils im laufenden Versuch um. */
   setzeTeilWert(teil: string, werte: Record<string, number>) {
     this.bedienung.set(teil, { ...(this.bedienung.get(teil) ?? {}), ...werte });

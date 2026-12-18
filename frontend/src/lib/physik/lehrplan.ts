@@ -17,18 +17,12 @@
  * Datenbestand: die Kapitel dafür sind Platzhalter ohne `lernbereich`.
  */
 
+import type { EreignisArt } from "./kern/ereignis";
+
 export type Block = "5/6" | "7/8" | "9/10";
 
 /** Was das Labor an dieser Stelle schon kann. */
 export type Stand = "da" | "teils" | "geplant";
-
-/**
- * Ereignisarten an den Übergängen zwischen Rechenwerken (Pins im Bild).
- * Jede hat Wert und Rechnung; siehe docs/physik-labor-plan.md.
- */
-export type Ereignis =
-  | "stoss" | "kontakt" | "strom" | "licht" | "waerme" | "magnet"
-  | "induktion" | "schwingung" | "zerfall" | "ladung" | "druck";
 
 export interface Kapitel {
   id: string;
@@ -47,7 +41,7 @@ export interface Kapitel {
   /** Bauplan, der das Thema aufstellt (BAUPLAENE), `~` = geplant. */
   bauplan: string;
   /** Ereignisse, die dieses Kapitel in einer Kettenreaktion beisteuert. */
-  ereignisse: Ereignis[];
+  ereignisse: EreignisArt[];
   stand: Stand;
 }
 
