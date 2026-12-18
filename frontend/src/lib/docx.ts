@@ -8,7 +8,9 @@ export type DocxBlock =
   | { art: "titel" | "ueberschrift"; text: string }
   | { art: "text"; text: string; fett?: boolean; klein?: boolean; grau?: boolean; mono?: boolean }
   | { art: "linie"; text: string }
-  | { art: "bild"; png: Uint8Array; breite: number; hoehe: number }
+  | { art: "bild"; png: Uint8Array; breite: number; hoehe: number; format?: "png" | "jpeg" }
+  /** Fertiger Block aus WordprocessingML (Absätze, Tabellen), z. B. mit eigenen Formatvorlagen. */
+  | { art: "xml"; xml: string }
   | { art: "tabelle"; kopf: string[]; zeilen: string[][] }
   | { art: "umbruch" }
   | { art: "kartenraster"; karten: DocxKarte[]; umbruch?: boolean; lauf?: DocxLauf };
@@ -20,7 +22,7 @@ export type DocxLauf = (text: string, format: DocxFormat) => string;
 /** Eine Karteikarte im Raster: Themenband in `farbe` (Hex ohne #), Überschrift, Fakten als Liste. */
 export type DocxKarte = { thema: string; titel: string; fakten: string[]; farbe: string; fuss?: string };
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export function lauf(text: string, f: DocxFormat = {}) {
   const rpr = [
@@ -79,10 +81,11 @@ function bildXml(id: number, rel: string, breite: number, hoehe: number) {
 </a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
 }
 
-export async function baueDocx(bloecke: DocxBlock[]): Promise<Blob> {
+/** `stile`: Inhalt von word/styles.xml (ganze Datei), wenn Absätze eigene Formatvorlagen benutzen. */
+export async function baueDocx(bloecke: DocxBlock[], opt: { stile?: string } = {}): Promise<Blob> {
   const JSZip = (await import("jszip")).default;
   const zip = new JSZip();
-  const bilder: { rel: string; datei: string; png: Uint8Array }[] = [];
+  const bilder: { rel: string; datei: string; png: Uint8Array; jpeg: boolean }[] = [];
   const koerper = bloecke.map(b => {
     switch (b.art) {
       case "titel": return absatz(lauf(b.text, { fett: true, groesse: 36 }), 200);
@@ -91,10 +94,12 @@ export async function baueDocx(bloecke: DocxBlock[]): Promise<Blob> {
       case "linie": return absatz(lauf(`${b.text} ________________________`), 160, 80);
       case "tabelle": return tabelleXml(b.kopf, b.zeilen);
       case "kartenraster": return kartenrasterXml(b.karten, !!b.umbruch, b.lauf);
+      case "xml": return b.xml;
       case "umbruch": return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
       case "bild": {
         const n = bilder.length + 1, rel = `rIdBild${n}`;
-        bilder.push({ rel, datei: `bild${n}.png`, png: b.png });
+        const jpeg = b.format === "jpeg";
+        bilder.push({ rel, datei: `bild${n}.${jpeg ? "jpeg" : "png"}`, png: b.png, jpeg });
         return bildXml(n, rel, b.breite, b.hoehe);
       }
     }
@@ -105,17 +110,21 @@ export async function baueDocx(bloecke: DocxBlock[]): Promise<Blob> {
 <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
 <Default Extension="xml" ContentType="application/xml"/>
 <Default Extension="png" ContentType="image/png"/>
-<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+<Default Extension="jpeg" ContentType="image/jpeg"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>${opt.stile ? `
+<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>` : ""}
 </Types>`);
   zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
 </Relationships>`);
   zip.file("word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${opt.stile ? `
+<Relationship Id="rIdStile" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>` : ""}
 ${bilder.map(b => `<Relationship Id="${b.rel}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${b.datei}"/>`).join("\n")}
 </Relationships>`);
   for (const b of bilder) zip.file(`word/media/${b.datei}`, b.png);
+  if (opt.stile) zip.file("word/styles.xml", opt.stile);
   zip.file("word/document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
  xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"

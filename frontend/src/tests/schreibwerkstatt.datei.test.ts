@@ -138,3 +138,43 @@ describe("Editor-Text (TipTap + Markdown)", () => {
     e.destroy();
   });
 });
+
+describe("Bilder im Text", () => {
+  const src = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==";
+  it("Platzhalter kürzen und holen die Bilder verlustfrei zurück", async () => {
+    const { kuerzeBilder, holeBilder, zaehleBilder } = await import("@/lib/schreibwerkstatt/bilder");
+    const md = `Text\n\n![Eins](${src})\n\n![Zwei](${src}x)\n`;
+    const k = kuerzeBilder(md);
+    expect(k.text).toBe("Text\n\n![Eins](bild:1)\n\n![Zwei](bild:2)\n");
+    expect(holeBilder(k.text, k.bilder)).toBe(md);
+    expect(zaehleBilder(md)).toBe(2);
+    expect(holeBilder("![x](bild:9)", k.bilder)).toBe("![x](bild:9)");
+  });
+  it("große Bilder werden auf 800 px Breite verkleinert, kleine bleiben", async () => {
+    const { passeGroesse } = await import("@/lib/schreibwerkstatt/bilder");
+    expect(passeGroesse(1600, 1000)).toEqual({ breite: 800, hoehe: 500 });
+    expect(passeGroesse(400, 300)).toEqual({ breite: 400, hoehe: 300 });
+  });
+});
+
+describe("Word-Export", () => {
+  it("erzeugt Absätze mit Formatvorlagen aus dem Dokument, Verzeichnis und Tabelle", async () => {
+    const { docxBloecke, stilXml } = await import("@/lib/schreibwerkstatt/exporte");
+    const e = new Editor({ extensions: schreibErweiterungen(), content: TEXT });
+    const d = { ...dok(), text: markdownVon(e) };
+    const bloecke = await docxBloecke(e.getJSON() as never, d, async () => null);
+    const xml = bloecke.map(b => (b.art === "xml" ? b.xml : "")).join("");
+    expect(xml).toContain('<w:pStyle w:val="Title"/>');
+    expect(xml).toContain('<w:pStyle w:val="Heading1"/>');
+    expect(xml).toContain('<w:pStyle w:val="Heading2"/>');
+    expect(xml).toContain('<w:pStyle w:val="Quote"/>');
+    expect(xml).toContain("<w:tbl>");
+    expect(xml).toContain("TOCHeading");
+    expect(xml).toContain("1.1  Figuren");
+    const stile = stilXml(d.stile);
+    expect(stile).toContain('w:styleId="Heading1"');
+    expect(stile).toContain('w:ascii="Georgia"'); // Überschrift 1 in Georgia
+    expect(stile).toContain('w:val="1E3A8A"');
+    e.destroy();
+  });
+});
