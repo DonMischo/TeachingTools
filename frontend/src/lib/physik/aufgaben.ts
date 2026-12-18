@@ -1,0 +1,250 @@
+/**
+ * Aufgaben mit Zielen und Sternen.
+ *
+ * Eine Aufgabe sagt, *was passieren soll* — nicht, wie man es baut. Geprüft
+ * wird, indem der Aufbau wirklich läuft und der Beobachter (kern/ereignis.ts)
+ * mitschreibt: ein Lämpchen leuchtet, wenn das Ereignis »Strom fließt durch
+ * Lämpchen« da ist, nicht weil man dasselbe Teil an dieselbe Stelle gesetzt hat.
+ *
+ * Sterne:
+ *   ★   alle Ziele erreicht, und die Regeln eingehalten
+ *   ★★  dazu die Bedingungen der zweiten Stufe (sparsam, schnell …)
+ *   ★★★ dazu die der dritten (der elegante Weg)
+ *
+ * Jede Aufgabe bringt ihre Musterlösung mit. Die Tests lassen sie laufen und
+ * verlangen drei Sterne — eine Aufgabe, die niemand lösen kann, kommt nicht
+ * durch.
+ */
+import { bauplan } from "./kern/bauplan";
+import { Beobachter, type EreignisArt, type LaborEreignis } from "./kern/ereignis";
+import { neuerAufbau, type Aufbau, type TeilArt } from "./kern/modell";
+import { TAKT, Welt } from "./kern/welt";
+
+/** Etwas, das in einem Versuch wahr oder falsch ist. `text` steht in der Checkliste. */
+export type Bedingung = { text: string } & (
+  /** Ein Ereignis dieser Art ist eingetreten — wenn `teil` steht, an einem Teil dieser Art. */
+  | { art: "ereignis"; ereignis: EreignisArt; teil?: TeilArt }
+  /** Ein Teil dieser Art ist mindestens `um` Meter höher gekommen, als es lag. */
+  | { art: "hoch"; teil: TeilArt; um: number }
+  /** Ein Teil dieser Art hat sich mindestens um `um` Radiant gedreht. */
+  | { art: "dreht"; teil: TeilArt; um: number }
+  /** Mindestens so viele verschiedene Ereignisarten — die Länge der Kette. */
+  | { art: "vielfalt"; mindestens: number }
+  /** Höchstens so viele Teile (Verbinder zählen nicht). */
+  | { art: "teile"; hoechstens: number }
+  /** Alle Ziele der ersten Stufe stehen spätestens nach so vielen Sekunden. */
+  | { art: "zeit"; hoechstens: number }
+  /** Ein Teil dieser Art darf nicht vorkommen. */
+  | { art: "ohne"; teil: TeilArt }
+);
+
+export interface Aufgabe {
+  id: string;
+  /** Kapitel des Lehrplans (lib/physik/lehrplan.ts), zu dem sie gehört. */
+  kapitel: string;
+  titel: string;
+  icon: string;
+  /** Der Auftrag in ein, zwei Sätzen. */
+  auftrag: string;
+  /** Ein Hinweis, der nichts verrät, aber den Blick lenkt. */
+  hinweis: string;
+  /** Womit man anfängt: meist ein leerer Tisch, sonst ein halber Aufbau. */
+  start: () => Aufbau;
+  /** Wie lange der Versuch läuft, in Sekunden. */
+  sekunden: number;
+  /** Spielregeln: gelten für jeden Stern. */
+  regeln: Bedingung[];
+  /** Ziele: alle zusammen ergeben den ersten Stern. */
+  ziele: Bedingung[];
+  stern2: Bedingung[];
+  stern3: Bedingung[];
+  /** Die Musterlösung — nur für die Tests und für Lehrkräfte. */
+  loesung: () => Aufbau;
+}
+
+export interface Pruefpunkt {
+  text: string;
+  ok: boolean;
+  stufe: "regel" | "ziel" | "stern2" | "stern3";
+}
+
+export interface Pruefung {
+  /** 0 bis 3. */
+  sterne: number;
+  punkte: Pruefpunkt[];
+  /** Wann alle Ziele standen, in Sekunden — oder null, wenn nie. */
+  erreicht: number | null;
+}
+
+/** Was ein Versuch hergab: die Rohdaten, aus denen die Bedingungen lesen. */
+interface Lauf {
+  aufbau: Aufbau;
+  ereignisse: LaborEreignis[];
+  /** Größte Höhe über dem Start je Teil. */
+  steigt: Map<string, number>;
+  /** Größte Drehung gegenüber dem Start je Teil, in Radiant. */
+  dreht: Map<string, number>;
+}
+
+const artVon = (a: Aufbau, id: string): TeilArt | undefined => a.teile.find(t => t.id === id)?.art;
+
+function lies(b: Bedingung, l: Lauf, erreicht: number | null): boolean {
+  switch (b.art) {
+    case "ereignis":
+      return l.ereignisse.some(e => e.art === b.ereignis && (!b.teil || artVon(l.aufbau, e.von) === b.teil || (!!e.nach && artVon(l.aufbau, e.nach) === b.teil)));
+    case "hoch":
+      return l.aufbau.teile.some(t => t.art === b.teil && (l.steigt.get(t.id) ?? 0) >= b.um);
+    case "dreht":
+      return l.aufbau.teile.some(t => t.art === b.teil && (l.dreht.get(t.id) ?? 0) >= b.um);
+    case "vielfalt":
+      return new Set(l.ereignisse.map(e => e.art)).size >= b.mindestens;
+    case "teile":
+      return l.aufbau.teile.length <= b.hoechstens;
+    case "zeit":
+      return erreicht !== null && erreicht <= b.hoechstens;
+    case "ohne":
+      return !l.aufbau.teile.some(t => t.art === b.teil);
+  }
+}
+
+/** Lässt den Aufbau laufen und prüft ihn gegen die Aufgabe. */
+export function pruefe(aufgabe: Aufgabe, aufbau: Aufbau): Pruefung {
+  const welt = new Welt(aufbau);
+  const beo = new Beobachter(aufbau);
+  const lauf: Lauf = { aufbau, ereignisse: [], steigt: new Map(), dreht: new Map() };
+  const start = new Map(aufbau.teile.map(t => [t.id, t]));
+
+  // Die Ziele werden mitten im Lauf geprüft, damit »nach höchstens 5 s« stimmt.
+  let erreicht: number | null = null;
+  const ziel = (): boolean => aufgabe.ziele.every(z => lies(z, lauf, null));
+  for (let i = 0; i < aufgabe.sekunden / TAKT; i++) {
+    welt.schritt();
+    const neu = beo.beobachte(welt);
+    if (neu.length) lauf.ereignisse.push(...neu);
+    for (const t of aufbau.teile) {
+      const z = welt.zustand(t.id);
+      if (!z) continue;
+      const vorher = start.get(t.id) ?? t;
+      lauf.steigt.set(t.id, Math.max(lauf.steigt.get(t.id) ?? 0, z.y - vorher.pos.y));
+      lauf.dreht.set(t.id, Math.max(lauf.dreht.get(t.id) ?? 0, Math.abs(z.winkel - vorher.winkel)));
+    }
+    if (erreicht === null && ziel()) erreicht = welt.t;
+  }
+
+  // Sparsamkeit zählt erst, wenn die Aufgabe gelöst ist: ein leerer Tisch hat
+  // »höchstens drei Teile«, aber nichts geschafft.
+  const geloest = aufgabe.ziele.every(z => lies(z, lauf, erreicht));
+  const punkt = (b: Bedingung, stufe: Pruefpunkt["stufe"]): Pruefpunkt => ({
+    text: b.text, stufe, ok: lies(b, lauf, erreicht) && (stufe === "regel" || stufe === "ziel" || geloest),
+  });
+  const punkte = [
+    ...aufgabe.regeln.map(b => punkt(b, "regel")),
+    ...aufgabe.ziele.map(b => punkt(b, "ziel")),
+    ...aufgabe.stern2.map(b => punkt(b, "stern2")),
+    ...aufgabe.stern3.map(b => punkt(b, "stern3")),
+  ];
+  const alle = (stufe: Pruefpunkt["stufe"]) => punkte.filter(p => p.stufe === stufe).every(p => p.ok);
+  let sterne = 0;
+  if (alle("regel") && alle("ziel")) {
+    sterne = 1;
+    if (alle("stern2")) { sterne = 2; if (alle("stern3")) sterne = 3; }
+  }
+  return { sterne, punkte, erreicht };
+}
+
+// ── Die Aufgaben ──────────────────────────────────────────────────────────────
+
+const leer = (): Aufbau => neuerAufbau();
+const plan = (id: string): Aufbau => bauplan(id)!.aufbau;
+
+/** Ein Bauplan mit einem anderen Wert an allen Teilen einer Art. */
+const mitWert = (a: Aufbau, art: TeilArt, werte: Record<string, number>): Aufbau => ({
+  ...a,
+  teile: a.teile.map(t => t.art === art ? { ...t, werte: { ...t.werte, ...werte } } : t),
+});
+
+export const AUFGABEN: Aufgabe[] = [
+  {
+    id: "licht-an",
+    kapitel: "nut-strom",
+    titel: "Licht an",
+    icon: "💡",
+    auftrag: "Bring ein Lämpchen zum Leuchten. Der Tisch ist leer; nimm eine Batterie, einen Schalter und ein Lämpchen.",
+    hinweis: "Der Strom braucht einen geschlossenen Weg: von der Batterie durch alles hindurch und wieder zurück.",
+    start: leer,
+    sekunden: 3,
+    regeln: [],
+    ziele: [{ text: "Strom fließt durch das Lämpchen", art: "ereignis", ereignis: "strom", teil: "lampe" }],
+    stern2: [{ text: "Höchstens drei Teile", art: "teile", hoechstens: 3 }],
+    stern3: [{ text: "Schon nach einer halben Sekunde", art: "zeit", hoechstens: 0.5 }],
+    loesung: () => plan("stromkreis"),
+  },
+  {
+    id: "glocke-laeuten",
+    kapitel: "schwingung",
+    titel: "Läute die Glocke",
+    icon: "🔔",
+    auftrag: "Bring eine Glocke zum Klingen — aber ohne sie mit der Hand anzufassen. Baue eine Kette, die es für dich tut.",
+    hinweis: "Eine Kugel, die ein Brett kippt, kann einen Schalter drücken. Ein Strahler kann etwas erhitzen. Ein Bimetall biegt sich bei Wärme.",
+    start: leer,
+    sekunden: 10,
+    regeln: [],
+    ziele: [{ text: "Die Glocke klingt", art: "ereignis", ereignis: "schwingung", teil: "glocke" }],
+    stern2: [{ text: "Mindestens vier verschiedene Ereignisarten in der Kette", art: "vielfalt", mindestens: 4 }],
+    stern3: [{ text: "Mindestens sechs verschiedene Ereignisarten in der Kette", art: "vielfalt", mindestens: 6 }],
+    loesung: () => plan("kettenreaktion"),
+  },
+  {
+    id: "strom-ohne-batterie",
+    kapitel: "induktion",
+    titel: "Strom ohne Batterie",
+    icon: "🌀",
+    auftrag: "Lass Strom durch einen Widerstand fließen — ohne Batterie. Der Tisch ist leer; nimm einen Magneten, eine Spule und einen Widerstand.",
+    hinweis: "Nicht der Magnet allein macht Spannung, sondern seine Bewegung relativ zur Spule: U = −N · ΔΦ/Δt.",
+    start: leer,
+    sekunden: 8,
+    regeln: [{ text: "Keine Batterie", art: "ohne", teil: "batterie" }],
+    ziele: [
+      { text: "In der Spule entsteht eine Induktionsspannung", art: "ereignis", ereignis: "induktion", teil: "spule" },
+      { text: "Strom fließt durch den Widerstand", art: "ereignis", ereignis: "strom", teil: "widerstand" },
+    ],
+    stern2: [{ text: "Nach höchstens drei Sekunden", art: "zeit", hoechstens: 3 }],
+    stern3: [{ text: "Der Magnet wird dabei gebremst: auch ein Magnetereignis (Lenz)", art: "ereignis", ereignis: "magnet", teil: "magnet" }],
+    loesung: () => plan("induktion"),
+  },
+  {
+    id: "elektromagnet-hebt",
+    kapitel: "magnetismus",
+    titel: "Stahl in der Schwebe",
+    icon: "🧲",
+    auftrag: "Hebe eine Stahlkugel mit einem Elektromagneten vom Sockel ab. Strom an — Kugel hoch.",
+    hinweis: "Eine Spule allein ist schwach. Mit Eisenkern wird sie viel stärker.",
+    start: leer,
+    sekunden: 3,
+    regeln: [],
+    ziele: [{ text: "Die Kugel steigt mindestens 1 cm", art: "hoch", teil: "kugel", um: 0.01 }],
+    stern2: [{ text: "Nach höchstens einer Sekunde", art: "zeit", hoechstens: 1 }],
+    stern3: [{ text: "Höchstens sechs Teile", art: "teile", hoechstens: 6 }],
+    loesung: () => mitWert(plan("elektromagnet"), "schalter", { geschlossen: 1 }),
+  },
+  {
+    id: "kompass-richtet",
+    kapitel: "magnetismus",
+    titel: "Nadel im Feld",
+    icon: "🧭",
+    auftrag: "Zeige, dass sich eine drehbar gelagerte Magnetnadel im Feld eines anderen Magneten ausrichtet.",
+    hinweis: "Auf die Nadel wirkt ein Drehmoment, das sie in Feldrichtung dreht: τ = m × B.",
+    start: leer,
+    sekunden: 6,
+    regeln: [],
+    ziele: [{ text: "Die Nadel dreht sich um mindestens 1 rad (57°)", art: "dreht", teil: "magnet", um: 1 }],
+    stern2: [{ text: "Höchstens zwei Teile", art: "teile", hoechstens: 2 }],
+    stern3: [{ text: "In höchstens zwei Sekunden", art: "zeit", hoechstens: 2 }],
+    loesung: () => plan("kompass"),
+  },
+];
+
+export const aufgabe = (id: string): Aufgabe | undefined => AUFGABEN.find(a => a.id === id);
+
+/** Sterne je Aufgabe, wie sie gemerkt werden. */
+export type Sterne = Record<string, number>;

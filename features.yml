@@ -439,6 +439,7 @@ simulationen:
       - Baupläne (Pendel, Wippe, Winde, Flaschenzug, Trebuchet), Messschreiber, Bauen/Versuch getrennt
       - Kettenreaktion Kugel → Wippe → Taster → Strahler → Linse → Bimetall → Glocke; jede Übergabe ist ein anklickbares Ereignis mit Rechnung (Stoß, Strom, Licht, Wärme, Schall), Zeitleiste mit Zurückspulen, 3D-Ansicht, Energiebuch als Sankey-Diagramm
       - Magnetismus und Induktion: Magnet (Nord rot, Süd blau) und Spule (Windungen, Eisenkern) als Dipole im selben Löser; Kräfte und Drehmomente zwischen Magneten, Eisen wird im Feld selbst zum Magneten, die Induktionsspannung U = −N·ΔΦ/Δt kommt in den Stromkreis, und weil Kraft und Spannung aus demselben Feld stammen, bremst der Induktionsstrom (Lenz) und die Energie stimmt; Baupläne Magnet über Spule, Elektromagnet, Kompass; Feldbild mit Eisenfeilspänen
+      - Aufgaben mit Zielen und Sternen (🎯): fünf Aufgaben je Lehrplankapitel (Licht an, Glocke läuten, Strom ohne Batterie, Stahl in der Schwebe, Nadel im Feld); geprüft wird, indem der Aufbau wirklich läuft und der Beobachter die Ereignisse mitschreibt — ein Stern für die Ziele, zwei für Sparsamkeit oder Tempo, drei für den eleganten Weg; Sterne je Person gemerkt; jede Aufgabe bringt eine Musterlösung mit, die die Tests mit drei Sternen lösen
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

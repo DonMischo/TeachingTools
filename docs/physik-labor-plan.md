@@ -124,7 +124,8 @@ Baukasten bedienbar (wie in v2, Test in jsdom). Schwere Modelle:
    das Energiebuch (`Welt.energie()` bucht je Takt; Sankey in `Energiebuch.tsx`).
 5. **Kapitel nach Lehrplan** in der Reihenfolge Kl. 7/8 → 9/10, je Kapitel: Bauteile,
    Bauplan, Aufgabe, Test.
-6. **Modi**: Aufgaben mit Sternen (Challenges), Teilesätze je Klasse (Verfügbarkeit),
+6. **Modi**: Aufgaben mit Sternen (**da**: `lib/physik/aufgaben.ts`, Ziele als Daten,
+   `pruefe` lässt den Aufbau laufen, Musterlösung je Aufgabe als Test), Teilesätze je Klasse (Verfügbarkeit),
    Live-Sitzung (geteilte Ketten per Code, Beitritt über `useSimZugang`).
 7. **Lexi-Rundgänge** je Kapitel (`lexi.json`), README, Wiki.
 

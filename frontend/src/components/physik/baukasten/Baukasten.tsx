@@ -38,6 +38,9 @@ import { Buehne, type Auswahl, type Bild, type Tafel } from "./buehne";
 import { Buehne3D } from "./buehne3d";
 import { EreignisKarte, Pins, Zeitleiste } from "./Ereignisse";
 import { Energiebuch } from "./Energiebuch";
+import { Aufgaben } from "./Aufgaben";
+import { pruefe, type Aufgabe, type Pruefung, type Sterne } from "@/lib/physik/aufgaben";
+import { useGemerkt } from "@/hooks/useGemerkt";
 import { klingeln } from "./klang";
 import { Inspektor } from "./Inspektor";
 import Schreiber from "./Schreiber";
@@ -98,6 +101,11 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
   const [gewaehlteE, setGewaehlteE] = useState<number | null>(null);
   const [ansicht3d, setAnsicht3d] = useState(false);
   const [feldbild, setFeldbild] = useState(false);
+  // Aufgaben: welche gerade gilt, wie die letzte Prüfung ausfiel, und die Sterne je Person.
+  const [aufgabenOffen, setAufgabenOffen] = useState(false);
+  const [aufgabe, setAufgabe] = useState<Aufgabe | null>(null);
+  const [pruefung, setPruefung] = useState<Pruefung | null>(null);
+  const [sterne, setSterne] = useGemerkt<Sterne>("physik-aufgaben-sterne", {});
   const feldbildRef = useRef(false);
   feldbildRef.current = feldbild;
   const [spulbar, setSpulbar] = useState(true);
@@ -324,6 +332,22 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
     welt.current?.lasse();
     setVersuch(false);
     setLaeuft(false);
+  };
+
+  const waehleAufgabe = (a: Aufgabe) => {
+    zumBauen();
+    setAufgabe(a);
+    setPruefung(null);
+    setAuswahl(null);
+    aendere(v => tue(v, { ...a.start(), titel: a.titel }));
+  };
+  const pruefeAufgabe = () => {
+    if (!aufgabe) return;
+    // Geprüft wird in einem eigenen, frischen Lauf: was man gerade im Versuch
+    // gesehen hat, spielt keine Rolle.
+    const p = pruefe(aufgabe, aufbau);
+    setPruefung(p);
+    setSterne(s => (p.sterne > (s[aufgabe.id] ?? 0) ? { ...s, [aufgabe.id]: p.sterne } : s));
   };
 
   // ── Zeiger ──────────────────────────────────────────────────────────────────
@@ -644,6 +668,11 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
             className={`px-3 py-2 font-bold ${versuch ? "bg-[var(--accent)] text-[var(--accent-text,#111)]" : "text-[var(--text-muted)]"}`}
           >🧪 Versuch</button>
         </div>
+        <button onClick={() => setAufgabenOffen(o => !o)} aria-pressed={aufgabenOffen}
+          className={`${knopf} ${aufgabenOffen ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
+          title="Aufgaben mit Zielen und Sternen">
+          🎯 Aufgaben
+        </button>
         <button onClick={() => setSchaltplan(s => !s)} aria-pressed={schaltplan} className={knopf}
           title="Dieselben Bauteile als Schaltplan — dort liegen sie, wo man sie hinschiebt.">
           {schaltplan ? "🔌 Schaltplan" : "🔧 Aufbau"}
@@ -689,6 +718,12 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
           </>
         )}
       </div>
+
+      {aufgabenOffen && (
+        <Aufgaben aktiv={aufgabe} sterne={sterne} pruefung={pruefung} beschaeftigt={false}
+          onWaehle={waehleAufgabe} onAlle={() => { setAufgabe(null); setPruefung(null); }}
+          onPruefe={pruefeAufgabe} onZu={() => setAufgabenOffen(false)} />
+      )}
 
       <div className={`grid grid-cols-1 gap-4 ${vollbild ? "lg:grid-cols-[11rem_1fr_15rem] grow min-h-0" : "lg:grid-cols-[12rem_1fr_17rem]"}`}>
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 flex flex-col gap-3 max-h-[80vh] overflow-y-auto">
