@@ -80,6 +80,8 @@ from .routers import tool_sessions as tool_sessions_router
 app.include_router(tool_sessions_router.router)
 from .routers import bestiarium as bestiarium_router
 app.include_router(bestiarium_router.router)
+from .routers import bestiarium_tauschen as bestiarium_tauschen_router
+app.include_router(bestiarium_tauschen_router.router)
 from .routers import geheimpost as geheimpost_router
 app.include_router(geheimpost_router.router)
 from .routers import standalone as standalone_router

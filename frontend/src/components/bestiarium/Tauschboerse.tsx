@@ -1,5 +1,8 @@
 "use client";
-/** Tauschbörse: doppelte Karten anbieten und mit anderen in der Sitzung tauschen (Server: api/routers/bestiarium.py). */
+/**
+ * Tauschbörse: doppelte Karten anbieten, Angebote anderer durchsehen und eines annehmen, auch wenn der andere gerade nicht da ist
+ * (Server: api/routers/bestiarium.py). Zu zweit und gleichzeitig tauscht man im Reiter »Tauschen« (Tauschen.tsx).
+ */
 import { useState } from "react";
 import { KARTEN, karteMit, t, type Sprache } from "@/lib/bestiarium/daten";
 import { zuHaben, type Stand } from "@/lib/bestiarium/stand";
@@ -7,7 +10,7 @@ import type { GeteilteWelt } from "./geteilteWelt";
 
 const name = (id: string | null | undefined, sprache: Sprache, de: string) => (id ? t(karteMit(id)?.name, sprache) || id : de);
 
-export default function Tausch({ stand, sprache, geteilt, onTausch }: { stand: Stand; sprache: Sprache; geteilt: GeteilteWelt; onTausch(gibt: string, erhaelt: string): void }) {
+export default function Tauschboerse({ stand, sprache, geteilt, onTausch }: { stand: Stand; sprache: Sprache; geteilt: GeteilteWelt; onTausch(gibt: string, erhaelt: string): void }) {
   const de = sprache === "de";
   const [wunsch, setWunsch] = useState<Record<string, string>>({});
   const [meldung, setMeldung] = useState<string | null>(null);
@@ -18,7 +21,7 @@ export default function Tausch({ stand, sprache, geteilt, onTausch }: { stand: S
   const reserviert = (id: string) => meine.filter(a => a.gibt === id).length;
 
   if (!geteilt.aktiv) {
-    return <p className="text-sm text-muted">{de ? "Tauschen geht nur in einer Sitzung: Tritt dem Code oder QR deiner Lehrkraft bei, dann siehst du hier die Angebote der Klasse." : "Trading only works in a session: join your teacher's code or QR to see the class offers here."}</p>;
+    return <p className="text-sm text-muted">{de ? "Die Tauschbörse braucht ein Konto oder den Code/QR deiner Lehrkraft: Dann siehst du hier die Angebote der anderen." : "The exchange needs an account or your teacher's code/QR: then you see everyone's offers here."}</p>;
   }
   const annehmen = async (id: number, gib: string) => {
     const r = await geteilt.annehmen(id, gib);
@@ -27,7 +30,7 @@ export default function Tausch({ stand, sprache, geteilt, onTausch }: { stand: S
   };
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted">{de ? "Wesen, die du mehrfach gewonnen hast, kannst du tauschen. Ein Wesen zeigt sich erst nach einer Wartezeit wieder: Grase kein Gebiet ab, tausche lieber." : "Creatures you won more than once can be traded. A creature only shows up again after a cooldown: do not farm one area, trade instead."}</p>
+      <p className="text-sm text-muted">{de ? "Wesen, die du mehrfach gewonnen hast, kannst du hier anbieten. Andere nehmen dein Angebot an, wenn es passt, auch später. Wenn du lieber gleich und direkt mit jemandem tauschen willst, nimm den Reiter »Tauschen«." : "Creatures you won more than once can be offered here. Others take your offer when it suits them, even later. To trade right away with someone, use the “Trade live” tab."}</p>
       {meldung && <p className="text-sm font-semibold" role="status">{meldung}</p>}
 
       <section>
@@ -49,7 +52,7 @@ export default function Tausch({ stand, sprache, geteilt, onTausch }: { stand: S
       </section>
 
       <section>
-        <h3 className="font-bold mb-1">📣 {de ? "Angebote der Klasse" : "Class offers"}</h3>
+        <h3 className="font-bold mb-1">📣 {de ? "Angebote der anderen" : "Offers from others"}</h3>
         {fremde.length === 0 ? <p className="text-sm text-muted">{de ? "Gerade bietet niemand etwas an." : "Nobody is offering anything right now."}</p> : (
           <ul className="grid gap-2 sm:grid-cols-2">
             {fremde.map(a => {

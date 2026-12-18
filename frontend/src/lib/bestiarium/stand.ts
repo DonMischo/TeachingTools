@@ -199,6 +199,34 @@ export function tauschen(s: Stand, gibt: string, erhaelt: string): Stand {
   return hat ? { ...s, kopien } : mitStufe({ ...s, kopien }, erhaelt, "getroffen");
 }
 
+/** Karten, die man in einem Tauschfenster höchstens auf einmal gibt (wie api/routers/bestiarium_tauschen.py, GEBOT_MAX) */
+export const TAUSCH_GEBOT_MAX = 6;
+
+/** Welche der Karten im Gebot kann man nicht geben (keine Kopie da)? Jede Karte steht höchstens einmal im Gebot. */
+export const nichtZuGeben = (s: Stand, karten: string[]): string[] => karten.filter(id => (s.kopien?.[id] ?? 0) < 1);
+
+/** Welche der angebotenen Karten kann man nicht annehmen (Dreisterne-Karten, die man schon hat)? */
+export const nichtZuNehmen = (s: Stand, karten: string[]): string[] => karten.filter(id => !zuHaben(s, id));
+
+/**
+ * Tauschfenster vollzogen: je eine Kopie der Karten in `gibt` geht, alle in `erhaelt` kommen (neu im Buch oder als weitere Kopie).
+ * Erst wird abgegeben, dann angenommen; was man nicht geben kann (keine Kopie), bleibt aus, was man schon hat, wird zur Kopie.
+ */
+export function tauschenViele(s: Stand, gibt: string[], erhaelt: string[]): Stand {
+  const kopien = { ...s.kopien };
+  for (const id of gibt) {
+    if ((kopien[id] ?? 0) < 1) continue;
+    kopien[id] -= 1;
+    if (kopien[id] === 0) delete kopien[id];
+  }
+  let n: Stand = { ...s, kopien };
+  for (const id of erhaelt) {
+    if (besitzt(n, id)) { if (!einmalig(id)) n = { ...n, kopien: { ...n.kopien, [id]: (n.kopien?.[id] ?? 0) + 1 } }; }
+    else n = mitStufe(n, id, "getroffen");
+  }
+  return n;
+}
+
 /** Neue Spielerinnen und Spieler beginnen bei Lexi in der Großen Bibliothek der Hauptstadt; das erste Kapitel ist das Dorf. */
 export const START_ORT = "city-bibliothek0";
 export const leererStand = (): Stand => ({ v: 1, karten: {}, tasche: [], aufgehoben: [], region: "village", ort: START_ORT });

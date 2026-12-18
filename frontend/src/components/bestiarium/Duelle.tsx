@@ -32,7 +32,7 @@ export default function Duelle({ geteilt, sprache, stufe, groesse }: {
   const { laden } = geteilt;
   useEffect(() => { void laden(); }, [laden]);
   if (!geteilt.aktiv) {
-    return <p className="text-sm text-muted">{de ? "Duelle gegen andere gehen nur in einer Sitzung: Tritt dem Code oder QR deiner Lehrkraft bei, dann siehst du hier, wer gerade ein Duell sucht." : "Duels against others only work in a session: join your teacher's code or QR to see who is looking for a duel."}</p>;
+    return <p className="text-sm text-muted">{de ? "Duelle gegen andere brauchen ein Konto oder den Code/QR deiner Lehrkraft: Dann siehst du hier, wer gerade ein Duell sucht." : "Duels against others need an account or your teacher's code/QR: then you see who is looking for a duel."}</p>;
   }
   const stand = geteilt.welt.duell;
   if (!stand) return <p className="text-sm text-muted">{de ? "Die Duell-Liste lädt …" : "Loading the duel list …"}</p>;
@@ -48,6 +48,7 @@ export default function Duelle({ geteilt, sprache, stufe, groesse }: {
         {de ? "Setz dich auf die Liste, dann sucht das Spiel jemanden mit ähnlicher Stufe für dich. Je länger du wartest, desto weiter darf die Stufe auseinanderliegen. Ist jemand gefunden, bekommt ihr beide eine Nachricht und habt 2 Minuten zum Beitreten. Du kannst auch direkt jemanden fordern. Beide spielen mit gleich vielen Karten aus ihrem Deck; die Orte lost das Spiel."
           : "Put yourself on the list and the game looks for someone with a similar level. The longer you wait, the wider the level range. Once someone is found, you both get a message and have 2 minutes to join. You can also challenge someone directly. Both play the same number of cards from their deck; the places are drawn at random."}
       </p>
+      {geteilt.getrennt && <p className="text-sm font-semibold text-bad" role="alert">{de ? "Der Server antwortet gerade nicht. Meldungen über gefundene Duelle kommen so nicht an." : "The server is not answering right now. Messages about duels found will not arrive."}</p>}
       {meldung && <p className="text-sm font-semibold" role="status">{meldung}</p>}
 
       <section className="card p-3 flex flex-wrap items-center gap-3 text-sm">

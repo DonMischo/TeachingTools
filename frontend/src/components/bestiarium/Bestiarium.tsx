@@ -14,8 +14,12 @@ import { useErfolge } from "./useErfolge";
 import { ErfolgeFenster } from "./ErfolgeFenster";
 import { ERFOLGE, hatErfolg } from "@/lib/bestiarium/erfolge";
 import { GEGENSTAENDE, KARTEN, karteMit, REGIONEN, t, texteLaden, type Karte, type Sprache, type Wert, type WesenText } from "@/lib/bestiarium/daten";
-import { abgeben, aufheben, begegnungBeimErscheinen, begleiterRadius, begleiterWaehlen, besucht, gesperrtBis, gewinnKarte, GERUECHT_PAUSE_MS, HINWEIS_PAUSE_MS, beuteKarte, schenkKarte, HAUS_PAUSE_MS, leererStand, STANDORT_PAUSE_MS, SUCH_PAUSE_MS, VERLIES_PAUSE_MS, mitStufe, tauschen, versteckt, zaehlen, type Art, type Stand } from "@/lib/bestiarium/stand";
-import Tausch from "./Tausch";
+import { abgeben, aufheben, begegnungBeimErscheinen, begleiterRadius, begleiterWaehlen, besucht, gesperrtBis, gewinnKarte, GERUECHT_PAUSE_MS, HINWEIS_PAUSE_MS, beuteKarte, schenkKarte, HAUS_PAUSE_MS, leererStand, STANDORT_PAUSE_MS, SUCH_PAUSE_MS, VERLIES_PAUSE_MS, mitStufe, tauschen, tauschenViele, versteckt, zaehlen, type Art, type Stand } from "@/lib/bestiarium/stand";
+import type { BestiariumTauschenPartie } from "@/lib/api";
+import Tauschboerse from "./Tauschboerse";
+import Tauschen from "./Tauschen";
+import TauschFenster, { TauschRuf } from "./TauschFenster";
+import { useRaumZugang } from "./raumZugang";
 import Duelle, { DuellRuf } from "./Duelle";
 import SpielerDuell from "./SpielerDuell";
 import { FackelIcon, Optionen, PokalIcon, Reiter as ReiterLeiste, SymbolKnopf, WitterHud } from "./KopfLeiste";
@@ -89,7 +93,7 @@ function BuchSchalter({ ansicht, onWahl, de, kompakt }: { ansicht: "sammlung" | 
   );
 }
 
-type Reiter = "welt" | "buch" | "tausch" | "duelle";
+type Reiter = "welt" | "buch" | "tausch" | "tauschen" | "duelle";
 /** Tasche und Karte sind Fenster über der Welt: I oder B öffnet und schließt die Tasche, M die Karte, Esc schließt beides */
 type Popup = "karte" | "tasche";
 /** Darstellung der Welt: 3D im Bilderbuch-Stil oder die ruhige Kachelkarte (weniger Reize, alles auf einen Blick) */
@@ -191,8 +195,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         if (!fensterRef.current) setReiter(r => { if (r !== "welt") e.preventDefault(); return "welt"; });
         return;
       }
-      // Reiter wechseln: dieselbe Taste geht zurück in die Welt (C: Sammlung & Deck, T: Tausch, K: Kampf/Duelle)
-      const reiterZiel: Reiter | null = k === "c" ? "buch" : k === "t" ? "tausch" : k === "k" ? "duelle" : null;
+      // Reiter wechseln: dieselbe Taste geht zurück in die Welt (C: Sammlung & Deck, T: Tauschbörse, G: Tauschen live, K: Kampf/Duelle)
+      const reiterZiel: Reiter | null = k === "c" ? "buch" : k === "t" ? "tausch" : k === "g" ? "tauschen" : k === "k" ? "duelle" : null;
       if (reiterZiel) {
         if (fensterRef.current) return;
         e.preventDefault();
@@ -246,9 +250,15 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const [erfolgeAuf, setErfolgeAuf] = useState(false);
   // Zählerstände prüfen, kurz nachdem sich der Spielstand geändert hat
   useEffect(() => { const id = window.setTimeout(() => erfolge.melde({ typ: "stand" }), 500); return () => window.clearTimeout(id); }, [stand, erfolge.melde]);   // eslint-disable-line react-hooks/exhaustive-deps
-  // Die Landschaft hängt an der Saat: in einer Sitzung der Sitzungscode (alle teilen dieselbe Welt), sonst die feste Saat
-  const zugang = useSimMitspiel();
+  // Die geteilte Welt (Tauschbörse, Tauschen, Duelle) läuft für alle mit Konto im gemeinsamen Raum, nicht in der Klassensitzung (raumZugang.ts);
+  // die Landschaft ist für alle dieselbe: Spielstand und Welt hängen am Konto, nicht an der Sitzung
+  const gast = useSimMitspiel();
+  const zugang = useRaumZugang(gast);
   const geteilt = useGeteilteWelt(zugang);
+  // Wesen sperren und der Hort der Mimik gelten je Klassensitzung (sonst leert eine Schule die Welt für alle); hat man keine, bleibt beides lokal
+  const eigeneKlasse = !!gast && gast.code !== zugang?.code;
+  const klassenWelt = useGeteilteWelt(eigeneKlasse ? gast : undefined, true);
+  const klasse = eigeneKlasse ? klassenWelt : geteilt;
   // Duelle gegeneinander: offenes Duell (Kennung), und welches man selbst geschlossen hat (öffnet sich dann nicht von selbst wieder)
   const [spielerDuell, setSpielerDuell] = useState<number | null>(null);
   const [duellZu, setDuellZu] = useState<number | null>(null);
@@ -259,6 +269,35 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       setSpielerDuell(partie.id); setPopup(null);
     }
   }, [partie, kampf, spielerDuell, duellZu]);
+  // Tauschen (live): Das Fenster öffnet, wer angefragt hat (gleich) oder zugesagt hat; nach einem Neuladen mitten im Tausch auch von selbst
+  const [tauschFenster, setTauschFenster] = useState<BestiariumTauschenPartie | null>(null);
+  const [tauschZu, setTauschZu] = useState<number | null>(null);
+  const deT = sprache === "de";
+  const tPartie = geteilt.welt.tauschen?.partie ?? null;
+  useEffect(() => {
+    if (tPartie && tPartie.status === "offen" && !tauschFenster && tauschZu !== tPartie.id && !kampf && spielerDuell === null) { setTauschFenster(tPartie); setPopup(null); }
+  }, [tPartie, tauschFenster, tauschZu, kampf, spielerDuell]);
+  // Ergebnis eines vollzogenen Tauschs genau einmal abholen und in den Spielstand schreiben (auch wenn das Fenster inzwischen zu ist)
+  const tauschGeholt = useRef(new Set<number>());
+  useEffect(() => {
+    if (!tPartie || tPartie.status !== "getauscht" || tPartie.ich.abgeholt || tauschGeholt.current.has(tPartie.id)) return;
+    const pid = tPartie.id, gegner = tPartie.gegner;
+    tauschGeholt.current.add(pid);
+    geteilt.tauschen.abholen(pid).then(r => {
+      if (!r) { tauschGeholt.current.delete(pid); return; }
+      setStand(s => tauschenViele(s, r.gibt, r.erhaelt));
+      setMeldung(deT ? `🔁 Getauscht mit ${gegner}: ${r.erhaelt.length} Karte${r.erhaelt.length === 1 ? "" : "n"} bekommen.` : `🔁 Traded with ${gegner}: got ${r.erhaelt.length} card${r.erhaelt.length === 1 ? "" : "s"}.`);
+    });
+  }, [tPartie]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Ruft das Spiel (Duell gefunden, Tauschanfrage) und der Tab steht im Hintergrund, blinkt der Tabtitel
+  const ruft = (partie && partie.status === "angefragt" && !partie.ich_da) || (tPartie?.status === "angefragt" && tPartie.seite === 1);
+  useEffect(() => {
+    if (!ruft) return;
+    const alt = document.title;
+    let an = false;
+    const i = setInterval(() => { an = !an; document.title = an && document.visibilityState === "hidden" ? (deT ? "⚔️ Jemand wartet auf dich!" : "⚔️ Someone is waiting!") : alt; }, 1000);
+    return () => { clearInterval(i); document.title = alt; };
+  }, [ruft, deT]);
   // Respawn-Zeiten laufen weiter, auch wenn nichts anderes passiert: alle 15 s neu rechnen
   const [jetzt, setJetzt] = useState(() => Date.now());
   useEffect(() => { const i = setInterval(() => setJetzt(Date.now()), SCHRITT_MS); return () => clearInterval(i); }, []);
@@ -268,7 +307,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   useEffect(() => { const i = setInterval(() => setUhr(Date.now()), ZEIT_SCHRITT_MS); return () => clearInterval(i); }, []);
   const tagPhase = phase(stand, uhr), dunkel = dunkelheit(tagPhase);
   useEffect(() => { if (nachtAm(stand, uhr) !== !!stand.nacht) setStand(s => zeitAbgleich(s)); }, [uhr, stand.nacht, stand.zeitVersatz]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const welt = useMemo(() => weltFuer(zugang?.code ?? STANDARD_SAAT), [zugang?.code]);
+  const welt = useMemo(() => weltFuer(STANDARD_SAAT), []);
   // Ort = Karte, auf der man steht (Region, Hauptstadt oder Innenraum); Region = Kapitel, zu dem der Ort gehört
   const ortId = stand.ort && ORTE[stand.ort] ? stand.ort : stand.region;
   // Das Lager gehört zur Region, in der es steht: Wer die Region verlässt, lässt es zurück
@@ -332,9 +371,9 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const gesperrt = useMemo(() => {
     const s = new Set<string>();
     for (const id of Object.keys(stand.begegnet ?? {})) if (gesperrtBis(stand, id) > jetzt) s.add(id);
-    for (const [id, bis] of geteilt.gesperrtBis) if (bis > jetzt) s.add(id);
+    for (const [id, bis] of klasse.gesperrtBis) if (bis > jetzt) s.add(id);
     return s;
-  }, [stand, geteilt.gesperrtBis, jetzt]);
+  }, [stand, klasse.gesperrtBis, jetzt]);
   // Standorte, an denen es gerade eine Begegnung gab, ruhen (STANDORT_PAUSE_MS)
   const ruhend = useMemo(() => {
     const s = new Set<number>();
@@ -1177,7 +1216,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const spur = nase && pos ? wittert(pos, hier, nase) : null;
   const studierte = useMemo(() => Object.entries(stand.karten).filter(([, st]) => st === "studiert").map(([id]) => id), [stand.karten]);
   const z = inStadt ? zaehlen(stand) : zaehlen(stand, region);
-  const fensterOhnePopup = !!begegnung || !!gespraech || !stand.intro || !!kampf || reise || !!handel || !!stelle || !!verliesOffen || !!ereignis;
+  const fensterOhnePopup = !!begegnung || !!gespraech || !stand.intro || !!kampf || reise || !!handel || !!stelle || !!verliesOffen || !!ereignis || !!tauschFenster;
   const fenster = fensterOhnePopup || popup === "tasche";   // bei offener Tasche steht die Welt still; die Karte lässt dich weitergehen
   /** Stärkeanzeige vor dem Duell: schon mit der Aufstellung, die das Spiel für ein faires Duell vorschlägt */
   // Trainer und Hüter: Wie weit sind sie über dir? Zwei Stufen und mehr: Sie lehnen ab und geben einen Hinweis; eine Stufe: Regeln ihrer Stufe
@@ -1252,6 +1291,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       {partie && spielerDuell !== partie.id && (partie.status === "angefragt" || partie.ich_da) && (
         <DuellRuf partie={partie} geteilt={geteilt} sprache={sprache} belegt={!!kampf} groesse={aktuellesDeck(stand)?.length ?? null}
           onOeffnen={() => { setSpielerDuell(partie.id); setPopup(null); }} />
+      )}
+      {tPartie && tPartie.status === "angefragt" && tPartie.seite === 1 && !tauschFenster && zugang && (
+        <TauschRuf partie={tPartie} geteilt={geteilt} sprache={sprache} onZugesagt={p => { setTauschFenster(p); setPopup(null); }} />
+      )}
+      {tauschFenster && zugang && (
+        <TauschFenster key={tauschFenster.id} zugang={zugang} id={tauschFenster.id} anfangs={tauschFenster} stand={stand} sprache={sprache} geteilt={geteilt}
+          onSchliessen={() => { setTauschZu(tauschFenster.id); setTauschFenster(null); void geteilt.laden(); }} />
       )}
       {spielerDuell !== null && zugang ? (
         <SpielerDuell key={spielerDuell} zugang={zugang} id={spielerDuell} stand={stand} sprache={sprache}
@@ -1353,7 +1399,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
                 // In einer Sitzung gehört der Hort dem, dessen Sieg der Server zuerst meldet bekommt; ohne Sitzung wie bisher
                 const truhe = kampf.truhe!;
                 void (async () => {
-                  const r = await geteilt.mimikBesiegt(truhe);
+                  const r = await klasse.mimikBesiegt(truhe);
                   const hort = r ? (r.schon ? 0 : r.hort + (tr?.taler ?? 10)) : (stand.mimikSchatz ?? 0) + (tr?.taler ?? 10);
                   setStand(s => mitStufe({ ...s, truhen: [...(s.truhen ?? []), truhe], taler: (s.taler ?? 0) + hort, mimikSchatz: 0 }, MIMIK, "getroffen"));
                   const mimikKarte = karteMit(MIMIK);
@@ -1367,7 +1413,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               } else if (ende !== "remis") {
                 const weg = mimikNimmt(stand.taler ?? 0, kampf.rang ?? 1);
                 setStand(s => ({ ...s, taler: (s.taler ?? 0) - weg, mimikSchatz: (s.mimikSchatz ?? 0) + weg }));
-                if (weg) void geteilt.mimikBeute(kampf.truhe, weg);   // in der Sitzung füllt es den gemeinsamen Hort
+                if (weg) void klasse.mimikBeute(kampf.truhe, weg);   // in der Sitzung füllt es den gemeinsamen Hort
                 setMeldung(weg ? (de ? `😈 Die Mimik schnappt sich 🪙 ${weg} und hortet sie. Besiege sie, dann bekommst du alles zurück.` : `😈 The mimic grabs 🪙 ${weg} and hoards them. Beat it to get everything back.`)
                   : de ? "😈 Die Mimik findet bei dir nichts zu holen." : "😈 The mimic finds nothing to take from you.");
               }
@@ -1375,7 +1421,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               const doppelt = stand.karten[k.id] === "getroffen" || stand.karten[k.id] === "studiert";
               setStand(s => gewinnKarte(s, k.id).stand);
               standortRuht(k.id);
-              geteilt.gefunden(k.id);
+              klasse.gefunden(k.id);
               if (!doppelt) setNeu(k.id);
               setFeier({ karte: k, doppelt });   // auch eine doppelte Karte wird gefeiert
               melden.erkundet(`Duell gewonnen: ${t(k.name, "de")}`, "karten");
@@ -1425,7 +1471,9 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       ) : reiter === "duelle" ? (
         <Duelle geteilt={geteilt} sprache={sprache} stufe={meine.nr} groesse={aktuellesDeck(stand)?.length ?? null} />
       ) : reiter === "tausch" ? (
-        <Tausch stand={stand} sprache={sprache} geteilt={geteilt} onTausch={(gibt, erhaelt) => setStand(s => tauschen(s, gibt, erhaelt))} />
+        <Tauschboerse stand={stand} sprache={sprache} geteilt={geteilt} onTausch={(gibt, erhaelt) => setStand(s => tauschen(s, gibt, erhaelt))} />
+      ) : reiter === "tauschen" ? (
+        <Tauschen stand={stand} sprache={sprache} geteilt={geteilt} onGefragt={p => { setTauschFenster(p); setPopup(null); }} />
       ) : reiter === "welt" ? (
         <div className="relative">
           {/* Nacht: die Welt dunkelt ab; im Raum mit gelöschten Kerzen noch mehr */}
@@ -1693,7 +1741,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             const doppelt = stand.karten[k.id] === "getroffen" || stand.karten[k.id] === "studiert";
             setStand(s => gewinnKarte(abgegeben ? abgeben(s, abgegeben) : s, k.id).stand);
             standortRuht(k.id);
-            geteilt.gefunden(k.id);
+            klasse.gefunden(k.id);
             spiele("karte");
             if (!doppelt) setNeu(k.id);
             setFeier({ karte: k, doppelt });

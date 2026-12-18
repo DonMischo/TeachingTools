@@ -3616,6 +3616,49 @@ class BestiariumDuellPartie(Base):
     erstellt: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
+class BestiariumTauschenWunsch(Base):
+    """Bestiarium, Tauschen (live): Eintrag in der Liste derer, die gerade tauschen möchten. Andere fragen sie von hier aus an."""
+    __tablename__ = "bestiarium_tauschen_wunsch"
+    __table_args__ = (UniqueConstraint("session_id", "key", name="uq_bestiarium_tauschen_wunsch"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    key: Mapped[str] = mapped_column(String(60), nullable=False)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    seit: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    # letzte Abfrage der Welt durch diese Person: Wer länger nicht mehr da war, steht nicht mehr in der Liste
+    gesehen: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class BestiariumTauschenPartie(Base):
+    """Bestiarium, Tauschen (live): ein Tauschfenster zweier Spielender. Ablauf: angefragt (``b`` hat bis ``frist`` Zeit zuzusagen)
+    → offen (beide legen Karten ins Gebot, sperren es und stimmen zu; jede Änderung am Gebot löst alle Sperren und Zusagen)
+    → getauscht (beide haben zugestimmt; jede Seite holt ihr Ergebnis genau einmal ab). Daneben: abgelehnt, abgebrochen, verfallen.
+    Die Karten selbst liegen im Browser; der Server hält nur die Gebote (Kennungen) und den Ablauf. Seite a hat angefragt."""
+    __tablename__ = "bestiarium_tauschen_partie"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    a_key: Mapped[str] = mapped_column(String(60), nullable=False)
+    a_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    b_key: Mapped[str] = mapped_column(String(60), nullable=False)
+    b_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    # angefragt | offen | getauscht | abgelehnt | abgebrochen | verfallen
+    status: Mapped[str] = mapped_column(String(12), nullable=False, server_default="angefragt")
+    frist: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    a_gebot: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
+    b_gebot: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
+    a_fest: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    b_fest: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    a_ok: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    b_ok: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    a_abgeholt: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    b_abgeholt: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    a_gesehen: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    b_gesehen: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    erstellt: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
 class ModulStand(Base):
     """Spielstand eines Kontos in einem Modul (api/routers/speicher.py) — eine Zeile je Person.
 

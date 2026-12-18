@@ -15,6 +15,7 @@ const Zeichen = ({ groesse = 20, children }: Svg & { children: ReactNode }) => (
 export const WeltIcon = (p: Svg) => <Zeichen {...p}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18" /></Zeichen>;
 export const KarteIcon = (p: Svg) => <Zeichen {...p}><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" /></Zeichen>;
 export const TauschIcon = (p: Svg) => <Zeichen {...p}><path d="M4 8h14m0 0-3.5-3.5M18 8l-3.5 3.5M20 16H6m0 0 3.5-3.5M6 16l3.5 3.5" /></Zeichen>;
+export const TauschenIcon = (p: Svg) => <Zeichen {...p}><rect x="2.5" y="5" width="8" height="11" rx="1.5" /><rect x="13.5" y="8" width="8" height="11" rx="1.5" /><path d="M8 20.5h-2m0 0 1.3-1.3M6 20.5l1.3 1.3M16 3.5h2m0 0-1.3-1.3M18 3.5l-1.3 1.3" /></Zeichen>;
 export const DuelleIcon = (p: Svg) => <Zeichen {...p}><path d="M4 4l9.5 9.5M10.5 16.5l6-6M13.5 13.5 19 19M20 4l-9.5 9.5M13.5 16.5l-6-6M10.5 13.5 5 19" /></Zeichen>;
 export const TascheIcon = (p: Svg) => <Zeichen {...p}><path d="M9 7V6a3 3 0 0 1 6 0v1" /><rect x="5.5" y="7" width="13" height="14" rx="4" /><path d="M9 14h6v4H9zM5.5 12h13" /></Zeichen>;
 export const PokalIcon = (p: Svg) => <Zeichen {...p}><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4.2M16 6h3a3 3 0 0 1-3 4.2M12 13v4M9 20h6M10 17h4" /></Zeichen>;
@@ -26,7 +27,8 @@ const EINTRAEGE: Eintrag[] = [
   { id: "welt", icon: <WeltIcon />, de: "Welt", en: "World", taste: "Esc" },
   { id: "karte", icon: <KarteIcon />, de: "Karte", en: "Map", taste: "M" },
   { id: "buch", icon: <BuchIcon ganz groesse={20} />, de: "Sammlung & Deck", en: "Cards & deck", taste: "C" },
-  { id: "tausch", icon: <TauschIcon />, de: "Tausch", en: "Trade", taste: "T" },
+  { id: "tausch", icon: <TauschIcon />, de: "Tauschbörse", en: "Exchange", taste: "T" },
+  { id: "tauschen", icon: <TauschenIcon />, de: "Tauschen", en: "Trade live", taste: "G" },
   { id: "duelle", icon: <DuelleIcon />, de: "Duelle", en: "Duels", taste: "K" },
   { id: "tasche", icon: <TascheIcon />, de: "Tasche", en: "Bag", taste: "I" },
 ];

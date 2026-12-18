@@ -64,7 +64,7 @@
       },
       {
         "label": "🌲 Umland und Verstecke",
-        "text": "Um jede Region liegt eine Landschaft, die das Spiel selbst erzeugt: Wiesen, Wälder, Teiche, Stollen. In einer Sitzung hängt sie am Sitzungscode, alle Spielerinnen und Spieler sehen also dieselbe Karte. Wesen zeigen sich an Verstecken (uralter Baum, Wurzelhöhle, Quelle, Steinkreis …), an jedem immer nur eines; draußen höchstens zwölf zugleich. Zwei- und Drei-Stern-Wesen erscheinen erst, wenn jemand im Dorf von ihnen erzählt hat; das Gerücht nennt Versteck und Himmelsrichtung. Nach einem Gerücht bleibt das Wesen an seinem Platz, bis man seine Karte hat. Nennt das Gerücht ein Versteck, zeigt es sich erst, wenn man die Stelle untersucht (die Marke neben dem Versteck ansprechen). Verstecke lassen sich auch ohne Gerücht durchsuchen: Manchmal stöbert man so ein scheues, seltenes Wesen auf; danach ruht die Stelle fünf Minuten. Scheue Wesen fliehen an ein anderes Versteck, wenn man ohne Schleichen näher als drei Felder kommt."
+        "text": "Um jede Region liegt eine Landschaft, die das Spiel selbst erzeugt: Wiesen, Wälder, Teiche, Stollen. Sie ist für alle dieselbe, gleich in welcher Sitzung man spielt: Spielstand und Welt hängen am Konto. Wesen zeigen sich an Verstecken (uralter Baum, Wurzelhöhle, Quelle, Steinkreis …), an jedem immer nur eines; draußen höchstens zwölf zugleich. Zwei- und Drei-Stern-Wesen erscheinen erst, wenn jemand im Dorf von ihnen erzählt hat; das Gerücht nennt Versteck und Himmelsrichtung. Nach einem Gerücht bleibt das Wesen an seinem Platz, bis man seine Karte hat. Nennt das Gerücht ein Versteck, zeigt es sich erst, wenn man die Stelle untersucht (die Marke neben dem Versteck ansprechen). Verstecke lassen sich auch ohne Gerücht durchsuchen: Manchmal stöbert man so ein scheues, seltenes Wesen auf; danach ruht die Stelle fünf Minuten. Scheue Wesen fliehen an ein anderes Versteck, wenn man ohne Schleichen näher als drei Felder kommt."
       },
       {
         "label": "🔥 Rituale",
@@ -91,6 +91,10 @@
         "text": "Im Sammelbuch lässt sich jedes gesammelte Wesen als Begleiter mitnehmen. Es läuft hinterher und holt Gegenstände in seiner Reichweite: ein Stern 2 Felder, zwei Sterne 3,2, drei Sterne 4,5, legendäre Wesen 6. Türen und Wege fasst es nicht an. Schwache, feinsinnige Wesen (Tiere oder Tarnung/Köpfchen ab 7, Stärke höchstens 4) wittern zusätzlich das nächste Wesen und zeigen oben die Richtung."
       },
       {
+        "label": "🔁 Tauschen und Duelle gegeneinander",
+        "text": "Wer mit Konto spielt, ist im gemeinsamen Raum: Alle mit Konto sehen dieselben Wesensperren, Tauschangebote und Wartelisten, auch aus anderen Klassen. Gäste mit QR-Code bleiben in der Sitzung ihres Codes. Reiter »Tauschbörse« (Taste T): Doppelte Karten anbieten, die Angebote anderer durchsehen und annehmen; der andere muss nicht da sein. Reiter »Tauschen« (Taste G), wie bei Pokémon: Wer tauschen möchte, setzt sich auf die Liste, andere fragen ihn an. Sagt er zu, öffnet sich bei beiden ein Tauschfenster: Jede Seite legt bis zu sechs doppelte Karten hinein, sperrt das Gebot und stimmt zu. Ändert jemand sein Gebot, lösen sich alle Sperren und Zusagen. Erst wenn beide zugestimmt haben, wird getauscht. Dreisterne-Karten gibt es nur einmal und lassen sich nicht doppelt annehmen. Reiter »Duelle« (Taste K): auf die Liste setzen oder jemanden fordern, beide haben zwei Minuten zum Beitreten. Meldungen kommen sofort an, auch wenn das Fenster im Hintergrund steht (der Tabtitel blinkt)."
+      },
+      {
         "label": "🤝 Begegnungen",
         "text": "Gute Wesen bitten um Hilfe (den richtigen Gegenstand bringen), neutrale stellen ein Rätsel (je klüger, desto schwerer), heilige Wesen aus gelebten Traditionen gewinnt man durch Zuhören und zwei Fragen. Bei Wesen mit wechselnder Gesinnung wird gewürfelt, sobald sie sich zeigen: Wer ablehnt und sie noch einmal anspricht, bekommt dieselbe Begegnung. Falsche Antworten kosten nichts, man versucht es später wieder. Böse Wesen und Legenden fordern zum Kartenduell heraus; wer gewinnt, bekommt ihre Karte."
       },
@@ -112,7 +116,7 @@
       },
       {
         "label": "🔒 Daten",
-        "text": "Der Sammelstand bleibt im Browser je Konto bzw. Gast. Mit Code gehen nur Zähler (Karten, Gerüchte, studiert) und der Verlauf an die Sitzung."
+        "text": "Der Sammelstand bleibt im Browser je Konto bzw. Gast und wandert mit dem Konto. An die Klassensitzung gehen nur Zähler (Karten, Gerüchte, studiert) und der Verlauf. Tauschen und Duelle laufen davon unabhängig im gemeinsamen Raum (siehe »Tauschen und Duelle gegeneinander«)."
       }
     ]
   }

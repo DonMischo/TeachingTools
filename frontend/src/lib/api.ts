@@ -1341,7 +1341,19 @@ export type BestiariumWelt = {
   tausch: BestiariumTausch[];
   /** Duelle gegeneinander: die Liste und das eigene offene Duell (fehlt bei älteren Servern) */
   duell?: BestiariumDuellStand;
+  /** Tauschen (live): die Liste derer, die tauschen möchten, und das eigene Tauschfenster (fehlt bei älteren Servern) */
+  tauschen?: BestiariumTauschenStand;
 };
+/** Tauschen (live), api/routers/bestiarium_tauschen.py: Seite 0 hat angefragt */
+export type BestiariumTauschenPartie = {
+  id: number; status: "angefragt" | "offen" | "getauscht" | "abgelehnt" | "abgebrochen" | "verfallen"; seite: 0 | 1; gegner: string;
+  /** Restsekunden, in denen die angefragte Person zusagen kann */
+  rest: number;
+  ich: { gebot: string[]; fest: boolean; ok: boolean; abgeholt: boolean };
+  er: { gebot: string[]; fest: boolean; ok: boolean };
+  gegner_weg: boolean;
+};
+export type BestiariumTauschenStand = { liste: { id: number; name: string; meins: boolean; wartet: number }[]; partie: BestiariumTauschenPartie | null };
 /** Duelle gegeneinander (api/routers/bestiarium.py): Seite 0 ist, wer zuerst auf der Liste stand (a) */
 export type BestiariumPartie = {
   id: number; status: "angefragt" | "aufstellung" | "laeuft" | "beendet" | "verfallen" | "abgelehnt"; seite: 0 | 1; ich_da: boolean;
@@ -1887,7 +1899,8 @@ export const api = {
 
   // Bestiarium: geteilte Welt in der Sitzung (Sperren nach Funden, Mimik-Hort, Tausch) — api/routers/bestiarium.py
   bestiarium: {
-    welt: (z: MausZugang) => apiFetch<BestiariumWelt>(`bestiarium/${encodeURIComponent(z.code)}/welt`, bestiariumKopf(z)),
+    /** `kurz`: ohne Duelle und Tauschen (die Klassensitzung liefert nur Sperren, Mimiken und Börse) */
+    welt: (z: MausZugang, kurz = false) => apiFetch<BestiariumWelt>(`bestiarium/${encodeURIComponent(z.code)}/welt${kurz ? "?kurz=1" : ""}`, bestiariumKopf(z)),
     gefunden: (z: MausZugang, wesen: string) => apiFetch<{ rest: number }>(`bestiarium/${encodeURIComponent(z.code)}/gefunden`, { method: "POST", body: JSON.stringify({ wesen }), ...bestiariumKopf(z) }),
     mimikBeute: (z: MausZugang, truhe: string, taler: number) =>
       apiFetch<{ schatz: number }>(`bestiarium/${encodeURIComponent(z.code)}/mimik/${encodeURIComponent(truhe)}/beute`, { method: "POST", body: JSON.stringify({ taler }), ...bestiariumKopf(z) }),
@@ -1921,6 +1934,23 @@ export const api = {
       apiFetch<{ status: string; ergebnis: string | null }>(`bestiarium/${encodeURIComponent(z.code)}/duell/${id}/ende`, { method: "POST", body: JSON.stringify({ ergebnis }), ...bestiariumKopf(z) }),
     duellWeg: (z: MausZugang, id: number) =>
       apiFetch<{ status: string; ergebnis: string | null }>(`bestiarium/${encodeURIComponent(z.code)}/duell/${id}/weg`, { method: "POST", ...bestiariumKopf(z) }),
+    /** der gemeinsame Raum für alle mit Konto (Gäste bleiben in der Sitzung ihres Codes) */
+    raum: () => apiFetch<{ code: string }>("bestiarium/raum"),
+    tauschenAnmelden: (z: MausZugang) => apiFetch<BestiariumTauschenStand>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/liste`, { method: "POST", ...bestiariumKopf(z) }),
+    tauschenAbmelden: (z: MausZugang) => apiFetch<void>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/liste`, { method: "DELETE", ...bestiariumKopf(z) }),
+    tauschenFragen: (z: MausZugang, wid: number) => apiFetch<BestiariumTauschenPartie>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/fragen/${wid}`, { method: "POST", ...bestiariumKopf(z) }),
+    tauschenZusagen: (z: MausZugang, id: number) => apiFetch<BestiariumTauschenPartie>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/${id}/zusagen`, { method: "POST", ...bestiariumKopf(z) }),
+    tauschenAblehnen: (z: MausZugang, id: number) => apiFetch<{ status: string }>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/${id}/ablehnen`, { method: "POST", ...bestiariumKopf(z) }),
+    tauschenAbbrechen: (z: MausZugang, id: number) => apiFetch<{ status: string }>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/${id}/abbrechen`, { method: "POST", ...bestiariumKopf(z) }),
+    tauschenLesen: (z: MausZugang, id: number) => apiFetch<BestiariumTauschenPartie>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/${id}`, bestiariumKopf(z)),
+    tauschenGebot: (z: MausZugang, id: number, karten: string[]) =>
+      apiFetch<BestiariumTauschenPartie>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/${id}/gebot`, { method: "POST", body: JSON.stringify({ karten }), ...bestiariumKopf(z) }),
+    tauschenFest: (z: MausZugang, id: number, fest: boolean) =>
+      apiFetch<BestiariumTauschenPartie>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/${id}/fest`, { method: "POST", body: JSON.stringify({ fest }), ...bestiariumKopf(z) }),
+    tauschenOk: (z: MausZugang, id: number, ok: boolean) =>
+      apiFetch<BestiariumTauschenPartie>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/${id}/ok`, { method: "POST", body: JSON.stringify({ ok }), ...bestiariumKopf(z) }),
+    tauschenAbholen: (z: MausZugang, id: number) =>
+      apiFetch<{ gibt: string[]; erhaelt: string[] }>(`bestiarium/${encodeURIComponent(z.code)}/tauschen/${id}/abholen`, { method: "POST", ...bestiariumKopf(z) }),
   },
 
   // Werbeauktion zu »Klikk« — über den Sitzungscode, auch für Gäste
