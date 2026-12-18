@@ -1,0 +1,158 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Wie Städte wachsen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier siehst du, warum eine Stadt dort liegt, wo sie liegt, und wie sie im Lauf der Zeit wächst. Du kannst auch selbst eine Stadt bauen.",
+          "achte": "Warum liegt dein Wohnort genau dort, wo er liegt? Rate, bevor du dir die Blätter ansiehst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit »Wachstum« an, dort siehst du die Epochen. Danach kannst du mit »Aufbau« selbst bauen.",
+          "achte": "»Planen« und »Sandkasten« kommen danach. Welches Blatt willst du zuerst öffnen?"
+        },
+        {
+          "id": "zeichnen",
+          "titel": "Zum Schluss selbst bauen",
+          "text": "Im Blatt »Planen« bekommst du Aufträge, die du mit Gebäuden erfüllen musst. Im »Sandkasten« kannst du frei ausprobieren, was passiert.",
+          "achte": "Lies im Blatt »Planen« zuerst den Auftrag, bevor du etwas baust. Was verlangt er von deiner Stadt?"
+        }
+      ]
+    },
+    {
+      "id": "wachstum",
+      "titel": "Die Stadt wächst in Epochen",
+      "ort": "wachstum",
+      "schritte": [
+        {
+          "id": "epochen",
+          "titel": "Die Zeit blättern",
+          "text": "Unter der Karte liegen Jahreszahlen und ein Regler. Jede Epoche zeigt die ganze Stadt zu ihrer Zeit, nicht nur die Änderung.",
+          "achte": "Stelle zuerst »um 900« und dann »um 2020« ein. Was ist am Ende in der Karte neu?"
+        },
+        {
+          "id": "neu",
+          "titel": "Was neu dazukommt",
+          "text": "Rechts steht der Name der Epoche und ein Text dazu. Darunter folgt die Liste »Neu in dieser Epoche« mit den Neuerungen.",
+          "achte": "Blättere zu »um 1250«. Welche Neuerung in der Liste hat mit einer Mauer zu tun?"
+        },
+        {
+          "id": "stadttyp",
+          "titel": "Ein anderer Stadttyp",
+          "text": "Die Knöpfe oben zeigen die Stadttypen. Jeder Typ wächst auf einem Gelände, das zu ihm passt.",
+          "achte": "Wähle »Amerikanische Stadt«. Vergleiche den Kasten »Warum hier?« mit dem Kasten bei »Europäische Stadt«. Was ist unterschiedlich?"
+        },
+        {
+          "id": "viertel",
+          "titel": "Viertel und Nahverkehr",
+          "text": "Mit »Viertel farbig« malst du die Stadtviertel in Farbe. Unter »Viertel« steht, welche Farbe zu welchem Viertel gehört.",
+          "achte": "Stelle die letzte Jahreszahl ein und setze den Haken bei »Viertel farbig«. Welche Farbe nimmt die größte Fläche der Karte ein?"
+        },
+        {
+          "id": "flug",
+          "titel": "Über die Stadt fliegen",
+          "text": "Mit »3D-Flug« ersetzt ein dreidimensionales Bild die Karte. So siehst du Häuser und Straßen aus der Luft.",
+          "achte": "Klicke auf »3D-Flug« und schau über die Stadt. Stehen die Häuser in der Mitte dichter als am Rand?"
+        },
+        {
+          "id": "quiz",
+          "titel": "Das Quiz zur Karte",
+          "text": "»Quiz zu dieser Karte« stellt Fragen zu der Epoche, die gerade eingestellt ist. Die Fragen beziehen sich auf die Stadt und ihre Neuerungen.",
+          "achte": "Lies zuerst den Text dieser Epoche und klicke dann auf »Quiz zu dieser Karte«. Welche Frage kannst du beantworten, ohne zu raten?"
+        }
+      ]
+    },
+    {
+      "id": "aufbau",
+      "titel": "Aufbau: Die Stadt selbst bauen",
+      "ort": "aufbau",
+      "schritte": [
+        {
+          "id": "markt",
+          "titel": "Zuerst der Marktplatz",
+          "text": "Dieser Rundgang gehört zur Fassung »✨ neu« der europäischen Stadt. Alles beginnt mit dem Marktplatz. Solange er fehlt, sind alle anderen Gebäude im Menü ausgegraut. Er kostet Taler und Holz, und beides hast du am Anfang.",
+          "achte": "Wähle in der Gruppe »Siedler« den »Marktplatz« und klicke dann in die Karte. Was ändert sich danach im Baumenü?"
+        },
+        {
+          "id": "zeit",
+          "titel": "Die Zeit läuft",
+          "text": "Die Knöpfe oben rechts stellen das Tempo ein: Pause, »1×«, »2×« und »4×«. Mit der Leertaste hältst du die Zeit ebenfalls an.",
+          "achte": "Hinter den Talern steht in Klammern, wie viele je Minute dazukommen oder wegfallen. Steht bei dir ein Plus oder ein Minus?"
+        },
+        {
+          "id": "waren",
+          "titel": "Die Waren im Lager",
+          "text": "Die Leiste unter den Kennzahlen zeigt, was im Lager liegt. Ein Gebäude braucht manche Waren, um andere herzustellen.",
+          "achte": "Klicke ein Gebäude an, das schon steht und Waren herstellt. Wie viel stellt es laut dem Kasten rechts oben in einer Minute her?"
+        },
+        {
+          "id": "staende",
+          "titel": "Häuser steigen auf",
+          "text": "Die Häuser gehören zu den Ständen »Siedler«, »Handwerker«, »Bürger« und »Patrizier«. Sie steigen auf, wenn sie genug Waren und Dienste haben. Die Gruppen im Baumenü heißen genauso.",
+          "achte": "Klicke auf ein Wohnhaus. Die Liste zeigt mit Häkchen und Kreuz, was es schon hat. Was fehlt ihm noch für den nächsten Stand?"
+        },
+        {
+          "id": "tipp",
+          "titel": "Rat und Ziel",
+          "text": "Was der Stadt gerade fehlt, sage ich dir als Tipp. Oben links in der Karte steht hinter 🎯 das nächste Ziel: ein Gebäude und wie viele Bewohner eines Standes du dafür brauchst.",
+          "achte": "Wie viele Bewohner fehlen dir noch bis zum nächsten Ziel?"
+        }
+      ]
+    },
+    {
+      "id": "planen",
+      "titel": "Planen: Aufträge erfüllen",
+      "ort": "planen",
+      "schritte": [
+        {
+          "id": "auftrag",
+          "titel": "Der Auftrag",
+          "text": "Dieser Rundgang gehört zur Fassung »✨ neu«. Oben wählst du einen Auftrag aus. Jeder Auftrag beginnt auf leerem Land und hat seinen eigenen Spielstand.",
+          "achte": "Wähle »Gründe einen Marktflecken« und lies den Auftrag unter der Auswahl. Was soll deine Stadt mit eigenen Worten schaffen?"
+        },
+        {
+          "id": "ziele",
+          "titel": "Die Ziele",
+          "text": "Rechts stehen die Ziele. Ein Ziel klappst du mit einem Klick auf. Erst wenn du »Prüfen« drückst, wertet das Spiel die Stadt aus.",
+          "achte": "Klappe ein Ziel auf und lies den Grund darunter. Welche Zahl oder welcher Anteil muss erreicht werden?"
+        },
+        {
+          "id": "vorgehen",
+          "titel": "Wie du vorgehst",
+          "text": "Der Marktplatz kommt zuerst, weil ohne ihn nichts anderes gebaut werden kann. Baue dann Stück für Stück und prüf zwischendurch, wie weit du bist.",
+          "achte": "Baue zuerst den Marktplatz und lass die Zeit ein paar Minuten laufen. Dann klicke auf »Prüfen«. Welches Ziel ist noch offen?"
+        }
+      ]
+    },
+    {
+      "id": "sandkasten",
+      "titel": "Sandkasten: frei bauen",
+      "ort": "sandkasten",
+      "schritte": [
+        {
+          "id": "frei",
+          "titel": "Alles ist frei",
+          "text": "Dieser Rundgang gehört zur Fassung »✨ neu«. Im Sandkasten kostet nichts, und Waren gehen nie aus. Auch hier muss als Erstes ein Marktplatz stehen.",
+          "achte": "Was fällt dir an den anderen Gebäuden im Baumenü auf, solange kein Marktplatz steht?"
+        },
+        {
+          "id": "wachsen",
+          "titel": "Die Stadt wächst allein",
+          "text": "Sobald ein Gebäude steht, läuft die Zeit, und die Häuser wachsen drumherum. Die Tempo-Knöpfe oben rechts stellen die Geschwindigkeit ein.",
+          "achte": "Setze nach dem Marktplatz zwei Gebäude nebeneinander und stelle auf »4×«. Was ist nach einer Weile neu in der Karte?"
+        },
+        {
+          "id": "ausprobieren",
+          "titel": "Ausprobieren ohne Folgen",
+          "text": "Im Sandkasten kannst du etwas ausprobieren, ohne etwas zu verlieren. Der Knopf mit dem Mülleimer löscht die Stadt, vorher fragt das Programm nach.",
+          "achte": "Probiere ein Gebäude aus, das dir fremd ist, und klicke es an. Was steht im Kasten rechts oben über seine Wirkung?"
+        }
+      ]
+    }
+  ]
+}

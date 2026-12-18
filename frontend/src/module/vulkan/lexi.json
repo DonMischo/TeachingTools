@@ -1,0 +1,84 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Vulkane bauen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier wächst ein Vulkan, Ausbruch für Ausbruch. Die Simulation siehst du zuerst. Daneben liegen die Knöpfe für echte Vulkane und das Wissen.",
+          "achte": "Tippe auf »📷 Echte Vulkane«. Siehst du dort Fotos oder Zahlen?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Zur Simulation und zu den echten Vulkanen gibt es je einen Rundgang. »Wissen« ist nur Text, dafür gibt es keinen Rundgang.",
+          "achte": "Tippe auf »📚 Wissen«. Findest du dort Bilder, Aufgaben oder vor allem Text?"
+        }
+      ]
+    },
+    {
+      "id": "sim",
+      "titel": "Die Simulation",
+      "ort": "sim",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Ein Vulkan entsteht",
+          "text": "Hier baust du einen Vulkan. Seine Form entsteht aus dem Magma, nicht aus einer Vorgabe.",
+          "achte": "Lies im Kasten rechts nach: Wie viele Ausbrüche sind bisher gezählt?"
+        },
+        {
+          "id": "ausbruch",
+          "titel": "Ein Ausbruch",
+          "text": "Mit »💥 Ein Ausbruch« kommt genau ein Ausbruch. Der Kasten rechts zeigt danach, wo das Magma austritt.",
+          "achte": "Klicke auf »💥 Ein Ausbruch«. Steht im Kasten »Gipfelkrater«, »Spalte an der Flanke« oder »Nebenkrater«?"
+        },
+        {
+          "id": "typ",
+          "titel": "Ein anderes Magma",
+          "text": "Die Knöpfe oben wählen den Vulkantyp. Jeder Typ setzt das Magma auf seine eigenen Werte, und der Berg fängt neu an.",
+          "achte": "Klicke auf »Schichtvulkan«. Wie viel Prozent stehen dann bei »explosiv«, und was waren es vorher beim Schildvulkan?"
+        },
+        {
+          "id": "ausbrueche",
+          "titel": "Viele Ausbrüche",
+          "text": "Mit »▶ Ausbrüche« folgt ein Ausbruch auf den nächsten, bis du »⏸ Anhalten« drückst.",
+          "achte": "Lass »▶ Ausbrüche« eine Weile laufen. Wie ändert sich die Zahl bei »Höhe über Umland«?"
+        },
+        {
+          "id": "caldera",
+          "titel": "Caldera",
+          "text": "Den Knopf »Caldera« gibt es erst, wenn der Berg mindestens fünf Ausbrüche hinter sich und mindestens 300 Meter Höhe hat.",
+          "achte": "Ist »Caldera« schon anklickbar? Wenn ja, klicke ihn an und schau, was mit dem Gipfel passiert."
+        },
+        {
+          "id": "regler",
+          "titel": "Das Magma einstellen",
+          "text": "Im Kasten rechts stellst du das Magma ein. Viel »Kieselsäure (SiO₂)« macht die Lava zäh, viel »Gasgehalt« macht die Ausbrüche explosiv.",
+          "achte": "Schieb »Gasgehalt« ganz nach links. Wie viel Prozent stehen dann bei »explosiv«?"
+        }
+      ]
+    },
+    {
+      "id": "galerie",
+      "titel": "Echte Vulkane",
+      "ort": "galerie",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Fotos echter Vulkane",
+          "text": "Hier siehst du Fotos von Vulkanen, die es wirklich gibt. Jedes Bild hat einen kurzen Text.",
+          "achte": "Tippe ein Bild an. Mit ‹ und › blätterst du, mit ✕ schließt du es. Wo unten findest du die Quellen aller Fotos?"
+        },
+        {
+          "id": "filter",
+          "titel": "Nach Bereichen filtern",
+          "text": "Oben stehen Bereiche. Ein Klick auf einen Bereich zeigt nur die Fotos dazu. Mit dem ersten Knopf siehst du wieder alle Fotos.",
+          "achte": "Klicke auf »Schildvulkane und Lava«. Welche Art Vulkan zeigen die Fotos, die übrig bleiben?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Küsten formen und schützen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier siehst du, wie Wellen, Wind und Gezeiten Küsten formen. Du erfährst auch, wie Menschen sie schützen.",
+          "achte": "Welche Küste kennst du selbst, vom Urlaub oder aus Bildern? Ist sie flach oder steil?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Beginne mit dem Querschnitt, dort siehst du Wellen und Sturmfluten am Ufer. Danach kommen Draufsicht und Gezeiten. Zu diesen drei Reitern gibt es je einen Rundgang, den du findest, wenn du mich anklickst.",
+          "achte": "Warum könnte dir die Draufsicht leichter fallen, wenn du vorher den Querschnitt gesehen hast?"
+        }
+      ]
+    },
+    {
+      "id": "profil",
+      "titel": "Querschnitt: Wellen, Wetter, Schutz",
+      "ort": "profil",
+      "schritte": [
+        {
+          "id": "arten",
+          "titel": "Drei Küstenarten",
+          "text": "Oben wählst du die Küste: Flachküste, Steilküste oder Marsch mit Deich. Beim Start ist die Flachküste gewählt.",
+          "achte": "Lies den Satz neben den drei Knöpfen. Woher stammt das Vorbild der Flachküste?"
+        },
+        {
+          "id": "wetter",
+          "titel": "Der Wind",
+          "text": "Im Kasten »Wetter« stellst du den Wind ein. Die Stärke misst man in Beaufort (Bft), von 0 bis 12.",
+          "achte": "Zieh den Regler auf 9 Bft. Wie hoch wird die Zeile »Wellen draußen«?"
+        },
+        {
+          "id": "ablandig",
+          "titel": "Wind vom Land",
+          "text": "Weht der Wind vom Land her aufs Meer, laufen deutlich kleinere Wellen auf die Küste zu.",
+          "achte": "Wähle »vom Land (ablandig)«. Wie stark sinkt die Zeile »Wellen draußen«? Stell danach wieder »vom Meer (auflandig)« ein."
+        },
+        {
+          "id": "zeit",
+          "titel": "Die Zeit im Zeitraffer",
+          "text": "Neben ⏸ Pause stellst du das Tempo ein. Bei »1 Std./s« vergeht in jeder Sekunde eine Stunde. Die Zeile »Tide« zeigt, wie hoch das Wasser durch Ebbe und Flut gerade steht.",
+          "achte": "Lass »1 Std./s« eingestellt und beobachte die Zeile »Tide«. Wie viele Sekunden vergehen von einem höchsten Wert bis zum nächsten?"
+        },
+        {
+          "id": "sturm",
+          "titel": "Sturmflut auf Knopfdruck",
+          "text": "Mit »Sturmflut« löst du einen Sturm aus, der das Wasser zusätzlich gegen die Küste drückt. Das rote Feld »Sturmflut!« zeigt sie im Bild an.",
+          "achte": "Klick auf »Sturmflut«. Lies die oberste Meldung im Kasten »Meldungen«. Wie hoch drückt der Sturm das Wasser?"
+        },
+        {
+          "id": "schutz",
+          "titel": "Sand aufspülen",
+          "text": "Unter »Küstenschutz« kannst du Maßnahmen bauen. Bei der Sandaufspülung saugt ein Schiff Sand vom Meeresgrund und legt ihn an den Strand.",
+          "achte": "Klick bei »Sandaufspülung am Strand« auf »Bauen«. Wie viel Sand ist danach unter »Aufgespült« eingetragen?"
+        }
+      ]
+    },
+    {
+      "id": "draufsicht",
+      "titel": "Draufsicht: Sand wandert",
+      "ort": "draufsicht",
+      "schritte": [
+        {
+          "id": "bild",
+          "titel": "Von oben auf die Küste",
+          "text": "Links liegt ein Kliff, das den Strand mit Sand versorgt. Rechts liegt eine Bucht. Die Wellen laufen schräg auf den Strand und schieben den Sand daran entlang.",
+          "achte": "Die weißen Pfeile unter dem Strand zeigen die Richtung. Wohin zeigen sie?"
+        },
+        {
+          "id": "haken",
+          "titel": "Der Haken",
+          "text": "Am rechten Ende wandert der Sand ins tiefe Wasser und baut einen Haken, der sich zur Bucht krümmt.",
+          "achte": "Die Zeit läuft mit »1 Woche/s«. Lies die Zeile »Haken« ab. Wie lang ist er nach einer halben Minute?"
+        },
+        {
+          "id": "richtung",
+          "titel": "Wellen von rechts",
+          "text": "Der Regler »Richtung« dreht die Wellen. Ganz links kommen sie mit 30° von rechts.",
+          "achte": "Zieh »Richtung« ganz nach links. Wohin zeigen die Pfeile jetzt, und wächst der Haken noch weiter?"
+        },
+        {
+          "id": "buhne",
+          "titel": "Buhnen bremsen den Sand",
+          "text": "Eine Buhne ist eine Reihe aus Pfählen oder Steinen, die quer zum Strand ins Meer ragt. Du setzt sie mit dem Werkzeug »Buhne«. Sie hält den Sand auf der Seite fest, von der er kommt, und auf der anderen Seite fehlt er.",
+          "achte": "Zieh »Richtung« wieder nach rechts, setz eine Buhne auf den Strand und lass die Zeit laufen. Welche Seite der Buhne wird breiter?"
+        },
+        {
+          "id": "kosten",
+          "titel": "Was der Schutz kostet",
+          "text": "Jede Maßnahme kostet Geld. Die Summe steht im Kasten bei »Kosten« in Millionen Euro.",
+          "achte": "Wähle das Werkzeug »Deckwerk« und klick auf das Kliff. Um wie viel Millionen Euro steigt »Kosten«?"
+        }
+      ]
+    },
+    {
+      "id": "gezeiten",
+      "titel": "Gezeiten: Mond, Flut und Watt",
+      "ort": "gezeiten",
+      "schritte": [
+        {
+          "id": "uhr",
+          "titel": "Uhr und Wasserstand",
+          "text": "Oben stehen Uhrzeit, Phase und Pegel. Die Zeit läuft von allein, mit ⏸ hältst du sie an. Der Pegel sagt, wie viel Meter das Wasser über oder unter dem Mittelwasser steht.",
+          "achte": "Halte die Zeit mit ⏸ an. Welche Phase steht oben, und liegt der Pegel über oder unter dem Mittelwasser?"
+        },
+        {
+          "id": "mond",
+          "titel": "Mond und Flutberge",
+          "text": "Der Mond zieht am Wasser, deshalb gibt es zwei Flutberge. Bei Neumond und Vollmond verstärken sich die Kräfte von Mond und Sonne, das nennt man Springtide. Bei Halbmond ist es eine Nipptide.",
+          "achte": "Wähl »1 Tag/s« und warte, bis unter dem Bild »Nipptide« steht. Sind die Hochwasser in der Pegelkurve dann höher oder niedriger als bei »Springtide«?"
+        },
+        {
+          "id": "kalender",
+          "titel": "Hoch- und Niedrigwasser",
+          "text": "Die Tabelle »Tidenkalender« nennt die nächsten Hoch- und Niedrigwasser mit Uhrzeit und Pegel. Die Pegelkurve zeigt dasselbe als Linie.",
+          "achte": "Vergleiche zwei Hochwasser-Zeilen in der Tabelle. Wie viel Zeit liegt zwischen ihnen?"
+        },
+        {
+          "id": "ort",
+          "titel": "Andere Küste",
+          "text": "Im Auswahlfeld oben wählst du einen anderen Ort. An der Ostsee gibt es kaum Gezeiten.",
+          "achte": "Wähl Warnemünde. Was ist an der Pegelkurve anders als in Cuxhaven?"
+        },
+        {
+          "id": "watt",
+          "titel": "Watt und Priele",
+          "text": "Bei Ebbe fällt das Watt trocken. Priele sind tiefe Rinnen im Watt. Durch sie kommt die Flut zuerst zurück, deshalb sind Wattwanderungen nur mit Führung sicher.",
+          "achte": "Wähl wieder Cuxhaven und halte die Zeit an, wenn im Bild »Watt (trockengefallen)« steht. Welche Phase steht dann oben?"
+        }
+      ]
+    }
+  ]
+}

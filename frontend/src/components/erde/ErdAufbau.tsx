@@ -18,6 +18,7 @@ import KonvektionsAnsicht from "./KonvektionsAnsicht";
 import { ELEMENTE, SCHICHTEN } from "@/lib/erde/schichten";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 // three.js nur im Browser laden.
 const Keil3D = lazy(() => import("./Keil3D"));
@@ -31,6 +32,7 @@ const REITER: { id: Reiter; icon: string; label: string }[] = [
   { id: "konvektion", icon: "🔥", label: "Mantelkonvektion" },
   { id: "wissen", icon: "📘", label: "Wissen" },
 ];
+export const BLAETTER = REITER;
 
 /**
  * `vorgabe` (TaskCrawler-Station): `{ reiter: "keil" | "profil" | "wellen" | "konvektion" | "wissen" }`
@@ -40,6 +42,7 @@ export default function ErdAufbau({ action, vorgabe }: { action?: ReactNode; vor
   const festerReiter = wahl(vorgabe, "reiter", ["keil", "profil", "wellen", "konvektion", "wissen"] as const);
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "keil");
   const { melden } = useStandMelden("erdaufbau", REITER.find(r => r.id === reiter)!.label);
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/erdaufbau/lexi.json)
   return (
     <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">

@@ -1,0 +1,133 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Wasser formt Gelände",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier siehst du, wie Wasser Gelände formt: Regen gräbt Täler, und an der Küste nagt die Brandung. Oben stehen drei Reiter.",
+          "achte": "Wo hast du schon gesehen, dass Wasser Boden wegträgt, etwa nach einem starken Regen?"
+        },
+        {
+          "id": "rundgang",
+          "titel": "Jeder Reiter hat einen Rundgang",
+          "text": "Zu »Flüsse & Täler«, »Küste« und »Gesteine & Verwitterung« gibt es je einen Rundgang. Du findest ihn, wenn du mich anklickst.",
+          "achte": "Mit welchem Reiter willst du anfangen: mit dem Regen, mit der Brandung oder mit dem Gestein?"
+        }
+      ]
+    },
+    {
+      "id": "fluss",
+      "titel": "Flüsse & Täler: Regen gräbt",
+      "ort": "fluss",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Regen formt das Land",
+          "text": "Hier fällt Regen auf ein Hügelland. Mit »Regnen lassen« läuft die Zeit, mit »Anhalten« hältst du sie an.",
+          "achte": "Drück »Regnen lassen« und schau eine halbe Minute lang auf die Ansicht »Gelände«. Wo entstehen zuerst Rinnen?"
+        },
+        {
+          "id": "ansichten",
+          "titel": "Ansichten wechseln",
+          "text": "Die Knöpfe über dem Bild zeigen dasselbe Gelände anders. Die Farben bei »Abtrag/Ablagerung« verraten, wo Boden fortgeht und wo er liegen bleibt.",
+          "achte": "Wähle »Abtrag/Ablagerung« und öffne im Kasten rechts »Was passiert hier?«. Welche Farbe steht dort für den Boden, der gelöst wird?"
+        },
+        {
+          "id": "regen",
+          "titel": "Mehr oder weniger Regen",
+          "text": "Der Regler »Regen« legt fest, wie viel Wasser je Schritt fällt. Der Wert hinter dem Namen zeigt, wie stark er eingestellt ist.",
+          "achte": "Klick auf »Zurück« und dann auf »20 Schritte«. Merk dir die Kachel »neue Flüsse«. Stell »Regen« ganz nach rechts und mach dasselbe noch einmal. Was ist anders?"
+        },
+        {
+          "id": "zeit",
+          "titel": "Regen- und Trockenzeit",
+          "text": "Mit dem Regler »Regen- und Trockenzeit« steuerst du, wie stark sich die Jahreszeiten unterscheiden. Die Anzeige im Kasten rechts zeigt, welche Zeit gerade ist.",
+          "achte": "Lass es eine Weile regnen. In welcher der beiden Zeiten verändert sich das Gelände schneller?"
+        },
+        {
+          "id": "seen",
+          "titel": "Flüsse und Seen",
+          "text": "Die Kacheln im Kasten rechts zählen das neue Wasser-Gelände: »neue Flüsse« und »Seen«. Ein See entsteht, wenn Wasser aus einer Senke nicht abfließen kann.",
+          "achte": "Lass es länger regnen und sieh dir die Ansicht »Wasser« an. Wo sammelt sich das Wasser, und wächst dabei die Kachel »Seen«?"
+        }
+      ]
+    },
+    {
+      "id": "kueste",
+      "titel": "Küste: Brandung und Sturmflut",
+      "ort": "kueste",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Küste von oben",
+          "text": "Hier siehst du eine Küste von oben. Beim Start ist die Steilküste gewählt, deren Kliff steil am Meer aufragt.",
+          "achte": "Klick an eine Stelle der Karte. Was zeigt dir das Querprofil darunter von dieser Stelle?"
+        },
+        {
+          "id": "jahre",
+          "titel": "Jahre vergehen lassen",
+          "text": "Mit »Jahre laufen lassen« läuft die Zeit, mit »Anhalten« hältst du sie an. Mit »10 Jahre« springst du in einem Schritt zehn Jahre weiter.",
+          "achte": "Drück »10 Jahre« ein paarmal. Im Querprofil zeigt die gestrichelte Linie das Jahr 0. Wo weicht die Küste jetzt davon ab?"
+        },
+        {
+          "id": "sturm",
+          "titel": "Eine Sturmflut",
+          "text": "Mit »Sturmflut!« löst du eine einzelne Sturmflut aus. In diesem Jahr steht das Wasser drei Meter höher als sonst.",
+          "achte": "Klick auf »Sturmflut!«. Wie viel Land ist danach unter Wasser? Lies die Kachel »Land unter Wasser«."
+        },
+        {
+          "id": "wind",
+          "titel": "Der Wind dreht",
+          "text": "Mit dem Regler für den Wind stellst du ein, aus welcher Himmelsrichtung Wind und Wellen kommen. Die Richtung bestimmt, wie die Wellen auf das Ufer treffen.",
+          "achte": "Zieh den Wind-Regler ganz nach rechts und lass 10 Jahre vergehen. Was ändert sich am Kliff im Vergleich zum Anfang?"
+        },
+        {
+          "id": "meer",
+          "titel": "Der Meeresspiegel steigt",
+          "text": "Der Regler für den Meeresspiegel hebt das Wasser dauerhaft an, so wie es der Klimawandel tut.",
+          "achte": "Zieh den Meeresspiegel nach oben und lass 10 Jahre vergehen. Wie verändert sich die Kachel »Land unter Wasser«?"
+        }
+      ]
+    },
+    {
+      "id": "gestein",
+      "titel": "Gesteine: Wetter nagt am Fels",
+      "ort": "gestein",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Granit im Querschnitt",
+          "text": "Hier siehst du, wie Wetter Gestein angreift. Beim Start ist Granit gewählt, und das Klima ist »Mittelgebirge (Harz)«.",
+          "achte": "Lies unter dem Bild den Kasten »Eigenschaften«. Wie hart ist Granit?"
+        },
+        {
+          "id": "kraefte",
+          "titel": "Sechs Kräfte",
+          "text": "Die Regler zeigen, wie stark Sonne, Wind, Wasser, Frost, Chemie und Pflanzen wirken. Der Balken unter jedem Regler zeigt, was diese Kraft gerade bewirkt.",
+          "achte": "Drück »Verwittern lassen« und warte eine Weile. Welche Kraft hat den längsten Balken?"
+        },
+        {
+          "id": "klima",
+          "titel": "Ein Klima für alle Kräfte",
+          "text": "Die Klima-Knöpfe stellen alle Kräfte auf einmal ein. In der »Wüste« sind Sonne und Wind stark, Frost und Pflanzen fehlen ganz.",
+          "achte": "Wähl »Wüste« und lass es verwittern. Welche Kraft bewirkt jetzt am meisten, und welche gar nichts?"
+        },
+        {
+          "id": "film",
+          "titel": "Die Entstehung im Film",
+          "text": "Beim Granit springt der Film durch die Klimazeiten, von den Tropen über die Eiszeit bis heute.",
+          "achte": "Wähl Granit, drück »Entstehung abspielen« und lies die erste Phase. Was passiert dort mit den Ecken der Blöcke?"
+        },
+        {
+          "id": "formen",
+          "titel": "Erkannte Formen",
+          "text": "Die Simulation erkennt Formen im Gestein und erklärt sie. Mit »Formen beschriften« schaltest du ihre Namen ein und aus.",
+          "achte": "Lass die Zeit laufen, bis bei »Erkannte Formen« etwas steht. Klick auf eine Form und lies ihre Erklärung. Findest du sie auch im Bild?"
+        }
+      ]
+    }
+  ]
+}

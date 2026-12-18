@@ -18,8 +18,9 @@ import VerwitterungModus from "./VerwitterungModus";
 import { GESTEINE } from "@/lib/gelaende/verwitterung";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const MODI = [
+export const MODI = [
   { id: "fluss", label: "🏞️ Flüsse & Täler" },
   { id: "kueste", label: "🌊 Küste" },
   { id: "gestein", label: "🪨 Gesteine & Verwitterung" },
@@ -33,6 +34,7 @@ export default function Erosion({ action, vorgabe }: { action?: ReactNode; vorga
   const [modus, setModus] = useState<Modus>(fest ?? "fluss");
   const { melden } = useStandMelden("erosion", MODI.find(m => m.id === modus)!.label.slice(3));
   const [typ, setTyp] = useState<KuestenTyp | undefined>(vorgabeWahl(vorgabe, "kueste", KUESTEN.map(k => k.id)));
+  useLexiOrt(modus); // Lexis Rundgänge (src/module/erosion/lexi.json)
   useEffect(() => {
     if (fest) return;
     const q = new URLSearchParams(window.location.search);

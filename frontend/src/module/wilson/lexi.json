@@ -1,0 +1,78 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Der Wilson-Zyklus",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier siehst du, wie ein Ozean entsteht, sich öffnet, wieder schließt und als Gebirge endet. Oben stehen die Reiter.",
+          "achte": "Tippe auf »Welche Phase?«. Welche Frage steht oben im Bild, und was tust du dann?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit dem »Querschnitt« an, dort lernst du alle Phasen kennen. Danach kommt das Quiz. Für »Wissen« gibt es keinen Rundgang, dort steht nur Text.",
+          "achte": "Tippe auf »Wissen«. Welcher Ozean endete dort mit dem Variszischen Gebirge?"
+        }
+      ]
+    },
+    {
+      "id": "schnitt",
+      "titel": "Der Querschnitt",
+      "ort": "schnitt",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Ein ganzer Zyklus",
+          "text": "Der Querschnitt zeigt einen Zyklus im Zeitraffer. Die Zahl neben dem Regler zählt Millionen Jahre, und die Zeit läuft nur, wenn du sie startest.",
+          "achte": "Klicke auf »▶ abspielen«. Lass es laufen, bis »Grabenbruch« in der bunten Leiste hervorgehoben ist. Was passiert dabei mit dem Kontinent?"
+        },
+        {
+          "id": "leiste",
+          "titel": "Springen mit der Leiste",
+          "text": "Die bunte Leiste zeigt alle Phasen. Ein Klick auf eine Phase springt dorthin, und der weiße Strich zeigt, wo du gerade bist.",
+          "achte": "Klicke auf »Subduktion beginnt«. Wo steht die Beschriftung »Tiefseerinne«, links oder rechts von der Mitte?"
+        },
+        {
+          "id": "ozean",
+          "titel": "Magnetstreifen lesen",
+          "text": "Die Streifen auf dem Meeresboden entstehen am Rücken. Das Erdmagnetfeld polt sich immer wieder um. Gestein, das am Rücken erstarrt, hält die Richtung von damals fest. So entstehen helle und dunkle Streifen.",
+          "achte": "Klicke auf »Ozean mit Rücken«. Sind die Streifen links und rechts vom Rücken spiegelbildlich zueinander angeordnet?"
+        },
+        {
+          "id": "kollision",
+          "titel": "Vom Gebirge zur Abtragung",
+          "text": "Bei der Kollision stoßen die Kontinente zusammen und bilden ein Gebirge. Die Zahlenbox zeigt die Höhe des höchsten Gipfels.",
+          "achte": "Klicke auf »Kollision« und lass den Zyklus laufen, bis die Phase »Abtragung« kommt. Wie verändert sich der höchste Gipfel in der Zahlenbox?"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "titel": "Welche Phase?",
+      "ort": "quiz",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Das Bild ohne Namen",
+          "text": "Im Quiz zeigt dir das Bild einen Ausschnitt eines Zyklus. Die Namen im Bild sind aus, du musst selbst erkennen, was du siehst.",
+          "achte": "Ist ein Ozean zu sehen, und wenn ja, wie breit ist er? Gibt es Berge oder eine Rinne im Meeresboden?"
+        },
+        {
+          "id": "antworten",
+          "titel": "Antworten",
+          "text": "Tippe eine Phase in der Liste an. Richtig wird grün, falsch rot, und oben zählt die Anzeige deine Treffer mit.",
+          "achte": "Überlege vor dem Tippen: Oft sehen sich zwei Phasen ähnlich. Woran unterscheidest du sie?"
+        },
+        {
+          "id": "erklaerung",
+          "titel": "Die Erklärung lesen",
+          "text": "Nach jeder Antwort erscheint die Erklärung der richtigen Phase, auch wenn du richtig lagst. Mit »Nächstes Bild →« kommt ein neues Bild.",
+          "achte": "Lies die Erklärung auch bei einer richtigen Antwort. Welcher Begriff daraus hilft dir beim nächsten Bild am meisten?"
+        }
+      ]
+    }
+  ]
+}

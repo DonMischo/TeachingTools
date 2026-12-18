@@ -31,6 +31,7 @@ import Erklaerung from "./Erklaerung";
 import { SimKopf } from "@/components/SimKopf";
 import { mitLog, useSimStand } from "@/hooks/useSimStand";
 import { stadtGeprueft, stadtLeer, stadtQuiz } from "@/lib/stadt/sitzung";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 const REITER = [
   { id: "wachstum", icon: "🕰️", label: "Wachstum" },
@@ -39,6 +40,7 @@ const REITER = [
   { id: "sandkasten", icon: "🧱", label: "Sandkasten" },
   { id: "erklaerung", icon: "📘", label: "So geht's" },
 ] as const;
+export const BLAETTER = REITER;
 type Reiter = (typeof REITER)[number]["id"];
 
 /** Reiter mit zwei Fassungen und was man in jeder tut */
@@ -59,6 +61,7 @@ export default function Stadtentwicklung({ action, vorgabe, speicherSchluessel }
   // alte Stationen mit dem früheren Reiter »Bauen« öffnen den Aufbau
   const fest = vorgabe?.reiter === "bauen" ? "aufbau" : vorgabeWahl(vorgabe, "reiter", REITER.map(r => r.id));
   const [reiter, setReiter] = useState<Reiter>(fest ?? "wachstum");
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/stadt/lexi.json)
   const [stil, setStil] = useState<Stil>(vorgabeWahl(vorgabe, "stil", STILE.map(x => x.id)) ?? "europaeisch");
   // Gelände passend zum Stadttyp planen (Quellsee, Erzberg, Bucht …) oder frei wählen
   const [passend, setPassend] = useState(true);

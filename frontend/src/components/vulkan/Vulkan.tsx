@@ -24,8 +24,11 @@ import { BEREICHE, bilderZuTyp, GALERIE, nachweisFuer } from "@/lib/vulkan/galer
 import { WISSEN_ZU_STOFF } from "@/lib/vulkan/wissen";
 import VulkanWissen from "./VulkanWissen";
 import { SimKopf } from "@/components/SimKopf";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Wahl = TypId | "eigen";
+/** Die Seiten der Sim, für Lexis Rundgänge (ort). */
+export const SEITEN = ["sim", "galerie", "wissen"] as const;
 const SCHNITT_W = 800, SCHNITT_H = 640;
 /** Teilchengitter über dem Querschnitt: 4 × 4 Pixel je Zelle */
 const SAND_PX = 4, SAND_W = SCHNITT_W / SAND_PX, SAND_H = SCHNITT_H / SAND_PX;
@@ -68,9 +71,10 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
   const [schilder, setSchilder] = useState(true);
   const [winkel, setWinkel] = useState(0);
   /** Simulation, Fotogalerie oder Wissen */
-  const [seite, setSeite] = useState<"sim" | "galerie" | "wissen">("sim");
+  const [seite, setSeite] = useState<(typeof SEITEN)[number]>("sim");
   const typName = typ === "eigen" ? "Eigenes Magma" : TYPEN.find(t => t.id === typ)?.label ?? typ;
   const { melden } = useStandMelden("vulkan", seite === "sim" ? `${typName}${meer && !hotspot ? " im Meer" : ""}` : seite === "galerie" ? "Echte Vulkane" : "Wissen");
+  useLexiOrt(seite); // Lexis Rundgänge (src/module/vulkan/lexi.json)
   const [wissenId, setWissenId] = useState("tephra");
   const wissenZeigen = (id: string) => { setWissenId(id); setSeite("wissen"); };
   const karteRef = useRef<HTMLCanvasElement>(null);
