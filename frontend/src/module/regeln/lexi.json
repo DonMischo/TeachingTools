@@ -1,0 +1,237 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Regeln, die Bilder bauen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier baut eine Regel aus farbigen Kästchen ganze Labyrinthe, Muster und Häuser. Du lernst zuerst, Regeln zu lesen, und baust dann selbst.",
+          "achte": "Was meinst du: Wie viele Regeln braucht man, um ein ganzes Labyrinth zu bauen? Rate, bevor du weiterklickst."
+        },
+        {
+          "id": "woerter",
+          "titel": "Wörter, die du brauchst",
+          "text": "Das Raster ist das Spielfeld aus Kästchen. Ein Muster ist ein kleiner Ausschnitt davon. Eine Regel ersetzt ein Muster durch ein anderes, und ein Schritt ist genau eine solche Ersetzung.",
+          "achte": "Klicke im Lehrgang auf »↺ neu« und lass das Programm wieder laufen. Ist das Bild gleich geblieben?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang im Reiter »Lehrgang« an. Dort lernst du in fünf Stationen, wie eine Regel arbeitet. Danach kannst du im Reiter »Rätsel« üben oder im Reiter »Freies Labor« selbst bauen.",
+          "achte": "Zähle im Lehrgang die Stationen. Wie viele sind es?"
+        }
+      ]
+    },
+    {
+      "id": "lehrgang",
+      "titel": "Der Lehrgang: von einer Regel bis zum Haus",
+      "ort": "lehrgang",
+      "schritte": [
+        {
+          "id": "stationen",
+          "titel": "Fünf Stationen",
+          "text": "Jede Station hat oben einen kurzen Text und darunter eine Denkfrage. Das Programm im Kasten darunter gehört zu dieser Station und darf verändert werden.",
+          "achte": "Lies die Station »1 · Eine Regel«. Zähle die Buchstaben links vom Gleichheitszeichen in ihrer Regel."
+        },
+        {
+          "id": "regel-lesen",
+          "titel": "Eine Regel lesen",
+          "text": "Eine Regel hat zwei Seiten. Links steht das Muster, das gesucht wird. Rechts steht, wozu es werden soll. Beide Seiten haben gleich viele Kästchen, und jeder Buchstabe steht für eine Farbe.",
+          "achte": "Klicke im Programm auf »als Text«. Welche Buchstaben stehen jetzt dort, wo vorher farbige Kästchen waren?"
+        },
+        {
+          "id": "regel-bauen",
+          "titel": "Eine Regel selbst bauen",
+          "text": "Im Programm steht jeder Block in einer eigenen Zeile, zum Beispiel eins: RB=WR. Das Stück hinter dem Doppelpunkt sind die Regeln, mit Komma getrennt. Der Stern * ist ein Joker: Er passt auf jede Farbe.",
+          "achte": "Ändere in der Station »1 · Eine Regel« das Ergebnis rechts vom Gleichheitszeichen. Was macht der rote Punkt jetzt?"
+        },
+        {
+          "id": "schritt",
+          "titel": "Schritt für Schritt",
+          "text": "Passen mehrere Stellen, wählt der Zufall eine davon aus. Gelb umrandet sind die Stellen, die eben ersetzt wurden. Blau gestrichelt sind die Stellen, an denen als Nächstes etwas passen könnte.",
+          "achte": "Klicke mehrmals auf »⏭ ein Schritt«. Ändert sich das Bild jedes Mal nur an wenigen Stellen?"
+        },
+        {
+          "id": "lauf-ende",
+          "titel": "Bis zum Ende laufen",
+          "text": "Ein Programm ist fertig, wenn kein Muster mehr passt. Unter dem Bild steht dann »fertig«, und die Schrittzahl bleibt stehen.",
+          "achte": "Klicke in der Station »1 · Eine Regel« auf »⏩ bis zum Ende«. Woran erkennst du unter dem Bild, dass es fertig ist?",
+          "bei": "erkundet:laeufe"
+        },
+        {
+          "id": "denkfrage",
+          "titel": "Die Denkfrage",
+          "text": "Unter jeder Station steht eine Frage. Denk erst selbst nach, dann probierst du es mit »↺ neu« und mit einem anderen Zufall aus.",
+          "achte": "Beantworte die Denkfrage der Station, auf der du gerade bist. Starte den Lauf mit anderem Zufall und vergleiche."
+        }
+      ]
+    },
+    {
+      "id": "raetsel",
+      "titel": "Rätsel mit Regel-Limit",
+      "ort": "raetsel",
+      "schritte": [
+        {
+          "id": "aufgabe",
+          "titel": "Die Aufgabe",
+          "text": "Oben im Kasten steht, was am Ende zu sehen sein soll. Gelöste Rätsel bekommen in der Auswahl ein ✅.",
+          "achte": "Wähle das Rätsel »Alles weiß« und lies die Aufgabe. Was soll am Ende in jedem Kästchen stehen?"
+        },
+        {
+          "id": "regel-limit",
+          "titel": "Das Regel-Limit",
+          "text": "Unter der Aufgabe steht, wie viele Regeln du höchstens benutzen darfst. Das Programm im Kasten ist nur ein Anfang. Du darfst es umbauen oder ganz neu schreiben.",
+          "achte": "Zähle die Regeln im Kasten »Programm«. Was steht unter dem Bild, wenn du mehr Regeln benutzt als erlaubt?"
+        },
+        {
+          "id": "pruefen",
+          "titel": "Ausprobieren und prüfen",
+          "text": "Geprüft wird erst, wenn das Programm bis zum Ende gelaufen ist. Dann steht darunter »Geschafft!« oder ein Hinweis, was noch nicht stimmt.",
+          "achte": "Lass das Programm mit »⏩ bis zum Ende« laufen und lies den Hinweis genau. Auf welche Felder bezieht er sich?"
+        },
+        {
+          "id": "treffer",
+          "titel": "Wo die nächste Regel passt",
+          "text": "»Treffer zeigen« umrandet blau die Stellen, an denen eine Regel gerade passen würde. Gelb sind die Stellen, die eben ersetzt wurden.",
+          "achte": "Klicke auf »⏭ ein Schritt« und schau auf die blauen Rahmen. An welchen Stellen würde die Regel als Nächstes passen?"
+        },
+        {
+          "id": "strategie",
+          "titel": "Eine Strategie",
+          "text": "Ändere jedes Mal nur eine Sache, etwa ein Muster oder die Reihenfolge der Regeln. Lass das Programm dann bis zum Ende laufen und vergleiche mit dem Ergebnis davor.",
+          "achte": "Wähle beim Pinsel eine Farbe und klicke auf ein Kästchen einer Regel. Was ändert sich danach am Bild?"
+        }
+      ]
+    },
+    {
+      "id": "labor",
+      "titel": "Freies Labor",
+      "ort": "labor",
+      "schritte": [
+        {
+          "id": "einstellen",
+          "titel": "Feld, Grund und Mitte",
+          "text": "Oben stellst du die Größe des Felds ein, dazu die Farbe des Grunds und die Farbe der Mitte. Jede Änderung startet das Programm neu.",
+          "achte": "Wähle bei »Feld« eine andere Größe, zum Beispiel 11×11. Was bleibt beim Start gleich, und was ist anders?"
+        },
+        {
+          "id": "vorlage",
+          "titel": "Eine Vorlage übernehmen",
+          "text": "Unter »Vorlage laden« holst du das Programm einer Lehrgangs-Station in den Kasten. Danach gehört das Programm dir, und du kannst es ändern.",
+          "achte": "Lade die Vorlage »4 · Blöcke nacheinander«. Wie viele Zeilen mit Blöcken stehen jetzt im Kasten »Programm«?"
+        },
+        {
+          "id": "vergleichen",
+          "titel": "Vergleichen",
+          "text": "Mit dem gleichen Zufall entsteht immer dasselbe Bild. So kannst du zwei Programme fair vergleichen. Die Schrittzahl zeigt, wie lange es gedauert hat.",
+          "achte": "Lass das Programm mit »⏩ bis zum Ende« laufen und merke dir die Schrittzahl. Ändere dann eine Zahl im Programm und vergleiche.",
+          "bei": "erkundet:laeufe"
+        },
+        {
+          "id": "eigene-ideen",
+          "titel": "Eigene Ideen",
+          "text": "Hier gibt es keine Lösung und keine Prüfung. Du kannst ausprobieren, was dir einfällt, und mit »↺ neu« wieder zum Anfang kommen.",
+          "achte": "Stelle als Grund eine andere Farbe ein und lass das Programm laufen. Was ist gleich geblieben, und was ist anders?"
+        }
+      ]
+    },
+    {
+      "id": "beispiele",
+      "titel": "Fertige Programme ansehen",
+      "ort": "beispiele",
+      "schritte": [
+        {
+          "id": "auswahl",
+          "titel": "Die Auswahl",
+          "text": "Jedes Kästchen zeigt ein fertiges Programm mit einem Vorschaubild. Die Bilder werden nacheinander gerechnet, darum erscheinen sie einzeln.",
+          "achte": "Klicke auf »Höhle« und lies den Text darüber. Was wird dort als hell beschrieben?"
+        },
+        {
+          "id": "programm",
+          "titel": "Text und Programm lesen",
+          "text": "Der Text über dem Bild sagt, was das Programm macht. Das Programm darunter liest du wie die Regeln aus dem Lehrgang: links das Gesuchte, rechts, wodurch es ersetzt wird.",
+          "achte": "Öffne das Beispiel »Labyrinth« und lies das Programm. Welche Regel steht vorn, und was sagt der Text dazu?"
+        },
+        {
+          "id": "aendern",
+          "titel": "Verändern und neu rechnen",
+          "text": "Jedes Beispiel darfst du ändern. Mit »⏩ bis zum Ende« rechnet das Programm durch, mit »↺ neu« rechnet es mit denselben Regeln von vorn.",
+          "achte": "Lass das Labyrinth mit »⏩ bis zum Ende« laufen. Bleibt das Bild gleich, wenn du danach »↺ neu« drückst?",
+          "bei": "erkundet:laeufe"
+        },
+        {
+          "id": "mj",
+          "titel": "Mehr aus MarkovJunior",
+          "text": "Unter »Mehr aus MarkovJunior« findest du weitere Programme aus demselben Vorbild. Sie sind unverändert übertragen, nur die großen Felder sind kleiner.",
+          "achte": "Wähle ein Programm aus der Liste und lies den Namen. Wie, glaubst du, sieht das Bild aus?"
+        }
+      ]
+    },
+    {
+      "id": "labyrinthe",
+      "titel": "Labyrinthe bauen und lösen",
+      "ort": "labyrinthe",
+      "schritte": [
+        {
+          "id": "erzeuger",
+          "titel": "Erst das Labyrinth bauen",
+          "text": "Ein Erzeuger baut das Labyrinth Schritt für Schritt. Der Start ist oben links, das Ziel unten rechts. Die Liste rechts zeigt, was sich der Erzeuger gerade merkt.",
+          "achte": "Wähle den Erzeuger »Backtracker (Tiefensuche)« und klicke ein paarmal auf »⏭ ein Schritt«. Was wird auf der Liste rechts ergänzt?"
+        },
+        {
+          "id": "fertig",
+          "titel": "Das Labyrinth fertig machen",
+          "text": "Solange der Erzeuger arbeitet, fehlen die Löser-Knöpfe. Erst wenn er fertig ist, erscheint darunter die Zeile »Weg suchen«.",
+          "achte": "Klicke auf »⏩ bis zum Ende«. Welche Knöpfe erscheinen nun, und welche Farbe hat die Markierung am Ziel?"
+        },
+        {
+          "id": "loeser",
+          "titel": "Einen Löser laufen lassen",
+          "text": "Ein Löser sucht den Weg vom Start zum Ziel. Die Tiefensuche geht immer den zuletzt entdeckten Gang weiter. Die Breitensuche breitet sich ringförmig aus.",
+          "achte": "Klicke auf »Breitensuche« und lass sie mit »⏩ bis zum Ende« laufen. Welche Zahl steht danach in der Tabelle bei »angeschaut«?",
+          "bei": "erkundet:labyrinthe"
+        },
+        {
+          "id": "rundwege",
+          "titel": "Rundwege",
+          "text": "Unter »danach Wände einreißen« lässt du zusätzliche Wände entfernen. Dann gibt es Schleifen, und ein Weg ist nicht mehr eindeutig.",
+          "achte": "Stelle »danach Wände einreißen« auf 20 und lass das Labyrinth bis zum Ende bauen. Welcher der drei Löser findet dann nicht mehr den kürzesten Weg?"
+        }
+      ]
+    },
+    {
+      "id": "gebaeude",
+      "titel": "Vom Grundriss zum Haus",
+      "ort": "gebaeude",
+      "schritte": [
+        {
+          "id": "haus",
+          "titel": "Aus einer Regel wird ein Haus",
+          "text": "Die Regel eins: WBB=WAW lässt von einer weißen Kreuzung einen Flur wachsen. Die Buchstaben sind Farben: W weiß, B schwarz, A grau. Jede Sackgasse wird ein Zimmer.",
+          "achte": "Schau auf den Grundriss im Kasten rechts. Welche Farbe haben die Zimmer, und wo liegt die Treppe?"
+        },
+        {
+          "id": "zimmer",
+          "titel": "Zimmer besuchen",
+          "text": "Ein Klick auf ein Zimmer schickt die Figur dorthin. Besuchte Zimmer werden grün. Die Treppe bleibt zu, bis alle Zimmer des Stockwerks besucht sind.",
+          "achte": "Besuche alle Zimmer des ersten Stockwerks und klicke dann auf »Treppe«. Was steht unter dem Bild, wenn du zu früh klickst?"
+        },
+        {
+          "id": "ausgang",
+          "titel": "Bis zum Ausgang",
+          "text": "Auf jedem Stockwerk öffnet die Treppe, wenn alle Zimmer besucht sind. Ganz oben heißt der Knopf »Ausgang«.",
+          "achte": "Geh durch alle Stockwerke bis zum Ausgang. Welche Meldung erscheint unter dem Bild, wenn du oben angekommen bist?",
+          "bei": "erkundet:gebaeude"
+        },
+        {
+          "id": "stil",
+          "titel": "Das Aussehen wechseln",
+          "text": "Im Kasten oben wählst du den Stil, zum Beispiel »Beton«. Er ändert das Aussehen der Wände und Böden. Der Grundriss bleibt dabei gleich.",
+          "achte": "Wähle den Stil »Beton« und klicke danach auf »ganzes Haus«. Was sieht anders aus, und was ist gleich geblieben?"
+        }
+      ]
+    }
+  ]
+}

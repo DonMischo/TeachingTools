@@ -1,0 +1,202 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Pixel-Studio",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier zeichnest du Bilder aus einzelnen Pixeln. Ein Pixel ist der kleinste Punkt eines Bildes. Ein Sprite ist eine kleine Figur oder ein Gegenstand aus solchen Pixeln, etwa für ein Spiel.",
+          "achte": "Die Bibliothek zeigt deine Projekte und fertige Beispiele. Öffne ein Beispiel unter »🌟 Beispiele«. Wie groß ist das Bild? Die Zahl steht unten in der Statusleiste."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Zuerst legst du in der Bibliothek ein Projekt an oder öffnest eins. Danach zeichnest du im Editor. Für beide gibt es einen eigenen Rundgang, den du findest, wenn du mich anklickst.",
+          "achte": "Schau in die Bibliothek: Was steht unter »📁 Meine Projekte«, solange du noch kein Projekt hast?"
+        },
+        {
+          "id": "editorteile",
+          "titel": "Was im Editor steht",
+          "text": "Oben sind die Menüs, links der Werkzeugkasten mit den Werkzeugen. Rechts stehen die Felder für Vorschau, Farben und Ebenen. Unten liegt die Zeitleiste mit den Bildern deines Projekts.",
+          "achte": "Öffne ein eigenes Projekt. Welche drei Felder stehen rechts untereinander?"
+        }
+      ]
+    },
+    {
+      "id": "bibliothek",
+      "titel": "Die Bibliothek: Projekte anlegen und holen",
+      "ort": "bibliothek",
+      "schritte": [
+        {
+          "id": "neu",
+          "titel": "Ein neues Projekt",
+          "text": "Im Kasten »✨ Neues Projekt« gibst du einen Namen ein und wählst eine Palette. Die Palette ist die Liste der Farben, mit denen du malen darfst. Das Format darunter legt die Größe in Pixeln fest.",
+          "achte": "Klappe die Liste bei Palette auf. Wie viele Paletten stehen zur Wahl, und welche würdest du für ein Tier nehmen?"
+        },
+        {
+          "id": "beispiele",
+          "titel": "Beispiele ansehen",
+          "text": "Unter »🌟 Beispiele« liegen fertige Bilder. Du kannst sie nur ansehen und abspielen. Mit »Als Kopie bearbeiten« legst du eine eigene Kopie an, die du ändern darfst.",
+          "achte": "Schau dir die Vorschaubilder unter »🌟 Beispiele« an. Welches Beispiel würdest du gern verändern, und was würdest du anders malen?"
+        },
+        {
+          "id": "importieren",
+          "titel": "Ein Bild importieren",
+          "text": "Mit »🖼️ Bild importieren …« holst du ein Bild von deinem Computer. Ein animiertes GIF wird mit allen Bildern übernommen. Ein anderes Bild öffnet einen Dialog, in dem du das Raster einstellst: Ein Raster teilt ein großes Bild in gleich große Felder.",
+          "achte": "Lade ein Bild hoch, das kein GIF ist. Welche Überschrift steht im Dialog über den Einstellungen für das Raster?"
+        },
+        {
+          "id": "meine",
+          "titel": "Deine Projekte",
+          "text": "Unter »📁 Meine Projekte« stehen alle Bilder, die du angelegt hast. Ein Klick auf ein Bild öffnet es. Der Mülleimer 🗑 löscht ein Projekt, vorher fragt das Programm nach.",
+          "achte": "Wie viele Projekte stehen unter »📁 Meine Projekte«? Woran erkennst du an den kleinen Bildern, welches Projekt welches ist?"
+        }
+      ]
+    },
+    {
+      "id": "erste-striche",
+      "titel": "Die ersten Striche",
+      "ort": "editor",
+      "schritte": [
+        {
+          "id": "stift",
+          "titel": "Der Stift",
+          "text": "Der Stift ist beim Öffnen schon ausgewählt. Mit ihm malst du einzelne Pixel. Du findest ihn auch mit der Taste B. Eine Reihe aneinandergrenzender Pixel nennt man einen Strich.",
+          "achte": "Male eine kurze Linie. Lies unten in der Statusleiste die Werte x und y ab, wo dein Zeiger gerade steht. Welche Zahlen zeigt sie?"
+        },
+        {
+          "id": "farben",
+          "titel": "Farben wählen",
+          "text": "Rechts im Feld »🎨 Farben« klickst du eine Farbe an. Sie wird deine linke Farbe, und mit der linken Maustaste malst du in ihr. Der Knopf ⇄ unter den Farben im Werkzeugkasten tauscht die beiden.",
+          "achte": "Klicke eine andere Farbe im Feld an und male einen Strich. Welche Farbe kommt auf die Leinwand?"
+        },
+        {
+          "id": "fuellen",
+          "titel": "Eine Fläche füllen",
+          "text": "Mit dem Werkzeug »Füllen« färbst du eine zusammenhängende Fläche in einer Farbe. Du findest es auch mit der Taste G. Die Füllung hört an Pixeln mit anderer Farbe auf.",
+          "achte": "Zieh mit dem Stift einen geschlossenen Rahmen. Wähle »Füllen« und klicke ins Innere. Bleibt die Füllung innerhalb des Rahmens?"
+        },
+        {
+          "id": "rueckgaengig",
+          "titel": "Zurück und wieder vor",
+          "text": "Mit ↶ nimmst du die letzte Änderung zurück, mit ↷ holst du sie wieder. Auf der Tastatur geht das mit Strg+Z und Strg+Y.",
+          "achte": "Male einen Strich, drücke Strg+Z und danach Strg+Y. Was ist danach auf der Leinwand zu sehen?"
+        }
+      ]
+    },
+    {
+      "id": "formen-auswahl",
+      "titel": "Formen und Auswahl",
+      "ort": "editor",
+      "schritte": [
+        {
+          "id": "rechteck",
+          "titel": "Rechteck und Linie",
+          "text": "Mit »Rechteck« ziehst du ein Rechteck aus Pixeln auf, mit »Linie« eine gerade Linie. Beide gehören zur Gruppe »Formen«. Das kleine Dreieck am Knopf öffnet die übrigen Werkzeuge dieser Gruppe.",
+          "achte": "Wähle »Rechteck« und zieh eins auf. Lies den Hinweis im Einstellungsfeld: Welche Farbe hat der Rand, welche das Innere?"
+        },
+        {
+          "id": "auswahl",
+          "titel": "Eine Auswahl",
+          "text": "Mit dem Werkzeug »Auswahl« ziehst du einen Rahmen um Pixel. Im Menü »Bearbeiten« kannst du die Auswahl ausschneiden, kopieren und einfügen. Dafür gibt es auch Strg+X, Strg+C und Strg+V.",
+          "achte": "Wähle »Auswahl« und zieh einen Rahmen um einen Teil deines Bildes. Klicke dann im Menü »Bearbeiten« auf »Ausschneiden«. Was bleibt an dieser Stelle übrig?"
+        },
+        {
+          "id": "einfuegen",
+          "titel": "Einfügen",
+          "text": "Die ausgeschnittene Auswahl liegt jetzt in der Ablage. Mit »Einfügen« setzt du sie wieder ein. Ein durchsichtiges Pixel hat keine Farbe, dort siehst du den Hintergrund.",
+          "achte": "Klicke im Menü »Bearbeiten« auf »Einfügen«. Erscheint die Auswahl an der alten Stelle oder an einer anderen?"
+        }
+      ]
+    },
+    {
+      "id": "ebenen",
+      "titel": "Ebenen",
+      "ort": "editor",
+      "schritte": [
+        {
+          "id": "was",
+          "titel": "Was sind Ebenen?",
+          "text": "Ein Bild kann aus mehreren Ebenen bestehen, die wie übereinandergelegte Folien sind. Was in der Liste weiter oben steht, liegt über dem, was darunter steht. Alle Ebenen siehst du im Feld »🗂️ Ebenen«.",
+          "achte": "Klick im Feld »🗂️ Ebenen« auf eine andere Ebene und male einen Strich. Welche Ebene ist jetzt markiert, und in welcher malt der Stift?"
+        },
+        {
+          "id": "neu",
+          "titel": "Eine neue Ebene",
+          "text": "Mit dem Knopf ＋ im Kopf des Felds »🗂️ Ebenen« legst du eine neue Ebene an. Sie ist zuerst leer und wird gleich die aktive Ebene.",
+          "achte": "Lege eine neue Ebene an und male einen Strich über eine Stelle, an der schon Pixel sind. Bleibt dein Strich sichtbar, oder verdeckt ihn die alte Ebene?"
+        },
+        {
+          "id": "sichtbar",
+          "titel": "Ausblenden und Deckkraft",
+          "text": "Das Auge 👁 vor einer Ebene blendet sie aus. Der Regler »Deckkraft« macht die aktive Ebene durchscheinend: je kleiner der Wert, desto mehr schimmern die Ebenen darunter durch.",
+          "achte": "Blende die Ebene mit den alten Pixeln aus und wieder ein. Stell dann den Regler »Deckkraft« auf die Hälfte. Was schimmert durch?"
+        }
+      ]
+    },
+    {
+      "id": "bilder-animation",
+      "titel": "Bilder und Animation",
+      "ort": "editor",
+      "schritte": [
+        {
+          "id": "bilder",
+          "titel": "Bilder in einer Reihe",
+          "text": "Ein Bild ist ein einzelnes Standbild, im Spiel nennt man es auch Frame. Viele Bilder hintereinander ergeben eine Animation. Unten in der Zeitleiste »🎞️ Bilder« stehen sie in einer Reihe.",
+          "achte": "Klick auf das zweite Bild der Reihe. Welche Nummer steht danach unten in der Statusleiste?"
+        },
+        {
+          "id": "kopie",
+          "titel": "Bild kopieren",
+          "text": "Mit dem Knopf »⧉ Kopie« legst du hinter dem aktuellen Bild eine Kopie an. So zeichnest du eine Figur Schritt für Schritt weiter.",
+          "achte": "Klick auf »⧉ Kopie« und male im neuen Bild einen Pixel anders. Ist das Bild davor noch unverändert?"
+        },
+        {
+          "id": "dauer",
+          "titel": "Wie lange ein Bild bleibt",
+          "text": "Im Feld »Dauer« stellst du in Millisekunden ein, wie lange dieses Bild angezeigt wird. 1000 Millisekunden sind eine Sekunde. Kleine Zahlen wirken schneller.",
+          "achte": "Stell die Dauer dieses Bildes auf 1000, spiel danach die Animation ab. Dann stell 100 ein und spiel sie erneut ab. Was ändert sich beim Tempo?"
+        },
+        {
+          "id": "zwiebel",
+          "titel": "Zwiebelhaut",
+          "text": "Die Zwiebelhaut lässt das Bild davor und danach durchscheinen. So siehst du, wie sich eine Bewegung von Bild zu Bild ändert. Du findest sie im Menü »Ansicht«.",
+          "achte": "Schalte »🧅 Zwiebelhaut« ein und male im aktuellen Bild einen Pixel dazu. Was siehst du vom Bild davor?"
+        },
+        {
+          "id": "abspielen",
+          "titel": "Abspielen",
+          "text": "Im Menü »Animation« startest du mit »▶ Abspielen« die Reihe der Bilder, danach steht dort »⏸ Anhalten«. Das geht auch mit dem Knopf ▶ im Feld »👀 Vorschau«. Dafür brauchst du mindestens zwei Bilder.",
+          "achte": "Klick auf »▶ Abspielen«. Welches Bild wird zuerst gezeigt, und wie lange bleibt es stehen?"
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "titel": "Exportieren",
+      "ort": "editor",
+      "schritte": [
+        {
+          "id": "dialog",
+          "titel": "Der Exportdialog",
+          "text": "Im Menü »Datei« wählst du »⬇️ Exportieren …«. Ein Pixelbild wird nur ganzzahlig vergrößert und ohne Glätten, damit die Kanten scharf bleiben.",
+          "achte": "Öffne den Dialog. Welche fünf Arten stehen zur Auswahl?"
+        },
+        {
+          "id": "png-gif",
+          "titel": "Einzelbild oder Animation",
+          "text": "»🖼️ PNG« speichert das aktuelle Bild. »🎞️ GIF« speichert die ganze Animation oder nur einen Tag. Ein Tag ist ein Name für einen Abschnitt, etwa »laufen«, den du in der Zeitleiste über den Plus-Knopf anlegst.",
+          "achte": "Wähle »🎞️ GIF«. Erscheint das Feld »Bilder« mit der Auswahl auch dann, wenn du noch keinen Tag angelegt hast?"
+        },
+        {
+          "id": "vergroessern",
+          "titel": "Größer ausgeben",
+          "text": "Mit den Knöpfen unter der Vergrößerung machst du die Ausgabe größer, zum Beispiel ×4. Dann wird jedes Pixel zu einem Block aus vier mal vier Pixeln.",
+          "achte": "Wähle »🖼️ PNG« und dann ×4. Welche Maße nennt die Zeile unter den Knöpfen? Vergleiche sie mit der Größe deines Bildes in der Statusleiste."
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import { SPIELE, type SpielId } from "@/lib/hacking/spiele";
 import { BAUTEILE, EINGAENGE, SPIEL_BAUTEIL, spieleIn, type BauteilId } from "@/lib/hacking/platine";
 import { ERFOLGE, EREIGNIS, lade, markiere, rundeEnde, type Erfolg } from "@/lib/hacking/fortschritt";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 import Platine from "./Platine";
 import Raum from "./Raum";
 import { Konsole, type SpielProps } from "./Konsole";
@@ -53,7 +54,7 @@ const SPIEL: Record<SpielId, ComponentType<SpielProps>> = {
   digipick: Digipick, glyphen: Glyphen, frequenz: Frequenz, strom: Strom, wette: Wette, labyrinth: Labyrinth,
 };
 
-const BAUTEIL_IDS = Object.keys(EINGAENGE) as BauteilId[];
+export const BAUTEIL_IDS = Object.keys(EINGAENGE) as BauteilId[];
 
 export default function Hacking({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
   const fest = wahl(vorgabe, "spiel", SPIELE.map(s => s.id));
@@ -86,6 +87,8 @@ export default function Hacking({ action, vorgabe }: { action?: ReactNode; vorga
   const zurueck = () => { if (!fest) setOffen(null); };
   const betrete = (b: BauteilId) => { setLetzterRaum(b); setLetztesSpiel(null); setRaum(b); markiere(`raum:${b}`); };
   const verlasse = () => { if (raum) setLetzterRaum(raum); setRaum(null); };
+  // Lexis Rundgänge (src/module/hacking/lexi.json): der offene Raum, bei einem Spiel dessen Raum
+  useLexiOrt(raum ?? (offen ? SPIEL_BAUTEIL[offen] : null));
 
   return (
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">

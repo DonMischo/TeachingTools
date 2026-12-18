@@ -1,0 +1,389 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Cyberspace und Platine",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Willkommen im Cyberspace",
+          "text": "Du steckst im Mainboard, dem Innenleben eines Computers, und bist ein Daten-Käfer. Auf der Platine stehen 13 Bauteile, und in jedem warten Hacking-Spiele. Die Spiele zeigen, wie Rechner funktionieren und wie man sich vor Angriffen schützt.",
+          "achte": "Lies auf der Platine die Namen der Bauteile. Welches davon kennst du schon aus deinem eigenen Computer?"
+        },
+        {
+          "id": "platine",
+          "titel": "Platine, Busse und Käfer",
+          "text": "Mit den Pfeiltasten oder WASD fährt der Käfer über die dünnen Leiterbahnen. Die breiten Busse verbinden Bauteile direkt miteinander. Ein Klick auf ein Bauteil fährt dorthin, mit E betrittst du es.",
+          "achte": "Fahre mit dem Käfer zu einem Bauteil, das du noch nicht kennst. Was erfährst du darüber, bevor du es mit E betrittst?"
+        },
+        {
+          "id": "fortschritt",
+          "titel": "Fortschritt im Blick",
+          "text": "Unter der Platine stehen alle Spiele nach Bauteil. Dort zeigt »★ Bestwert« deine beste Punktzahl, und hinter jedem Spiel steht, wie oft du es schon gespielt hast. Jedes Bauteil hat außerdem einen eigenen Rundgang, den du mit einem Klick auf mich findest, sobald du im Bauteil bist.",
+          "achte": "Spiele ein Spiel bis zum Ende. Was steht danach in der Liste unter der Platine hinter diesem Spiel?"
+        }
+      ]
+    },
+    {
+      "id": "vrm",
+      "titel": "Spannungsregler: Nadel und Quickhacks",
+      "ort": "vrm",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Strom in Form bringen",
+          "text": "Der Spannungsregler macht aus der groben Spannung des Netzteils eine ruhige Spannung für den Prozessor. Hier warten zwei Spiele, der Nadel-Hack und die Quickhacks.",
+          "achte": "Fahre zu jeder Station und lies Namen und Vorbild. Welches Vorbild steht bei den Quickhacks?"
+        },
+        {
+          "id": "nadel",
+          "titel": "Nadel-Hack: den Moment treffen",
+          "text": "Eine Nadel pendelt über eine Leiste. Du stoppst sie mit einem Klick oder der Leertaste, am besten in der grünen Zone. Rote Zonen lösen Alarm aus, und bei zwei Alarmen ist die Verbindung weg.",
+          "achte": "Beobachte die Nadel in der ersten und in der zweiten Runde, bevor du stoppst. Was ist anders?"
+        },
+        {
+          "id": "quickhack",
+          "titel": "Quickhacks: Energie einteilen",
+          "text": "Jeder Hack kostet RAM, deine Energie, die in der Kopfzeile als Kästchen steht. In einem Zug darfst du mehrere Hacks nutzen, danach klickst du auf »Zug beenden«. Dann sind die Gegner dran.",
+          "achte": "Lies bei jedem Gegner die Zeile »Als Nächstes«. Welcher Gegner greift zuerst an, und wie viel RAM bleibt dir noch?"
+        }
+      ]
+    },
+    {
+      "id": "kuehlung",
+      "titel": "Kühler: Rohre und Digipick",
+      "ort": "kuehlung",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Wärme ableiten",
+          "text": "Rechnen erzeugt Wärme. Kühlkörper und Lüfter führen sie ab, sonst schaltet sich der Chip herunter. Hier stehen die Rohrleitung und der Digipick.",
+          "achte": "Fahre zu beiden Stationen. Welche Namen stehen dort, und welches Vorbild wird jeweils genannt?"
+        },
+        {
+          "id": "rohre",
+          "titel": "Rohrleitung: Strom umleiten",
+          "text": "Ein Raster aus Rohrstücken, die du mit einem Klick drehst. Der Datenstrom soll von der Quelle links oben zum Ziel rechts unten fließen. Es gibt drei Leitungen, jede ist größer als die vorige.",
+          "achte": "Klicke ein einziges Rohrstück an. Wie verändert sich die Zahl hinter »KLICKS«, und was zeigt die Anzeige daneben?"
+        },
+        {
+          "id": "digipick",
+          "titel": "Digipick: Ringe drehen",
+          "text": "Das Schloss hat Ringe mit Lücken. Du wählst einen Dietrich und drehst ihn mit ← und →. Passt er, setzt du ihn mit Enter ein. Die Zeit läuft dabei.",
+          "achte": "Wähle einen Dietrich und lies den Hinweis unter den Dietrichen. Was steht dort, wenn er passt, und was, wenn nicht?"
+        }
+      ]
+    },
+    {
+      "id": "ram",
+      "titel": "Arbeitsspeicher: Bits, Abgleich, Protokoll",
+      "ort": "ram",
+      "schritte": [
+        {
+          "id": "bits",
+          "titel": "Bits im Speicher",
+          "text": "Jede Zelle des Speichers hält ein Bit, also eine 0 oder eine 1. Im Bit-Schalter stellst du eine Zahl aus Bits ein: Jeder Schalter hat einen Wert, und die eingeschalteten Werte werden addiert.",
+          "achte": "Schalte im Bit-Schalter nur einen einzigen Schalter an. Welcher Wert steht darunter, und was zeigt die Summe?"
+        },
+        {
+          "id": "abgleich",
+          "titel": "Code-Abgleich: genau hinsehen",
+          "text": "Links steht ein Zielcode. Im Feld stehen fast gleiche Blöcke, und genau einer passt vollständig. Ein falscher Block kostet drei Sekunden der Zeit.",
+          "achte": "Vergleiche den Zielcode mit einem Block Zeichen für Zeichen. Wo fallen dir die ersten Unterschiede auf?"
+        },
+        {
+          "id": "breach",
+          "titel": "Breach-Protokoll: Codes verketten",
+          "text": "Du wählst Felder abwechselnd in einer Zeile und in einer Spalte. Die Codes landen im Puffer. Eine Folge zählt nur, wenn sie am Stück im Puffer steht, und die Zeit startet mit deinem ersten Feld.",
+          "achte": "Lies den Hinweis unter der Matrix. Geht es als Nächstes in der Spalte oder in der Zeile weiter?"
+        },
+        {
+          "id": "segmente",
+          "titel": "Segment-Hack: der Akku zählt",
+          "text": "Du ziehst ein Segment über das Rad, überquerte Felder rücken nach. Drei gleiche Segmente in einer Reihe verschmelzen zur nächsten Stufe. Jeder Zug kostet Akku, auch wenn sich nichts verschmilzt.",
+          "achte": "Zähle die Züge am Balken »AKKU«. Welche Züge verbrauchen Akku, obwohl nichts passiert?"
+        }
+      ]
+    },
+    {
+      "id": "bios",
+      "titel": "BIOS: Terminal und Passwörter",
+      "ort": "bios",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Passwörter raten und knacken",
+          "text": "Das BIOS startet als Erstes beim Einschalten und kann mit einem Passwort geschützt sein. Hier stehen zwei Spiele, eines zum Raten eines Passworts und eines zum Knacken vieler Passwörter.",
+          "achte": "Lies die beiden Namen. Welches Spiel passt zum Raten, welches zur Rechenzeit?"
+        },
+        {
+          "id": "terminal",
+          "titel": "Terminal: Wörter ausschließen",
+          "text": "Zwischen dem Datenmüll steht ein Passwort, und alle Wörter haben die gleiche Länge. Nach jedem falschen Wort zeigt die Zahl im Protokoll, an wie vielen Stellen es mit dem Passwort übereinstimmt. Du hast vier Versuche.",
+          "achte": "Wähle ein Wort und lies die Zahl im Protokoll. Welche Stellen stimmen, und welche anderen Wörter kämen dafür infrage?"
+        },
+        {
+          "id": "klammer",
+          "titel": "Klammer-Tricks",
+          "text": "Die gelben Klammerpaare sind Tricks: Sie entfernen ein falsches Wort oder füllen deine Versuche wieder auf. Jedes Paar wirkt nur einmal.",
+          "achte": "Lies, was ein Klick im Protokoll bewirkt. Wie viele gelbe Klammerpaare liegen im Datenmüll?"
+        },
+        {
+          "id": "passwort",
+          "titel": "Passwort-Knacker: Rechenzeit",
+          "text": "Sechs erfundene Konten haben ihr Passwort nur als Hash gespeichert, also als Fingerabdruck. Du hast eine begrenzte Rechenzeit und wählst jedes Mal einen Angriff. Ein Wörterbuch ist schnell, Durchprobieren braucht umso länger, je länger das Passwort ist.",
+          "achte": "Vergleiche die Dauer von »Wörterbuch« mit der Dauer von »Durchprobieren«. Was ändert sich, wenn du die Länge höher stellst?"
+        }
+      ]
+    },
+    {
+      "id": "tpm",
+      "titel": "Sicherheitschip: Zahlenschloss und Chiffre",
+      "ort": "tpm",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Schlüssel und Geheimtexte",
+          "text": "Der Sicherheitschip bewahrt Schlüssel in einem abgeschotteten Chip auf. Hier knackst du einen Zahlencode aus Symbolen und einen verschlüsselten Text.",
+          "achte": "Öffne das Zahlenschloss. Wie viele Versuche hast du, und wo steht das?"
+        },
+        {
+          "id": "schloss",
+          "titel": "Zahlenschloss: Treffer und Beinahe",
+          "text": "Der Code besteht aus vier Symbolen, die sich wiederholen dürfen. Nach jedem Versuch zeigt das Schloss »Treffer«: richtiges Symbol am richtigen Platz. »Beinahe« heißt: richtiges Symbol am falschen Platz.",
+          "achte": "Ändere in deinem nächsten Versuch nur ein Symbol und lass die anderen gleich. Was passiert mit Treffer und Beinahe?"
+        },
+        {
+          "id": "caesar",
+          "titel": "Chiffre: das Alphabet verschieben",
+          "text": "Beim Caesar-Verfahren wird jeder Buchstabe um die gleiche Zahl im Alphabet verschoben. Mit den Knöpfen zum Verschieben drehst du die Zahl, bis der Klartext lesbar ist.",
+          "achte": "Stelle eine Verschiebung ein und lies den Klartext darunter. Welcher Balken im Diagramm ist der höchste?"
+        },
+        {
+          "id": "vigenere",
+          "titel": "Vigenère: drei Schlüsselbuchstaben",
+          "text": "Bei der dritten Nachricht verschiebt jeder Buchstabe anders, aber im Takt von drei. Wenn du nur jeden dritten Buchstaben betrachtest, ist es wieder ein einfaches Verschieben. Jeder Schlüsselbuchstabe hat einen eigenen Kasten mit Pfeilen.",
+          "achte": "Drehe einen Schlüsselbuchstaben, bis die hellen Balken zu den gestrichelten passen. Bei welchem Wert ist das so?"
+        }
+      ]
+    },
+    {
+      "id": "lan",
+      "titel": "Netzwerk: Datenstrom und Phishing",
+      "ort": "lan",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Daten verlassen den Rechner",
+          "text": "Über den Netzwerkanschluss laufen Daten als Pakete, auch jede E-Mail. Hier stehen ein Datenstrom, bei dem du Paketen ausweichst, und der Phishing-Check mit Mails.",
+          "achte": "Fahre zu beiden Stationen und lies die Namen. Welches Spiel dreht sich um Mails?"
+        },
+        {
+          "id": "datenstrom",
+          "titel": "Datenstrom: im Takt bleiben",
+          "text": "Jeder Zug lässt alle Spuren einen Takt weiterlaufen, auch wenn du wartest. Steht danach ein Paket auf deinem Feld, verlierst du ein Leben und beginnst von vorn.",
+          "achte": "Drücke erst nur »warten« und beobachte, wie sich die Pakete ▓ verschieben. Gibt es eine Lücke, die immer wieder frei wird?"
+        },
+        {
+          "id": "phishing",
+          "titel": "Phishing-Check: Mails prüfen",
+          "text": "Im Postfach liegen acht Mails. Klicke alles an, was dir verdächtig vorkommt, zum Beispiel den Absender oder eine Drohung. Danach entscheidest du, ob die Mail echt oder Phishing ist.",
+          "achte": "Fahre bei einer Mail mit Link mit der Maus über den Link, ohne zu klicken. Was steht bei »Linkziel«, und passt es zum Absender?"
+        },
+        {
+          "id": "alltag",
+          "titel": "Im Alltag",
+          "text": "Prüfe den vollständigen Absender, auch wenn der Name vertraut klingt. Verlangt eine Nachricht Passwörter oder Geld, frag über einen eigenen Weg nach, nicht über den Link in der Mail.",
+          "achte": "Denk an die letzte Mail, die dich unter Druck gesetzt hat. Was hättest du vor einem Klick prüfen können?"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "titel": "Audio: Anruf und Frequenz",
+      "ort": "audio",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Stimme und Welle",
+          "text": "Der Audio-Chip tastet eine Welle ab und macht daraus Zahlen. Auch ein Mensch lässt sich am Telefon täuschen. Hier stehen ein Anruf und ein Frequenz-Scanner.",
+          "achte": "Fahre zu beiden Stationen. Bei welchem Spiel geht es um Worte, bei welchem um Wellen?"
+        },
+        {
+          "id": "anruf",
+          "titel": "Der Anruf: vorbereiten",
+          "text": "Du rufst als falscher IT-Support an. Vor dem Gespräch sammelst du Infos, zum Beispiel Namen. Im Gespräch zeigen zwei Balken, wie sehr dir das Gegenüber misstraut und wie sehr es dir vertraut.",
+          "achte": "Lies den Bereich »GESAMMELTE INFOS« und die Balken »MISSTRAUEN«. Wie viele Infos hast du, bevor du den ersten Satz sagst?"
+        },
+        {
+          "id": "erkennen",
+          "titel": "Der Anruf: woran man ihn erkennt",
+          "text": "Hier geht es um Vertrauen, nicht um Technik. Ein Anrufer, der Namen und Nummern kennt, wirkt echt. Im Alltag gilt: Nenne am Telefon nie dein Passwort und rufe bei Zweifeln über eine bekannte Nummer zurück.",
+          "achte": "Beobachte nach jedem Satz die Balken. Bei welchem Satz ändert sich einer der beiden?"
+        },
+        {
+          "id": "frequenz",
+          "titel": "Frequenz-Scanner: Welle einstellen",
+          "text": "Ein Funksignal ist versteckt. Mit den Reglern stellst du deine Welle so ein, dass sie auf der gestrichelten Zielwelle liegt. Dann hältst du sie kurz dort, bis »HALTEN« zählt.",
+          "achte": "Stelle nur die Frequenz ein. Wie verändert sich die SIGNALSTÄRKE, wenn sich die Wellen annähern?"
+        }
+      ]
+    },
+    {
+      "id": "cpu",
+      "titel": "Prozessor: Assembler, Schaltkreis, Gatter",
+      "ort": "cpu",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Rechnen aus Gattern",
+          "text": "Der Prozessor rechnet, indem er einfache Schalter verknüpft, die Logikgatter. Hier stehen drei Spiele: ein winziger Prozessor zum Programmieren, ein Lichterrätsel und der Bau der Gatter.",
+          "achte": "Fahre zu allen drei Stationen. Welches der Spiele verlangt, dass du ein Programm schreibst?"
+        },
+        {
+          "id": "assembler",
+          "titel": "Assembler: Zeile für Zeile",
+          "text": "Der Prozessor führt die Befehle von oben nach unten aus, und zwar für jede Zahl von vorn. ACC ist sein Rechenfeld, BAK ein Merkzettel. Wie ein Programm abläuft, siehst du unter »Schritt für Schritt«.",
+          "achte": "Öffne den Ablauf, lass das Programm leer und klicke einmal auf »▶ Schritt«. Was erscheint danach im Text darunter?"
+        },
+        {
+          "id": "schaltkreis",
+          "titel": "Schaltkreis: Lichter schalten",
+          "text": "Ein Klick schaltet einen Knoten und seine Nachbarn um. Am Rand gibt es weniger Nachbarn, deshalb ändern sich dort weniger Lichter. Ziel ist, dass alle Knoten leuchten, mit möglichst wenigen Klicks.",
+          "achte": "Klicke einen Knoten in einer Ecke an. Wie viele Lichter ändern sich, und welche sind es?"
+        },
+        {
+          "id": "gatter",
+          "titel": "Logikgatter: aus NAND alles bauen",
+          "text": "Mit dem Gatter NAND allein lassen sich alle anderen Gatter bauen. Jedes fertige Gatter darfst du danach benutzen. Die Wahrheitstabelle zeigt, ob deine Schaltung stimmt, und der Tipp hilft, wenn du nicht weiterkommst.",
+          "achte": "Lies die Wahrheitstabelle Zeile für Zeile. Bei welcher Eingabe steht hinter deiner Schaltung ein ✖?"
+        }
+      ]
+    },
+    {
+      "id": "chipsatz",
+      "titel": "Chipsatz: Knoten, Wette und Glyphen",
+      "ort": "chipsatz",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Ein Netz aus Knoten",
+          "text": "Der Chipsatz ist der Verkehrsknoten, der Prozessor, Speicher und Anschlüsse verbindet. Hier stehen drei Spiele, die alle mit einem Netz aus Knoten arbeiten oder mit Wahrscheinlichkeiten.",
+          "achte": "Fahre zu allen drei Stationen. Was verrät dir der Name jeweils, bevor du das Spiel öffnest?"
+        },
+        {
+          "id": "knoten",
+          "titel": "Knoten-Übernahme: Alarm im Blick",
+          "text": "Du startest bei deinem Knoten und übernimmst Nachbarn, deren Ränder leuchten. Der Alarm steigt, und zwar immer schneller. Feste Knoten dauern lange, Datenknoten senken den Alarm.",
+          "achte": "Wähle »Human Revolution« und lies die Sekundenzahl unter jedem Knoten. Welcher Knoten ist schnell, welcher langsam?"
+        },
+        {
+          "id": "wette",
+          "titel": "Knoten-Wette: Chancen multiplizieren",
+          "text": "Jeder Knoten gelingt nur mit einer bestimmten Wahrscheinlichkeit, und ein Fehlschlag sperrt ihn für immer. Für mehrere Schritte multiplizierst du die Chancen. Drei Knoten mit je 80 Prozent gelingen zusammen nur zu etwa 51 Prozent.",
+          "achte": "Lies die Zahl unter »BESTE WEG-CHANCE JETZT«, bevor du einen Knoten anklickst. Wie ändert sie sich nach einem Fehlschlag?"
+        },
+        {
+          "id": "glyphen",
+          "titel": "Glyphen: jede Zeile und Spalte einmal",
+          "text": "Fülle das Raster so, dass jedes Zeichen in jeder Zeile und jeder Spalte genau einmal vorkommt. Rote Felder zeigen Doppelungen. Du klickst ein Feld an und wählst im Menü ein Zeichen, oder du nimmst einen Stift.",
+          "achte": "Suche in einer Zeile das Zeichen, das noch fehlt. Welche Felder der Zeile sind schon belegt?"
+        }
+      ]
+    },
+    {
+      "id": "ssd",
+      "titel": "Massenspeicher: Konsole und Login",
+      "ort": "ssd",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Dateien und Ordner",
+          "text": "Die SSD bewahrt Dateien und Ordner auch ohne Strom auf. Hier stehen zwei Spiele, in denen du mit Befehlen und mit einer Anmeldung arbeitest.",
+          "achte": "Lies die beiden Vorbild-Namen. Welches der Spiele arbeitet mit Befehlen, welches mit einer Anmeldung?"
+        },
+        {
+          "id": "befehle",
+          "titel": "Konsole: Ordner und Dateien",
+          "text": "Der Server ist hier ein Dateibaum. Mit ls siehst du, was in einem Ordner liegt, mit cd wechselst du den Ordner, und mit cat liest du eine Datei. Tab ergänzt Namen, ↑ holt frühere Befehle zurück.",
+          "achte": "Gib »help« ein und lies die Liste. Welcher Befehl zeigt dir den Inhalt eines Ordners?"
+        },
+        {
+          "id": "anmelden",
+          "titel": "Konsole: vorsichtig anmelden",
+          "text": "Die Anleitung oben sagt dir, wie du dich anmeldest. Nach drei Fehlversuchen ist das Konto gesperrt. Jede Ausgabe im Terminal sagt dir, was passiert ist.",
+          "achte": "Gib eine Anmeldung mit falschen Daten ein. Was schreibt das Terminal, und wie viele Versuche zählt es?"
+        },
+        {
+          "id": "login",
+          "titel": "Login-Lücke: eine Abfrage im Blick",
+          "text": "Die erfundene Datenbank prüft deinen Login mit einer Abfrage, in die deine Eingabe hineinkopiert wird. Die gelben Stellen zeigen, wo deine Eingabe landet. Fremde Systeme darfst du nicht angreifen, nur dieses erfundene Beispiel.",
+          "achte": "Tippe im Namensfeld etwas Ungewöhnliches ein, zum Beispiel ein Sonderzeichen. Wo endet dein Text in der gelben Stelle?"
+        }
+      ]
+    },
+    {
+      "id": "gpu",
+      "titel": "Grafikkarte: Matrix-Lauf und Labyrinth",
+      "ort": "gpu",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Viele Aufgaben gleichzeitig",
+          "text": "Die Grafikkarte rechnet viele einfache Aufgaben gleichzeitig. Hier stehen ein Lauf durch ein Netz voller Wächter und ein Labyrinth aus Wänden.",
+          "achte": "Welches der beiden Spiele hat im Namen ein Labyrinth?"
+        },
+        {
+          "id": "ice",
+          "titel": "Matrix-Lauf: Wächter voraus",
+          "text": "Du ziehst, danach ziehen die ICE-Wächter. Das nächste Feld eines Wächters ist mit einem kleinen Kreis markiert. Berühre keinen Wächter, auf dem Weg zum Host kannst du Daten sammeln.",
+          "achte": "Warte mit der Leertaste einen Zug und beobachte den Kreis. Auf welches Feld zieht der Wächter danach?"
+        },
+        {
+          "id": "labyrinth",
+          "titel": "Signal-Labyrinth: halten und steuern",
+          "text": "Der Datenimpuls rollt nur, solange du eine Pfeiltaste oder WASD hältst. Lässt du los, bleibt er stehen. Unterwegs liegen Datenkristalle, die Bonuspunkte bringen.",
+          "achte": "Halte eine Taste kurz und lass sie dann los. Bleibt der Impuls sofort stehen oder rollt er weiter?"
+        }
+      ]
+    },
+    {
+      "id": "pcie",
+      "titel": "Steckplatz PCIe: Server-Lauf",
+      "ort": "pcie",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Datenspuren",
+          "text": "Über den PCIe-Steckplatz laufen Daten gleichzeitig auf mehreren Spuren. Hier wartet ein Arcade-Lauf durch den Server: Du sammelst Daten und weichst Firewalls aus.",
+          "achte": "Öffne das Spiel und lies die Anleitung oben. Welche Symbole sind Daten, welche sind Firewalls?"
+        },
+        {
+          "id": "lauf",
+          "titel": "Server-Lauf: deine Spur halten",
+          "text": "Die Pakete fallen von oben herab. Du bewegst dich mit den Pfeiltasten oder mit A und D in eine andere Spur. Du hast drei Leben, und nach 70 Takten ist der Lauf vorbei.",
+          "achte": "Drücke »Start« und beobachte zwei Takte, ohne dich zu bewegen. Welches Symbol kommt in deiner Spur zuerst an?"
+        }
+      ]
+    },
+    {
+      "id": "netzteil",
+      "titel": "Stromanschluss: Strom umleiten",
+      "ort": "netzteil",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Strom verteilen",
+          "text": "Das Netzteil liefert nur eine begrenzte Menge Strom. Die Stromschiene verteilt sie an alle Bauteile. Im Spiel »Strom umleiten« verteilst du den Strom selbst auf die Systeme.",
+          "achte": "Sieh dir die Anzeige ENERGIE an. Wie viele Einheiten sind belegt, bevor du etwas einschaltest?"
+        },
+        {
+          "id": "stationen",
+          "titel": "Stationen und Regeln",
+          "text": "Du schaltest Systeme an und aus. Jede Station hat Regeln, und manche Systeme brauchen andere, um zu laufen. Wenn alles passt, prüfst du mit »▶ Strom schalten«.",
+          "achte": "Lies die Regeln der ersten Station, bevor du etwas anklickst. Welches System braucht ein anderes, damit es läuft?"
+        }
+      ]
+    }
+  ]
+}

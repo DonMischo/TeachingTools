@@ -20,7 +20,8 @@ import Buehne, { type Pinsel } from "./Buehne";
 import TexturSynthese from "./TexturSynthese";
 import { zeichneKachel } from "./zeichnen";
 import { SimKopf } from "@/components/SimKopf";
-import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
+import { ereignisName, useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Reiter = "kacheln" | "vorlage" | "textur" | "erklaerung";
 const REITER: { id: Reiter; icon: string; label: string }[] = [
@@ -29,6 +30,7 @@ const REITER: { id: Reiter; icon: string; label: string }[] = [
   { id: "textur", icon: "🧵", label: "Textur" },
   { id: "erklaerung", icon: "📘", label: "So geht's" },
 ];
+export const BLAETTER = REITER;
 const GROESSEN = [10, 16, 24, 32];
 
 const chip = (an: boolean) =>
@@ -60,7 +62,14 @@ function mische(w: Welle, i: number, farbe: (p: number) => [number, number, numb
 export default function Wellenkollaps({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
   const fest = wahl(vorgabe, "reiter", REITER.map(r => r.id));
   const [reiter, setReiter] = useState<Reiter>(fest ?? "kacheln");
-  const { melden } = useStandMelden("wfc", REITER.find(r => r.id === reiter)!.label);
+  const { melden: fuerSitzung } = useStandMelden("wfc", REITER.find(r => r.id === reiter)!.label);
+  // Lexis Rundgänge (src/module/wfc/lexi.json): welches Blatt, und wann ein Lauf fertig ist
+  useLexiOrt(reiter);
+  const lexi = useLexiEreignis();
+  const melden = useMemo<Melden>(() => ({
+    ...fuerSitzung,
+    erkundet: (text, zaehler) => { fuerSitzung.erkundet(text, zaehler); if (zaehler) lexi(ereignisName("erkundet", zaehler)); },
+  }), [fuerSitzung, lexi]);
   return (
     <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">

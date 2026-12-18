@@ -1,0 +1,148 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Bilder aus Regeln",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier wächst ein Bild aus vielen kleinen Teilen. Jedes Teil passt an seine Nachbarn, und einfache Regeln sorgen dafür.",
+          "achte": "Wo hast du schon Landschaften oder Muster gesehen, die ein Computer selbst erzeugt hat, etwa in einem Spiel?"
+        },
+        {
+          "id": "woerter",
+          "titel": "Kachel und Regel",
+          "text": "Eine Kachel ist ein kleines Quadrat mit einem Muster. Eine Regel sagt, welche Kacheln nebeneinander passen.",
+          "achte": "Öffne das Blatt »Kacheln« und lies den Satz unter der Auswahl. Welche Teile einer Kachel müssen zueinander passen?"
+        },
+        {
+          "id": "nachbar-zufall",
+          "titel": "Nachbar und Zufall",
+          "text": "Ein Nachbar ist die Zelle rechts, links, oben oder unten. Der Zufall entscheidet, welches Muster eine Zelle bekommt. Häufige Muster kommen öfter vor.",
+          "achte": "Zähl im Blatt »Kacheln« die Nachbarn einer Zelle in der Mitte des Feldes. Wie viele sind es?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit dem Blatt »Kacheln« an. Dort siehst du jeden Schritt einzeln. Danach kommen »Vorlage« und »Textur«.",
+          "achte": "Klicke oben auf »Kacheln«, dann auf mich, und folge dem Rundgang dort."
+        }
+      ]
+    },
+    {
+      "id": "kacheln",
+      "titel": "Kacheln: Schritt für Schritt",
+      "ort": "kacheln",
+      "schritte": [
+        {
+          "id": "leeres-feld",
+          "titel": "Das leere Feld",
+          "text": "Am Anfang kann jede Zelle jedes Muster bekommen. Deshalb hat jede Zelle dieselbe Mischfarbe aus allen Mustern, die noch möglich sind.",
+          "achte": "Schau auf das leere Feld. Sind alle Zellen gleich gefärbt, oder gibt es Unterschiede?"
+        },
+        {
+          "id": "schritt",
+          "titel": "Ein Schritt",
+          "text": "Ein Schritt legt eine Zelle fest: Sie bekommt genau eine Kachel und wird gelb umrandet. Ihre Nachbarn verlieren danach alle Kacheln, die nicht mehr passen.",
+          "achte": "Klicke einmal auf »⏭ ein Schritt«. Welche Zelle ist jetzt gelb umrandet, und wie viele Zellen sind noch offen?"
+        },
+        {
+          "id": "zufall",
+          "titel": "Zufall mit Nummer",
+          "text": "Der Zufall bestimmt, welche Kachel eine Zelle bekommt. Auf dem Knopf »🎲 Zufall« steht eine Zahl. Mit derselben Zahl kommt immer dasselbe Bild heraus.",
+          "achte": "Klicke »↺ neu« und dann »▶ abspielen«, bis das Bild fertig ist. Merk dir das Bild und wiederhole beides. Ist es dasselbe? Klicke danach auf »🎲 Zufall« und vergleiche noch einmal."
+        },
+        {
+          "id": "festlegen",
+          "titel": "Vorher festlegen",
+          "text": "Du kannst Zellen festlegen, bevor das Programm losläuft. Mit »festlegen« wechselst du in den Modus, mit einem Pinsel tippst du Zellen an. Den Rest füllt das Programm passend aus.",
+          "achte": "Wähle »festlegen«, dann den Pinsel »Wasser« und klicke »ganzer Rand«. Lass mit »bis zum Ende« fertig laufen. Was liegt in der Mitte des Bildes?",
+          "bei": "erkundet:fertig"
+        },
+        {
+          "id": "moeglichkeiten",
+          "titel": "Die Zahl zeigt die Auswahl",
+          "text": "Mit »Möglichkeiten« steht in jeder offenen Zelle, wie viele Kacheln dort noch passen. Je kleiner die Zahl, desto weniger bleibt übrig.",
+          "achte": "Klicke »↺ neu«, schalte »Möglichkeiten« ein und dann »⏭ ein Schritt«. Welche offene Zelle hat die kleinste Zahl?"
+        }
+      ]
+    },
+    {
+      "id": "vorlage",
+      "titel": "Vorlage: aus einem Bild lernen",
+      "ort": "vorlage",
+      "schritte": [
+        {
+          "id": "muster",
+          "titel": "Aus einem kleinen Bild lernen",
+          "text": "Die Vorlage ist ein kleines Bild aus farbigen Feldern. Das Programm schaut sich alle Ausschnitte davon an und baut nur Bilder, die aus solchen Ausschnitten bestehen.",
+          "achte": "Zähl die Felder der Vorlage in einer Zeile. Wie viele sind es?"
+        },
+        {
+          "id": "malen",
+          "titel": "Malen verändert das Lernen",
+          "text": "Unter der Vorlage wählst du eine Farbe und tippst ein Feld an. Die Vorlage ist dann anders, und das Programm lernt neu.",
+          "achte": "Male ein Feld in einer anderen Farbe. Ändert sich die Zahl oben in der Leiste, die sagt, wie viele Ausschnitte gelernt wurden?"
+        },
+        {
+          "id": "ausschnitt",
+          "titel": "Ausschnitte und Drehungen",
+          "text": "»Ausschnitt« legt fest, wie groß die Stücke sind, die das Programm zählt: 2×2 oder 3×3 Felder. Mit »auch gedreht & gespiegelt« kommen die gedrehten und gespiegelten Stücke dazu.",
+          "achte": "Stelle »Ausschnitt« auf 2×2 und merk dir die Zahl oben in der Leiste. Stelle dann 3×3 ein. Wird die Zahl größer oder kleiner?"
+        },
+        {
+          "id": "lauf",
+          "titel": "Das Bild entsteht",
+          "text": "Mit »bis zum Ende« läuft das Verfahren, bis jede Zelle festliegt. Jeder Ausschnitt im fertigen Bild ist einer, den das Programm aus der Vorlage gelernt hat.",
+          "achte": "Lass das Bild mit »bis zum Ende« fertig werden. Findest du runde Höhlen darin wieder, so wie in der Vorlage?",
+          "bei": "erkundet:fertig"
+        },
+        {
+          "id": "rand",
+          "titel": "Einen Rand vorgeben",
+          "text": "Wie bei den Kacheln kannst du Zellen festlegen. Mit »festlegen« und dem Knopf »ganzer Rand« bekommt das Bild einen vorgegebenen Rand.",
+          "achte": "Wähle »festlegen« und klicke »ganzer Rand« mit dem Pinsel, der schon markiert ist. Lass das Bild mit »bis zum Ende« noch einmal fertig werden. Was ist jetzt am Rand anders als vorher?"
+        }
+      ]
+    },
+    {
+      "id": "textur",
+      "titel": "Textur: Pixel für Pixel",
+      "ort": "textur",
+      "schritte": [
+        {
+          "id": "probe",
+          "titel": "Eine Probe kopieren",
+          "text": "Hier gibt es keine Kacheln und keine harten Regeln. Die Probe ist ein kleines Stück Oberfläche, und das Ergebnis wird Pixel für Pixel aus ihr kopiert.",
+          "achte": "Schau auf die Probe und auf das Ergebnis. Erkennst du im Ergebnis dieselben Formen wieder, die in der Probe vorkommen?"
+        },
+        {
+          "id": "oberflaeche",
+          "titel": "Probe wählen",
+          "text": "Unter »Probe« wählst du eine Oberfläche oder eine Vorlage. Ein Stern (★) heißt, dass diese Fläche auch im Gebäude so entsteht.",
+          "achte": "Wähle eine Oberfläche mit Stern und eine ohne. Welche von beiden zeigt im Text unter der Probe, dass sie Linien hat?"
+        },
+        {
+          "id": "lauf",
+          "titel": "Pixel in zufälliger Reihenfolge",
+          "text": "Die Pixel werden in zufälliger Reihenfolge gefüllt. Mit »Tempo« stellst du ein, wie schnell das geht.",
+          "achte": "Stelle »Tempo« auf »langsam« und schau eine Weile zu. Wo fängt das Bild an: oben links oder irgendwo sonst?"
+        },
+        {
+          "id": "fertig",
+          "titel": "Bis es fertig ist",
+          "text": "Das Ergebnis entsteht in Runden: Nach der ersten Runde geht das Programm noch einmal über alle Pixel und bessert Stellen aus, die schlecht zu ihren Nachbarn passen. Die Karte zum Nahtlos-Prüfen füllt sich erst, wenn alles fertig ist.",
+          "achte": "Klicke auf »🎲 Neu« und warte, bis oben »fertig« steht. Was ändert sich in der zweiten Runde noch am Bild?",
+          "bei": "erkundet:texturen"
+        },
+        {
+          "id": "naht",
+          "titel": "Nahtlos?",
+          "text": "Die Karte »Nahtlos? 2×2 aneinandergelegt« zeigt das Ergebnis viermal nebeneinander. So siehst du, ob die Ränder zusammenpassen.",
+          "achte": "Schau auf die Stelle, an der die vier Bilder zusammenstoßen. Ist dort eine Naht oder ein Bruch zu sehen?"
+        }
+      ]
+    }
+  ]
+}

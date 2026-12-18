@@ -18,7 +18,9 @@ import Labyrinthe from "./Labyrinthe";
 import GebaeudeDemo from "./GebaeudeDemo";
 import Beispiele from "./Beispiele";
 import { SimKopf } from "@/components/SimKopf";
-import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 import { kontoSchluessel } from "@/lib/person";
 
 type Reiter = "lehrgang" | "raetsel" | "labor" | "beispiele" | "labyrinthe" | "gebaeude";
@@ -31,6 +33,7 @@ const REITER: { id: Reiter; icon: string; label: string }[] = [
   { id: "labyrinthe", icon: "🌀", label: "Labyrinthe" },
   { id: "gebaeude", icon: "🏢", label: "Gebäude" },
 ];
+export const BLAETTER = REITER;
 
 const chip = (an: boolean) =>
   `px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${an ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`;
@@ -48,7 +51,14 @@ export default function RegelLabor({ action, vorgabe }: { action?: ReactNode; vo
   const festeStation = vorWahl(vorgabe, "station", STATIONEN.map(s => s.id));
   const festesRaetsel = vorWahl(vorgabe, "raetsel", RAETSEL.map(r => r.id));
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "lehrgang");
-  const { melden } = useStandMelden("regeln", REITER.find(r => r.id === reiter)!.label);
+  const { melden: fuerSitzung } = useStandMelden("regeln", REITER.find(r => r.id === reiter)!.label);
+  // Lexis Rundgänge (src/module/regeln/lexi.json): welcher Reiter, und wann ein Lauf zu Ende ist
+  useLexiOrt(reiter);
+  const lexi = useLexiEreignis();
+  const melden = useMemo<Melden>(() => ({
+    ...fuerSitzung,
+    erkundet: (text, zaehler) => { fuerSitzung.erkundet(text, zaehler); if (zaehler) lexi(ereignisName("erkundet", zaehler)); },
+  }), [fuerSitzung, lexi]);
   return (
     <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">

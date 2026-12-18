@@ -24,6 +24,7 @@ import { useDialog } from "./Dialog";
 import { SimKopf } from "@/components/SimKopf";
 import { mitLog, useSimStand } from "@/hooks/useSimStand";
 import { leererPixelStand } from "@/lib/pixel/sitzung";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 
 export default function PixelStudio({ action, zugang }: { action?: ReactNode; zugang?: MausZugang }) {
@@ -39,6 +40,7 @@ export default function PixelStudio({ action, zugang }: { action?: ReactNode; zu
     aendern(s => mitLog({ ...s, angelegt: s.angelegt + (wie === "angelegt" ? 1 : 0) },
       `${o.fremd ? "Angesehen" : wie === "angelegt" ? "Neues Projekt" : "Geöffnet"}: »${o.name}« (${o.daten.breite}×${o.daten.hoehe})`));
   };
+  useLexiOrt(offen ? "editor" : "bibliothek"); // Lexis Rundgänge (src/module/pixel/lexi.json)
 
   if (offen) return (
     <Editor key={offen.id} id={offen.id} name={offen.name} daten={offen.daten} geteilt={offen.geteilt} nurLesen={offen.fremd}
