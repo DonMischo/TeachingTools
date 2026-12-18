@@ -1,6 +1,6 @@
 # Plan: Roter Faden MBI 5/6 – vom ersten Klick zum eigenen Spiel
 
-Status: **Entwurf**, Stand 2026-12-18. Gebaut sind: EVA-Lückentext in zwei Teilen, Blatt EVAS in der PC-Werkstatt, Stufen in den Spielalgorithmen, Lexi-Rundgänge, die Suchwerkstatt (Sim `suche`, fünf Blätter inkl. »Suche gegen KI«) und die Schreibwerkstatt (Sim `schreibwerkstatt`). Geplant ist der Rest aus Abschnitt 5.
+Status: **Entwurf**, Stand 2026-12-18. Gebaut sind: EVA-Lückentext in zwei Teilen, Blatt EVAS in der PC-Werkstatt, Stufen in den Spielalgorithmen, Lexi-Rundgänge, die Suchwerkstatt (Sim `suche`, fünf Blätter inkl. »Suche gegen KI«) die Schreibwerkstatt (Sim `schreibwerkstatt`) und die Medienarten in Geschichte der Medien (Profil und Spiel »Wer sendet, wer zahlt?«). Geplant ist der Rest aus Abschnitt 5.
 
 Grundlage: Lehrplan Medienbildung und Informatik 2026 (Erprobungsfassung), Klassenstufen 5/6, alle 44 Ziele der Sach- und Methodenkompetenz. Regelschule und Gymnasium sind hier bis auf zwei Formulierungen gleich. Die Einordnung der Sims stammt aus `features.yml` und dem Code, nicht aus einem Unterrichtsversuch.
 
@@ -12,15 +12,15 @@ Jede Einheit liefert ein Stück für **ein eigenes Scratch-Spiel**. Wer am Ende 
 
 | Stand | Ziele |
 |---|---|
-| ✅ Sim: mit vorhandenen Sims abgedeckt | 29 |
-| 🟡 teilweise: Ansatz vorhanden, etwas fehlt | 10 |
+| ✅ Sim: mit vorhandenen Sims abgedeckt | 37 |
+| 🟡 teilweise: Ansatz vorhanden, etwas fehlt | 2 |
 | 📁 Projekt: gehört in echte Programme, keine Sim nötig | 5 |
 | 🔴 Lücke: nichts vorhanden | 0 |
 
 1. **Suchen im Netz** war die große Lücke und ist mit der Suchwerkstatt geschlossen (info-01 bis info-06).
 2. **Texte gestalten** geht im Schreibraum nur zum Teil: Tabellen, Schriften, Formatvorlagen und ein Inhaltsverzeichnis fehlen (Abschnitt 5).
 3. **Geräte anschließen** (Peripherie) gibt es nur beim Raspberry Pi in der PC-Werkstatt. Am echten Gerät geht es besser.
-4. **Kleinere Stücke:** Medienarten sortieren (öffentlich-rechtlich/privat, nur ansehen/mitmachen), Urheberrecht für Jüngere, direktes Gespräch gegen Chat.
+4. **Kleinere Stücke:** Urheberrecht für Jüngere, direktes Gespräch gegen Chat. Medienarten sortieren (öffentlich-rechtlich/privat, nur ansehen/mitmachen) ist mit dem Spiel »Wer sendet, wer zahlt?« in Geschichte der Medien gebaut.
 
 ## 3. Der Faden
 
@@ -29,7 +29,7 @@ Jede Einheit liefert ein Stück für **ein eigenes Scratch-Spiel**. Wer am Ende 
 | Nr. | Einheit | Wochen | Womit | Ergebnis fürs Spiel | Ziele |
 |---|---|---|---|---|---|
 | 1 | **Ankommen am PC** | 5 | Belehrung PC-Raum (TaskCrawler), **Maus-Führerschein** Teil 1 und 2, Tippen (ab jetzt 5 Minuten zum Stundenbeginn) | Ordner »Mein Spiel« mit Unterordnern, sauber benannt | sys-03, sys-05, sys-07, sys-08 |
-| 2 | **Von der Höhle zum Handy** | 4 | **Geschichte der Medien** (Zeitreise, Eilbote, Wer war zuerst?), Challenge oder TaskCrawler dazu, Zeitstrahl »MBI Media«, Lückentext Medienarten | Welt des Spiels: Jede·r wählt eine Epoche als Schauplatz | ges-01, ges-02 |
+| 2 | **Von der Höhle zum Handy** | 4 | **Geschichte der Medien** (Zeitreise, Eilbote, Wer war zuerst?, Wer sendet, wer zahlt?), Challenge oder TaskCrawler dazu, Zeitstrahl »MBI Media«, Lückentext Medienarten | Welt des Spiels: Jede·r wählt eine Epoche als Schauplatz | ges-01, ges-02 |
 | 3 | **Was ist ein Computer?** | 4 | PC-Werkstatt: erst **EVAS**, dann Erkennen und Bauen; Lückentexte EVAS (1) und Hardware/Software/Netzwerk (2); Maus-Führerschein Teil 3, Schichtenmodell (Einsteiger, ab Kl. 6 gedacht, deshalb von der Lehrkraft vorgeführt) für das Netzwerk, echtes Gerät anschließen | EVAS-Karte des Spiels: Taste → Regel → Bild und Ton → Punktestand | sys-01, sys-02, sys-04, sys-06 |
 | 4 | **Genau sagen, was passieren soll** | 5 | Algorithmen-Werkstatt: Automat, Code-Abenteuer Welt 1–4 | Handlungskarte: Was tut meine Figur, Schritt für Schritt? | algo-01, algo-02, algo-03 |
 | 5 | **Bilder aus Zahlen** | 7 | Digitale Bilder (Pixel & Bits, Farben, Auflösung, Codieren, Bildfunk), Stellenwerttafeln (Bit-Fall, Geheimbotschaft), Pixel-Studio | Eigene Figur mit Laufbildern, als Scratch-Figur exportiert | sys-04, gest-05, gest-06, gest-07, gest-08, gest-09, gest-10 |
@@ -41,7 +41,7 @@ Summe: 29 von 36 Wochen, der Rest ist Puffer. Die Wochen sind geschätzt; die Za
 
 | Nr. | Einheit | Wochen | Womit | Ergebnis fürs Spiel | Ziele |
 |---|---|---|---|---|---|
-| 7 | **Handy, Chat und ich** | 5 | Maus-Führerschein Teil 4, Medientagebuch, Hacking-Spiele (Phishing-Check, Passwort-Knacker) | Chat-Regeln fürs Team; Fair-Karte: keine Kauf-Fallen im Spiel | ges-02, ges-03, ges-04, komm-01, komm-02, komm-03, komm-04, komm-05, komm-06 |
+| 7 | **Handy, Chat und ich** | 5 | Maus-Führerschein Teil 4, **Höllenpost**, **Stille Post 3000**, Medientagebuch, Hacking-Spiele (Phishing-Check, Passwort-Knacker) | Chat-Regeln fürs Team; Fair-Karte: keine Kauf-Fallen im Spiel | ges-02, ges-03, ges-04, komm-01, komm-02, komm-03, komm-04, komm-05, komm-06 |
 | 8 | **Finden und prüfen** | 5 | **Suchwerkstatt** (neu) mit »Suche gegen KI«, KI-Werkstatt »Sprachmodell«, Markieren & Bearbeiten (Quellen), »Echt oder bearbeitet?« | Geräusche, Bilder und Fakten fürs Spiel, mit Quellenliste | info-01, info-02, info-03, info-04, info-05, info-06, info-07, gest-02, gest-13 |
 | 9 | **Regeln fürs Spiel** | 4 | Code-Abenteuer Welt 5, aus Welt 6–8 nur die leichten Level (schwer für 5/6: 6-1, 7-1 bis 7-3, 8-2 bis 8-4); Flussdiagramm ohne die Aufgaben 6 und 7; Spielalgorithmen, Stufe »Einsteiger« (Springen, Parallax, Labyrinthe) | Spielregeln als Flussdiagramm: Wann gewonnen, wann verloren? | algo-02, algo-03, algo-04 |
 | 10 | **Projekt planen (Text)** | 4 | **Schreibwerkstatt** (neu) mit Überschriften, Tabellen und Formatvorlagen, Markieren & Bearbeiten (Lektionen), Diagramm-Werkstatt (Mindmap, Ablauf) | Spielkonzept, 2 Seiten: Idee, Figuren, Regeln, Aufgaben im Team, Quellen; kurzer Pitch vor der Klasse | gest-01, gest-02, gest-03, gest-04 |
@@ -125,7 +125,7 @@ In 7/8 kommt EVAS mit Sensoren und Aktoren wieder; das Blatt lässt sich dann er
 | 1 | ✅ gebaut: Sim **Suchwerkstatt**: kleines erfundenes Netz, Index selbst bauen, Rangfolge verstellen, Suchaufträge mit Operatoren und Filtern, Treffer bewerten. Dazu **»Suche gegen KI«**: dieselbe Frage an die Suche und an eine vorbereitete KI-Antwort, in der Fehler stecken | info-01 bis info-06 | 8 |
 | 2 | ✅ **Schreibwerkstatt** (gebaut, Sim `schreibwerkstatt`): allein schreiben mit der TipTap-Ausstattung des Schreibraums, ohne dessen Editor zu ändern (siehe unten) | gest-01, gest-03, gest-04 | 10 |
 | 3 | **Startprojekte für Scratch**: »Figur läuft« und »Fangspiel« als `.sb3` (der Erzeuger in `lib/spielalgo/scratch.ts` ist da) | Einstieg zu algo-05 | 6, 11 |
-| 4 | Sortierspiel **Medienarten** in Geschichte der Medien | ges-01 | 2 |
+| 4 | ✅ gebaut: Sortierspiel **Medienarten** in Geschichte der Medien (»Wer sendet, wer zahlt?«), dazu die Medienart im Profil jeder Station und im Profil-Duell | ges-01 | 2 |
 | 5 | **Vorlagen**: Spielkonzept, Medientagebuch, Fair-Karte, Bewertungsbogen | gest-01, gest-03, gest-11, ges-04 | 7, 10, 12 |
 
 **Zur Schreibwerkstatt:** Der Schreibraum hat schon viel davon: Überschriften in drei Stufen, Listen, Ausrichtung, Markieren, Bilder und den Export als Word, PDF und Markdown. Er ist aber fürs gemeinsame Schreiben gedacht, und die Schriftfarbe zeigt dort, wer etwas geschrieben hat. Für die Schreibwerkstatt fehlte (inzwischen gebaut; Schriften und Farben je Formatvorlage aus festen Listen, Bilder als Data-URI in der Datei):
@@ -147,7 +147,7 @@ Der Faden selbst braucht keine neue Seite: Die Lehrplankarten für MBI liegen sc
 
 | Ziel | Inhalt | Stand | Womit | Einheit |
 |---|---|---|---|---|
-| ges-01 | Medienarten charakterisieren | 🟡 teilweise | Geschichte der Medien (Profil: Publikum, Reichweite …), Lückentext »Medienarten«. Es fehlt: rezeptiv/interaktiv, öffentlich-rechtlich/privat | 2 |
+| ges-01 | Medienarten charakterisieren | ✅ Sim | Geschichte der Medien: Profil je Station (Publikum, Reichweite …, dazu rezeptiv/interaktiv, Betreiber und wer zahlt), Profil-Duell, Spiel »Wer sendet, wer zahlt?« (rezeptiv/interaktiv; öffentlich-rechtlich mit Rundfunkbeitrag, privat mit Werbung, Abo, eigene Daten); Lückentext »Medienarten« | 2 |
 | ges-02 | Nutzungsmotive und Funktionen von Medien | 🟡 teilweise | Geschichte der Medien (wozu ein Medium diente); Gruppendruck nur in Klikk (7/8) | 2, 7 |
 | ges-03 | Allgemeine Risiken der Mediennutzung | ✅ Sim | Maus-Führerschein Teil 4 (Lootbox, Handy nachts …) | 7 |
 | ges-04 | Eigene Mediennutzung dokumentieren | 📁 Projekt | Medientagebuch, eine Woche; Auswertung mit Umfrage | 7 |
@@ -161,7 +161,7 @@ Der Faden selbst braucht keine neue Seite: Die Lehrplankarten für MBI liegen sc
 | sys-03 | Elemente von Benutzeroberflächen | ✅ Sim | Maus-Führerschein Teil 1–3 | 1 |
 | sys-04 | Dateitypen und Anwendungen zuordnen | ✅ Sim | Maus-Führerschein »Welche App?«; Digitale Bilder, Spiel Dateiendungen | 3, 5 |
 | sys-05 | Handlungsvorschriften am Informatiksystem | ✅ Sim | Maus-Führerschein; die Anmeldung im Schulnetz am echten PC | 1 |
-| sys-06 | Peripheriegeräte in Betrieb nehmen | 🟡 teilweise | PC-Werkstatt: Tastatur, Monitor und Netzwerk am Raspberry Pi. Einrichten am echten Gerät (Maus, Headset, Drucker) | 3 |
+| sys-06 | Peripheriegeräte in Betrieb nehmen | ✅ abgedeckt | PC-Werkstatt: Tastatur, Monitor und Netzwerk am Raspberry Pi. Am echten Gerät gehört es zum Alltag im Raum (Kopfhörer einstecken, Maus anschließen); Treiber installieren entfällt | 3 |
 | sys-07 | Dateiverwaltung durchführen | ✅ Sim | Maus-Führerschein »Dateien«, »Speichern & USB-Stick« | 1 |
 | sys-08 | Dateiablage und Ordnerstrukturen | ✅ Sim | Maus-Führerschein »Dateien«; danach die eigene Spielmappe | 1 |
 
@@ -210,11 +210,11 @@ Der Faden selbst braucht keine neue Seite: Die Lehrplankarten für MBI liegen sc
 
 | Ziel | Inhalt | Stand | Womit | Einheit |
 |---|---|---|---|---|
-| komm-01 | Umgangsregeln der Kommunikation | 🟡 teilweise | Klassenchat-Fälle in Maus-Führerschein Teil 4; Regeln stellt die Klasse selbst auf | 7 |
-| komm-02 | Face-to-Face und digitale Kommunikation | 🟡 teilweise | Geschichte der Medien (Messenger, Videokonferenz); der Vergleich mit dem direkten Gespräch fehlt | 7 |
+| komm-01 | Umgangsregeln der Kommunikation | ✅ Sim | Höllenpost »Schutzengel«: aus jeder Rettung wird ein Regelsatz, die Kinder formulieren ihn um und drucken das Plakat »Unsere Chat-Regeln«; live »Teufel gegen Engel« mit Abstimmung der ganzen Klasse über die Regeln; Klassenchat-Fälle in Maus-Führerschein Teil 4 | 7 |
+| komm-02 | Face-to-Face und digitale Kommunikation | ✅ Sim | Höllenpost »Teufelslehre« (Tabelle »Gespräch gegen Chat«: Tonfall, Mimik, Nachfragen, der richtige Moment, wer dabei ist); Stille Post 3000 (was ein enger Kanal verliert); Geschichte der Medien (Messenger, Videokonferenz) | 7 |
 | komm-03 | Risiken digitaler Kommunikation | ✅ Sim | Maus-Führerschein Teil 4 »Risiken erkennen« | 7 |
 | komm-04 | Datenschutz in Kommunikationsmitteln | ✅ Sim | Maus-Führerschein Teil 4 »Berechtigungen«, »Privatsphäre« | 7 |
-| komm-05 | Kommunikationsmittel auf Interessen untersuchen | 🟡 teilweise | Profil-Duell in Geschichte der Medien; ohne Datenschutz und Jugendschutz | 7 |
+| komm-05 | Kommunikationsmittel auf Interessen untersuchen | ✅ Sim | Höllenpost »Himmelstor«: vier erfundene Chat-Apps nach Geld, Daten, Mindestalter und Schutz verhören, »wem nützt das?«; Profil-Duell in Geschichte der Medien | 7 |
 | komm-06 | Privatsphäre-Einstellungen anwenden | ✅ Sim | Maus-Führerschein Teil 4 »Privatsphäre« | 7 |
 
 ### Mit algorithmischen Grundkonzepten kreativ gestalten

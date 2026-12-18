@@ -128,7 +128,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Markieren und Bearbeiten** — Textbearbeitung und Tastenkürzel, Quellen fürs Referat
 - **Schreibwerkstatt** — allein schreiben mit Menüleiste, Dateiverwaltung »Meine Dokumente«, Kapiteln, Tabellen, Bildern und Formatvorlagen; als Markdown-Datei speichern und öffnen, Word und PDF; Übungen zu Textelementen und Rechtschreibung (MBI Kl. 5/6)
 - **PC-Werkstatt** — PC, 386er und Raspberry Pi zusammenbauen, Handy zerlegen, EVAS-Prinzip am laufenden PC erleben
-- **Suchwerkstatt** — wie eine Suchmaschine arbeitet (Crawler, Index, Ranking), gut suchen mit Operatoren und Filtern, Treffer prüfen, Suchmaschinen vergleichen und eine KI-Antwort gegen die Suche prüfen; läuft auf einem erfundenen Netz
+- **Suchwerkstatt** — wie eine Suchmaschine arbeitet (Crawler als 3D-Käfer, Register, Ranking mit Siegertreppchen, Weg der Anfrage und der Daten samt Werbegeld), gut suchen mit Operatoren und Filtern, Treffer prüfen, Suchmaschinen vergleichen und eine KI-Antwort gegen die Suche prüfen; läuft auf einem erfundenen Netz
 - **Digitale Bilder** — Pixel, Bits und Farben, Auflösung und Speicher, Codieren (Geheimbild per Geheimpost an die Klasse), BMP/PNG/GIF/JPG mit echten Größen, Kompression zum Zusehen, IrfanView-Trainer, »Echt oder bearbeitet?«, das Spiel Bildfunk und 18 Erfolge
 - **Schichtenmodell** — OSI/TCP-IP mit echten Bytes, ein Katzenfoto reist nach Tokio
 - **Algorithmen-Werkstatt** — Automaten, Flussdiagramme und Code-Abenteuer mit Blöcken
@@ -142,8 +142,10 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 **[Medien und Gesellschaft](https://github.com/DonMischo/TeachingTools/wiki/Sim-Medien-und-Gesellschaft)**
 
 - **KI-Kompass** — Kompetenzraster, KI-Führerschein und Material für Lehrkräfte
-- **Geschichte der Medien** — 81 Stationen von der Höhlenmalerei bis zur KI, mit Mitmach-Demos
+- **Geschichte der Medien** — 81 Stationen von der Höhlenmalerei bis zur KI, mit Mitmach-Demos, Medienarten (rezeptiv/interaktiv, öffentlich-rechtlich/privat) und dem Sortierspiel »Wer sendet, wer zahlt?«
 - **Klikk** — eine Schulwoche mit einer Social-Media-App, danach der Datenspiegel
+- **Höllenpost** — erst als Teufelslehrling Chat-Nachrichten verdrehen, dann als Schutzengel retten und Chat-Regeln fürs Plakat schreiben, am Himmelstor erfundene Chat-Apps verhören; live als »Teufel gegen Engel« mit Klassen-Abstimmung über die Regeln
+- **Stille Post 3000** — Live-Spiel für die Klasse: Nachrichten wandern durch enge Kanäle (Blitzblick, Telegramm, Emojis, Zeichnung, Rauschen), dazu ein Kanal-Labor zum Ausprobieren
 - **Rock your Life** — Lebenssimulation: fünf Jahre nach der 10. Klasse
 - **Leviathan** — vernetzte Regierungssimulation
 - **GTA – Verkehr** — zu Fuß durchs echte Schulviertel, mit Fußgänger-Führerschein

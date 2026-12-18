@@ -380,10 +380,29 @@ aktivitaeten:
       - Dorfleute erzählen Gerüchte, scheue Wesen zeigen sich erst aus der Nähe
       - Kartenduell »Drei Orte« gegen den Computer (drei Stufen), sechs Klassenfähigkeiten, Deck mit 12 Karten/24 Sternen, Dorfhüter als Kapitel-Abschluss; vor Runde 2 und 3 kommen die nachgezogenen Karten einzeln auf die Hand (aus 20 Kacheln gebaut, wackeln nach Sternen und drehen sich um, zehn goldene Punkte zeigen den Weg, Fallen mit Staub, Ausbruch je Klasse, Sternstein), überspringbar per Knopf, Klick oder Esc
 simulationen:
+  - id: stillepost
+    name: "Stille Post 3000"
+    kann:
+      - 'Live-Spiel für die ganze Klasse über den Sitzungscode: Jede Person startet eine Kette mit einem vorbereiteten Satz, die Ketten wandern Runde für Runde weiter, jede Runde durch einen engen Kanal'
+      - 'Fünf Kanäle, von der Lehrkraft wählbar und sortierbar: Blitzblick (4 Sekunden sehen), Telegramm (20 Zeichen), nur Emojis (fester Satz von 60), Zeichnung, Rauschen (jeder dritte Buchstabe fehlt). Kein Ton, keine Aufnahmen'
+      - 'Auflösung Schritt für Schritt vom Original bis zur Endfassung mit der Frage »Was ging hier verloren?«; wer nichts abschickt, hält keine Kette auf (»Weiter« reicht den Eintrag durch)'
+      - 'Aufsicht: Nur die Lehrkraft sieht, wer was geschrieben hat, sieht in jeder Runde die Einträge im Umlauf und in der Auflösung die noch verdeckten Schritte, und kann jeden Eintrag entfernen'
+      - 'Kanal-Labor ohne Sitzung: einen eigenen Satz durch alle fünf Kanäle schicken und sehen, was jeder Kanal nicht übertragen kann'
+  - id: hoellenpost
+    name: "Höllenpost"
+    kann:
+      - '»Teufelslehre«: Als Lehrling der Abteilung für Missverständnisse macht man aus acht harmlosen Chat-Nachrichten ein Drama, mit acht Tricks wie Ton abdrehen, Gesicht löschen, falsche Tür oder blaue Haken; die Akte zeigt, was im direkten Gespräch nicht passiert wäre, und füllt die Tabelle »Gespräch gegen Chat«'
+      - '»Schutzengel«: dieselben Fälle retten (nachfragen, Ton dazuschreiben, anrufen, abwarten, unter vier Augen, entschuldigen, erst fragen); jede gelungene Rettung schaltet einen Regelsatz frei, daraus entsteht das druckbare Plakat »Unsere Chat-Regeln« mit eigenen Formulierungen'
+      - '»Himmelstor«: vier erfundene Chat-Apps verhören (wer zahlt, welche Daten, Mindestalter laut Anbieter, was hält fest, wer liest mit, was schützt), jede Antwort nach »nützt mir / der Firma / beiden« sortieren und ein eigenes Urteil fällen'
+      - '»Teufel gegen Engel« live über den Sitzungscode: Team Teufel stimmt über den Trick ab, Team Engel über die Rettung, das Ergebnis zeigt beide Wahlen mit Punkten; zum Schluss stimmt die ganze Klasse über die Regelsätze ab, die Sieger werden das Klassenplakat'
+      - 'Alle Namen, Chats und Apps sind erfunden; gespielt und abgestimmt wird nur mit vorbereiteten Zügen, niemand schreibt freie Nachrichten an andere, und nur die Lehrkraft sieht, wer schon abgestimmt hat'
   - id: suche
     name: "Suchwerkstatt"
     kann:
       - '»So arbeitet eine Suchmaschine«: Crawler folgt den Links durch ein erfundenes Netz mit rund 40 Seiten (zwei Seiten bleiben unentdeckt, weil kein Link auf sie zeigt), Index Wort für Wort mit Wortstamm und Füllwörtern, Ranking mit vier Reglern (Titel, Text, Verlinkung, Aktualität); Anzeigen stehen getrennt oben und sind markiert'
+      - 'Der Crawler als Käfer auf einer 3D-Bühne (three.js, ohne WebGL das flache Netzbild): läuft den Links nach, notiert je Seite Stichwörter (»4 Links«, »2 neue Seiten«, »Anzeige €«); »Alles krabbeln« läuft Seite für Seite mit Tempo 1×/2×/4×, Anhalten und »Zum Ende«'
+      - 'Register zum Blättern (Buchstaben-Reiter, das nachgeschlagene Wort blinkt), Siegertreppchen mit gestapelten Punkte-Säulen je Eigenschaft und gekauftem Anzeigen-Platz, Trefferkarten klappen herein und gleiten beim Umsortieren; ein Streifen zeigt bei jeder Suche: zerlegt, im Register nachgeschlagen, geordnet'
+      - '»Weg & Daten«: der Weg einer Anfrage als Pakete zwischen dir, Suchmaschine, Seite, Werbenetz und werbender Firma; je Schritt, wer was über dich erfährt und wer Geld bekommt; Schalter für Suchmaschine, angeklickte Seite (Lexikon, Anzeige, Werbeseite) und Tracking-Blocker'
       - '»Gut suchen«: zehn Suchaufträge mit Stichwörtern, "Anführungszeichen", -minus, ODER, site:, intitle: und Filtern für Art, Datum und Lizenz; geprüft wird, was die Anfrage findet, nicht ihr Wortlaut; Merkzettel zum Aufklappen'
       - '»Treffer prüfen«: acht Seiten, vier Prüffragen (Wer, Wann, Wozu, zweite Quelle) und ein Urteil (verwenden, mit Vorsicht, nicht verwenden)'
       - '»Suchmaschinen vergleichen«: dieselbe Anfrage an eine allgemeine Suche, eine Kindersuche und eine Lexikon-Suche, dazu Datenschutz-Tabelle und vier Vergleichsfragen'
@@ -394,7 +413,7 @@ simulationen:
     name: "Schreibwerkstatt"
     faehigkeiten: {use: [true, true]}
     kann:
-      - "Allein einen Text schreiben (MBI Kl. 5/6), ohne Raum und Code: Überschriften 1–3, fett, kursiv, durchgestrichen, Listen, Zitat, Trennlinie, Tabellen (Zeilen und Spalten ergänzen und entfernen) und Bilder (beim Einfügen auf 800 px verkleinert, höchstens sechs, stehen in der Datei)"
+      - "Allein einen Text schreiben (MBI Kl. 5/6), ohne Raum und Code: Überschriften 1–3 (Knöpfe H1, H2, H3), fett, kursiv, durchgestrichen, Listen, Zitat, Trennlinie, Tabellen (Zeilen und Spalten ergänzen und entfernen) und Bilder (beim Einfügen auf 800 px verkleinert, höchstens sechs, stehen in der Datei)"
       - "Gliederung aus Kapiteln (#) und Abschnitten (##) neben dem Text, Klick springt hin; Inhaltsverzeichnis für Word und PDF zuschaltbar"
       - "Formatvorlagen Text, Überschrift 1–3 und Zitat mit je vier Schriften, drei Größen und sechs Farben; eine Änderung gilt für alle Stellen dieser Art und steht im Kopfblock der Datei"
       - "Menüleiste wie im Pixel-Studio (Datei, Bearbeiten, Einfügen, Format, Tabelle, Ansicht, Hilfe) und Dateiverwaltung »Meine Dokumente«: neu (leer oder Gerüst), öffnen, umbenennen, kopieren, als .md herunterladen, löschen, Datei von der Platte öffnen oder hineinziehen; automatisch im Browser gespeichert"
@@ -1130,18 +1149,20 @@ simulationen:
     kann:
       - Zeitreise in 81 Stationen von der Höhlenmalerei bis zum KI-Chatbot, Zeitstrahl nach Epochen
       - Je Station Geschichte, Besser/Haken, Übertragungs-Profil mit Vergleich zur Station davor, Bildergeschichte zur Bedienung, Kurioses
+      - Medienart je Station (rezeptiv oder interaktiv, Betreiber von Herrscher bis öffentlich-rechtlich und privat, wer zahlt vom Rundfunkbeitrag über Werbung und Abo bis zu den eigenen Daten), im Profil und im Profil-Duell
       - Frage je Station schaltet nächste Station und Galerie-Fotos frei (113 Commons-Fotos mit Nachweis)
       - 14 Mitmach-Demos (Keilschrift, Hieroglyphen, Quipu, Feuerkette, Setzkasten, Chappe, Belichtung, Morse, Fax, Wählscheibe, Plattenspieler, Kassette, Diskette, SMS)
       - Vergleich der Übertragungszeit für 1000 km und Profil-Duell zweier Medien
       - Flop-Museum mit Grabsteinen und Gründen fürs Scheitern
       - Spiele Eilbote (passendes Medium je Epoche) und Wer war zuerst? (sortieren), je mit kurzer Anleitung
-      - 41 Erfolge für Stationen, Epochen, gelöste Mitmach-Demos und Spiele, auch in der Erfolge-Übersicht
+      - Spiel »Wer sendet, wer zahlt?« – zwölf erfundene Alltagsangebote zweimal sortieren (rezeptiv oder interaktiv, dann Rundfunkbeitrag, Werbung, Abo oder Kaufpreis, eigene Daten); falsche Karten kommen mit Erklärung zurück
+      - 57 Erfolge für Stationen, Epochen, gelöste Mitmach-Demos und Spiele, auch in der Erfolge-Übersicht
       - Mitmach-Demos u. a. Rohrpost, Litfaßsäule 3D, Kino/Daumenkino, Röhrenradio, Elektronenstrahl, Tonband-Schnitt, Polaroid, Overhead, Diskettenlaufwerk, CD-Laser, Videotext, QR-Code, E-Mail
       - Töne (Modem-Einwahl, Kassette mit echter Musik, Schellackplatte 1904), Hieroglyphen nachmalen, Wählscheibe ziehen, Botenrennen auf der Karte, Dias einlegen, SMS mit T9, 3D-Satellitensequenz
       - In einer Sitzung Morse, Fax, Anruf, Pager und SMS an andere schicken und beantworten; gemeinsame Höhlenwand zum Malen und Raten (auch an TaskCrawler-Stationen mit allen aus derselben TaskCrawler-Sitzung)
       - Fortschritt am Server je Konto bzw. Gast (wie TaskCrawler), offline im Browser
       - TaskCrawler-Station bzw. Link ?station= öffnet eine gewählte Station des Zeitstrahls
-      - Sitzungs-Dashboard: Stationen (Matrix), gelöste Demos, Rekorde und Erfolge je Lernendem, Rangliste nach Stationen, Verlauf
+      - "Sitzungs-Dashboard: Stationen (Matrix), gelöste Demos, Rekorde, Stand im Spiel »Wer sendet, wer zahlt?« und Erfolge je Lernendem, Rangliste nach Stationen, Verlauf"
   - id: klikk
     name: Klikk
     faehigkeiten: {use: [true, true]}
@@ -1603,7 +1624,7 @@ admin:
   - {id: admin_rechte, name: Admin-Rechte, kann: [Admin-Bereiche an Lehrerrollen oder einzelne Lehrkräfte vergeben]}
   - {id: generatoren, name: Aufgaben-Generatoren, kann: [Eigene Übungsthemen deklarativ anlegen]}
   - {id: darstellung, name: Darstellung, kann: [Farbschema, Icon-Stil Fantasy/Cyberpunk/Emoji, Hell/Dunkel]}
-  - {id: style_pack, name: Style Pack, kann: [ZIP mit Logo, Icons und Farben]}
+  - {id: style_pack, name: Style Pack, kann: [ZIP mit Logo, Icons und Farben, Farben einzeln einstellen samt Statusfarben (richtig/falsch/Achtung/Hinweis)]}
   - {id: schuleinstellungen, name: Schuleinstellungen, kann: [Dauer des Gastzugangs, Bundesland für die Ferientermine]}
   - {id: quellen, name: Quellen und Lizenzen, kann: [Quellen nach Werkzeug, npm-Lizenzen aus node_modules, ungeklärte Rechte markiert]}
 
