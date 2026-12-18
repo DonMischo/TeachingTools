@@ -1,0 +1,105 @@
+{
+  "rundgaenge": [
+    {
+      "id": "schreiben",
+      "titel": "So schreibst du dein Spielkonzept",
+      "ort": "schreiben",
+      "schritte": [
+        {
+          "id": "blatt",
+          "titel": "Dein Blatt",
+          "text": "Hier schreibst du ganz allein, ohne Raum und ohne Code. Oben stehen die Menüs (Datei, Bearbeiten, Einfügen, Format, Tabelle, Ansicht, Hilfe), darunter das weiße Blatt.",
+          "achte": "Probiere die Leiste über dem Blatt aus: Ü1 macht aus einer Zeile ein Kapitel, Ü2 einen Abschnitt. Alles Weitere findest du in den Menüs."
+        },
+        {
+          "id": "gliederung",
+          "titel": "Kapitel schaffen Ordnung",
+          "text": "Links wächst die Gliederung mit. Jede Überschrift 1 ist ein Kapitel, jede Überschrift 2 ein Abschnitt. Ein Klick springt im Text dorthin.",
+          "achte": "Schreibe mindestens drei Kapitel, zum Beispiel Idee, Figuren und Regeln. Das Gerüst Spielkonzept hilft dir dabei.",
+          "bei": "erkundet:kapitel"
+        },
+        {
+          "id": "datei",
+          "titel": "Eine echte Datei",
+          "text": "Dein Dokument bleibt automatisch in »Meine Dokumente«. Mit »Datei, Speichern unter« wird es eine Datei, die du auf der Festplatte oder dem USB-Stick behältst.",
+          "achte": "Speichere die Datei und merke dir den Ordner. In Chrome und Edge wählst du ihn selbst.",
+          "bei": "erkundet:speichern"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und dann?",
+          "text": "Dein Entwurf bleibt in diesem Browser erhalten. Für die Abgabe nimmst du Word oder PDF. Die Datei mit der Endung .md ist dein Original."
+        }
+      ]
+    },
+    {
+      "id": "vorlagen",
+      "titel": "Formatvorlagen: einmal ändern, überall wirksam",
+      "ort": "schreiben",
+      "schritte": [
+        {
+          "id": "idee",
+          "titel": "Was ist eine Vorlage?",
+          "text": "Eine Formatvorlage legt fest, wie alle Stellen einer Art aussehen: alle Überschriften 1, alle Absätze, alle Zitate. Du änderst sie nur einmal.",
+          "achte": "Rechts findest du die Vorlagen. Ändere die Farbe von Überschrift 1 und schau, was im Text passiert.",
+          "bei": "erkundet:vorlage"
+        },
+        {
+          "id": "markdown",
+          "titel": "Und in der Datei?",
+          "text": "Markdown kennt keine Schriften und Farben. Deshalb stehen sie im Kopf der Datei und nicht beim einzelnen Wort.",
+          "achte": "Wähle im Menü Ansicht »Markdown dahinter«. Siehst du, dass dort nur Zeichen wie # und ** stehen?",
+          "bei": "erkundet:markdown"
+        },
+        {
+          "id": "schluss",
+          "titel": "Warum so?",
+          "text": "So bleibt dein Text einheitlich. Wenn dir die Farbe nicht mehr gefällt, änderst du sie einmal und musst nicht jede Überschrift suchen."
+        }
+      ]
+    },
+    {
+      "id": "uebung-tabelle",
+      "titel": "Tabelle bauen",
+      "ort": "uebung-tabelle",
+      "schritte": [
+        {
+          "id": "einfuegen",
+          "titel": "Zeilen und Spalten",
+          "text": "Eine Tabelle besteht aus Zeilen, Spalten und einer Kopfzeile. Die Knöpfe dafür erscheinen, sobald der Cursor in der Tabelle steht.",
+          "achte": "Füge die Tabelle ein und klicke in eine Zelle. Dann siehst du die Knöpfe für Zeile und Spalte."
+        },
+        {
+          "id": "schluss",
+          "titel": "Mit Tab weiter",
+          "text": "Mit der Tab-Taste springst du in die nächste Zelle. So füllst du die Tabelle schnell."
+        }
+      ]
+    },
+    {
+      "id": "uebung-rechtschreibung",
+      "titel": "Was die Prüfung nicht findet",
+      "ort": "uebung-rechtschreibung",
+      "schritte": [
+        {
+          "id": "browser",
+          "titel": "Rote Striche",
+          "text": "Dein Browser unterstreicht Wörter, die es nicht gibt. Ein Rechtsklick zeigt dir Vorschläge.",
+          "achte": "Verbessere die drei Wörter mit den roten Strichen."
+        },
+        {
+          "id": "still",
+          "titel": "Und was ohne Strich?",
+          "text": "Manche Fehler sieht der Browser nicht, weil jedes Wort für sich richtig ist. Ob es an diese Stelle passt, musst du prüfen.",
+          "achte": "Lies jeden Satz laut. Achte auf das und dass, wieder und wider, Seite und Saite.",
+          "bei": "geloest:rechtschreibung"
+        },
+        {
+          "id": "schluss",
+          "titel": "Zwei Prüfer",
+          "text": "Die Prüfung des Browsers und dein Kopf finden verschiedene Fehler. Gute Texte brauchen beide."
+        }
+      ]
+    }
+  ]
+}

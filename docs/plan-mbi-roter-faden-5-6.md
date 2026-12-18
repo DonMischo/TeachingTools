@@ -1,6 +1,6 @@
 # Plan: Roter Faden MBI 5/6 – vom ersten Klick zum eigenen Spiel
 
-Status: **Entwurf**, Stand 2026-12-18. Gebaut sind: EVA-Lückentext in zwei Teilen, Blatt EVAS in der PC-Werkstatt, Stufen in den Spielalgorithmen, Lexi-Rundgänge und die Suchwerkstatt (Sim `suche`, fünf Blätter inkl. »Suche gegen KI«). Geplant sind: Schreibwerkstatt und der Rest aus Abschnitt 5.
+Status: **Entwurf**, Stand 2026-12-18. Gebaut sind: EVA-Lückentext in zwei Teilen, Blatt EVAS in der PC-Werkstatt, Stufen in den Spielalgorithmen, Lexi-Rundgänge, die Suchwerkstatt (Sim `suche`, fünf Blätter inkl. »Suche gegen KI«) und die Schreibwerkstatt (Sim `schreibwerkstatt`). Geplant ist der Rest aus Abschnitt 5.
 
 Grundlage: Lehrplan Medienbildung und Informatik 2026 (Erprobungsfassung), Klassenstufen 5/6, alle 44 Ziele der Sach- und Methodenkompetenz. Regelschule und Gymnasium sind hier bis auf zwei Formulierungen gleich. Die Einordnung der Sims stammt aus `features.yml` und dem Code, nicht aus einem Unterrichtsversuch.
 
@@ -123,12 +123,12 @@ In 7/8 kommt EVAS mit Sensoren und Aktoren wieder; das Blatt lässt sich dann er
 | Rang | Was | Schließt | Für Einheit |
 |---|---|---|---|
 | 1 | ✅ gebaut: Sim **Suchwerkstatt**: kleines erfundenes Netz, Index selbst bauen, Rangfolge verstellen, Suchaufträge mit Operatoren und Filtern, Treffer bewerten. Dazu **»Suche gegen KI«**: dieselbe Frage an die Suche und an eine vorbereitete KI-Antwort, in der Fehler stecken | info-01 bis info-06 | 8 |
-| 2 | **Schreibwerkstatt**: allein schreiben mit dem Editor des Schreibraums (siehe unten) | gest-01, gest-03, gest-04 | 10 |
+| 2 | ✅ **Schreibwerkstatt** (gebaut, Sim `schreibwerkstatt`): allein schreiben mit der TipTap-Ausstattung des Schreibraums, ohne dessen Editor zu ändern (siehe unten) | gest-01, gest-03, gest-04 | 10 |
 | 3 | **Startprojekte für Scratch**: »Figur läuft« und »Fangspiel« als `.sb3` (der Erzeuger in `lib/spielalgo/scratch.ts` ist da) | Einstieg zu algo-05 | 6, 11 |
 | 4 | Sortierspiel **Medienarten** in Geschichte der Medien | ges-01 | 2 |
 | 5 | **Vorlagen**: Spielkonzept, Medientagebuch, Fair-Karte, Bewertungsbogen | gest-01, gest-03, gest-11, ges-04 | 7, 10, 12 |
 
-**Zur Schreibwerkstatt:** Der Schreibraum hat schon viel davon: Überschriften in drei Stufen, Listen, Ausrichtung, Markieren, Bilder und den Export als Word, PDF und Markdown. Er ist aber fürs gemeinsame Schreiben gedacht, und die Schriftfarbe zeigt dort, wer etwas geschrieben hat. Für die Schreibwerkstatt fehlen:
+**Zur Schreibwerkstatt:** Der Schreibraum hat schon viel davon: Überschriften in drei Stufen, Listen, Ausrichtung, Markieren, Bilder und den Export als Word, PDF und Markdown. Er ist aber fürs gemeinsame Schreiben gedacht, und die Schriftfarbe zeigt dort, wer etwas geschrieben hat. Für die Schreibwerkstatt fehlte (inzwischen gebaut; Schriften und Farben je Formatvorlage aus festen Listen, Bilder als Data-URI in der Datei):
 
 - allein schreiben, ohne Raum und Code; Datei öffnen und speichern (`.md`)
 - Tabellen, wenige Schriften, wenige Textfarben
@@ -181,10 +181,10 @@ Der Faden selbst braucht keine neue Seite: Die Lehrplankarten für MBI liegen sc
 
 | Ziel | Inhalt | Stand | Womit | Einheit |
 |---|---|---|---|---|
-| gest-01 | Textelemente als Objekte mit Eigenschaften | 🟡 teilweise | Schreibraum (Überschriften, Listen, Bilder); Tabellen und Schriften fehlen, geplant: Schreibwerkstatt | 10 |
+| gest-01 | Textelemente als Objekte mit Eigenschaften | ✅ Sim | Schreibwerkstatt: Elemente benennen, Tabelle bauen, Gliedern; Schreibraum bleibt fürs gemeinsame Schreiben | 10 |
 | gest-02 | Quellenangaben und Zitierregeln | ✅ Sim | Markieren & Bearbeiten, Reiter Quellen | 8, 10 |
-| gest-03 | Formatvorlagen verwenden | 🟡 teilweise | Schreibraum: Überschriften-Stufen, aber nicht änderbar; geplant: Schreibwerkstatt | 10 |
-| gest-04 | Rechtschreibwerkzeuge nutzen | 🟡 teilweise | Nur die Prüfung des Browsers im Schreibraum; geplant: Übung in der Schreibwerkstatt | 10 |
+| gest-03 | Formatvorlagen verwenden | ✅ Sim | Schreibwerkstatt: Formatvorlagen Text, Überschrift 1–3, Zitat; einmal ändern, alle ändern sich; Übung »Vorlage ändern« | 10 |
+| gest-04 | Rechtschreibwerkzeuge nutzen | ✅ Sim | Schreibwerkstatt: Prüfung des Browsers (lang de) und Übung »Was die Rechtschreibprüfung nicht findet« | 10 |
 
 ### Bilder bearbeiten
 

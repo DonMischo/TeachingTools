@@ -126,6 +126,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Tippen** — 10-Finger-Trainer mit Fehlersperre und Klassenrennen (Text oder Wortregen)
 - **Maus-Führerschein** — PC-Grundkurs auf nachgebautem Windows, Ubuntu, macOS und Handy
 - **Markieren und Bearbeiten** — Textbearbeitung und Tastenkürzel, Quellen fürs Referat
+- **Schreibwerkstatt** — allein schreiben mit Menüleiste, Dateiverwaltung »Meine Dokumente«, Kapiteln, Tabellen, Bildern und Formatvorlagen; als Markdown-Datei speichern und öffnen, Word und PDF; Übungen zu Textelementen und Rechtschreibung (MBI Kl. 5/6)
 - **PC-Werkstatt** — PC, 386er und Raspberry Pi zusammenbauen, Handy zerlegen, EVAS-Prinzip am laufenden PC erleben
 - **Suchwerkstatt** — wie eine Suchmaschine arbeitet (Crawler, Index, Ranking), gut suchen mit Operatoren und Filtern, Treffer prüfen, Suchmaschinen vergleichen und eine KI-Antwort gegen die Suche prüfen; läuft auf einem erfundenen Netz
 - **Digitale Bilder** — Pixel, Bits und Farben, Auflösung und Speicher, Codieren (Geheimbild per Geheimpost an die Klasse), BMP/PNG/GIF/JPG mit echten Größen, Kompression zum Zusehen, IrfanView-Trainer, »Echt oder bearbeitet?«, das Spiel Bildfunk und 18 Erfolge

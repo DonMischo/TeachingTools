@@ -1,0 +1,56 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "schreibwerkstatt",
+  "titel": "Schreibwerkstatt",
+  "icon": "✍️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/schreibwerkstatt",
+  "beschreibung": "Allein einen Text schreiben, in Kapitel gliedern und mit Formatvorlagen gestalten: Überschriften, Tabellen, Bilder, wenige Schriften und Farben. Mit Menüleiste und »Meine Dokumente« (wie die Projekte im Pixel-Studio). Der Text wird eine echte Markdown-Datei (auf Platte oder USB-Stick), dazu Word und PDF. Mit Übungen zu Textelementen, Vorlagen und Rechtschreibung.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 545,
+  "faecher": [
+    "Informatik"
+  ],
+  "komponente": "@/components/schreibwerkstatt/Schreibwerkstatt",
+  "ansicht": "@/lib/schreibwerkstatt/sitzung#schreibwerkstattAnsicht",
+  "speicher": {
+    "maxKB": 4
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "schreiben|uebungen|spick"
+    },
+    "objekt": "computer"
+  },
+  "hilfe": {
+    "intro": "Schreibe allein einen Text, ordne ihn in Kapitel und gestalte ihn mit Formatvorlagen. Dein Text wird eine ganz normale Markdown-Datei, die du speichern und wieder öffnen kannst.",
+    "sections": [
+      {
+        "label": "✍️ Schreiben",
+        "text": "Beim Öffnen siehst du »Meine Dokumente«: neu anlegen (leer oder als Spielkonzept mit Gerüst), öffnen, umbenennen, kopieren, als Datei herunterladen, löschen, oder eine .md-Datei von der Platte öffnen (auch auf die Seite ziehen). Deine Dokumente bleiben in diesem Browser und werden automatisch gespeichert. Im Dokument gibt es eine Menüleiste wie in einem Schreibprogramm: Datei (Speichern unter … mit Strg+S öffnet in Chrome und Edge den Dialog, in dem du Ordner oder USB-Stick wählst; sonst landet die Datei in »Downloads«), Bearbeiten, Einfügen, Format, Tabelle, Ansicht und Hilfe. Die Leiste über dem Blatt hat Fett, Kursiv, Überschriften 1 bis 3, Listen, Zitat, Trennlinie, Tabelle und Bild. Links steht die Gliederung aus deinen Kapiteln (Ü1) und Abschnitten (Ü2); ein Klick springt dorthin. Die Rechtschreibprüfung des Browsers unterstreicht unbekannte Wörter."
+      },
+      {
+        "label": "🎨 Formatvorlagen",
+        "text": "Rechts stellst du für Text, Überschrift 1 bis 3 und Zitat je Schrift, Größe und Farbe ein. Eine Änderung gilt für alle Stellen dieser Art. Markdown kennt keine Schriften und Farben: Sie stehen im Kopf der Datei und bleiben beim Speichern und Öffnen erhalten. »Markdown dahinter« zeigt den Text, wie er in der Datei steht."
+      },
+      {
+        "label": "🖼 Bilder",
+        "text": "Bilder werden beim Einfügen verkleinert (höchstens 800 Pixel breit, sechs Bilder je Datei) und stehen in der Datei selbst. So ist sie allein vollständig."
+      },
+      {
+        "label": "🎓 Übungen",
+        "text": "Fünf Übungen: Textelemente benennen, eine Tabelle bauen, eine Vorlage ändern (alle Kapitel ändern sich), Kapitel und Abschnitte, und »Was die Rechtschreibprüfung nicht findet«. Jede Übung hat ein eigenes Blatt; das Spielkonzept bleibt unberührt."
+      },
+      {
+        "label": "👩‍🏫 Übersicht",
+        "text": "Nur für Lehrkräfte: Die Übersicht zeigt, welche Übungen geschafft sind. Der Text der Lernenden wird nicht übertragen."
+      }
+    ]
+  }
+}
