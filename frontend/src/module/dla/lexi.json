@@ -1,0 +1,127 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Fraktales Wachstum",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier wächst ein Haufen aus Teilchen. Jedes Teilchen irrt zufällig umher, bis es irgendwo kleben bleibt. So entstehen Äste wie bei Korallen oder Eisblumen.",
+          "achte": "Oben stehen drei Blätter. Jedes hat einen eigenen Rundgang, den du findest, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang auf dem Blatt »Fläche (2D)« an. Danach siehst du bei »So geht's« einem einzelnen Teilchen beim Wandern zu. Das Blatt »Raum (3D)« zeigt denselben Vorgang im Raum.",
+          "achte": "Auf welchem Blatt lässt sich der Haufen mit der Maus drehen?"
+        },
+        {
+          "id": "zufall",
+          "titel": "Gleiche Regel, anderer Haufen",
+          "text": "Die Regel ist immer dieselbe, aber der Zufall spielt jedes Mal neu mit. Darum sieht kein Haufen aus wie der andere.",
+          "achte": "Klicke auf dem Blatt »Fläche (2D)« zweimal auf »🎲 Neu wachsen«. Was ist an beiden Haufen gleich, und was ist verschieden?"
+        }
+      ]
+    },
+    {
+      "id": "flaeche",
+      "titel": "Wachsen auf der Fläche",
+      "ort": "flaeche",
+      "schritte": [
+        {
+          "id": "ebene",
+          "titel": "Der Haufen in der Ebene",
+          "text": "Hier wächst der Haufen flach, wie auf einem Blatt Papier. Er startet mit einem Keim in der Mitte. Die Linien zeigen, an welchem Teilchen jedes Teilchen klebt.",
+          "achte": "Schau eine Weile zu. Bleibt das Innere des Haufens dicht, oder bleiben Lücken zwischen den Ästen?"
+        },
+        {
+          "id": "leiste",
+          "titel": "Wie weit ist er?",
+          "text": "Unter den Einstellungen zeigt eine Leiste, wie viele Teilchen schon angekommen sind. Darunter steht der Radius: der Abstand vom Keim bis zum äußersten Teilchen, gemessen in Teilchenabständen.",
+          "achte": "Klicke auf »🎲 Neu wachsen« und sieh auf die Zahlen. Wie groß ist der Radius, wenn alle Teilchen angekommen sind?"
+        },
+        {
+          "id": "haftung",
+          "titel": "Wie fest kleben sie?",
+          "text": "Der Regler für die Haftwahrscheinlichkeit sagt, wie oft ein Teilchen beim Kontakt hängen bleibt. Bei 100 Prozent klebt es sofort. Der Regler wirkt erst, wenn du ihn loslässt.",
+          "achte": "Stell den Regler auf etwa 30 Prozent. Wird der Haufen dichter, oder bleibt er luftig?"
+        },
+        {
+          "id": "keim",
+          "titel": "Ein anderer Anfang",
+          "text": "Beim Keim »Linie« liegt ein Draht quer durch die Mitte. Beim Keim »Kreis« steht ein Ring aus Teilchen am Anfang, und alles sammelt sich von außen daran.",
+          "achte": "Wähle »Linie«. Wächst der Haufen nur auf einer Seite des Drahts oder auf beiden?"
+        },
+        {
+          "id": "dimension",
+          "titel": "Wie viel Platz füllt er?",
+          "text": "Die Zahl unter »📏 Fraktale Dimension« sagt, wie dicht der Haufen den Raum füllt. Eine Linie hat die Dimension 1, eine volle Fläche die 2. Die Zahl erscheint erst nach ein paar hundert Teilchen, und nur mit dem Keim »Punkt«.",
+          "achte": "Warte, bis die Zahl erscheint. Ist der Haufen so dicht wie eine volle Fläche?"
+        }
+      ]
+    },
+    {
+      "id": "raum",
+      "titel": "Wachsen im Raum",
+      "ort": "raum",
+      "schritte": [
+        {
+          "id": "drehen",
+          "titel": "Von allen Seiten",
+          "text": "Hier ist der Haufen eine Wolke aus Punkten im Raum. Mit der Maus ziehst du ihn und drehst ihn, mit dem Mausrad zoomst du. Solange »🔄 Drehen« an ist, dreht er sich auch von allein.",
+          "achte": "Zieh das Bild mit der Maus. Ändert sich dabei der Haufen selbst oder nur dein Blick auf ihn?"
+        },
+        {
+          "id": "modus",
+          "titel": "Punkte oder Äste",
+          "text": "Standardmäßig siehst du jedes Teilchen als Punkt. Mit »🌿 Äste« werden die Verbindungen gezeigt, an welchem Teilchen jedes klebt.",
+          "achte": "Wähle »🌿 Äste«. Wo im Haufen sind die Äste dicht, und wo gibt es zwischen ihnen Lücken?"
+        },
+        {
+          "id": "haftung",
+          "titel": "Dichter oder luftiger?",
+          "text": "Der Regler für die Haftwahrscheinlichkeit wirkt auch im Raum. Sobald du ihn loslässt, wächst ein neuer Haufen mit dieser Einstellung.",
+          "achte": "Stell den Regler auf etwa 20 Prozent. Ist der neue Haufen dichter als der vorige?"
+        },
+        {
+          "id": "dimension",
+          "titel": "Im Raum",
+          "text": "Auch im Raum zeigt die Zahl unter »📏 Fraktale Dimension«, wie dicht der Haufen ist. Eine volle Kugel hätte die Dimension 3, eine Fläche die 2.",
+          "achte": "Warte, bis die Zahl erscheint. Liegt sie zwischen 2 und 3?"
+        }
+      ]
+    },
+    {
+      "id": "erklaerung",
+      "titel": "So geht's: Ein Wanderer",
+      "ort": "erklaerung",
+      "schritte": [
+        {
+          "id": "zeitlupe",
+          "titel": "Ein einzelner Wanderer",
+          "text": "Der weiße Punkt ist ein einzelnes Teilchen. Es startet auf dem gestrichelten Kreis und läuft zufällig hin und her, wie ein Staubkorn in Wasser.",
+          "achte": "Wähle »🐢 langsam«. Ist der Weg des weißen Punkts gerade, oder springt er in alle Richtungen?"
+        },
+        {
+          "id": "fangkreis",
+          "titel": "Der Fangkreis",
+          "text": "Um den weißen Punkt liegt ein Kreis, der Fangkreis. Berührt er ein Teilchen des Haufens, bleibt der Wanderer hängen. Dann startet der nächste Wanderer.",
+          "achte": "Wähle »🐇 schnell«. Was passiert mit der Spur, wenn der Punkt hängen bleibt?"
+        },
+        {
+          "id": "haufen",
+          "titel": "Die Farben",
+          "text": "Die festgeklebten Teilchen haben Farben. Die Farbe zeigt die Reihenfolge, in der sie angekommen sind.",
+          "achte": "Lass die Zeitlupe laufen, bis der Haufen fertig ist. Welche Farbe haben die ältesten Teilchen in der Mitte, und welche die jüngsten an den Spitzen?"
+        },
+        {
+          "id": "lesen",
+          "titel": "Die Erklärung lesen",
+          "text": "Rechts stehen die Erklärungen auf Karten. Die Karte »🧲 Haftwahrscheinlichkeit« sagt, was der Regler verändert.",
+          "achte": "Lies die Karte. Was erwartest du bei kleiner Haftwahrscheinlichkeit: einen dichteren oder einen luftigeren Haufen? Prüfe es danach auf dem Blatt »Fläche (2D)«."
+        }
+      ]
+    }
+  ]
+}

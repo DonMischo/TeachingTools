@@ -8,7 +8,7 @@
  *   🔢 Dezimalzahlen    über Zehntel/Hundertstel/Tausendstel und die Stellenwerttafel
  *   ⭐ Wichtige Brüche  Tabelle und Bruch-Memory
  */
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import Verstehen from "./Verstehen";
 import Erweitern from "./Erweitern";
@@ -17,9 +17,11 @@ import Groessen from "./Groessen";
 import Dezimal from "./Dezimal";
 import Wichtige from "./Wichtige";
 import { SimKopf } from "@/components/SimKopf";
-import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "verstehen", icon: "🍕", label: "Verstehen" },
   { id: "erweitern", icon: "✂️", label: "Erweitern & Kürzen" },
   { id: "rechnen", icon: "🧮", label: "Rechnen" },
@@ -42,7 +44,14 @@ export default function Brueche({ action, vorgabe }: { action?: ReactNode; vorga
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "verstehen");
   const b = BLAETTER.find(x => x.id === blatt)!;
-  const { melden } = useStandMelden("brueche", `${b.icon} ${b.label}`);
+  const { melden: fuerSitzung } = useStandMelden("brueche", `${b.icon} ${b.label}`);
+  // Lexis Rundgänge (src/module/brueche/lexi.json): welches Blatt, und was gelöst wurde
+  useLexiOrt(blatt);
+  const lexi = useLexiEreignis();
+  const melden = useMemo<Melden>(() => ({
+    ...fuerSitzung,
+    geloest: (id, ok, text) => { fuerSitzung.geloest(id, ok, text); if (ok) lexi(ereignisName("geloest", id)); },
+  }), [fuerSitzung, lexi]);
   return (
     <SimMelden.Provider value={melden}>
     <div className="page">

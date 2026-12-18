@@ -25,4 +25,15 @@ describe("Gleichungswaage in der Sitzung", () => {
     expect(aktuell).toBe("🍎 Rechnen");
     expect(gleichungswaageAnsicht().geschafft!(daten, "rechnen-zeichen")).toBe(e.ok);
   });
+
+  it("Chemie: eine schon ausgeglichene Vorgabe gilt erst als gelöst, wenn man selbst etwas verstellt hat", () => {
+    const chemie = () => melden.mock.calls.filter(c => c[1]).at(-1)?.[1].aufgaben?.chemie;
+    render(<Gleichungswaage start={{ modus: "chemie", reaktion: "H2 + O2 -> H2O" }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Kalk brennen" }));
+    expect(chemie()).toBeUndefined();
+    fireEvent.click(screen.getAllByRole("button", { name: /Faktor.*größer/ })[0]);
+    expect(chemie()).toBeUndefined();
+    fireEvent.click(screen.getAllByRole("button", { name: /Faktor.*kleiner/ })[0]);
+    expect(chemie()).toBeDefined();
+  });
 });

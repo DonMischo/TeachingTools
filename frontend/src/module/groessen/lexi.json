@@ -1,0 +1,102 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Einheiten umrechnen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier rechnest du Einheiten um, zum Beispiel Meter in Zentimeter. Du siehst auch, woher die Umrechnungszahlen kommen.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit dem Blatt »Umrechnen« an. Danach kommt »Länge · Fläche · Volumen«, dort siehst du, warum die Zahlen so sind.",
+          "achte": "Überlege schon jetzt: Wie viele Quadratzentimeter passen wohl in einen Quadratmeter? Im zweiten Blatt kannst du es nachprüfen."
+        },
+        {
+          "id": "papier",
+          "titel": "Papier bereit",
+          "text": "Beim Umrechnen hilft es, jeden Schritt aufzuschreiben. So findest du Fehler schneller.",
+          "achte": "Schreib jeden Schritt auf, bevor du die Zahl eintippst. Vergleiche danach dein Ergebnis mit dem Umrechner."
+        }
+      ]
+    },
+    {
+      "id": "umrechnen",
+      "titel": "Einheiten umrechnen",
+      "ort": "umrechnen",
+      "schritte": [
+        {
+          "id": "leiter",
+          "titel": "Die Einheitenleiter",
+          "text": "Die Leiter zeigt, wie Einheiten zusammenhängen. Oben stehen die Bögen zum Malnehmen, unten die Bögen zum Teilen.",
+          "achte": "Tippe auf das Kästchen mit dem Zeichen m. Welche Zahlen stehen dann an den Bögen zu den anderen Einheiten?"
+        },
+        {
+          "id": "umrechner",
+          "titel": "Der Umrechner",
+          "text": "Im »Umrechner« tippst du eine Zahl ein und wählst die Einheit. Darunter steht die Zahl in allen anderen Einheiten.",
+          "achte": "Gib 2,5 ein. Die Einheit ist schon auf m eingestellt. Wie viele Zentimeter sind das?"
+        },
+        {
+          "id": "komma",
+          "titel": "Das Komma wandert",
+          "text": "Beim Malnehmen mit 10, 100 oder 1 000 wandert das Komma. Die Zeile sagt dir, um wie viele Stellen.",
+          "achte": "Lies die Zeile zu den Zentimetern genau. Wohin wandert das Komma, nach rechts oder nach links?"
+        },
+        {
+          "id": "hohlmasse",
+          "titel": "Liter und Milliliter",
+          "text": "Für Flüssigkeiten nimmt man Hohlmaße wie den Liter. Sie messen auch ein Volumen: In einen Würfel mit 1 dm Kante passt genau 1 Liter.",
+          "achte": "Wähle »Volumen« und lass das Häkchen bei »Hohlmaße (hl, dl, cl) zeigen« an. Bei welcher Einheit steht der Zusatz dm³ unter dem Kästchen?"
+        },
+        {
+          "id": "alltag",
+          "titel": "Dinge aus dem Alltag",
+          "text": "Unten zeigt eine Leiter Dinge aus dem Alltag. Tippst du auf ein Ding, landet seine Größe im Umrechner.",
+          "achte": "Tippe auf ein Ding in der Leiter. Welche Zahl und welche Einheit stehen danach im Umrechner?"
+        }
+      ]
+    },
+    {
+      "id": "dimensionen",
+      "titel": "Länge, Fläche und Volumen",
+      "ort": "dimensionen",
+      "schritte": [
+        {
+          "id": "strecke",
+          "titel": "Eine Strecke",
+          "text": "Klicke oben auf den Knopf mit m und dm. Ein Meter ist 10 Dezimeter lang. Die Leiste zeigt jeden Dezimeter als eigenes Stück.",
+          "achte": "Stelle »gefüllt« auf 3. Wie viele Stücke sind dann gefärbt, und wie viele fehlen noch?"
+        },
+        {
+          "id": "flaeche",
+          "titel": "Eine Fläche",
+          "text": "Ein Quadrat von 1 m auf 1 m hat 10 Reihen mit je 10 kleinen Feldern. Das sind 10 · 10 = 100 Felder.",
+          "achte": "Stelle »gefüllt« auf 1 und dann auf 2. Wie viele Felder kommen mit jeder Reihe dazu?"
+        },
+        {
+          "id": "wuerfel",
+          "titel": "Ein Körper",
+          "text": "Beim Würfel kommt eine dritte Richtung dazu, die Höhe. Darum rechnet man 10 · 10 · 10.",
+          "achte": "Stelle »gefüllt« auf 2. Wie viele kleine Würfel sind dann gefärbt? Schau in die Zeile unter dem Würfel."
+        },
+        {
+          "id": "liter",
+          "titel": "Ein Liter",
+          "text": "Klicke oben auf den Knopf mit dm und cm. Der Würfel hat jetzt 1 dm Kante. In ihn passt genau 1 Liter.",
+          "achte": "Stelle »gefüllt« auf 10 und lies die Zeile unter dem Würfel. Wie viele Kubikzentimeter passen also in einen Liter?"
+        },
+        {
+          "id": "tabelle",
+          "titel": "Die Tabelle",
+          "text": "Unten steht eine Tabelle mit den Umrechnungszahlen. Bei Flächen steht eine Hochzahl 2, bei Körpern eine 3.",
+          "achte": "Vergleiche die Zeile zum Schritt von dm nach cm. Welche Zahlen stehen dort bei Länge, Fläche und Volumen?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Die Gleichungswaage",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Auf dieser Waage liegt auf jeder Seite etwas. Gleich schwer heißt gleich viel. Was du links tust, musst du rechts auch tun, sonst kippt die Waage.",
+          "achte": "Oben stehen vier Modi. Jeder hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "modi",
+          "titel": "Vier Modi für vier Aufgaben",
+          "text": "Im Modus »Rechnen« legst du Dinge zusammen und vergleichst. Bei »Zahlen« löst du Gleichungen mit x. »Variablen« stellt Formeln um, und in »Chemie« gleichst du Reaktionen aus.",
+          "achte": "Such dir den Modus aus, der zu deiner Klasse passt. Alle vier nutzen dieselbe Idee: auf beiden Seiten dasselbe tun."
+        }
+      ]
+    },
+    {
+      "id": "rechnen",
+      "titel": "Legen, vergleichen, gerade machen",
+      "ort": "rechnen",
+      "schritte": [
+        {
+          "id": "legen",
+          "titel": "Die Waage zeigt, was schwerer ist",
+          "text": "Auf jede Schale legst du Dinge. Die Seite mit mehr Dingen geht nach unten. Sind beide Seiten gleich, steht die Waage gerade.",
+          "achte": "Mach rechts die Zahl größer. Dafür tippst du bei der rechten Schale auf das Plus. Welche Seite geht nach unten?"
+        },
+        {
+          "id": "zeichen",
+          "titel": "Das Zeichen in der Mitte",
+          "text": "In der Mitte steht ein Zeichen: kleiner, gleich oder größer. Das Krokodil macht sein Maul immer zur größeren Zahl auf.",
+          "achte": "Verändere eine Schale, bis links mehr liegt als rechts. Welches Zeichen steht jetzt in der Mitte? Wohin schaut das Maul?"
+        },
+        {
+          "id": "rechnung",
+          "titel": "Dazulegen und wegnehmen",
+          "text": "Eine Schale kann eine Rechnung zeigen. Bei Plus liegen zwei Häufchen nebeneinander. Bei Minus sind einige Dinge durchgestrichen. Sie sind weggenommen.",
+          "achte": "Stelle bei der linken Schale das Minuszeichen ein. Wie viele Dinge sind durchgestrichen? Wie viele zählen noch mit?"
+        },
+        {
+          "id": "gerade",
+          "titel": "Die Waage gerade machen",
+          "text": "Im Spiel »⚖️ Gerade machen« steht links eine Rechnung. Du legst rechts so viele Dinge hin, dass die Waage gerade steht.",
+          "achte": "Rechne zuerst links aus, wie viele Dinge es sind. Dann stellst du rechts die Zahl ein. Stimmt es beim ersten Versuch?",
+          "bei": "geloest:rechnen-fuellen"
+        },
+        {
+          "id": "raten",
+          "titel": "Erst raten, dann prüfen",
+          "text": "Bei »🐊 Welches Zeichen?« wird die Waage festgehalten. Du rechnest beide Seiten aus und sagst das Zeichen. Danach lässt die Waage los.",
+          "achte": "Rechne im Kopf, bevor du tippst. Mach mehrere Aufgaben. Bei welcher Art von Aufgabe irrst du dich am ehesten?"
+        }
+      ]
+    },
+    {
+      "id": "zahlen",
+      "titel": "Gleichungen mit x lösen",
+      "ort": "zahlen",
+      "schritte": [
+        {
+          "id": "waage",
+          "titel": "Eine Gleichung auf der Waage",
+          "text": "Das x ist eine Schachtel mit unbekanntem Inhalt. Die einzelnen Teile sind Zahlen. Beide Schalen wiegen gleich viel, das ist das Gleichheitszeichen.",
+          "achte": "Zähle: Wie viele Schachteln und wie viele einzelne Teile liegen links, wie viele rechts?"
+        },
+        {
+          "id": "beide",
+          "titel": "Auf beiden Seiten dasselbe",
+          "text": "Unter »Auf beiden Seiten …« stehen Vorschläge. Wenn du einen anklickst, nimmt oder legt die Sim links und rechts gleich viel. So bleibt die Waage im Gleichgewicht.",
+          "achte": "Klicke einen Vorschlag an. Was verschwindet oder kommt dazu, links und rechts? Steht die Waage immer noch gerade?"
+        },
+        {
+          "id": "einseitig",
+          "titel": "Wenn nur eine Seite etwas bekommt",
+          "text": "Aus dem »Vorrat« kannst du Teile auf eine Schale ziehen. Beim Lösen ist das ein Fehler, denn dann sind beide Seiten nicht mehr gleich. Hier darfst du es ausprobieren.",
+          "achte": "Ziehe ein Teil nur auf eine Schale. Was zeigt die Sim? Wie machst du es wieder gut: mit einem Gegenstück oder mit »↶ Zurück«?"
+        },
+        {
+          "id": "loesen",
+          "titel": "Löse die Gleichung",
+          "text": "Das Ziel ist, dass x allein auf einer Seite steht. Überlege vor jedem Klick, was als Nächstes weg soll. Die Vorschläge helfen dir, sie denken aber nicht für dich.",
+          "achte": "Löse die Gleichung, bis x allein steht. Wie viele Schritte brauchst du, und welcher Schritt war der wichtigste?",
+          "bei": "geloest:zahlen"
+        },
+        {
+          "id": "probe",
+          "titel": "Die Probe",
+          "text": "Hast du es geschafft, erscheint ein grünes Feld. Es setzt dein Ergebnis in die Ausgangsgleichung ein. Beide Seiten müssen denselben Wert haben.",
+          "achte": "Rechne die Probe selbst nach, am besten im Heft. Kommst du auf dieselben Zahlen wie die Sim?"
+        },
+        {
+          "id": "stufen",
+          "titel": "Schwerere Aufgaben",
+          "text": "Die Stufen 1 bis 7 werden schwieriger: erst x allein, dann Klammern, Minus vor dem x und Brüche. Mit »🎲 Neue Aufgabe« bekommst du eine neue in derselben Stufe.",
+          "achte": "Wähle die Stufe mit der Klammer. Welche Vorschläge erscheinen? Probiere zwei verschiedene aus: Welcher Weg ist kürzer?"
+        }
+      ]
+    },
+    {
+      "id": "variablen",
+      "titel": "Formeln umstellen",
+      "ort": "variablen",
+      "schritte": [
+        {
+          "id": "idee",
+          "titel": "Eine Größe soll allein stehen",
+          "text": "Eine Formel wie F = m · a verbindet mehrere Größen. Oft ist nur eine unbekannt. Dann stellst du die Formel so um, dass genau diese Größe allein steht.",
+          "achte": "Schau in den Kasten »Größen«. Welche Größe wird gesucht, und welche Zahlen sind für die anderen eingetragen?"
+        },
+        {
+          "id": "flaeche",
+          "titel": "Ein Produkt als Rechteck",
+          "text": "Ein Produkt wie m · a wird als Rechteck gelegt. Die Kantenfarben zeigen, welche Größe wie oft zählt. Jedes Kästchen wiegt 1.",
+          "achte": "Zähle die Kästchen in beiden Schalen. Was fällt dir auf, und was sagt das über die Waage?"
+        },
+        {
+          "id": "umstellen",
+          "titel": "Auf beiden Seiten umformen",
+          "text": "Unter »Auf beiden Seiten …« bietet die Sim Schritte an, zum Beispiel teilen oder mal nehmen. Du kannst auch selbst einen Term eintippen. Es gilt immer: Was links geschieht, geschieht rechts.",
+          "achte": "Stelle die Formel um, bis die gesuchte Größe allein steht. Welche Rechenart hat dir den Weg frei gemacht?",
+          "bei": "geloest:variablen"
+        },
+        {
+          "id": "andere",
+          "titel": "Eine andere Größe suchen",
+          "text": "Mit der Lupe bei einer Größe suchst du sie statt der bisherigen. Die Formel bleibt gleich, nur das Ziel ändert sich.",
+          "achte": "Wähle eine andere Größe aus. Welche Schritte brauchst du jetzt, und wie unterscheiden sie sich vom ersten Mal?"
+        },
+        {
+          "id": "formeln",
+          "titel": "Andere Formeln",
+          "text": "Oben stehen weitere Formeln aus der Physik und der Geometrie. Mit »✏️ Eigene Formel« kannst du eine eigene eintippen. Steht die gesuchte Größe unter dem Bruchstrich, brauchst du meistens mehr als einen Schritt.",
+          "achte": "Wähle »p = F/A« und stelle nach A um. Wie viele Schritte brauchst du? Was passiert mit dem Bruchstrich?"
+        }
+      ]
+    },
+    {
+      "id": "chemie",
+      "titel": "Reaktionen ausgleichen",
+      "ort": "chemie",
+      "schritte": [
+        {
+          "id": "erhaltung",
+          "titel": "Kein Atom geht verloren",
+          "text": "Bei einer Reaktion ordnen sich Atome nur neu an. Links müssen deshalb dieselben Atome stehen wie rechts, jedes genauso oft. Die Waage zeigt, ob das stimmt.",
+          "achte": "Schau auf die »Elementbilanz«. Welches Element hat links und rechts nicht gleich viele Atome? Wie viele sind es jeweils?"
+        },
+        {
+          "id": "faktor",
+          "titel": "Der Faktor vor dem Stoff",
+          "text": "Der Faktor sagt, wie oft der ganze Stoff vorkommt. Wenn du ihn änderst, ändert sich die Anzahl aller Atome dieses Stoffes zugleich.",
+          "achte": "Erhöhe den Faktor eines Stoffes in der Reaktionsgleichung. Welche Zahlen in der Bilanz ändern sich, und welche bleiben gleich?"
+        },
+        {
+          "id": "index",
+          "titel": "Der Index gehört zum Stoff",
+          "text": "Die kleine tiefgestellte Zahl in der Formel nennt man Index. Sie gehört zum Stoff. Ändert man sie, ist es ein anderer Stoff mit anderen Eigenschaften. Zum Ausgleichen ist sie also tabu.",
+          "achte": "Ändere unter »Stoffe« einen Index. Wie ändert sich die Formel, und warum ist es trotzdem kein Ausgleichen?"
+        },
+        {
+          "id": "ausgleichen",
+          "titel": "Ausgleichen mit Plan",
+          "text": "Stelle nur die Faktoren ein. Beginne mit dem Element, das in möglichst wenigen Stoffen vorkommt. Wasserstoff und Sauerstoff passen oft am Ende.",
+          "achte": "Wähle »Methan verbrennt« und gleiche aus, bis alle Elemente ein Häkchen haben. In welcher Reihenfolge hast du die Faktoren gewählt?",
+          "bei": "geloest:chemie"
+        },
+        {
+          "id": "ladung",
+          "titel": "Ionen und Ladung",
+          "text": "Bei Ionen zählt zusätzlich die Ladung. Die Summe der Ladungen muss links und rechts gleich sein. Dafür gibt es eine eigene Zeile in der Bilanz.",
+          "achte": "Wähle »Kalk aus Ionen«. Welche Ladungen stehen links, und was ergibt die Summe? Ist die Ladung schon ausgeglichen?"
+        }
+      ]
+    }
+  ]
+}

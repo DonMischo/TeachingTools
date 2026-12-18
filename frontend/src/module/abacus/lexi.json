@@ -1,0 +1,78 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Der Abakus",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier schiebst du Kugeln auf Stangen hin und her. So ein Rechengerät heißt Abakus. Oben siehst du, welche Zahl du gelegt hast.",
+          "achte": "Schau dir die Kugeln an. Wie viele Reihen gibt es?"
+        },
+        {
+          "id": "ansichten",
+          "titel": "Zwei Ansichten",
+          "text": "Oben stehen die Ansichten »Alle gleich« und »Stellenwert«. Zu jeder gibt es einen eigenen Rundgang, den du findest, wenn du mich anklickst.",
+          "achte": "Schiebe ein paar Kugeln nach links und wechsle dann die Ansicht. Was bleibt gleich, und was ändert sich?"
+        },
+        {
+          "id": "zuruecksetzen",
+          "titel": "Von vorn anfangen",
+          "text": "Mit »Zurücksetzen« schiebst du alle Kugeln zurück. Dann steht oben wieder null.",
+          "achte": "Lege ein paar Kugeln und klicke dann auf »Zurücksetzen«. Was steht oben?"
+        }
+      ]
+    },
+    {
+      "id": "single",
+      "titel": "Alle gleich",
+      "ort": "single",
+      "schritte": [
+        {
+          "id": "zaehlen",
+          "titel": "Jede Kugel zählt eins",
+          "text": "Jede Kugel ist eine Eins. Schiebst du Kugeln nach links, werden es mehr. Oben steht dann die Anzahl.",
+          "achte": "Schiebe eine Kugel nach links. Was steht oben, und was steht rechts neben der Reihe?"
+        },
+        {
+          "id": "zehn-reihe",
+          "titel": "Eine Reihe hat zehn Kugeln",
+          "text": "Jede Reihe hat zehn Kugeln. Rechts neben der Reihe steht, wie viele Kugeln links liegen.",
+          "achte": "Schiebe sieben Kugeln nach links. Wie viele Kugeln liegen dann noch rechts?"
+        },
+        {
+          "id": "hundert",
+          "titel": "Alle zusammen",
+          "text": "Es gibt zehn Reihen mit je zehn Kugeln. Zusammen sind das 100 Kugeln.",
+          "achte": "Klicke in einer Reihe auf die Kugel ganz rechts. Was passiert? Wie viele Klicks brauchst du so für alle 100 Kugeln?"
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "titel": "Stellenwert",
+      "ort": "place",
+      "schritte": [
+        {
+          "id": "stellen",
+          "titel": "Jede Reihe ist eine Stelle",
+          "text": "Unten sind die Einer, darüber die Zehner, dann die Hunderter und so weiter. Links neben jeder Reihe steht, was eine Kugel dort wert ist.",
+          "achte": "Lies die Zahlen links ab. Was ist eine Kugel in der untersten Reihe wert, und was in der Reihe darüber?"
+        },
+        {
+          "id": "zehner-einer",
+          "titel": "Zehner und Einer",
+          "text": "Eine Kugel in der Zehner-Reihe zählt zehn. Der Wert oben ist die Summe aus allen Reihen.",
+          "achte": "Schiebe zwei Kugeln in der Zehner-Reihe und drei in der Einer-Reihe nach links. Welche Zahl steht oben?"
+        },
+        {
+          "id": "zahl-legen",
+          "titel": "Eine Zahl legen",
+          "text": "Die Zahl 42 hat 4 Zehner und 2 Einer. Du legst sie, indem du in jeder Reihe so viele Kugeln nach links schiebst.",
+          "achte": "Lege erst 42 und dann 24. Du brauchst beide Male sechs Kugeln. Warum ist die Zahl trotzdem eine andere?"
+        }
+      ]
+    }
+  ]
+}

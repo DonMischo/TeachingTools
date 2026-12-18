@@ -1,0 +1,121 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Rechenregeln",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier siehst du, warum beim Rechnen manche Dinge zuerst drankommen: Klammern, dann Punkt, dann Strich. Punkt heißt Mal und Geteilt, Strich heißt Plus und Minus. Du lernst die Regeln nicht auswendig, du siehst sie in Bildern.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit dem »Obstkorb« an, dort rechnest du Terme Schritt für Schritt aus. Im »Rechenzug« probierst du, was sich vertauschen lässt. Bei den »Stufenzahlen« geht es um 10, 100 und 1000.",
+          "achte": "Du kannst die Blätter in jeder Reihenfolge ansehen. Der Zähler zählt beim Obstkorb und bei den Stufenzahlen gemeinsam."
+        }
+      ]
+    },
+    {
+      "id": "korb",
+      "titel": "Der Obstkorb",
+      "ort": "korb",
+      "schritte": [
+        {
+          "id": "koerbe",
+          "titel": "Ein Malpunkt ist ein Korb",
+          "text": "Die Rechnung 3 · 4 heißt: drei Körbe mit je vier Früchten. Zusammenzählen kannst du nur, was schon auf dem Tisch liegt. Darum kommt Punkt vor Strich.",
+          "achte": "Sieh dir das Bild an. Welche Rechnung ist als Körbe gezeichnet, und was liegt daneben auf dem Tisch?"
+        },
+        {
+          "id": "selbst",
+          "titel": "Erst selbst rechnen",
+          "text": "Schreibe dein Ergebnis in das Feld und klicke auf »Prüfen«. Bei einer falschen Antwort zeigt das Blatt die Lösung nicht. Du rechnest am Bild noch einmal nach.",
+          "achte": "Gezählt wird nur dein erster Versuch bei jeder Aufgabe. Was zeigt der Zähler oben nach deiner Antwort?"
+        },
+        {
+          "id": "schritt",
+          "titel": "Schritt für Schritt",
+          "text": "Die Rechnung, die als Nächstes dran ist, leuchtet und pulsiert. Tippe sie an oder klicke auf »▶︎ Schritt«. Daneben steht, warum sie dran ist.",
+          "achte": "Würfle mit »🎲 Neue Aufgabe«, bis neben der leuchtenden Rechnung noch eine mit gestricheltem Rand steht. Tippe die gestrichelte an. Was sagt der Hinweis?"
+        },
+        {
+          "id": "kiste",
+          "titel": "Klammern sind Kisten",
+          "text": "Eine Klammer ist eine Kiste um die Rechnung. Was in der Kiste steckt, wird zuerst gepackt. Mit den Stufen 3 und 4 bekommst du Aufgaben mit Klammern.",
+          "achte": "Wähle Stufe 3. Welche Rechnung steckt in der Kiste, und kommt sie zuerst dran? Du kannst auch einen eigenen Term eintippen und »Übernehmen« klicken."
+        },
+        {
+          "id": "ende",
+          "titel": "Das Ergebnis vergleichen",
+          "text": "Am Ende steht das Ergebnis da. Manchmal zeigt dir das Blatt noch, was herauskommt, wenn man stur von links nach rechts rechnet.",
+          "achte": "Rechne einige Aufgaben ganz durch. Bei welchen steht dieser Hinweis, und bei welchen nicht? Mit »↺ von vorn« fängst du neu an."
+        }
+      ]
+    },
+    {
+      "id": "zug",
+      "titel": "Der Rechenzug",
+      "ort": "zug",
+      "schritte": [
+        {
+          "id": "kupplung",
+          "titel": "Feste und lose Kupplung",
+          "text": "Die Zahlen sind Waggons. Bei Mal und Geteilt sind die Waggons fest zusammengekuppelt, sie bilden einen Block. Bei Plus und Minus sind die Kupplungen lose.",
+          "achte": "Wie viele Blöcke hat der Zug? Welche Zeichen stehen zwischen den Blöcken und welche in einem Block?"
+        },
+        {
+          "id": "tauschen",
+          "titel": "Waggons tauschen",
+          "text": "Tippe zwei Waggons an, dann tauschen sie die Plätze. Unten siehst du, ob der Zug noch dasselbe wiegt wie am Anfang. Der Wert ist das Gewicht.",
+          "achte": "Tausche zwei Waggons im selben Block. Tausche danach zwei aus verschiedenen Blöcken. In welchem Fall bleibt der Wert gleich?"
+        },
+        {
+          "id": "bloecke",
+          "titel": "Ganze Blöcke umziehen",
+          "text": "Auf das Dach eines Blocks tippen und dann auf ein zweites Dach: Die beiden Blöcke tauschen ihre Plätze. Das geht nur bei Nachbarn.",
+          "achte": "Vertausche zwei Blöcke und sieh in die Zeile »Jetzt«. Ist die Anzeige grün oder rot?"
+        },
+        {
+          "id": "minus-geteilt",
+          "titel": "Minus und Geteilt",
+          "text": "Mit den Stufen 2 bis 4 kommen auch Minus und Geteilt dazu. Dort ist die Reihenfolge oft wichtig.",
+          "achte": "Wähle Stufe 2 und tausche bei einem Minus. Dann Stufe 3 und tausche bei einem Geteilt. Wann leuchtet die Anzeige grün, wann rot?"
+        }
+      ]
+    },
+    {
+      "id": "stufen",
+      "titel": "Stufenzahlen",
+      "ort": "stufen",
+      "schritte": [
+        {
+          "id": "rutschen",
+          "titel": "Stufenzahlen sind Rutschen",
+          "text": "Stufenzahlen sind 10, 100, 1000 und so weiter. Mal 10 heißt nicht einfach eine Null anhängen. Jede Ziffer rückt eine Stelle nach links, und die Null füllt die freie Stelle.",
+          "achte": "Wähle oben aus, welche Zahlen du üben willst, und rechne selbst. Dann klicke auf »Prüfen«. Der Rechenweg bleibt so lange verdeckt."
+        },
+        {
+          "id": "weg",
+          "titel": "Der Rechenweg",
+          "text": "Der Rechenweg hat drei Teile. Erst trennst du die Nullen ab, dann rechnest du das kleine Einmaleins, dann rutscht das Ergebnis über die Stellenwerttafel.",
+          "achte": "Sieh dir die Tafel an. Welche Ziffern sind im unteren Bild hervorgehoben, und woher kommen sie?"
+        },
+        {
+          "id": "geteilt",
+          "titel": "Geteilt ist die Rutsche rückwärts",
+          "text": "Beim Teilen rutschen die Ziffern nach rechts, sogar über das Komma. Aus Einern werden Zehntel.",
+          "achte": "Klicke auf »: geteilt«. Rutscht das Ergebnis nach links oder nach rechts? Sieh auf den Pfeil über der unteren Tafel."
+        },
+        {
+          "id": "eigene",
+          "titel": "Eigene Zahlen",
+          "text": "Bei »Eigene Zahlen« kannst du selbst etwas eintippen, auch mit Komma. So kannst du die Regel mit der angehängten Null prüfen.",
+          "achte": "Tippe 0,5 und 10 in die Felder. Würde eine angehängte Null das richtige Ergebnis liefern? Sieh dir danach die Tafel an."
+        }
+      ]
+    }
+  ]
+}

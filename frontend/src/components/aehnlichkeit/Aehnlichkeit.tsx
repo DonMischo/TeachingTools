@@ -17,8 +17,9 @@ import ZoomTreffer from "./ZoomTreffer";
 import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "streckung", icon: "🔍", label: "Zentrische Streckung" },
   { id: "aehnlich", icon: "📐", label: "Ähnliche Figuren" },
   { id: "massstab", icon: "🗺️", label: "Maßstab" },
@@ -38,6 +39,7 @@ const INHALT: Record<Blatt, () => ReactNode> = {
 export default function Aehnlichkeit({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "streckung");
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/aehnlichkeit/lexi.json)
   const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
     <MatheStandGeben slug="aehnlichkeit" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>

@@ -1,0 +1,190 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Fünf Jahre in Erfurt",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier spielst du fünf Jahre nach der 10. Klasse, vom 1. Juli 2026 bis Ende Juni 2031. Du wohnst in Erfurt und musst Geld, Wohnung und Papierkram selbst in den Griff bekommen.",
+          "achte": "Ist schon ein Leben gestartet, schau oben auf die Uhr. Der Text darunter zählt die Monate. Sonst bist du noch auf dem Startbildschirm."
+        },
+        {
+          "id": "handy",
+          "titel": "Dein Handy",
+          "text": "Rechts ist dein Handy mit Apps. Dort erledigst du fast alles: Jobs suchen, Geld prüfen, Post lesen, Verträge abschließen und Anträge stellen.",
+          "achte": "Im laufenden Spiel: Manche Apps haben eine kleine Zahl oder ein Ausrufezeichen am Symbol. Was bedeutet die Zahl bei der Post?"
+        },
+        {
+          "id": "naechste-schritte",
+          "titel": "Was als Nächstes ansteht",
+          "text": "Im Handy steht die Liste »Nächste Schritte«. Sie zeigt, was gerade wichtig ist. Ein Klick auf einen Punkt öffnet die passende App.",
+          "achte": "Im laufenden Spiel: Tippe auf einen Punkt der Liste. Welche App öffnet sich?"
+        },
+        {
+          "id": "themen",
+          "titel": "Die Themen",
+          "text": "Zu den einzelnen Bereichen gibt es eigene Rundgänge. Klick mich an, dann siehst du die Themen und kannst eines wählen.",
+          "achte": "Überleg, was dich gerade am meisten beschäftigt, zum Beispiel Geld oder eine Wohnung. Welches Thema passt dazu?"
+        }
+      ]
+    },
+    {
+      "id": "erste-tage",
+      "titel": "Die ersten Tage: Start und Übung",
+      "schritte": [
+        {
+          "id": "uebung",
+          "titel": "Erst üben",
+          "text": "Neu hier? Auf dem Startbildschirm gibt es die Übung. Sie füllt Zeugnis und Familie für dich aus und führt dich Schritt für Schritt durchs Spiel.",
+          "achte": "Klick auf »Übung starten«. Wie viele Aufgaben zählt die Liste oben auf der Karte?"
+        },
+        {
+          "id": "figur",
+          "titel": "Deine Figur",
+          "text": "Unter »1. Deine Figur« gibst du Namen, Geburtsdatum, Aussehen und Farbe ein. Das Geburtsdatum muss zu einem Abschluss nach der 10. Klasse passen, also zu einem Alter von ungefähr 15 bis 19 Jahren.",
+          "achte": "Trag ein Geburtsdatum aus dem Jahr 2000 ein und klick unten auf den Startknopf. Welche Meldung erscheint zuerst, und worum geht es in ihr?"
+        },
+        {
+          "id": "familie",
+          "titel": "Deine Familie",
+          "text": "Unter »2. Deine Familie« legst du fest, wo deine Eltern wohnen und was sie verdienen. Das Kindergeld von 259 € im Monat bekommen die Eltern von der Familienkasse. Ihr einigt euch, was davon bei dir ankommt.",
+          "achte": "Öffne die Auswahl bei »Wo wohnen deine Eltern?«. Was steht in der Auswahl hinter den Außenorten?"
+        },
+        {
+          "id": "zeugnis",
+          "titel": "Dein Abschlusszeugnis",
+          "text": "Unter »3. Dein Abschlusszeugnis« trägst du deine Noten ein. Mit »Zeugnis erzeugen« macht das Spiel ein Zeugnis für dich. Ob das Zeugnis reicht, regelt § 51 der Thüringer Schulordnung.",
+          "achte": "Erzeuge ein Zeugnis mit »schlecht«. Welcher Vermerk erscheint danach neben den Knöpfen?"
+        }
+      ]
+    },
+    {
+      "id": "zu-hause",
+      "titel": "Zu Hause: Balken, Aktionen und Zeit",
+      "schritte": [
+        {
+          "id": "balken",
+          "titel": "Die Balken",
+          "text": "Oben unter der Uhr siehst du mehrere Balken: Hunger (voll heißt satt), Energie, Hygiene, Soziales, Spaß, Gesundheit und Ordnung. Grün heißt gut, gelb mittel und rot schlecht.",
+          "achte": "Im laufenden Spiel: Welcher Balken ist gerade am niedrigsten? Fahr mit der Maus darüber, dann steht der genaue Wert da."
+        },
+        {
+          "id": "aktionen",
+          "titel": "Jede Aktion kostet Zeit",
+          "text": "Unter der Wohnung stehen die Knöpfe für Schlafen, Essen, Duschen, Putzen, Wäsche und Freizeit wie Serie oder Zocken. Jede Aktion läuft auf der Uhr weiter, auch wenn du nur kurz duschst.",
+          "achte": "Im laufenden Spiel: Klick auf »Duschen« und schau auf die Uhr oben. Um wie viel hat sich die Zeit verändert?"
+        },
+        {
+          "id": "zeit",
+          "titel": "Zeit vergehen lassen",
+          "text": "Mit »1 Tag«, »1 Woche« oder »bis etwas passiert« spielt das Spiel deinen Alltag von allein: aufstehen, essen, arbeiten, schlafen. Es hält an, sobald etwas Wichtiges passiert, zum Beispiel Post, ein Ereignis oder großer Hunger.",
+          "achte": "Im laufenden Spiel: Drück auf »1 Tag« und öffne danach das Tagebuch im Handy. Was steht dort?"
+        },
+        {
+          "id": "wohnung",
+          "titel": "Die Wohnung als Puppenhaus",
+          "text": "Die Wohnung ist ein 3D-Puppenhaus mit deiner Figur. Die Figur geht von allein in den nächsten Raum und schläft im Bett. Mit dem Knopf »Plan« schaltest du auf den Grundriss von oben um, mit »3D« wieder zurück.",
+          "achte": "Im laufenden Spiel: Zieh ein Möbelstück mit der Maus an eine andere Stelle. Mach dann einen Doppelklick darauf. Was ändert sich?"
+        }
+      ]
+    },
+    {
+      "id": "geld",
+      "titel": "Geld: Konto, Lohn und Steuern",
+      "schritte": [
+        {
+          "id": "konto",
+          "titel": "Konto und Dispo",
+          "text": "Oben steht dein Kontostand, rot heißt Minus. Im Minus hast du den Dispo, einen Überziehungskredit der Bank. Er ist der teuerste Kredit, denn er kostet 12,5 Prozent Zinsen im Jahr.",
+          "achte": "Öffne die App »Bank« und schau auf den Reiter »Umsätze«. Welche Buchung steht ganz oben, und wie hoch ist sie?"
+        },
+        {
+          "id": "brutto-netto",
+          "titel": "Brutto und Netto",
+          "text": "Brutto ist dein Lohn vor allen Abzügen, Netto das, was auf dem Konto ankommt. Dazwischen liegen Steuern und Sozialversicherung. Die genaue Rechnung steht auf deiner Lohnabrechnung im Ordner.",
+          "achte": "Sobald du Lohn bekommst: Öffne im Bank-Reiter »Monatsübersicht« die Leiste »Vom Brutto zum Netto«. Welcher Teil ist am größten?"
+        },
+        {
+          "id": "steuern-sv",
+          "titel": "Steuern und Sozialversicherung",
+          "text": "Unter »Steuern & SV« siehst du, was seit Spielbeginn abgezogen wurde. SV ist die Sozialversicherung: Kranken-, Pflege-, Renten- und Arbeitslosenversicherung. Zu den Steuern zählen Lohnsteuer, Soli und Kirchensteuer.",
+          "achte": "Lies den Hinweis unter dieser Liste. Wie viele Rentenpunkte hast du bisher?"
+        },
+        {
+          "id": "steuererklaerung",
+          "titel": "Steuererklärung",
+          "text": "Ab Januar kannst du in der Steuer-App die Erklärung für das Vorjahr machen. Die Lohnsteuer rechnet so, als würdest du das ganze Jahr so viel verdienen. Wer mitten im Jahr anfängt, bekommt deshalb oft Geld zurück.",
+          "achte": "Sobald du ein Jahr gearbeitet hast: Öffne die Steuer-App. Welcher Reiter kommt zuerst, und was trägst du dort ein?"
+        },
+        {
+          "id": "sparen",
+          "titel": "Sparen und Notgroschen",
+          "text": "Im Reiter »Sparen & Bargeld« schiebst du Geld aufs Sparkonto oder hebst Bargeld ab. Ein Notgroschen ist Geld für Unerwartetes, zum Beispiel eine kaputte Waschmaschine. Der Tipp im Reiter nennt eine Faustregel dafür.",
+          "achte": "Trag im Reiter einen Betrag ein und klick auf »aufs Sparkonto«. Was ändert sich beim Girokonto und beim Sparkonto?"
+        }
+      ]
+    },
+    {
+      "id": "wohnen",
+      "titel": "Wohnung und Verträge",
+      "schritte": [
+        {
+          "id": "anzeigen",
+          "titel": "Wohnungsanzeigen lesen",
+          "text": "In der App »Wohnen« stehen die Wohnungsanzeigen der Woche. Die Kaltmiete ist die Miete ohne Nebenkosten. Die Nebenkosten sind Betriebskosten wie Wasser und Müll, die Heizung kommt extra dazu. Zusammen ergibt das die Warmmiete.",
+          "achte": "Im Reiter »Wohnungsanzeigen« liest du bei einer Anzeige die Warmmiete. Der Tipp darüber nennt, was Vermieter meist verlangen. Vergleiche die Warmmiete mit deinem Netto."
+        },
+        {
+          "id": "besichtigen",
+          "titel": "Besichtigen und Kaution",
+          "text": "Mit »Besichtigen« bewirbst du dich für eine Wohnung. Die Kaution ist eine Sicherheit für den Vermieter, und du kannst sie in drei Monatsraten zahlen. Unter 18 müssen deine Eltern den Mietvertrag mit unterschreiben.",
+          "achte": "Schau dir eine Anzeige an, bevor du »Besichtigen« drückst. Wie hoch ist die Kaution, und hättest du das Geld dafür?"
+        },
+        {
+          "id": "vertraege",
+          "titel": "Verträge und Versicherungen",
+          "text": "In der App »Verträge« schließt du Strom, Internet, Handy und Versicherungen ab. Jeder Vertrag kostet jeden Monat Geld, und manche haben eine Mindestlaufzeit, in der du nicht einfach kündigen kannst.",
+          "achte": "Öffne in der App »Verträge« den Reiter »Meine«. Was sagt der Versicherungs-Check zur Haftpflicht?"
+        },
+        {
+          "id": "anmelden",
+          "titel": "Wohnsitz anmelden",
+          "text": "Wer in eine eigene Wohnung zieht, muss sich innerhalb von zwei Wochen beim Bürgeramt anmelden. Den Antrag findest du in der App »Amt« unter »Anträge«.",
+          "achte": "Schau im Reiter »Meine Wohnung«: Steht dort, ob du beim Bürgeramt angemeldet bist?"
+        }
+      ]
+    },
+    {
+      "id": "post-amt",
+      "titel": "Post, Ordner und Amt",
+      "schritte": [
+        {
+          "id": "post",
+          "titel": "Post und Rechnungen",
+          "text": "In der App »Post« liegen die Briefe. Ungelesene Briefe sind markiert. Eine Rechnung bezahlst du, indem du den Knopf mit dem Betrag drückst. Bleibt sie offen, kommt nach 14 Tagen eine Mahnung mit Gebühren.",
+          "achte": "Öffne einen Brief mit einem Betrag. Bis wann ist die Rechnung fällig?"
+        },
+        {
+          "id": "ordner",
+          "titel": "Der Ordner",
+          "text": "Im Ordner stehen deine Daten wie Steuer-ID, Sozialversicherungsnummer und IBAN. Außerdem liegen dort alle Dokumente, etwa Lohnabrechnungen und Mietverträge. Alle Nummern im Spiel sind erfunden.",
+          "achte": "Öffne den Ordner und wähle eine Dokumentenart aus. Welche Arten von Dokumenten gibt es schon?"
+        },
+        {
+          "id": "antraege",
+          "titel": "Anträge im Amt",
+          "text": "In der App »Amt« stellst du Anträge, zum Beispiel für Wohngeld oder die Berufsausbildungsbeihilfe (BAB). Die BAB ist Geld für Azubis, die sich die Ausbildung sonst nicht leisten können. Leistungen gibt es erst ab dem Monat, in dem du den Antrag stellst.",
+          "achte": "Öffne einen Antrag und lies die Nachweise. Welche davon fehlen dir im Ordner?"
+        },
+        {
+          "id": "fehler",
+          "titel": "Angaben richtig eintragen",
+          "text": "Tipp- oder Zahlenfehler führen zu einer Rückfrage des Amts, und die kostet zwei Wochen. Die richtigen Angaben findest du im Ordner, in der Bank-App und auf der Lohnabrechnung.",
+          "achte": "Vergleiche bei einem Antrag die Angaben mit deiner Lohnabrechnung im Ordner. Welche Zahl findest du dort wieder?"
+        }
+      ]
+    }
+  ]
+}

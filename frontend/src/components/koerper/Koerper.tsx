@@ -36,9 +36,10 @@ import { FARBE, LINIENFARBE, type Ansicht, type ZAnsicht } from "./szene";
 import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Tab = "labor" | "netz" | "linien" | "risse" | "zusammen" | "uebungen" | "anwendungen" | "spiel" | "renovieren" | "fuellen";
-const TABS: { id: Tab; label: string; icon: string }[] = [
+export const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "labor", label: "Körper-Labor", icon: "🧊" },
   { id: "netz", label: "Netz", icon: "📂" },
   { id: "linien", label: "Linien & Euler", icon: "📏" },
@@ -108,6 +109,7 @@ function KoerperInhalt({ action, vorgabe, onReiter }: { action?: ReactNode; vorg
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", TABS.map(t => t.id));
   const [tab, setTab] = useState<Tab>(festerReiter ?? "labor");
+  useLexiOrt(tab); // Lexis Rundgänge (src/module/koerper/lexi.json)
   useEffect(() => { onReiter(tab); }, [tab, onReiter]);
   const [key, setKey] = useState<KoerperKey>(wahl(vorgabe, "koerper", KOERPER_REIHE) ?? "quader");
   const [masseJe, setMasseJe] = useState<Partial<Record<KoerperKey, Masse>>>(() => {

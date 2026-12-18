@@ -31,6 +31,16 @@ describe("Integral als Streifensumme", () => {
 });
 
 describe("Rechenzeichen", () => {
+  it("Mal: Drehen vertauscht die Faktoren, das Ergebnis bleibt", () => {
+    render(<Rechenzeichen />);
+    fireEvent.click(screen.getByRole("button", { name: "·" }));
+    fireEvent.change(screen.getByLabelText(/so viele Reihen/), { target: { value: "2" } });
+    fireEvent.change(screen.getByLabelText(/so viele in jeder Reihe/), { target: { value: "8" } });
+    expect(document.body.textContent).toContain("2 · 8 = 8 + 8 = 16");
+    fireEvent.click(screen.getByRole("button", { name: /Drehen/ }));
+    expect(document.body.textContent).toContain("8 · 2 = 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 16");
+  });
+
   it("zeigt zu jedem Zeichen sein Bild", () => {
     render(<Rechenzeichen />);
     const knoepfe = ["+", "−", "·", ":", "x²", "x³", "√", "< >", "≤ ≥", "∫", "f′"];

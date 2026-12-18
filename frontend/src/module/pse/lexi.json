@@ -1,0 +1,133 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: das Periodensystem",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Das Periodensystem ist die Landkarte der Chemie. Es ordnet alle 118 Elemente nach ihrer Ordnungszahl, und die Anordnung verrät dir viel über ihre Eigenschaften.",
+          "achte": "Oben stehen drei Blätter: »Nachschlagen«, »Atommodelle« und »PSE-Rallye«. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit »Nachschlagen« an, dort lernst du das Raster und die Felder kennen. Danach passt »Atommodelle«, und zum Schluss kommt die »PSE-Rallye«.",
+          "achte": "Welche Elemente kennst du schon aus dem Alltag? Such zwei davon im Raster."
+        }
+      ]
+    },
+    {
+      "id": "nachschlagen",
+      "titel": "Nachschlagen im Raster",
+      "ort": "nachschlagen",
+      "schritte": [
+        {
+          "id": "raster",
+          "titel": "Zeilen und Spalten",
+          "text": "Jede Zeile heißt Periode, jede Spalte Gruppe. Elemente in einer Spalte haben oft gleich viele Außenelektronen und verhalten sich darum ähnlich.",
+          "achte": "Zähl die Zahlen am linken Rand. Wie viele Perioden gibt es?"
+        },
+        {
+          "id": "feld",
+          "titel": "Was in einem Feld steht",
+          "text": "Ein Feld zeigt Ordnungszahl, Atommasse, Symbol und noch mehr. Die Legende unter dem Raster erklärt die Zeichen und die Farben.",
+          "achte": "Lies in der Legende nach, welche Farbe das Symbol bei einem gasförmigen Element hat."
+        },
+        {
+          "id": "suche",
+          "titel": "Suchen und filtern",
+          "text": "Das Suchfeld über dem Raster findet Elemente nach Name, Symbol oder Ordnungszahl. Die bunten Knöpfe zeigen eine Kategorie, der Rest tritt zurück.",
+          "achte": "Tippe »Eisen« ins Suchfeld. Welches Feld bleibt hell? Danach klickst du »zurücksetzen«."
+        },
+        {
+          "id": "steckbrief",
+          "titel": "Der Steckbrief",
+          "text": "Klickst du ein Feld an, erscheint rechts der Steckbrief mit Kenndaten. Der Schmelzpunkt sagt, bei welcher Temperatur ein Stoff schmilzt.",
+          "achte": "Klick erst auf Natrium und dann auf Eisen. Welches der beiden schmilzt bei der höheren Temperatur?"
+        },
+        {
+          "id": "modell",
+          "titel": "Vom Steckbrief zum Atommodell",
+          "text": "Im Steckbrief führt ein Knopf zum Atommodell des gewählten Elements. Dort siehst du, wie das Atom aufgebaut ist.",
+          "achte": "Klick im Steckbrief auf »Atommodelle«. Welches Element ist danach im Bild?"
+        }
+      ]
+    },
+    {
+      "id": "modelle",
+      "titel": "Atommodelle zum Element",
+      "ort": "modelle",
+      "schritte": [
+        {
+          "id": "bild",
+          "titel": "Ein Atom im Bild",
+          "text": "Das Bild zeigt das Element, das du im Raster gewählt hast. Ist noch keines gewählt, steht Bor da.",
+          "achte": "Klick im Raster ein anderes Element an. Ändert sich das Bild, und bleibt das Modell dasselbe?"
+        },
+        {
+          "id": "modelle",
+          "titel": "Fünf Modelle, eins nach dem anderen",
+          "text": "Die Knöpfe über dem Bild sind die Modelle in der Reihenfolge des Unterrichts. Die Zeile »Hört auf bei« sagt, wo ein Modell nicht mehr weiterkommt.",
+          "achte": "Wähle »Schalenmodell« und dann »Orbitalmodell«. Welche Lücke des Schalenmodells schließt das Orbitalmodell?"
+        },
+        {
+          "id": "verbindungen",
+          "titel": "Die Ansicht Verbindungen",
+          "text": "Mit dem Umschalter »Verbindungen« wechselst du zu Molekülen. Dort baust du mit Vorlagen oder eigenen Atomen Verbindungen wie im Bindungslabor.",
+          "achte": "Wähle »⇄ Übertragung«. Wie viele Ionen zeigt das Bild für BF₃?"
+        },
+        {
+          "id": "zurueck",
+          "titel": "Zurück zum Atom",
+          "text": "Mit dem Umschalter »Ein Atom« kommst du zurück zum Einzelatom und zu den Modellen. Das Element bleibt dabei gewählt.",
+          "achte": "Wechsle zurück zu »Ein Atom«. Ist danach noch dasselbe Element im Bild wie vorher?"
+        }
+      ]
+    },
+    {
+      "id": "rallye",
+      "titel": "Die PSE-Rallye",
+      "ort": "rallye",
+      "schritte": [
+        {
+          "id": "ziel",
+          "titel": "Eine Runde, zehn Fragen",
+          "text": "Jede Runde hat zehn Fragen. Du beantwortest sie, indem du das passende Feld im Raster anklickst. Die Frage steht im Kasten rechts.",
+          "achte": "Klick auf »Runde starten«. Welche Art von Frage steht im Kasten?"
+        },
+        {
+          "id": "bereich",
+          "titel": "Welche Elemente drankommen",
+          "text": "Mit den Knöpfen oben stellst du den Bereich ein: »Schulelemente«, »Hauptgruppen« oder »Alle 118«. Ein Wechsel startet eine neue Runde.",
+          "achte": "Wähle »Hauptgruppen«, dann »Schulelemente«. Welche Felder werden in jedem Bereich blass?"
+        },
+        {
+          "id": "fragen",
+          "titel": "Die Fragearten",
+          "text": "Es gibt Fragen nach Ordnungszahl, Atommasse, Name, Symbol und nach Gruppen. Die Ordnungszahl steht oben links im Feld, die Atommasse oben rechts.",
+          "achte": "Lies die Frage und sag dir vorher, in welcher Ecke des Feldes die gesuchte Zahl steht."
+        },
+        {
+          "id": "gruppen",
+          "titel": "Gruppen und Perioden",
+          "text": "Über einer Spalte steht bei den Hauptgruppen eine römische Zahl, links am Rand steht die Periode. Bei Fragen nach einer Gruppe helfen dir beide zusammen.",
+          "achte": "Such bei einer Gruppenfrage zuerst die römische Zahl über dem Raster. Welche Spalten passen dazu?"
+        },
+        {
+          "id": "punkte",
+          "titel": "Punkte und Hilfe",
+          "text": "Der erste Treffer bringt drei Punkte. Jeder Fehlversuch zieht einen Punkt ab, mindestens bleibt einer. »Lösung zeigen« zeigt die richtige Stelle, gibt aber keinen Punkt.",
+          "achte": "Klickst du bei der nächsten Frage daneben, steht unter der Frage ein Hinweis. Wie viele Punkte bleiben dir dann noch?"
+        },
+        {
+          "id": "ende",
+          "titel": "Am Ende der Runde",
+          "text": "Nach zehn Fragen gibt es Sterne und vielleicht neue Erfolge. Ganz unten im Kasten zeigt dir der Knopf mit den Erfolgen, was dir noch fehlt.",
+          "achte": "Welche Fragenart hat dir in dieser Runde am meisten Mühe gemacht? Probier danach eine neue Runde mit einem anderen Bereich."
+        }
+      ]
+    }
+  ]
+}

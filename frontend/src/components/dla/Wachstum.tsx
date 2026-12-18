@@ -17,8 +17,9 @@ import Erklaerung from "./Erklaerung";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand } from "@/hooks/useSimStand";
 import { haufenFertig, leererDlaStand, type FertigerHaufen } from "@/lib/dla/sitzung";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const REITER = [
+export const REITER = [
   { id: "flaeche", icon: "🌿", label: "Fläche (2D)" },
   { id: "raum", icon: "🪸", label: "Raum (3D)" },
   { id: "erklaerung", icon: "📘", label: "So geht's" },
@@ -38,6 +39,7 @@ export default function Wachstum({ action, vorgabe }: { action?: ReactNode; vorg
   const aktiv = REITER.find(r => r.id === reiter)!;
   const { aendern } = useSimStand("dla", leererDlaStand, `${aktiv.icon} ${aktiv.label}`);
   const onFertig = useCallback((h: FertigerHaufen) => aendern(s => haufenFertig(s, h)), [aendern]);
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/dla/lexi.json)
   return (
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🪸 Fraktales Wachstum" action={action}>

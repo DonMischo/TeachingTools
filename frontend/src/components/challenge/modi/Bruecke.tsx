@@ -149,7 +149,7 @@ export default function Bruecke({ brett, theme, lauf, zurKarte }: ModusProps) {
       {kopf}
       <Treffermeldung antwort={antwort} />
       {bericht && <p className="text-muted" role="status">{bericht}</p>}
-      {alleFertig && <p className="card p-3 font-bold text-good" role="status">Alle Brücken stehen! {"★".repeat(sterne(verschwendet))}</p>}
+      {alleFertig && <p className="card p-3 font-bold text-ok" role="status">Alle Brücken stehen! {"★".repeat(sterne(verschwendet))}</p>}
       <div className="relative">
         <Schlucht luecken={schlucht} teile={teile} aktiv={idx} fahrt={fahrt} onEnde={fahrtEnde} />
         {feier !== null && (

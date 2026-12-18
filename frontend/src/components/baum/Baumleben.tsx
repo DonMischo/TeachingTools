@@ -9,11 +9,13 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand } from "@/hooks/useSimStand";
 import { BAUM_REITER, baumEreignis, leererBaumStand, type BaumEreignis } from "@/lib/baum/sitzung";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 export default function Baumleben({ action }: { action?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   // Sitzungsstand: die DOM-Module melden über BL.melde (Reiter, Quiz, Spielende)
   const [reiter, setReiter] = useState<string>("leben");
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/baum/lexi.json)
   const titel = BAUM_REITER.find(r => r[0] === reiter)?.[1] ?? reiter;
   const { aendern } = useSimStand("baum", leererBaumStand, `🌳 ${titel}`);
   const meldeRef = useRef<(e: BaumEreignis) => void>(() => {});

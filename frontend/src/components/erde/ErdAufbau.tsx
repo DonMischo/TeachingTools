@@ -18,6 +18,7 @@ import KonvektionsAnsicht from "./KonvektionsAnsicht";
 import { ELEMENTE, SCHICHTEN } from "@/lib/erde/schichten";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 // three.js nur im Browser laden.
 const Keil3D = lazy(() => import("./Keil3D"));
@@ -31,6 +32,7 @@ const REITER: { id: Reiter; icon: string; label: string }[] = [
   { id: "konvektion", icon: "🔥", label: "Mantelkonvektion" },
   { id: "wissen", icon: "📘", label: "Wissen" },
 ];
+export const BLAETTER = REITER;
 
 /**
  * `vorgabe` (TaskCrawler-Station): `{ reiter: "keil" | "profil" | "wellen" | "konvektion" | "wissen" }`
@@ -40,6 +42,7 @@ export default function ErdAufbau({ action, vorgabe }: { action?: ReactNode; vor
   const festerReiter = wahl(vorgabe, "reiter", ["keil", "profil", "wellen", "konvektion", "wissen"] as const);
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "keil");
   const { melden } = useStandMelden("erdaufbau", REITER.find(r => r.id === reiter)!.label);
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/erdaufbau/lexi.json)
   return (
     <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
@@ -115,7 +118,7 @@ function Wissen() {
       </Karte>
       <Karte titel="🌡️ Warum ist es innen so heiß?">
         <p>Ein Teil der Wärme stammt noch aus der Entstehung der Erde vor 4,6 Mrd. Jahren (Zusammenprall vieler Brocken, Absinken des Eisens). Der andere Teil entsteht laufend beim <b>Zerfall radioaktiver Stoffe</b> (Uran, Thorium, Kalium). Die Erde gibt heute etwa 47 Terawatt Wärme ab — dreimal so viel, wie die Menschheit an Energie verbraucht.</p>
-        <p>Nach unten wird es pro Kilometer etwa 30 °C wärmer (<b>geothermischer Gradient</b>) — aber nur in der Kruste. Im Mantel mischt die Konvektion, dort steigt die Temperatur nur noch langsam.</p>
+        <p>Nahe der Oberfläche wird es nach unten pro Kilometer etwa 30 °C wärmer (<b>geothermischer Gradient</b>). Tiefer in der Kruste wird der Anstieg flacher. Im Mantel mischt die Konvektion, dort steigt die Temperatur nur noch um etwa ein halbes Grad pro Kilometer.</p>
       </Karte>
       <Karte titel="🧲 Kern und Magnetfeld">
         <p>Im flüssigen äußeren Kern strömt Eisen, angetrieben von Wärme und vom wachsenden inneren Kern, der leichte Elemente abgibt. Die Erddrehung lenkt die Strömung zu Wirbeln — wie ein Fahrraddynamo erzeugen sie Strom und das <b>Magnetfeld</b>. Es schützt uns vor dem Sonnenwind und hat sich schon oft umgepolt (sichtbar in den Magnetstreifen des Meeresbodens).</p>

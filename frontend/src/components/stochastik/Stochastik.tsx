@@ -25,6 +25,7 @@ import { ErfolgsMelder, Navi, useMelden } from "./ui";
 import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 const EXTRA = [
   { id: "ueben", icon: "✍️", label: "Üben" },
@@ -35,7 +36,7 @@ type Blatt = LektionId | (typeof EXTRA)[number]["id"];
 const STUFEN_TITEL: Record<Stufe, string> = { "5/6": "Daten und erster Zufall", "7/8": "Wahrscheinlichkeit", "9/10": "Verknüpfen und Verteilen" };
 const NIV_PUNKT: Record<Niveau, string> = { H: "#0ea5e9", R: "#22c55e", G: "#a855f7" };
 const ZU_SCHLUESSEL = "hp_stochastik_lektionen_zu";
-const ALLE: Blatt[] = [...LEKTIONEN.map(l => l.id), ...EXTRA.map(e => e.id)];
+export const ALLE: Blatt[] = [...LEKTIONEN.map(l => l.id), ...EXTRA.map(e => e.id)];
 
 const INHALT: Record<LektionId, () => ReactNode> = {
   erfassen: () => <Erfassen />, diagramme: () => <Diagramme />, kenngroessen: () => <Kenngroessen />, umfrage: () => <Umfrage />,
@@ -94,6 +95,7 @@ export default function Stochastik({ action, vorgabe, zugang }: { action?: React
   const [zu, setZu] = useState(false);
   useEffect(() => { try { setZu(localStorage.getItem(ZU_SCHLUESSEL) === "1"); } catch { /* privat */ } }, []);
   const klappe = (x: boolean) => { setZu(x); try { localStorage.setItem(ZU_SCHLUESSEL, x ? "1" : "0"); } catch { /* privat */ } };
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/stochastik/lexi.json): welches Blatt gerade offen ist
   const gehe = (id: LektionId) => { setBlatt(id); if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" }); };
   const lekt = LEKTIONEN.find(l => l.id === blatt);
   const i = lekt ? LEKTIONEN.indexOf(lekt) : -1;

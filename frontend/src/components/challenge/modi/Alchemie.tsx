@@ -127,7 +127,7 @@ export default function Alchemie({ brett, theme, lauf, zurKarte }: ModusProps) {
       ) : (
         <>
           <Treffermeldung antwort={antwort} />
-          {offene.length === 0 && <p className="card p-3 font-bold text-good">Alle Bestellungen sind abgefüllt!</p>}
+          {offene.length === 0 && <p className="card p-3 font-bold text-ok">Alle Bestellungen sind abgefüllt!</p>}
           <div className="rounded-lg p-3 flex flex-col gap-3 overflow-hidden" style={{ background: bg ? `radial-gradient(ellipse at 50% 0%, #ffe9b855, transparent 60%), ${bg}` : undefined, boxShadow: "inset 0 -12px 24px rgba(60,30,0,.25)", color: theme.farben.text === "inherit" ? undefined : theme.farben.text }}>
             <div className="flex flex-wrap items-end gap-3" aria-label="Kundschaft">
               {kunden.map((c) => {

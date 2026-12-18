@@ -1,0 +1,282 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Geometrie",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du die Grundbegriffe der Geometrie: Winkel, Geraden, Symmetrie und das Koordinatensystem. Fast alles kannst du anfassen, ziehen und ausprobieren.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »Winkel« und »Lagebeziehungen« an, dort lernst du die Wörter. Danach kommen »Winkel an Geraden«, »Symmetrie« und »Spiegeln im Koordinatensystem«.",
+          "achte": "Mit Geodreieck und Heft neben dem Bildschirm kannst du vieles gleich selbst nachprüfen."
+        },
+        {
+          "id": "anwenden",
+          "titel": "Zum Schluss: üben und spielen",
+          "text": "In »Übungen« und »Anwendungen« bekommst du immer neue Aufgaben. Im Spiel »Winkel-Billard« zielst du mit Winkeln auf ein Loch.",
+          "achte": "Nimm dir bei den Übungen zuerst nur eine Aufgabenart vor. Welche fällt dir noch schwer?"
+        }
+      ]
+    },
+    {
+      "id": "winkel",
+      "titel": "Winkel messen und zeichnen",
+      "ort": "winkel",
+      "schritte": [
+        {
+          "id": "bauteile",
+          "titel": "Scheitel und Schenkel",
+          "text": "Ein Winkel hat einen Scheitel S, das ist die Spitze. Von dort gehen zwei Schenkel aus, SA und SB. Im Modus »Erkunden« kannst du A und B ziehen.",
+          "achte": "Ziehe B einmal langsam um S herum. Wann wechselt die Farbe, und welche Zeile in der Liste rechts leuchtet dann auf?"
+        },
+        {
+          "id": "arten",
+          "titel": "Die Winkelarten",
+          "text": "Je nach Größe hat ein Winkel einen anderen Namen: spitz, recht, stumpf, gestreckt, überstumpf oder Vollwinkel. Die Liste rechts zeigt, wo die Grenzen liegen.",
+          "achte": "Stelle mit »Einrasten« 15° ein und stelle den Winkel auf 90°. Welche Zeichen im Bild verraten dir, dass er recht ist?"
+        },
+        {
+          "id": "messen",
+          "titel": "Messen wie im Heft",
+          "text": "Wechsle zu »Messen«. Beim Messen legst du den Nullpunkt des Winkelmessers auf den Scheitel und die 0° auf den ersten Schenkel SA. Dann liest du an SB ab.",
+          "achte": "Drehe das Werkzeug mit dem Regler, bis die 0° auf SA liegt. Auf dem Winkelmesser stehen zwei Zahlenreihen. Welche gehört zu deinem Winkel?"
+        },
+        {
+          "id": "ueberstumpf",
+          "titel": "Winkel über 180°",
+          "text": "Der Halbkreis-Winkelmesser hat nur eine Skala bis 180°. Bei einem überstumpfen Winkel misst du den Rest bis zum Vollwinkel und rechnest 360° minus den Rest.",
+          "achte": "Klicke so oft auf »🎲 Neuer Winkel«, bis ein Winkel über 180° kommt. Was steht dann rechts als Hinweis, und was ändert sich, wenn du »⭕ Winkelmesser 360°« wählst?"
+        },
+        {
+          "id": "zeichnen",
+          "titel": "Winkel zeichnen",
+          "text": "Im Modus »Zeichnen« ist die Größe vorgegeben. Du ziehst den Punkt B so, dass der Winkel genau passt, und klickst auf »✔ Prüfen«.",
+          "achte": "Probiere die Einstellung bei »Einrasten«. Mit welcher Stufe findest du die Größe schnell, ohne dass es ungenau wird?"
+        }
+      ]
+    },
+    {
+      "id": "lage",
+      "titel": "Punkt, Strecke, Gerade, parallel und senkrecht",
+      "ort": "lage",
+      "schritte": [
+        {
+          "id": "linien",
+          "titel": "Strecke, Strahl, Gerade",
+          "text": "Eine Strecke hat zwei Endpunkte und eine Länge. Ein Strahl hat einen Anfang und geht endlos weiter. Eine Gerade geht in beide Richtungen endlos weiter.",
+          "achte": "Klicke nacheinander auf »Strecke«, »Strahl« und »Gerade« und ziehe dabei B. Bei welcher Art steht eine Länge in der Anzeige, bei welcher nicht?"
+        },
+        {
+          "id": "geraden",
+          "titel": "Zwei Geraden",
+          "text": "Unter »Zwei Geraden« gibt es g durch A und B und h durch C und D. Zwei Geraden können parallel sein, senkrecht aufeinander stehen oder sich schräg schneiden.",
+          "achte": "Klicke auf »h ∥ g machen« und ziehe dann C an eine andere Stelle. Was steht jetzt in der Anzeige, und wo liegt der Schnittpunkt S?"
+        },
+        {
+          "id": "senkrecht",
+          "titel": "Der rechte Winkel",
+          "text": "Senkrecht heißt: Die Geraden bilden beim Schnitt einen rechten Winkel. Das Zeichen für senkrecht ist ⊥, für parallel ∥.",
+          "achte": "Klicke auf »h ⊥ g machen« und ziehe dann A. Wie ändert sich die Lage von h, und bleibt die Anzeige bei ⊥?"
+        },
+        {
+          "id": "abstand",
+          "titel": "Der Abstand",
+          "text": "Der Abstand eines Punktes von einer Geraden ist die kürzeste Strecke. Man misst sie senkrecht zur Geraden, sie heißt Lot.",
+          "achte": "Wähle »Abstand Punkt–Gerade« und ziehe P an verschiedene Stellen. Was fällt dir an der Verbindung von P und F zur Geraden g auf?"
+        }
+      ]
+    },
+    {
+      "id": "saetze",
+      "titel": "Winkel an zwei Geraden",
+      "ort": "saetze",
+      "schritte": [
+        {
+          "id": "aufbau",
+          "titel": "Zwei Geraden und eine Schneidende",
+          "text": "Die Gerade s schneidet g und h. So entstehen acht Winkel. Gleiche Farbe bedeutet: gleich groß.",
+          "achte": "Ziehe den Griff an s oder nimm den Regler für den Schnittwinkel. Welche Winkel haben immer dieselbe Farbe, egal wie du s drehst?"
+        },
+        {
+          "id": "neben-scheitel",
+          "titel": "Nebenwinkel und Scheitelwinkel",
+          "text": "Nebenwinkel liegen nebeneinander an einer Geraden. Scheitelwinkel liegen sich am selben Schnittpunkt gegenüber. Tippe einen Winkel an, dann leuchten seine Partner auf.",
+          "achte": "Wähle »Nebenwinkel«, tippe einen Winkel an und lies den Satz rechts. Was kommt bei jedem Winkel heraus, wenn du die zwei Größen zusammenzählst? Probiere dann »Scheitelwinkel«."
+        },
+        {
+          "id": "stufen-wechsel",
+          "titel": "Stufenwinkel und Wechselwinkel",
+          "text": "Stufenwinkel haben an beiden Schnittpunkten die gleiche Lage, das ist die F-Form. Wechselwinkel liegen über Kreuz zwischen den Geraden, das ist die Z-Form.",
+          "achte": "Wähle »Stufenwinkel« und tippe α₁ an. Wo liegt der grüne Partner im Vergleich zu α₁? Mache dasselbe bei »Wechselwinkel«."
+        },
+        {
+          "id": "kippen",
+          "titel": "Wann stimmt die Regel?",
+          "text": "Stufen- und Wechselwinkel sind nur gleich groß, wenn g und h parallel sind. Mit dem Regler für das Kippen von h kannst du das ausprobieren.",
+          "achte": "Kippe h ein Stück und tippe wieder einen Winkel an. Welche der vier Beziehungen gelten noch, welche nicht mehr?"
+        },
+        {
+          "id": "ueben",
+          "titel": "Winkelpartner finden",
+          "text": "Mit »🎯 Üben« fragt dich das Blatt nach dem Partner eines Winkels. Du tippst ihn im Bild an.",
+          "achte": "Überlege erst, ob Neben-, Scheitel-, Stufen- oder Wechselwinkel gefragt ist. Wenn du falsch tippst, steht da, was dein Winkel wirklich ist. Hilft dir das bei der nächsten Frage?"
+        }
+      ]
+    },
+    {
+      "id": "symmetrie",
+      "titel": "Spiegeln, Symmetrie und Drehen",
+      "ort": "symmetrie",
+      "schritte": [
+        {
+          "id": "achse",
+          "titel": "An einer Achse spiegeln",
+          "text": "Beim Spiegeln an der roten Achse kommt jedes Kästchen gleich weit auf die andere Seite. Du tippst die Kästchen der Bildfigur an.",
+          "achte": "Wähle »Achse spiegeln« und zähle bei einem Kästchen, wie weit es von der Achse entfernt ist. Wie weit liegt sein Bild entfernt, und in welche Richtung?"
+        },
+        {
+          "id": "punkt",
+          "titel": "An einem Punkt spiegeln",
+          "text": "Bei »Punkt spiegeln« gibt es keine Achse, sondern einen Punkt Z. Jedes Kästchen wandert gleich weit auf die gegenüberliegende Seite von Z. Das ist eine halbe Drehung um Z.",
+          "achte": "Nimm ein Kästchen, das oben rechts von Z liegt. Auf welcher Seite von Z liegt sein Bild? Prüfe es mit »✔ Prüfen«."
+        },
+        {
+          "id": "finden",
+          "titel": "Symmetrieachsen finden",
+          "text": "Eine Symmetrieachse ist eine Gerade, an der du die Figur falten kannst, sodass beide Hälften genau aufeinanderliegen. Eine Figur kann mehrere Achsen haben oder gar keine.",
+          "achte": "Wähle »Achsen finden« und prüfe jede Achse einzeln im Kopf, bevor du sie anklickst. Du musst auch »ja« oder »nein« für punktsymmetrisch wählen, sonst bleibt »✔ Prüfen« grau."
+        },
+        {
+          "id": "drehen",
+          "titel": "Drehen, bis es passt",
+          "text": "Beim »Drehen« liegt eine gestrichelte Kopie über der Figur. Du drehst sie um die Mitte. Wenn sie wieder genau passt, wird sie grün. Das ist dann ein Drehwinkel der Figur.",
+          "achte": "Drehe den Regler langsam von 0° bis 360°. Bei wie vielen Winkeln wird die Kopie grün, und wie hängt das mit dem kleinsten Drehwinkel zusammen?"
+        }
+      ]
+    },
+    {
+      "id": "koordinaten",
+      "titel": "Spiegeln im Koordinatensystem",
+      "ort": "koordinaten",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Punkte spiegeln",
+          "text": "Du bekommst einen Punkt oder eine Figur und eine Spiegelachse. Du setzt die Bildpunkte, indem du im Gitter auf einen Punkt tippst oder die Koordinaten in die Felder schreibst.",
+          "achte": "Wähle »Punkt« und »x-Achse« und würfle ein paar Mal mit »🎲 Neue Aufgabe«. Welche der beiden Koordinaten ändert sich beim Spiegeln, welche bleibt?"
+        },
+        {
+          "id": "y-ursprung",
+          "titel": "y-Achse und Ursprung",
+          "text": "Spiegelst du an der y-Achse, ändert sich etwas anderes als bei der x-Achse. Beim Ursprung wird um den Punkt (0 | 0) gespiegelt.",
+          "achte": "Mache dasselbe Experiment mit »y-Achse« und »Ursprung«. Was passiert jeweils mit den Zahlen von x und y?"
+        },
+        {
+          "id": "parallele",
+          "titel": "Eine verschobene Achse",
+          "text": "Bei »Parallele« ist die Achse eine Gerade parallel zu einer Koordinatenachse. Die rote Linie ist beschriftet.",
+          "achte": "Zähle, wie viele Kästchen dein Punkt von der roten Linie entfernt ist. Wie weit muss der Bildpunkt auf der anderen Seite sein?"
+        },
+        {
+          "id": "hilfe",
+          "titel": "Prüfen und Hilfe",
+          "text": "Mit »✔ Prüfen« siehst du, welche Bildpunkte stimmen. Bei einem Fehler zeigen grüne Linien, wohin der Punkt gehört. »💡 Regel & Hilfslinien« zeigt die Regel, dann zählt die Aufgabe aber nicht für den Punktestand.",
+          "achte": "Versuche zuerst allein. Wenn ein Punkt falsch ist: Liegt der Fehler bei x oder bei y?"
+        }
+      ]
+    },
+    {
+      "id": "uebungen",
+      "titel": "Üben mit neuen Zahlen",
+      "ort": "uebungen",
+      "schritte": [
+        {
+          "id": "arten",
+          "titel": "Such dir aus, was du übst",
+          "text": "Oben stehen die Aufgabenarten, zum Beispiel »Winkelarten«, »Abstand« und »Symmetrieachsen«. Du kannst sie an- und abwählen.",
+          "achte": "Wähle erst nur eine Art, die dir schwerfällt. Mit »🎲 Neue Aufgabe« kommen neue Zahlen und Skizzen."
+        },
+        {
+          "id": "skizze",
+          "titel": "Skizze lesen",
+          "text": "Zu den meisten Aufgaben gibt es eine Skizze. Dort stehen die gegebenen Werte. Gesucht ist das, wofür unten ein Eingabefeld steht.",
+          "achte": "Finde in der Skizze zuerst, was gegeben ist. Welche Gerade und welcher Winkel gehören zusammen?"
+        },
+        {
+          "id": "hilfe",
+          "titel": "Wenn du nicht weiterkommst",
+          "text": "Mit »💡 Tipp« kommt ein Hinweis nach dem anderen, »📖 Lösungsweg« zeigt die ganze Rechnung. Mit Hilfe zählt die Aufgabe nicht für den Punktestand.",
+          "achte": "Nimm nach einem Lösungsweg noch eine Aufgabe derselben Art. Klappt sie jetzt ohne Hilfe?"
+        }
+      ]
+    },
+    {
+      "id": "anwenden",
+      "titel": "Geometrie im Alltag",
+      "ort": "anwendungen",
+      "schritte": [
+        {
+          "id": "uebersetzen",
+          "titel": "Vom Text zur Figur",
+          "text": "Hier geht es um Uhrzeiger, Kompass, Bahnübergang, Billard und mehr. In jeder Geschichte steckt ein Winkel, eine Gerade oder eine Spiegelung.",
+          "achte": "Lies den Text und schau auf die Skizze. Was in der Geschichte ist ein Winkel, und was ist ein Schenkel?"
+        },
+        {
+          "id": "arten",
+          "titel": "Eine Art zum Üben",
+          "text": "Mit den Knöpfen oben wählst du, welche Geschichten kommen, zum Beispiel »Leiter« oder »Spiegelschrift«. So kannst du gezielt dieselbe Art mehrmals üben.",
+          "achte": "Wähle nur »Spiegelschrift« aus. Was wird dort gespiegelt, und woran?"
+        },
+        {
+          "id": "probe",
+          "titel": "Kann das stimmen?",
+          "text": "Überlege am Ende, ob dein Ergebnis zur Geschichte passt. Ein Winkel an einer Leiter oder am Uhrzeiger hat sinnvolle Werte.",
+          "achte": "Vergleiche dein Ergebnis mit der Skizze. Wirkt der Winkel dort größer oder kleiner als 90°, und passt das zu deiner Zahl?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Winkel-Billard",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "zielen",
+          "titel": "Mit Winkeln zielen",
+          "text": "Klicke auf »Los geht's«. Du zielst mit einem Winkel in ganzen Grad. 0° ist nach rechts, und es geht gegen den Uhrzeigersinn. Du kannst auf den Tisch tippen, am Regler drehen oder eine Zahl eintippen.",
+          "achte": "Tippe an verschiedene Stellen auf dem Tisch. Auf welchen Wert springt der Winkel, wenn du nach links oder nach oben zielst?"
+        },
+        {
+          "id": "bande",
+          "titel": "Über die Bande",
+          "text": "Die Kugel prallt an der Bande ab wie ein Lichtstrahl am Spiegel. Einfallswinkel und Ausfallswinkel sind gleich groß. Die weiße gestrichelte Linie zeigt dir den Weg bis zur Bande.",
+          "achte": "Verändere den Winkel in kleinen Schritten. Wie wandert der Auftreffpunkt an der Bande, und in welche Richtung verlässt die Kugel die Bande?"
+        },
+        {
+          "id": "punkte",
+          "titel": "Punkte und Spiegeltrick",
+          "text": "Pro Runde hast du drei Stöße. Je früher du triffst, desto mehr Punkte gibt es. Der »Spiegeltrick« zeigt das Loch hinter der Bande gespiegelt, kostet aber einen Punkt.",
+          "achte": "Versuche zuerst ohne Hilfe. Wenn du den Trick nutzt: Wohin musst du zielen, damit die Kugel nach der Bande ins echte Loch fällt?"
+        },
+        {
+          "id": "kugeln",
+          "titel": "Farbige Kugeln",
+          "text": "In den letzten Runden liegen farbige Kugeln auf dem Tisch. Die Weiße stößt sie in die Löcher. Die getroffene Kugel rollt auf der Linie durch beide Mittelpunkte weiter.",
+          "achte": "Der weiße Kreis zeigt, wo die Weiße die Kugel berührt. Aus welcher Richtung muss die Weiße kommen, damit die farbige Kugel zum Loch rollt?"
+        },
+        {
+          "id": "lernen",
+          "titel": "Aus Fehlstößen lernen",
+          "text": "Nach dem dritten Fehlstoß zeigt das Spiel einen Winkel, der geklappt hätte, und die Bahn der Kugel. Mit »➡ Nächste Runde« geht es weiter.",
+          "achte": "Schau dir die Bahn in Ruhe an, bevor du weiterklickst. Wo hätte deine Kugel abprallen müssen?"
+        }
+      ]
+    }
+  ]
+}

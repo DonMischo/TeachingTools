@@ -20,8 +20,9 @@ import RadRollen from "./RadRollen";
 import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "labor", icon: "⭕", label: "Kreis-Labor" },
   { id: "geraden", icon: "📏", label: "Geraden am Kreis" },
   { id: "teile", icon: "🍰", label: "Kreisteile" },
@@ -44,6 +45,7 @@ export default function Kreis({ action, vorgabe, zugang }: { action?: ReactNode;
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "labor");
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/kreis/lexi.json)
   const b = BLAETTER.find(x => x.id === blatt)!;
   return (
     <MatheStandGeben slug="kreis" aktuell={`${b.icon} ${b.label}`} zugang={zugang}>

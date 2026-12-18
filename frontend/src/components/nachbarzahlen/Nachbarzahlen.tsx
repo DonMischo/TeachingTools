@@ -4,12 +4,14 @@
  * Anschlüsse behalten: SimKopf mit `action`, `vorgabe` (TaskCrawler-Station), Stand im Konto
  * (useModulSpeicher) und Meldung an die Sitzung (useStandMelden → lib/nachbarzahlen/sitzung.ts).
  */
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { SimKopf } from "@/components/SimKopf";
 import { useModulSpeicher } from "@/hooks/useModulSpeicher";
-import { useStandMelden } from "@/hooks/useSimStand";
+import { useStandMelden, type Melden } from "@/hooks/useSimStand";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 
-const REITER = [["ausprobieren", "🔍 Ausprobieren"], ["ueben", "✏️ Üben"]] as const;
+export const REITER = [["ausprobieren", "🔍 Ausprobieren"], ["ueben", "✏️ Üben"]] as const;
 type Reiter = (typeof REITER)[number][0];
 
 /** Die Aufgaben folgen fest aufeinander: gleiche Zahl auf jedem Gerät, nichts Zufälliges beim Laden. */
@@ -24,7 +26,14 @@ export default function Nachbarzahlen({ action, vorgabe }: { action?: ReactNode;
   const [antwort, setAntwort] = useState("");
   const [falsch, setFalsch] = useState(false);
   const [stand, setStand, bereit] = useModulSpeicher("nachbarzahlen", { geloest: 0 });
-  const { melden } = useStandMelden("nachbarzahlen", reiter === "ueben" ? "Üben" : "Ausprobieren");
+  const { melden: fuerSitzung } = useStandMelden("nachbarzahlen", reiter === "ueben" ? "Üben" : "Ausprobieren");
+  // Lexis Rundgänge (src/module/nachbarzahlen/lexi.json): welches Blatt, und was gelöst wurde
+  useLexiOrt(reiter);
+  const lexi = useLexiEreignis();
+  const melden = useMemo<Melden>(() => ({
+    ...fuerSitzung,
+    geloest: (id, ok, text) => { fuerSitzung.geloest(id, ok, text); if (ok) lexi(ereignisName("geloest", id)); },
+  }), [fuerSitzung, lexi]);
 
   const frage = aufgabe(stand.geloest);
   const pruefen = (e: FormEvent) => {

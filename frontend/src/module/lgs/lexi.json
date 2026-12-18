@@ -1,0 +1,226 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Lineare Gleichungssysteme",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Ein Gleichungssystem sind zwei Gleichungen mit zwei Unbekannten, hier x und y. Gesucht ist ein Zahlenpaar, das beide Gleichungen erfüllt. Du kannst es zeichnen oder auf drei Wegen ausrechnen.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »Grafisch« an, dort siehst du, was eine Lösung eigentlich ist. Danach kommen das Additions-, das Gleichsetzungs- und das Einsetzungsverfahren, jeweils Schritt für Schritt.",
+          "achte": "Du musst die drei Verfahren nicht alle perfekt können. Wichtig ist, dass du erkennst, wann welches bequem ist."
+        },
+        {
+          "id": "anwenden",
+          "titel": "Zum Schluss: üben",
+          "text": "Unter »Üben« rechnest du Systeme und Sachaufgaben mit echten Preisen. Im »Tarif-Check« vergleichst du Angebote aus dem Alltag.",
+          "achte": "Leg Papier und Stift bereit. Rechnen auf dem Papier geht oft schneller, als man denkt."
+        }
+      ]
+    },
+    {
+      "id": "grafisch",
+      "titel": "Zwei Geraden, ein Schnittpunkt",
+      "ort": "grafisch",
+      "schritte": [
+        {
+          "id": "schnittpunkt",
+          "titel": "Jede Gleichung ist eine Gerade",
+          "text": "Alle Zahlenpaare (x | y), die eine Gleichung erfüllen, liegen auf einer Geraden. Eine Lösung des Systems muss beide Gleichungen erfüllen. Sie liegt also auf beiden Geraden, im Schnittpunkt.",
+          "achte": "Klicke auf »genau eine Lösung«. Welche Koordinaten hat der grüne Punkt? Setze sie in beide Gleichungen ein: Stimmen beide?"
+        },
+        {
+          "id": "parallel",
+          "titel": "Wenn sich nichts schneidet",
+          "text": "Parallele Geraden treffen sich nie. Dann gibt es kein Zahlenpaar, das beide Gleichungen erfüllt.",
+          "achte": "Wähle »keine Lösung« und lies bei jeder Gleichung die Zeile nach »als Gerade«. Was ist bei beiden gleich, und was ist verschieden?"
+        },
+        {
+          "id": "gleiche",
+          "titel": "Wenn alles passt",
+          "text": "Liegen beide Geraden genau übereinander, ist jeder Punkt darauf eine Lösung. Dann gibt es unendlich viele.",
+          "achte": "Wähle »unendlich viele«. Wie hängt die zweite Gleichung mit der ersten zusammen? Teste es mit einer eigenen Gleichung, die du bei II einträgst."
+        },
+        {
+          "id": "bruch",
+          "titel": "Zeichnen ist ungenau",
+          "text": "Manchmal liegt der Schnittpunkt nicht auf einem Kreuz im Gitter. Ablesen wird dann zum Schätzen, und das Rechnen ist sicherer.",
+          "achte": "Wähle »Lösung mit Bruch«. Kannst du die Koordinaten des Punktes im Bild genau ablesen? Vergleiche mit der Lösung in der Ergebniszeile."
+        }
+      ]
+    },
+    {
+      "id": "addition",
+      "titel": "Gleichungen zusammenzählen",
+      "ort": "addition",
+      "schritte": [
+        {
+          "id": "idee",
+          "titel": "Eine Variable verschwindet lassen",
+          "text": "Beim Additionsverfahren zählst du die beiden Gleichungen zusammen oder ziehst sie voneinander ab. Das klappt, wenn dabei eine Variable herausfällt. Dann bleibt eine einfache Gleichung mit nur einer Unbekannten.",
+          "achte": "Schau dir die Kacheln von I und II an. Bei welcher Variable stehen Zahlen mit entgegengesetztem Vorzeichen, die sich beim Zusammenzählen aufheben?"
+        },
+        {
+          "id": "variable",
+          "titel": "Wähle, was wegfallen soll",
+          "text": "Oben legst du fest, welche Variable verschwinden soll. Die Sim schlägt eine vor, die gut passt. Du kannst die andere wählen und siehst, dass du dann mehr tun musst.",
+          "achte": "Wähle die andere Variable. Was müsstest du an I oder II ändern, damit sie wegfällt?"
+        },
+        {
+          "id": "malnehmen",
+          "titel": "Gleich große Kacheln herstellen",
+          "text": "Mit »I mal« und »II mal« rechnest du eine ganze Gleichung mit einer Zahl mal. So macht man die Zahlen vor der Variablen gleich groß. Ein leeres Feld heißt mal 1.",
+          "achte": "Wähle oben x und drücke »💡 Tipp«. Welche Faktoren trägt die Sim ein? Drücke »Multiplizieren« und vergleiche die x-Kacheln in beiden Zeilen."
+        },
+        {
+          "id": "rechenzeichen",
+          "titel": "Addieren oder subtrahieren?",
+          "text": "Stehen vor der Variablen Zahlen mit verschiedenem Vorzeichen (+2y und −2y), addierst du. Stehen gleiche Zahlen da (3x und 3x), ziehst du ab.",
+          "achte": "Wähle absichtlich das falsche Rechenzeichen. Was meldet die Sim, und warum bleibt die Variable stehen?"
+        },
+        {
+          "id": "rueckwaerts",
+          "titel": "Umformen, einsetzen, prüfen",
+          "text": "Die übrige Gleichung löst du mit dem Umformer: Du tippst, was mit beiden Seiten passiert, zum Beispiel :8 oder −3. Mit dem ersten Ergebnis rechnest du die zweite Variable aus.",
+          "achte": "Tippe eine Umformung und drücke »Anwenden«. Was steht danach links und rechts? Am Ende zeigt die Probe, ob beide Gleichungen stimmen."
+        }
+      ]
+    },
+    {
+      "id": "gleichsetzung",
+      "titel": "Gleiche Variable, gleicher Wert",
+      "ort": "gleichsetzung",
+      "schritte": [
+        {
+          "id": "idee",
+          "titel": "Zwei Terme für dasselbe y",
+          "text": "Steht in beiden Gleichungen y = …, dann ist y in beiden dasselbe. Also müssen auch die rechten Seiten gleich sein. Das ist die ganze Idee des Gleichsetzungsverfahrens.",
+          "achte": "Lies die beiden Gleichungen, die unter »I freistellen« und »II freistellen« stehen. Warum darf man die rechten Seiten gleichsetzen?"
+        },
+        {
+          "id": "freistellen",
+          "titel": "Erst freistellen",
+          "text": "Steht y noch nicht allein, formst du um, bis es links steht. Das geht im Umformer: Du gibst an, was mit beiden Seiten passiert.",
+          "achte": "Trage bei I und II eigene Gleichungen ein, zum Beispiel 2x + y = 7 und x − y = 2, und drücke »Übernehmen«. Was schlägt »💡 Tipp« als ersten Schritt vor?"
+        },
+        {
+          "id": "gleichsetzen",
+          "titel": "Gleichsetzen",
+          "text": "Sind beide Gleichungen freigestellt, setzt du die rechten Seiten gleich. Dabei verschwindet y, und es bleibt eine Gleichung nur mit x.",
+          "achte": "Drücke »= Gleichsetzen«. Welche Variable kommt in der neuen Gleichung nicht mehr vor?"
+        },
+        {
+          "id": "andere",
+          "titel": "Es geht auch mit x",
+          "text": "Oben darfst du wählen, nach welcher Variablen du freistellst. Beide Wege führen zum selben Ergebnis, nur der Rechenaufwand ist verschieden.",
+          "achte": "Wähle x statt y und rechne durch. Kommt dieselbe Lösung heraus? Welcher Weg war kürzer?"
+        }
+      ]
+    },
+    {
+      "id": "einsetzung",
+      "titel": "Einen Term einsetzen",
+      "ort": "einsetzung",
+      "schritte": [
+        {
+          "id": "idee",
+          "titel": "Ersetzen statt zusammenzählen",
+          "text": "Beim Einsetzungsverfahren stellst du eine Gleichung nach einer Variablen frei. Dann setzt du diesen Term in die andere Gleichung ein. So hat die zweite Gleichung nur noch eine Unbekannte.",
+          "achte": "Lies den Hinweis über dem Rechenfeld. Warum passt dieses Verfahren gut, wenn y in einer Gleichung schon allein steht?"
+        },
+        {
+          "id": "freistellen",
+          "titel": "Schritt 1: freistellen",
+          "text": "Zuerst stellst du I nach y frei, oder nach x, wenn du oben die andere Variable wählst. Das geht im Umformer: Du tippst, was mit beiden Seiten geschehen soll.",
+          "achte": "Wähle oben x statt y. Was musst du jetzt mit I tun? Entscheide, welcher Weg einfacher ist, und wähle ihn."
+        },
+        {
+          "id": "einsetzen",
+          "titel": "Schritt 2: einsetzen",
+          "text": "Der Term für die Variable erscheint als Kachel mit Klammer. Du ziehst ihn auf die Variable in II. Auf dem Tablet tippst du ihn an und dann auf die Variable.",
+          "achte": "Ziehe die Kachel auf die Variable in II. Warum steht der Term in Klammern, und was würde ohne Klammer schiefgehen?"
+        },
+        {
+          "id": "klammer",
+          "titel": "Schritt 3: zusammenfassen",
+          "text": "Jetzt steht in II nur noch eine Variable. Du löst die Klammer auf, fasst zusammen und löst nach der Variablen auf.",
+          "achte": "Drücke »Klammer auflösen und zusammenfassen«. Vergleiche die Gleichung davor und danach. Was ist gleich geblieben, was hat sich verändert?"
+        },
+        {
+          "id": "rueckwaerts",
+          "titel": "Schritt 4: zurückrechnen und prüfen",
+          "text": "Den Wert der ersten Variablen setzt du in den freigestellten Term ein und bekommst die zweite. Die Probe zeigt, ob beide Gleichungen stimmen.",
+          "achte": "Drücke »Lösung zeigen« und setze beide Zahlen selbst in I und in II ein. Stimmen beide Gleichungen?"
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Selbst rechnen",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "stufen",
+          "titel": "Systeme und Stufen",
+          "text": "Unter »Systeme lösen« bekommst du immer neue Aufgaben. In Stufe 1 steht in jeder Gleichung bei einer Variablen keine Zahl davor, das macht das Einsetzen leicht. In höheren Stufen kommen negative und größere Zahlen vor.",
+          "achte": "Beginne mit Stufe 1. Welche Variable steht in I ohne Zahl, welche in II? Wie hilft dir das bei der Wahl des Verfahrens?"
+        },
+        {
+          "id": "verfahren",
+          "titel": "Welches Verfahren?",
+          "text": "Schau dir zuerst die Gleichungen an. Stehen entgegengesetzte Zahlen vor einer Variablen, passt das Addieren. Steht eine Variable schon allein, passt das Einsetzen oder Gleichsetzen.",
+          "achte": "Rechne auf Papier und trage x und y bei »Prüfen« ein. Bei einem ✘ setzt du deine Zahlen in beide Gleichungen ein. Welche stimmt nicht?"
+        },
+        {
+          "id": "schritt",
+          "titel": "Wenn du hängst",
+          "text": "Mit »Schritt für Schritt lösen →« übernimmst du das System ins Blatt für das Additionsverfahren. Dort führt dich die Sim durch jede Umformung.",
+          "achte": "Versuche es erst selbst, dann hol dir Hilfe. Welchen Schritt hast du ohne die Sim anders gemacht?"
+        },
+        {
+          "id": "sach",
+          "titel": "Sachaufgaben",
+          "text": "Bei den Sachaufgaben sind x und y zwei Preise. Aus den beiden Einkäufen musst du zwei Gleichungen aufstellen, bevor du rechnen kannst.",
+          "achte": "Stelle erst deine eigenen Gleichungen auf. Dann öffne »💡 Ansatz zeigen« und vergleiche. Stimmt dein Ansatz überein?"
+        }
+      ]
+    },
+    {
+      "id": "tarife",
+      "titel": "Welcher Tarif lohnt sich?",
+      "ort": "tarife",
+      "schritte": [
+        {
+          "id": "angebote",
+          "titel": "Zwei Angebote",
+          "text": "Jedes Angebot besteht aus einem festen Betrag und einem Preis je Einheit. Die Kosten wachsen also gleichmäßig, wie bei einer Geraden. Ein Gleichungssystem verrät dir, wo sich die Angebote treffen.",
+          "achte": "Lies beide Karten. Welches Angebot ist am Anfang billiger, welches hat den kleineren Preis je Einheit?"
+        },
+        {
+          "id": "gleich",
+          "titel": "Wann sind beide gleich teuer?",
+          "text": "Stelle für jedes Angebot die Kosten als Term auf: fester Betrag plus Preis mal Menge. Setzt du beide gleich, erhältst du die Menge, bei der beide gleich viel kosten.",
+          "achte": "Schätze erst, rechne dann auf Papier und trage dein Ergebnis ein. Wie weit lag deine Schätzung daneben?"
+        },
+        {
+          "id": "wahl",
+          "titel": "Das bessere Angebot wählen",
+          "text": "Danach bekommst du eine Menge und wählst ein Angebot. Du musst nicht neu lösen, denn du kennst schon die Menge, bei der beide gleich teuer sind.",
+          "achte": "Liegt die gefragte Menge links oder rechts von dieser Stelle? Überlege, welches Angebot dort billiger ist, bevor du wählst."
+        },
+        {
+          "id": "graph",
+          "titel": "Der Graph zur Kontrolle",
+          "text": "Nach deiner Wahl zeigt ein Graph beide Kostengeraden. Der grüne Punkt ist der Schnittpunkt, die graue gestrichelte Linie ist deine Menge.",
+          "achte": "Wo schneiden sich die Geraden? Welche Gerade liegt an der grauen Linie weiter unten? Passt das zu deiner Wahl?"
+        }
+      ]
+    }
+  ]
+}

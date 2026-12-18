@@ -1,0 +1,221 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Vierecke",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du sechs Vierecke kennen und findest heraus, wie man ihren Umfang und ihre Fläche berechnet. Du kannst Maße einstellen, Zäune legen, Flächen auslegen und Spiele spielen.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »Formen« an, dort lernst du die Vierecke und ihre Formeln. Danach kommen »Umfang« und »Fläche«. Dort baust du den Zaun und das Flächenstück selbst.",
+          "achte": "Beim Quadrat und beim Rechteck kannst du alles selbst legen. Bei den anderen Vierecken zeigt dir ein kleiner Film, woher die Formel kommt."
+        },
+        {
+          "id": "anwenden",
+          "titel": "Zum Schluss: üben und spielen",
+          "text": "In »Übungen« und »Anwendungen« rechnest du mit neuen Zahlen. Das »Flächen-Duell« und der »Bauhof« sind Spiele, in denen du dein Wissen einsetzt.",
+          "achte": "Leg Papier und Taschenrechner bereit. Eine kleine Skizze hilft bei fast jeder Aufgabe."
+        }
+      ]
+    },
+    {
+      "id": "formen",
+      "titel": "Die Vierecke und ihre Formeln",
+      "ort": "formen",
+      "schritte": [
+        {
+          "id": "wahl",
+          "titel": "Sechs Vierecke",
+          "text": "Oben wählst du ein Viereck: Quadrat, Rechteck, Parallelogramm, Trapez, Raute oder Drachen. Mit den Reglern stellst du die Maße ein, das Bild passt sich sofort an.",
+          "achte": "Wähle »Quadrat« und dann »Rechteck«. Wie viele Regler hat jedes Viereck, und woran liegt das?"
+        },
+        {
+          "id": "formeln",
+          "titel": "Formeln für u und A",
+          "text": "Über dem Bild stehen die Formeln. u ist der Umfang, die Länge außen herum. A ist der Flächeninhalt, also wie viel Platz im Viereck ist.",
+          "achte": "Wähle »Rechteck«, stelle a und b ein und vergleiche mit der Rechnung unter dem Bild. Kannst du die Zahlen im Kopf nachrechnen?"
+        },
+        {
+          "id": "linien",
+          "titel": "Höhe und Diagonalen",
+          "text": "Manche Formeln brauchen mehr als die Seiten. Beim Parallelogramm und beim Trapez ist die Höhe orange gestrichelt, bei Raute und Drachen die beiden Diagonalen.",
+          "achte": "Wähle »Raute« und verändere die beiden Diagonalen e und f. Welche der beiden Formeln braucht diese Linien?"
+        },
+        {
+          "id": "eigenschaften",
+          "titel": "Eigenschaften vergleichen",
+          "text": "Unter dem Bild stehen die Eigenschaften des Vierecks. Sie sagen dir, woran du es erkennst und wie die Vierecke zusammenhängen.",
+          "achte": "Lies bei »Quadrat« und bei »Raute« die Eigenschaften. Was haben beide gemeinsam, und was unterscheidet sie vom Rechteck?"
+        }
+      ]
+    },
+    {
+      "id": "umfang",
+      "titel": "Umfang: die Weide einzäunen",
+      "ort": "umfang",
+      "schritte": [
+        {
+          "id": "zaun",
+          "titel": "Zaun legen",
+          "text": "Der Umfang ist die Länge des Zauns, einmal rundherum. Tippe auf die Lücken oder halte die Maustaste gedrückt und fahre darüber. Wenn der Zaun dicht ist, zieht ein Schaf ein.",
+          "achte": "Lege den ganzen Zaun. Wie viele Zaunfelder sind es, und wie rechnet man das aus a und b? Prüfe es mit der Zeile unter dem Bild."
+        },
+        {
+          "id": "masse",
+          "titel": "Maße ändern",
+          "text": "Wenn du ein Maß am Regler änderst, beginnt die Aufgabe von vorn. Der Zaun passt sich der neuen Weide an.",
+          "achte": "Mache a um 1 größer. Wie viele Zaunfelder kommen dazu, und warum genau so viele?"
+        },
+        {
+          "id": "andere",
+          "titel": "Nur für Quadrat und Rechteck",
+          "text": "Einen Zaun Feld für Feld legen geht nur bei Quadrat und Rechteck. Bei den anderen Vierecken rechnet das Blatt am Rechteck weiter.",
+          "achte": "Wähle »Trapez«. Was meldet das Blatt? Überlege, warum du bei einem Trapez keine ganzen Zaunfelder legen kannst."
+        }
+      ]
+    },
+    {
+      "id": "flaeche",
+      "titel": "Fläche: auslegen und herleiten",
+      "ort": "flaeche",
+      "schritte": [
+        {
+          "id": "quadrate",
+          "titel": "Einheitsquadrate auslegen",
+          "text": "Die Fläche ist das, was innen liegt. Du misst sie in Einheitsquadraten. Tippe auf die Felder oder fahre mit gedrückter Maustaste darüber.",
+          "achte": "Lege alle Quadrate beim Rechteck. Wie kommst du schneller zur Zahl als durch Abzählen? Prüfe es mit der Rechnung unter dem Bild."
+        },
+        {
+          "id": "film",
+          "titel": "Wo die Formel herkommt",
+          "text": "Bei Parallelogramm, Trapez, Raute und Drachen lassen sich keine Quadrate legen. Dort zeigt dir ein kleiner Film, wie man die Figur in eine bekannte Figur verwandelt.",
+          "achte": "Wähle »Parallelogramm« und klicke auf »▶ Abspielen«. Welches Stück wird verschoben, und zu welcher bekannten Figur wird das Parallelogramm?"
+        },
+        {
+          "id": "steuerung",
+          "titel": "Den Film steuern",
+          "text": "Du kannst den Film anhalten, Schritt für Schritt vor und zurück gehen, am Zeitstreifen ziehen und das Tempo ändern. Zu jedem Schritt steht ein Satz.",
+          "achte": "Gehe den Film einmal langsam durch und lies jeden Satz. An welchem Schritt erscheint die Formel?"
+        },
+        {
+          "id": "trapez",
+          "titel": "Trapez, Raute, Drachen",
+          "text": "Jede Form hat ihren eigenen Film. Die Idee ist aber immer ähnlich: Man schneidet oder legt Stücke so, dass eine Figur entsteht, deren Fläche du schon kennst.",
+          "achte": "Schau dir »Trapez« an. Welche Stücke oder Kopien kommen dazu, und wie hängt die neue Figur mit dem Trapez zusammen?"
+        }
+      ]
+    },
+    {
+      "id": "uebungen",
+      "titel": "Üben mit neuen Zahlen",
+      "ort": "uebungen",
+      "schritte": [
+        {
+          "id": "arten",
+          "titel": "Such dir aus, was du übst",
+          "text": "Oben stehen die Aufgabenarten, zum Beispiel »Umfang«, »Fläche« und »Rückwärts«. Du kannst sie an- und abwählen.",
+          "achte": "Fang mit einer Art an, die dir schwerfällt. Mit »🎲 Neue Aufgabe« kommen neue Zahlen."
+        },
+        {
+          "id": "skizze",
+          "titel": "Skizze lesen",
+          "text": "Zu den meisten Aufgaben gibt es eine Skizze mit den gegebenen Werten. Gesucht ist das, wofür unten ein Eingabefeld steht. Achte auch auf die Einheit hinter dem Feld.",
+          "achte": "Welche Formel brauchst du, und was in der Skizze gehört zu welchem Buchstaben?"
+        },
+        {
+          "id": "hilfe",
+          "titel": "Wenn du nicht weiterkommst",
+          "text": "Mit »💡 Tipp« kommt ein Hinweis nach dem anderen, »📖 Lösungsweg« zeigt die ganze Rechnung. Mit Hilfe zählt die Aufgabe nicht für den Punktestand.",
+          "achte": "Nimm nach einem Lösungsweg noch eine Aufgabe derselben Art. Klappt sie jetzt ohne Hilfe?"
+        }
+      ]
+    },
+    {
+      "id": "anwenden",
+      "titel": "Vierecke im Alltag",
+      "ort": "anwendungen",
+      "schritte": [
+        {
+          "id": "uebersetzen",
+          "titel": "Vom Text zum Viereck",
+          "text": "Hier geht es um Garten, Bad, Dach, Sportplatz und mehr. In jeder Geschichte steckt ein Viereck, du musst es nur finden.",
+          "achte": "Schau dir zuerst die Skizze an. Welches Viereck ist es, und welche Maße sind gegeben?"
+        },
+        {
+          "id": "umfang-oder-flaeche",
+          "titel": "Umfang oder Fläche?",
+          "text": "Das ist die wichtigste Frage. Geht es um einen Zaun oder einen Rand, brauchst du den Umfang. Geht es um etwas, das bedeckt wird, brauchst du die Fläche.",
+          "achte": "Entscheide dich bei »Garten einzäunen« und bei »Bad fliesen«, bevor du rechnest. Was ist es jeweils?"
+        },
+        {
+          "id": "probe",
+          "titel": "Kann das stimmen?",
+          "text": "Überlege am Ende, ob dein Ergebnis zur Geschichte passt. Achte auf die Einheiten: Manchmal musst du vorher zwischen cm und m umrechnen.",
+          "achte": "Ein Bad mit 400 m² Fliesen wäre sehr groß. Wirkt dein Ergebnis dagegen sinnvoll?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Flächen-Duell",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "ziel",
+          "titel": "Das Ziel",
+          "text": "Klicke auf »Los geht's«. Zwei Vierecke erscheinen auf Kästchenpapier. Tippe auf das mit der größeren Fläche. Du hast 60 Sekunden, ein Fehler kostet 3 Sekunden.",
+          "achte": "Schätze zuerst mit dem Auge. Welches wirkt größer, und wie kannst du das schnell prüfen?"
+        },
+        {
+          "id": "strategie",
+          "titel": "Wie du sicher schätzt",
+          "text": "Zähle nicht jedes Kästchen. Zerlege ein Viereck in Rechtecke oder nutze die Formel mit den Maßen, die du am Raster ablesen kannst.",
+          "achte": "Wie breit und wie hoch ist jedes Viereck auf dem Raster? Kannst du es in Rechtecke zerlegen?"
+        },
+        {
+          "id": "lernen",
+          "titel": "Aus Fehlern lernen",
+          "text": "Nach jedem Tipp zeigt das Spiel kurz beide Flächen. Mit längerer Serie liegen die Flächen knapper beieinander.",
+          "achte": "Lies bei einem Fehler, wie groß beide Flächen waren. Wo hast du dich verschätzt?"
+        }
+      ]
+    },
+    {
+      "id": "bauhof",
+      "titel": "Bauhof: Gehege bauen und Wand streichen",
+      "ort": "bauhof",
+      "schritte": [
+        {
+          "id": "gehege",
+          "titel": "Gehege bauen",
+          "text": "Du ziehst mit Maus oder Finger ein Rechteck auf. Der Zaun reicht nur für einen bestimmten Umfang, und Felsen und Wasser bleiben draußen. Ziel ist das größte Gehege.",
+          "achte": "Zieh ein Rechteck auf und lies die Zeilen mit u und A. Wie viele Zaunstücke bleiben übrig? Was änderst du, damit A größer wird?"
+        },
+        {
+          "id": "ausprobieren",
+          "titel": "Verschiedene Formen testen",
+          "text": "Mit demselben Zaun lassen sich ganz verschiedene Rechtecke bauen. Der Umfang bleibt dabei gleich, die Fläche nicht unbedingt.",
+          "achte": "Baue zwei Rechtecke mit gleichem Umfang, aber verschiedener Form. Vergleiche die beiden Flächen. Was fällt dir auf?"
+        },
+        {
+          "id": "wand",
+          "titel": "Wand streichen",
+          "text": "Unter »Wand streichen« malst du mit Rollerstrichen. Jeder Strich ist ein Rechteck. Fenster und Tür bleiben frei, und nichts wird doppelt gestrichen.",
+          "achte": "Überlege vorher: In welche Rechtecke lässt sich die freie Wand zerlegen? Mit »↶ Strich zurück« nimmst du einen Strich zurück."
+        },
+        {
+          "id": "probe",
+          "titel": "Die Probe",
+          "text": "Wenn die Wand fertig ist, steht eine Probe dabei. Sie rechnet die ganze Wand minus Fenster und Tür.",
+          "achte": "Vergleiche die Summe deiner Striche mit der Probe. Warum müssen beide Zahlen gleich sein?"
+        }
+      ]
+    }
+  ]
+}

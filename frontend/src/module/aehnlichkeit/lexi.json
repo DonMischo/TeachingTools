@@ -1,0 +1,177 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Ähnlichkeit und Maßstab",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du, wie man Figuren vergrößert und verkleinert, ohne dass sich ihre Form ändert. Das brauchst du auch bei Karten, Plänen und Modellen.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »Zentrische Streckung« an, dort siehst du, was beim Vergrößern passiert. Dann kommen »Ähnliche Figuren« und »Maßstab«.",
+          "achte": "Die Zahl k aus der Streckung kommt auch beim Maßstab wieder vor. Achte darauf, wo."
+        },
+        {
+          "id": "anwenden",
+          "titel": "Zum Schluss: üben und spielen",
+          "text": "Bei »Üben« rechnest du mit immer neuen Zahlen und bekommst auf Wunsch den Rechenweg. Beim »Zoom-Treffer« setzt du Zentrum und Faktor selbst.",
+          "achte": "Halte Papier und Taschenrechner bereit."
+        }
+      ]
+    },
+    {
+      "id": "streckung",
+      "titel": "Zentrische Streckung",
+      "ort": "streckung",
+      "schritte": [
+        {
+          "id": "zentrum",
+          "titel": "Das Zentrum Z",
+          "text": "Bei einer zentrischen Streckung gehört zu jeder Ecke eine Bildecke. Beide liegen auf einer Geraden durch das Zentrum Z. Das grüne Z kannst du mit der Maus ziehen.",
+          "achte": "Ziehe Z an eine andere Stelle. Was bleibt gleich, was wandert?"
+        },
+        {
+          "id": "faktor",
+          "titel": "Der Streckfaktor k",
+          "text": "Der Streckfaktor k sagt, wie viel mal so weit die Bildecke vom Zentrum entfernt ist wie die Ecke. Mit dem Regler oder den Knöpfen stellst du k ein.",
+          "achte": "Stelle k auf 2 und dann auf 0,5. Wann wird die Figur größer, wann kleiner? Was passiert bei k = 1?"
+        },
+        {
+          "id": "negativ",
+          "titel": "Negatives k und null",
+          "text": "Ist k negativ, liegt das Bild auf der anderen Seite von Z und steht auf dem Kopf. Bei k = 0 fallen alle Bildpunkte auf das Zentrum.",
+          "achte": "Stelle k auf −1. Wo liegt das Bild im Vergleich zum Original?"
+        },
+        {
+          "id": "seiten-flaeche",
+          "titel": "Längen, Winkel, Fläche",
+          "text": "In der Tabelle siehst du jede Seite im Original und im Bild und ihr Verhältnis. Darunter stehen die Winkel, der Umfang und die Fläche.",
+          "achte": "Stelle k auf 3. Mit welcher Zahl wachsen die Seiten, mit welcher die Fläche? Bleiben die Winkel gleich?"
+        },
+        {
+          "id": "figuren",
+          "titel": "Andere Figuren",
+          "text": "Oben rechts wählst du eine andere Figur, zum Beispiel Haus oder Pfeil. Alles, was du eben beobachtet hast, soll auch dort gelten.",
+          "achte": "Prüfe es mit dem »Pfeil«: Ist die Zahl in der letzten Tabellenspalte bei jeder Seite gleich?"
+        }
+      ]
+    },
+    {
+      "id": "aehnlich",
+      "titel": "Ähnliche Figuren",
+      "ort": "aehnlich",
+      "schritte": [
+        {
+          "id": "was",
+          "titel": "Was heißt ähnlich?",
+          "text": "Zwei Figuren sind ähnlich, wenn die eine eine vergrößerte oder verkleinerte Kopie der anderen ist. Entsprechende Winkel sind gleich, alle Längen stehen im gleichen Verhältnis.",
+          "achte": "Lies die vier Kästchen darunter. Wie viele Angaben braucht man, um bei Dreiecken sicher zu sein?"
+        },
+        {
+          "id": "bauen",
+          "titel": "Ein ähnliches Dreieck bauen",
+          "text": "Das blaue Dreieck hat die Seiten 3, 4 und 5. Mit den drei Reglern baust du ein zweites Dreieck. Unten stehen die Verhältnisse der Seiten und die Winkel beider Dreiecke.",
+          "achte": "Ändere eine Seite und beobachte, wann die Meldung »Nicht ähnlich« erscheint. Was ist an den Verhältnissen dann anders?"
+        },
+        {
+          "id": "selbst",
+          "titel": "Selbst finden",
+          "text": "Du kannst die Seiten so einstellen, dass das zweite Dreieck zum blauen ähnlich ist. Dann wird es grün.",
+          "achte": "Finde eine andere Einstellung als die am Anfang, bei der das Dreieck grün bleibt. Welche Zahl k steht dann da?"
+        },
+        {
+          "id": "kein-dreieck",
+          "titel": "Wann gibt es kein Dreieck?",
+          "text": "Manche Einstellungen ergeben gar kein Dreieck. Dann steht eine rote Meldung da. Zwei Seiten zusammen müssen immer länger sein als die dritte.",
+          "achte": "Stelle zwei Seiten klein und eine groß. Ab wann kippt die Meldung?"
+        }
+      ]
+    },
+    {
+      "id": "massstab",
+      "titel": "Maßstab",
+      "ort": "massstab",
+      "schritte": [
+        {
+          "id": "bedeutung",
+          "titel": "Was ein Maßstab sagt",
+          "text": "Der Maßstab Bild zu Wirklichkeit sagt, wie oft die Wirklichkeit größer ist als das Bild. Bei 1 : 50 000 sind 1 cm auf der Karte in echt 50 000 cm. Eine Vergrößerung wie 10 : 1 hat die Zahlen anders herum.",
+          "achte": "Klicke auf die Wanderkarte oben links. Was bedeutet hier 1 cm in echt?"
+        },
+        {
+          "id": "umrechnen",
+          "titel": "Umrechnen",
+          "text": "Unter »Bild → Wirklichkeit« rechnest du von der Zeichnung auf die echte Länge. Mit »Wirklichkeit → Bild« geht es andersherum. Du trägst die Länge ein und wählst die Einheit.",
+          "achte": "Rechne 4 cm auf der Wanderkarte um. Wie viele Meter sind das? Warum wird die Zahl so groß?"
+        },
+        {
+          "id": "beispiel",
+          "titel": "Zum Nachmessen",
+          "text": "Rechts siehst du ein Beispielbild zum gewählten Maßstab. Unter dem Bild stehen Strecken zum Anklicken, die gemessene Länge und die echte Größe.",
+          "achte": "Wechsle zu einem anderen Maßstab. Wie verändert sich das Bild? Passt die Maßstabsleiste unten zur echten Größe?"
+        },
+        {
+          "id": "vergroesserung",
+          "titel": "Vergrößerung",
+          "text": "Bei Lupe und Mikroskop ist das Bild größer als die Wirklichkeit. Dann ist die erste Zahl größer als die zweite.",
+          "achte": "Wähle den Maßstab fürs Mikroskop und miss eine Zelle. Wie groß ist sie in Wirklichkeit?"
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Üben: Ähnlichkeit und Maßstab",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "arten",
+          "titel": "Aufgabenarten",
+          "text": "Oben wählst du die Art der Aufgabe, zum Beispiel »Streckfaktor« oder »fehlende Seite«. Mit »Neue Aufgabe« bekommst du andere Zahlen.",
+          "achte": "Beginne mit der Art, die du am unsichersten findest. Lies die Frage zweimal."
+        },
+        {
+          "id": "ansatz",
+          "titel": "Erst überlegen, dann rechnen",
+          "text": "Schreibe auf, was gegeben und was gesucht ist. Bei Karte und Plan hilft eine Skizze. Gib dein Ergebnis in das Feld ein, mit »Prüfen« siehst du, ob es stimmt.",
+          "achte": "Nimm einmal die Art »Fläche und Umfang«. Wachsen Umfang und Fläche mit demselben Faktor?"
+        },
+        {
+          "id": "weg",
+          "titel": "Rechenweg ansehen",
+          "text": "Mit »Rechenweg« klappst du die Lösung Schritt für Schritt auf. Damit lernst du die Rechnung, auch wenn dein Ergebnis noch nicht stimmt.",
+          "achte": "Versuche erst allein, dann öffne den Rechenweg. Ab welchem Schritt hast du anders gerechnet?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Zoom-Treffer",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "ziel",
+          "titel": "Das Ziel",
+          "text": "Die gestrichelte graue Figur ist das Bild der blauen. Du setzt das Zentrum Z und stellst k ein, bis das orange Bild auf dem Ziel liegt. Es gibt fünf Runden.",
+          "achte": "Vergleiche zuerst die Größe: Ist das Ziel größer oder kleiner als das Original? Was sagt das über k?"
+        },
+        {
+          "id": "zentrum",
+          "titel": "Das Zentrum finden",
+          "text": "Verbinde in Gedanken eine Ecke des Originals mit der passenden Ecke des Ziels. Das Zentrum liegt auf dieser Geraden, und bei einer zweiten Ecke wieder.",
+          "achte": "Zeichne zwei solche Verbindungen im Kopf. Wo schneiden sie sich? Setze dort Z."
+        },
+        {
+          "id": "stufen",
+          "titel": "Stufen und Punkte",
+          "text": "Mit »Treffer prüfen« siehst du, wie nah du dran bist. Je genauer, desto mehr Punkte. Ab Stufe 3 kommen auch negative k vor.",
+          "achte": "Wenn das Ziel auf dem Kopf steht: Welches Vorzeichen hat k dann?"
+        }
+      ]
+    }
+  ]
+}

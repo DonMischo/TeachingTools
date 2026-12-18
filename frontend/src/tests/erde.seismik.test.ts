@@ -37,6 +37,15 @@ describe("Schalenbau", () => {
     expect(abstand(1500)).toBeGreaterThan(500);
   });
 
+  it("geothermischer Gradient: oben in der Kruste rund 30 °C/km, darunter flacher, im Mantel unter 1 °C/km", () => {
+    const grad = (von: number, bis: number) => (profilWert("temperatur", bis) - profilWert("temperatur", von)) / (bis - von);
+    expect(grad(0, 10)).toBeGreaterThan(25);
+    expect(grad(0, 10)).toBeLessThan(32);
+    expect(grad(10, 35)).toBeLessThan(grad(0, 10) / 2);
+    expect(grad(0, 100)).toBeCloseTo(13, 0);
+    expect(grad(700, 2600)).toBeLessThan(1);
+  });
+
   it("S-Wellen fehlen im flüssigen Kern", () => {
     expect(profilWert("vs", 4000)).toBe(0);
     expect(profilWert("vs", 6000)).toBeGreaterThan(3);

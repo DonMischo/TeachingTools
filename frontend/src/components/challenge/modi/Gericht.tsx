@@ -110,7 +110,7 @@ export default function Gericht({ brett, lauf, zurKarte }: ModusProps) {
         <div className="flex items-center gap-2" role="img" aria-label={`Glaubwürdigkeit: ${brett.leben} von 3`}>
           <span className="font-bold text-sm">Glaubwürdigkeit</span>
           <div className="h-3 w-32 rounded-full bg-surface-hover border border-line overflow-hidden" aria-hidden>
-            <div className="h-full bg-good transition-all" style={{ width: `${Math.max(0, Math.min(3, brett.leben)) / 3 * 100}%` }} />
+            <div className="h-full bg-ok transition-all" style={{ width: `${Math.max(0, Math.min(3, brett.leben)) / 3 * 100}%` }} />
           </div>
         </div>
         <span className="text-muted text-sm" aria-live="polite">{musik}</span>

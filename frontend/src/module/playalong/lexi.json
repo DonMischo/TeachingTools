@@ -1,0 +1,84 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Play-Along",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Im Takt musizieren",
+          "text": "Ein Stück hat mehrere Stimmen. Jede Stimme ist eine Folge von Bewegungen wie Klatschen oder Stampfen, und die Noten fallen auf eine Trefferlinie.",
+          "achte": "Welche Symbole stehen auf einer Karte im Reiter »Stücke«? Die Symbole zeigen die Art der Stimme."
+        },
+        {
+          "id": "reiter",
+          "titel": "Welche Reiter du siehst",
+          "text": "Ohne Sitzung hast du die Reiter »Stücke« und »Üben«. Den Reiter »Bühne« mit Beamer und Ton nutzt die Lehrkraft. Startet die Lehrkraft eine Sitzung, siehst du nur deine eigene Stimme auf deinem Gerät.",
+          "achte": "Siehst du oben die Reiter? Dann bist du gerade nicht in einer Sitzung. Welcher Reiter ist vorgewählt?"
+        },
+        {
+          "id": "ueben",
+          "titel": "Am besten mit Üben anfangen",
+          "text": "Im Reiter »Üben« wählst du Stück und Stimme und stellst das Tempo ein. Mit »Mittippen« wird Üben zum Rhythmusspiel.",
+          "achte": "Geh zu »Üben«. Welches Tempo ist vorgewählt, und wie viel Prozent hat das langsamste?"
+        }
+      ]
+    },
+    {
+      "id": "stuecke",
+      "titel": "Stücke: Die Sammlung",
+      "ort": "stuecke",
+      "schritte": [
+        {
+          "id": "liste",
+          "titel": "Die eingebauten Stücke",
+          "text": "Unter »Eingebaut« stehen die fertigen Stücke. Jede Karte zeigt die Arten der Stimmen, die Anzahl der Stimmen und der Takte, die Taktart und das Tempo.",
+          "achte": "Zähl bei einer Karte die Stimmen. Welche Zahl steht hinter dem Zeichen ♩?"
+        },
+        {
+          "id": "buehne",
+          "titel": "Vom Stück zum Üben",
+          "text": "Der Knopf »▶ Bühne« unter einer Karte öffnet dieses Stück im Reiter »Üben«. Im Feld »Stück« kannst du dort auch ein anderes wählen.",
+          "achte": "Klick auf »▶ Bühne« unter einer Karte. Welche Stimmen bietet dir das Stück an?"
+        }
+      ]
+    },
+    {
+      "id": "ueben",
+      "titel": "Üben: Allein im eigenen Tempo",
+      "ort": "ueben",
+      "schritte": [
+        {
+          "id": "stueck",
+          "titel": "Stück und Stimme wählen",
+          "text": "Im Feld »Stück« wählst du das Stück. Rechts unter »Deine Stimme« suchst du deine Stimme aus.",
+          "achte": "Wähle ein anderes Stück im Feld »Stück«. Wie viele Stimmen hat es, und welche Symbole stehen bei ihnen?"
+        },
+        {
+          "id": "spur",
+          "titel": "Nur deine Spur",
+          "text": "Im Bild siehst du nur die Spur deiner Stimme, die Noten fallen von oben auf die Trefferlinie. Mit den Häkchen »meine Stimme vorspielen« und »die anderen Stimmen vorspielen« entscheidest du, was du hörst.",
+          "achte": "Klick eine andere Stimme an. Was ändert sich im Bild?"
+        },
+        {
+          "id": "tempo",
+          "titel": "Langsamer üben",
+          "text": "Die Tempo-Knöpfe stellen die Geschwindigkeit ein. Mit »▶ Los« startest du das Stück, vorher wird ein Takt vorgezählt.",
+          "achte": "Stell das langsamste Tempo ein und drück »▶ Los«. Wie viel Zeit liegt zwischen zwei Schlägen, verglichen mit dem vorgewählten Tempo?"
+        },
+        {
+          "id": "tippen",
+          "titel": "Mittippen",
+          "text": "Mit »🎯 Mittippen und bewerten« tippst du bei jedem Einsatz auf die Spur oder drückst die Leertaste. Das Gerät sagt dann, wie genau du getroffen hast.",
+          "achte": "Tippe ein paar Einsätze mit. Welche Rückmeldung erscheint: »Perfekt!«, »Gut · früh« oder »daneben«?"
+        },
+        {
+          "id": "ergebnis",
+          "titel": "Verzögerung und Ergebnis",
+          "text": "Zeigt das Gerät immer »spät«, obwohl du genau tippst, stellst du den Regler »Eingabe-Verzögerung« höher. Am Ende steht eine Prozentzahl, und mit »↻ Nochmal« spielst du neu.",
+          "achte": "Lies nach dem Stück die Zahlen unter der Prozentzahl. Wie viele Einsätze waren perfekt, und wie viele gut?"
+        }
+      ]
+    }
+  ]
+}

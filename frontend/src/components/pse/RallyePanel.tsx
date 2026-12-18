@@ -95,7 +95,7 @@ export default function RallyePanel({ r }: { r: Rallye }) {
 
           {r.geloest ? (
             <>
-              <div className="rounded-xl border border-good bg-good/10 px-3 py-2 text-sm">
+              <div className="rounded-xl border border-ok bg-ok/10 px-3 py-2 text-sm">
                 <strong>{r.rueckmeldung?.richtig ? "Richtig." : "Die Lösung:"}</strong>{" "}
                 {r.aufgabe.erklaerung}
               </div>

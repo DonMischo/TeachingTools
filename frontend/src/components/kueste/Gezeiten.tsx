@@ -373,7 +373,7 @@ function WattSvg({ hub, pegelWert, phase: aktPhase }: { hub: number; pegelWert: 
       )}
 
       <text x={wattWanderX} y={wattGrund - 15} fontSize="16">
-        {wasserY < wattGrund ? "🚶" : "🆘"}
+        {wattTrocken ? "🚶" : "🆘"}
       </text>
 
       {gefahr && (

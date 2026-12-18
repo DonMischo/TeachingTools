@@ -17,6 +17,7 @@ import { WilsonMantel } from "./mantel";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useSimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Reiter = "schnitt" | "quiz" | "wissen";
 
@@ -25,6 +26,7 @@ const REITER: { id: Reiter; icon: string; label: string }[] = [
   { id: "quiz", icon: "🎯", label: "Welche Phase?" },
   { id: "wissen", icon: "📘", label: "Wissen" },
 ];
+export const BLAETTER = REITER;
 
 const PHASE_FARBE: Record<string, string> = {
   ruhe: "#a16207", graben: "#b45309", jung: "#0e7490", ozean: "#1d4ed8",
@@ -41,6 +43,7 @@ export default function WilsonZyklus({ action, vorgabe }: { action?: ReactNode; 
   const phase = PHASEN.find(p => p.id === wahl(vorgabe, "phase", PHASEN.map(p => p.id)));
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "schnitt");
   const { melden } = useStandMelden("wilson", REITER.find(r => r.id === reiter)!.label);
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/wilson/lexi.json)
   return (
     <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">

@@ -1,0 +1,233 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Dreiecke",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier erforschst du Dreiecke: ihre Arten, ihre Winkel, besondere Linien, Umfang und Fläche. Du kannst die Ecken ziehen und siehst sofort, was sich ändert.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Ein Dreieck für drei Blätter",
+          "text": "Bei »Dreiecksarten«, »Winkelsätze« und »Besondere Linien« gehört das Dreieck zusammen. Was du in einem Blatt ziehst, siehst du im nächsten wieder.",
+          "achte": "Fang bei »Dreiecksarten« an. Ziehe ein Dreieck zurecht und wechsle dann das Blatt. Ist es noch dasselbe?"
+        },
+        {
+          "id": "anwenden",
+          "titel": "Zum Schluss: üben und spielen",
+          "text": "In »Übungen« und »Anwendungen« rechnest du mit neuen Zahlen. Der »Dreiecks-Blitz« testet, wie schnell du ein Dreieck einordnen kannst.",
+          "achte": "Leg Papier und Taschenrechner bereit. Zeichne dir bei den Aufgaben ruhig eigene Skizzen dazu."
+        }
+      ]
+    },
+    {
+      "id": "arten",
+      "titel": "Dreiecksarten",
+      "ort": "arten",
+      "schritte": [
+        {
+          "id": "ziehen",
+          "titel": "Ecken ziehen",
+          "text": "Du kannst jede Ecke anfassen und ziehen. Das Blatt zeigt Seitenlängen und Winkel sofort an. Gleich lange Seiten bekommen kleine Striche.",
+          "achte": "Ziehe C so, dass zwei Seiten gleich lang werden. Was erscheint im Bild an den Seiten, und was sagt die Einordnung rechts?"
+        },
+        {
+          "id": "seiten",
+          "titel": "Nach Seiten ordnen",
+          "text": "Man ordnet Dreiecke nach ihren Seiten: unregelmäßig, gleichschenklig oder gleichseitig. Bei gleichschenkligen Dreiecken heißen die zwei gleichen Seiten Schenkel und die dritte Basis.",
+          "achte": "Klicke auf »gleichseitig«. Warum leuchten bei »nach Seiten« gleich zwei Felder auf?"
+        },
+        {
+          "id": "winkel",
+          "titel": "Nach Winkeln ordnen",
+          "text": "Nach den Winkeln gibt es spitzwinklige, rechtwinklige und stumpfwinklige Dreiecke. Bei einem rechten Winkel heißen die Seiten am rechten Winkel Katheten und die gegenüber Hypotenuse.",
+          "achte": "Klicke auf »rechtwinklig« und lies die Namen an den Seiten. Welche Seite ist die längste, und wo liegt sie im Bild?"
+        },
+        {
+          "id": "regler",
+          "titel": "Mit Reglern arbeiten",
+          "text": "Mit den Reglern setzt du α, β und die Seite c genau ein. Den dritten Winkel γ rechnet das Blatt aus.",
+          "achte": "Stelle β auf 100° und ziehe dann α nach oben. Was macht β, und warum geht das nicht anders?"
+        }
+      ]
+    },
+    {
+      "id": "saetze",
+      "titel": "Winkelsätze",
+      "ort": "saetze",
+      "schritte": [
+        {
+          "id": "summe",
+          "titel": "Die Winkelsumme",
+          "text": "In jedem Dreieck ergeben die drei Innenwinkel zusammen dieselbe Zahl. Das Blatt reißt α und β ab und legt sie an die Ecke C an. Zusammen mit γ liegen sie dann nebeneinander.",
+          "achte": "Klicke auf »▶ Abreißen und anlegen«. Dann auf »↺ zurück«, ziehe eine Ecke und starte noch einmal. Ändert sich das Ergebnis?"
+        },
+        {
+          "id": "aussen",
+          "titel": "Der Außenwinkel",
+          "text": "Verlängerst du eine Seite über die Ecke hinaus, entsteht ein Außenwinkel. Er hängt mit den Innenwinkeln zusammen. Eine Parallele durch C zeigt, warum.",
+          "achte": "Schalte »Parallele zu AB durch C zeigen« ein und aus. Welche Farben tauchen an C neu auf, und woher kennst du sie?"
+        },
+        {
+          "id": "basis",
+          "titel": "Basiswinkel",
+          "text": "Das gleichschenklige Dreieck hat eine Symmetrieachse. Du kannst nur die Spitze C nach oben und unten ziehen.",
+          "achte": "Ziehe C auf und ab und klicke dann auf »▶ An der Achse falten«. Welche Winkel bleiben immer gleich, und welche beiden fallen beim Falten aufeinander?"
+        },
+        {
+          "id": "thales",
+          "titel": "Der Satz des Thales",
+          "text": "Über der Strecke AB liegt ein Halbkreis. C darf auf dem Bogen wandern. Das Blatt rechnet den Winkel γ laufend mit.",
+          "achte": "Ziehe C auf dem Bogen entlang. Dann schalte »C bleibt auf dem Kreis« aus und ziehe C in den Kreis hinein und hinaus. Was passiert mit γ?"
+        }
+      ]
+    },
+    {
+      "id": "linien",
+      "titel": "Besondere Linien im Dreieck",
+      "ort": "linien",
+      "schritte": [
+        {
+          "id": "hoehen",
+          "titel": "Höhen",
+          "text": "Eine Höhe geht von einer Ecke senkrecht zur gegenüberliegenden Seite. Alle drei Höhen oder ihre Verlängerungen schneiden sich im Punkt H.",
+          "achte": "Ziehe C so, dass das Dreieck stumpfwinklig wird. Wo liegt H jetzt, und was passiert mit den Höhen?"
+        },
+        {
+          "id": "seitenhalbierende",
+          "titel": "Seitenhalbierende und Schwerpunkt",
+          "text": "Eine Seitenhalbierende verbindet eine Ecke mit der Mitte der Gegenseite. Alle drei treffen sich im Schwerpunkt S.",
+          "achte": "Schalte »Seitenhalbierende« ein und ziehe an den Ecken. Liegt S immer innerhalb des Dreiecks?"
+        },
+        {
+          "id": "mittelsenkrechte",
+          "titel": "Mittelsenkrechte und Umkreis",
+          "text": "Eine Mittelsenkrechte steht in der Mitte einer Seite senkrecht auf ihr. Alle drei treffen sich im Punkt U, dem Mittelpunkt des Umkreises.",
+          "achte": "Schalte »Mittelsenkrechte + Umkreis« ein. Liegen alle drei Ecken auf dem Kreis? Ziehe dann eine Ecke so, dass ein rechter Winkel entsteht. Wo liegt U?"
+        },
+        {
+          "id": "winkelhalbierende",
+          "titel": "Winkelhalbierende und Inkreis",
+          "text": "Eine Winkelhalbierende teilt einen Winkel in zwei gleich große Teile. Alle drei treffen sich im Punkt I, dem Mittelpunkt des Inkreises.",
+          "achte": "Schalte »Winkelhalbierende + Inkreis« ein und ziehe an den Ecken. Berührt der Kreis alle drei Seiten, und liegt I immer im Dreieck, wie es bei U nicht war?"
+        },
+        {
+          "id": "zusammen",
+          "titel": "Alles zusammen",
+          "text": "Im Blatt »Dreiecksarten« gibt es die Vorlage »gleichseitig«. Das Dreieck bleibt beim Wechseln der Blätter erhalten.",
+          "achte": "Wechsle zu »Dreiecksarten«, klicke »gleichseitig« und komm zurück. Schalte alle Linien ein. Was fällt dir bei H, S, U und I auf?"
+        }
+      ]
+    },
+    {
+      "id": "flaeche",
+      "titel": "Umfang, Fläche und Kongruenz",
+      "ort": "flaeche",
+      "schritte": [
+        {
+          "id": "umfang",
+          "titel": "Umfang und Höhe",
+          "text": "Mit drei Reglern stellst du die Grundseite g, die Höhe h und die Lage der Spitze ein. Der Umfang u ist die Summe der drei Seiten. Unter dem Dreieck liegt er als Streifen abgerollt.",
+          "achte": "Schiebe die Spitze nach links und rechts, ohne g und h zu ändern. Was bleibt gleich, und was ändert sich: Fläche oder Umfang?"
+        },
+        {
+          "id": "parallelogramm",
+          "titel": "Die Flächenformel entdecken",
+          "text": "Mit »zum Parallelogramm ergänzen« wird eine Kopie des Dreiecks angelegt. So entsteht eine Figur, die du schon kennst.",
+          "achte": "Klicke auf »▶ Ergänzen«. Wie viele Dreiecke passen in die neue Figur, und was folgt daraus für die Fläche?"
+        },
+        {
+          "id": "rechteck",
+          "titel": "Ergänzen zum Rechteck",
+          "text": "Auch ein Rechteck geht: Die Höhe teilt das Dreieck in zwei Teile, die nach außen klappen. Das klappt nur, wenn der Fußpunkt der Höhe auf der Grundseite liegt.",
+          "achte": "Wähle »zum Rechteck ergänzen« und schiebe die Spitze weit nach links über A hinaus. Was meldet das Blatt, und warum geht es dann nicht?"
+        },
+        {
+          "id": "kongruenz",
+          "titel": "Kongruenzsätze",
+          "text": "Kongruent heißt deckungsgleich. Unter »Kongruenzsätze« steht, welche drei Stücke ein Dreieck eindeutig festlegen. Daneben stehen die Schritte zum Zeichnen.",
+          "achte": "Schau dir bei SWS die Skizze an. Welche drei Stücke sind markiert? Lies bei SsW die Warnung: Wann können zwei verschiedene Dreiecke herauskommen?"
+        }
+      ]
+    },
+    {
+      "id": "uebungen",
+      "titel": "Üben mit neuen Zahlen",
+      "ort": "uebungen",
+      "schritte": [
+        {
+          "id": "arten",
+          "titel": "Such dir aus, was du übst",
+          "text": "Oben stehen die Aufgabenarten, zum Beispiel »Winkelsumme«, »Fläche« oder »Pythagoras«. Du kannst sie an- und abwählen.",
+          "achte": "Wähle erst nur eine Art, die dir schwerfällt. Mit »🎲 Neue Aufgabe« kommen neue Zahlen."
+        },
+        {
+          "id": "skizze",
+          "titel": "Skizze lesen",
+          "text": "Zu den meisten Aufgaben gibt es eine Skizze. Dort stehen die Werte, die gegeben sind. Gesucht ist das, wofür unten ein Eingabefeld steht.",
+          "achte": "Finde zuerst in der Skizze, was gegeben ist. Welche Formel oder welcher Satz passt dazu?"
+        },
+        {
+          "id": "hilfe",
+          "titel": "Wenn du nicht weiterkommst",
+          "text": "Mit »💡 Tipp« kommt ein Hinweis nach dem anderen, »📖 Lösungsweg« zeigt die ganze Rechnung. Mit Hilfe zählt die Aufgabe nicht für den Punktestand.",
+          "achte": "Nimm nach einem Lösungsweg noch eine Aufgabe derselben Art. Klappt sie jetzt ohne Hilfe?"
+        }
+      ]
+    },
+    {
+      "id": "anwenden",
+      "titel": "Dreiecke im Alltag",
+      "ort": "anwendungen",
+      "schritte": [
+        {
+          "id": "uebersetzen",
+          "titel": "Vom Text zum Dreieck",
+          "text": "Hier geht es um Giebel, Segel, Leitern und Wimpelketten. In jeder Geschichte steckt ein Dreieck, du musst es nur finden.",
+          "achte": "Schau dir zuerst die Skizze an. Wo ist das Dreieck, und welche Seiten oder Winkel sind gegeben?"
+        },
+        {
+          "id": "art",
+          "titel": "Welche Rechnung passt?",
+          "text": "Frag dich: Geht es um die Länge außen herum, um die Fläche oder um einen Winkel? Danach wählst du die Formel.",
+          "achte": "Entscheide dich bei »Segel nähen« und »Leiter anlehnen«, bevor du rechnest. Was ist jeweils gesucht?"
+        },
+        {
+          "id": "probe",
+          "titel": "Kann das stimmen?",
+          "text": "Überlege am Ende, ob dein Ergebnis zur Geschichte passt. Eine Leiter kann nicht kürzer sein als die Höhe, die sie erreicht.",
+          "achte": "Vergleiche dein Ergebnis mit der Skizze. Achte auch auf die Einheiten: Musst du vorher von cm in m umrechnen?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Dreiecks-Blitz",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "ziel",
+          "titel": "Das Ziel",
+          "text": "Klicke auf »Los geht's«. Ein Dreieck erscheint mit seinen drei Winkeln. Du tippst in der Tafel das Feld, das zum Dreieck passt: eine Zeile nach Seiten und eine Spalte nach Winkeln.",
+          "achte": "Du hast 60 Sekunden. Schau zuerst auf die drei Winkelzahlen: Welche Spalte kannst du daran sofort ausschließen?"
+        },
+        {
+          "id": "gesperrt",
+          "titel": "Gesperrte Felder",
+          "text": "Zwei Felder der Tafel sind gesperrt. Das hat einen mathematischen Grund: Manche Dreiecke gibt es einfach nicht.",
+          "achte": "Finde heraus, welche Felder gesperrt sind. Warum kann es dieses Dreieck nicht geben?"
+        },
+        {
+          "id": "strategie",
+          "titel": "Strategie",
+          "text": "Gleich große Winkel verraten gleich lange Seiten. Die Dreiecke liegen später schräg und die Winkel liegen knapp an einer Grenze, zum Beispiel bei 88° oder 92°.",
+          "achte": "Verlass dich auf die Zahlen, nicht auf das Aussehen. Ein Fehler kostet 3 Sekunden: Lohnt es sich, kurz nachzudenken?"
+        }
+      ]
+    }
+  ]
+}

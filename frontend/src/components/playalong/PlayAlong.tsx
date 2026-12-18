@@ -21,6 +21,7 @@ import { Buehne, type BibEintrag } from "./Buehne";
 import { Stuecke, EIGENE_SCHLUESSEL } from "./Stuecke";
 import { Ueben } from "./Ueben";
 import { PlayAlongSpieler } from "./Spieler";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Reiter = "buehne" | "stuecke" | "ueben";
 const MERK = "hp_playalong_stueck";
@@ -30,6 +31,8 @@ const REITER: { id: Reiter; name: string }[] = [
   { id: "stuecke", name: "🎼 Stücke" },
   { id: "ueben", name: "🎯 Üben" },
 ];
+/** Die Reiter, für Lexis Rundgänge und die Tests. */
+export const BLAETTER = REITER;
 
 export default function PlayAlong({ action, wahl, lehrkraft = false, vorgabe }: {
   action?: ReactNode; wahl?: SitzungWahl; lehrkraft?: boolean; vorgabe?: Record<string, unknown>;
@@ -60,6 +63,10 @@ export default function PlayAlong({ action, wahl, lehrkraft = false, vorgabe }: 
 function Lehrkraft({ action, wahl, lehrkraft }: { action?: ReactNode; wahl?: SitzungWahl; lehrkraft: boolean }) {
   const [reiter, setReiter] = useState<Reiter>(lehrkraft ? "buehne" : "ueben");
   const [einladen, setEinladen] = useState(false);
+  /** Stück, das Schüler·innen auf einer Karte zum Üben gewählt haben. */
+  const [uebeKey, setUebeKey] = useState<string>();
+  // Lexis Rundgänge (src/module/playalong/lexi.json): welcher Reiter gerade offen ist
+  useLexiOrt(reiter);
   const code = wahl?.sitzung?.code;
   const raum = usePlayalongRaum(code ? { code } : null);
   const { data: eigene = [] } = useQuery({ queryKey: EIGENE_SCHLUESSEL, queryFn: api.playalong.liste, enabled: lehrkraft });
@@ -115,8 +122,8 @@ function Lehrkraft({ action, wahl, lehrkraft }: { action?: ReactNode; wahl?: Sit
               : undefined} />
         </>
       )}
-      {reiter === "stuecke" && <Stuecke eigene={eigene} lehrkraft={lehrkraft} onBuehne={s => (lehrkraft ? aufBuehne(s) : setReiter("ueben"))} />}
-      {reiter === "ueben" && <Ueben bibliothek={raum.stueck ? [{ key: "aktuell", titel: `${raum.stueck.titel} (auf der Bühne)`, stueck: raum.stueck, quelle: "Bühne" }, ...bibliothek] : bibliothek} />}
+      {reiter === "stuecke" && <Stuecke eigene={eigene} lehrkraft={lehrkraft} onBuehne={s => { if (lehrkraft) return aufBuehne(s); setUebeKey(bibliothek.find(b => b.stueck === s)?.key); setReiter("ueben"); }} />}
+      {reiter === "ueben" && <Ueben start={uebeKey} bibliothek={raum.stueck ? [{ key: "aktuell", titel: `${raum.stueck.titel} (auf der Bühne)`, stueck: raum.stueck, quelle: "Bühne" }, ...bibliothek] : bibliothek} />}
     </div>
   );
 }

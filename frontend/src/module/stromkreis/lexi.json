@@ -1,0 +1,159 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Stromkreise bauen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier baust du Schaltungen und siehst, wo der Strom fließt. Die Batterie ist die Quelle, Lämpchen und Widerstände sind Verbraucher.",
+          "achte": "Klick in der Zeichnung auf den Schalter. Was passiert mit dem Lämpchen?"
+        },
+        {
+          "id": "themen",
+          "titel": "Zwei Ansichten",
+          "text": "Oben wählst du mit »Schaltplan«, »Realistisch« und »Wassermodell«, wie du alles siehst. Den Rundgang zur Werkbank und den zum Wassermodell findest du, wenn du mich anklickst.",
+          "achte": "Klick einmal auf »Wassermodell« und dann zurück auf »Schaltplan«. Was ändert sich am Bild?"
+        },
+        {
+          "id": "beispiele",
+          "titel": "Fertige Schaltungen",
+          "text": "Im Auswahlfeld »Beispiel laden« stehen fertige Schaltungen. Über der Zeichnung erscheint dann ein Hinweis, was du damit ausprobieren kannst.",
+          "achte": "Lade ein Beispiel und lies den Hinweis. Was willst du als Erstes testen?"
+        }
+      ]
+    },
+    {
+      "id": "erster-stromkreis",
+      "titel": "Der erste Stromkreis",
+      "ort": "werkbank",
+      "schritte": [
+        {
+          "id": "bauteile",
+          "titel": "Die Bauteile",
+          "text": "Beim Öffnen ist schon ein Stromkreis aufgebaut: Batterie, Schalter und Lämpchen. Ein Klick auf ein Bauteil zeigt rechts seine Werte. Die Nennspannung ist die Spannung, für die das Lämpchen gebaut ist.",
+          "achte": "Klick auf das Lämpchen. Welche Werte stehen bei »Nennspannung« und »Nennleistung«?"
+        },
+        {
+          "id": "schalter",
+          "titel": "Der Weg des Stroms",
+          "text": "Der Strom fließt vom Pluspol der Batterie durch Schalter und Lämpchen zum Minuspol. Die gelben Punkte zeigen die technische Stromrichtung.",
+          "achte": "Klick den Schalter in der Zeichnung an. Was passiert mit dem Lämpchen, und laufen die Punkte noch?"
+        },
+        {
+          "id": "leitung",
+          "titel": "Drähte ziehen",
+          "text": "Mit dem Werkzeug »Leitung« ziehst du Drähte von Punkt zu Punkt. Was sich an einem Punkt trifft, ist verbunden.",
+          "achte": "Zieh einen Draht, der an kein Bauteil anschließt, und klick ihn an. Welche Stromstärke steht da?"
+        }
+      ]
+    },
+    {
+      "id": "messen",
+      "titel": "Strom und Spannung messen",
+      "ort": "werkbank",
+      "schritte": [
+        {
+          "id": "strom",
+          "titel": "Der Strommesser",
+          "text": "Der Strommesser gehört in den Stromkreis, also in eine Leitung. Er zeigt die Stromstärke in Ampere (A).",
+          "achte": "Wähle unter »Beispiel laden« die »Reihenschaltung« und klick den Strommesser an. Welchen Wert zeigt er?"
+        },
+        {
+          "id": "spannung",
+          "titel": "Der Spannungsmesser",
+          "text": "Der Spannungsmesser gehört parallel zu dem Bauteil, dessen Spannung du wissen willst. Er zeigt die Spannung in Volt (V).",
+          "achte": "Lade den »Spannungsteiler«, klick den Spannungsmesser an und lies den Wert ab. An welchem der beiden Widerstände liegt er?"
+        }
+      ]
+    },
+    {
+      "id": "reihe-parallel",
+      "titel": "Reihe oder Parallel",
+      "ort": "werkbank",
+      "schritte": [
+        {
+          "id": "reihe",
+          "titel": "Ein Weg",
+          "text": "In der Reihenschaltung hat der Strom nur einen Weg. Beide Lämpchen führen denselben Strom, und die Spannung der Batterie teilt sich auf sie auf.",
+          "achte": "Lade die »Reihenschaltung« und klick auf ein Lämpchen. Wie hell leuchtet es, und welche Spannung liegt an ihm?"
+        },
+        {
+          "id": "parallel",
+          "titel": "Zwei Wege",
+          "text": "In der Parallelschaltung hat der Strom zwei Wege. An jedem Lämpchen liegt fast die volle Spannung der Batterie.",
+          "achte": "Lade die »Parallelschaltung« und klick auf ein Lämpchen. Wie hell ist es jetzt im Vergleich zur Reihenschaltung?"
+        },
+        {
+          "id": "hauptzweig",
+          "titel": "Der Hauptzweig",
+          "text": "Der Strommesser im oberen linken Draht misst den Strom aus der Batterie. Danach teilt er sich auf die beiden Lämpchen auf.",
+          "achte": "Lies den Strom am Strommesser ab und vergleiche ihn mit dem Strom durch ein einzelnes Lämpchen. Wie hängen die Werte zusammen?"
+        }
+      ]
+    },
+    {
+      "id": "beispiele",
+      "titel": "Fertige Schaltungen ausprobieren",
+      "ort": "werkbank",
+      "schritte": [
+        {
+          "id": "und",
+          "titel": "Zwei Schalter",
+          "text": "Lade die »UND-Schaltung«. Hier liegen zwei Schalter hintereinander auf demselben Weg.",
+          "achte": "Probiere alle vier Kombinationen der beiden Schalter. Wann leuchtet das Lämpchen, und woher kommt wohl der Name der Schaltung?"
+        },
+        {
+          "id": "kondensator",
+          "titel": "Laden und Entladen",
+          "text": "Ein Kondensator speichert elektrische Ladung. Mit dem Umschalter lädst und entlädst du ihn über den Widerstand. Das Oszilloskop zeigt den Verlauf.",
+          "achte": "Lade »Kondensator laden und entladen«, klick auf den Kondensator und dann auf »Oszilloskop«. Leg danach den Umschalter ein paarmal um. Ändert sich die Spannung gleichmäßig, oder erst schnell und dann immer langsamer?"
+        },
+        {
+          "id": "trafo",
+          "titel": "Der Transformator",
+          "text": "Ein Transformator setzt Wechselspannung um, je nach Verhältnis der Windungszahlen. Die Windungen sind die Drahtrunden in seinen Spulen.",
+          "achte": "Lade den »Transformator« und klick auf den Transformator. Welche Spannung steht bei »U sekundär«, und passt sie zum Verhältnis 600 zu 300?"
+        }
+      ]
+    },
+    {
+      "id": "wasser",
+      "titel": "Das Wassermodell",
+      "ort": "wasser",
+      "schritte": [
+        {
+          "id": "zwei-faesser",
+          "titel": "Zwei Fässer",
+          "text": "Das Wassermodell zeigt den Stromkreis als Wasserkreislauf. Die Schiffschraube links ist die Batterie, der Bohrer rechts ist der Verbraucher, und die Rohre sind die Leitungen.",
+          "achte": "Zieh den Regler der Schiffschraube auf 0. Dreht sich der Bohrer danach noch?"
+        },
+        {
+          "id": "druck",
+          "titel": "Druck statt Höhe",
+          "text": "Die Fässer stehen gleich hoch. Den Druckunterschied macht allein die Schiffschraube, so wie die Batterie die Spannung macht.",
+          "achte": "Wähle im Feld Versuch den Versuch »Grundkreis«. Welcher Druck ist am größten, und wo sitzt er?"
+        },
+        {
+          "id": "ventil",
+          "titel": "Die Engstelle",
+          "text": "Das Ventil ist eine Engstelle. Sein Regler macht sie enger oder weiter, und dabei geht Druck verloren. So fällt an einem elektrischen Widerstand Spannung ab.",
+          "achte": "Dreh den Regler des Ventils nach rechts und beobachte den Fluss. Was passiert mit dem Bohrer?"
+        },
+        {
+          "id": "elektrik",
+          "titel": "Die Elektrik einblenden",
+          "text": "Mit dem Regler zwischen Wasser und Strom blendest du die elektrischen Größen ein. Sie erscheinen dann am Schaltplan.",
+          "achte": "Zieh den Regler auf die Seite Strom. Welche Spannung steht an der Batterie, und welcher Strom fließt?"
+        },
+        {
+          "id": "hahn",
+          "titel": "Der Hahn",
+          "text": "Im Rückrohr sitzt ein Hahn. Ist er zu, kommt das Wasser nicht zurück, und der Kreis ist unterbrochen.",
+          "achte": "Zieh den Regler zurück auf die Seite Wasser und klick im Rückrohr auf den Hahn. Was zeigt die Tabelle danach beim Fluss?"
+        }
+      ]
+    }
+  ]
+}

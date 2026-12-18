@@ -23,10 +23,11 @@ import SimVerweis from "@/components/gelaende/SimVerweis";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand } from "@/hooks/useSimStand";
 import { kuesteLeer, kuesteMelden, type KuesteEreignis } from "@/lib/kueste/sitzung";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Reiter = "profil" | "draufsicht" | "gezeiten" | "galerie" | "wissen";
 
-const REITER: { id: Reiter; icon: string; label: string }[] = [
+export const REITER: { id: Reiter; icon: string; label: string }[] = [
   { id: "profil", icon: "🏖️", label: "Querschnitt" },
   { id: "draufsicht", icon: "🧭", label: "Draufsicht" },
   { id: "gezeiten", icon: "🌙", label: "Gezeiten" },
@@ -42,6 +43,7 @@ export default function Kueste({ action, vorgabe }: { action?: ReactNode; vorgab
   const festerReiter = wahl(vorgabe, "reiter", ["profil", "draufsicht", "gezeiten", "galerie", "wissen"] as const);
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "profil");
   const [art, setArt] = useState("flach");
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/kueste/lexi.json)
   const label = REITER.find(r => r.id === reiter)!.label;
   const { aendern } = useSimStand("kueste", kuesteLeer, reiter === "profil" ? `${label}: ${art}` : label);
   const melden = (e: KuesteEreignis) => aendern(s => kuesteMelden(s, e));

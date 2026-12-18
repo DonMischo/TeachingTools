@@ -1,0 +1,202 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Zu Fuß durchs Viertel",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Du gehst zu Fuß durch ein echtes Viertel rund um die Schule. Die Karte stammt aus OpenStreetMap. Autos, Busse und Ampeln laufen weiter, auch wenn du stehst.",
+          "achte": "Such die Schule im Bild. Wo steht deine Figur, und in welche Richtung führt die nächste Straße?"
+        },
+        {
+          "id": "oben",
+          "titel": "Die Anzeigen oben",
+          "text": "Oben links steht die Uhrzeit. Daneben steht, wo du gerade bist, zum Beispiel Gehweg oder Fahrbahn. Danach kommt deine Punktzahl mit dem Stern.",
+          "achte": "Lauf von der Schule weg, bis du auf der Straße stehst. Welche Anzeige steht dann oben, und was ändert sich dabei?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang beim Laufen und Schauen an. Danach kommen das Überqueren der Straße, der Bus, Müll und Karma und zum Schluss der Führerschein. Die anderen Rundgänge findest du, wenn du mich anklickst.",
+          "achte": "Welcher Rundgang passt zu dem, was du gerade im Bild siehst?"
+        }
+      ]
+    },
+    {
+      "id": "laufen-schauen",
+      "titel": "Laufen und Umschauen",
+      "schritte": [
+        {
+          "id": "laufen",
+          "titel": "Mit Tasten laufen",
+          "text": "Mit den Pfeiltasten oder mit W, A, S und D läufst du. Mit Umschalt rennst du. Klick vorher einmal ins Bild, sonst kommen die Tasten nicht an.",
+          "achte": "Lauf dieselbe Strecke einmal normal und einmal mit Umschalt. Wie unterscheiden sich die Zeiten, die du dafür brauchst?"
+        },
+        {
+          "id": "maus",
+          "titel": "Mit der Maus gehen",
+          "text": "Ein Klick auf eine Stelle schickt dich dorthin, dort erscheint ein gelber Ring. Hältst du die Maustaste gedrückt, folgt die Figur dem Zeiger. Den Weg suchst du nicht selbst, die Figur findet ihn um die Häuser herum.",
+          "achte": "Klick auf eine Stelle hinter einem Haus. Welchen Weg nimmt die Figur?"
+        },
+        {
+          "id": "umschauen",
+          "titel": "Umschauen",
+          "text": "Mit der Leertaste dreht die Figur den Kopf nach links, nach rechts und wieder nach links. Während des Umschauens läuft sie nicht weiter. Dieser Blick ist wichtig, bevor du über die Straße gehst.",
+          "achte": "Drück die Leertaste und beobachte den Kopf der Figur. In welche Richtung dreht sie sich zuerst?"
+        },
+        {
+          "id": "ueberblick",
+          "titel": "Näher und weiter weg",
+          "text": "Mit + und − oder mit dem Mausrad kommst du näher heran oder gehst weiter weg. Die Taste M öffnet den Überblick mit den Straßennamen und den Abfahrten an den Haltestellen.",
+          "achte": "Drück M. Welche Straßennamen kannst du jetzt lesen? Drück M noch einmal, um zurückzukommen."
+        },
+        {
+          "id": "hilfe",
+          "titel": "Hilfe und Pinguin",
+          "text": "Mit dem Knopf mit dem Fragezeichen zeigst du die Steuerung an. Mit L oder einem Klick auf den Pinguin LTB fragst du nach, was an deinem Standort wichtig ist. Am Handy oder Tablet schaltet der Knopf mit dem Gamecontroller den Stick und die Knöpfe ein.",
+          "achte": "Frag LTB mit L. Was sagt er dir zu dem Ort, an dem du gerade stehst?"
+        }
+      ]
+    },
+    {
+      "id": "strasse",
+      "titel": "Die Straße sicher überqueren",
+      "schritte": [
+        {
+          "id": "bordstein",
+          "titel": "Erst stehen bleiben",
+          "text": "Bevor du auf die Fahrbahn gehst, bleibst du am Bordstein stehen. Oben steht dann Gehweg. Auf der Fahrbahn steht Vorsicht, dort fahren Autos.",
+          "achte": "Geh bis an den Bordstein und lies, was oben steht. Dann geh einen Schritt auf die Fahrbahn. Was steht jetzt oben?"
+        },
+        {
+          "id": "schauen",
+          "titel": "Erst schauen, dann gehen",
+          "text": "Drück die Leertaste, bevor du auf die Fahrbahn trittst. Wer ohne Blick losgeht, bekommt Punkteabzug, weil er nicht geschaut hat. Der Blick zählt nur eine kurze Zeit.",
+          "achte": "Bleib am Bordstein stehen und drück die Leertaste. Wie lange zählt der Blick, bevor du noch einmal schauen musst? Probier es an einer ruhigen Straße aus."
+        },
+        {
+          "id": "ampel",
+          "titel": "Die Fußgängerampel",
+          "text": "Eine Fußgängerampel mit einem Taster am Pfosten schaltet erst, wenn jemand den Taster drückt. Stell dich ganz nah an den Pfosten und drück E. Die Figur auf der Ampel wird grün. Bei Rot über die Straße zu gehen gibt einen dicken Punkteabzug.",
+          "achte": "Drück E am Taster und zähl die Sekunden, bis die Figur grün wird. Wie lange bleibt sie grün?"
+        },
+        {
+          "id": "zebra",
+          "titel": "Der Zebrastreifen",
+          "text": "Am Zebrastreifen haben Fußgänger Vorrang, die Autos müssen halten. Trotzdem schaust du erst nach links und rechts und gehst erst, wenn die Autos wirklich stehen.",
+          "achte": "Stell dich an den Rand des Zebrastreifens und warte. Halten die Autos an, bevor du losgehst?"
+        },
+        {
+          "id": "ohne-ueberweg",
+          "titel": "Ohne Ampel und Zebra",
+          "text": "Ohne Ampel und ohne Zebrastreifen schaust du zuerst. Mit der Taste 2 zeigst du mit der Hand, dass du hinüberwillst. Liegt aber ein Überweg in der Nähe, nimmst du ihn. Gleise überquerst du nur an einem Übergang.",
+          "achte": "Drück die 2 am Rand einer Straße ohne Überweg. Was zeigt die Blase über deinem Kopf?"
+        }
+      ]
+    },
+    {
+      "id": "bus",
+      "titel": "Bus und Straßenbahn",
+      "schritte": [
+        {
+          "id": "tafel",
+          "titel": "Die Abfahrtstafel",
+          "text": "Wenn du an einer Haltestelle stehst, erscheint oben rechts eine Tafel. Sie zeigt die nächsten Abfahrten mit Linie, Ziel und Minuten. Die Zeiten hängen von der Uhrzeit ab.",
+          "achte": "Geh zu einer Haltestelle. Welche Linie fährt als Nächstes, und in wie vielen Minuten?"
+        },
+        {
+          "id": "warten",
+          "titel": "Seitlich an der Tür warten",
+          "text": "Stell dich seitlich neben die Tür und warte. Wenn Leute aussteigen, lass sie erst raus. Im Spiel steht dafür der Hinweis »Erst aussteigen lassen — seitlich warten!«.",
+          "achte": "Warte an der Tür, bis die Leute draußen sind. Was steht im Hinweis unten, während die Tür offen ist?"
+        },
+        {
+          "id": "einsteigen",
+          "titel": "Einsteigen",
+          "text": "Ist die Tür offen und alle sind draußen, gehst du zur Tür und drückst E oder tippst auf den Bus. Vorne beim Fahrer zeigst du mit E deine Fahrkarte. In der Straßenbahn zeigst du keine Fahrkarte.",
+          "achte": "Steig einmal ein. Welcher Hinweis erscheint, bevor du E drückst?"
+        },
+        {
+          "id": "im-bus",
+          "titel": "Im Bus",
+          "text": "Im Bus gehst du mit den Pfeiltasten. E setzt dich hin oder steht auf, B nimmt den Rucksack ab oder setzt ihn auf. Mit X wünschst du einen Halt, und an einer gelben Stange hältst du dich fest, sonst kannst du stolpern.",
+          "achte": "Drück B. Was ändert sich an deiner Figur, und warum kann das im vollen Bus wichtig sein?"
+        },
+        {
+          "id": "bahn",
+          "titel": "Straßenbahn und Gleise",
+          "text": "Bei der Straßenbahn wartest du hinter der weißen Linie. Sie fährt ganz dicht an der Kante vorbei, und ihr Fahrtwind zieht. Die Gleise überquerst du nur an einem Übergang, Bahnen können nicht ausweichen.",
+          "achte": "Stell dich an eine Haltestelle der Straßenbahn und frag LTB mit L. Was rät er dir dort?"
+        }
+      ]
+    },
+    {
+      "id": "muell-karma",
+      "titel": "Müll und Karma",
+      "schritte": [
+        {
+          "id": "aufheben",
+          "titel": "Müll aufheben",
+          "text": "Müll liegt auf Gehwegen und Wiesen. Geh dicht heran und drück E, dann hebst du ein Stück auf. Oben zeigt eine Zahl mit Müllsymbol, wie viele Stücke du trägst. Mehr als drei passen nicht in deine Hand.",
+          "achte": "Heb ein Stück auf. Welche Zahl steht oben? Was steht im Hinweis, wenn deine Hände voll sind?"
+        },
+        {
+          "id": "eimer",
+          "titel": "Den Eimer finden",
+          "text": "Mülleimer sind grüne runde Punkte. Zwei stehen direkt vor der Schule. Stell dich in die Nähe eines Eimers und drück E, dann wirfst du alles ein, was du trägst. Für jedes Stück gibt es Punkte.",
+          "achte": "Finde den nächsten grünen Punkt. Wie viele Stücke wirfst du mit einem Mal ein?"
+        },
+        {
+          "id": "fahrbahn",
+          "titel": "Nicht auf der Fahrbahn",
+          "text": "Manchmal liegt Müll am Fahrbahnrand. Bück dich dort nie, denn wer sich auf der Straße bückt, sieht die Autos nicht und die Autos sehen dich nicht. Wer es trotzdem tut, bekommt Punkteabzug.",
+          "achte": "Schau auf dem Bild, wo der nächste Müll liegt: auf dem Gehweg oder am Fahrbahnrand? Lohnt es sich, dafür auf die Straße zu gehen?"
+        },
+        {
+          "id": "schimpfen",
+          "titel": "Schimpfen hat Folgen",
+          "text": "Die Geste mit der Taste 4 ist Schimpfen. Danach steht die Figur kurz still, die Polizei kommt, und die Autofahrer sind eine Weile böse. Sie hupen, und am Zebrastreifen und bei deinem Handzeichen halten sie nicht an. Das ist in manchen Klassen ausgeschaltet.",
+          "achte": "Denk nach: Warum helfen Gesten wie Winken oder Lächeln den Autofahrern mehr? Was macht Schimpfen mit einer Straße?"
+        },
+        {
+          "id": "wiedergutmachen",
+          "titel": "Wiedergutmachen",
+          "text": "Nach dem Schimpfen kannst du es wiedergutmachen. Sammel Müll auf und wirf drei Stücke in einen Eimer, solange die Autofahrer noch böse sind. Dann lassen sie dich wieder vor.",
+          "achte": "Wirf drei Stücke in einen Eimer und schau danach auf die Autos. Hupen sie noch?"
+        }
+      ]
+    },
+    {
+      "id": "fuehrerschein",
+      "titel": "Der Führerschein",
+      "schritte": [
+        {
+          "id": "auftraege",
+          "titel": "Die Aufträge",
+          "text": "Rechts steht die Liste der Aufträge. Jeder Auftrag ist etwas, das du im Spiel erledigst. Wenn etwas mit Extra markiert ist, ist es freiwillig. Den Kasten rechts kannst du mit dem Ausweis-Symbol ein- und ausklappen.",
+          "achte": "Zähl die Aufträge ohne den Zusatz Extra. Wie viele sind das?"
+        },
+        {
+          "id": "erfolge",
+          "titel": "Erfolge und Zahlen",
+          "text": "Oben in der Liste stehen drei Reiter: die Aufträge, die Erfolge und die Zahlen. Erfolge bleiben auch dann, wenn du die Aufträge neu anfängst.",
+          "achte": "Klick auf den Reiter mit dem Pokal. Welche Erfolge sind hell hervorgehoben, welche sind ausgegraut?"
+        },
+        {
+          "id": "bestehen",
+          "titel": "Bestehen",
+          "text": "Der Führerschein ist bestanden, wenn alle Pflicht-Aufträge erledigt sind und du höchstens zwei schwere Verstöße hast. Schwer sind zum Beispiel Rot gehen oder Gleise ohne Übergang. Dann erscheint der Knopf zum Abholen.",
+          "achte": "Lies die Zeile unter der Liste mit den schweren Verstößen. Wie viele sind erlaubt?"
+        },
+        {
+          "id": "neu",
+          "titel": "Neu anfangen",
+          "text": "Mit Neu anfangen setzt du die Aufträge zurück. Das fragt vorher nach, und die Erfolge bleiben. Wer mit einem Schülerkonto spielt, bekommt beim Abholen Hauspunkte.",
+          "achte": "Schau dir die Liste an, bevor du neu anfängst. Welcher Auftrag ist dir am wichtigsten, den du noch einmal machen willst?"
+        }
+      ]
+    }
+  ]
+}

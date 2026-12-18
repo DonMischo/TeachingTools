@@ -1,0 +1,208 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Rund um den Kreis",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier findest du heraus, wie Radius, Umfang und Fläche beim Kreis zusammenhängen. Du kannst fast alles anfassen und ziehen, die Zahlen rechnen sofort mit.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang im »Kreis-Labor« an, dort lernst du die Wörter und die Zahl π kennen. Danach kommen »Geraden am Kreis« und »Kreisteile«.",
+          "achte": "Du musst nicht alles der Reihe nach machen. Die Formeln aus dem Labor brauchst du aber fast überall."
+        },
+        {
+          "id": "anwenden",
+          "titel": "Zum Schluss: anwenden",
+          "text": "In »Übungen« und »Anwendungen« rechnest du selbst, immer mit neuen Zahlen. Im Spiel »Rad-Rollen« zeigt ein rollendes Rad, ob deine Rechnung stimmt.",
+          "achte": "Leg dir einen Taschenrechner und Papier für die Nebenrechnungen bereit."
+        }
+      ]
+    },
+    {
+      "id": "labor",
+      "titel": "Radius, Umfang, Fläche und π",
+      "ort": "labor",
+      "schritte": [
+        {
+          "id": "woerter",
+          "titel": "Die Wörter am Kreis",
+          "text": "Der Radius r geht vom Mittelpunkt M bis zum Rand. Der Durchmesser d geht durch den Mittelpunkt von Rand zu Rand.",
+          "achte": "Zieh am roten Punkt. Was passiert mit d, wenn r doppelt so groß wird?"
+        },
+        {
+          "id": "umfang-flaeche",
+          "titel": "Umfang und Fläche",
+          "text": "Der Umfang u ist die Länge der Kreislinie, also einmal außen herum. Der Flächeninhalt A sagt, wie viel Platz im Kreis ist.",
+          "achte": "Stelle den Radius auf 2 cm und merke dir u und A. Dann auf 4 cm: Verdoppeln sich beide Werte?"
+        },
+        {
+          "id": "immer-gleich",
+          "titel": "Eine Zahl bleibt gleich",
+          "text": "Teilt man den Umfang durch den Durchmesser, kommt bei jedem Kreis dieselbe Zahl heraus. Sie heißt π, gesprochen »Pi«.",
+          "achte": "Verändere den Kreis und beobachte die letzte Zeile mit u : d. Schaffst du einen Kreis, bei dem dort etwas anderes steht?"
+        },
+        {
+          "id": "abrollen",
+          "titel": "π sehen: abrollen",
+          "text": "Unter »Wo kommt π her?« rollt ein Kreis genau einmal ab. Die Spur auf dem Boden ist so lang wie sein Umfang.",
+          "achte": "Wähle »🛞 Umfang abrollen« und klicke auf »▶ Abspielen«. Wie oft passt der Durchmesser d in die Spur?"
+        },
+        {
+          "id": "zerlegen",
+          "titel": "Woher die Flächenformel kommt",
+          "text": "Bei »🍕 Kreis zerlegen« wird der Kreis in Stücke geschnitten. Abwechselnd nach oben und unten gelegt, ergeben sie fast ein Rechteck.",
+          "achte": "Vergleiche 4 Stücke mit 64 Stücken. Wie verändern sich die Ränder, und wie hoch und breit ist das Rechteck am Ende?"
+        }
+      ]
+    },
+    {
+      "id": "geraden",
+      "titel": "Sekante, Tangente, Passante",
+      "ort": "geraden",
+      "schritte": [
+        {
+          "id": "drei",
+          "titel": "Drei Möglichkeiten",
+          "text": "Eine Gerade kann einen Kreis schneiden, gerade so berühren oder an ihm vorbeigehen. Dafür gibt es die Namen Sekante, Tangente und Passante.",
+          "achte": "Klicke die drei Knöpfe nacheinander an. Wie viele gemeinsame Punkte haben Gerade und Kreis jeweils?"
+        },
+        {
+          "id": "tangente",
+          "titel": "Die Tangente",
+          "text": "Die Tangente berührt den Kreis nur im Punkt B. Die rote Strecke vom Mittelpunkt zu B heißt Berührradius.",
+          "achte": "Wähle »🤏 Tangente« und zieh B um den Kreis. Welcher Winkel bleibt dabei immer gleich?"
+        },
+        {
+          "id": "abstand",
+          "titel": "Der Abstand entscheidet",
+          "text": "Ob die Gerade schneidet, berührt oder vorbeigeht, hängt nur von zwei Längen ab: vom Abstand d zwischen M und der Geraden und vom Radius r. Achtung: d ist hier nicht der Durchmesser.",
+          "achte": "Wähle »🔀 Frei ziehen« und bewege den Punkt F langsam von innen nach außen. Wann springt die Anzeige rechts um?"
+        },
+        {
+          "id": "sehne",
+          "titel": "Die Sehne",
+          "text": "Das Stück der Sekante im Kreis heißt Sehne. Ihre Länge steht rechts mit Rechenweg.",
+          "achte": "Wähle »✂️ Sekante« und suche die längste Sehne. Durch welchen Punkt geht sie, und wie heißt diese Strecke?"
+        }
+      ]
+    },
+    {
+      "id": "teile",
+      "titel": "Vom Tortenstück bis zum Ring",
+      "ort": "teile",
+      "schritte": [
+        {
+          "id": "ausschnitt",
+          "titel": "Das Tortenstück",
+          "text": "Ein Kreisausschnitt sieht aus wie ein Stück Torte. Wie groß es ist, bestimmt der Mittelpunktswinkel α an der Spitze.",
+          "achte": "Stelle α auf 90°, 180° und 120°. Welcher Bruchteil vom ganzen Kreis ist das jeweils?"
+        },
+        {
+          "id": "bogen",
+          "titel": "Nur der Rand",
+          "text": "Der Kreisbogen ist das Stück Kreislinie am Rand des Tortenstücks. Er ist eine Länge und wird in cm gemessen, die Fläche dagegen in cm².",
+          "achte": "Wechsle zwischen »🍰 Kreisausschnitt« und »🌈 Kreisbogen«. Was ist an den beiden Formeln gleich, was ist anders?"
+        },
+        {
+          "id": "abschnitt",
+          "titel": "Ausschnitt oder Abschnitt?",
+          "text": "Der Kreisabschnitt entsteht, wenn man mit einem geraden Schnitt ein Stück vom Kreis abtrennt. Man rechnet ihn als Tortenstück minus Dreieck aus.",
+          "achte": "Wähle »🌗 Kreisabschnitt«. Wo im Bild liegt das Dreieck, das abgezogen wird?"
+        },
+        {
+          "id": "ring",
+          "titel": "Der Ring",
+          "text": "Ein Kreisring ist ein großer Kreis mit einem runden Loch. Für die Fläche zieht man das Loch vom großen Kreis ab.",
+          "achte": "Wähle »🍩 Kreisring« und mach das Loch fast so groß wie den Kreis. Was passiert mit der Fläche?"
+        },
+        {
+          "id": "halb",
+          "titel": "Vorsicht beim Umfang",
+          "text": "Beim Halbkreis und beim Viertelkreis ist der Rand nicht nur rund. Wer einmal außen herum läuft, läuft auch über die geraden Stücke.",
+          "achte": "Wähle »◗ Halbkreis« und schau auf die Zeile mit u. Was kommt zum Bogen noch dazu?"
+        }
+      ]
+    },
+    {
+      "id": "uebungen",
+      "titel": "Üben mit neuen Zahlen",
+      "ort": "uebungen",
+      "schritte": [
+        {
+          "id": "arten",
+          "titel": "Such dir aus, was du übst",
+          "text": "Oben stehen die Aufgabenarten. Du kannst sie an- und abwählen, zum Beispiel nur »Umfang« und »Fläche« für den Anfang.",
+          "achte": "Mit »🎲 Neue Aufgabe« bekommst du jedes Mal andere Zahlen."
+        },
+        {
+          "id": "rechnen",
+          "titel": "Erst überlegen, dann rechnen",
+          "text": "Lies genau, was gegeben ist: der Radius oder der Durchmesser? Damit passieren die meisten Fehler.",
+          "achte": "Schreib zuerst die Formel auf, setz dann die Zahlen ein und klicke auf »✔ Prüfen«."
+        },
+        {
+          "id": "hilfe",
+          "titel": "Wenn du nicht weiterkommst",
+          "text": "Mit »💡 Tipp« kommt ein Hinweis nach dem anderen, »📖 Lösungsweg« zeigt die ganze Rechnung. Mit Hilfe zählt die Aufgabe nicht für den Punktestand.",
+          "achte": "Nimm nach einem Lösungsweg noch eine Aufgabe derselben Art. Klappt sie jetzt ohne Hilfe?"
+        }
+      ]
+    },
+    {
+      "id": "anwendungen",
+      "titel": "Kreise im Alltag",
+      "ort": "anwendungen",
+      "schritte": [
+        {
+          "id": "uebersetzen",
+          "titel": "Vom Text zum Kreis",
+          "text": "Hier geht es um Pizza, Fahrrad, Uhr und Laufbahn. In jeder Aufgabe steckt ein Kreis, du musst ihn nur finden.",
+          "achte": "Schau dir zuerst die Skizze an. Wo ist der Radius, und was davon ist gegeben?"
+        },
+        {
+          "id": "umfang-oder-flaeche",
+          "titel": "Umfang oder Fläche?",
+          "text": "Das ist die wichtigste Frage. Geht es um einen Weg oder einen Rand, brauchst du den Umfang. Geht es um etwas, das bedeckt wird, brauchst du die Fläche.",
+          "achte": "Entscheide dich bei »Pizza-Angebot« und bei »Fahrradrad«, bevor du rechnest. Was ist es jeweils?"
+        },
+        {
+          "id": "probe",
+          "titel": "Kann das stimmen?",
+          "text": "Überlege am Ende, ob dein Ergebnis zur Geschichte passt. Ein Schulweg mit drei Umdrehungen wäre sehr kurz.",
+          "achte": "Achte auf die Einheiten: Manchmal musst du vorher zwischen cm und m umrechnen."
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "Rad-Rollen",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "ziel",
+          "titel": "Das Ziel",
+          "text": "Das Rad soll genau an der Fahne stehen bleiben. Bei einer Umdrehung rollt es so weit, wie sein Umfang lang ist.",
+          "achte": "Lies in jedem Wurf, was gesucht ist: mal die Zahl der Umdrehungen, mal der Radius."
+        },
+        {
+          "id": "werfen",
+          "titel": "Rechnen und rollen",
+          "text": "Rechne zuerst aus, wie weit das Rad mit einer Umdrehung kommt. Trage dann dein Ergebnis ein und klicke auf »🛞 Rollen!«.",
+          "achte": "Bleibt das Rad vor der Fahne stehen oder rollt es darüber hinaus? Was sagt dir das über deine Zahl?"
+        },
+        {
+          "id": "besser",
+          "titel": "Aus dem Wurf lernen",
+          "text": "Nach jedem Wurf steht die Rechnung unter dem Bild. Es gibt fünf Würfe und für jeden bis zu 100 Punkte.",
+          "achte": "Vergleiche deine Rechnung mit der im Spiel, bevor du weiterklickst. Wo weicht sie ab?"
+        }
+      ]
+    }
+  ]
+}

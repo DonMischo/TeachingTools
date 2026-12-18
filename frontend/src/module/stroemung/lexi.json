@@ -1,0 +1,320 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Wasser und Luft in Bewegung",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier geht es um Wasser und Luft in Behältern, Rohren und Zylindern. Du gießt, pumpst und drehst, und die Zahlen rechnen dabei mit.",
+          "achte": "Oben stehen die Stationen, nach Stufen geordnet. Jede hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Die erste Stufe heißt »Kl. 7/8 · Druck«. Dort beginnst du mit »Tauchen«. Danach kommen »Wasserturm & Röhren«, »Hydraulische Presse« und »Luftdruck«.",
+          "achte": "Vieles aus der ersten Stufe kehrt später wieder, zum Beispiel der Druck im Wasser. Du kannst aber auch gleich in eine andere Stufe springen."
+        },
+        {
+          "id": "stromkreis",
+          "titel": "Und der Stromkreis?",
+          "text": "Viele Bilder lassen sich mit einem Schieberegler über einen Stromkreis legen. Unter jedem Bild steht ein Kasten mit einem Vergleich.",
+          "achte": "Lies den Kasten »Und im Stromkreis?« unter einer Station. Wo passt der Vergleich, und wo hinkt er?"
+        }
+      ]
+    },
+    {
+      "id": "tauchen",
+      "titel": "Der Druck unter Wasser",
+      "ort": "tauchen",
+      "schritte": [
+        {
+          "id": "tiefe",
+          "titel": "Der Druck wächst mit der Tiefe",
+          "text": "Der Schweredruck ist Dichte mal Erdbeschleunigung mal Tiefe, kurz p = ρ · g · h. Dazu kommt der Luftdruck von oben.",
+          "achte": "Ziehe die Taucherin oder stelle den Regler für die Tiefe auf 20 m. Um wie viel steigt der Schweredruck gegenüber 10 m?"
+        },
+        {
+          "id": "fluessigkeit",
+          "titel": "Wer drückt stärker?",
+          "text": "Die Dichte hängt von der Flüssigkeit ab. Eine dichtere Flüssigkeit drückt in gleicher Tiefe stärker als eine weniger dichte.",
+          "achte": "Stelle die Tiefe auf 20 m und wähle unter »Flüssigkeit« eine andere Flüssigkeit. Was ändert sich im Kasten »p = ρ · g · h«?"
+        },
+        {
+          "id": "ballon",
+          "titel": "Der Ballon schrumpft",
+          "text": "Mit der Tiefe steigt der Druck, und die Luft im Ballon wird zusammengedrückt. Bei doppeltem Druck hat sie nur noch das halbe Volumen.",
+          "achte": "Stelle die Tiefe auf 30 m und vergleiche den Ballon mit dem bei 0 m. Wie groß ist er jetzt im Verhältnis?"
+        },
+        {
+          "id": "paradoxon",
+          "titel": "Ist dem Boden die Form egal?",
+          "text": "Drei Gefäße haben gleich große Böden, aber es steht verschieden viel Wasser darin. Der Druck am Boden ist aber überall gleich, wenn die Füllhöhe gleich ist.",
+          "achte": "Vergleiche die drei Manometer unten und die Zahl »kg Wasser« unter jedem Gefäß. Was stimmt überein, und was nicht?"
+        }
+      ]
+    },
+    {
+      "id": "roehren",
+      "titel": "Verbundene Röhren und der Wasserturm",
+      "ort": "roehren",
+      "schritte": [
+        {
+          "id": "ungleich",
+          "titel": "Drei Gefäße, drei Spiegel",
+          "text": "Drei Glasgefäße mit verschiedener Breite stehen nebeneinander. Über jedem steht, wie hoch das Wasser darin steht.",
+          "achte": "Welches Gefäß ist am breitesten, und welches hat den höchsten Spiegel? Lies die Zahlen über den Gefäßen."
+        },
+        {
+          "id": "giessen",
+          "titel": "Ins dünne Gefäß gießen",
+          "text": "Ein Klick auf ein Gefäß gießt einen Liter hinein. Die Verbindung zwischen den Gefäßen ist noch zu.",
+          "achte": "Gieß einen Liter in das schmale Gefäß C und merke dir, wie viel der Spiegel steigt. Dann dasselbe bei B. Wo steigt er stärker?"
+        },
+        {
+          "id": "verbinden",
+          "titel": "Die Verbindung öffnen",
+          "text": "Mit dem Knopf »Verbindung öffnen« fließt das Wasser von Gefäß zu Gefäß, bis die Spiegel gleich hoch stehen.",
+          "achte": "Öffne die Verbindung und sieh zu. Wann bleibt das Wasser stehen, und wie hoch steht es dann?"
+        },
+        {
+          "id": "turm",
+          "titel": "Der Wasserturm",
+          "text": "Wähle oben »🗼 Wasserturm«. Der Turm versorgt ein Haus, und jedes Stockwerk liegt höher. Je 3,5 m Höhe fehlen rund 0,35 bar.",
+          "achte": "Öffne im Turm den Hahn im EG mit dem Knopf »EG«. Vergleiche in den Messwerten die Zeile EG mit der Zeile 4. OG. Was fällt dir auf?"
+        }
+      ]
+    },
+    {
+      "id": "hydraulik",
+      "titel": "Die hydraulische Presse",
+      "ort": "hydraulik",
+      "schritte": [
+        {
+          "id": "stoss",
+          "titel": "Ein Pumpstoß",
+          "text": "Der Pumphebel ist der lange Hebel mit dem gelben Griff. Beim Hinauf saugt der kleine Kolben Öl an, beim Hinunter drückt er es unter den großen Kolben.",
+          "achte": "Klicke auf »⬇ Pumpstoß« und beobachte das Auto. Wie weit hebt es sich bei einem einzigen Stoß?"
+        },
+        {
+          "id": "pascal",
+          "titel": "Überall derselbe Druck",
+          "text": "Im Öl herrscht überall derselbe Druck. Der große Kolben wird mit viel Kraft geschoben, weil seine Fläche größer ist.",
+          "achte": "Stelle den Regler »Hubkolben« dicker ein. Was passiert mit »Handkraft nötig« in der Karte »Pascal: F₁ : A₁ = F₂ : A₂«?"
+        },
+        {
+          "id": "weg",
+          "titel": "Kraft gegen Weg",
+          "text": "Die Presse verstärkt die Kraft, aber nicht die Arbeit. Der Kolben legt bei jedem Stoß einen langen Weg zurück, das Auto nur ein kurzes Stück.",
+          "achte": "Lies die Zeile »je Stoß« in der Tabelle für Kolben und Auto. Warum braucht man viele Stöße, bis das Auto oben ist?"
+        },
+        {
+          "id": "ablassen",
+          "titel": "Das Öl fließt zurück",
+          "text": "Mit dem Knopf »🔧 Ablassen« öffnet sich das Ablassventil. Das Öl läuft zurück in den Vorrat, und das Auto sinkt.",
+          "achte": "Klicke auf »🔧 Ablassen« und beobachte den Hubzylinder. Wohin fließt das Öl, und geht dabei etwas verloren?"
+        }
+      ]
+    },
+    {
+      "id": "luftdruck",
+      "titel": "Luftdruck: Pumpe, Grenze und Heber",
+      "ort": "luftdruck",
+      "schritte": [
+        {
+          "id": "pumpe",
+          "titel": "Die Pumpe oben am Rohr",
+          "text": "Die Saugpumpe sitzt oben auf dem Steigrohr. Zieht man den Griff hoch, wird die Luft im Rohr dünner, und der Luftdruck von außen drückt das Wasser hoch.",
+          "achte": "Klicke auf »⬆⬇ Ein Hub« und zieh danach den Griff selbst. Steigt das Wasser schon nach einem Hub sichtbar?"
+        },
+        {
+          "id": "grenze",
+          "titel": "Die 10-Meter-Grenze",
+          "text": "Das Wasser steigt nicht beliebig hoch. Der Luftdruck trägt nur eine Säule von gut 10 m. Die Grenze ist die gestrichelte rote Linie.",
+          "achte": "Klicke mehrmals auf »⏩ 10 Hübe«. Wo bleibt die Säule stehen, obwohl du weiterpumpst?"
+        },
+        {
+          "id": "quecksilber",
+          "titel": "Quecksilber ist schwerer",
+          "text": "Quecksilber ist fast 13,5-mal so dicht wie Wasser. Darum reicht die Säule nur bis etwa 76 cm. So hat Torricelli den Luftdruck gemessen.",
+          "achte": "Wähle bei »Flüssigkeit« das Quecksilber und pumpe weiter, bis es nicht mehr steigt. Wie hoch steht es an der Skala?"
+        },
+        {
+          "id": "heber",
+          "titel": "Der Saugheber",
+          "text": "Ein Schlauch über eine Mauer läuft von allein, wenn der Auslauf tiefer liegt als der Wasserspiegel. Wähle dazu »🪣 Saugheber«.",
+          "achte": "Lies den Durchfluss ab. Stell die Mauer dann auf etwa 5 m und klicke auf »💧 Neu füllen«. Fließt jetzt weniger durch den Schlauch?"
+        }
+      ]
+    },
+    {
+      "id": "rohrnetz",
+      "titel": "Rohrnetz: Zweige und Kennlinien",
+      "ort": "rohrnetz",
+      "schritte": [
+        {
+          "id": "zweige",
+          "titel": "Mehrere Wege für das Wasser",
+          "text": "Eine Pumpe treibt das Wasser durch ein Rohrnetz mit bis zu drei parallelen Zweigen. Jeder offene Zweig ist ein Weg mehr.",
+          "achte": "Stelle den Regler für die Zweige auf 1 und dann auf 2. Wie ändert sich der Gesamtdurchfluss Q unter dem Bild?"
+        },
+        {
+          "id": "engstelle",
+          "titel": "Eine Engstelle bremst",
+          "text": "Setz den Haken bei »Engstelle in Zweig 1«. Eine dünne Stelle in Reihe verursacht viel Reibung, dort fällt Druck ab.",
+          "achte": "Schau in den Messwerten auf die Zeile »davon Engstelle«. Wie viel Druck geht dort verloren?"
+        },
+        {
+          "id": "summe",
+          "titel": "Die Summe der Zweige",
+          "text": "Im Knoten gilt: Was hineinfließt, fließt auch hinaus. Der Gesamtstrom Q ist die Summe der Zweigströme.",
+          "achte": "Stelle drei Zweige ein. Prüfe in der Zeile unter dem Bild, ob die drei Teilströme zusammen den Gesamtstrom ergeben."
+        },
+        {
+          "id": "kennlinie",
+          "titel": "Pumpe gegen Anlage",
+          "text": "In der Karte »Kennlinien« zeigt die gelbe Linie die Pumpe und die blaue Linie die Anlage. Ihr Schnittpunkt ist der Betriebspunkt.",
+          "achte": "Schließe mit dem Handrad einen Zweig. Verschiebt sich der Schnittpunkt der beiden Linien, und wenn ja, wohin?"
+        }
+      ]
+    },
+    {
+      "id": "venturi",
+      "titel": "Das Venturi-Rohr",
+      "ort": "venturi",
+      "schritte": [
+        {
+          "id": "engstelle",
+          "titel": "Schneller durch die Engstelle",
+          "text": "Das Rohr wird in der Mitte enger. Dieselbe Wassermenge muss dort schneller fließen, die Geschwindigkeit v₂ steigt.",
+          "achte": "Verkleinere den Regler für die Engstelle Schritt für Schritt. Was passiert mit der Geschwindigkeit v₂ im Bild?"
+        },
+        {
+          "id": "steigrohre",
+          "titel": "Die Steigrohre zeigen den Druck",
+          "text": "Stell auf »2D«, dann wird das Rohr flach gezeichnet. Drei Steigrohre zeigen den Druck an ihrer Stelle.",
+          "achte": "Schau auf die Wassersäulen vor der Engstelle und in ihr. Wo steht das Wasser am niedrigsten, und was bedeutet das?"
+        },
+        {
+          "id": "zerstaeuber",
+          "titel": "Luft statt Wasser",
+          "text": "Wähle »Luft«. Die Engstelle saugt dann Flüssigkeit aus dem Fläschchen hoch. Ab etwa 10 cm wird sie mitgerissen und versprüht.",
+          "achte": "Stell den Durchfluss auf etwa 6 L/s und die Engstelle auf 10 mm. Steigt die Flüssigkeit im Röhrchen, und wird sie versprüht?"
+        }
+      ]
+    },
+    {
+      "id": "heizung",
+      "titel": "Der Heizkreis",
+      "ort": "heizung",
+      "schritte": [
+        {
+          "id": "raeume",
+          "titel": "Drei Räume, drei Temperaturen",
+          "text": "Der Kessel erwärmt das Wasser, drei Heizkörper geben die Wärme in die Räume ab. Der erste Raum liegt »nah am Kessel«, der dritte »am weitesten weg«.",
+          "achte": "Lies die Temperaturen an den drei Thermometern ab. Welcher Raum ist am kältesten?"
+        },
+        {
+          "id": "ventil",
+          "titel": "Die Voreinstellung",
+          "text": "Jeder Heizkörper hat ein Thermostatventil mit einer Stufe von 1 bis 6. Die Regler im Seitenbereich stellen die Stufe jedes Raums ein.",
+          "achte": "Stelle die Stufe des ersten Raums auf 3 herunter. Wird es im dritten Raum wärmer oder kälter?"
+        },
+        {
+          "id": "abgleich",
+          "titel": "Hydraulischer Abgleich",
+          "text": "Beim Abgleich bekommt der nahe Heizkörper eine kleinere Stufe, der ferne eine größere. Der Knopf »Abgleich berechnen« rechnet die Stufen aus.",
+          "achte": "Klicke auf »Abgleich berechnen« und vergleiche die drei Stufen. Sind danach alle drei Räume warm?"
+        }
+      ]
+    },
+    {
+      "id": "hausanschluss",
+      "titel": "Der Hausanschluss",
+      "ort": "hausanschluss",
+      "schritte": [
+        {
+          "id": "druck",
+          "titel": "Der Druck im Haus",
+          "text": "Das Netz liefert Druck von der Straße. Im Haus geht er mit jedem Stockwerk etwas zurück, weil das Wasser hochsteigen muss.",
+          "achte": "Lies in den Messwerten die Zeilen »Keller« und »2. OG«. Wie groß ist der Unterschied?"
+        },
+        {
+          "id": "zapfen",
+          "titel": "Gleichzeitig zapfen",
+          "text": "Jede Zapfstelle lässt Wasser durch die Leitungen laufen. Die Reibung in den Rohren frisst einen Teil des Drucks.",
+          "achte": "Öffne im Bild die »Küche« im EG, während die Dusche läuft. Was zeigt die Zeile »Dusche« in den Messwerten?"
+        },
+        {
+          "id": "minderer",
+          "titel": "Der Druckminderer",
+          "text": "Der Druckminderer hält den Druck im Haus auf seinem Sollwert, auch wenn das Netz mehr liefert. Das Häkchen bei »Druckminderer« schaltet ihn aus.",
+          "achte": "Stelle den Regler Netzdruck auf 7 bar und nimm das Häkchen bei »Druckminderer« heraus. Welche Drücke stehen danach in den Geschossen?"
+        }
+      ]
+    },
+    {
+      "id": "druckluft",
+      "titel": "Pneumatik: Kessel, Ventil und Zylinder",
+      "ort": "druckluft",
+      "schritte": [
+        {
+          "id": "anlage",
+          "titel": "Kessel, Regler, Zylinder",
+          "text": "Ein Kompressor füllt den Kessel mit Luft. Der Druckregler gibt nur den eingestellten Druck weiter. Am Zylinder hängt eine Kiste als Last.",
+          "achte": "Lies die Werte am Manometer des Kessels und am Manometer hinter dem Druckregler ab. Welcher ist höher?"
+        },
+        {
+          "id": "ventil",
+          "titel": "Das 3/2-Ventil",
+          "text": "Mit dem Knopf »➡ Ventil betätigen« gelangt die Luft auf den Zylinder. Der Kolben fährt nur aus, wenn der Druck Feder und Last schafft.",
+          "achte": "Klicke auf »➡ Ventil betätigen«. Bewegt sich die Kiste, und wie weit kommt der Kolben? Lies den Wert für den Weg ab."
+        },
+        {
+          "id": "drossel",
+          "titel": "Die Drossel bremst",
+          "text": "Die Zuluftdrossel begrenzt, wie viel Luft in den Zylinder strömt. Sie bestimmt die Geschwindigkeit des Kolbens, nicht die Kraft.",
+          "achte": "Stell die Zuluftdrossel deutlich kleiner und betätige das Ventil erneut. Wird der Kolben schneller oder langsamer?"
+        },
+        {
+          "id": "dauerbetrieb",
+          "titel": "Der Kompressor springt an",
+          "text": "Im Dauerbetrieb verbraucht jeder Hub Luft, und der Kessel leert sich. Der Druckschalter startet den Kompressor bei 6 bar und stoppt ihn bei 8 bar.",
+          "achte": "Schalte »🔁 Dauerbetrieb« ein. Wie oft startet der Kompressor, und welcher Druck steht im Kessel, wenn er stoppt?"
+        }
+      ]
+    },
+    {
+      "id": "baukasten",
+      "titel": "Der Baukasten",
+      "ort": "baukasten",
+      "schritte": [
+        {
+          "id": "startnetz",
+          "titel": "Ein Netz zum Umbauen",
+          "text": "Die Fläche zeigt ein fertiges Netz mit Pumpe, Rohren und Ventil. Links liegen die Bauteile, nach Gruppen geordnet: Antrieb, Leitungen, Speicher, Verbraucher und Messen.",
+          "achte": "Klicke ein Teil im Bild an. Welche Einstellungen erscheinen rechts neben der Fläche?"
+        },
+        {
+          "id": "ventil",
+          "titel": "Ventil und Durchfluss",
+          "text": "Ein Ventil ist eine Engstelle, die du einstellst. Null Prozent heißt zu. Das Wasser verteilt sich dann auf die anderen Wege.",
+          "achte": "Klicke das Ventil an und stell seine Öffnung kleiner. Wie ändert sich der Durchfluss im dünnen Zweig und im anderen Zweig?"
+        },
+        {
+          "id": "leitung",
+          "titel": "Leitung oder Rohr?",
+          "text": "Eine Leitung ist eine ideale Verbindung ohne Reibung. Ein Rohr hat Reibung und einen Durchmesser. Das Werkzeug »Leitung« zieht eine Verbindung von Punkt zu Punkt.",
+          "achte": "Klicke erst ein Rohr und dann eine Leitung an. Was kannst du nur beim Rohr einstellen, und warum?"
+        },
+        {
+          "id": "beispiel",
+          "titel": "Ein Beispiel laden",
+          "text": "Unter »Beispiel laden« findest du fertige Netze, zum Beispiel »Verbundene Gefäße«. Mit »Anhalten« und »Weiter« steuerst du die Zeit.",
+          "achte": "Lade »Verbundene Gefäße« und lass die Zeit laufen. Was fällt dir nach einer Weile an den drei Wasserspiegeln auf?"
+        }
+      ]
+    }
+  ]
+}

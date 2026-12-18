@@ -13,7 +13,9 @@ import { aufgabe, mitFehler, rechne, stellenName, type Methode, type Op } from "
 import { Abspieler } from "./Rechenblatt";
 import { Rechenpapier } from "./Rechenpapier";
 import { SimKopf } from "@/components/SimKopf";
-import { SimMelden, useSimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { SimMelden, useSimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 
 const METHODEN: { id: Methode; label: string }[] = [
   { id: "entbuendeln", label: "Abziehen mit Borgen (−1 merken)" }, { id: "ergaenzen", label: "Ergänzen mit Übertrag (+1 unten)" },
@@ -90,7 +92,7 @@ function Ueben() {
         {stand.g > 0 && <span className="text-sm font-bold ml-3">{stand.r} / {stand.g} richtig</span>}
       </div>
       {op === "−" && <Chips wahl={methode} setze={m => { setMethode(m); setNr(n => n + 1); }} optionen={METHODEN} />}
-      <p className="text-sm text-muted">Rechne auf dem Karopapier: jede Ziffer in ihr Kästchen, von rechts nach links. Überträge kannst du dir in den Kreisen merken.{op === ":" ? " Unter der Aufgabe ist Platz für deine Zwischenschritte (malnehmen, abziehen, herunterholen)." : op === "·" ? " Erst die Teilprodukte, dann addieren." : ""}</p>
+      <p className="text-sm text-muted">Rechne auf dem Karopapier: jede Ziffer in ihr Kästchen, {op === ":" ? "von links nach rechts" : "von rechts nach links"}. Überträge kannst du dir in den Kreisen merken.{op === ":" ? " Unter der Aufgabe ist Platz für deine Zwischenschritte (malnehmen, abziehen, herunterholen)." : op === "·" ? " Erst die Teilprodukte, dann addieren." : ""}</p>
       <Rechenpapier key={`${nr}-${op}-${methode}`} ablauf={ablauf} onErgebnis={ergebnis} onLoesung={loesungEingetragen} />
       {stand.zuletzt !== null && <p className={`font-bold ${stand.zuletzt ? "text-ok" : "text-bad"}`}>{stand.zuletzt ? "✔ Das Ergebnis stimmt!" : "✘ Im Ergebnis stimmt noch etwas nicht — die roten Kästchen zeigen, wo."}</p>}
       <div className="flex flex-wrap gap-2">
@@ -183,7 +185,7 @@ function Fehlerdetektiv() {
   );
 }
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "vorfuehren", icon: "🎬", label: "Vorführen" },
   { id: "ueben", icon: "✍️", label: "Üben" },
   { id: "spiel", icon: "🕵️", label: "Fehlerdetektiv" },
@@ -195,7 +197,14 @@ export default function Schriftlich({ action, vorgabe }: { action?: ReactNode; v
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "vorfuehren");
   const b = BLAETTER.find(x => x.id === blatt)!;
-  const { melden } = useStandMelden("schriftlich", `${b.icon} ${b.label}`);
+  const { melden: fuerSitzung } = useStandMelden("schriftlich", `${b.icon} ${b.label}`);
+  // Lexis Rundgänge (src/module/schriftlich/lexi.json): welches Blatt, und was gelöst wurde
+  useLexiOrt(blatt);
+  const lexi = useLexiEreignis();
+  const melden = useMemo<Melden>(() => ({
+    ...fuerSitzung,
+    geloest: (id, ok, text) => { fuerSitzung.geloest(id, ok, text); if (ok) lexi(ereignisName("geloest", id)); },
+  }), [fuerSitzung, lexi]);
   return (
     <SimMelden.Provider value={melden}>
     <div className="page">

@@ -1,0 +1,176 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Die Erde von innen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier erfährst du, wie die Erde innen aufgebaut ist und woher man das weiß, ohne hineinzubohren. Oben stehen die Reiter.",
+          "achte": "Tippe auf »Wissen«. Findest du dort Bilder und Mitmachaufgaben, oder vor allem Text?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit dem »Keilschnitt« an, er zeigt die Schichten. Die übrigen Reiter mit Bildern und Mitmachen haben jeweils einen eigenen Rundgang, den du bei mir findest.",
+          "achte": "Tippe auf »Tiefenprofil«. Welche Größen stehen dort nebeneinander?"
+        }
+      ]
+    },
+    {
+      "id": "keil",
+      "titel": "Der Keilschnitt",
+      "ort": "keil",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Die Erde im Schnitt",
+          "text": "Hier siehst du die Erde mit einem herausgeschnittenen Keil. Ziehen dreht die Erde, am Rad zoomst du.",
+          "achte": "Tippe eine Schnittfläche an. Welche Schicht wird dann rechts beschrieben?"
+        },
+        {
+          "id": "schalen",
+          "titel": "Schale für Schale",
+          "text": "Mit »Schale abziehen« nimmst du die Erde von außen nach innen auseinander. Die abgezogene Schicht hebt sich und wird durchsichtig.",
+          "achte": "Klicke zweimal auf »Schale abziehen«. Welche Schicht liegt jetzt außen, und in welcher Tiefe beginnt sie? Die Antwort steht unter dem Bild."
+        },
+        {
+          "id": "konvektion",
+          "titel": "Der Mantel strömt",
+          "text": "Solange höchstens zwei Schalen abgezogen sind, strömt der Mantel auf den Schnittflächen. Die Strömung ist eine echte Rechnung. Unten rechts zählt die Modellzeit in Millionen Jahren.",
+          "achte": "Ziehe eine dritte Schale ab. Was verschwindet unten rechts, und was siehst du danach auf den Schnittflächen des Mantels?"
+        },
+        {
+          "id": "farben",
+          "titel": "Farben lesen",
+          "text": "Unter »Farben« zeigt die Erde eine andere Größe. Die Skala unter den Knöpfen erklärt, welche Farbe was bedeutet.",
+          "achte": "Klicke auf »alle zurück« und dann auf »Temperatur«. Welche Farbe hat die Mitte, welche der Rand? Lies die Zahlen der Skala."
+        },
+        {
+          "id": "zustand",
+          "titel": "Fest oder flüssig",
+          "text": "Im Modus »fest / flüssig« färbt sich jede Schicht nach ihrem Zustand. Die Legende zeigt fest, fest aber fließend und flüssig.",
+          "achte": "Stelle »fest / flüssig« ein. Welche Schicht ist als einzige ganz flüssig? Tippe sie an und lies rechts ihren Namen."
+        },
+        {
+          "id": "quiz",
+          "titel": "Schichten-Quiz",
+          "text": "Im Quiz steht oben im Bild, welche Schicht du antippen sollst. Gefragt wird nur nach Schichten, die noch im Bild sind.",
+          "achte": "Ziehe vorher zwei Schalen ab, dann starte »🎯 Quiz: Schichten finden«. Welche zwei Schichten fragt das Quiz jetzt nicht mehr?"
+        }
+      ]
+    },
+    {
+      "id": "profil",
+      "titel": "Das Tiefenprofil",
+      "ort": "profil",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Tiefe lesen",
+          "text": "Das Bild zeigt die Erde von oben nach unten, von der Oberfläche bis zum Mittelpunkt. Alle Tafeln gelten für dieselbe Tiefe.",
+          "achte": "Unter dem Bild steht schon eine Tiefe. Welche Schicht ist dort angegeben?"
+        },
+        {
+          "id": "sprung",
+          "titel": "Sprünge im Profil",
+          "text": "Manche Werte springen an einer Grenze. An der Grenze zum Kern folgt auf Gestein flüssiges Metall, das viel dichter ist.",
+          "achte": "Fahre mit der Maus von 2800 nach 3000 km Tiefe. Bei welcher Tiefe wechselt »Schicht«, und wie springen die Zahlen bei »Dichte« und »P / S«?"
+        },
+        {
+          "id": "weich",
+          "titel": "Nah am Schmelzen",
+          "text": "In der Tafel »Temperatur« zeigt die rote Linie die Temperatur. Die gestrichelte Linie »Schmelzbeginn« zeigt, ab wann das Gestein zu schmelzen beginnt. Wo die Linien nah beieinander liegen, wird das Gestein weich.",
+          "achte": "Fahre von 35 auf 150 km Tiefe. Wie groß ist der Abstand zwischen den beiden Linien bei 35 km, und wie groß bei 150 km?"
+        },
+        {
+          "id": "zaehigkeit",
+          "titel": "Zäh oder flüssig",
+          "text": "Zähigkeit sagt, wie schwer etwas fließt: Honig ist zäher als Wasser. Die Tafel »Zähigkeit« ist in Zehnerschritten geteilt, ein Schritt nach rechts heißt zehnmal so zäh.",
+          "achte": "Lies die Zähigkeit bei 80 km und bei 150 km ab. Um wie viele Zehnerpotenzen unterscheiden sie sich?"
+        },
+        {
+          "id": "oben",
+          "titel": "Nur die oberen 1000 km",
+          "text": "Mit »obere 1000 km« zeigt das Bild nur den Oberbereich. Die Tafeln bleiben gleich breit, nur die Tiefenachse wird gestreckt.",
+          "achte": "Klicke auf »obere 1000 km«. Welche Tiefen stehen jetzt an der Achse, und wo liegt die Grenze bei 660 km?"
+        }
+      ]
+    },
+    {
+      "id": "wellen",
+      "titel": "Erdbebenwellen",
+      "ort": "wellen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Wellen vom Herd",
+          "text": "Bei einem Erdbeben laufen Wellen vom Herd durch die Erde. Es gibt zwei Arten: P-Wellen sind blau gezeichnet, S-Wellen orange.",
+          "achte": "Lass die Animation laufen. Welche Welle erreicht zuerst eine Station am Rand, die blaue oder die orange?"
+        },
+        {
+          "id": "gleich",
+          "titel": "Die alte Vorstellung",
+          "text": "Unter »Wie sieht die Erde innen aus?« wählst du ein Erdmodell. Zuerst die älteste Vorstellung: überall gleich.",
+          "achte": "Klicke »überall gleich« an. Gibt es jetzt Stellen am Rand, an denen keine Welle ankommt?"
+        },
+        {
+          "id": "kern",
+          "titel": "Der flüssige Kern",
+          "text": "Mit »mit flüssigem Kern« fehlen die S-Wellen hinter einer Grenze. Man nennt das den S-Schatten, der orange Bogen am Rand zeigt ihn.",
+          "achte": "Klicke »mit flüssigem Kern« an. Ab welcher Gradzahl am Rand beginnt der orange Bogen?"
+        },
+        {
+          "id": "innenkern",
+          "titel": "Der feste Innenkern",
+          "text": "Mit »mit festem Innenkern« kommen im Schatten wieder einige P-Wellen an. Inge Lehmann hat das 1936 erkannt.",
+          "achte": "Klicke »mit festem Innenkern« an. Wie verändert sich der blaue Bogen am Rand? Achte auf Lücken darin."
+        },
+        {
+          "id": "strahlen",
+          "titel": "Viele Strahlen",
+          "text": "Mit dem Regler »Strahlen« zeichnest du mehr oder weniger Wege ein. Die Schatten am Rand werden davon nicht verändert.",
+          "achte": "Ziehe »Strahlen« auf 80. Was wird mehr, und was bleibt am Rand gleich?"
+        }
+      ]
+    },
+    {
+      "id": "konvektion",
+      "titel": "Mantelkonvektion",
+      "ort": "konvektion",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Der Mantel in Bewegung",
+          "text": "Unten heizt der Kern den Mantel, oben liegt die kalte Lithosphäre. Das Gestein ist fest, strömt aber trotzdem sehr langsam.",
+          "achte": "Wo steigen die hellen Säulen auf, und wo sinken die dunklen Vorhänge ab?"
+        },
+        {
+          "id": "zaehigkeit",
+          "titel": "Zäher Mantel",
+          "text": "Der Regler »Zähigkeit des Mantels« entscheidet, ob überhaupt etwas strömt. Links ist der Mantel zäher, rechts weniger zäh.",
+          "achte": "Ziehe den Regler ganz nach links. Schau nach einer Weile auf »schnellste Strömung«: wird der Wert größer oder kleiner?"
+        },
+        {
+          "id": "heizung",
+          "titel": "Was heizt?",
+          "text": "Die Wärme kommt vom Kern oder von radioaktiven Stoffen im Mantel. Das wählst du unter »Was heizt?«.",
+          "achte": "Ziehe den Regler wieder nach rechts und klicke auf »Radioaktivität«. Strömt das Bild trotzdem weiter?"
+        },
+        {
+          "id": "deckel",
+          "titel": "Ein Kontinent als Deckel",
+          "text": "Ein Kontinent wirkt wie eine Bettdecke. Er lässt die Wärme darunter nicht nach oben entweichen.",
+          "achte": "Setze das Häkchen bei »Kontinent als Deckel«. Ist der Bereich unter dem braunen Balken heißer oder kälter als daneben?"
+        },
+        {
+          "id": "klick",
+          "titel": "Selbst heizen",
+          "text": "Du kannst ins Bild tippen. Ein Tippen erzeugt einen heißen Fleck, ein Klick mit Umschalt oder rechts einen kalten.",
+          "achte": "Tippe einmal ins Bild und warte ein Stück. Was wächst über dem Fleck: eine Säule oder ein Vorhang?"
+        }
+      ]
+    }
+  ]
+}

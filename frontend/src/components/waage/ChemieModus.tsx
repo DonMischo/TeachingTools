@@ -8,7 +8,7 @@
  * sagen, was drinsteckt. Beides lässt sich verstellen, auch falsch: die Waage
  * kippt nach der Masse, die Elementtabelle zeigt, was fehlt.
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   bondHint, chargeBalance, CHEM_PRESETS, countAtoms, elementBalance, formatCharge, formatParts,
   formatReaction, fmtMass, formatSide, hasIons, isBalanced, molarMass, oxidationStates,
@@ -343,15 +343,18 @@ export default function ChemieModus({ onMessage, fest, anfang }: {
   const [customOpen, setCustomOpen] = useState(false);
   const [customText, setCustomText] = useState("C3H8 + O2 -> CO2 + H2O");
 
-  const update = useCallback((next: Reaction) => {
+  /** Hat man an dieser Gleichung selbst etwas verstellt? Eine fertig geladene Vorgabe zählt nicht als gelöst. */
+  const selbst = useRef(false);
+  const update = useCallback((next: Reaction, vonHand = false) => {
+    selbst.current = vonHand;
     setReaction(next);
     kick();
   }, [kick]);
 
-  const onCoef = (side: SideKey, i: number, n: number) => update(setCoef(reaction, side, i, n));
+  const onCoef = (side: SideKey, i: number, n: number) => update(setCoef(reaction, side, i, n), true);
   const onIndex = (side: SideKey, i: number, path: number[], n: number) =>
-    update(setIndex(reaction, side, i, path, n));
-  const onCharge = (side: SideKey, i: number, n: number) => update(setCharge(reaction, side, i, n));
+    update(setIndex(reaction, side, i, path, n), true);
+  const onCharge = (side: SideKey, i: number, n: number) => update(setCharge(reaction, side, i, n), true);
 
   const applyCustom = () => {
     const r = parseReaction(customText);
@@ -369,7 +372,7 @@ export default function ChemieModus({ onMessage, fest, anfang }: {
   const done = isBalanced(reaction);
   const melden = useSimMelden();
   useEffect(() => {
-    if (done) melden.geloest("chemie", true, `Ausgeglichen: ${formatReaction(reaction)}`);
+    if (done && selbst.current) melden.geloest("chemie", true, `Ausgeglichen: ${formatReaction(reaction)}`);
   }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
   const unknown = unknownElements(reaction);
   const ml = sideMass(reaction.left) ?? 0;

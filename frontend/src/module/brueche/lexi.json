@@ -1,0 +1,204 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Brüche sehen und rechnen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Ein Bruch beschreibt einen Teil von einem Ganzen, zum Beispiel ein Stück Pizza. Hier siehst du jeden Bruch als Bild, bevor du mit ihm rechnest.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit »Verstehen« an, dann kommt »Erweitern & Kürzen«. Beides brauchst du für das Blatt »Rechnen«.",
+          "achte": "»Bruchteile« und »Dezimalzahlen« kannst du danach in beliebiger Reihenfolge ansehen."
+        },
+        {
+          "id": "merken",
+          "titel": "Ein paar Brüche im Kopf",
+          "text": "Manche Brüche kommen ständig vor, zum Beispiel ein Halb oder drei Viertel. Im Blatt »Wichtige Brüche« lernst du sie mit einem Memory.",
+          "achte": "Mach zwischendurch immer mal eine Runde. Dann geht auch das Rechnen schneller."
+        }
+      ]
+    },
+    {
+      "id": "verstehen",
+      "titel": "Was ist ein Bruch?",
+      "ort": "verstehen",
+      "schritte": [
+        {
+          "id": "zaehler-nenner",
+          "titel": "Oben und unten",
+          "text": "Die Zahl unten heißt Nenner: In so viele gleich große Teile ist das Ganze geschnitten. Die Zahl oben heißt Zähler: So viele Teile sind gefärbt.",
+          "achte": "Tippe Teile im Bild an. Welche der beiden Zahlen ändert sich?"
+        },
+        {
+          "id": "teile",
+          "titel": "Mehr Teile, kleinere Teile",
+          "text": "Bei »Teile (Nenner)« stellst du ein, in wie viele Teile das Ganze geschnitten wird.",
+          "achte": "Färbe genau ein Teil und erhöhe den Nenner. Wird ein Teil größer oder kleiner?"
+        },
+        {
+          "id": "form",
+          "titel": "Egal welche Form",
+          "text": "Das Ganze kann eine Pizza, ein Kuchen oder eine Tafel Schokolade sein. Der Bruch bleibt derselbe.",
+          "achte": "Wechsle die Form und färbe verschiedene Teile. Kommt es darauf an, welche Teile du nimmst?"
+        },
+        {
+          "id": "mehr-als-eins",
+          "titel": "Mehr als ein Ganzes",
+          "text": "Ein Bruch kann auch größer als 1 sein. Dann heißt er unechter Bruch, und man kann ihn als gemischte Zahl schreiben, zum Beispiel 1 ½.",
+          "achte": "Stelle »Ganze« auf 2 und färbe mehr Teile, als in ein Ganzes passen. Was steht jetzt neben dem Bruch?"
+        },
+        {
+          "id": "vergleichen",
+          "titel": "Wer ist größer?",
+          "text": "Weiter unten vergleichst du zwei Brüche. Die Bänder zeigen dir, welcher länger ist.",
+          "achte": "Rate zuerst und stelle dann ein: Was ist größer, ein Drittel oder ein Viertel? Warum ist das so?"
+        }
+      ]
+    },
+    {
+      "id": "erweitern",
+      "titel": "Gleiche Menge, andere Zahlen",
+      "ort": "erweitern",
+      "schritte": [
+        {
+          "id": "feiner",
+          "titel": "Feiner schneiden",
+          "text": "Erweitern heißt: Zähler und Nenner mit derselben Zahl malnehmen. Im Bild wird jedes Stück noch einmal geschnitten.",
+          "achte": "Verändere »Erweitern mit k«. Was wird im rechten Bild anders, und was bleibt gleich?"
+        },
+        {
+          "id": "zusammenlegen",
+          "titel": "Zusammenlegen",
+          "text": "Kürzen ist das Gegenteil: Zähler und Nenner werden durch dieselbe Zahl geteilt. Aus vielen kleinen Stücken werden wenige große.",
+          "achte": "Suche einen Bruch, der sich nicht kürzen lässt. Woran erkennst du ihn?"
+        },
+        {
+          "id": "gleichnamig",
+          "titel": "Gleichnamig machen",
+          "text": "Gleichnamig sind Brüche mit demselben Nenner, dann sind alle Stücke gleich groß. Der kleinste gemeinsame Nenner heißt Hauptnenner.",
+          "achte": "Stelle zwei verschiedene Nenner ein. Mit welcher Zahl wird jeder Bruch erweitert, damit beide zusammenpassen?"
+        }
+      ]
+    },
+    {
+      "id": "rechnen",
+      "titel": "Plus, minus, mal, geteilt",
+      "ort": "rechnen",
+      "schritte": [
+        {
+          "id": "regeln",
+          "titel": "Vier Regeln",
+          "text": "Oben stehen vier Karten, für jede Rechenart eine. Lies zuerst nur die Karte, die du gerade brauchst.",
+          "achte": "Bei welchen Rechenarten müssen die Nenner gleich sein, und bei welchen nicht?"
+        },
+        {
+          "id": "rechner",
+          "titel": "Der Rechner zeigt den Weg",
+          "text": "Tippe bei »Rechner mit Rechenweg« zwei Brüche ein und wähle das Rechenzeichen. So schreibst du Brüche: 3/4 oder 1 1/2.",
+          "achte": "Klicke auf »Nächster Schritt →«, aber sag den Schritt vorher selbst an. Hattest du recht?"
+        },
+        {
+          "id": "bilder",
+          "titel": "Das Bild dazu",
+          "text": "Neben dem Rechenweg steht ein Bild. Beim Malnehmen ist es ein Rechteck aus Kästchen, beim Teilen fragt es: Wie oft passt der eine Bruch in den anderen?",
+          "achte": "Rechne 1/2 mal 1/2. Warum ist das Ergebnis kleiner als die beiden Zahlen, mit denen du anfängst?"
+        },
+        {
+          "id": "ueben",
+          "titel": "Jetzt du",
+          "text": "Unter »Üben« bekommst du gewürfelte Aufgaben in drei Stufen. Nur dein erster Versuch zählt für den Punktestand.",
+          "achte": "Überlege nach dem Rechnen, ob du das Ergebnis noch kürzen kannst. Dann klicke auf »Prüfen«."
+        }
+      ]
+    },
+    {
+      "id": "groessen",
+      "titel": "Bruchteile von Größen",
+      "ort": "groessen",
+      "schritte": [
+        {
+          "id": "zwei-schritte",
+          "titel": "Erst teilen, dann malnehmen",
+          "text": "Wie viel sind drei Viertel von 200 g? Zuerst teilst du durch den Nenner, dann kennst du ein Teil. Danach nimmst du mit dem Zähler mal.",
+          "achte": "Klicke auf »1. Durch den Nenner teilen« und schau auf den Streifen. Was steht in jedem Feld?"
+        },
+        {
+          "id": "ausprobieren",
+          "titel": "Andere Größen",
+          "text": "Du kannst Bruch, Größe und Einheit ändern. Es geht mit Gramm, Euro, Minuten und sogar mit Kindern.",
+          "achte": "Wie viele Minuten sind drei Viertel einer Stunde? Rechne erst im Kopf und prüfe es dann am Streifen."
+        },
+        {
+          "id": "sachaufgabe",
+          "titel": "Sachaufgaben",
+          "text": "Unten bei »Sachaufgaben« rechnest du selbst. Starte mit »Teil gesucht«.",
+          "achte": "Trage deine Antwort ein und klicke auf »Prüfen«. Hilft dir eine kleine Zeichnung mit einem Streifen?",
+          "bei": "geloest:bruchteil"
+        },
+        {
+          "id": "rueckwaerts",
+          "titel": "Rückwärts denken",
+          "text": "Bei »Ganzes gesucht (rückwärts)« kennst du nur den Teil und suchst das Ganze.",
+          "achte": "Überlege zuerst: Wie groß ist ein einziges Teil? Und wie viele davon braucht das Ganze?"
+        }
+      ]
+    },
+    {
+      "id": "dezimal",
+      "titel": "Vom Bruch zur Kommazahl",
+      "ort": "dezimal",
+      "schritte": [
+        {
+          "id": "stellen",
+          "titel": "Hinter dem Komma",
+          "text": "Rechts vom Komma stehen Zehntel, Hundertstel und Tausendstel. Darum passen Brüche mit dem Nenner 10, 100 oder 1000 direkt in die Stellenwerttafel.",
+          "achte": "Klicke links »3/4« an und geh mit »Nächster Schritt →« weiter. Auf welchen Nenner wird erweitert?"
+        },
+        {
+          "id": "periode",
+          "titel": "Wenn es nie aufhört",
+          "text": "Manche Brüche lassen sich nicht auf 10, 100 oder 1000 erweitern. Dann wiederholen sich die Ziffern hinter dem Komma immer wieder. So eine Zahl heißt periodisch.",
+          "achte": "Wähle »1/3« und danach »5/6«. Über welchen Ziffern steht ein Strich?"
+        },
+        {
+          "id": "zurueck",
+          "titel": "Und zurück",
+          "text": "Im Feld »Dezimalzahl → Bruch« geht es andersherum. Die letzte Ziffer verrät dir den Nenner.",
+          "achte": "Probiere »0,5« und »0,125«. Warum muss man am Ende oft noch kürzen?"
+        }
+      ]
+    },
+    {
+      "id": "wichtige",
+      "titel": "Brüche zum Merken",
+      "ort": "wichtige",
+      "schritte": [
+        {
+          "id": "tabelle",
+          "titel": "Drei Schreibweisen",
+          "text": "Auf jeder Karte steht derselbe Wert dreimal: als Bruch, als Dezimalzahl und in Prozent. Prozent bedeutet: von hundert.",
+          "achte": "Suche alle Viertel. Um wie viel Prozent geht es von einem zum nächsten?"
+        },
+        {
+          "id": "memory",
+          "titel": "Bruch-Memory",
+          "text": "Im »Bruch-Memory« suchst du Paare: einen Bruch und die passende Dezimalzahl oder den Prozentsatz. Den Bruch gibt es als Zahl oder als Pizza.",
+          "achte": "Finde alle acht Paare. Sag bei jeder Karte laut, was der Partner sein muss, bevor du ihn suchst.",
+          "bei": "geloest:memory"
+        },
+        {
+          "id": "geschafft",
+          "titel": "Geschafft!",
+          "text": "Diese Brüche helfen dir auch beim Prozentrechnen und beim Schätzen im Alltag.",
+          "achte": "Mit »Neu mischen« geht es von vorn los. Schaffst du es in weniger Zügen?"
+        }
+      ]
+    }
+  ]
+}

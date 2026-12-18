@@ -25,8 +25,9 @@ import DreiecksBlitz from "./DreiecksBlitz";
 import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "arten", icon: "△", label: "Dreiecksarten" },
   { id: "saetze", icon: "📐", label: "Winkelsätze" },
   { id: "linien", icon: "✳️", label: "Besondere Linien" },
@@ -48,6 +49,7 @@ function startDreieck(vorgabe?: Vorgabe): Dreieck {
 
 export default function Dreiecke({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   const [blatt, setBlatt] = useState<Blatt>(wahl(vorgabe, "reiter", ["arten", "saetze", "linien", "flaeche"] as const) ?? "arten");
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/dreiecke/lexi.json)
   // Ein Dreieck für die ersten drei Blätter: was man in »Arten« zieht, liegt auch bei den Sätzen und Linien.
   const [d, setD] = useState<Dreieck>(() => startDreieck(vorgabe));
 

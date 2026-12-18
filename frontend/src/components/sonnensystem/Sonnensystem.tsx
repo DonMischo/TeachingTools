@@ -36,6 +36,7 @@ import { useMusik } from "./musik";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand } from "@/hooks/useSimStand";
 import { leererSonnensystemStand, sonnensystemAbgleich } from "@/lib/sonnensystem/sitzung";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 const Uebersicht = lazy(() => import("./Uebersicht"));
 const Flug = lazy(() => import("./Flug"));
@@ -51,6 +52,8 @@ const REITER: { id: Reiter; name: string }[] = [
   { id: "galerie", name: "🔭 Galerie" },
   { id: "kodex", name: "📓 Kodex" },
 ];
+/** Die Reiter, für Lexis Rundgänge und die Tests. */
+export const BLAETTER = REITER;
 
 /**
  * `vorgabe` (TaskCrawler-Station): `{ reiter: "uebersicht" | "flug" | "groessen" | "entfernungen"
@@ -83,6 +86,8 @@ export default function Sonnensystem({ action, speicherSchluessel = "geraet", le
   const live = useFlugLive(reiter === "flug" ? zugang : null);
   const { fortschritt } = forschung;
   const zeigeAlles = lehrkraft && alleZeigen;
+  // Lexis Rundgänge (src/module/sonnensystem/lexi.json): welcher Reiter gerade offen ist
+  useLexiOrt(reiter);
 
   // Für das Sitzungs-Dashboard: Abbild des Forschungsstands + Verlauf (Scans, Aufträge, Erfolge).
   const offenerKoerper = steckbrief ? KOERPER_NACH_ID[steckbrief]?.name : null;

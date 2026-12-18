@@ -1,0 +1,148 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Zahlenbereiche",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Zahlen kommen in Familien vor: natürliche, ganze, rationale und reelle Zahlen. Jede Familie steckt in der nächsten, wie Puppen in einer Matroschka.",
+          "achte": "Oben stehen die Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit dem »Mengenbild« an, dort siehst du, wie die Familien ineinanderliegen. Auf dem »Zahlenstrahl« erkennst du dann, wie dicht die Zahlen liegen.",
+          "achte": "Die »Steckbriefe« fassen alles zusammen. Danach kannst du dich im Blatt »Spiele« testen."
+        }
+      ]
+    },
+    {
+      "id": "menge",
+      "titel": "Das Mengenbild",
+      "ort": "menge",
+      "schritte": [
+        {
+          "id": "felder",
+          "titel": "Felder im Feld",
+          "text": "Jedes Feld ist ein Zahlenbereich. Innen liegen die natürlichen Zahlen ℕ, außen die reellen Zahlen ℝ. Jede Zahl steht im innersten Feld, zu dem sie gehört.",
+          "achte": "Fahre mit der Maus über die Felder und tippe sie an. Was steht rechts in der Karte, wenn du ein Feld wählst?"
+        },
+        {
+          "id": "zahlen-ansehen",
+          "titel": "Wo liegt welche Zahl?",
+          "text": "Die Zahlen im Bild sind schon einsortiert. Jede gehört auch zu allen Feldern drumherum. Die Zahl 7 ist also natürlich, ganz, rational und reell.",
+          "achte": "Gehe mit der Maus auf eine Zahl. Die Karte sagt dir, in welchen Bereichen sie liegt. Welche Zahl liegt nur in ℝ?"
+        },
+        {
+          "id": "eigene",
+          "titel": "Eigene Zahlen",
+          "text": "Du kannst eigene Zahlen eintippen. Brüche schreibst du mit Schrägstrich, Kommazahlen mit Komma, Wurzeln mit √.",
+          "achte": "Tippe zum Beispiel 3/4 und klicke auf »Eintragen«. In welches Feld wandert die Zahl? Und was passiert bei 4/2?"
+        },
+        {
+          "id": "einsortieren",
+          "titel": "Selbst einsortieren",
+          "text": "Jetzt bekommst du eine Zahl und suchst ihren Platz. Gemeint ist immer das innerste Feld, zu dem sie gehört.",
+          "achte": "Klicke auf »🎯 Einsortieren« und tippe in das passende Feld. Kannst du vorher sagen, warum sie genau dort hingehört?",
+          "bei": "geloest:einsortieren"
+        },
+        {
+          "id": "rueckmeldung",
+          "titel": "Lies die Begründung",
+          "text": "Nach jedem Tipp steht unter dem Bild eine Begründung. Sie hilft dir auch dann, wenn du richtig lagst.",
+          "achte": "Sortiere noch zwei Zahlen ein. Findest du eine, bei der du dich zuerst unsicher warst?"
+        }
+      ]
+    },
+    {
+      "id": "strahl",
+      "titel": "Der Zahlenstrahl mit Lupe",
+      "ort": "strahl",
+      "schritte": [
+        {
+          "id": "punkte",
+          "titel": "Einzelne Punkte",
+          "text": "Natürliche und ganze Zahlen sind einzelne Punkte. Dazwischen ist Platz. Die Schalter oben blenden die Zahlenbereiche ein und aus.",
+          "achte": "Schalte ℤ aus und wieder an. Welche Punkte verschwinden?"
+        },
+        {
+          "id": "lupe",
+          "titel": "Zoomen",
+          "text": "Mit der Lupe schaust du näher hin. Mit dem Regler für die Mitte schiebst du den Ausschnitt nach links oder rechts.",
+          "achte": "Zoome so weit hinein, wie es geht. Wie breit ist der Ausschnitt dann? Siehst du noch ganze Zahlen?"
+        },
+        {
+          "id": "bruch-dicht",
+          "titel": "Brüche liegen dicht",
+          "text": "Schalte die rationalen Zahlen ℚ ein. Der Regler legt fest, wie groß der Nenner höchstens sein darf. Mit größeren Nennern gibt es mehr Brüche zwischen den ganzen Zahlen.",
+          "achte": "Ziehe den Nenner-Regler nach rechts. Wie verändern sich die Striche? Passt zwischen zwei Brüche immer noch ein weiterer?"
+        },
+        {
+          "id": "wurzel2",
+          "titel": "Die Lücke bei √2",
+          "text": "Die Zahl √2 ist die Länge der Diagonale in einem Quadrat mit Seite 1. Kein Bruch trifft sie genau. Erst die reellen Zahlen ℝ füllen die Lücken.",
+          "achte": "Klicke auf »🔍 Zu √2« und erhöhe den Nenner. Wird der Abstand zum besten Bruch kleiner? Wird er je null?"
+        },
+        {
+          "id": "zirkel",
+          "titel": "√2 zeichnen",
+          "text": "Mit dem Zirkel kannst du √2 auf den Strahl übertragen. Die Diagonale des Quadrats dient als Radius.",
+          "achte": "Schalte »📐 √2 mit dem Zirkel« ein. Stelle die Mitte auf 0 und die Lupe so, dass sie 6 Einheiten breit zeigt. Zwischen welchen ganzen Zahlen landet der Bogen auf dem Strahl?"
+        }
+      ]
+    },
+    {
+      "id": "steckbriefe",
+      "titel": "Steckbriefe und Rechenregeln",
+      "ort": "steckbriefe",
+      "schritte": [
+        {
+          "id": "karten",
+          "titel": "Vier Steckbriefe",
+          "text": "Jede Karte beschreibt einen Zahlenbereich: wozu man ihn braucht, was er kann und welche Beispiele dazugehören. Die Farbe passt zum Mengenbild.",
+          "achte": "Lies bei jedem Bereich, was »Geht nicht immer« nennt. Was ändert sich von Karte zu Karte?"
+        },
+        {
+          "id": "leiter",
+          "titel": "Warum immer neue Zahlen?",
+          "text": "Zu jeder Erweiterung gehört eine Gleichung, die im kleineren Bereich keine Lösung hat. Deshalb haben Menschen die Zahlen erweitert.",
+          "achte": "Prüfe jede der drei Gleichungen: Gibt es im kleineren Bereich wirklich keine Lösung? Probiere ein paar Zahlen aus."
+        },
+        {
+          "id": "tabelle",
+          "titel": "Bleibt das Ergebnis im Bereich?",
+          "text": "In der Tabelle siehst du, welche Rechenart nie aus dem Bereich hinausführt. Ein ✘ bedeutet: Manchmal kommt eine Zahl heraus, die nicht mehr dazugehört.",
+          "achte": "Tippe auf die ✘ und lies jedes Gegenbeispiel. In welchen Zeilen steht überall ein ✔?"
+        }
+      ]
+    },
+    {
+      "id": "spiele",
+      "titel": "Die beiden Spiele",
+      "ort": "spiele",
+      "schritte": [
+        {
+          "id": "detektiv",
+          "titel": "Zahlen-Detektiv",
+          "text": "Du bekommst eine Zahl und tippst alle Bereiche an, zu denen sie gehört. Danach klickst du auf »Prüfen«. Ab Stufe 2 gibt es Fallen: Manche Zahlen sehen anders aus, als sie sind.",
+          "achte": "Starte mit »▶ Los«. Bei einer Wurzel oder einem Bruch: Rechne erst aus und frage dann, ob eine ganze Zahl herauskommt.",
+          "bei": "geloest:bereiche"
+        },
+        {
+          "id": "detektiv-tipp",
+          "titel": "Eine Denkregel",
+          "text": "Wenn eine Zahl in einem Bereich liegt, liegt sie auch in allen größeren Bereichen. Du suchst also zuerst den kleinsten.",
+          "achte": "Nach jedem Tipp liest du die Begründung. Welche Zahlen haben dich bisher ausgetrickst?"
+        },
+        {
+          "id": "regen",
+          "titel": "Zahlenregen",
+          "text": "Oben steht, welche Zahlen du fangen sollst. Du steuerst den Korb mit Maus, Finger oder den Pfeiltasten. Eine falsche Zahl kostet ein Herz.",
+          "achte": "Wähle oben »Zahlenregen« und starte das Spiel. Nach acht Treffern wechselt das Ziel. Was steht dann oben?"
+        }
+      ]
+    }
+  ]
+}

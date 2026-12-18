@@ -23,8 +23,9 @@ import Pendel from "./Pendel";
 import { SimKopf } from "@/components/SimKopf";
 import { MatheStandGeben } from "@/components/mathe/MatheStand";
 import type { MausZugang } from "@/lib/api";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "kreis", icon: "⭕", label: "Einheitskreis" },
   { id: "welle", icon: "〰️", label: "Funktionsgraphen" },
   { id: "recht", icon: "📐", label: "Rechtwinklig" },
@@ -51,6 +52,7 @@ export default function Trigonometrie({ action, vorgabe, zugang }: { action?: Re
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "kreis");
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/trigonometrie/lexi.json)
   const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
     <MatheStandGeben slug="trigonometrie" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>

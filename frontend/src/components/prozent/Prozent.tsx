@@ -18,8 +18,9 @@ import Ueben from "./Ueben";
 import Spiele from "./Spiele";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-const BLAETTER = [
+export const BLAETTER = [
   { id: "anschauen", icon: "👀", label: "Anschauen" },
   { id: "dreisatz", icon: "🔢", label: "Dreisatz" },
   { id: "denkwege", icon: "💡", label: "Denkwege & Tipps" },
@@ -42,6 +43,7 @@ export default function Prozent({ action, vorgabe }: { action?: ReactNode; vorga
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "anschauen");
+  useLexiOrt(blatt); // Lexis Rundgänge (src/module/prozent/lexi.json)
   const b = BLAETTER.find(x => x.id === blatt)!;
   const { melden } = useStandMelden("prozent", `${b.icon} ${b.label}`);
   return (

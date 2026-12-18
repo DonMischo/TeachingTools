@@ -1,0 +1,255 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Was die Zeichen bedeuten",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier lernst du, was die Zeichen in Rechnungen bedeuten. Zu jedem Zeichen gibt es ein Bild, das du anfassen kannst.",
+          "achte": "Oben stehen die Zeichen als Knöpfe. Wie viele Knöpfe zählst du?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Plus, minus, mal, geteilt und das Vergleichen sind für die Grundschule. Quadrat, Wurzel und Zahlenstrahl kommen ab Klasse 5. ∫ und f′ sind für die Oberstufe.",
+          "achte": "Welches Zeichen kennst du schon? Fang bei diesem an."
+        },
+        {
+          "id": "rundgang",
+          "titel": "Ein Rundgang pro Zeichen",
+          "text": "Zu jedem Zeichen gibt es einen eigenen Rundgang. Du findest ihn, wenn du das Zeichen oben auswählst und mich dann anklickst.",
+          "achte": "Wähle ein Zeichen, das du noch nicht kennst, und klick mich an. Was steht im ersten Schritt?"
+        }
+      ]
+    },
+    {
+      "id": "plus",
+      "titel": "Plus: dazulegen",
+      "ort": "plus",
+      "schritte": [
+        {
+          "id": "zusammen",
+          "titel": "Dazulegen",
+          "text": "Plus heißt dazulegen. Zwei Häufchen Äpfel werden zu einem großen Häufchen.",
+          "achte": "Stelle »erste Zahl« auf 2 und »zweite Zahl« auf 4. Wie viele Äpfel liegen rechts vom Gleichheitszeichen?"
+        },
+        {
+          "id": "tauschen",
+          "titel": "Die Reihenfolge ist egal",
+          "text": "Bei Plus darfst du die beiden Zahlen tauschen. Das Ergebnis bleibt gleich.",
+          "achte": "Stelle »erste Zahl« auf 4 und »zweite Zahl« auf 2. Was steht jetzt rechts, und ist es dasselbe wie vorher?"
+        }
+      ]
+    },
+    {
+      "id": "minus",
+      "titel": "Minus: wegnehmen",
+      "ort": "minus",
+      "schritte": [
+        {
+          "id": "wegnehmen",
+          "titel": "Wegnehmen",
+          "text": "Minus heißt wegnehmen. Die durchgestrichenen Äpfel werden weggenommen, die anderen bleiben übrig.",
+          "achte": "Stelle »so viele kommen weg« auf 4. Wie viele Äpfel bleiben übrig?"
+        },
+        {
+          "id": "nicht-tauschen",
+          "titel": "Hier nicht tauschen",
+          "text": "Bei Minus darfst du die Zahlen nicht tauschen. Man kann nicht mehr Äpfel wegnehmen, als da sind.",
+          "achte": "Stelle »so viele sind da« auf 5. Bis zu welcher Zahl kannst du »so viele kommen weg« einstellen?"
+        }
+      ]
+    },
+    {
+      "id": "mal",
+      "titel": "Mal: mehrmals dasselbe",
+      "ort": "mal",
+      "schritte": [
+        {
+          "id": "reihen",
+          "titel": "Gleich viele in jeder Reihe",
+          "text": "Mal heißt: mehrmals dasselbe. Jede Reihe hat hier gleich viele Äpfel.",
+          "achte": "Stelle »so viele Reihen« auf 2 und »so viele in jeder Reihe« auf 5. Wie viele Äpfel sind es insgesamt?"
+        },
+        {
+          "id": "drehen",
+          "titel": "Andersherum",
+          "text": "Mit dem Knopf »Drehen (Reihen ↔ Spalten)« vertauschst du die beiden Zahlen. Mal geht also auch andersherum.",
+          "achte": "Drücke einmal auf »Drehen (Reihen ↔ Spalten)«. Wie viele Reihen und wie viele Äpfel je Reihe stehen jetzt da?"
+        }
+      ]
+    },
+    {
+      "id": "geteilt",
+      "titel": "Geteilt: gerecht verteilen",
+      "ort": "geteilt",
+      "schritte": [
+        {
+          "id": "verteilen",
+          "titel": "Reihum verteilen",
+          "text": "Geteilt heißt gerecht verteilen. Die Äpfel kommen reihum auf die Teller, einer nach dem anderen.",
+          "achte": "Stelle »auf so viele Teller« auf 4 und klick auf »Abspielen«. Wie viele Äpfel liegen dann auf jedem Teller?"
+        },
+        {
+          "id": "rest",
+          "titel": "Wenn es nicht aufgeht",
+          "text": "Manchmal bleibt ein Rest übrig. Dann bekommt nicht jeder Teller gleich viele Äpfel.",
+          "achte": "Stelle »so viele Äpfel« auf 13 und »auf so viele Teller« auf 3. Was steht in der Rechnung hinter dem Ergebnis 4?"
+        }
+      ]
+    },
+    {
+      "id": "vergleich",
+      "titel": "Kleiner, größer, gleich",
+      "ort": "vergleich",
+      "schritte": [
+        {
+          "id": "kleiner-groesser",
+          "titel": "Kleiner und größer",
+          "text": "Das Zeichen < heißt »kleiner als«, das Zeichen > heißt »größer als«. Die offene Seite zeigt zur größeren Zahl, die Spitze zur kleineren.",
+          "achte": "Stelle »linke Zahl« auf 7 und »rechte Zahl« auf 2. Welches Zeichen steht in der Mitte?"
+        },
+        {
+          "id": "gleich",
+          "titel": "Gleich viel",
+          "text": "Sind beide Zahlen gleich, steht in der Mitte ein Gleichheitszeichen.",
+          "achte": "Stelle beide Zahlen auf 5. Was fällt dir an den Balken auf, und was an den Punkten auf dem Zahlenstrahl?"
+        }
+      ]
+    },
+    {
+      "id": "quadrat",
+      "titel": "Hoch zwei: das Quadrat",
+      "ort": "quadrat",
+      "schritte": [
+        {
+          "id": "begriff",
+          "titel": "Hoch zwei",
+          "text": "Hoch zwei heißt: die Zahl mal sich selbst. Das Bild dazu ist ein Quadrat aus Kästchen.",
+          "achte": "Stelle »Seite n« auf 3. Rechne zuerst im Kopf aus, wie viele Kästchen das sind. Dann vergleiche mit der Rechnung unter dem Bild."
+        },
+        {
+          "id": "zaehlen",
+          "titel": "Reihen zählen",
+          "text": "Mit »↺ Nochmal« zählt das Bild die Reihen einzeln hoch. Jede Reihe hat so viele Kästchen, wie die Seite lang ist.",
+          "achte": "Stelle »Seite n« auf 5 und klicke dann auf »↺ Nochmal«. Wie viele Reihen zählt das Bild, und wie viele Kästchen hat jede?"
+        }
+      ]
+    },
+    {
+      "id": "hoch3",
+      "titel": "Hoch drei: der Würfel",
+      "ort": "hoch3",
+      "schritte": [
+        {
+          "id": "wuerfel",
+          "titel": "Hoch drei",
+          "text": "Hoch drei heißt: dreimal dieselbe Zahl malnehmen. Das Bild dazu ist ein Würfel aus kleinen Würfelchen.",
+          "achte": "Stelle »Kante n« auf 2. Wie viele Würfelchen hat der Würfel? Rechne erst und vergleiche dann mit der Rechnung unter dem Bild."
+        },
+        {
+          "id": "schichten",
+          "titel": "Schicht für Schicht",
+          "text": "Jede Schicht ist ein Quadrat aus n mal n Würfelchen. Mit »Schichten« legst du die Schichten nach und nach auf.",
+          "achte": "Stelle »Kante n« auf 4 und »Schichten« auf 2. Wie viele Würfelchen liegen schon im Würfel?"
+        }
+      ]
+    },
+    {
+      "id": "wurzel",
+      "titel": "Wurzel: die Seite finden",
+      "ort": "wurzel",
+      "schritte": [
+        {
+          "id": "rueckwaerts",
+          "titel": "Rückwärts denken",
+          "text": "Die Wurzel fragt rückwärts: Welche Seite hat ein Quadrat mit so vielen Kästchen? Sie macht hoch zwei rückgängig.",
+          "achte": "Stelle »Fläche (Kästchen)« auf 36. Welche Seite hat das Quadrat, und was steht bei der Wurzel?"
+        },
+        {
+          "id": "zwischen",
+          "titel": "Wenn es nicht aufgeht",
+          "text": "Manche Zahlen sind keine Quadratzahl. Dann liegt die Seite zwischen zwei ganzen Zahlen. Das Zeichen ≈ heißt, dass die Wurzel gerundet ist.",
+          "achte": "Stelle »Fläche (Kästchen)« auf 20. Zwischen welchen zwei ganzen Zahlen liegt die Seite? Was bedeutet die gestrichelte Linie?"
+        }
+      ]
+    },
+    {
+      "id": "zahlenstrahl",
+      "titel": "Kleiner gleich und größer gleich",
+      "ort": "zahlenstrahl",
+      "schritte": [
+        {
+          "id": "grenze",
+          "titel": "Die Grenze",
+          "text": "Die Zeichen oben beschreiben einen Bereich auf dem Zahlenstrahl. Mit dem Regler »Grenze« legst du die Zahl fest, an der der Bereich endet.",
+          "achte": "Stelle »Grenze« auf 15 und wähle das Zeichen <. Welche Zahlen sind jetzt grün?"
+        },
+        {
+          "id": "ring",
+          "titel": "Offen oder voll",
+          "text": "Ist die Grenze selbst dabei, ist der Kreis voll. Gehört sie nicht dazu, bleibt er offen.",
+          "achte": "Stelle die Grenze auf 7 und vergleiche < mit ≤. Was ist an der 7 jeweils anders, und woran siehst du das?"
+        },
+        {
+          "id": "rechts",
+          "titel": "Nach rechts",
+          "text": "Bei > und ≥ liegen die passenden Zahlen rechts von der Grenze.",
+          "achte": "Wähle ≥ und stelle die Grenze auf 15. Welche Zahlen sind grün? Und hört der Bereich bei der 20 wirklich auf?"
+        }
+      ]
+    },
+    {
+      "id": "integral",
+      "titel": "Integral: Fläche als Summe",
+      "ort": "integral",
+      "schritte": [
+        {
+          "id": "streifen",
+          "titel": "Summe dünner Streifen",
+          "text": "Das Zeichen ∫ ist ein langes S und steht für Summe. Man zerlegt die Fläche unter dem Graphen in schmale Streifen und zählt sie zusammen.",
+          "achte": "Lass »Streifen n« auf 4 stehen und merke dir die Summe. Stell dann 40 ein. Was passiert mit der Summe?"
+        },
+        {
+          "id": "grenzen",
+          "titel": "Von a bis b",
+          "text": "Die Zahlen a und b legen fest, welches Stück der Fläche gemeint ist. Das Integral ist dann die Fläche unter dem Graphen zwischen a und b.",
+          "achte": "Stelle »von a« auf 1,5 und lass »bis b« auf 5. Wird die Fläche größer oder kleiner als vorher?"
+        },
+        {
+          "id": "funktion",
+          "titel": "Andere Funktionen",
+          "text": "Mit den Knöpfen oben wählst du die Funktion. Alle bleiben über der x-Achse, deshalb ist das Integral dort eine Fläche.",
+          "achte": "Wähle »f(x) = sin(x) + 1,5« und stelle »Streifen n« auf 4. Wie weit ist die Summe vom genauen Wert entfernt?"
+        }
+      ]
+    },
+    {
+      "id": "ableitung",
+      "titel": "Ableitung: die Steigung",
+      "ort": "ableitung",
+      "schritte": [
+        {
+          "id": "steigung",
+          "titel": "Steigung an einer Stelle",
+          "text": "Die Ableitung f′(x) ist die Steigung des Graphen an der Stelle x. Die rote Tangente berührt den Graphen dort.",
+          "achte": "Stelle »Stelle x« auf 0 und dann auf 3. Was zeigt die Zahl hinter f′ jeweils, positiv oder negativ?"
+        },
+        {
+          "id": "sekante",
+          "titel": "Die Sekante nähert sich an",
+          "text": "Die lila Sekante geht durch zwei Punkte im Abstand h. Ihre Steigung ist nur eine Schätzung der Ableitung.",
+          "achte": "Stelle »Abstand h der Sekante« auf 0,1. Wie gut passt die lila Steigung jetzt zur roten?"
+        },
+        {
+          "id": "spur",
+          "titel": "Die Ableitung als Graph",
+          "text": "Mit dem Haken »Ableitungsgraph mitzeichnen« zeigst du die Werte von f′ als türkise Kurve. Sie wird bis zur Stelle x gezeichnet.",
+          "achte": "Stelle x auf 4 und setz den Haken. Wo ist die türkise Kurve am tiefsten? Wie steil fällt der Graph f dort?"
+        }
+      ]
+    }
+  ]
+}

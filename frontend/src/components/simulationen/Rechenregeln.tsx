@@ -29,10 +29,11 @@ import {
 import { SimKopf } from "@/components/SimKopf";
 import { useStandMelden } from "@/hooks/useSimStand";
 import { Tipp } from "@/components/begleiterin/Tipp";
+import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
 type Reiter = "korb" | "zug" | "stufen";
 
-const REITER: { id: Reiter; icon: string; titel: string }[] = [
+export const REITER: { id: Reiter; icon: string; titel: string }[] = [
   { id: "korb", icon: "🍎", titel: "Obstkorb" },
   { id: "zug", icon: "🚂", titel: "Rechenzug" },
   { id: "stufen", icon: "🎚️", titel: "Stufenzahlen" },
@@ -908,6 +909,7 @@ export default function Rechenregeln({ action, vorgabe }: { action?: ReactNode; 
     ? { a: va, b: vb, art: (wahl(vorgabe, "art", ["*", ":"] as const) ?? "*") as Rechenart }
     : undefined;
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "korb");
+  useLexiOrt(reiter); // Lexis Rundgänge (src/module/rechenregeln/lexi.json)
   // Der Punktestand gehört hierher und nicht in die Reiter: die werden beim
   // Umschalten abgebaut, und ein Zähler, der beim Reiterwechsel auf 0 springt,
   // wäre keiner.

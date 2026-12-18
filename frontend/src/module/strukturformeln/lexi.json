@@ -1,0 +1,118 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Vom Namen zum Bild",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier schreibst du den Namen einer organischen Verbindung. Die Strukturformel entsteht beim Tippen, du musst nichts zeichnen.",
+          "achte": "Tippe statt »Essigsäure« den Namen »Ethanol« ein. Was ändert sich im Bild, und was bleibt gleich?"
+        },
+        {
+          "id": "themen",
+          "titel": "Themen und Reihenfolge",
+          "text": "Jedes Thema hat einen eigenen Rundgang, den du findest, wenn du mich anklickst. Die Themen bauen aufeinander auf: erst Name und Bild, dann die Darstellungen.",
+          "achte": "Fang beim Namen an. Tippe einen erfundenen Stoffnamen ein, der nicht existiert. Was steht dann statt eines Bildes im Feld?"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "titel": "Vom Namen zum Bild",
+      "schritte": [
+        {
+          "id": "wortteile",
+          "titel": "Wortteile zählen",
+          "text": "Der vordere Wortteil sagt, wie viele C-Atome die Hauptkette hat. Meth, Eth, Prop und Oct bedeuten eins, zwei, drei und acht C-Atome.",
+          "achte": "Tippe »Propan« ein. Zähle die C-Atome in der Kette. Passt die Anzahl zum vorderen Wortteil?"
+        },
+        {
+          "id": "formel",
+          "titel": "Summenformel und Masse",
+          "text": "Unter dem Bild steht die Summenformel. Sie zählt, wie viele Atome jeder Sorte im Molekül stecken, zum Beispiel C3H8 für Propan. Die molare Masse steht daneben in g/mol.",
+          "achte": "Tippe »Methan« und dann »Methanol« ein. Welches Atom kommt bei Methanol dazu?"
+        },
+        {
+          "id": "schreibweise",
+          "titel": "Auf die Zahlen achten",
+          "text": "Zahlen im Namen sagen, an welchem C-Atom ein Seitenast hängt. Di heißt zwei, Methyl ist ein Ast mit einem C-Atom, und Butan ist die Hauptkette.",
+          "achte": "Tippe »2,3-Dimethylbutan« ein. Welche Zahl im Namen gehört zu welchem Ast im Bild?"
+        }
+      ]
+    },
+    {
+      "id": "darstellung",
+      "titel": "Vier Darstellungen",
+      "schritte": [
+        {
+          "id": "gerade",
+          "titel": "Die Schulform",
+          "text": "Die Darstellung »Valenzstrich gerade« ist die Schulform: Die Hauptkette liegt waagerecht, Abzweigungen stehen senkrecht. Jeder Strich steht für eine Bindung.",
+          "achte": "Tippe »Octan« ein. Wie viele Striche verbinden die C-Atome der Kette miteinander? Warum sind es nicht acht?"
+        },
+        {
+          "id": "winkel",
+          "titel": "Die Winkel",
+          "text": "Bei »Valenzstrich mit Winkeln« sind die Knicke als 120° gezeichnet. Das stimmt für Atome mit Doppelbindung. Bei Alkanen sind die Winkel in Wirklichkeit etwa 109,5°, das Bild ist also vereinfacht.",
+          "achte": "Wähle »Valenzstrich mit Winkeln« und tippe »Propan« ein. Was ändert sich gegenüber der geraden Darstellung, und was bleibt gleich?"
+        },
+        {
+          "id": "skelett",
+          "titel": "Nur die Knicke",
+          "text": "Bei der »Skelettformel« sind die C-Atome nur Knicke und Enden. Beschriftet sind die anderen Atome, zum Beispiel das O im Ethanol.",
+          "achte": "Wähle »Skelettformel« und tippe »Ethanol« ein. Welches Atom ist beschriftet? Setz dann den Haken bei »Alle H-Atome anzeigen«. Was kommt dazu?"
+        },
+        {
+          "id": "paare",
+          "titel": "Freie Elektronenpaare",
+          "text": "Mit dem Haken bei »Freie Elektronenpaare anzeigen« siehst du Elektronenpaare, die an keiner Bindung beteiligt sind. Sie sitzen oft an Sauerstoff-Atomen.",
+          "achte": "Wähle wieder »Valenzstrich gerade« und setz den Haken bei »Freie Elektronenpaare anzeigen«. An welchen Atomen sitzen Punkte?"
+        }
+      ]
+    },
+    {
+      "id": "drehen",
+      "titel": "Drehen, spiegeln, räumlich",
+      "schritte": [
+        {
+          "id": "drehung",
+          "titel": "Die Lage im Bild",
+          "text": "Der Schieberegler »Winkel« dreht die Formel auf dem Bild. Die Verbindung bleibt dieselbe, nur ihre Lage im Bild ändert sich.",
+          "achte": "Stell den Winkel auf 90°, dann auf 180°. Woran erkennst du trotzdem, dass es dieselbe Verbindung ist?"
+        },
+        {
+          "id": "spiegeln",
+          "titel": "Spiegeln",
+          "text": "Die Knöpfe »↔ waagerecht« und »↕ senkrecht« spiegeln das Bild. Mit »zurücksetzen« kommen Drehung und Spiegelung wieder in die Grundstellung.",
+          "achte": "Klick einmal auf »↔ waagerecht«. Was verändert sich im Bild, und was bleibt an der Formel gleich?"
+        },
+        {
+          "id": "raum",
+          "titel": "Das Modell im Raum",
+          "text": "Mit »Kugel-Stab-Modell (3D)« zeigst du das Molekül räumlich. Ziehen mit der Maus dreht es, das Mausrad zoomt.",
+          "achte": "Tippe »Methan« ein und dreh das Modell. Liegen die vier H-Atome alle in einer Ebene, oder zeigen sie in verschiedene Richtungen?"
+        }
+      ]
+    },
+    {
+      "id": "beispiele",
+      "titel": "Fertige Namen ausprobieren",
+      "schritte": [
+        {
+          "id": "gruppen",
+          "titel": "Nach Stoffgruppen",
+          "text": "Unter »Beispiele« sind Verbindungen nach Stoffgruppen sortiert. Ein Klick auf einen Namen lädt ihn ins Feld.",
+          "achte": "Klick in der Gruppe »Alkane« auf »Propan«, danach auf »Octan«. Was wird im Bild länger?"
+        },
+        {
+          "id": "verzweigt",
+          "titel": "Verzweigte Ketten",
+          "text": "Vorsilben wie Dimethyl und die Zahlen davor zeigen Seitenäste. Die Zahl sagt, an welchem C-Atom der Ast hängt.",
+          "achte": "Vergleiche »Octan« mit »2,3-Dimethylbutan«. Welche Verbindung hat die längere Hauptkette?"
+        }
+      ]
+    }
+  ]
+}
