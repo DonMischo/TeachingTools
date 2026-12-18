@@ -32,14 +32,14 @@
         {
           "id": "crawler",
           "titel": "Ein Roboter liest alles",
-          "text": "Bevor du suchst, hat die Suchmaschine schon gearbeitet. Ein Programm, der Crawler, springt von Seite zu Seite und folgt jedem Link.",
-          "achte": "Klicke mehrmals auf »Nächste Seite besuchen«. Wie viele Seiten wachsen aus den Startseiten heraus?",
+          "text": "Bevor du suchst, hat die Suchmaschine schon gearbeitet. Ein Programm, der Crawler, läuft von Seite zu Seite und folgt jedem Link. Hier ist er ein kleiner Käfer.",
+          "achte": "Klicke mehrmals auf »Nächste Seite besuchen« und lies seine Notizen. Wie viele neue Seiten findet er auf einer Seite?",
           "bei": "erkundet:krabbeln"
         },
         {
           "id": "alles",
           "titel": "Alle Seiten gefunden?",
-          "text": "Klicke auf »Alles krabbeln«. Der Crawler findet nur Seiten, auf die irgendwo ein Link zeigt.",
+          "text": "Klicke auf »Alles krabbeln« und stell das Tempo auf 4×. Der Crawler findet nur Seiten, auf die irgendwo ein Link zeigt.",
           "achte": "Unten steht, welche Seiten der Crawler nie gefunden hat. Warum nicht?"
         },
         {
@@ -53,6 +53,12 @@
           "titel": "Wer steht oben?",
           "text": "Im dritten Schritt ordnet die Suchmaschine die Treffer mit Punkten für Titel, Text, Verlinkung und Aktualität. Anzeigen stehen immer oben und sind markiert.",
           "achte": "Wechsle zu »③ Ranking« und schiebe die Regler. Welche Seite steht bei »Verlinkung 10« ganz oben, welche bei »Aktualität 10«?"
+        },
+        {
+          "id": "weg",
+          "titel": "Wohin reisen deine Daten?",
+          "text": "Bei jeder Suche reisen Pakete durchs Netz. Manche Seiten melden heimlich an ein Werbenetz, was du dir ansiehst. So verdienen sie Geld.",
+          "achte": "Wechsle zu »④ Weg & Daten« und klicke dich bis zum letzten Schritt. Schalte dann den Blocker ein. Was ändert sich?"
         }
       ]
     },

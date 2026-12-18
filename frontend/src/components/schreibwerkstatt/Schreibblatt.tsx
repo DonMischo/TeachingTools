@@ -197,9 +197,9 @@ export default function Schreibblatt({ dok, setDok, uebung = false, dateiMenue =
       e("Alles markieren", () => editor?.chain().focus().selectAll().run(), { taste: "Strg+A" }),
     ] },
     { titel: "Einfügen", eintraege: [
-      e("Überschrift 1 (Kapitel)", () => k()?.setHeading({ level: 1 }).run()),
-      e("Überschrift 2 (Abschnitt)", () => k()?.setHeading({ level: 2 }).run()),
-      e("Überschrift 3", () => k()?.setHeading({ level: 3 }).run()),
+      e("H1 · Überschrift 1 (Kapitel)", () => k()?.setHeading({ level: 1 }).run()),
+      e("H2 · Überschrift 2 (Abschnitt)", () => k()?.setHeading({ level: 2 }).run()),
+      e("H3 · Überschrift 3", () => k()?.setHeading({ level: 3 }).run()),
       "-",
       e("Aufzählung mit Punkten", () => k()?.toggleBulletList().run(), { an: !!editor?.isActive("bulletList") }),
       e("Aufzählung mit Zahlen", () => k()?.toggleOrderedList().run(), { an: !!editor?.isActive("orderedList") }),
@@ -279,7 +279,7 @@ export default function Schreibblatt({ dok, setDok, uebung = false, dateiMenue =
                   </li>
                 ))}
               </ol>
-            ) : <p className="text-muted">Noch leer. Mach aus einer Zeile mit »Ü1« ein Kapitel und mit »Ü2« einen Abschnitt.</p>}
+            ) : <p className="text-muted">Noch leer. Mach aus einer Zeile mit »H1« ein Kapitel und mit »H2« einen Abschnitt.</p>}
             <label className="mt-1 flex items-center gap-2 border-t border-line pt-2">
               <input type="checkbox" checked={dok.inhaltsverzeichnis} onChange={ev => { setDok(d => ({ ...d, inhaltsverzeichnis: ev.target.checked })); if (ev.target.checked) melden.erkundet("Inhaltsverzeichnis eingeschaltet", "verzeichnis"); }} />
               <span>Inhaltsverzeichnis in Word und PDF</span>

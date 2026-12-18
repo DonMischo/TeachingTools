@@ -26,3 +26,24 @@ export function krabbeln(seiten: Seite[], start: string[]): Schritt[] {
 }
 
 export const erreichbar = (seiten: Seite[], start: string[]) => krabbeln(seiten, start).map(s => s.id);
+
+/** Wer hat die Seite zuerst verlinkt? Über diesen Link läuft der Crawler im Bild hin (Startseiten fehlen). */
+export function entdecker(schritte: Schritt[]): Map<string, string> {
+  const von = new Map<string, string>();
+  for (const s of schritte) for (const n of s.neu) von.set(n, s.id);
+  return von;
+}
+
+const ART_WORT: Partial<Record<Seite["art"], string>> = { bild: "Bild", video: "Video", pdf: "PDF", forum: "Forum", shop: "Shop" };
+
+/** Was der Crawler auf einer Seite »notiert«, in Stichwörtern: Art, Anzeige, Links, neue Seiten. */
+export function fund(schritt: Schritt, seite: Seite, start: boolean): string[] {
+  const w: string[] = [];
+  if (start) w.push("Startseite");
+  const art = ART_WORT[seite.art];
+  if (art) w.push(art);
+  if (seite.anzeige) w.push("Anzeige €");
+  w.push(seite.links.length === 1 ? "1 Link" : `${seite.links.length} Links`);
+  w.push(schritt.neu.length === 0 ? "nichts Neues" : schritt.neu.length === 1 ? "1 neue Seite" : `${schritt.neu.length} neue Seiten`);
+  return w;
+}

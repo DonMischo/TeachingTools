@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import Suche from "@/components/suche/Suche";
 
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ auth: null, ready: true }) }));
@@ -15,7 +15,7 @@ const suchen = (q: string) => {
 describe("Suchwerkstatt", () => {
   it("zeigt fünf Blätter und beginnt bei der Suchmaschine", () => {
     render(<Suche />);
-    expect(screen.getAllByRole("tab").map(t => t.textContent)).toHaveLength(5 + 3); // fünf Blätter + drei Schritte
+    expect(screen.getAllByRole("tab").map(t => t.textContent)).toHaveLength(5 + 4); // fünf Blätter + vier Schritte
     expect(screen.getByRole("button", { name: /Nächste Seite besuchen/ })).toBeInTheDocument();
   });
 
@@ -25,10 +25,33 @@ describe("Suchwerkstatt", () => {
     expect(screen.getByText(/So »schreibt« ein Sprachmodell/)).toBeInTheDocument();
   });
 
-  it("Crawler: Alles krabbeln findet alles außer den zwei Waisen", () => {
+  it("Crawler: Zum Ende findet sofort alles außer den zwei Waisen", () => {
     render(<Suche />);
-    fireEvent.click(screen.getByRole("button", { name: /Alles krabbeln/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Zum Ende/ }));
     expect(screen.getByText(/2 Seiten hat der Crawler nie entdeckt/)).toBeInTheDocument();
+  });
+
+  it("Crawler: Alles krabbeln läuft Seite für Seite, das Tempo macht es schneller", () => {
+    vi.useFakeTimers();
+    try {
+      render(<Suche />);
+      const besucht = () => Number(screen.getByText(/^Besucht:/).querySelector("b")!.textContent);
+      fireEvent.click(screen.getByRole("button", { name: "4×" }));
+      fireEvent.click(screen.getByRole("button", { name: /Alles krabbeln/ }));
+      expect(besucht()).toBe(0);
+      act(() => { vi.advanceTimersByTime(100); });
+      expect(besucht()).toBe(1);
+      expect(screen.getByLabelText(/Was der Crawler gefunden hat/)).toHaveTextContent("Startseite");
+      act(() => { vi.advanceTimersByTime(450); });
+      expect(besucht()).toBe(2);
+      fireEvent.click(screen.getByRole("button", { name: /Anhalten/ }));
+      act(() => { vi.advanceTimersByTime(5000); });
+      expect(besucht()).toBe(2);
+      fireEvent.click(screen.getByRole("button", { name: /Alles krabbeln/ }));
+      for (let i = 0; i < 60; i++) act(() => { vi.advanceTimersByTime(400); });
+      expect(screen.getByText(/2 Seiten hat der Crawler nie entdeckt/)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Alles krabbeln/ })).toBeDisabled();
+    } finally { vi.useRealTimers(); }
   });
 
   it("Index: Wort nachschlagen findet die Seiten", () => {
@@ -37,6 +60,11 @@ describe("Suchwerkstatt", () => {
     fireEvent.click(screen.getByRole("button", { name: /Alle aufnehmen/ }));
     expect(screen.getByLabelText("Wort nachschlagen")).toHaveValue("igel");
     expect(screen.getAllByText(/× im Text/).length).toBeGreaterThan(3);
+    // Das Register blättert zum Buchstaben des Wortes und zeigt auf den Eintrag
+    expect(screen.getByRole("button", { name: "Buchstabe I" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/☞ igel/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Buchstabe M" }));
+    expect(screen.queryByText(/☞ igel/)).not.toBeInTheDocument();
   });
 
   it("Ranking: Anzeigen sind markiert und stehen oben", () => {
@@ -46,6 +74,34 @@ describe("Suchwerkstatt", () => {
     expect(within(erste).getByText("Anzeige")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Aktualität"), { target: { value: "10" } });
     expect(screen.getAllByRole("article")[0]).toBe(erste);
+    expect(screen.getByLabelText(/Siegertreppchen/)).toHaveTextContent("Platz gekauft");
+    expect(screen.getByLabelText("So hat die Suchmaschine gesucht")).toHaveTextContent(/Register:.*Seiten/);
+  });
+
+  it("Weg & Daten: Werbeseite meldet ans Werbenetz, der Blocker stoppt das Paket", () => {
+    render(<Suche />);
+    tab(/Weg & Daten/);
+    const weiter = () => fireEvent.click(screen.getByRole("button", { name: /Nächster Schritt/ }));
+    const bisEnde = () => { while (!(screen.getByRole("button", { name: /Nächster Schritt/ }) as HTMLButtonElement).disabled) weiter(); };
+    bisEnde();
+    expect(screen.getByText(/Daten über dich gingen an/)).toBeInTheDocument();
+    expect(screen.getByText(/Geld bekommen: AdKit, schnellwissen\.example/)).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText(/Tracking-Blocker/));
+    expect(screen.getByText(/Schritt/, { selector: "span" })).toHaveTextContent("Schritt 1 von");
+    bisEnde();
+    expect(screen.getByText(/Kein Paket mit Daten ging an Dritte/)).toBeInTheDocument();
+    expect(screen.getByText(/Niemand hat an dieser Suche Geld verdient/)).toBeInTheDocument();
+    // Vom letzten Schritt eines langen Weges auf einen kürzeren wechseln: beginnt von vorn
+    fireEvent.click(screen.getByRole("button", { name: "Lexikon-Artikel" }));
+    expect(screen.getByText(/Schritt/, { selector: "span" })).toHaveTextContent("Schritt 1 von 5");
+    fireEvent.click(screen.getByRole("button", { name: /Spürnase/ }));
+    bisEnde();
+    expect(screen.getByText(/Niemand hat an dieser Suche Geld verdient/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Suchfuchs/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Anzeige ganz oben" }));
+    bisEnde();
+    // Der Blocker ist noch an: Der Klick auf die Anzeige kostet trotzdem, das Werbenetz geht leer aus
+    expect(screen.getByText(/Geld bekommen: Suchfuchs\./)).toBeInTheDocument();
   });
 
   it("Gut suchen: Stichwörter gelingen, der ganze Satz nicht – und es wird gemerkt", () => {

@@ -23,6 +23,7 @@ export const SUCHE_ZAEHLER = [
   { id: "krabbeln", titel: "Crawler gestartet", icon: "🕷️" },
   { id: "index", titel: "Im Index nachgeschlagen", icon: "📚" },
   { id: "gewichte", titel: "Ranking verstellt", icon: "🎚️" },
+  { id: "weg", titel: "Weg der Daten verfolgt", icon: "🛰️" },
   { id: "pruefung", titel: "Prüffragen gestellt", icon: "🔍" },
   { id: "vergleich", titel: "Suchmaschinen verglichen", icon: "⚖️" },
   { id: "wortvorhersage", titel: "Wortvorhersage probiert", icon: "🎲" },

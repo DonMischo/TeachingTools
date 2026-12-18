@@ -95,7 +95,9 @@ export const stileGleich = (a: Stile, b: Stile) =>
 export function stilCss(stile: Stile, wurzel: string): string {
   const regel = (sel: string, id: StilId, extra = "") => {
     const s = stile[id];
-    return `${wurzel} ${sel}{font-family:${schriftCss(s.schrift)};font-size:${punkte(id, s.groesse)}pt;color:${farbeHex(s.farbe)};${extra}}`;
+    // Die Wurzel gehört vor jeden Teil der Liste, sonst gilt »li, td, th« für die ganze Seite
+    const wo = sel.split(",").map(x => `${wurzel} ${x}`.trim()).join(",");
+    return `${wo}{font-family:${schriftCss(s.schrift)};font-size:${punkte(id, s.groesse)}pt;color:${farbeHex(s.farbe)};${extra}}`;
   };
   return [
     regel("", "text", "line-height:1.5;"),

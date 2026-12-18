@@ -24,6 +24,7 @@ import Pruefen from "./Pruefen";
 import Vergleich from "./Vergleich";
 import KiVergleich from "./KiVergleich";
 import { LEER_STAND, StandKontext, type SucheStand } from "./bausteine";
+import { SucheStil } from "./stil";
 
 export const BLAETTER = [
   { id: "maschine", icon: "⚙️", label: "So arbeitet eine Suchmaschine", lp: "Kl. 5/6 · Funktionsweise von Suchumgebungen: Crawler, Index, Ranking" },
@@ -70,6 +71,7 @@ export default function Suche({ action, vorgabe, start }: Props) {
     <SimMelden.Provider value={melden}>
       <StandKontext.Provider value={kontext}>
         <div className="page">
+          <SucheStil />
           <SimKopf titel="🔎 Suchwerkstatt" action={action}>
             Wie findet eine Suchmaschine Seiten, und wie fragst du richtig? Hier baust du den Index selbst, stellst das Ranking ein,
             prüfst Treffer und deckst auf, was eine KI-Antwort von einer Suche unterscheidet. Das Netz ist erfunden.

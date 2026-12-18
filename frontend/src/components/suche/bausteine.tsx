@@ -1,6 +1,8 @@
 "use client";
 /** Kleine Bausteine der Suchwerkstatt: Suchfeld mit Filtern, Trefferkarten, Signalbalken, Stand je Person. */
-import { createContext, useContext, useId, type FormEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, type FormEvent, type ReactNode } from "react";
+import { parseAnfrage } from "@/lib/suche/anfrage";
+import { nachschlagen, type Index } from "@/lib/suche/index";
 import { url, type Art, type Filter, type Lizenz, type Seite, type Signale } from "@/lib/suche/typen";
 import type { Treffer } from "@/lib/suche/ranking";
 
@@ -75,7 +77,7 @@ export function Balken({ signale }: { signale: Signale }) {
         <div key={k} className="flex items-center gap-1" title={`${n}: ${Math.round(signale[k] * 100)} %`}>
           <span className="w-9 shrink-0">{n}</span>
           <span className="h-1.5 flex-1 rounded-full bg-surface-hover overflow-hidden">
-            <span className="block h-full bg-accent" style={{ width: `${Math.round(signale[k] * 100)}%` }} />
+            <span className="block h-full bg-accent transition-[width] duration-500" style={{ width: `${Math.round(signale[k] * 100)}%` }} />
           </span>
         </div>
       ))}
@@ -84,16 +86,19 @@ export function Balken({ signale }: { signale: Signale }) {
 }
 
 export const AnzeigePille = () => (
-  <span className="inline-block rounded border border-amber-500 px-1.5 text-[11px] font-black uppercase text-amber-600">Anzeige</span>
+  <span className="inline-block rounded border border-warn px-1.5 text-[11px] font-black uppercase text-warn">Anzeige</span>
 );
 
-export function TrefferKarte({ t, rang, balken, aktion, zeigeStand }: {
+export function TrefferKarte({ t, rang, balken, aktion, zeigeStand, nr }: {
   t: Treffer | { seite: Seite }; rang?: number; balken?: boolean; aktion?: ReactNode; zeigeStand?: boolean;
+  /** Platz in der Liste: Die Karten klappen nacheinander herein */
+  nr?: number;
 }) {
   const s = t.seite;
   const anzeige = !!s.anzeige;
   return (
-    <article className={`card p-3 flex flex-col gap-1 ${anzeige ? "border-amber-500" : ""}`}>
+    <article data-flip={s.id} className={`card p-3 flex flex-col gap-1 ${nr !== undefined ? "su-karte" : ""} ${anzeige ? "border-warn" : ""}`}
+      style={nr !== undefined ? { animationDelay: `${Math.min(nr, 8) * 70}ms` } : undefined}>
       <div className="flex items-center gap-2 text-xs text-muted flex-wrap">
         {rang !== undefined && <span className="font-black text-fg">{rang}.</span>}
         {anzeige && <AnzeigePille />}
@@ -113,15 +118,86 @@ export function TrefferKarte({ t, rang, balken, aktion, zeigeStand }: {
   );
 }
 
-export function TrefferListe({ anzeigen, treffer, balken, leerText }: {
+/**
+ * Kinder mit `data-flip` gleiten an ihren neuen Platz, wenn sich die Reihenfolge ändert (FLIP):
+ * alte Lage merken, neue messen, den Unterschied als Bewegung abspielen.
+ */
+export function useUmsortieren<T extends HTMLElement>(reihenfolge: string, lauf?: string | number) {
+  const ref = useRef<T>(null);
+  const alt = useRef(new Map<string, DOMRect>());
+  const altLauf = useRef(lauf);
+  useLayoutEffect(() => {
+    const neu = new Map<string, DOMRect>();
+    // Eine neue Suche baut die Liste neu auf: Dann gleitet nichts, die Karten klappen herein
+    const frisch = altLauf.current !== lauf;
+    altLauf.current = lauf;
+    const ruhig = frisch || (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    for (const k of Array.from(ref.current?.children ?? []) as HTMLElement[]) {
+      const id = k.dataset.flip;
+      if (!id) continue;
+      const r = k.getBoundingClientRect(), v = alt.current.get(id);
+      neu.set(id, r);
+      if (v && !ruhig && typeof k.animate === "function" && (Math.abs(v.top - r.top) > 1 || Math.abs(v.left - r.left) > 1)) {
+        k.animate([{ transform: `translate(${v.left - r.left}px, ${v.top - r.top}px)` }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.2,.8,.2,1)" });
+      }
+    }
+    alt.current = neu;
+  }, [reihenfolge, lauf]);
+  // Hereinklappen und Hochwachsen nur bei einer neuen Suche: Beim Umsortieren hängt der Browser die Karten um,
+  // und eine CSS-Animation finge dabei von vorn an.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.dataset.neu = "1";
+    const t = setTimeout(() => { delete el.dataset.neu; }, 1500);
+    return () => clearTimeout(t);
+  }, [lauf]);
+  return ref;
+}
+
+export function TrefferListe({ anzeigen, treffer, balken, leerText, lauf }: {
   anzeigen: Treffer[]; treffer: Treffer[]; balken?: boolean; leerText?: string;
+  /** ändert sich mit jeder neuen Suche: Dann klappen die Karten neu herein */
+  lauf?: string | number;
 }) {
+  const ref = useUmsortieren<HTMLDivElement>([...anzeigen, ...treffer].map(t => t.seite.id).join(","), lauf);
   if (!anzeigen.length && !treffer.length) return <p className="card p-3 text-sm text-muted">{leerText ?? "Keine Treffer."}</p>;
   return (
-    <div className="flex flex-col gap-2">
-      {anzeigen.map(t => <TrefferKarte key={t.seite.id} t={t} />)}
-      {treffer.map((t, i) => <TrefferKarte key={t.seite.id} t={t} rang={i + 1} balken={balken} />)}
+    <div ref={ref} key={lauf} className="su-liste flex flex-col gap-2">
+      {anzeigen.map((t, i) => <TrefferKarte key={t.seite.id} t={t} nr={i} />)}
+      {treffer.map((t, i) => <TrefferKarte key={t.seite.id} t={t} rang={i + 1} balken={balken} nr={anzeigen.length + i} />)}
     </div>
+  );
+}
+
+/**
+ * Was die Suchmaschine mit der Anfrage macht, in drei Schritten: zerlegen, im Register nachschlagen, ordnen.
+ * Die Zahlen sind echt (aus dem Index); mit jeder neuen Suche (`key`) läuft der Streifen neu ab.
+ */
+export function Suchlauf({ roh, index, anzahl }: { roh: string; index: Index; anzahl: number }) {
+  const a = parseAnfrage(roh);
+  const worte = a.gruppen.flat();
+  if (!worte.length) return null;
+  const pfeil = <span className="text-muted" aria-hidden>➜</span>;
+  return (
+    <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs" aria-label="So hat die Suchmaschine gesucht">
+      <li className="su-schritt flex flex-wrap items-center gap-1">
+        <span className="font-black">✂️ Zerlegt:</span>
+        {worte.map((m, i) => <code key={i} className="rounded bg-surface-hover px-1">{m.text}</code>)}
+        {a.ignoriert.map(w => <s key={w} className="text-muted">{w}</s>)}
+      </li>
+      {pfeil}
+      <li className="su-schritt flex flex-wrap items-center gap-1" style={{ animationDelay: "220ms" }}>
+        <span className="font-black">📇 Register:</span>
+        {worte.map((m, i) => (
+          <span key={i} className="chip !py-0">{m.text} → {m.phrase ? "genau so" : `${nachschlagen(index, m.text).length} Seiten`}</span>
+        ))}
+      </li>
+      {pfeil}
+      <li className="su-schritt" style={{ animationDelay: "440ms" }}>
+        <span className="font-black">🏆 Geordnet:</span> {anzahl === 1 ? "1 Treffer" : `${anzahl} Treffer`} nach Punkten
+      </li>
+    </ol>
   );
 }
 

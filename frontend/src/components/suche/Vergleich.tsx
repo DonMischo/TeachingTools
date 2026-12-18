@@ -103,7 +103,7 @@ function FrageKarte({ f }: { f: Frage }) {
           <button key={m.id} onClick={() => antwort(m.id)} disabled={wahl === richtig.id} className={`chip ${wahl === m.id ? "chip-on" : ""}`}>{m.icon} {m.name}</button>
         ))}
       </div>
-      {wahl && <p role="status" className={`text-sm ${wahl === richtig.id ? "text-ok" : "text-amber-600"}`}>
+      {wahl && <p role="status" className={`text-sm ${wahl === richtig.id ? "text-ok" : "text-warn"}`}>
         {wahl === richtig.id ? `✅ Richtig: ${richtig.name}. ${f.erklaerung}` : "✋ Nicht ganz. Schau noch einmal in die Spalten und in die Tabelle."}</p>}
     </div>
   );

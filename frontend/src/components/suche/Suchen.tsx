@@ -8,7 +8,8 @@ import { AUFGABEN, finde, pruefe, type Aufgabe, type Pruefung } from "@/lib/such
 import type { Filter } from "@/lib/suche/typen";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { Tipp } from "@/components/begleiterin/Tipp";
-import { Erledigt, Hinweise, SuchFeld, TrefferListe, useSucheStand } from "./bausteine";
+import { indexVon } from "@/lib/suche/maschinen";
+import { Erledigt, Hinweise, SuchFeld, Suchlauf, TrefferListe, useSucheStand } from "./bausteine";
 
 const OPERATOREN: [string, string, string][] = [
   ["Stichwörter", "igel winterschlaf", "Nur die wichtigen Wörter, keine ganze Frage."],
@@ -96,12 +97,13 @@ function Auftrag({ aufgabe, naechste }: { aufgabe: Aufgabe; naechste: () => void
         <>
           <div className={`card p-3 text-sm font-bold ${pruefung.ok ? "border-ok text-ok" : ""}`} role="status">
             {pruefung.ok ? <>✅ Geschafft! {versuche === 1 ? "Gleich beim ersten Versuch." : `Nach ${versuche} Versuchen.`}</>
-              : <Tipp text={pruefung.hinweis} titel="✋ Noch nicht"><span className="text-amber-600">✋ Noch nicht: {pruefung.hinweis}</span></Tipp>}
+              : <Tipp text={pruefung.hinweis} titel="✋ Noch nicht"><span className="text-warn">✋ Noch nicht: {pruefung.hinweis}</span></Tipp>}
             {pruefung.ok && <button className="btn-primary ml-3" onClick={naechste}>Nächste Aufgabe →</button>}
           </div>
           <Hinweise liste={ergebnis.hinweise} />
+          <Suchlauf key={versuche} roh={gesucht!.q} index={indexVon("allgemein")} anzahl={ergebnis.treffer.length + ergebnis.anzeigen.length} />
           <p className="text-xs text-muted">{ergebnis.treffer.length + ergebnis.anzeigen.length} Treffer</p>
-          <TrefferListe anzeigen={ergebnis.anzeigen} treffer={ergebnis.treffer} leerText="Keine Treffer. Sind es zu viele oder zu seltene Wörter?" />
+          <TrefferListe lauf={versuche} anzeigen={ergebnis.anzeigen} treffer={ergebnis.treffer} leerText="Keine Treffer. Sind es zu viele oder zu seltene Wörter?" />
         </>
       )}
     </section>
