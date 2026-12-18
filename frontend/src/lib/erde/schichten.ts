@@ -157,9 +157,13 @@ const SCHWERE: Tabelle = [
   [0, 9.82], [660, 9.98], [1500, 9.95], [2200, 10.1], [2891, 10.68], [4000, 8.2], [5150, 4.4], [6371, 0],
 ];
 
-/** Temperatur in °C — erschlossen, im Kern auf ±500 °C unsicher. */
+/**
+ * Temperatur in °C — erschlossen, im Kern auf ±500 °C unsicher. In der oberen
+ * Kruste steigt sie um knapp 30 °C/km, darunter flacher (Moho um 550 °C), im
+ * Mantel nur noch um etwa 0,5 °C/km.
+ */
 const TEMPERATUR: Tabelle = [
-  [0, 15], [35, 500], [100, 1300], [250, 1420], [410, 1500], [660, 1650], [1500, 2000],
+  [0, 15], [10, 300], [35, 550], [100, 1300], [250, 1420], [410, 1500], [660, 1650], [1500, 2000],
   [2700, 2500], [2891, 3700], [5150, 5100], [6371, 5400],
 ];
 
