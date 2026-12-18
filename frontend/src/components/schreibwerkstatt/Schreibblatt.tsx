@@ -1,15 +1,18 @@
 "use client";
 /**
- * Das Schreibblatt: ein Dokument allein schreiben. Links die Gliederung, in der Mitte das Blatt (Text oder
- * Markdown dahinter), rechts die Formatvorlagen. Speichern und Öffnen laufen über echte Dateien
- * (lib/dateiSpeichern.ts), der Entwurf bleibt je Person im Browser (der Aufrufer nimmt useGemerkt).
+ * Das Schreibblatt: ein Dokument allein schreiben. Oben die Menüleiste (Datei, Bearbeiten, Einfügen, Format,
+ * Tabelle, Ansicht, Hilfe) und die Leiste für das Schnelle; links die Gliederung, in der Mitte das Blatt (Text
+ * oder Markdown dahinter), rechts die Formatvorlagen. Speichern und Öffnen laufen über echte Dateien
+ * (lib/dateiSpeichern.ts). Wo das Dokument sonst liegt (Meine Dokumente, Übung), entscheidet der Aufrufer.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
+import { useDialog } from "@/components/bausteine/Dialog";
+import { Menueleiste, type Eintrag, type Menue } from "@/components/bausteine/Menue";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { dateiname, speichereText } from "@/lib/dateiSpeichern";
 import { herunterladen } from "@/lib/docx";
-import { alsDatei, ausDatei, leeresDokument, normalText, titelVon, type Dokument } from "@/lib/schreibwerkstatt/datei";
+import { alsDatei, ausDatei, normalText, titelVon, type Dokument } from "@/lib/schreibwerkstatt/datei";
 import { gliederung } from "@/lib/schreibwerkstatt/gliederung";
 import { markdownVon, schreibErweiterungen } from "@/lib/schreibwerkstatt/editor";
 import { bildKlein, holeBilder, kuerzeBilder, MAX_BILDER, zaehleBilder } from "@/lib/schreibwerkstatt/bilder";
@@ -33,11 +36,30 @@ const BLATT_CSS = `
 .sw-blatt p{margin:0 0 .6em}.sw-blatt li p{margin:0}
 `;
 
-export default function Schreibblatt({ dok, setDok, uebung = false }: { dok: Dokument; setDok: SetzeDok; uebung?: boolean }) {
+type Props = {
+  dok: Dokument;
+  setDok: SetzeDok;
+  /** Übung: ohne Titelfeld und Gerüst */
+  uebung?: boolean;
+  /** Menüeinträge für »Datei« ganz oben (Neu, Meine Dokumente …) */
+  dateiMenue?: Eintrag[];
+  /** Eine geöffnete Datei wird ein eigenes Dokument (Meine Dokumente) statt den Text zu ersetzen */
+  beiDatei?: (d: Dokument, dateiName: string) => void;
+  /** Stand des Speicherns in Meine Dokumente */
+  status?: ReactNode;
+  zumSpick?: () => void;
+};
+
+export default function Schreibblatt({ dok, setDok, uebung = false, dateiMenue = [], beiDatei, status, zumSpick }: Props) {
   const melden = useSimMelden();
+  const dlg = useDialog();
   const [modus, setModus] = useState<"text" | "markdown">("text");
+  const [gliederungAn, setGliederungAn] = useState(true);
+  const [vorlagenAn, setVorlagenAn] = useState(true);
   const [meldung, setMeldung] = useState<string | null>(null);
   const datei = useRef<HTMLInputElement>(null);
+  const bildDatei = useRef<HTMLInputElement>(null);
+  const vorlagenRef = useRef<HTMLElement>(null);
   const letzter = useRef(dok.text); // Text, den der Editor zuletzt selbst gemeldet hat
   const dokRef = useRef(dok);
   dokRef.current = dok;
@@ -47,7 +69,7 @@ export default function Schreibblatt({ dok, setDok, uebung = false }: { dok: Dok
     const r = await bildKlein(f);
     if ("fehler" in r) { setMeldung(r.fehler); return; }
     editorRef.current?.chain().focus().setImage({ src: r.src, alt: r.alt }).run();
-    setMeldung(`»${r.alt}« ist eingefügt. Gib dem Bild eine Beschreibung (Alt-Text), wenn du magst.`);
+    setMeldung(`»${r.alt}« ist eingefügt.`);
     melden.erkundet(`Bild eingefügt: ${r.alt}`, "bild");
   }
 
@@ -111,8 +133,8 @@ export default function Schreibblatt({ dok, setDok, uebung = false }: { dok: Dok
     if (!f) return;
     if (f.size > 3_000_000) { setMeldung(`»${f.name}« ist zu groß für die Schreibwerkstatt.`); return; }
     const neu = ausDatei(await f.text());
-    setDok(() => neu);
-    setMeldung(`»${f.name}« ist geöffnet.`);
+    if (beiDatei) beiDatei(neu, f.name);
+    else { setDok(() => neu); setMeldung(`»${f.name}« ist geöffnet.`); }
     melden.erkundet("Datei geöffnet", "oeffnen");
   }
   async function wordSpeichern() {
@@ -127,63 +149,143 @@ export default function Schreibblatt({ dok, setDok, uebung = false }: { dok: Dok
     setMeldung("Wähle im Druckfenster »Als PDF speichern«.");
     melden.erkundet("PDF gedruckt", "pdf");
   }
-  const ersetzen = (neu: Dokument, text: string) => {
-    if (normalText(dok.text) && !window.confirm(`Dein Text hier wird ersetzt. ${text}`)) return;
-    setDok(() => neu);
-  };
+  async function geruest() {
+    if (normalText(dok.text) && !(await dlg.bestaetigen("Gerüst einfügen?", "Dein Text hier wird durch das Gerüst für das Spielkonzept ersetzt.", { ok: "Ersetzen", gefahr: true }))) return;
+    const g = konzeptDokument();
+    setDok(d => ({ ...d, text: g.text, inhaltsverzeichnis: true, titel: d.titel || g.titel }));
+  }
+  async function titelSetzen() {
+    const t = await dlg.eingabe("Titel des Dokuments", "Titel", dok.titel);
+    if (t !== null) setDok(d => ({ ...d, titel: t }));
+  }
   const stilAendern = (id: StilId, teil: Partial<Stil>, was: string) => {
     setDok(d => ({ ...d, stile: { ...d.stile, [id]: { ...d.stile[id], ...teil } } }));
     melden.erkundet(`Vorlage geändert: ${was}`, "vorlage");
   };
+  const ansicht = (m: "text" | "markdown") => { setModus(m); if (m === "markdown") melden.erkundet("Ansicht: Markdown dahinter", "markdown"); };
+
+  // Strg+S speichert als Datei, Strg+O öffnet eine Datei
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+      if (e.key.toLowerCase() === "s") { e.preventDefault(); void speichern(); }
+      else if (e.key.toLowerCase() === "o") { e.preventDefault(); datei.current?.click(); }
+    };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  // speichern liest nur Refs und das aktuelle Dokument über dokRef
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const k = () => editor?.chain().focus();
+  const inTabelle = !!editor?.isActive("table");
+  const e = (text: string, tun: () => void, extra: Partial<Extract<Eintrag, { text: string }>> = {}): Eintrag => ({ text, tun, ...extra });
+  const menues: Menue[] = [
+    { titel: "Datei", eintraege: [
+      ...dateiMenue, ...(dateiMenue.length ? ["-" as const] : []),
+      e("Speichern unter … (Datei, USB-Stick)", () => void speichern(), { taste: "Strg+S" }),
+      e("Datei öffnen …", () => datei.current?.click(), { taste: "Strg+O" }),
+      "-",
+      e("Als Word exportieren (.docx)", () => void wordSpeichern()),
+      e("Als PDF drucken …", pdf),
+      ...(uebung ? [] : ["-" as const, e("Titel des Dokuments …", () => void titelSetzen())]),
+    ] },
+    { titel: "Bearbeiten", eintraege: [
+      e("Rückgängig", () => k()?.undo().run(), { taste: "Strg+Z", aus: !editor?.can().undo() }),
+      e("Wiederholen", () => k()?.redo().run(), { taste: "Strg+Y", aus: !editor?.can().redo() }),
+      "-",
+      e("Alles markieren", () => editor?.chain().focus().selectAll().run(), { taste: "Strg+A" }),
+    ] },
+    { titel: "Einfügen", eintraege: [
+      e("Überschrift 1 (Kapitel)", () => k()?.setHeading({ level: 1 }).run()),
+      e("Überschrift 2 (Abschnitt)", () => k()?.setHeading({ level: 2 }).run()),
+      e("Überschrift 3", () => k()?.setHeading({ level: 3 }).run()),
+      "-",
+      e("Aufzählung mit Punkten", () => k()?.toggleBulletList().run(), { an: !!editor?.isActive("bulletList") }),
+      e("Aufzählung mit Zahlen", () => k()?.toggleOrderedList().run(), { an: !!editor?.isActive("orderedList") }),
+      e("Zitat", () => k()?.toggleBlockquote().run(), { an: !!editor?.isActive("blockquote") }),
+      e("Trennlinie", () => k()?.setHorizontalRule().run()),
+      "-",
+      e("Tabelle (3 × 3)", () => k()?.insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(), { aus: inTabelle }),
+      e("Bild …", () => bildDatei.current?.click()),
+      ...(uebung ? [] : ["-" as const, e("Gerüst Spielkonzept …", () => void geruest())]),
+    ] },
+    { titel: "Format", eintraege: [
+      e("Fett", () => k()?.toggleBold().run(), { taste: "Strg+B", an: !!editor?.isActive("bold") }),
+      e("Kursiv", () => k()?.toggleItalic().run(), { taste: "Strg+I", an: !!editor?.isActive("italic") }),
+      e("Durchgestrichen", () => k()?.toggleStrike().run(), { an: !!editor?.isActive("strike") }),
+      "-",
+      e("Normaler Text", () => k()?.setParagraph().run()),
+      "-",
+      e("Formatvorlagen …", () => { setVorlagenAn(true); setTimeout(() => vorlagenRef.current?.scrollIntoView({ block: "nearest" }), 50); }),
+      e("Formatvorlagen zurücksetzen", () => setDok(d => ({ ...d, stile: STANDARD_STILE() }))),
+    ] },
+    { titel: "Tabelle", eintraege: [
+      e("Zeile darüber einfügen", () => k()?.addRowBefore().run(), { aus: !inTabelle || !!editor?.isActive("tableHeader") }),
+      e("Zeile darunter einfügen", () => k()?.addRowAfter().run(), { aus: !inTabelle }),
+      e("Spalte links einfügen", () => k()?.addColumnBefore().run(), { aus: !inTabelle }),
+      e("Spalte rechts einfügen", () => k()?.addColumnAfter().run(), { aus: !inTabelle }),
+      "-",
+      e("Zeile löschen", () => k()?.deleteRow().run(), { aus: !inTabelle || !!editor?.isActive("tableHeader") }),
+      e("Spalte löschen", () => k()?.deleteColumn().run(), { aus: !inTabelle }),
+      e("Ganze Tabelle löschen", () => k()?.deleteTable().run(), { aus: !inTabelle }),
+    ] },
+    { titel: "Ansicht", eintraege: [
+      e("Text", () => ansicht("text"), { an: modus === "text" }),
+      e("Markdown dahinter", () => ansicht("markdown"), { an: modus === "markdown" }),
+      "-",
+      e("Gliederung zeigen", () => setGliederungAn(!gliederungAn), { an: gliederungAn }),
+      e("Formatvorlagen zeigen", () => setVorlagenAn(!vorlagenAn), { an: vorlagenAn }),
+      e("Inhaltsverzeichnis in Word und PDF", () => { const an = !dok.inhaltsverzeichnis; setDok(d => ({ ...d, inhaltsverzeichnis: an })); if (an) melden.erkundet("Inhaltsverzeichnis eingeschaltet", "verzeichnis"); }, { an: dok.inhaltsverzeichnis }),
+    ] },
+    { titel: "Hilfe", eintraege: [
+      ...(zumSpick ? [e("Spick: Elemente und Markdown", zumSpick)] : []),
+      e("Was ist Markdown?", () => void dlg.hinweis("Was ist Markdown?", "Markdown ist Text mit einfachen Zeichen: # macht ein Kapitel, ## einen Abschnitt, ** macht fett, - beginnt eine Aufzählung. Die Datei bleibt reiner Text und lässt sich in jedem Programm öffnen. Schrift und Farbe kennt Markdown nicht; sie stehen in den Formatvorlagen im Kopf der Datei.")),
+      e("Rechtschreibung", () => void dlg.hinweis("Rechtschreibung", "Dein Browser unterstreicht Wörter, die er nicht kennt. Ein Rechtsklick zeigt Vorschläge. Er merkt nicht, wenn ein richtiges Wort an der falschen Stelle steht (das/dass, wieder/wider). Lies deinen Text am Ende laut.")),
+    ] },
+  ];
 
   return (
     <div className="grid gap-3">
-      <div className="card flex flex-wrap items-center gap-2 p-3">
+      <div className="card flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1.5">
+        <Menueleiste menues={menues} />
         {!uebung && (
-          <label className="flex min-w-48 flex-1 items-center gap-2">
-            <span className="label">Titel</span>
-            <input className="input" maxLength={80} value={dok.titel} placeholder="Mein Spielkonzept"
-              onChange={e => setDok(d => ({ ...d, titel: e.target.value }))} />
+          <label className="flex min-w-40 flex-1 items-center gap-2">
+            <span className="sr-only">Titel</span>
+            <input className="input" maxLength={80} value={dok.titel} placeholder="Titel des Dokuments"
+              onChange={ev => setDok(d => ({ ...d, titel: ev.target.value }))} />
           </label>
         )}
-        <div className="inline-flex rounded-xl border border-line bg-surface p-1" role="group" aria-label="Ansicht">
-          {([["text", "📄 Text"], ["markdown", "‹/› Markdown dahinter"]] as const).map(([id, n]) => (
-            <button key={id} type="button" aria-pressed={modus === id} onClick={() => { setModus(id); melden.erkundet(`Ansicht: ${n}`, id === "markdown" ? "markdown" : undefined); }}
-              className={`rounded-lg px-3 py-1 text-sm font-bold ${modus === id ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>{n}</button>
-          ))}
-        </div>
-        <button type="button" className="btn-primary" onClick={speichern}>💾 Speichern unter …</button>
-        <button type="button" className="btn-secondary" onClick={() => datei.current?.click()}>📂 Öffnen …</button>
-        <input ref={datei} type="file" accept=".md,.markdown,.txt,text/plain,text/markdown" className="hidden" aria-label="Datei öffnen"
-          onChange={e => { void oeffnen(e.target.files?.[0]); e.target.value = ""; }} />
-        <button type="button" className="btn-secondary" onClick={wordSpeichern}>📝 Word</button>
-        <button type="button" className="btn-secondary" onClick={pdf}>🖨 PDF</button>
-        {!uebung && <>
-          <button type="button" className="btn-secondary" onClick={() => ersetzen(konzeptDokument(), "Das Gerüst für das Spielkonzept kommt an die Stelle.")}>📋 Gerüst Spielkonzept</button>
-          <button type="button" className="btn-secondary" onClick={() => ersetzen(leeresDokument(), "Du beginnst ein leeres Blatt.")}>🆕 Neu</button>
-        </>}
+        {status && <span className="text-sm text-muted" aria-live="polite">{status}</span>}
+        <button type="button" className="btn-primary ml-auto" onClick={speichern}>💾 Speichern unter …</button>
       </div>
+      <input ref={datei} type="file" accept=".md,.markdown,.txt,text/plain,text/markdown" className="hidden" aria-label="Datei öffnen"
+        onChange={ev => { void oeffnen(ev.target.files?.[0]); ev.target.value = ""; }} />
+      <input ref={bildDatei} type="file" accept="image/*" className="hidden" aria-label="Bild für das Menü auswählen"
+        onChange={ev => { const f = ev.target.files?.[0]; ev.target.value = ""; if (f) void bildEinfuegen(f); }} />
       {meldung && <p role="status" className="text-sm font-semibold">👉 {meldung}</p>}
 
-      <div className="grid gap-3 lg:grid-cols-[13rem_minmax(0,1fr)_17rem]">
-        <aside className="card flex flex-col gap-2 p-3 text-sm" aria-label="Gliederung">
-          <h2 className="font-black">📑 Gliederung</h2>
-          {punkte.length ? (
-            <ol className="grid gap-0.5">
-              {punkte.map((p, i) => (
-                <li key={`${p.platz}-${i}`} className={p.ebene === 2 ? "ml-4" : ""}>
-                  <button type="button" onClick={() => springe(p.platz)} className="w-full text-left hover:text-accent">
-                    <span className="text-muted">{p.nummer}</span> <span className={p.ebene === 1 ? "font-bold" : ""}>{p.text || "(leer)"}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-          ) : <p className="text-muted">Noch leer. Mach aus einer Zeile mit »Ü1« ein Kapitel und mit »Ü2« einen Abschnitt.</p>}
-          <label className="mt-1 flex items-center gap-2 border-t border-line pt-2">
-            <input type="checkbox" checked={dok.inhaltsverzeichnis} onChange={e => { setDok(d => ({ ...d, inhaltsverzeichnis: e.target.checked })); if (e.target.checked) melden.erkundet("Inhaltsverzeichnis eingeschaltet", "verzeichnis"); }} />
-            <span>Inhaltsverzeichnis in Word und PDF</span>
-          </label>
-        </aside>
+      <div className="grid gap-3" style={{ gridTemplateColumns: `${gliederungAn ? "minmax(0,13rem) " : ""}minmax(0,1fr)${vorlagenAn ? " minmax(0,17rem)" : ""}` }}>
+        {gliederungAn && (
+          <aside className="card flex flex-col gap-2 p-3 text-sm self-start" aria-label="Gliederung">
+            <h2 className="font-black">📑 Gliederung</h2>
+            {punkte.length ? (
+              <ol className="grid gap-0.5">
+                {punkte.map((p, i) => (
+                  <li key={`${p.platz}-${i}`} className={p.ebene === 2 ? "ml-4" : ""}>
+                    <button type="button" onClick={() => springe(p.platz)} className="w-full text-left hover:text-accent">
+                      <span className="text-muted">{p.nummer}</span> <span className={p.ebene === 1 ? "font-bold" : ""}>{p.text || "(leer)"}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            ) : <p className="text-muted">Noch leer. Mach aus einer Zeile mit »Ü1« ein Kapitel und mit »Ü2« einen Abschnitt.</p>}
+            <label className="mt-1 flex items-center gap-2 border-t border-line pt-2">
+              <input type="checkbox" checked={dok.inhaltsverzeichnis} onChange={ev => { setDok(d => ({ ...d, inhaltsverzeichnis: ev.target.checked })); if (ev.target.checked) melden.erkundet("Inhaltsverzeichnis eingeschaltet", "verzeichnis"); }} />
+              <span>Inhaltsverzeichnis in Word und PDF</span>
+            </label>
+          </aside>
+        )}
 
         <section className="sw-blatt min-w-0 rounded-xl border border-line bg-surface" aria-label="Blatt">
           <style>{BLATT_CSS + css}</style>
@@ -196,34 +298,37 @@ export default function Schreibblatt({ dok, setDok, uebung = false }: { dok: Dok
                 Schrift und Farbe stehen nicht hier, sondern in den Formatvorlagen.
               </p>
               <textarea className="input min-h-96 font-mono text-sm" spellCheck={false} aria-label="Markdown-Text" value={kurz.text}
-                onChange={e => { const t = holeBilder(normalText(e.target.value), kurz.bilder); setDok(d => ({ ...d, text: t })); }} />
+                onChange={ev => { const t = holeBilder(normalText(ev.target.value), kurz.bilder); setDok(d => ({ ...d, text: t })); }} />
             </div>
           )}
         </section>
 
-        <aside className="card flex flex-col gap-3 p-3 text-sm" aria-label="Formatvorlagen">
-          <h2 className="font-black">🎨 Formatvorlagen</h2>
-          <p className="text-muted">Eine Vorlage gilt für alle Stellen dieser Art. Schrift und Farbe stehen im Kopf der Datei.</p>
-          {STIL_NAMEN.map(({ id, name: n }) => {
-            const s = dok.stile[id];
-            return (
-              <fieldset key={id} className="grid gap-1 rounded-lg border border-line p-2">
-                <legend className="px-1 font-bold">{n}</legend>
-                <label className="flex items-center justify-between gap-2"><span>Schrift</span>
-                  <select className="input w-auto" aria-label={`${n}: Schrift`} value={s.schrift} onChange={e => stilAendern(id, { schrift: e.target.value as Stil["schrift"] }, `${n} ${e.target.selectedOptions[0].text}`)}>
-                    {SCHRIFTEN.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
-                <label className="flex items-center justify-between gap-2"><span>Größe</span>
-                  <select className="input w-auto" aria-label={`${n}: Größe`} value={s.groesse} onChange={e => stilAendern(id, { groesse: e.target.value as Stil["groesse"] }, `${n} ${e.target.selectedOptions[0].text}`)}>
-                    {GROESSEN.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}</select></label>
-                <label className="flex items-center justify-between gap-2"><span>Farbe</span>
-                  <select className="input w-auto" aria-label={`${n}: Farbe`} value={s.farbe} onChange={e => stilAendern(id, { farbe: e.target.value as Stil["farbe"] }, `${n} ${e.target.selectedOptions[0].text}`)}>
-                    {FARBEN.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
-              </fieldset>
-            );
-          })}
-          <button type="button" className="btn-secondary" onClick={() => setDok(d => ({ ...d, stile: STANDARD_STILE() }))}>↺ Vorlagen zurücksetzen</button>
-        </aside>
+        {vorlagenAn && (
+          <aside ref={vorlagenRef} className="card flex flex-col gap-3 p-3 text-sm self-start" aria-label="Formatvorlagen">
+            <h2 className="font-black">🎨 Formatvorlagen</h2>
+            <p className="text-muted">Eine Vorlage gilt für alle Stellen dieser Art. Schrift und Farbe stehen im Kopf der Datei.</p>
+            {STIL_NAMEN.map(({ id, name: n }) => {
+              const s = dok.stile[id];
+              return (
+                <fieldset key={id} className="grid gap-1 rounded-lg border border-line p-2">
+                  <legend className="px-1 font-bold">{n}</legend>
+                  <label className="flex items-center justify-between gap-2"><span>Schrift</span>
+                    <select className="input w-auto" aria-label={`${n}: Schrift`} value={s.schrift} onChange={ev => stilAendern(id, { schrift: ev.target.value as Stil["schrift"] }, `${n} ${ev.target.selectedOptions[0].text}`)}>
+                      {SCHRIFTEN.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
+                  <label className="flex items-center justify-between gap-2"><span>Größe</span>
+                    <select className="input w-auto" aria-label={`${n}: Größe`} value={s.groesse} onChange={ev => stilAendern(id, { groesse: ev.target.value as Stil["groesse"] }, `${n} ${ev.target.selectedOptions[0].text}`)}>
+                      {GROESSEN.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}</select></label>
+                  <label className="flex items-center justify-between gap-2"><span>Farbe</span>
+                    <select className="input w-auto" aria-label={`${n}: Farbe`} value={s.farbe} onChange={ev => stilAendern(id, { farbe: ev.target.value as Stil["farbe"] }, `${n} ${ev.target.selectedOptions[0].text}`)}>
+                      {FARBEN.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
+                </fieldset>
+              );
+            })}
+            <button type="button" className="btn-secondary" onClick={() => setDok(d => ({ ...d, stile: STANDARD_STILE() }))}>↺ Vorlagen zurücksetzen</button>
+          </aside>
+        )}
       </div>
+      {dlg.element}
     </div>
   );
 }

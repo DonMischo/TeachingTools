@@ -8,8 +8,8 @@
         {
           "id": "blatt",
           "titel": "Dein Blatt",
-          "text": "Hier schreibst du ganz allein, ohne Raum und ohne Code. Oben stehen die Knöpfe für Datei, Word und PDF, darunter das weiße Blatt.",
-          "achte": "Probiere die Leiste über dem Blatt aus: Ü1 macht aus einer Zeile ein Kapitel, Ü2 einen Abschnitt."
+          "text": "Hier schreibst du ganz allein, ohne Raum und ohne Code. Oben stehen die Menüs (Datei, Bearbeiten, Einfügen, Format, Tabelle, Ansicht, Hilfe), darunter das weiße Blatt.",
+          "achte": "Probiere die Leiste über dem Blatt aus: Ü1 macht aus einer Zeile ein Kapitel, Ü2 einen Abschnitt. Alles Weitere findest du in den Menüs."
         },
         {
           "id": "gliederung",
@@ -21,7 +21,7 @@
         {
           "id": "datei",
           "titel": "Eine echte Datei",
-          "text": "Mit »Speichern unter« wird dein Text eine Datei, die du auf der Festplatte oder dem USB-Stick behältst. Mit »Öffnen« holst du sie später zurück.",
+          "text": "Dein Dokument bleibt automatisch in »Meine Dokumente«. Mit »Datei, Speichern unter« wird es eine Datei, die du auf der Festplatte oder dem USB-Stick behältst.",
           "achte": "Speichere die Datei und merke dir den Ordner. In Chrome und Edge wählst du ihn selbst.",
           "bei": "erkundet:speichern"
         },
@@ -48,7 +48,7 @@
           "id": "markdown",
           "titel": "Und in der Datei?",
           "text": "Markdown kennt keine Schriften und Farben. Deshalb stehen sie im Kopf der Datei und nicht beim einzelnen Wort.",
-          "achte": "Schalte auf »Markdown dahinter«. Siehst du, dass dort nur Zeichen wie # und ** stehen?",
+          "achte": "Wähle im Menü Ansicht »Markdown dahinter«. Siehst du, dass dort nur Zeichen wie # und ** stehen?",
           "bei": "erkundet:markdown"
         },
         {

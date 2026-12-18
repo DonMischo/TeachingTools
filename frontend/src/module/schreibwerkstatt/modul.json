@@ -5,7 +5,7 @@
   "icon": "✍️",
   "bereich": "simulationen",
   "pfad": "/simulationen/schreibwerkstatt",
-  "beschreibung": "Allein einen Text schreiben, in Kapitel gliedern und mit Formatvorlagen gestalten: Überschriften, Tabellen, Bilder, wenige Schriften und Farben. Der Text wird eine echte Markdown-Datei (auf Platte oder USB-Stick), dazu Word und PDF. Mit Übungen zu Textelementen, Vorlagen und Rechtschreibung.",
+  "beschreibung": "Allein einen Text schreiben, in Kapitel gliedern und mit Formatvorlagen gestalten: Überschriften, Tabellen, Bilder, wenige Schriften und Farben. Mit Menüleiste und »Meine Dokumente« (wie die Projekte im Pixel-Studio). Der Text wird eine echte Markdown-Datei (auf Platte oder USB-Stick), dazu Word und PDF. Mit Übungen zu Textelementen, Vorlagen und Rechtschreibung.",
   "farbe": "#0ea5e9",
   "reihenfolge": 545,
   "faecher": [
@@ -33,7 +33,7 @@
     "sections": [
       {
         "label": "✍️ Schreiben",
-        "text": "Oben stehen Titel, »Speichern unter …«, »Öffnen …«, Word und PDF. »Speichern unter …« öffnet in Chrome und Edge den Dialog, in dem du Ordner oder USB-Stick wählst; sonst landet die Datei im Ordner »Downloads«. Die Leiste über dem Blatt hat Fett, Kursiv, Überschriften 1 bis 3, Listen, Zitat, Trennlinie, Tabelle und Bild. Steht der Cursor in einer Tabelle, kommen Knöpfe für Zeilen und Spalten dazu. Links steht die Gliederung aus deinen Kapiteln (Ü1) und Abschnitten (Ü2); ein Klick springt dorthin. Dein Entwurf bleibt in diesem Browser erhalten. Die Rechtschreibprüfung des Browsers unterstreicht unbekannte Wörter."
+        "text": "Beim Öffnen siehst du »Meine Dokumente«: neu anlegen (leer oder als Spielkonzept mit Gerüst), öffnen, umbenennen, kopieren, als Datei herunterladen, löschen, oder eine .md-Datei von der Platte öffnen (auch auf die Seite ziehen). Deine Dokumente bleiben in diesem Browser und werden automatisch gespeichert. Im Dokument gibt es eine Menüleiste wie in einem Schreibprogramm: Datei (Speichern unter … mit Strg+S öffnet in Chrome und Edge den Dialog, in dem du Ordner oder USB-Stick wählst; sonst landet die Datei in »Downloads«), Bearbeiten, Einfügen, Format, Tabelle, Ansicht und Hilfe. Die Leiste über dem Blatt hat Fett, Kursiv, Überschriften 1 bis 3, Listen, Zitat, Trennlinie, Tabelle und Bild. Links steht die Gliederung aus deinen Kapiteln (Ü1) und Abschnitten (Ü2); ein Klick springt dorthin. Die Rechtschreibprüfung des Browsers unterstreicht unbekannte Wörter."
       },
       {
         "label": "🎨 Formatvorlagen",

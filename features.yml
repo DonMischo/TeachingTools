@@ -385,6 +385,7 @@ simulationen:
       - "Allein einen Text schreiben (MBI Kl. 5/6), ohne Raum und Code: Überschriften 1–3, fett, kursiv, durchgestrichen, Listen, Zitat, Trennlinie, Tabellen (Zeilen und Spalten ergänzen und entfernen) und Bilder (beim Einfügen auf 800 px verkleinert, höchstens sechs, stehen in der Datei)"
       - "Gliederung aus Kapiteln (#) und Abschnitten (##) neben dem Text, Klick springt hin; Inhaltsverzeichnis für Word und PDF zuschaltbar"
       - "Formatvorlagen Text, Überschrift 1–3 und Zitat mit je vier Schriften, drei Größen und sechs Farben; eine Änderung gilt für alle Stellen dieser Art und steht im Kopfblock der Datei"
+      - "Menüleiste wie im Pixel-Studio (Datei, Bearbeiten, Einfügen, Format, Tabelle, Ansicht, Hilfe) und Dateiverwaltung »Meine Dokumente«: neu (leer oder Gerüst), öffnen, umbenennen, kopieren, als .md herunterladen, löschen, Datei von der Platte öffnen oder hineinziehen; automatisch im Browser gespeichert"
       - "Als echte .md-Datei speichern (»Speichern unter« in Chrome/Edge, sonst Download) und wieder öffnen; speichern, öffnen, speichern ergibt dieselben Zeichen; Schalter »Markdown dahinter«"
       - Export als Word (.docx, mit echten Formatvorlagen Überschrift 1–3 und Zitat) und PDF (Druckfenster)
       - Entwurf je Person im Browser; Rechtschreibprüfung des Browsers (lang de)
