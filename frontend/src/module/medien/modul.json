@@ -23,7 +23,7 @@
   },
   "station": {
     "config": {
-      "reiter?": "zeitreise|vergleich|flops|galerie|eilbote|sortieren",
+      "reiter?": "zeitreise|vergleich|flops|galerie|eilbote|sortieren|sender",
       "station?": "Station der Zeitreise, die sich öffnet (auch gesperrt), z. B. telegraf"
     },
     "hinweis": "Fortschritt der Zeitreise nur in diesem Browser. Nachrichten (Morse, Fax, Anruf, Pager, SMS) und Höhlenwand gehen an alle aus derselben TaskCrawler-Sitzung.",
@@ -35,7 +35,7 @@
     "sections": [
       {
         "label": "🕰️ Zeitreise",
-        "text": "Oben der Zeitstrahl nach Epochen, darunter die Station: Titel, Geschichte, »Besser fürs Übertragen« und »Der Haken«, ein Übertragungs-Profil (Reichweite, Tempo, Haltbarkeit, Publikum, Zugang) mit Pfeilen gegenüber der Station davor, eine Bildergeschichte »So benutzt man es« und eine kuriose Anekdote. Am Ende eine Frage: Richtig beantwortet schaltet sie die nächste Station und die Fotos der Station frei. Falsche Antworten werden durchgestrichen, man darf weiter raten."
+        "text": "Oben der Zeitstrahl nach Epochen, darunter die Station: Titel, Geschichte, »Besser fürs Übertragen« und »Der Haken«, ein Übertragungs-Profil (Reichweite, Tempo, Haltbarkeit, Publikum, Zugang) mit Pfeilen gegenüber der Station davor, darunter die Medienart (rezeptiv oder interaktiv, wer es betreibt, wer zahlt), eine Bildergeschichte »So benutzt man es« und eine kuriose Anekdote. Am Ende eine Frage: Richtig beantwortet schaltet sie die nächste Station und die Fotos der Station frei. Falsche Antworten werden durchgestrichen, man darf weiter raten."
       },
       {
         "label": "🎮 Ausprobieren",
@@ -47,7 +47,7 @@
       },
       {
         "label": "📈 Vergleich",
-        "text": "Wie lange braucht eine Nachricht für 1000 km — vom Läufer (Tage) bis zur Glasfaser (Millisekunden), logarithmisch. Dazu zwei beliebige Medien im Profil-Duell."
+        "text": "Wie lange braucht eine Nachricht für 1000 km — vom Läufer (Tage) bis zur Glasfaser (Millisekunden), logarithmisch. Dazu zwei beliebige Medien im Profil-Duell, samt Nutzung, Betreiber und Bezahlung beider Seiten."
       },
       {
         "label": "🪦 Flop-Museum",
@@ -63,11 +63,15 @@
       },
       {
         "label": "🏆 Erfolge",
-        "text": "41 Erfolge: für geschaffte Stationen, ganze Epochen, das Flop-Museum, jede gelöste Mitmach-Demo (z. B. SOS morsen, drei Dias richtig einlegen, Staffel unter 10 Tagen) und Bestwerte in den Spielen. Neue Erfolge blenden kurz ein; alle stehen auch in der Übersicht »Erfolge«."
+        "text": "57 Erfolge: für geschaffte Stationen, ganze Epochen, das Flop-Museum, jede gelöste Mitmach-Demo (z. B. SOS morsen, drei Dias richtig einlegen, Staffel unter 10 Tagen) und die drei Spiele (Bestwerte, bei »Wer sendet, wer zahlt?« das Durchspielen und höchstens zwei Fehler). Neue Erfolge blenden kurz ein; alle stehen auch in der Übersicht »Erfolge«."
       },
       {
         "label": "🧩 Wer war zuerst?",
         "text": "Fünf Medien nach dem Jahr ordnen (oben das älteste). Zählt die Serie fehlerfreier Runden."
+      },
+      {
+        "label": "📡 Wer sendet, wer zahlt?",
+        "text": "Medienarten sortieren: Zwölf Karten mit erfundenen Angeboten aus dem Alltag (Kindernachrichten, Privatsender, Zeitung, Streamingdienst, Messenger, Kurzvideo-App …) kommen zweimal. Runde 1: rezeptiv (nur aufnehmen) oder interaktiv (mitmachen, und es kommt etwas zurück)? Runde 2: Wer zahlt, also Rundfunkbeitrag (öffentlich-rechtlich), Werbung (privat), Abo oder Kaufpreis, oder die eigenen Daten? Der Hinweis steht im Kartentext. Eine falsch gelegte Karte kommt mit einer Erklärung zurück unter den Stapel. Einen Punkt gibt jede Karte, die beim ersten Versuch stimmt (höchstens 24); gespeichert werden zwei Erfolge: durchgespielt und höchstens zwei Fehler."
       },
       {
         "label": "💾 Speichern",

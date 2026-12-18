@@ -7,7 +7,7 @@ const GRUPPEN: { id: MedienErfolg["gruppe"]; text: string }[] = [
   { id: "Zeitreise", text: "Für geschaffte Stationen der Zeitreise." },
   { id: "Epochen", text: "Für jede Epoche, deren Stationen du alle geschafft hast." },
   { id: "Ausprobiert", text: "Für gelöste Mitmach-Demos an den Stationen (»Probier's aus«)." },
-  { id: "Spiele", text: "Für die Spiele »Eilbote« und »Wer war zuerst?«." },
+  { id: "Spiele", text: "Für die Spiele »Eilbote«, »Wer war zuerst?« und »Wer sendet, wer zahlt?«." },
 ];
 
 export default function Erfolge({ f }: { f: Fortschritt }) {

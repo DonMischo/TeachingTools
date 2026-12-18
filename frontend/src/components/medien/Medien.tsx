@@ -5,7 +5,8 @@
  * haltbarer oder zu mehr Menschen?
  *
  * Kennenlernen: Zeitreise (Stationen nacheinander freischalten), Vergleich, Flop-Museum, Galerie
- * Anwenden:     Eilbote (welches Medium passt?), Wer war zuerst? (sortieren)
+ * Anwenden:     Eilbote (welches Medium passt?), Wer war zuerst? (sortieren),
+ *               Wer sendet, wer zahlt? (Medienarten: rezeptiv/interaktiv, Geld)
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api, type MausZugang } from "@/lib/api";
@@ -22,6 +23,7 @@ import Vergleich from "./Vergleich";
 import FlopMuseum from "./FlopMuseum";
 import Eilbote from "./Eilbote";
 import WerWarZuerst from "./WerWarZuerst";
+import WerSendet from "./WerSendet";
 import Posteingang from "./Posteingang";
 import { MedienLiveKontext, useMedienLive, type LiveZugang } from "@/lib/medien/live";
 import { useAuth } from "@/contexts/AuthContext";
@@ -41,6 +43,7 @@ export const REITER = [
   { id: "galerie", ebene: "kennen", icon: "📷", label: "Galerie" },
   { id: "eilbote", ebene: "anwenden", icon: "🏃", label: "Eilbote" },
   { id: "sortieren", ebene: "anwenden", icon: "🧩", label: "Wer war zuerst?" },
+  { id: "sender", ebene: "anwenden", icon: "📡", label: "Wer sendet, wer zahlt?" },
   { id: "erfolge", ebene: "anwenden", icon: "🏆", label: "Erfolge" },
 ] as const;
 
@@ -56,7 +59,7 @@ const chip = (an: boolean) =>
  * "konto" für Angemeldete, der Gast-Zugang (Code + Token) für Gäste. Ohne
  * (Offline-Datei, TaskCrawler-Station) bleibt er in diesem Browser.
  *
- * `vorgabe` (TaskCrawler-Station, Link ?station=): { reiter?: "zeitreise" | "vergleich" | "flops" | "galerie" | "eilbote" | "sortieren",
+ * `vorgabe` (TaskCrawler-Station, Link ?station=): { reiter?: "zeitreise" | "vergleich" | "flops" | "galerie" | "eilbote" | "sortieren" | "sender",
  *   station?: Id einer Station — die Zeitreise öffnet dort, auch wenn sie noch gesperrt wäre }
  */
 export default function Medien({ action, vorgabe, speicher, live, sitzungFrei }: {
@@ -180,6 +183,7 @@ export default function Medien({ action, vorgabe, speicher, live, sitzungFrei }:
       )}
       {reiter === "eilbote" && <Eilbote rekord={f.eilbote} aendere={aendere} />}
       {reiter === "sortieren" && <WerWarZuerst rekord={f.sortieren} aendere={aendere} />}
+      {reiter === "sender" && <WerSendet />}
       {reiter === "erfolge" && <Erfolge f={f} />}
       {neuerErfolg && (
         <button onClick={() => { setReiter("erfolge"); setNeuerErfolg(null); }} className="fixed bottom-4 left-4 z-50 card p-3 shadow-xl text-sm text-left max-w-xs border-2 border-accent">

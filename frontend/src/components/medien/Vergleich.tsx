@@ -1,7 +1,8 @@
 "use client";
-/** Wie schnell wurde die Nachricht? Logarithmische Balken für 1000 km, dazu zwei Medien im Profil-Vergleich. */
+/** Wie schnell wurde die Nachricht? Logarithmische Balken für 1000 km, dazu zwei Medien im Profil-Vergleich (mit Medienart: Nutzung, Betreiber, wer zahlt). */
 import { useState } from "react";
 import { MEDIEN, PROFIL_ACHSEN, epoche, jahrKurz } from "@/lib/medien/medien";
+import { MEDIENART_ZEILEN, MedienartPillen } from "./Medienart";
 
 export function dauerText(s: number): string {
   if (s >= 86400) return `${Math.round(s / 86400)} Tage`;
@@ -63,6 +64,19 @@ export default function Vergleich() {
               </div>
             );
           })}
+          {MEDIENART_ZEILEN.map(z => (
+            <div key={z.id} className="grid grid-cols-1 sm:grid-cols-[1fr_7rem_1fr] items-start gap-1.5 sm:gap-2 text-sm" title={z.frage}>
+              {/* schmal: Überschrift, darunter je Medium eine Zeile mit seinem Zeichen; breit: wie bei den Balken links und rechts */}
+              <div className="flex flex-wrap items-center sm:justify-end gap-1"><span className="sm:hidden" aria-hidden>{ma.icon}</span><MedienartPillen a={ma.medienart} zeile={z} /></div>
+              <span className="order-first sm:order-none text-center font-bold">{z.icon} {z.name}</span>
+              <div className="flex flex-wrap items-center gap-1"><span className="sm:hidden" aria-hidden>{mb.icon}</span><MedienartPillen a={mb.medienart} zeile={z} /></div>
+            </div>
+          ))}
+        </div>
+        <div className="grid sm:grid-cols-2 gap-3 text-xs text-muted">
+          {[ma, mb].map((m, i) => (
+            <p key={i}><b className="text-fg">{m.icon} {m.name}:</b> {m.medienart.warum} {m.medienart.geld}</p>
+          ))}
         </div>
         <p className="text-sm">
           <b>{ma.name}</b> ({ma.jahrText}) gegen <b>{mb.name}</b> ({mb.jahrText}): {summe(mb) > summe(ma) ? `${mb.name} punktet in ${besserIn(mb, ma)} von 5 Bereichen.` : summe(mb) < summe(ma) ? `${ma.name} punktet in ${besserIn(ma, mb)} von 5 Bereichen.` : "Unentschieden — jedes hat seine Stärken."}

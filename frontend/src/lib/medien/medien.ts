@@ -6,6 +6,7 @@
  * Jahreszahlen: negativ = v. Chr. Wo die Forschung streitet oder es eine
  * Sage ist, steht das im Text (»angeblich«, »Legende«).
  */
+import { MEDIENARTEN, type Medienart } from "./medienarten";
 
 export type EpocheId = "urzeit" | "antike" | "mittelalter" | "neuzeit" | "industrie" | "modern" | "digital" | "heute";
 
@@ -79,11 +80,13 @@ export interface Medium {
   flop?: Flop;
   /** Jahr unsicher → nicht im Sortierspiel */
   unsicher?: boolean;
+  /** rezeptiv oder interaktiv, wer es betreibt und wer zahlt (medienarten.ts) */
+  medienart: Medienart;
 }
 
 const MIN = 60, STD = 3600, TAG = 86400;
 
-const ROH: Medium[] = [
+const ROH: Omit<Medium, "medienart">[] = [
   // ───────────── Urzeit ─────────────
   {
     id: "hoehle", name: "Höhlenmalerei", icon: "🦬", jahr: -40000, jahrText: "vor über 40 000 Jahren", epoche: "urzeit", art: "Bild", demo: "hoehlenwand", unsicher: true,
@@ -1407,7 +1410,7 @@ const ROH: Medium[] = [
 ];
 
 /** chronologisch (stabil: gleiche Jahre behalten ihre Reihenfolge) */
-export const MEDIEN: Medium[] = [...ROH].sort((a, b) => a.jahr - b.jahr);
+export const MEDIEN: Medium[] = ROH.map(m => ({ ...m, medienart: MEDIENARTEN[m.id] })).sort((a, b) => a.jahr - b.jahr);
 
 export const medium = (id: string): Medium | undefined => MEDIEN.find(m => m.id === id);
 export const epoche = (id: EpocheId): Epoche => EPOCHEN.find(e => e.id === id)!;

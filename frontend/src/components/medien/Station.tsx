@@ -1,7 +1,8 @@
 "use client";
 /**
  * Eine Station der Zeitreise: Titelbild, Geschichte, »besser / Haken«,
- * Übertragungs-Profil im Vergleich zur Station davor, Bildergeschichte
+ * Übertragungs-Profil im Vergleich zur Station davor (darunter die Medienart:
+ * rezeptiv oder interaktiv, Betreiber, wer zahlt), Bildergeschichte
  * zur Bedienung, Mitmach-Demo, Kurioses — und die Frage, die weiterschaltet.
  */
 import { useEffect, useState } from "react";
@@ -10,6 +11,7 @@ import { bilderZu, nachweisFuer } from "@/lib/medien/galerie";
 import { mitStation, type Aenderung } from "@/lib/medien/fortschritt";
 import { BildStreifen } from "@/components/galerie/FotoGalerie";
 import { DEMOS } from "./demos";
+import MedienartBlock from "./Medienart";
 import { krabbeln } from "@/lib/krabbler";
 
 export default function Station({ m, geschafft, aendere, weiter }: {
@@ -123,6 +125,7 @@ function Profil({ m, davor, farbe }: { m: Medium; davor?: Medium; farbe: string 
           </div>
         );
       })}
+      <MedienartBlock a={m.medienart} />
     </section>
   );
 }

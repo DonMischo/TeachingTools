@@ -42,9 +42,16 @@ export const ERPROBT = [
   { id: "qrcode", icon: "🔲", name: "Code geknackt", text: "Lies einen QR-Code mit dem Handy und trag den Text richtig ein — einen geschickten oder den Geheimcode." },
   { id: "notruf", icon: "🚨", name: "Notruf geübt", text: "Wähl 112 oder 110 und beantworte der Leitstelle alle W-Fragen." },
   { id: "nachricht", icon: "📬", name: "Post für dich", text: "Schick in einer Sitzung jemandem eine Nachricht mit einem alten Medium." },
+  // Spiel »Wer sendet, wer zahlt?« (lib/medien/sender.ts): kein Bestwert, sondern zwei Marken
+  { id: "sender", icon: "📡", name: "Durchblick", text: "Sortier bei »Wer sendet, wer zahlt?« alle Karten in beiden Runden.", spiel: true },
+  { id: "sender-profi", icon: "💶", name: "Folge dem Geld", text: "Schaff »Wer sendet, wer zahlt?« mit höchstens zwei Fehlern.", spiel: true },
 ] as const;
 export type ErprobtId = (typeof ERPROBT)[number]["id"];
 export const ERPROBT_IDS = new Set<string>(ERPROBT.map(e => e.id));
+/** Gehört die Marke zu einem Spiel statt zu einer Demo an einer Station? */
+export const istSpiel = (e: (typeof ERPROBT)[number]) => "spiel" in e;
+/** Nur die Mitmach-Demos an den Stationen */
+export const DEMO_AUFGABEN = ERPROBT.filter(e => !istSpiel(e));
 
 /** Meldet: diese Demo ist gelöst. Ohne Medien drumherum (Tests, Einzelaufruf) passiert nichts. */
 export const ErprobtKontext = createContext<(id: ErprobtId) => void>(() => {});

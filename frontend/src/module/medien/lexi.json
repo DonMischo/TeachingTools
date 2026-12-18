@@ -13,7 +13,7 @@
         {
           "id": "reihenfolge",
           "titel": "Eine gute Reihenfolge",
-          "text": "Fang mit der »🕰️ Zeitreise« an. Danach kommen »📈 Vergleich«, »🪦 Flop-Museum« und »📷 Galerie«. Zum Üben gibt es »🏃 Eilbote« und »🧩 Wer war zuerst?«.",
+          "text": "Fang mit der »🕰️ Zeitreise« an. Danach kommen »📈 Vergleich«, »🪦 Flop-Museum« und »📷 Galerie«. Zum Üben gibt es »🏃 Eilbote«, »🧩 Wer war zuerst?« und »📡 Wer sendet, wer zahlt?«.",
           "achte": "Oben sind die Reiter in zwei Gruppen geteilt: Kennenlernen und Anwenden. Starte bei Kennenlernen."
         },
         {
@@ -60,6 +60,12 @@
           "achte": "Wenn der Balken »Publikum« hoch ist: Ist das eher ein Massenmedium oder ein Individualmedium?"
         },
         {
+          "id": "medienart",
+          "titel": "Nur aufnehmen oder mitmachen?",
+          "text": "Unter den Balken stehen drei Zeilen. »Nutzung« sagt, ob das Medium rezeptiv ist, du also nur liest, hörst oder zuschaust, oder interaktiv: Du machst mit, und es kommt etwas zurück. Darunter steht, wer es betreibt und wer zahlt.",
+          "achte": "Lies die Zeile »Wer zahlt?«. Zahlst du Geld, zahlt jemand anderes, oder zahlst du mit deinen Daten?"
+        },
+        {
           "id": "frage",
           "titel": "Die Frage zur Station",
           "text": "Zum Schluss jeder Station gibt es eine Frage. Wenn du sie richtig beantwortest, geht die nächste Station auf.",
@@ -81,7 +87,7 @@
         {
           "id": "duell",
           "titel": "Zwei Medien im Duell",
-          "text": "Hier stellst du zwei Medien gegeneinander. Für fünf Eigenschaften siehst du, wer vorne liegt.",
+          "text": "Hier stellst du zwei Medien gegeneinander. Für fünf Eigenschaften siehst du, wer vorne liegt. Darunter steht für beide, wie man sie nutzt, wer sie betreibt und wer zahlt.",
           "achte": "Wähle zum Beispiel Buchdruck gegen Smartphone. Bei welcher Eigenschaft ist der Unterschied am kleinsten?"
         },
         {
@@ -183,6 +189,31 @@
           "titel": "Das Jahr der Station",
           "text": "Viele Medien wurden früher erfunden, als sie bekannt wurden. Es zählt das Jahr der Zeitreise-Station.",
           "achte": "Nach dem Prüfen stehen die Jahre dabei. Welches Ergebnis hat dich überrascht?"
+        }
+      ]
+    },
+    {
+      "id": "sender",
+      "titel": "Wer sendet, wer zahlt?",
+      "ort": "sender",
+      "schritte": [
+        {
+          "id": "nutzung",
+          "titel": "Runde 1: Wie benutzt du es?",
+          "text": "Oben liegt eine Karte mit einem Medium aus dem Alltag. Du tippst auf das Fach, in das sie gehört. Rezeptiv heißt: Du nimmst nur auf. Interaktiv heißt: Du machst selbst mit, und es kommt etwas zurück.",
+          "achte": "Frag dich bei jeder Karte: Kann ich hier etwas zurückschicken, oder reagiert es auf mich?"
+        },
+        {
+          "id": "geld",
+          "titel": "Runde 2: Wer zahlt?",
+          "text": "Dieselben Karten kommen noch einmal. Jetzt geht es ums Geld: Rundfunkbeitrag, Werbung, Abo oder Kaufpreis, oder deine Daten. Öffentlich-rechtliche Sender bezahlen alle Haushalte gemeinsam, private Sender leben von Werbung.",
+          "achte": "Der Hinweis steht im Text der Karte. Kostet etwas nichts und sammelt viel über dich, dann zahlst du mit deinen Daten."
+        },
+        {
+          "id": "zurueck",
+          "titel": "Wenn eine Karte zurückkommt",
+          "text": "Liegt eine Karte falsch, kommt sie mit einer Erklärung zurück unter den Stapel. Punkte gibt es für jede Karte, die beim ersten Versuch stimmt.",
+          "achte": "Denk an drei Sachen, die du gestern benutzt hast. Wer bezahlt sie?"
         }
       ]
     },
