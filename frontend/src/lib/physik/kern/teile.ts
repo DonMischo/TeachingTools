@@ -296,7 +296,55 @@ export const TEILE: TeilTyp[] = [
       schluessel: "geschlossen", name: "Schalter", einheit: "", standard: 1, min: 0, max: 1, bedienung: true,
       optionen: [{ wert: 0, name: "offen" }, { wert: 1, name: "geschlossen" }],
     },
+    {
+      // Als Taster schaltet ihn, was ihn berührt: eine Kugel, ein Hebel, ein
+      // Gewicht. Die Stellung im Versuch folgt dann der Mechanik, nicht der Hand.
+      schluessel: "betaetigung", name: "Betätigung", einheit: "", standard: 0, min: 0, max: 1,
+      optionen: [{ wert: 0, name: "von Hand" }, { wert: 1, name: "durch Berührung" }],
+    },
+    {
+      schluessel: "rastet", name: "Nach dem Drücken", einheit: "", standard: 0, min: 0, max: 1,
+      optionen: [{ wert: 0, name: "springt zurück" }, { wert: 1, name: "bleibt geschlossen" }],
+    },
   ]),
+  {
+    art: "bimetall",
+    name: "Bimetall",
+    icon: "🌡️",
+    parameter: [
+      { schluessel: "laenge", name: "Länge", einheit: "m", standard: 0.16, min: 0.04, max: 0.6 },
+      { schluessel: "dicke", name: "Dicke", einheit: "m", standard: 0.004, min: 0.001, max: 0.02 },
+      {
+        // Zwei Metalle mit verschiedener Ausdehnung, aufeinandergewalzt: warm
+        // wird der Streifen auf der einen Seite länger und krümmt sich. Hier
+        // als starre Fahne, deren Winkel mit der Erwärmung wächst.
+        schluessel: "biegung", name: "Biegung in rad je Kelvin", einheit: "", standard: 0.01, min: 0, max: 0.1,
+      },
+      {
+        // Ein Thermostat schaltet nicht schleichend, sondern springt um.
+        schluessel: "schwelle", name: "Springt um bei", einheit: "K", standard: 30, min: 2, max: 200,
+      },
+      { ...MASSE_VORGABE, standard: 0.012 },
+      STOFF(1),
+    ],
+    formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "laenge", 0.16), h: w(t, "dicke", 0.004) }],
+    volumen: t => w(t, "laenge", 0.16) * w(t, "dicke", 0.004) * 0.01,
+  },
+  {
+    art: "glocke",
+    name: "Glocke",
+    icon: "🔔",
+    parameter: [
+      {
+        // Die Tonhöhe steht an der Glocke: f = 880 Hz ist ein a″.
+        schluessel: "frequenz", name: "Tonhöhe", einheit: "Hz", standard: 880, min: 100, max: 4000,
+      },
+      { ...MASSE_VORGABE, standard: 0.2 },
+    ],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.06, h: 0.08 }],
+    volumen: () => 0.06 * 0.08 * 0.04,
+  },
+
   elektrisch("motor", "Motor", "⚡", 0.14, 0.1, 0.4, [
     { schluessel: "widerstand", name: "Ankerwiderstand", einheit: "Ohm", standard: 2, min: 0.1, max: 200 },
     {
@@ -344,6 +392,7 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   // den man einstellt — sie haben deshalb gar keine Werkstoffwahl.
   if (istElektrisch(t.art)) return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
+  if (t.art === "glocke") return { reibung: 0.3, sprung: 0.3, farbe: "#fbbf24" };
   if (t.art === "spiegel") return { reibung: 0.2, sprung: 0.2, farbe: "#e2e8f0" };
   const s = feststoff(w(t, "stoff", 0));
   return { reibung: s.reibung, sprung: s.sprung, farbe: s.farbe };

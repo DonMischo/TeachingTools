@@ -31,6 +31,26 @@ import { Optik, istLeuchte, type Strahlstueck } from "./optik";
 import { Waermenetz } from "./waerme";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
 
+/** Aufsummierte Energieflüsse, in Joule. */
+export interface Bilanz {
+  /** Was die Batterien abgegeben haben. */
+  quelle: number;
+  /** Was Strahler, Lämpchen, Widerstände und Motoren aufgenommen haben. */
+  verbraucht: number;
+  /** Was als Licht hinausging. */
+  licht: number;
+  /** Was Strahlen irgendwo abgegeben haben, wo sie auftrafen. */
+  aufgenommen: number;
+  /** Alles, was zu Wärme wurde. */
+  waerme: number;
+  /** Was in den Batterien selbst verloren ging (I²·Rᵢ) — schon in `quelle` enthalten. */
+  innen: number;
+}
+
+/** Wie weit ein Bimetall ohne Umspringen höchstens biegt, und wohin es springt. */
+const BIEGE_MAX = 0.3;
+const SCHNAPPWINKEL = 1.0;
+
 export const TAKT = 1 / 60;
 export const UNTERSCHRITTE = 8;
 /**
@@ -119,6 +139,13 @@ export class Welt {
   private ereignisse: Ereignis[] = [];
   private zeit = 0;
   private zerstoert = false;
+  /** Bimetallstreifen: sein Gelenk und ob er gerade umgesprungen ist. */
+  private bimetalle = new Map<string, { gelenk: b2JointId; schnappt: boolean }>();
+  /** Taster, die nach dem Drücken geschlossen bleiben. */
+  private eingerastet = new Set<string>();
+  private kontaktPuffer = Array.from({ length: 16 }, () => new b2.b2ContactData());
+  /** Was bisher an Energie geflossen ist, in Joule — das Zahlenwerk fürs Energiebuch. */
+  private bilanz: Bilanz = { quelle: 0, verbraucht: 0, licht: 0, aufgenommen: 0, waerme: 0, innen: 0 };
 
   constructor(private aufbau: Aufbau) {
     b2.b2CreateWorldArray();
@@ -243,7 +270,12 @@ export class Welt {
         d.motorSpeed = moment > 0 ? (v.werte.drehzahl ?? 0) : 0;
         d.maxMotorTorque = moment > 0 ? moment : reibung;
       }
+      // Ein Bimetall dreht sich nicht frei, sondern wird von seiner Erwärmung
+      // gebogen: ein Motor, der auf den Winkel zielt, den `biege` ausrechnet.
+      const bimetall = eB.teil !== null && this.aufbau.teile.find(x => x.id === eB.teil)?.art === "bimetall" ? eB.teil : null;
+      if (bimetall) { d.enableMotor = true; d.motorSpeed = 0; d.maxMotorTorque = 5; }
       joint = b2.b2CreateRevoluteJoint(this.id, d);
+      if (bimetall) this.bimetalle.set(bimetall, { gelenk: joint, schnappt: false });
     } else if (v.art === "schraube") {
       const d = b2.b2DefaultWeldJointDef();
       d.bodyIdA = a; d.bodyIdB = b;
@@ -418,6 +450,8 @@ export class Welt {
     // man sie hinterher, meldeten sie null Newton und nichts risse je.
     this.pruefeAusloeser();
     this.wickle();
+    this.bediene();
+    this.biege();
     this.treibeMotoren();
     // Licht braucht keine Zeit: die Bahnen werden bei jedem Takt neu verfolgt,
     // und wo ein Strahl endet, steht schon die nächste Wärmequelle.
@@ -427,6 +461,7 @@ export class Welt {
       return z ? { pos: { x: z.x, y: z.y }, winkel: z.winkel } : { pos: t.pos, winkel: t.winkel };
     }, id => this.lichtleistung(id));
     this.sammleWaerme();
+    this.buchEnergie();
     this.waerme.rechne(TAKT, id => this.waermequellen.get(id) ?? 0);
     b2.b2World_Step(this.id, TAKT, UNTERSCHRITTE);
     // Die Seile über Rollen danach: der Löser hat die Schwerkraft schon in den
@@ -558,6 +593,80 @@ export class Welt {
       const enden = [v.a.teil, v.b.teil].filter((x): x is string => x !== null);
       for (const teil of enden) zu(teil, leistung / enden.length);
     }
+  }
+
+  /**
+   * Die Taster: ein Schalter, den etwas berührt, ist geschlossen.
+   *
+   * Gefragt wird Box2D, ob der Körper gerade einen anderen berührt — der
+   * Boden zählt nicht, sonst wäre jeder Taster am Tisch von Anfang an gedrückt.
+   * Mit `rastet` bleibt er nach dem ersten Druck zu, wie ein Schnappschalter.
+   */
+  private bediene() {
+    for (const t of this.aufbau.teile) {
+      if (t.art !== "schalter" || this.teilWert(t.id, "betaetigung") !== 1) continue;
+      const koerper = this.koerper.get(t.id);
+      if (!koerper) continue;
+      const n = b2.b2Body_GetContactData(koerper, this.kontaktPuffer, this.kontaktPuffer.length);
+      let beruehrt = false;
+      for (let i = 0; i < n && !beruehrt; i++) {
+        const a = b2.b2Body_GetUserData(b2.b2Shape_GetBody(this.kontaktPuffer[i].shapeIdA)) as string;
+        const b = b2.b2Body_GetUserData(b2.b2Shape_GetBody(this.kontaktPuffer[i].shapeIdB)) as string;
+        const anderes = a === t.id ? b : a;
+        beruehrt = anderes !== "boden";
+      }
+      if (beruehrt && this.teilWert(t.id, "rastet") === 1) this.eingerastet.add(t.id);
+      this.setzeTeilWert(t.id, { geschlossen: beruehrt || this.eingerastet.has(t.id) ? 1 : 0 });
+    }
+  }
+
+  /**
+   * Die Bimetalle: wärmer heißt stärker gebogen, und ab der Schwelle springt
+   * der Streifen um. Beides ist ein Motor, der auf einen Winkel zielt; langsam
+   * unterhalb der Schwelle, schnell darüber — so schlägt er an, statt anzuschleichen.
+   */
+  private biege() {
+    for (const [id, b] of this.bimetalle) {
+      const dT = this.waerme.uebertemperatur(id);
+      const schwelle = this.teilWert(id, "schwelle") ?? 30;
+      // Mit Hysterese, sonst klapperte er an der Schwelle.
+      if (!b.schnappt && dT >= schwelle) b.schnappt = true;
+      else if (b.schnappt && dT <= schwelle - 8) b.schnappt = false;
+      const gedreht = (this.umdrehung.get(id) ?? 0) - (this.anfangsWinkel.get(id) ?? 0);
+      const ziel = b.schnappt ? SCHNAPPWINKEL : Math.min(BIEGE_MAX, (this.teilWert(id, "biegung") ?? 0.01) * Math.max(0, dT));
+      const vmax = b.schnappt ? 12 : 1;
+      b2.b2RevoluteJoint_SetMotorSpeed(b.gelenk, Math.max(-vmax, Math.min(vmax, 20 * (ziel - gedreht))));
+    }
+  }
+
+  /** Ob ein Bimetall gerade umgesprungen ist. */
+  bimetallSchnappt(id: string): boolean {
+    return this.bimetalle.get(id)?.schnappt ?? false;
+  }
+
+  /** Bucht die Leistungen dieses Takts: wohin die Energie geht, ist das Energiebuch. */
+  private buchEnergie() {
+    const b = this.bilanz;
+    for (const t of this.aufbau.teile) {
+      b.aufgenommen += this.optik.aufgenommen(t.id) * TAKT;
+      b.licht += this.lichtleistung(t.id) * TAKT;
+      b.waerme += (this.waermequellen.get(t.id) ?? 0) * TAKT;
+      if (!istElektrisch(t.art)) continue;
+      const p = Math.abs(this.kreis.messung(t.id).leistung);
+      if (t.art === "batterie") {
+        // Die Klemmenleistung ist, was nach außen geht; der Innenwiderstand
+        // verheizt zusätzlich I²·Rᵢ — beides kommt aus der Batterie.
+        const verlust = this.kreis.messung(t.id).strom ** 2 * (t.werte.innenwiderstand ?? 0);
+        b.quelle += (p + verlust) * TAKT;
+        b.innen += verlust * TAKT;
+      }
+      else b.verbraucht += p * TAKT;
+    }
+  }
+
+  /** Die Energieflüsse seit Beginn des Versuchs. */
+  energie(): Bilanz {
+    return { ...this.bilanz };
   }
 
   /** Wie viel Licht eine Leuchte gerade abgibt, in Watt. */

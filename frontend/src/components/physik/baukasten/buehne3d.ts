@@ -121,7 +121,7 @@ export class Buehne3D {
         composer = new EffectComposer(renderer);
         composer.setSize(breite, hoehe);
         composer.addPass(new RenderPass(scene, kamera));
-        composer.addPass(new UnrealBloomPass(new THREE.Vector2(breite, hoehe), 0.7, 0.55, 0.92));
+        composer.addPass(new UnrealBloomPass(new THREE.Vector2(breite, hoehe), 0.4, 0.45, 0.95));
         composer.addPass(new OutputPass());
       } catch {
         composer = null;
@@ -446,7 +446,7 @@ export class Buehne3D {
       m.rotation.z = Math.atan2(dy, dx);
       const dicke = 0.006 + Math.min(0.012, Math.sqrt(s.leistung) * 0.0012);
       m.scale.set(Math.max(1e-4, laenge), dicke, 1);
-      const hell = Math.min(3, 0.6 + Math.sqrt(s.leistung) * 0.35);
+      const hell = Math.min(1.3, 0.3 + Math.sqrt(s.leistung) * 0.16);
       (m.material as InstanceType<T3["MeshBasicMaterial"]>).color.setRGB(hell, hell * 0.86, hell * 0.5);
     });
   }

@@ -76,7 +76,11 @@ const NAMEN: Record<string, string> = {
   kugel: "Kugel", klotz: "Klotz", brett: "Brett", stange: "Stange", scheibe: "Scheibe", zahnrad: "Zahnrad",
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
+  bimetall: "Bimetall", glocke: "Glocke",
 };
+
+/** Die Schallgeschwindigkeit in Luft bei 20 °C, in m/s. */
+const SCHALL = 343;
 
 export class Beobachter {
   private nr = 0;
@@ -84,6 +88,7 @@ export class Beobachter {
   /** Flankenzustand je Messgröße (`strom:lampe1`): schon ausgelöst? */
   private scharf = new Map<string, boolean>();
   private schalter = new Map<string, number>();
+  private umgesprungen = new Map<string, boolean>();
 
   constructor(private aufbau: Aufbau) {
     for (const t of aufbau.teile) if (t.art === "schalter") this.schalter.set(t.id, t.werte.geschlossen ?? 1);
@@ -91,7 +96,9 @@ export class Beobachter {
 
   private name(id: string | null | undefined): string {
     if (!id) return "Wand";
+    if (id === "boden") return "Boden";
     const t = this.aufbau.teile.find(x => x.id === id);
+    if (t?.art === "schalter" && t.werte.betaetigung === 1) return "Taster";
     return t ? (NAMEN[t.art] ?? t.art) : id;
   }
 
@@ -125,9 +132,13 @@ export class Beobachter {
         // Gegen die Wand (Masse 0 = kein Teil) zählt nur die bewegte Masse.
         const m = ma > 0 && mb > 0 ? (ma * mb) / (ma + mb) : Math.max(ma, mb);
         const ek = 0.5 * m * e.tempo ** 2;
+        // Wer sich schneller bewegt, trifft: »Kugel trifft Brett«, nicht umgekehrt.
+        // Eine Wippe dreht sich nur: ihre Drehung zählt mit, grob mit dem Hebelarm einer halben Armlänge.
+        const schnell = (id: string) => { const z = welt.zustand(id); return z ? Math.hypot(z.vx, z.vy) + Math.abs(z.omega) * 0.3 : 0; };
+        const [wer, wen] = schnell(e.b) > schnell(e.a) ? [e.b, e.a] : [e.a, e.b];
         mach({
-          art: "stoss", ort: e.ort, von: e.a, nach: e.b,
-          titel: `${this.name(e.a)} trifft ${this.name(e.b)}`,
+          art: "stoss", ort: e.ort, von: wer, nach: wen,
+          titel: `${this.name(wer)} trifft ${this.name(wen)}`,
           werte: [
             { name: "Aufprallgeschwindigkeit", wert: e.tempo, einheit: "m/s" },
             { name: "wirksame Masse", wert: m, einheit: "kg" },
@@ -139,6 +150,25 @@ export class Beobachter {
             ergebnis: `${zahl(ek)} J`,
           },
         });
+        // Eine Glocke, die getroffen wird, klingt: ihre Tonhöhe steht an ihr.
+        const glocke = [e.a, e.b].map(id => this.aufbau.teile.find(x => x.id === id)).find(x => x?.art === "glocke");
+        if (glocke) {
+          const f = glocke.werte.frequenz ?? 880;
+          mach({
+            art: "schwingung", ort: e.ort, von: glocke.id,
+            titel: "Glocke klingt",
+            werte: [
+              { name: "Tonhöhe", wert: f, einheit: "Hz" },
+              { name: "Schwingungsdauer", wert: 1 / f, einheit: "s" },
+              { name: "Wellenlänge in Luft", wert: SCHALL / f, einheit: "m" },
+            ],
+            rechnung: {
+              formel: "λ = c / f",
+              eingesetzt: `${zahl(SCHALL)} m/s / ${zahl(f)} Hz`,
+              ergebnis: `${zahl(SCHALL / f)} m`,
+            },
+          });
+        }
       } else if (e.art === "bruch") {
         mach({
           art: "bruch", ort: e.ort, von: e.verbinder,
@@ -163,11 +193,34 @@ export class Beobachter {
       this.schalter.set(id, jetzt);
       mach({
         art: "kontakt", ort: this.ort(welt, id), von: id,
-        titel: jetzt ? "Schalter schließt" : "Schalter öffnet",
+        titel: this.aufbau.teile.find(x => x.id === id)?.werte.betaetigung === 1
+          ? (jetzt ? "Taster wird gedrückt" : "Taster springt zurück")
+          : (jetzt ? "Schalter schließt" : "Schalter öffnet"),
         werte: [{ name: "Stellung", wert: jetzt, einheit: "" }],
         rechnung: jetzt
           ? { formel: "R_Schalter ≈ 0", eingesetzt: "Kontakt geschlossen", ergebnis: "Strom kann fließen" }
           : { formel: "R_Schalter → ∞", eingesetzt: "Kontakt offen", ergebnis: "Stromkreis unterbrochen" },
+      });
+    }
+
+    // Bimetall: der Streifen springt um, sobald seine Schwelle erreicht ist.
+    for (const teil of this.aufbau.teile) {
+      if (teil.art !== "bimetall") continue;
+      const jetzt = welt.bimetallSchnappt(teil.id);
+      if (jetzt === (this.umgesprungen.get(teil.id) ?? false)) continue;
+      this.umgesprungen.set(teil.id, jetzt);
+      const dT = welt.uebertemperatur(teil.id);
+      const schwelle = teil.werte.schwelle ?? 30;
+      mach({
+        art: "kontakt", ort: this.ort(welt, teil.id), von: teil.id,
+        titel: jetzt ? "Bimetall springt um" : "Bimetall springt zurück",
+        werte: [
+          { name: "Erwärmung", wert: dT, einheit: "K" },
+          { name: "Schwelle", wert: schwelle, einheit: "K" },
+        ],
+        rechnung: jetzt
+          ? { formel: "ΔT ≥ ΔT_Schwelle", eingesetzt: `${zahl(dT)} K ≥ ${zahl(schwelle)} K`, ergebnis: "springt um" }
+          : { formel: "ΔT ≤ ΔT_Schwelle − 8 K", eingesetzt: `${zahl(dT)} K ≤ ${zahl(schwelle - 8)} K`, ergebnis: "springt zurück" },
       });
     }
 

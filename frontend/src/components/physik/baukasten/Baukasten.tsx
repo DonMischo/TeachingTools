@@ -37,6 +37,8 @@ import type { Blick, Punkt } from "@/lib/physik/typen";
 import { Buehne, type Auswahl, type Bild, type Tafel } from "./buehne";
 import { Buehne3D } from "./buehne3d";
 import { EreignisKarte, Pins, Zeitleiste } from "./Ereignisse";
+import { Energiebuch } from "./Energiebuch";
+import { klingeln } from "./klang";
 import { Inspektor } from "./Inspektor";
 import Schreiber from "./Schreiber";
 
@@ -96,6 +98,9 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
   const [gewaehlteE, setGewaehlteE] = useState<number | null>(null);
   const [ansicht3d, setAnsicht3d] = useState(false);
   const [spulbar, setSpulbar] = useState(true);
+  const [ton, setTon] = useState(true);
+  const tonRef = useRef(true);
+  tonRef.current = ton;
   const beobachter = useRef<Beobachter | null>(null);
   const ablauf = useRef<Ablauf | null>(null);
   const aufbauStart = useRef<Aufbau | null>(null);
@@ -134,6 +139,10 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
     void Buehne.erzeuge(el, r.width, r.height).then(b => {
       if (aus) { b?.zerstoere(); return; }
       buehne.current = b;
+      // Während die Bühne anlief, kann sich die Hülle verändert haben — ohne dass
+      // der Beobachter etwas gemeldet hätte, weil er die alte Größe nie sah.
+      const jetzt = el.getBoundingClientRect();
+      b?.groesse(jetzt.width, jetzt.height);
       setTakt(x => x + 1);
     });
     const beobachter = new ResizeObserver(() => {
@@ -165,6 +174,8 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
         return;
       }
       buehne3d.current = b;
+      const jetzt = el.getBoundingClientRect();
+      b.groesse(jetzt.width, jetzt.height);
       setTakt(x => x + 1);
     });
     return () => {
@@ -283,7 +294,12 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
         }
         rest -= TAKT;
       }
-      if (neu.length) setEreignisse(alt => [...alt, ...neu]);
+      if (neu.length) {
+        setEreignisse(alt => [...alt, ...neu]);
+        if (tonRef.current) {
+          for (const e of neu) if (e.art === "schwingung") klingeln(e.werte.find(w => w.name === "Tonhöhe")?.wert ?? 880);
+        }
+      }
       zeichneBild(bildRef.current());
       // Die Werte im Inspektor laufen mit, aber nicht 60-mal je Sekunde.
       if (++bilder % 15 === 0) setTakt(x => x + 1);
@@ -586,6 +602,9 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
 
   const messGroessen = useMemo(() => messgroessen(aufbau), [aufbau]);
   const gewaehltesEreignis = ereignisse.find(e => e.nr === gewaehlteE) ?? null;
+  // Der erste Stoß, der nicht der Boden ist, hat die Kette angestoßen.
+  const ausloeserEnergie = ereignisse.find(e => e.art === "stoss" && e.von !== "boden" && e.nach !== "boden")
+    ?.werte.find(w => w.name === "Bewegungsenergie")?.wert;
 
   const knopf = "rounded-xl border border-[var(--border)] px-3 py-2 text-sm";
   const aktivKnopf = (an: boolean) => `${knopf} ${an ? "border-[var(--accent)] text-[var(--accent)] font-bold" : "text-[var(--text-muted)] hover:text-[var(--text)]"}`;
@@ -639,6 +658,10 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
               {laeuft ? "⏸️ Anhalten" : "▶️ Laufen"}
             </button>
             <button onClick={() => { setDurchlauf(d => d + 1); setLaeuft(true); }} className={knopf}>⏮️ Von vorn</button>
+            <button onClick={() => setTon(x => !x)} aria-pressed={ton} className={knopf}
+              title="Glocken und andere Schallquellen klingen lassen">
+              {ton ? "🔊 Ton" : "🔇 Ton aus"}
+            </button>
             <button onClick={() => setAnsicht3d(a => !a)} aria-pressed={ansicht3d} disabled={schaltplan}
               className={`${knopf} disabled:opacity-40 ${ansicht3d ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
               title="Das Diorama in 3D: Licht, Schatten, Glühen. Zum Zuschauen — gebaut wird in 2D.">
@@ -695,7 +718,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
                       setEigene(rest);
                       speichereBauplaene(speicherSchluessel, rest);
                     }}
-                    className="rounded-xl border border-[var(--border)] px-2 text-[var(--text-muted)] hover:text-rose-300 disabled:opacity-40"
+                    className="rounded-xl border border-[var(--border)] px-2 text-[var(--text-muted)] hover:text-bad disabled:opacity-40"
                   >×</button>
                 )}
               </div>
@@ -760,7 +783,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
             onPointerLeave={() => { beiLoslassen(); setZeiger(null); setSchwebt(null); }}
           >
             {fehler && (
-              <div role="alert" className="absolute left-1/2 -translate-x-1/2 top-3 rounded-xl bg-rose-950/90 border border-rose-400/50 px-4 py-2 text-xs font-bold text-rose-100">
+              <div role="alert" className="absolute left-1/2 -translate-x-1/2 top-3 rounded-xl bg-surface border border-bad/50 px-4 py-2 text-xs font-bold text-bad">
                 {fehler}
               </div>
             )}
@@ -769,7 +792,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
                 gewaehlt={gewaehlteE} onWaehle={setGewaehlteE} />
             )}
             {aufbau.teile.length === 0 && !versuch && (
-              <p className="absolute inset-0 flex items-center justify-center pointer-events-none text-sm text-slate-400 text-center px-6">
+              <p className="absolute inset-0 flex items-center justify-center pointer-events-none text-sm text-muted text-center px-6">
                 Die Wand ist leer. Links ein Teil wählen und auf die Wand tippen.
               </p>
             )}
@@ -778,6 +801,9 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
             <>
               <Zeitleiste ereignisse={ereignisse} jetzt={welt.current?.t ?? 0} gewaehlt={gewaehlteE}
                 spulbar={spulbar} onWaehle={setGewaehlteE} onSpringe={springe} />
+              {(welt.current?.energie().quelle ?? 0) > 0 && (
+                <Energiebuch bilanz={welt.current!.energie()} ausloeser={ausloeserEnergie} />
+              )}
               {gewaehltesEreignis && (
                 <EreignisKarte ereignis={gewaehltesEreignis} spulbar={spulbar}
                   onSpule={() => springe(gewaehltesEreignis.t)} onZu={() => setGewaehlteE(null)} />

@@ -133,7 +133,7 @@ export function Inspektor({ aufbau, auswahl, versuch, welt, geloest, takt, aktio
                 Verbunden über {[...anzahl].map(([name, n]) => (n > 1 ? `${n} × ${name}` : name)).join(", ")}.
               </div>
             )}
-            <button onClick={() => aktionen.entferne(auswahl)} className="rounded-xl border border-rose-400/40 text-rose-300 px-3 py-2 hover:bg-rose-500/10">🗑️ Entfernen</button>
+            <button onClick={() => aktionen.entferne(auswahl)} className="rounded-xl border border-bad/40 text-bad px-3 py-2 hover:bg-bad/10">🗑️ Entfernen</button>
           </>
         )}
       </div>
@@ -174,7 +174,7 @@ export function Inspektor({ aufbau, auswahl, versuch, welt, geloest, takt, aktio
       ))}
 
       {!versuch && (
-        <button onClick={() => aktionen.entferne(auswahl)} className="rounded-xl border border-rose-400/40 text-rose-300 px-3 py-2 hover:bg-rose-500/10">🗑️ Entfernen</button>
+        <button onClick={() => aktionen.entferne(auswahl)} className="rounded-xl border border-bad/40 text-bad px-3 py-2 hover:bg-bad/10">🗑️ Entfernen</button>
       )}
     </div>
   );

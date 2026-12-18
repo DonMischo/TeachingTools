@@ -124,6 +124,10 @@ export function b2Joint_GetConstraintForce(id: b2JointId): b2Vec2;
 export function b2Joint_GetConstraintTorque(id: b2JointId): number;
 export function b2Joint_WakeBodies(id: b2JointId): void;
 export function b2RevoluteJoint_GetAngle(id: b2JointId): number;
+export function b2RevoluteJoint_SetMotorSpeed(id: b2JointId, geschwindigkeit: number): void;
+export function b2RevoluteJoint_SetMaxMotorTorque(id: b2JointId, moment: number): void;
+export class b2ContactData { shapeIdA: b2ShapeId; shapeIdB: b2ShapeId }
+export function b2Body_GetContactData(id: b2BodyId, daten: b2ContactData[], kapazitaet: number): number;
 export function b2RevoluteJoint_SetMotorSpeed(id: b2JointId, w: number): void;
 export function b2RevoluteJoint_EnableMotor(id: b2JointId, an: boolean): void;
 export function b2RevoluteJoint_SetMaxMotorTorque(id: b2JointId, m: number): void;

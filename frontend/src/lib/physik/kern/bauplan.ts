@@ -258,6 +258,47 @@ function brennglas(): Aufbau {
   return a;
 }
 
+/**
+ * Die erste Kette: Kugel → Hebel → Taster → Strahler → Linse → Bimetall → Glocke.
+ *
+ * Eine Stahlkugel fällt auf das eine Ende einer Wippe; deren anderes Ende
+ * hebt sich und drückt den Taster, der einrastet. Strom fließt durch den
+ * Strahler, sein Licht läuft durch die Linse und trifft im Brennpunkt einen
+ * Bimetallstreifen. Der erwärmt sich, springt um und schlägt die Glocke an.
+ * Sieben Stationen, vier Teilgebiete — und jede Übergabe lässt sich anklicken.
+ */
+function kettenreaktion(): Aufbau {
+  const f = 0.3;
+  let a = neuerAufbau();
+
+  // Mechanik: die Wippe und die Kugel, die auf ihr linkes Ende fällt.
+  const hebel = teil(a, "brett", { x: -0.4, y: 0.45 }, { laenge: 0.7, dicke: 0.02, stoff: 0 }); a = hebel.aufbau;
+  a = verbinde(a, "achse", amTeil(hebel.id), wand({ x: -0.4, y: 0.45 })).aufbau;
+  a = teil(a, "kugel", { x: -0.7, y: 0.95 }, { durchmesser: 0.04, stoff: 1 }).aufbau;
+
+  // Der Taster über dem rechten Ende: berührt, schließt er und rastet ein.
+  const taster = teil(a, "schalter", { x: -0.12, y: 0.545 }, { geschlossen: 0, betaetigung: 1, rastet: 1 }); a = taster.aufbau;
+  a = festAnDieWand(a, taster.id, { x: -0.12, y: 0.545 });
+
+  // Strom und Licht.
+  const bat = teil(a, "batterie", { x: 0, y: 1.3 }, { spannung: 24, innenwiderstand: 0.2 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: 0, y: 1.3 });
+  const strahler = teil(a, "strahler", { x: 0.1, y: 0.9 }, { widerstand: 8, wirkungsgrad: 0.9, breite: 0.1, strahlen: 9 });
+  a = festAnDieWand(strahler.aufbau, strahler.id, { x: 0.1, y: 0.9 });
+  const linse = teil(a, "linse", { x: 0.35, y: 0.9 }, { durchmesser: 0.2, brennweite: f });
+  a = festAnDieWand(linse.aufbau, linse.id, { x: 0.35, y: 0.9 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(taster.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(taster.id), rechterPol(strahler.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(strahler.id), linkerPol(bat.id)).aufbau;
+
+  // Wärme und Schall: der Streifen hängt im Brennpunkt, die Glocke daneben.
+  const streifen = teil(a, "bimetall", { x: 0.35 + f, y: 0.92 }, {}, -Math.PI / 2); a = streifen.aufbau;
+  a = verbinde(a, "achse", wand({ x: 0.35 + f, y: 1 }), amTeil(streifen.id, { x: -0.08, y: 0 })).aufbau;
+  const glocke = teil(a, "glocke", { x: 0.75, y: 0.85 }, { frequenz: 880 });
+  a = festAnDieWand(glocke.aufbau, glocke.id, { x: 0.75, y: 0.85 });
+  return a;
+}
+
 export const BAUPLAENE: Bauplan[] = [
   {
     id: "pendel", name: "Pendel", icon: "🕰️",
@@ -294,6 +335,12 @@ export const BAUPLAENE: Bauplan[] = [
     id: "brennglas", name: "Brennglas", icon: "🔎",
     beschreibung: "Strahler, Linse, Holzspan im Brennpunkt. Einschalten — und die Temperatur im Messschreiber steigt.",
     aufbau: umDenUrsprung(brennglas()),
+  },
+  {
+    id: "kettenreaktion", name: "Kettenreaktion", icon: "⛓️‍💥",
+    beschreibung: "Kugel → Wippe → Taster → Strahler → Linse → Bimetall → Glocke. Ein Stoß, dann Strom, Licht, Wärme und Schall. Steht auf dem Boden.",
+    aufbau: kettenreaktion(),
+    amBoden: true,
   },
   {
     id: "trebuchet", name: "Trebuchet", icon: "🏰",

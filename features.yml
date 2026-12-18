@@ -437,6 +437,7 @@ simulationen:
       - Baukasten mit einem Physik-Löser (Box2D): Bretter, Stangen, Klötze, Murmeln, Scheiben, Massestücke, verbunden mit Achsen, Schrauben, Seilen, Federn, Zahnrädern
       - Strom, Wärme und Optik teilen sich dieselbe Welt (Netz-Löser, Strahlen, Wärmenetz); Schaltplan als zweite Lage
       - Baupläne (Pendel, Wippe, Winde, Flaschenzug, Trebuchet), Messschreiber, Bauen/Versuch getrennt
+      - Kettenreaktion Kugel → Wippe → Taster → Strahler → Linse → Bimetall → Glocke; jede Übergabe ist ein anklickbares Ereignis mit Rechnung (Stoß, Strom, Licht, Wärme, Schall), Zeitleiste mit Zurückspulen, 3D-Ansicht, Energiebuch als Sankey-Diagramm
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

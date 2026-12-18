@@ -17,7 +17,7 @@ export const EREIGNIS_ICON: Record<EreignisArt, string> = {
 };
 
 export const EREIGNIS_NAME: Record<EreignisArt, string> = {
-  stoss: "Stoß", bruch: "Bruch", geloest: "Auslöser", kontakt: "Schalter", strom: "Strom", licht: "Licht",
+  stoss: "Stoß", bruch: "Bruch", geloest: "Auslöser", kontakt: "Kontakt", strom: "Strom", licht: "Licht",
   waerme: "Wärme", magnet: "Magnetismus", induktion: "Induktion", schwingung: "Schwingung",
   zerfall: "Zerfall", ladung: "Ladung", druck: "Druck",
 };

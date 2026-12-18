@@ -22,7 +22,9 @@ export type TeilArt =
   /** Elektrische Bauteile: zwei Anschlüsse, links und rechts. */
   | "batterie" | "widerstand" | "lampe" | "schalter" | "motor" | "strahler"
   /** Optik: sie lenken Licht um, statt es zu schlucken. */
-  | "linse" | "spiegel";
+  | "linse" | "spiegel"
+  /** Wärme und Schall: ein Streifen, der sich beim Erwärmen krümmt, und etwas, das klingt, wenn man es trifft. */
+  | "bimetall" | "glocke";
 
 export interface Teil {
   id: string;

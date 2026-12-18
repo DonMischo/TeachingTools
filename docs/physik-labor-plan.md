@@ -116,8 +116,12 @@ Baukasten bedienbar (wie in v2, Test in jsdom). Schwere Modelle:
 2. **Ereignisse**: `lib/physik/kern/ereignis.ts` (Erzeugung an den Brücken) + Tests,
    Pin-Icons + Karte in der Oberfläche, Zeitleiste mit Spulen.
 3. **three.js-Bühne**: Pixi → three.js (Teile, Verbinder, Strahlen, Glühen), Pixi-Pfad als Rückfall.
-4. **Erste Kette** (Kugel → Hebel → Schalter → Lampe → Brennglas → Bimetall → Glocke),
-   Energiebuch.
+4. **Erste Kette** (erledigt): Kugel → Wippe → Taster → Strahler → Linse → Bimetall → Glocke
+   als Bauplan `kettenreaktion` (Test `physik.kette.test.ts`: Reihenfolge der Ursachen, Stille ohne
+   Kugel, Energiebilanz). Neu dafür: der Schalter kann als Taster durch Berührung schalten
+   (`betaetigung`, `rastet`; Box2D-Kontaktdaten), das Bimetall (Motor auf Winkel ∝ ΔT, springt
+   bei der Schwelle um), die Glocke (Stoß → Ereignis »Schwingung«, λ = c/f, Ton per WebAudio) und
+   das Energiebuch (`Welt.energie()` bucht je Takt; Sankey in `Energiebuch.tsx`).
 5. **Kapitel nach Lehrplan** in der Reihenfolge Kl. 7/8 → 9/10, je Kapitel: Bauteile,
    Bauplan, Aufgabe, Test.
 6. **Modi**: Aufgaben mit Sternen (Challenges), Teilesätze je Klasse (Verfügbarkeit),
