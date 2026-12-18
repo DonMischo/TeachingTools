@@ -247,7 +247,41 @@ def test_export_ics_filters_by_category_and_includes_color(client, teacher_token
 
     r2 = client.get("/api/calendar/export.ics?tags=Dienstberatung", headers=_auth(teacher_token))
     assert "Nur Kollegium" in r2.text
-    assert "COLOR:#8b5cf6" in r2.text
+    assert "COLOR:" not in r2.text  # RFC 7986 wants a color name, not hex
+
+
+def test_export_ics_timed_events_carry_timezone(client, teacher_token, db):
+    from api.models import CalendarEntry, Teacher
+    d = date.today() + timedelta(days=10)
+    client.post("/api/calendar", json={
+        "title": "Dienstberatung", "category": "Kollegium", "all_day": False,
+        "start_date": d.isoformat(), "end_date": d.isoformat(),
+        "start_time": "15:30", "end_time": "17:00", "tags": [],
+    }, headers=_auth(teacher_token))
+    # Legacy row saved before the end-after-start check existed.
+    db.add(CalendarEntry(
+        title="Elternabend", category="Kollegium", all_day=False,
+        start_date=d, end_date=d, start_time="18:00", end_time="09:00", tags=[],
+        created_by=db.query(Teacher).first().id,
+    ))
+    db.commit()
+
+    body = client.get("/api/calendar/export.ics", headers=_auth(teacher_token)).text
+    ymd = d.strftime("%Y%m%d")
+    assert "BEGIN:VTIMEZONE\r\nTZID:Europe/Berlin" in body
+    assert f"DTSTART;TZID=Europe/Berlin:{ymd}T153000" in body
+    assert f"DTEND;TZID=Europe/Berlin:{ymd}T170000" in body
+    assert f"DTSTART;TZID=Europe/Berlin:{ymd}T180000" in body
+    assert f"T090000" not in body  # invalid end dropped instead of written
+
+
+def test_timed_entry_end_must_follow_start(client, teacher_token):
+    d = date.today().isoformat()
+    r = client.post("/api/calendar", json={
+        "title": "Elternabend", "category": "Kollegium", "all_day": False,
+        "start_date": d, "end_date": d, "start_time": "18:00", "end_time": "09:00",
+    }, headers=_auth(teacher_token))
+    assert r.status_code == 400
 
 
 def test_export_ics_gated_to_school_year_between_sommerferien(client, teacher_token):

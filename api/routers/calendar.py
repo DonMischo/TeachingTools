@@ -11,10 +11,10 @@ tags = free-form, colorable, multi-select descriptive labels (Dienstberatung,
 Wandertag, …), managed via CalendarTag; teachers/admin can create new ones.
 
 ICS import/export is hand-rolled (RFC 5545 subset: SUMMARY/DTSTART/DTEND/
-DESCRIPTION/CATEGORIES/COLOR, all-day VALUE=DATE events, one VEVENT per
-line-block) rather than pulling in a dependency — recurring events /
-VTIMEZONE are not supported, which covers typical single-event exports from
-Google/Outlook but not recurring series.
+DESCRIPTION/CATEGORIES, all-day VALUE=DATE events, timed events with
+TZID=Europe/Berlin + an embedded VTIMEZONE, one VEVENT per line-block) rather
+than pulling in a dependency — recurring events are not supported, and import
+reads only the date part (timed events come in as all-day).
 
 Feriendaten (school holidays) are pulled from the free OpenHolidaysAPI
 (https://openholidaysapi.org, no key required) for the school's configured
@@ -118,6 +118,8 @@ def _validate(body: CalendarEntryIn):
     if not body.all_day and body.start_date == body.end_date:
         if not body.start_time or not body.end_time:
             raise HTTPException(400, "Start- und Endzeit erforderlich für zeitgebundene Termine")
+        if body.end_time <= body.start_time:  # "HH:MM" compares correctly as text
+            raise HTTPException(400, "Die Endzeit muss nach der Startzeit liegen")
 
 
 @router.post("", response_model=CalendarEntryOut, status_code=201)
@@ -276,6 +278,31 @@ def _ics_fold(line: str) -> str:
     return "\r\n".join(parts)
 
 
+ICS_TZID = "Europe/Berlin"
+# Timed events carry TZID=Europe/Berlin; floating times (no zone, no Z) get
+# dropped or shifted by Google/Android imports. Embedding the VTIMEZONE keeps
+# strict importers (Outlook) happy too.
+_ICS_VTIMEZONE = [
+    "BEGIN:VTIMEZONE",
+    f"TZID:{ICS_TZID}",
+    "BEGIN:STANDARD",
+    "DTSTART:19701025T030000",
+    "TZOFFSETFROM:+0200",
+    "TZOFFSETTO:+0100",
+    "TZNAME:CET",
+    "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU",
+    "END:STANDARD",
+    "BEGIN:DAYLIGHT",
+    "DTSTART:19700329T020000",
+    "TZOFFSETFROM:+0100",
+    "TZOFFSETTO:+0200",
+    "TZNAME:CEST",
+    "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
+    "END:DAYLIGHT",
+    "END:VTIMEZONE",
+]
+
+
 def _school_year_window(db: Session, today: date) -> tuple[date, date | None, int]:
     """Return (opens, closes, start_year) for the school year that `today` falls
     in, bounded by 'Sommerferien' entries.
@@ -331,8 +358,6 @@ def export_ics(
         if e.end_date >= opens and (closes is None or e.start_date < closes)
     ]
 
-    tag_colors = {t.name: t.color for t in db.query(CalendarTag).all()}
-
     cal_name = f"EGE{start_year}/{start_year + 1}"
     lines = [
         "BEGIN:VCALENDAR",
@@ -348,6 +373,8 @@ def export_ics(
         # Hint for subscription clients on how often to re-fetch.
         "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
         "X-PUBLISHED-TTL:PT12H",
+        f"X-WR-TIMEZONE:{ICS_TZID}",
+        *_ICS_VTIMEZONE,
     ]
     for e in entries:
         # All-day event: DTEND is exclusive per RFC 5545, so +1 day on a single date too.
@@ -361,18 +388,19 @@ def export_ics(
         else:
             st = (e.start_time or "00:00").replace(":", "")
             en = (e.end_time or "23:59").replace(":", "")
-            lines.append(f"DTSTART:{e.start_date.strftime('%Y%m%d')}T{st}00")
-            lines.append(f"DTEND:{e.end_date.strftime('%Y%m%d')}T{en}00")
+            dt_start = f"{e.start_date.strftime('%Y%m%d')}T{st}00"
+            dt_end = f"{e.end_date.strftime('%Y%m%d')}T{en}00"
+            lines.append(f"DTSTART;TZID={ICS_TZID}:{dt_start}")
+            # Old rows may still have an end before the start (no validation
+            # back then); importers reject or skip such events, so drop DTEND.
+            if dt_end > dt_start:
+                lines.append(f"DTEND;TZID={ICS_TZID}:{dt_end}")
         lines.append(_ics_fold(f"SUMMARY:{_ics_escape(e.title)}"))
         if e.description:
             lines.append(_ics_fold(f"DESCRIPTION:{_ics_escape(e.description)}"))
         if e.tags:
+            # No COLOR: RFC 7986 wants a CSS color *name*, not our hex values.
             lines.append(_ics_fold("CATEGORIES:" + ",".join(_ics_escape(t) for t in e.tags)))
-            # Best-effort color hint (RFC 7986 COLOR; not universally supported,
-            # but harmless for clients that ignore unknown properties).
-            first_color = next((tag_colors[t] for t in e.tags if t in tag_colors), None)
-            if first_color:
-                lines.append(f"COLOR:{first_color}")
         lines.append("END:VEVENT")
     lines.append("END:VCALENDAR")
 
