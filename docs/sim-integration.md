@@ -202,6 +202,7 @@ bietet Hilfe an. Details und Beispiele: `docs/styleguide.md` §10.
 | Hilfe anbieten, wenn jemand festhängt | `useHilfeAngebot({ wann, schluessel, text, ja, onJa })` (Ja/Nein in der Blase, je Schlüssel einmal) |
 | dass sie sich mitfreut oder staunt | `const { zeige } = useBegleiterin(); zeige("freuen")`; Aktionen: `AKTIONEN` in `lib/begleiterin.ts` |
 | dass sie Schüler Schritt für Schritt durch ein Blatt führt | **Rundgang**, siehe unten |
+| dass sie merkt, wenn jemand einen Regler, ein Auswahlfeld oder einen Schalter verstellt | nichts: kommt von selbst als `geaendert:<kennung>` (Name aus `aria-label` oder `<label>`; gleiche Namen oder eigene Steuerungen: `data-lexi`, siehe `docs/styleguide.md` §10) |
 | dass sie dort steht, wo der Pfad keinen Slug hat (`/play/...`) | `useBegleiterFeature(slug)` |
 | dass sie in der Sim selbst auftritt (Tanz, Bühne) | `useLexiAufDerBuehne()` blendet die Eck-Lexi aus; Figur: `LexiFigur` |
 | dass sie in diesem Werkzeug fehlt (z. B. Umfrage) | Slug in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`) |
@@ -241,7 +242,7 @@ Lexi sagt je Schritt kurz, worum es geht und **worauf man achten soll**.
 
    - `ort`: Blatt/Reiter, zu dem der Rundgang gehört; ohne `ort` erscheint er auf jedem Blatt (Überblick).
    - `achte`: der Kern. Was soll man sehen oder ausprobieren? Mit den Beschriftungen, wie sie in der Sim stehen.
-   - `bei`: Ereignis, bei dem der Schritt von selbst weitergeht (nur wenn die Lernenden »⚡ Weiter, wenn ich etwas tue« eingeschaltet haben). Weglassen, wenn nichts Messbares passiert; dann gilt »Weiter«.
+   - `bei`: Ereignis, bei dem der Schritt von selbst weitergeht (nur wenn die Lernenden »⚡ Weiter, wenn ich etwas tue« eingeschaltet haben): `geloest:<id>`, `erkundet:<zähler>` oder `geaendert:<kennung>` (ein Regler, Auswahlfeld oder Schalter wurde verstellt, ohne Wert). Weglassen, wenn nichts Messbares passiert; dann gilt »Weiter«.
    - Der letzte Schritt hat kein `bei` (ein Schluss, den man liest); ein Test prüft das.
    - Texte: zwei, drei Sätze, »du«, nur Text. Keine HTML-Tags, Links oder LaTeX; die Prüfung (`lib/lexi/rundgang.ts`, `GRENZEN`) wirft Unpassendes weg. Zahlen, Zeichen und Abkürzungen (×, ÷, →, PNG …) spricht `lib/lexi/stimme.ts` selbst aus; bei Bedarf in `GESPROCHEN` ergänzen statt `ton` zu pflegen.
 
