@@ -29,6 +29,7 @@ import { Seilzug, type Seilknoten } from "./seilzug";
 import { Stromkreis, type Messung } from "./strom";
 import { Optik, istLeuchte, type Strahlstueck } from "./optik";
 import { Waermenetz } from "./waerme";
+import { Magnetik, gesamtFeld, type Dipol } from "./magnetik";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
 
 /** Aufsummierte Energieflüsse, in Joule. */
@@ -48,6 +49,13 @@ export interface Bilanz {
 }
 
 /** Wie weit ein Bimetall ohne Umspringen höchstens biegt, und wohin es springt. */
+/**
+ * Der Stromkreis meldet den Strom *durch die Quelle* von Plus nach Minus; für das
+ * Moment einer Spule zählt der Strom, den sie liefert — von links nach rechts durch
+ * die Wicklung. Mit dem falschen Vorzeichen würde der Induktionsstrom den Magneten
+ * antreiben statt bremsen; der Lenz-Test in `physik.magnetik.test.ts` fängt das.
+ */
+const STROM_VORZEICHEN = -1;
 const BIEGE_MAX = 0.3;
 const SCHNAPPWINKEL = 1.0;
 
@@ -141,6 +149,11 @@ export class Welt {
   private zerstoert = false;
   /** Bimetallstreifen: sein Gelenk und ob er gerade umgesprungen ist. */
   private bimetalle = new Map<string, { gelenk: b2JointId; schnappt: boolean }>();
+  private magnetik: Magnetik;
+  private magnetEmk = new Map<string, number>();
+  private magnetFluss = new Map<string, number>();
+  private magnetKraefte = new Map<string, { f: Punkt; moment: number }>();
+  private dipoleJetzt: Dipol[] = [];
   /** Taster, die nach dem Drücken geschlossen bleiben. */
   private eingerastet = new Set<string>();
   private kontaktPuffer = Array.from({ length: 16 }, () => new b2.b2ContactData());
@@ -170,6 +183,7 @@ export class Welt {
     for (const v of aufbau.verbinder) this.baueVerbinder(v);
 
     this.kreis = new Stromkreis(aufbau);
+    this.magnetik = new Magnetik(aufbau);
     this.waerme = new Waermenetz(aufbau);
     this.optik = new Optik(aufbau);
     // Ein Motor gibt sein Moment über die Achse ab, die an ihm sitzt — das
@@ -452,7 +466,9 @@ export class Welt {
     this.wickle();
     this.bediene();
     this.biege();
+    this.induziereMagnetismus();
     this.treibeMotoren();
+    this.wirkeMagnetismus();
     // Licht braucht keine Zeit: die Bahnen werden bei jedem Takt neu verfolgt,
     // und wo ein Strahl endet, steht schon die nächste Wärmequelle.
     this.optik.rechne(id => {
@@ -576,6 +592,7 @@ export class Welt {
       else if (istLeuchte(t.art)) zu(t.id, Math.abs(m.leistung) - this.lichtleistung(t.id));
       else if (t.art === "motor") zu(t.id, m.strom ** 2 * Math.max(1e-6, t.werte.widerstand ?? 1));
       else if (t.art === "batterie") zu(t.id, m.strom ** 2 * (t.werte.innenwiderstand ?? 0));
+      else if (t.art === "spule") zu(t.id, m.strom ** 2 * Math.max(1e-6, t.werte.widerstand ?? 1));
     }
 
     for (const [id, v] of this.verbinder) {
@@ -639,6 +656,65 @@ export class Welt {
     }
   }
 
+  private magnetLage = (id: string) => {
+    const z = this.zustand(id);
+    const t = this.aufbau.teile.find(x => x.id === id)!;
+    return z ? { pos: { x: z.x, y: z.y }, winkel: z.winkel } : { pos: t.pos, winkel: t.winkel };
+  };
+  private magnetStrom = (id: string) => this.kreis.messung(id).strom * STROM_VORZEICHEN;
+
+  /**
+   * Magnetismus, erste Hälfte: die Spannung, die der wechselnde Fluss in jeder
+   * Spule erzeugt. Sie geht noch vor dem Stromkreis in diesen Takt ein, damit
+   * dessen Strom schon zu ihr passt.
+   */
+  private induziereMagnetismus() {
+    if (this.magnetik.leer) return;
+    const r = this.magnetik.induziere(this.magnetLage, this.magnetStrom, TAKT);
+    this.magnetEmk = r.emk;
+    this.magnetFluss = r.fluss;
+    for (const [id, u] of r.emk) this.setzeTeilWert(id, { spannung: u });
+  }
+
+  /**
+   * Magnetismus, zweite Hälfte: die Kräfte auf Magnete, Spulen und Eisen, mit
+   * dem Strom, den der Stromkreis eben gelöst hat. Weil Kraft und Spannung
+   * aus demselben Feld stammen, ist die Lenzsche Regel hier Energieerhaltung.
+   */
+  private wirkeMagnetismus() {
+    if (this.magnetik.leer) return;
+    const r = this.magnetik.kraefte(this.magnetLage, this.magnetStrom);
+    this.dipoleJetzt = r.dipole;
+    this.magnetKraefte = r.kraefte;
+    for (const [id, k] of r.kraefte) {
+      const koerper = this.koerper.get(id);
+      if (!koerper) continue;
+      b2.b2Body_ApplyForceToCenter(koerper, vec(k.f), true);
+      if (k.moment) b2.b2Body_ApplyTorque(koerper, k.moment, true);
+    }
+  }
+
+  /** Fluss und Induktionsspannung einer Spule im letzten Takt. */
+  induktion(spule: string): { fluss: number; emk: number } {
+    return { fluss: this.magnetFluss.get(spule) ?? 0, emk: this.magnetEmk.get(spule) ?? 0 };
+  }
+
+  /** Die Kraft, die der Magnetismus gerade auf ein Teil ausübt, in Newton. */
+  magnetKraft(teil: string): number {
+    const k = this.magnetKraefte.get(teil);
+    return k ? Math.hypot(k.f.x, k.f.y) : 0;
+  }
+
+  /** Das Magnetfeld an einem Punkt der Werkbank, in Tesla — fürs Feldbild. */
+  feldBei(p: Punkt): Punkt {
+    return gesamtFeld(this.dipoleJetzt, p);
+  }
+
+  /** Ob es Magnetisches gibt, das ein Feldbild lohnt. */
+  get hatMagnetfeld(): boolean {
+    return this.dipoleJetzt.length > 0;
+  }
+
   /** Ob ein Bimetall gerade umgesprungen ist. */
   bimetallSchnappt(id: string): boolean {
     return this.bimetalle.get(id)?.schnappt ?? false;
@@ -653,6 +729,7 @@ export class Welt {
       b.waerme += (this.waermequellen.get(t.id) ?? 0) * TAKT;
       if (!istElektrisch(t.art)) continue;
       const p = Math.abs(this.kreis.messung(t.id).leistung);
+      if (t.art === "spule") continue;
       if (t.art === "batterie") {
         // Die Klemmenleistung ist, was nach außen geht; der Innenwiderstand
         // verheizt zusätzlich I²·Rᵢ — beides kommt aus der Batterie.

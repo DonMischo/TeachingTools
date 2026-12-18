@@ -97,6 +97,7 @@ export function b2Body_SetBullet(id: b2BodyId, an: boolean): void;
 export function b2Body_SetAwake(id: b2BodyId, an: boolean): void;
 export function b2Body_GetType(id: b2BodyId): number;
 export function b2Body_ApplyLinearImpulseToCenter(id: b2BodyId, p: b2Vec2, wecken: boolean): void;
+export function b2Body_ApplyForceToCenter(id: b2BodyId, kraft: b2Vec2, wecken: boolean): void;
 export function b2Body_ApplyTorque(id: b2BodyId, moment: number, wecken: boolean): void;
 
 export function b2DefaultShapeDef(): b2ShapeDef;

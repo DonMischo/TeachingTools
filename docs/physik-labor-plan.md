@@ -91,7 +91,7 @@ Fakten aus dem Datenbestand:
 
 | Kapitel | Was fehlt | Aufwand |
 |---|---|---|
-| Magnetismus/Induktion | Magnet, Spule, Eisenkern, Fluss, ΔΦ/Δt, Lenz, Trafo, Dynamo-Brücke | mittel |
+| Magnetismus/Induktion | **da:** Magnet, Spule, Eisenkern, Fluss, ΔΦ/Δt, Lenz (`kern/magnetik.ts`: Dipolmodell, Kraft F = ∇(m·B), Eisen χ = 3, Spule als Quelle mit Innenwiderstand, ein Takt Verzögerung als Selbstinduktion). **Offen:** Trafo, Dynamo-Brücke | mittel |
 | Elektrostatik | Ladung, Elektroskop, Feld (Kl. 8) | klein |
 | Wärme | Bimetall, Aggregatzustände, Wasserbad, Wärmeübertragung sichtbar | mittel |
 | Halbleiter | Diode, LED, Solarzelle, LDR als Kennlinien-Bauteile in `netz.ts` | klein |

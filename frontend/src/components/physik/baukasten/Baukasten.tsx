@@ -97,6 +97,9 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
   const [ereignisse, setEreignisse] = useState<LaborEreignis[]>([]);
   const [gewaehlteE, setGewaehlteE] = useState<number | null>(null);
   const [ansicht3d, setAnsicht3d] = useState(false);
+  const [feldbild, setFeldbild] = useState(false);
+  const feldbildRef = useRef(false);
+  feldbildRef.current = feldbild;
   const [spulbar, setSpulbar] = useState(true);
   const [ton, setTon] = useState(true);
   const tonRef = useRef(true);
@@ -248,6 +251,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
     seilBahn: id => welt.current?.seilBahn(id),
     uebertemperatur: id => welt.current?.uebertemperatur(id) ?? 0,
     strahlen: () => welt.current?.strahlen() ?? [],
+    feld: feldbildRef.current && welt.current ? p => welt.current!.feldBei(p) : undefined,
     stromstaerke: id => Math.abs(welt.current?.stromMessung(id).strom ?? 0),
     teilWert: (id, k) => welt.current?.teilWert(id, k),
     anschluesse: zeigeAnschluesse ? anschluesse(aufbau, lage).map(a => a.welt) : [],
@@ -658,6 +662,13 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
               {laeuft ? "⏸️ Anhalten" : "▶️ Laufen"}
             </button>
             <button onClick={() => { setDurchlauf(d => d + 1); setLaeuft(true); }} className={knopf}>⏮️ Von vorn</button>
+            {aufbau.teile.some(t => t.art === "magnet" || t.art === "spule") && (
+              <button onClick={() => setFeldbild(x => !x)} aria-pressed={feldbild} disabled={schaltplan || ansicht3d}
+                className={`${knopf} disabled:opacity-40 ${feldbild ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
+                title="Eisenfeilspäne: zeigt das Magnetfeld (2D)">
+                🧲 Feld
+              </button>
+            )}
             <button onClick={() => setTon(x => !x)} aria-pressed={ton} className={knopf}
               title="Glocken und andere Schallquellen klingen lassen">
               {ton ? "🔊 Ton" : "🔇 Ton aus"}

@@ -299,6 +299,71 @@ function kettenreaktion(): Aufbau {
   return a;
 }
 
+/**
+ * Pendelnder Magnet über einer Spule — die Lenzsche Regel zum Anfassen.
+ *
+ * Der Magnet hängt an einem Seil und schwingt über die Spule. Mit der Spule im
+ * geschlossenen Kreis (Schalter zu) bremst der Induktionsstrom die Schwingung;
+ * mit offenem Schalter schwingt er fast ungestört weiter. Der Unterschied ist
+ * genau die Energie, die im Widerstand zu Wärme wird.
+ */
+function induktion(): Aufbau {
+  let a = neuerAufbau();
+  const magnet = teil(a, "magnet", { x: -0.25, y: 0.891 }, { moment: 10, laenge: 0.1, masseVorgabe: 0.05 }, Math.PI / 2); a = magnet.aufbau;
+  a = verbinde(a, "seil", wand({ x: 0, y: 1.2 }), amTeil(magnet.id, { x: 0.05, y: 0 }),
+    { ...standardWerteVerbinder("seil"), laenge: 0.36 }).aufbau;
+
+  const spule = teil(a, "spule", { x: 0, y: 0.65 }, { windungen: 2000, durchmesser: 0.1, laenge: 0.08, widerstand: 20, kern: 1 }, Math.PI / 2);
+  a = festAnDieWand(spule.aufbau, spule.id, { x: 0, y: 0.65 });
+  // Der Kreis: Spule, Widerstand und ein Schalter, der ihn öffnen kann.
+  const last = teil(a, "widerstand", { x: 0.3, y: 0.76 }, { widerstand: 20 });
+  a = festAnDieWand(last.aufbau, last.id, { x: 0.3, y: 0.76 });
+  const schalter = teil(a, "schalter", { x: 0.3, y: 0.6 }, { geschlossen: 1 });
+  a = festAnDieWand(schalter.aufbau, schalter.id, { x: 0.3, y: 0.6 });
+  a = verbinde(a, "kabel", rechterPol(spule.id), linkerPol(last.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(last.id), linkerPol(schalter.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(schalter.id), linkerPol(spule.id)).aufbau;
+  return a;
+}
+
+/**
+ * Elektromagnet: Strom macht die Spule mit Eisenkern zum Magneten.
+ *
+ * Der Schalter ist offen. Schließt man ihn, springt die Stahlkugel an den Kern,
+ * öffnet man ihn, fällt sie ab — derselbe Magnet, ein- und ausschaltbar.
+ */
+function elektromagnet(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.2, y: 1.1 }, { spannung: 12, innenwiderstand: 0.2 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.2, y: 1.1 });
+  const schalter = teil(a, "schalter", { x: 0.05, y: 1.1 }, { geschlossen: 0 });
+  a = festAnDieWand(schalter.aufbau, schalter.id, { x: 0.05, y: 1.1 });
+  const spule = teil(a, "spule", { x: 0.3, y: 0.8 }, { windungen: 800, durchmesser: 0.05, laenge: 0.08, widerstand: 8, kern: 1 });
+  a = festAnDieWand(spule.aufbau, spule.id, { x: 0.3, y: 0.8 });
+  const sockel = teil(a, "brett", { x: 0.3, y: 0.73 }, { laenge: 0.1, dicke: 0.02, stoff: 0 });
+  a = festAnDieWand(sockel.aufbau, sockel.id, { x: 0.3, y: 0.73 });
+  a = teil(a, "kugel", { x: 0.3, y: 0.75 }, { durchmesser: 0.02, stoff: 1 }).aufbau;
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(schalter.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(schalter.id), linkerPol(spule.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(spule.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
+ * Kompass: eine drehbare Magnetnadel im Feld eines großen Magneten.
+ *
+ * Die Nadel steht quer und dreht sich in die Feldrichtung — das Drehmoment
+ * m × B —, schwingt über und kommt zur Ruhe.
+ */
+function kompass(): Aufbau {
+  let a = neuerAufbau();
+  const gross = teil(a, "magnet", { x: -0.15, y: 0.9 }, { moment: 4, laenge: 0.15, dicke: 0.03 }); a = gross.aufbau;
+  a = festAnDieWand(a, gross.id, { x: -0.15, y: 0.9 });
+  const nadel = teil(a, "magnet", { x: 0.2, y: 0.9 }, { moment: 0.5, laenge: 0.06, dicke: 0.01, masseVorgabe: 0.01 }, Math.PI / 2); a = nadel.aufbau;
+  a = verbinde(a, "achse", amTeil(nadel.id), wand({ x: 0.2, y: 0.9 }), { ...standardWerteVerbinder("achse"), reibung: 0.000005 }).aufbau;
+  return a;
+}
+
 export const BAUPLAENE: Bauplan[] = [
   {
     id: "pendel", name: "Pendel", icon: "🕰️",
@@ -340,6 +405,24 @@ export const BAUPLAENE: Bauplan[] = [
     id: "kettenreaktion", name: "Kettenreaktion", icon: "⛓️‍💥",
     beschreibung: "Kugel → Wippe → Taster → Strahler → Linse → Bimetall → Glocke. Ein Stoß, dann Strom, Licht, Wärme und Schall. Steht auf dem Boden.",
     aufbau: kettenreaktion(),
+    amBoden: true,
+  },
+  {
+    id: "induktion", name: "Magnet über Spule", icon: "🌀",
+    beschreibung: "Pendelnder Magnet über einer Spule. Schalter zu: der Induktionsstrom bremst die Schwingung (Lenz). Schalter auf: sie klingt kaum ab.",
+    aufbau: induktion(),
+    amBoden: true,
+  },
+  {
+    id: "elektromagnet", name: "Elektromagnet", icon: "🧲",
+    beschreibung: "Spule mit Eisenkern, Batterie, Schalter. Schalter schließen: die Stahlkugel springt an den Kern.",
+    aufbau: elektromagnet(),
+    amBoden: true,
+  },
+  {
+    id: "kompass", name: "Kompass", icon: "🧭",
+    beschreibung: "Eine drehbare Magnetnadel richtet sich im Feld eines Magneten aus und schwingt zur Ruhe.",
+    aufbau: kompass(),
     amBoden: true,
   },
   {

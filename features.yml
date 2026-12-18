@@ -438,6 +438,7 @@ simulationen:
       - Strom, Wärme und Optik teilen sich dieselbe Welt (Netz-Löser, Strahlen, Wärmenetz); Schaltplan als zweite Lage
       - Baupläne (Pendel, Wippe, Winde, Flaschenzug, Trebuchet), Messschreiber, Bauen/Versuch getrennt
       - Kettenreaktion Kugel → Wippe → Taster → Strahler → Linse → Bimetall → Glocke; jede Übergabe ist ein anklickbares Ereignis mit Rechnung (Stoß, Strom, Licht, Wärme, Schall), Zeitleiste mit Zurückspulen, 3D-Ansicht, Energiebuch als Sankey-Diagramm
+      - Magnetismus und Induktion: Magnet (Nord rot, Süd blau) und Spule (Windungen, Eisenkern) als Dipole im selben Löser; Kräfte und Drehmomente zwischen Magneten, Eisen wird im Feld selbst zum Magneten, die Induktionsspannung U = −N·ΔΦ/Δt kommt in den Stromkreis, und weil Kraft und Spannung aus demselben Feld stammen, bremst der Induktionsstrom (Lenz) und die Energie stimmt; Baupläne Magnet über Spule, Elektromagnet, Kompass; Feldbild mit Eisenfeilspänen
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

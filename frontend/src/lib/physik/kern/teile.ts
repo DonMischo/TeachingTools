@@ -116,7 +116,7 @@ function elektrisch(
 }
 
 /** Die elektrischen Bauteile — sie hängen am Stromkreis statt am Werkstoff. */
-export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler"]);
+export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule"]);
 export const istElektrisch = (art: TeilArt | string) => ELEKTRISCHE_ARTEN.has(art as TeilArt);
 
 /**
@@ -345,6 +345,44 @@ export const TEILE: TeilTyp[] = [
     volumen: () => 0.06 * 0.08 * 0.04,
   },
 
+  {
+    art: "magnet",
+    name: "Magnet",
+    icon: "🧲",
+    parameter: [
+      { schluessel: "laenge", name: "Länge", einheit: "m", standard: 0.1, min: 0.03, max: 0.4 },
+      { schluessel: "dicke", name: "Dicke", einheit: "m", standard: 0.025, min: 0.01, max: 0.1 },
+      {
+        // Das magnetische Moment eines Stabmagneten aus Alnico oder Neodym: 1 bis 10 A·m².
+        schluessel: "moment", name: "Magnetisches Moment", einheit: "", standard: 2, min: 0.1, max: 10,
+      },
+      { ...MASSE_VORGABE, standard: 0.08 },
+    ],
+    formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "laenge", 0.1), h: w(t, "dicke", 0.025) }],
+    volumen: t => w(t, "laenge", 0.1) * w(t, "dicke", 0.025) * 0.02,
+  },
+  {
+    // Eine Spule ist ein elektrisches Bauteil mit zwei Anschlüssen an den Enden
+    // ihrer Achse — und ein magnetisches: Strom macht sie zum Magneten, ein
+    // wechselnder Fluss macht sie zur Spannungsquelle.
+    art: "spule",
+    name: "Spule",
+    icon: "🌀",
+    parameter: [
+      { schluessel: "windungen", name: "Windungen", einheit: "", standard: 200, min: 1, max: 5000 },
+      { schluessel: "durchmesser", name: "Durchmesser", einheit: "m", standard: 0.05, min: 0.01, max: 0.3 },
+      { schluessel: "laenge", name: "Länge", einheit: "m", standard: 0.08, min: 0.02, max: 0.4 },
+      { schluessel: "widerstand", name: "Drahtwiderstand", einheit: "Ohm", standard: 8, min: 0.1, max: 500 },
+      {
+        schluessel: "kern", name: "Kern", einheit: "", standard: 0, min: 0, max: 1,
+        optionen: [{ wert: 0, name: "Luft" }, { wert: 1, name: "Eisenkern" }],
+      },
+      { ...MASSE_VORGABE, standard: 0.15 },
+    ],
+    formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "laenge", 0.08), h: w(t, "durchmesser", 0.05) }],
+    volumen: t => w(t, "laenge", 0.08) * w(t, "durchmesser", 0.05) * ELEKTRISCH_TIEFE,
+  },
+
   elektrisch("motor", "Motor", "⚡", 0.14, 0.1, 0.4, [
     { schluessel: "widerstand", name: "Ankerwiderstand", einheit: "Ohm", standard: 2, min: 0.1, max: 200 },
     {
@@ -393,6 +431,7 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   if (istElektrisch(t.art)) return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
   if (t.art === "glocke") return { reibung: 0.3, sprung: 0.3, farbe: "#fbbf24" };
+  if (t.art === "magnet") return { reibung: 0.4, sprung: 0.1, farbe: "#94a3b8" };
   if (t.art === "spiegel") return { reibung: 0.2, sprung: 0.2, farbe: "#e2e8f0" };
   const s = feststoff(w(t, "stoff", 0));
   return { reibung: s.reibung, sprung: s.sprung, farbe: s.farbe };

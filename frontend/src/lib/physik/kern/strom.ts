@@ -69,7 +69,7 @@ export class Stromkreis {
 
     let naechster = this.anzahlKnoten;
     for (const t of this.teile) {
-      if (t.art === "motor" || (t.art === "batterie" && wert(t, "innenwiderstand", 0) > 0)) {
+      if (t.art === "motor" || t.art === "spule" || (t.art === "batterie" && wert(t, "innenwiderstand", 0) > 0)) {
         this.innen.set(t.id, naechster++);
       }
     }
@@ -115,9 +115,11 @@ export class Stromkreis {
           zweige.push({ art: "quelle", a: rechts, b: links, wert: 0, id: t.id });
           ueberQuelle.push(t.id);
         }
-      } else if (t.art === "batterie") {
+      } else if (t.art === "batterie" || t.art === "spule") {
+        // Eine Spule ist eine Quelle mit Innenwiderstand: ihr Draht. Die Spannung
+        // kommt von außen — es ist die Induktionsspannung, die die Welt ausrechnet.
         const zwischen = this.innen.get(t.id);
-        const ri = v.innenwiderstand ?? 0;
+        const ri = t.art === "spule" ? Math.max(1e-6, v.widerstand ?? 1) : (v.innenwiderstand ?? 0);
         if (ri > 0 && zwischen !== undefined) {
           zweige.push({ art: "leitwert", a: rechts, b: zwischen, wert: 1 / ri });
           zweige.push({ art: "quelle", a: zwischen, b: links, wert: v.spannung ?? 0, id: t.id });

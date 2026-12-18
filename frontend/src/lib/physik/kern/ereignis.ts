@@ -61,6 +61,12 @@ export const SCHWELLE = {
   licht: [1e-3, 5e-4] as const,
   /** Wärme: ab 2 K Übertemperatur, wieder scharf unter 1 K. */
   waerme: [2, 1] as const,
+  /** Induktion: ab 50 mV Spannung, wieder scharf unter 20 mV. */
+  induktion: [0.05, 0.02] as const,
+  /** Magnetkraft: ab 50 mN, wieder scharf unter 20 mN. */
+  magnet: [0.05, 0.02] as const,
+  /** Ein Pendel am Magneten schaltet ständig an und aus: je Teil höchstens alle so viele Sekunden. */
+  feldPause: 3,
 };
 
 /** Zahl für Menschen: wenige gültige Stellen, Komma statt Punkt. */
@@ -76,7 +82,7 @@ const NAMEN: Record<string, string> = {
   kugel: "Kugel", klotz: "Klotz", brett: "Brett", stange: "Stange", scheibe: "Scheibe", zahnrad: "Zahnrad",
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
-  bimetall: "Bimetall", glocke: "Glocke",
+  bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule",
 };
 
 /** Die Schallgeschwindigkeit in Luft bei 20 °C, in m/s. */
@@ -113,6 +119,11 @@ export class Beobachter {
     if (!war && wert >= an) { this.scharf.set(schluessel, true); return true; }
     if (war && wert < aus) this.scharf.set(schluessel, false);
     return false;
+  }
+
+  /** Ob seit der letzten Meldung unter diesem Schlüssel genug Zeit vergangen ist. */
+  private ruhig(schluessel: string, t: number): boolean {
+    return t - (this.zuletzt.get(schluessel) ?? -Infinity) >= SCHWELLE.feldPause;
   }
 
   /** Einmal nach jedem `welt.schritt()` aufrufen. Gibt die neuen Ereignisse zurück. */
@@ -259,6 +270,45 @@ export class Beobachter {
             eingesetzt: `aufgenommene Leistung des Strahls`,
             ergebnis: `${zahl(strahlung)} W`,
           },
+        });
+      }
+
+      // Induktion: der Fluss durch eine Spule ändert sich so schnell, dass eine Spannung entsteht.
+      if (teil.art === "spule") {
+        const { fluss, emk } = welt.induktion(teil.id);
+        if (this.ruhig(`induktion:${teil.id}`, t) && this.flanke(`induktion:${teil.id}`, Math.abs(emk), SCHWELLE.induktion)) {
+          this.zuletzt.set(`induktion:${teil.id}`, t);
+          const n = Math.max(1, Math.round(teil.werte.windungen ?? 200));
+          mach({
+            art: "induktion", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `Induktionsspannung in ${this.name(teil.id)}`,
+            werte: [
+              { name: "Fluss durch alle Windungen", wert: fluss, einheit: "Wb" },
+              { name: "Windungen", wert: n, einheit: "" },
+              { name: "Änderung des Flusses", wert: -emk, einheit: "Wb/s" },
+              { name: "Induktionsspannung", wert: emk, einheit: "V" },
+            ],
+            rechnung: {
+              formel: "U = −N · ΔΦ/Δt   (Lenz: sie wirkt der Ursache entgegen)",
+              eingesetzt: `−(${zahl(-emk)} Wb/s)`,
+              ergebnis: `${zahl(emk)} V`,
+            },
+          });
+        }
+      }
+
+      // Magnetismus: eine Kraft, die ein Teil im Feld spürt.
+      const fm = welt.magnetKraft(teil.id);
+      if (fm > 0 && this.ruhig(`magnet:${teil.id}`, t) && this.flanke(`magnet:${teil.id}`, fm, SCHWELLE.magnet)) {
+        this.zuletzt.set(`magnet:${teil.id}`, t);
+        const eisen = teil.art !== "magnet" && teil.art !== "spule";
+        mach({
+          art: "magnet", ort: this.ort(welt, teil.id), von: teil.id,
+          titel: `Magnetkraft auf ${this.name(teil.id)}`,
+          werte: [{ name: "Kraft", wert: fm, einheit: "N" }],
+          rechnung: eisen
+            ? { formel: "F = χ·V/(2μ₀) · ∇|B|²", eingesetzt: "Eisen wird im Feld selbst zum Magneten", ergebnis: `${zahl(fm)} N` }
+            : { formel: "F = ∇(m · B)", eingesetzt: "magnetisches Moment im Feld der anderen", ergebnis: `${zahl(fm)} N` },
         });
       }
 

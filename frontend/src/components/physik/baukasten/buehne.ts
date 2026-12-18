@@ -49,6 +49,8 @@ export interface Bild {
   uebertemperatur?: (id: string) => number;
   /** Die Strahlbahnen des Augenblicks. */
   strahlen?: () => { von: Punkt; nach: Punkt; leistung: number }[];
+  /** Das Magnetfeld an einem Weltpunkt in Tesla — nur gesetzt, wenn das Feldbild an ist. */
+  feld?: (p: Punkt) => Punkt;
   /** Welche Tafel: die dunkle Werkbank oder die helle Seite im Schulbuch. */
   tafel?: Tafel;
   /** Die Anschlüsse, an denen ein Verbinder einrastet — beim Ziehen sichtbar. */
@@ -127,6 +129,7 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "widerstand" || t.art === "lampe") return `R = ${formatiere(t.werte.widerstand ?? 0, "Ohm")}`;
   if (t.art === "linse") return `f = ${formatiere(t.werte.brennweite ?? 0, "m")}`;
   if (t.art === "motor") return "M";
+  if (t.art === "spule") return `N = ${Math.round(t.werte.windungen ?? 200)}${(t.werte.kern ?? 0) >= 0.5 ? " + Fe" : ""}`;
   if (t.art === "glocke") return `f = ${formatiere(t.werte.frequenz ?? 880, "Hz")}`;
   return null;
 }
@@ -232,6 +235,7 @@ export class Buehne {
     for (let i = this.schriftzug; i < this.schriften.length; i++) this.schriften[i].visible = false;
 
     this.zeichneStrahlen(bild.strahlen?.() ?? [], blick);
+    if (bild.feld) this.zeichneFeld(bild.feld, blick);
 
     // Hervorhebungen obendrauf.
     for (const [a, c, breite] of [[bild.schwebt, FARBE.schweben, 1.5], [bild.auswahl, FARBE.auswahl, 2.5]] as const) {
@@ -509,6 +513,19 @@ export class Buehne {
       // Holz hat Maserung — ein paar Linien längs des Bretts.
       if (stoffName === "Holz" && f.art === "kasten") this.maserung(g, f, t, l, blick, grund);
 
+      // Ein Magnet trägt seine Pole: Nord rot (vorn, +x), Süd blau, mit Buchstaben.
+      if (t.art === "magnet" && f.art === "kasten") {
+        const teil = { ...t, pos: l.pos, winkel: l.winkel };
+        const eck = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+        const b = f.b / 2, h = f.h / 2;
+        for (const [x0, x1, c, buchstabe] of [[0, b, 0xdc2626, "N"], [-b, 0, 0x2563eb, "S"]] as const) {
+          const q = [eck(x0, -h), eck(x1, -h), eck(x1, h), eck(x0, h)];
+          g.poly(q.flatMap(p => [p.x, p.y])).fill({ color: buchseite ? toene(c, 0.45) : c, alpha: 0.9 });
+          const m = eck((x0 + x1) / 2, 0);
+          this.beschrifte(buchstabe, { x: m.x, y: m.y - 5 });
+        }
+      }
+
       // Runde Teile bekommen einen Glanzpunkt, Scheiben eine Nabe.
       if (f.art === "kreis") {
         const m = zumBild(weltpunkt({ ...t, pos: l.pos, winkel: l.winkel }, f.mitte), blick);
@@ -537,6 +554,32 @@ export class Buehne {
       const s = typ.formen(t)[0] as Extract<Form, { art: "kasten" }>;
       const oese = zumBild(weltpunkt({ ...t, pos: l.pos, winkel: l.winkel }, { x: 0, y: s.h / 2 + s.h * 0.12 }), blick);
       g.circle(oese.x, oese.y, Math.max(2, s.h * 0.12 * blick.skala)).stroke({ width: 1.5, color: 0x8a6d12 });
+    }
+  }
+
+  /**
+   * Das Feldbild: kleine Eisenfeilspäne auf einem Raster, die sich längs des
+   * Feldes legen. Länge und Helligkeit folgen der Stärke, logarithmisch, weil
+   * das Feld mit der dritten Potenz des Abstands abfällt.
+   */
+  private zeichneFeld(feld: (p: Punkt) => Punkt, blick: Blick) {
+    const g = this.oben;
+    const raster = 28;
+    const nx = Math.ceil(blick.breite / raster), ny = Math.ceil(blick.hoehe / raster);
+    for (let i = 0; i < nx; i++) {
+      for (let j = 0; j < ny; j++) {
+        const bx = (i + 0.5) * raster, by = (j + 0.5) * raster;
+        const p = { x: blick.mitte.x + (bx - blick.breite / 2) / blick.skala, y: blick.mitte.y - (by - blick.hoehe / 2) / blick.skala };
+        const B = feld(p);
+        const st = Math.hypot(B.x, B.y);
+        if (st < 1e-6) continue;
+        // Bildrichtung: y zeigt im Bild nach unten.
+        const dx = B.x / st, dy = -B.y / st;
+        const hell = Math.min(1, Math.max(0.12, 0.2 + 0.18 * Math.log10(st / 1e-5)));
+        const l = raster * 0.36;
+        g.moveTo(bx - dx * l, by - dy * l).lineTo(bx + dx * l, by + dy * l)
+          .stroke({ width: 1.4, color: buchseite ? 0x475569 : 0x94a3b8, alpha: hell, cap: "round" });
+      }
     }
   }
 
@@ -619,6 +662,23 @@ export class Buehne {
       linie([[-b, 0], [-b * 0.5, 0]]);
       linie([[b * 0.5, 0], [b, 0]]);
       linie([[-b * 0.5, 0], zu ? [b * 0.5, 0] : [b * 0.35, h * 0.9]]);
+    } else if (t.art === "spule") {
+      // Windungen: vier Bögen längs der Achse; ein Eisenkern liegt als Doppelstrich darunter.
+      const n = 4, von = -b * 0.8, schritt = (b * 1.6) / n;
+      const a0 = bild(-b, 0);
+      g.moveTo(a0.x, a0.y);
+      const e0 = bild(von, 0);
+      g.lineTo(e0.x, e0.y);
+      for (let i = 0; i < n; i++) {
+        const m = bild(von + schritt * (i + 0.5), h * 1.6), e = bild(von + schritt * (i + 1), 0);
+        g.quadraticCurveTo(m.x, m.y, e.x, e.y);
+      }
+      const a1 = bild(b, 0);
+      g.lineTo(a1.x, a1.y).stroke({ ...strich, join: "round", cap: "round" });
+      if ((t.werte.kern ?? 0) >= 0.5) {
+        linie([[von, -h * 0.35], [-von, -h * 0.35]]);
+        linie([[von, -h * 0.2], [-von, -h * 0.2]]);
+      }
     } else if (t.art === "motor") {
       const m = bild(0, 0);
       g.circle(m.x, m.y, Math.max(4, h * 0.7 * s)).stroke(strich);
