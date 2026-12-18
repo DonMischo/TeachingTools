@@ -190,7 +190,7 @@ export default function Boss({ brett, theme, skin, lauf, zurKarte, spielart }: M
         </section>
       ) : (
         <>
-          {etappeBeat && <p className="card p-3 font-bold text-good" role="status">Etappe geschafft – der Drache flieht tiefer ins Verlies!</p>}
+          {etappeBeat && <p className="card p-3 font-bold text-ok" role="status">Etappe geschafft – der Drache flieht tiefer ins Verlies!</p>}
           <Treffermeldung antwort={antwort} heil={heil} />
           {trankText && <p className="card p-3 font-bold" role="status">{trankText}</p>}
           <Szene introText={sk.intro} himmel={bg} boden={boden === "#6b7a5a" ? undefined : boden}
@@ -218,7 +218,7 @@ export default function Boss({ brett, theme, skin, lauf, zurKarte, spielart }: M
                   </div>
                 )}
               </div>
-            ) : etappeBeat ? null : <p className="font-bold text-good">{sk.sieg}</p>}
+            ) : etappeBeat ? null : <p className="font-bold text-ok">{sk.sieg}</p>}
           </Szene>
 
           {aktiv && ansicht === "kontern" && (

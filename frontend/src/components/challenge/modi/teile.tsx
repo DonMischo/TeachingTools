@@ -83,5 +83,5 @@ export function Treffermeldung({ antwort, heil = 0 }: { antwort: ChallengeAntwor
     ? `Treffer!${antwort.kombo ? " Kombo!" : ""} Schaden: ${antwort.schaden}${antwort.feedback ? ` – ${antwort.feedback}` : ""}`
     : antwort.treffer ? "Teiltreffer – da fehlt noch etwas oder es lag Falsches dabei" : "Daneben")
     + (heil > 0 ? ` · 🧪 Der Gegner trinkt einen Heiltrank: +${heil}` : "");
-  return <p className={`card p-3 font-bold ${antwort.komplett ? "text-good" : "text-bad"}`} role="status">{text}</p>;
+  return <p className={`card p-3 font-bold ${antwort.komplett ? "text-ok" : "text-bad"}`} role="status">{text}</p>;
 }

@@ -93,7 +93,7 @@ export default function Zahlenstrahl() {
             <text x={px(i.w)} y={Y - 28} fontSize={15} fontWeight={800} textAnchor="middle" fill={FARBE.R}>{i.name}</text>
           </g>
         ))}
-        {zirkel && px(0) > -50 && px(1.5) < W + 50 && (() => {
+        {zirkel && px(0) > -50 && px(1.5) < W + 50 && px(1) - px(0) <= Y && (() => { // nur solange das Quadrat ins Bild passt
           const e = px(1) - px(0);
           return (
             <g>

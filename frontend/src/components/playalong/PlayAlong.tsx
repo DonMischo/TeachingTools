@@ -63,6 +63,8 @@ export default function PlayAlong({ action, wahl, lehrkraft = false, vorgabe }: 
 function Lehrkraft({ action, wahl, lehrkraft }: { action?: ReactNode; wahl?: SitzungWahl; lehrkraft: boolean }) {
   const [reiter, setReiter] = useState<Reiter>(lehrkraft ? "buehne" : "ueben");
   const [einladen, setEinladen] = useState(false);
+  /** Stück, das Schüler·innen auf einer Karte zum Üben gewählt haben. */
+  const [uebeKey, setUebeKey] = useState<string>();
   // Lexis Rundgänge (src/module/playalong/lexi.json): welcher Reiter gerade offen ist
   useLexiOrt(reiter);
   const code = wahl?.sitzung?.code;
@@ -120,8 +122,8 @@ function Lehrkraft({ action, wahl, lehrkraft }: { action?: ReactNode; wahl?: Sit
               : undefined} />
         </>
       )}
-      {reiter === "stuecke" && <Stuecke eigene={eigene} lehrkraft={lehrkraft} onBuehne={s => (lehrkraft ? aufBuehne(s) : setReiter("ueben"))} />}
-      {reiter === "ueben" && <Ueben bibliothek={raum.stueck ? [{ key: "aktuell", titel: `${raum.stueck.titel} (auf der Bühne)`, stueck: raum.stueck, quelle: "Bühne" }, ...bibliothek] : bibliothek} />}
+      {reiter === "stuecke" && <Stuecke eigene={eigene} lehrkraft={lehrkraft} onBuehne={s => { if (lehrkraft) return aufBuehne(s); setUebeKey(bibliothek.find(b => b.stueck === s)?.key); setReiter("ueben"); }} />}
+      {reiter === "ueben" && <Ueben start={uebeKey} bibliothek={raum.stueck ? [{ key: "aktuell", titel: `${raum.stueck.titel} (auf der Bühne)`, stueck: raum.stueck, quelle: "Bühne" }, ...bibliothek] : bibliothek} />}
     </div>
   );
 }

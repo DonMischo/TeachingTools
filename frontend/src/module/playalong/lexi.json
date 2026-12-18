@@ -38,8 +38,8 @@
         {
           "id": "buehne",
           "titel": "Vom Stück zum Üben",
-          "text": "Der Knopf »▶ Bühne« unter einer Karte bringt dich in den Reiter »Üben«. Dort wählst du das Stück im Feld »Stück« selbst.",
-          "achte": "Klick auf »▶ Bühne« unter einer Karte und wähle im Feld »Stück« dieses Stück aus. Welche Stimmen bietet es dir an?"
+          "text": "Der Knopf »▶ Bühne« unter einer Karte öffnet dieses Stück im Reiter »Üben«. Im Feld »Stück« kannst du dort auch ein anderes wählen.",
+          "achte": "Klick auf »▶ Bühne« unter einer Karte. Welche Stimmen bietet dir das Stück an?"
         }
       ]
     },

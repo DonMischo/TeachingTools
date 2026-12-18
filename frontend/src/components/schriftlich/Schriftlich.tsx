@@ -92,7 +92,7 @@ function Ueben() {
         {stand.g > 0 && <span className="text-sm font-bold ml-3">{stand.r} / {stand.g} richtig</span>}
       </div>
       {op === "−" && <Chips wahl={methode} setze={m => { setMethode(m); setNr(n => n + 1); }} optionen={METHODEN} />}
-      <p className="text-sm text-muted">Rechne auf dem Karopapier: jede Ziffer in ihr Kästchen, von rechts nach links. Überträge kannst du dir in den Kreisen merken.{op === ":" ? " Unter der Aufgabe ist Platz für deine Zwischenschritte (malnehmen, abziehen, herunterholen)." : op === "·" ? " Erst die Teilprodukte, dann addieren." : ""}</p>
+      <p className="text-sm text-muted">Rechne auf dem Karopapier: jede Ziffer in ihr Kästchen, {op === ":" ? "von links nach rechts" : "von rechts nach links"}. Überträge kannst du dir in den Kreisen merken.{op === ":" ? " Unter der Aufgabe ist Platz für deine Zwischenschritte (malnehmen, abziehen, herunterholen)." : op === "·" ? " Erst die Teilprodukte, dann addieren." : ""}</p>
       <Rechenpapier key={`${nr}-${op}-${methode}`} ablauf={ablauf} onErgebnis={ergebnis} onLoesung={loesungEingetragen} />
       {stand.zuletzt !== null && <p className={`font-bold ${stand.zuletzt ? "text-ok" : "text-bad"}`}>{stand.zuletzt ? "✔ Das Ergebnis stimmt!" : "✘ Im Ergebnis stimmt noch etwas nicht — die roten Kästchen zeigen, wo."}</p>}
       <div className="flex flex-wrap gap-2">

@@ -102,9 +102,9 @@ function Mal() {
   return (
     <>
       <Regelzeile>
-        <Regler label="so viele Reihen" wert={a} setze={setA} min={1} max={6} />
+        <Regler label="so viele Reihen" wert={a} setze={setA} min={1} max={10} />
         <Regler label="so viele in jeder Reihe" wert={b} setze={setB} min={1} max={10} />
-        <button className="btn" onClick={() => { setA(b > 6 ? 6 : b); setB(a); }}>🔄 Drehen (Reihen ↔ Spalten)</button>
+        <button className="btn" onClick={() => { setA(b); setB(a); }}>🔄 Drehen (Reihen ↔ Spalten)</button>
       </Regelzeile>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto max-h-[45vh]">
         {Array.from({ length: a }, (_, r) => {

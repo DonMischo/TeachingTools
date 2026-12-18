@@ -122,8 +122,8 @@ export default function Kampf({ theme, fakten, ep = 0, stufe = 1, zaehe = 0, onS
       ) : sieg ? (
         <>
           <p className="font-bold">Du erhältst {EP_SIEG} EP!</p>
-          {aufstieg && <p className="font-bold text-good" role="status">♪ Ta-ta-ta-taaa! Der Held steigt auf Level {levelVon(ep0.current + EP_SIEG)} auf!</p>}
-          <p className="text-good font-bold">Er lässt {fakten.length > 1 ? "Fakten" : "einen Fakt"} fallen!</p>
+          {aufstieg && <p className="font-bold text-ok" role="status">♪ Ta-ta-ta-taaa! Der Held steigt auf Level {levelVon(ep0.current + EP_SIEG)} auf!</p>}
+          <p className="text-ok font-bold">Er lässt {fakten.length > 1 ? "Fakten" : "einen Fakt"} fallen!</p>
           {fakten.map((f) => (
             <div key={f.id}><Inhalt x={f} />{f.info && <p className="text-muted text-sm">{f.info.text}</p>}</div>
           ))}

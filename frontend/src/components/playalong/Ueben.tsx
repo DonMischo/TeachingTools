@@ -28,13 +28,15 @@ export function treffsicherheit(w: Wertung, einsaetze: number): number {
   return Math.max(0, Math.round((100 * (w.perfekt + 0.6 * w.gut - 0.25 * w.daneben)) / einsaetze));
 }
 
-export function Ueben({ bibliothek, startStimme, zugang }: {
+export function Ueben({ bibliothek, start, startStimme, zugang }: {
   bibliothek: BibEintrag[];
+  /** Schlüssel des Stücks, das beim Öffnen gewählt ist (sonst das erste). */
+  start?: string;
   startStimme?: string;
   zugang?: RaumZugang;
 }) {
   const raum = usePlayalongRaum(null);
-  const [wahl, setWahl] = useState(bibliothek[0]?.key ?? "");
+  const [wahl, setWahl] = useState(start ?? bibliothek[0]?.key ?? "");
   const eintrag = bibliothek.find(b => b.key === wahl) ?? bibliothek[0];
   const stueck = eintrag?.stueck ?? null;
   const [stimmeId, setStimmeId] = useState<string | undefined>(startStimme);

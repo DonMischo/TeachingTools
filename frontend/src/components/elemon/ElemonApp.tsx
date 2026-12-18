@@ -39,7 +39,7 @@ export function ElemonKarte({ e, onClick, rechts }: { e: Elemon; onClick?: () =>
       <span className="text-2xl">{art.emoji}</span>
       <span className="flex-1 min-w-0">
         <span className="font-bold">{art.name}</span> <span className="text-muted">Lv {e.stufe} · {art.elemente.map(x => elementInfo(x).icon).join("")}</span>
-        <span className="block h-1 rounded bg-surface-hover mt-0.5"><span className={`block h-1 rounded ${lebt(e) ? "bg-good" : "bg-bad"}`} style={{ width: `${(e.kp / maxKp(e)) * 100}%` }} /></span>
+        <span className="block h-1 rounded bg-surface-hover mt-0.5"><span className={`block h-1 rounded ${lebt(e) ? "bg-ok" : "bg-bad"}`} style={{ width: `${(e.kp / maxKp(e)) * 100}%` }} /></span>
         <span className="text-[10px] text-muted">{e.kp}/{maxKp(e)} KP · {e.xp}/{xpBis(e.stufe)} XP · {e.attacken.map(a => ATTACKEN[a].name).join(", ")}</span>
       </span>
       {rechts}
@@ -209,7 +209,7 @@ export default function ElemonApp({ s, setze, online, eigenstaendig }: { s: Stan
         <button title="QR-Code scannen" aria-label="QR-Code scannen" onClick={() => { setQrHinweis(null); setScan(true); }}>📷</button>
       </div>
       {scanner}
-      {qrHinweis && <p className={`px-3 pt-2 text-xs ${qrHinweis.gut ? "text-good font-bold" : "text-bad"}`}>{qrHinweis.text}</p>}
+      {qrHinweis && <p className={`px-3 pt-2 text-xs ${qrHinweis.gut ? "text-ok font-bold" : "text-bad"}`}>{qrHinweis.text}</p>}
       {reiter !== "duell" && (lage.daten?.an_mich.length || laufendesDuell(lage.daten, e)) ? (
         <button className="mx-3 mt-2 rounded-xl bg-accent text-accent-fg px-3 py-2 text-xs font-bold text-left" onClick={() => setReiter("duell")}>
           {laufendesDuell(lage.daten, e) ? "⚔️ Dein Duell läuft – weiter" : `⚔️ ${lage.daten!.an_mich[0].name} fordert dich heraus!`}
@@ -233,7 +233,7 @@ export default function ElemonApp({ s, setze, online, eigenstaendig }: { s: Stan
                   {!e.pro && <span className="text-muted">Mit ⭐ Pro: {PRO.energieMax} ⚡ und alle {PRO.energieMinuten} Minuten eine neue — Pro erspielst du dir (siehe 🛒 Laden).</span>}
                 </> : <button className="btn-primary text-xs" onClick={() => setOrt({ werbung: 15 })}>📺 Werbung ansehen: +2 ⚡</button>}
                 {eigenstaendig ? null : e.elternAntwort?.tag === s.tag ? (
-                  <p className={`text-[11px] ${e.elternAntwort.ja ? "text-good" : "text-bad"}`}>{s.eltern === "streng" ? "Papa" : "Mama"}: »{e.elternAntwort.text}«{e.elternAntwort.plus ? ` (+${e.elternAntwort.plus} ⚡)` : ""}</p>
+                  <p className={`text-[11px] ${e.elternAntwort.ja ? "text-ok" : "text-bad"}`}>{s.eltern === "streng" ? "Papa" : "Mama"}: »{e.elternAntwort.text}«{e.elternAntwort.plus ? ` (+${e.elternAntwort.plus} ⚡)` : ""}</p>
                 ) : (
                   <button className="btn-secondary text-xs" onClick={() => setze(elternUmZeit)}>🙋 Eltern um Extra-Zeit bitten</button>
                 )}

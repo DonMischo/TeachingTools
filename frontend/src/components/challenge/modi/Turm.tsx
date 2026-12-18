@@ -127,7 +127,7 @@ export default function Turm({ brett, lauf, zurKarte }: ModusProps) {
 
       <div className="flex items-center gap-3 flex-wrap text-sm">
         <span aria-label="Stärke">Stärke ×{welleHp(Math.max(1, s.welle)).toFixed(1)}</span>
-        {s.schwaeche > 0 && <span className="text-good font-bold" aria-label="Schwächung">Schwarm geschwächt −{Math.round(s.schwaeche * 100)} %</span>}
+        {s.schwaeche > 0 && <span className="text-ok font-bold" aria-label="Schwächung">Schwarm geschwächt −{Math.round(s.schwaeche * 100)} %</span>}
         {faktor > 0 && faktor < 1 && <span className="font-bold" aria-label="Zeitschleife">⏳ Zeitschleife</span>}
       </div>
 
@@ -178,7 +178,7 @@ export default function Turm({ brett, lauf, zurKarte }: ModusProps) {
       <div className="flex flex-wrap gap-2 items-center">
         <button className="btn-primary" disabled={!welleMoeglich(s) || !!aktiv} onClick={welle}>{s.welle === 0 ? "Welle starten" : "Nächste Welle"}</button>
         <button className="btn-secondary" aria-pressed={tempo === 2} onClick={() => setTempo(tempo === 1 ? 2 : 1)}>{tempo === 1 ? "1×" : "2×"}</button>
-        {offene.length === 0 && <span className="text-good font-bold">Alle Anführer sind gefallen!</span>}
+        {offene.length === 0 && <span className="text-ok font-bold">Alle Anführer sind gefallen!</span>}
         {offene.length > 0 && !aktiv && <span className="text-muted">Anführer (🛡) bricht nur Wissen: anklicken!</span>}
       </div>
 
@@ -208,7 +208,7 @@ export default function Turm({ brett, lauf, zurKarte }: ModusProps) {
           {ergebnis ? (
             <>
               <Treffermeldung antwort={ergebnis} />
-              {ergebnis.komplett && <p className="text-good font-bold">Die Panzerung bricht – der Anführer fällt! +40 🪙</p>}
+              {ergebnis.komplett && <p className="text-ok font-bold">Die Panzerung bricht – der Anführer fällt! +40 🪙</p>}
               <button className="btn-primary self-start" onClick={schliesse}>Weiter</button>
             </>
           ) : (
