@@ -1,0 +1,257 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Sonnensystem",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier siehst du Sonne und Planeten auf echten Bahnen. Du vergleichst Größen und Entfernungen und kannst selbst durchs All fliegen.",
+          "achte": "Oben stehen sieben Reiter. Welcher davon ist der, in dem du selbst fliegen kannst?"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit der Übersicht an, dort siehst du die Bahnen. Danach kommen Größen und Entfernungen, und Kepler erklärt, warum die Bahnen so laufen.",
+          "achte": "Galerie und Kodex füllen sich erst, wenn du im Flug etwas scannst. Du musst die Reiter nicht der Reihe nach durchgehen."
+        },
+        {
+          "id": "rundgaenge",
+          "titel": "Ein Rundgang je Reiter",
+          "text": "Jeder Reiter hat einen eigenen Rundgang. Du findest ihn, wenn du mich anklickst.",
+          "achte": "Klick mich an und lies, welche Rundgänge es gibt. Auf welchem Reiter stehst du gerade?"
+        }
+      ]
+    },
+    {
+      "id": "uebersicht",
+      "titel": "Übersicht: Die Bahnen im 3D-Bild",
+      "ort": "uebersicht",
+      "schritte": [
+        {
+          "id": "zeit",
+          "titel": "Zeit und Tempo",
+          "text": "Oben links hältst du die Zeit an, und das Datum stellst du daneben ein. Mit »Heute« springst du zum heutigen Tag, die Knöpfe rechts davon wählen das Tempo.",
+          "achte": "Stell »1 Jahr/s« ein und schau eine Weile zu. Welcher Planet ist im Bild am schnellsten unterwegs?"
+        },
+        {
+          "id": "abstaende",
+          "titel": "Abstände",
+          "text": "Unten links verändern die Knöpfe die Abstände. »Abstände gestaucht« ist eingestellt, »Abstände echt« setzt alle Entfernungen maßstabsgetreu.",
+          "achte": "Schalte auf »Abstände echt«. Was passiert mit den inneren Planeten, verglichen mit den äußeren?"
+        },
+        {
+          "id": "groessen",
+          "titel": "Größen",
+          "text": "Mit »Größen echt« hat jeder Körper seine wirkliche Größe. Standardmäßig sind die Körper vergrößert, damit du sie überhaupt siehst.",
+          "achte": "Schalte »Größen echt« ein. Was bleibt von der Sonne und den Planeten übrig, und warum?"
+        },
+        {
+          "id": "tippen",
+          "titel": "Antippen und Ziehen",
+          "text": "Ziehen dreht die Ansicht, das Mausrad zoomt. Ein Tipp auf einen Körper öffnet seinen Steckbrief, und im Hinweistext unten führt ein Link zu den Keplerschen Gesetzen.",
+          "achte": "Tipp auf einen Planeten und such im Steckbrief die Zeile »Heute von der Erde«. Wie lange braucht das Licht von dort bis zu uns?"
+        }
+      ]
+    },
+    {
+      "id": "flug",
+      "titel": "Flug: Selbst durchs Sonnensystem",
+      "ort": "flug",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Losfliegen",
+          "text": "Du startest neben der Erde, und die Planeten stehen dort, wo sie heute wirklich stehen. Die Tabelle zeigt, welche Taste was tut, und mit »Losfliegen« geht es los.",
+          "achte": "Lies in der Tabelle nach, welche Taste den Pulsantrieb schaltet. Dann klick »Losfliegen«."
+        },
+        {
+          "id": "fliegen",
+          "titel": "Schub und Richtung",
+          "text": "Klick ins Bild, dann lenkt die Maus. W gibt Schub, S bremst, und die Pfeiltasten drehen das Schiff. Mit Esc gibst du die Maus wieder frei.",
+          "achte": "Halte W gedrückt. Welches Wort steht dann oben links in der Anzeige?"
+        },
+        {
+          "id": "puls",
+          "titel": "Pulsantrieb für weite Strecken",
+          "text": "Mit der Leertaste schaltest du den Pulsantrieb an und aus. Er bringt dich viel schneller voran, aber nah an einem Körper ist er gesperrt.",
+          "achte": "Drück die Leertaste. Welches Wort erscheint oben links? Warte ein paar Sekunden: Was zeigt die Zeile darunter?"
+        },
+        {
+          "id": "ziel",
+          "titel": "Ziel wählen und fliegen lassen",
+          "text": "Im Menü ☰ oben links wählst du unter »Ziel« einen Körper. Mit G fliegt der Autopilot dorthin, und oben in der Mitte steht die geschätzte Flugzeit.",
+          "achte": "Wähle im Menü den Mond der Erde und drück G. Welches Wort steht oben links, während der Autopilot fliegt?"
+        },
+        {
+          "id": "scannen",
+          "titel": "Scannen und Analysevisor",
+          "text": "Wenn du nah genug bist, erscheint unten ein Knopf zum Scannen, du kannst auch C drücken. Der Analysevisor zeigt Messwerte, und manche Scans gehören zu einem Forschungsauftrag, dessen Antwort im Steckbrief steht.",
+          "achte": "Scanne den Mond. Welche Zahl steht im Analysevisor neben Durchmesser?"
+        },
+        {
+          "id": "menue",
+          "titel": "Erdmagnetfeld und Sonnensturm",
+          "text": "Unter »Bei der Erde« im Menü blendest du das Erdmagnetfeld ein oder löst einen Sonnensturm aus. Auch Kodex, Erfolge und die Zeit findest du dort.",
+          "achte": "Schalte das Erdmagnetfeld ein und flieg zur Erde. Was umgibt sie jetzt?"
+        }
+      ]
+    },
+    {
+      "id": "groessen",
+      "titel": "Größen: Nebeneinander im selben Maßstab",
+      "ort": "groessen",
+      "schritte": [
+        {
+          "id": "vergleich",
+          "titel": "Alle in einer Reihe",
+          "text": "Jede Kugel ist so breit wie der Körper, alle im selben Maßstab nebeneinander. Die Sonne ist so groß, dass nur ihr Rand links ins Bild ragt.",
+          "achte": "Scroll waagerecht bis zu Jupiter. Schätz ab, wie oft die Erde quer über ihn passt."
+        },
+        {
+          "id": "monde",
+          "titel": "Monde im Vergleich",
+          "text": "Mit »Monde im Vergleich« wird die Erde viel größer gezeichnet, denn die meisten Monde sind winzig. Die Monde stehen nach ihrer Größe sortiert in einer Reihe.",
+          "achte": "Wähle »Monde im Vergleich«. Ist der Erdmond größer oder kleiner als Europa? Vergleiche die Zahlen unter den Namen."
+        },
+        {
+          "id": "steckbrief",
+          "titel": "Steckbrief öffnen",
+          "text": "Ein Antippen öffnet den Steckbrief eines Körpers. Dort steht seine Schwerkraft und, was sie für einen Menschen bedeutet.",
+          "achte": "Wähle »Sonne und Planeten« und tipp auf Saturn. Lies unter Schwerkraft: Wie schwer wäre ein Mensch, der auf der Erde 40 kg wiegt?"
+        }
+      ]
+    },
+    {
+      "id": "entfernungen",
+      "titel": "Entfernungen: Das lange Band",
+      "ort": "entfernungen",
+      "schritte": [
+        {
+          "id": "band",
+          "titel": "Das Band",
+          "text": "Auf dem langen Band stehen Sonne und Planeten im selben Maßstab. Deshalb sind die meisten Planeten nur Punkte, und du scrollst waagerecht.",
+          "achte": "Scroll bis Neptun. Liegen die inneren Planeten dicht beieinander oder weit auseinander?"
+        },
+        {
+          "id": "massstab",
+          "titel": "Der Maßstab",
+          "text": "Der Knopf oben wählt, wie viele Kilometer ein Bildpunkt bedeutet. Bei einem größeren Maßstab wird das Band kürzer.",
+          "achte": "Wähle erst »1 px = 50 000 km«, dann »1 px = 1 Mio. km«. Wie verändert sich die Länge des Bandes?"
+        },
+        {
+          "id": "licht",
+          "titel": "Licht losschicken",
+          "text": "Der Knopf ☀️ Licht losschicken schickt einen Lichtstrahl von der Sonne los. Er läuft zuerst im Zeitraffer, und erreicht er einen Planeten, steht die Zeit darunter im Text.",
+          "achte": "Drück »Licht losschicken«. Welchen Planeten erreicht das Licht zuerst, und nach wie viel Zeit steht es da?"
+        },
+        {
+          "id": "reisen",
+          "titel": "Reisezeiten",
+          "text": "In der Tabelle stehen die Reisezeiten bis zu jedem Planeten: mit Licht, mit dem Auto, mit dem Flugzeug und mit der Sonde Voyager 1.",
+          "achte": "Vergleiche bis Neptun die Zeit des Autos mit der des Flugzeugs. Wie oft so lang braucht das Auto?"
+        }
+      ]
+    },
+    {
+      "id": "kepler",
+      "titel": "Kepler: Die drei Gesetze",
+      "ort": "kepler",
+      "schritte": [
+        {
+          "id": "ellipse",
+          "titel": "Die Bahn ist eine Ellipse",
+          "text": "Die Bahnen sind Ellipsen, und die Sonne steht in einem Brennpunkt. Der andere Brennpunkt bleibt leer. Die Zahl e misst, wie stark die Ellipse gestreckt ist.",
+          "achte": "Zieh den Schieber »Exzentrizität« ganz nach links auf 0. Was passiert mit der Bahn, und wo steht die Sonne jetzt?"
+        },
+        {
+          "id": "beispiele",
+          "titel": "Echte Bahnen ausprobieren",
+          "text": "Unter dem Schieber stehen Knöpfe mit echten Bahnen, hinter jedem Namen steht ihr e-Wert. Die Erde ist fast rund, der Halleysche Komet ist stark gestreckt.",
+          "achte": "Klick erst auf »Venus«, dann auf »Halleyscher Komet«. Wie verändert sich die Form der Bahn?"
+        },
+        {
+          "id": "flaechen",
+          "titel": "Gleiche Flächen in gleichen Zeiten",
+          "text": "Der Strahl von der Sonne zum Planeten überstreicht in gleichen Zeiten gleich große Flächen. Die zwölf Kuchenstücke sind deshalb alle gleich groß.",
+          "achte": "Stell e weit nach rechts, etwa auf 0,8, und lass den Planeten laufen. Wo ist er schnell: nahe an der Sonne oder weit weg?"
+        },
+        {
+          "id": "tabelle",
+          "titel": "T² geteilt durch a³",
+          "text": "Die Tabelle zeigt für jeden Planeten den Abstand a und die Umlaufzeit T. Ein Klick auf eine Zeile markiert den Planeten auch im Diagramm.",
+          "achte": "Lies die Spalte »T² / a³« von oben nach unten. Was fällt dir auf?"
+        },
+        {
+          "id": "diagramm",
+          "titel": "Alle Planeten auf einer Geraden",
+          "text": "Im Diagramm rechts sind beide Achsen in Zehnerschritten geteilt: 1, 10, 100. So liegen alle Planeten auf einer Geraden. Wie steil sie ist, steht im Text darunter.",
+          "achte": "Klick in der Tabelle auf Jupiter. Wo liegt sein Punkt im Diagramm, verglichen mit dem der Erde?"
+        }
+      ]
+    },
+    {
+      "id": "galerie",
+      "titel": "Galerie: Bilder aus dem All",
+      "ort": "galerie",
+      "schritte": [
+        {
+          "id": "gesperrt",
+          "titel": "Gesperrte Karten",
+          "text": "Am Anfang sind alle Bilder gesperrt und mit einem Schloss markiert. Der Text unter jeder gesperrten Karte sagt dir, welchen Himmelskörper du im Flug scannen musst.",
+          "achte": "Such eine gesperrte Karte und lies den Text darunter. Welcher Körper steht dort?"
+        },
+        {
+          "id": "filter",
+          "titel": "Filtern und Porträts",
+          "text": "Das Feld »Zeige« filtert die Bilder. Wählst du einen Planeten, zeigt es auch die Bilder seiner Monde. Mit dem Häkchen »Porträts« blendest du die Porträts der Körper aus.",
+          "achte": "Wähle im Feld »Zeige« Saturn. Wie viele Karten bleiben übrig, und sind darunter auch Monde?"
+        },
+        {
+          "id": "freischalten",
+          "titel": "Bilder freischalten",
+          "text": "Eine Karte wird frei, sobald du im Flug den passenden Himmelskörper gescannt hast. Oben steht, wie viele Bilder schon frei sind.",
+          "achte": "Scanne im Flug die Erde und komm dann hierher zurück. Welche Karten sind jetzt aufgedeckt?"
+        },
+        {
+          "id": "grossbild",
+          "titel": "Großes Bild und Blättern",
+          "text": "Sobald eine Karte offen ist, klick sie an, dann öffnet sich das Bild. Mit den Pfeiltasten ← und → blätterst du, mit Esc schließt du es.",
+          "achte": "Blättere einmal weiter. Was ändert sich im Zähler oben links?"
+        },
+        {
+          "id": "vergleich",
+          "titel": "Vergleich und Steckbrief",
+          "text": "Gibt es zu einem Motiv zwei Aufnahmen, etwa von Hubble und von Webb, zeigt das Großbild einen Knopf zum Vergleich. Bei einem Bild mit Himmelskörper führt außerdem ein Knopf zu dessen Steckbrief.",
+          "achte": "Hast du ein offenes Bild mit Steckbrief-Knopf? Dann klick ihn an. Welche Angabe zur Schwerkraft steht dort?"
+        }
+      ]
+    },
+    {
+      "id": "kodex",
+      "titel": "Kodex: Was du erforscht hast",
+      "ort": "kodex",
+      "schritte": [
+        {
+          "id": "eintraege",
+          "titel": "Die Einträge",
+          "text": "Der Kodex ordnet alles wie das Sonnensystem: jeder Planet mit seinen Monden darunter. Noch nicht gescannte Körper stehen nur mit ihrem Namen da.",
+          "achte": "Such einen Körper mit dem Vermerk »noch nicht gescannt«. Zu welchem Planeten gehört er?"
+        },
+        {
+          "id": "erfolge",
+          "titel": "Erfolge und Ziele",
+          "text": "Im Reiter Erfolge stehen Ziele, die du durch Scannen, Fliegen und Aufträge erreichst. Ein erreichtes Ziel ist mit einem Haken markiert.",
+          "achte": "Schau dir einen Erfolg an, der noch nicht erreicht ist. Was zeigt die Leiste rechts daneben?"
+        },
+        {
+          "id": "pdf",
+          "titel": "Der Kodex als PDF",
+          "text": "Mit »📄 Kodex als PDF« erzeugst du ein Lernblatt. Darin stehen alle Himmelskörper mit Foto und Zahlen, auch die, die du noch nicht gescannt hast.",
+          "achte": "Erzeuge das PDF und blättere es durch. Stehen darin Körper, die du im Flug noch nicht gescannt hast?"
+        }
+      ]
+    }
+  ]
+}
