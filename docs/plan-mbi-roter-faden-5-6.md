@@ -1,6 +1,6 @@
 # Plan: Roter Faden MBI 5/6 – vom ersten Klick zum eigenen Spiel
 
-Status: **Entwurf**, Stand 2026-12-17. Gebaut sind: EVA-Lückentext in zwei Teilen, Blatt EVAS in der PC-Werkstatt, Stufen in den Spielalgorithmen, Lexi-Rundgänge. Geplant sind: Suchwerkstatt, Schreibwerkstatt und der Rest aus Abschnitt 5.
+Status: **Entwurf**, Stand 2026-12-18. Gebaut sind: EVA-Lückentext in zwei Teilen, Blatt EVAS in der PC-Werkstatt, Stufen in den Spielalgorithmen, Lexi-Rundgänge und die Suchwerkstatt (Sim `suche`, fünf Blätter inkl. »Suche gegen KI«). Geplant sind: Schreibwerkstatt und der Rest aus Abschnitt 5.
 
 Grundlage: Lehrplan Medienbildung und Informatik 2026 (Erprobungsfassung), Klassenstufen 5/6, alle 44 Ziele der Sach- und Methodenkompetenz. Regelschule und Gymnasium sind hier bis auf zwei Formulierungen gleich. Die Einordnung der Sims stammt aus `features.yml` und dem Code, nicht aus einem Unterrichtsversuch.
 
@@ -12,12 +12,12 @@ Jede Einheit liefert ein Stück für **ein eigenes Scratch-Spiel**. Wer am Ende 
 
 | Stand | Ziele |
 |---|---|
-| ✅ Sim: mit vorhandenen Sims abgedeckt | 23 |
-| 🟡 teilweise: Ansatz vorhanden, etwas fehlt | 11 |
+| ✅ Sim: mit vorhandenen Sims abgedeckt | 29 |
+| 🟡 teilweise: Ansatz vorhanden, etwas fehlt | 10 |
 | 📁 Projekt: gehört in echte Programme, keine Sim nötig | 5 |
-| 🔴 Lücke: nichts vorhanden | 5 |
+| 🔴 Lücke: nichts vorhanden | 0 |
 
-1. **Suchen im Netz** ist die große Lücke: Fünf der sieben Ziele haben nichts (wie eine Suchmaschine arbeitet, Suchmaschinen vergleichen, gute Suchanfragen, Operatoren, Filter). Beim Bewerten von Treffern gibt es nur Ansätze.
+1. **Suchen im Netz** war die große Lücke und ist mit der Suchwerkstatt geschlossen (info-01 bis info-06).
 2. **Texte gestalten** geht im Schreibraum nur zum Teil: Tabellen, Schriften, Formatvorlagen und ein Inhaltsverzeichnis fehlen (Abschnitt 5).
 3. **Geräte anschließen** (Peripherie) gibt es nur beim Raspberry Pi in der PC-Werkstatt. Am echten Gerät geht es besser.
 4. **Kleinere Stücke:** Medienarten sortieren (öffentlich-rechtlich/privat, nur ansehen/mitmachen), Urheberrecht für Jüngere, direktes Gespräch gegen Chat.
@@ -122,7 +122,7 @@ In 7/8 kommt EVAS mit Sensoren und Aktoren wieder; das Blatt lässt sich dann er
 
 | Rang | Was | Schließt | Für Einheit |
 |---|---|---|---|
-| 1 | Sim **Suchwerkstatt**: kleines erfundenes Netz, Index selbst bauen, Rangfolge verstellen, Suchaufträge mit Operatoren und Filtern, Treffer bewerten. Dazu **»Suche gegen KI«**: dieselbe Frage an die Suche und an eine vorbereitete KI-Antwort, in der Fehler stecken | info-01 bis info-06 | 8 |
+| 1 | ✅ gebaut: Sim **Suchwerkstatt**: kleines erfundenes Netz, Index selbst bauen, Rangfolge verstellen, Suchaufträge mit Operatoren und Filtern, Treffer bewerten. Dazu **»Suche gegen KI«**: dieselbe Frage an die Suche und an eine vorbereitete KI-Antwort, in der Fehler stecken | info-01 bis info-06 | 8 |
 | 2 | **Schreibwerkstatt**: allein schreiben mit dem Editor des Schreibraums (siehe unten) | gest-01, gest-03, gest-04 | 10 |
 | 3 | **Startprojekte für Scratch**: »Figur läuft« und »Fangspiel« als `.sb3` (der Erzeuger in `lib/spielalgo/scratch.ts` ist da) | Einstieg zu algo-05 | 6, 11 |
 | 4 | Sortierspiel **Medienarten** in Geschichte der Medien | ges-01 | 2 |
@@ -169,12 +169,12 @@ Der Faden selbst braucht keine neue Seite: Die Lehrplankarten für MBI liegen sc
 
 | Ziel | Inhalt | Stand | Womit | Einheit |
 |---|---|---|---|---|
-| info-01 | Funktionsweise von Suchumgebungen | 🔴 Lücke | Nichts vorhanden | 8 |
-| info-02 | Suchumgebungen vergleichen | 🔴 Lücke | Nichts vorhanden | 8 |
-| info-03 | Merkmale effektiver Suchanfragen | 🔴 Lücke | Nichts vorhanden | 8 |
-| info-04 | Suchmethoden und Suchoperatoren | 🔴 Lücke | Nichts vorhanden | 8 |
-| info-05 | Suchergebnisse kritisch bewerten | 🟡 teilweise | Nur für Bilder: »Echt oder bearbeitet?« in Digitale Bilder; keine Trefferlisten | 8 |
-| info-06 | Suchergebnisse filtern | 🔴 Lücke | Nichts vorhanden | 8 |
+| info-01 | Funktionsweise von Suchumgebungen | ✅ Sim | Suchwerkstatt, ⚙️ So arbeitet eine Suchmaschine (Crawler, Index, Ranking) | 8 |
+| info-02 | Suchumgebungen vergleichen | ✅ Sim | Suchwerkstatt, ⚖️ Suchmaschinen vergleichen | 8 |
+| info-03 | Merkmale effektiver Suchanfragen | ✅ Sim | Suchwerkstatt, 🔎 Gut suchen (Stichwörter statt Sätze) | 8 |
+| info-04 | Suchmethoden und Suchoperatoren | ✅ Sim | Suchwerkstatt, 🔎 Gut suchen (Anführungszeichen, Minus, ODER, site:, intitle:) | 8 |
+| info-05 | Suchergebnisse kritisch bewerten | ✅ Sim | Suchwerkstatt: 🕵️ Treffer prüfen (Autor, Datum, Zweck, zweite Quelle) und 🤖 Suche gegen KI; für Bilder »Echt oder bearbeitet?« in Digitale Bilder | 8 |
+| info-06 | Suchergebnisse filtern | ✅ Sim | Suchwerkstatt, 🔎 Gut suchen (Filter für Art, Datum, Lizenz) | 8 |
 | info-07 | Quellen korrekt angeben | ✅ Sim | Markieren & Bearbeiten, Reiter Quellen | 8 |
 
 ### Texte strukturieren und gestalten I
@@ -243,7 +243,7 @@ Nur nach Stichworten im Code gesucht, nicht Ziel für Ziel geprüft wie bei 5/6.
 | 7/8 | Tabellenkalkulation | 🔴 | Auswerten und Diagramme in Daten und Stochastik | Arbeiten mit Zellen, Formeln, Bezügen |
 | 7/8 | Physical Computing | 🔴 | Vorstufen: Flussdiagramm, Code-Abenteuer, Stromkreise | Sensoren, Aktoren, Roboter, Struktogramme |
 | 7/8 | Datenbanken | 🔴 | Datensammeln in Klikk; ein SQL-Rätsel im Hacking | ER-Modell, Einfügen/Ändern/Abfragen |
-| 7/8 | Recherche II (mit KI) | 🟡 | KI-Werkstatt, KI-Kompass | Suchalgorithmen, Personalisierung (Suchwerkstatt ausbauen) |
+| 7/8 | Recherche II (mit KI) | 🟡 | KI-Werkstatt, KI-Kompass | Suchalgorithmen, Personalisierung (Suchwerkstatt ausbauen: Ranking ist da, Personalisierung fehlt) |
 | 7/8 | Digitale Inhalte veröffentlichen | 🟡 | Digitale Bilder für die Technik | Barrierefreiheit, Rechte; Podcast und Video sind Projekte |
 | 7/8 | Social Media | ✅ | Klikk | |
 | 9/10 | Große Datenmengen | 🔴 | Daten und Stochastik für die Statistik | automatisch erfassen, aufbereiten, auswerten |

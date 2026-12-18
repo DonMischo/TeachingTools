@@ -47,7 +47,7 @@ function FallAnsicht({ fall, weiter }: { fall: Fall; weiter: () => void }) {
   const oeffne = (p: PruefId) => {
     if (offen.includes(p)) return;
     setOffen([...offen, p]);
-    melden.erkundet(`Geprüft: ${PRUEFUNGEN.find(x => x.id === p)!.label} (${seite.titel})`);
+    melden.erkundet(`Geprüft: ${PRUEFUNGEN.find(x => x.id === p)!.label} (${seite.titel})`, "pruefung");
   };
   const entscheide = (u: Urteil) => {
     setUrteil(u);

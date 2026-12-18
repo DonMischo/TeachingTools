@@ -13,6 +13,7 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "schichten": () => import("./schichten/lexi.json"),
   "spielalgo": () => import("./spielalgo/lexi.json"),
   "stellenwert": () => import("./stellenwert/lexi.json"),
+  "suche": () => import("./suche/lexi.json"),
   "tippen": () => import("./tippen/lexi.json"),
   "uhrzeit": () => import("./uhrzeit/lexi.json"),
 };
