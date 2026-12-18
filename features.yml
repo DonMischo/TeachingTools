@@ -378,6 +378,16 @@ aktivitaeten:
       - Dorfleute erzählen Gerüchte, scheue Wesen zeigen sich erst aus der Nähe
       - Kartenduell »Drei Orte« gegen den Computer (drei Stufen), sechs Klassenfähigkeiten, Deck mit 12 Karten/24 Sternen, Dorfhüter als Kapitel-Abschluss; vor Runde 2 und 3 kommen die nachgezogenen Karten einzeln auf die Hand (aus 20 Kacheln gebaut, wackeln nach Sternen und drehen sich um, zehn goldene Punkte zeigen den Weg, Fallen mit Staub, Ausbruch je Klasse, Sternstein), überspringbar per Knopf, Klick oder Esc
 simulationen:
+  - id: suche
+    name: "Suchwerkstatt"
+    kann:
+      - »So arbeitet eine Suchmaschine«: Crawler folgt den Links durch ein erfundenes Netz mit rund 40 Seiten (zwei Seiten bleiben unentdeckt, weil kein Link auf sie zeigt), Index Wort für Wort mit Wortstamm und Füllwörtern, Ranking mit vier Reglern (Titel, Text, Verlinkung, Aktualität); Anzeigen stehen getrennt oben und sind markiert
+      - »Gut suchen«: zehn Suchaufträge mit Stichwörtern, "Anführungszeichen", -minus, ODER, site:, intitle: und Filtern für Art, Datum und Lizenz; geprüft wird, was die Anfrage findet, nicht ihr Wortlaut; Merkzettel zum Aufklappen
+      - »Treffer prüfen«: acht Seiten, vier Prüffragen (Wer, Wann, Wozu, zweite Quelle) und ein Urteil (verwenden, mit Vorsicht, nicht verwenden)
+      - »Suchmaschinen vergleichen«: dieselbe Anfrage an eine allgemeine Suche, eine Kindersuche und eine Lexikon-Suche, dazu Datenschutz-Tabelle und vier Vergleichsfragen
+      - »Suche gegen KI«: drei vorbereitete KI-Antworten mit belegten, falschen, veralteten und erfundenen Sätzen, die mit einer Seite belegt oder als nicht beweisbar eingeordnet werden; Wortvorhersage zeigt, dass ein Sprachmodell Text mit wahrscheinlichen Wörtern fortsetzt; kein echter KI-Dienst, Verweise auf KI-Werkstatt und KI-Kompass
+      - Lexi führt mit Rundgängen durch jedes Blatt; geschaffte Aufträge wandern mit dem Konto, die Lehrkraft sieht sie im Dashboard
+      - TaskCrawler-Station mit Vorgabe für das Blatt
   - id: uhrzeit
     name: "Uhrzeit"
     kann:

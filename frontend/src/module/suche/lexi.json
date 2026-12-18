@@ -1,0 +1,200 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Wie findet man etwas im Netz?",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "In der Suchwerkstatt findest du heraus, wie eine Suchmaschine arbeitet und wie du gut suchst. Das Netz hier ist erfunden, du kannst nichts kaputt machen.",
+          "achte": "Oben stehen fünf Blätter. Zu jedem Blatt gibt es einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang bei »So arbeitet eine Suchmaschine« an. Dann lernst du bei »Gut suchen« die Tricks. Danach prüfst du Treffer und vergleichst Suchmaschinen.",
+          "achte": "Zum Schluss kommt »Suche gegen KI«. Dort entscheidest du, was du einer Antwort wirklich glauben kannst."
+        },
+        {
+          "id": "netz",
+          "titel": "Alles ist erfunden",
+          "text": "Alle Seiten, Namen und Firmen hier gibt es nicht. Die Sachen über Igel, Mond und Fahrrad stimmen aber.",
+          "achte": "Wenn du eine Seite siehst, die komisch klingt: Genau das üben wir beim Prüfen."
+        }
+      ]
+    },
+    {
+      "id": "maschine-krabbeln",
+      "titel": "Der Crawler krabbelt durchs Netz",
+      "ort": "maschine",
+      "schritte": [
+        {
+          "id": "crawler",
+          "titel": "Ein Roboter liest alles",
+          "text": "Bevor du suchst, hat die Suchmaschine schon gearbeitet. Ein Programm, der Crawler, springt von Seite zu Seite und folgt jedem Link.",
+          "achte": "Klicke mehrmals auf »Nächste Seite besuchen«. Wie viele Seiten wachsen aus den Startseiten heraus?",
+          "bei": "erkundet:krabbeln"
+        },
+        {
+          "id": "alles",
+          "titel": "Alle Seiten gefunden?",
+          "text": "Klicke auf »Alles krabbeln«. Der Crawler findet nur Seiten, auf die irgendwo ein Link zeigt.",
+          "achte": "Unten steht, welche Seiten der Crawler nie gefunden hat. Warum nicht?"
+        },
+        {
+          "id": "index",
+          "titel": "Wort für Wort in den Index",
+          "text": "Im zweiten Schritt liest die Suchmaschine jede Seite und schreibt jedes Wort in den Index, wie in ein Stichwortverzeichnis. Füllwörter lässt sie weg.",
+          "achte": "Wechsle zu »② Index« und nimm Seiten auf. Schlage dann das Wort »igel« nach."
+        },
+        {
+          "id": "ranking",
+          "titel": "Wer steht oben?",
+          "text": "Im dritten Schritt ordnet die Suchmaschine die Treffer mit Punkten für Titel, Text, Verlinkung und Aktualität. Anzeigen stehen immer oben und sind markiert.",
+          "achte": "Wechsle zu »③ Ranking« und schiebe die Regler. Welche Seite steht bei »Verlinkung 10« ganz oben, welche bei »Aktualität 10«?"
+        }
+      ]
+    },
+    {
+      "id": "suchen-tricks",
+      "titel": "Gut suchen: die Tricks",
+      "ort": "suchen",
+      "schritte": [
+        {
+          "id": "stichwort",
+          "titel": "Keine Fragen, nur Stichwörter",
+          "text": "Eine Suchmaschine liest keine Sätze. Sie sucht Seiten, auf denen alle deine Wörter stehen. Je weniger Füllwörter, desto besser.",
+          "achte": "Löse die erste Aufgabe. Probiere erst den ganzen Satz, dann nur die wichtigen Wörter.",
+          "bei": "geloest:suche-stichwort"
+        },
+        {
+          "id": "phrase",
+          "titel": "Anführungszeichen",
+          "text": "Mit Anführungszeichen suchst du genau diese Wörter in genau dieser Reihenfolge.",
+          "achte": "Setze bei der zweiten Aufgabe die Wörter in Anführungszeichen. Wie viele Treffer bleiben?",
+          "bei": "geloest:suche-phrase"
+        },
+        {
+          "id": "minus",
+          "titel": "Minus wirft Wörter raus",
+          "text": "Ein Minus direkt vor einem Wort schließt alle Seiten mit diesem Wort aus. So trennst du das Tier Maus vom Computer.",
+          "achte": "Schreibe das Minus direkt vor das Wort, ohne Leerzeichen.",
+          "bei": "geloest:suche-minus"
+        },
+        {
+          "id": "filter",
+          "titel": "Filter für Datum, Art und Lizenz",
+          "text": "Mit den Filtern grenzt du Treffer ein: wie neu, ob Bild oder Video und ob du ein Bild frei benutzen darfst.",
+          "achte": "Stelle bei der Aufgabe mit dem Foto zwei Filter ein: Art und Lizenz.",
+          "bei": "geloest:suche-lizenz"
+        },
+        {
+          "id": "merkzettel",
+          "titel": "Der Merkzettel",
+          "text": "Alle Zeichen stehen im Merkzettel. Dort findest du site:, intitle: und ODER, wenn du sie brauchst.",
+          "achte": "Klappe den Merkzettel auf und löse eine Aufgabe, die du noch nicht geschafft hast."
+        }
+      ]
+    },
+    {
+      "id": "pruefen-vier",
+      "titel": "Vier Fragen an jede Seite",
+      "ort": "pruefen",
+      "schritte": [
+        {
+          "id": "vier",
+          "titel": "Nicht jede Seite stimmt",
+          "text": "Nur weil eine Seite oben steht, hat sie nicht recht. Du prüfst mit vier Fragen: Wer? Wann? Wozu? Und sagt eine zweite Quelle dasselbe?",
+          "achte": "Klicke bei der ersten Seite alle vier Prüfknöpfe an, bevor du urteilst.",
+          "bei": "erkundet:pruefung"
+        },
+        {
+          "id": "urteil",
+          "titel": "Dein Urteil",
+          "text": "Am Ende entscheidest du: verwenden, nur mit Vorsicht oder nicht verwenden. Werbung und alte Seiten sind keine guten Quellen.",
+          "achte": "Wie unterscheidet sich eine Seite mit Meinung von einer, die etwas erklärt?",
+          "bei": "geloest:pruefe-milch"
+        },
+        {
+          "id": "zweite",
+          "titel": "Die zweite Quelle",
+          "text": "Eine Behauptung wird glaubwürdiger, wenn eine unabhängige Seite dasselbe sagt. Widerspricht die zweite Quelle, ist Vorsicht nötig.",
+          "achte": "Achte darauf, ob die zweite Quelle bestätigt, widerspricht oder gar nichts findet."
+        }
+      ]
+    },
+    {
+      "id": "vergleich-drei",
+      "titel": "Drei Suchmaschinen im Vergleich",
+      "ort": "vergleich",
+      "schritte": [
+        {
+          "id": "gleich",
+          "titel": "Dieselbe Frage dreimal",
+          "text": "Es gibt nicht die eine Suchmaschine. Eine kennt fast alles, eine nur geprüfte Seiten für Kinder, eine nur ein Lexikon.",
+          "achte": "Klicke auf »Alle drei fragen«. Wie unterscheiden sich Anzahl und Art der Treffer?",
+          "bei": "erkundet:vergleich"
+        },
+        {
+          "id": "daten",
+          "titel": "Und deine Daten?",
+          "text": "Suchmaschinen können sich merken, was du suchst, und daraus ein Werbeprofil bauen. Andere speichern nichts.",
+          "achte": "Lies die Tabelle unter den Spalten. Welche Maschine merkt sich am meisten?"
+        },
+        {
+          "id": "fragen",
+          "titel": "Welche ist es?",
+          "text": "Unten stehen Fragen zu den drei Suchmaschinen. Die Antworten findest du in den Spalten und in der Tabelle.",
+          "achte": "Beantworte die Frage zu den Anzeigen.",
+          "bei": "geloest:vergleich-anzeigen"
+        },
+        {
+          "id": "welche",
+          "titel": "Welche nimmst du?",
+          "text": "Für ein Referat nimmst du vielleicht das Lexikon, für ein Foto die große Suche. Wichtig ist, dass du weißt, was jede Maschine kann.",
+          "achte": "Überlege: Welche würdest du für deine Hausaufgabe wählen und warum?"
+        }
+      ]
+    },
+    {
+      "id": "ki-gegen-suche",
+      "titel": "Suche oder KI?",
+      "ort": "ki",
+      "schritte": [
+        {
+          "id": "unterschied",
+          "titel": "Zwei Wege zur Antwort",
+          "text": "Die Suche zeigt dir Seiten, die es gibt. Die KI schreibt dir sofort eine Antwort, aber ohne zu sagen, woher sie kommt.",
+          "achte": "Vergleiche links die Seiten mit rechts der KI-Antwort: Wo steht bei der KI der Absender?"
+        },
+        {
+          "id": "belegen",
+          "titel": "Belege jeden Satz",
+          "text": "Für jeden Satz der KI suchst du eine Seite, die ihn beweist. Wenn du keine findest, sagst du »nicht beweisbar«.",
+          "achte": "Prüfe, ob die gewählte Seite den Satz wirklich enthält, nicht nur das Thema.",
+          "bei": "geloest:ki-igel"
+        },
+        {
+          "id": "fehler",
+          "titel": "Vier Arten von Fehlern",
+          "text": "Manche Sätze sind belegt, andere sind falsch, veraltet oder ganz erfunden. Alle klingen gleich sicher.",
+          "achte": "Merke dir, wie du bei der Frage zum Helm einen veralteten Satz erkannt hast."
+        },
+        {
+          "id": "wort",
+          "titel": "Wörter raten",
+          "text": "Ein Sprachmodell rechnet aus, welches Wort wahrscheinlich als Nächstes kommt. Es schlägt nichts nach und prüft nichts.",
+          "achte": "Wähle in der Wortvorhersage drei Wörter. Ist das wahrscheinlichste Wort immer das richtige?",
+          "bei": "erkundet:wortvorhersage"
+        },
+        {
+          "id": "regel",
+          "titel": "Meine Regel",
+          "text": "Behandle KI-Antworten wie Behauptungen von Fremden: Sie können hilfreich sein, aber du belegst sie mit einer Seite.",
+          "achte": "Überlege, wann du eine Suchmaschine und wann eine KI fragen würdest."
+        }
+      ]
+    }
+  ]
+}

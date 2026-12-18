@@ -1,0 +1,60 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "suche",
+  "titel": "Suchwerkstatt",
+  "icon": "🔎",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/suche",
+  "beschreibung": "Wie funktioniert eine Suchmaschine, und wie suchst du gut? Crawler, Index und Ranking selbst einstellen, mit Stichwörtern, Operatoren und Filtern suchen, Treffer prüfen, drei Suchmaschinen vergleichen und eine KI-Antwort gegen die Suche prüfen. Läuft auf einem erfundenen Netz.",
+  "farbe": "#0ea5e9",
+  "reihenfolge": 560,
+  "faecher": [
+    "Informatik"
+  ],
+  "komponente": "@/components/suche/Suche",
+  "ansicht": "@/lib/suche/sitzung#sucheAnsicht",
+  "speicher": {
+    "maxKB": 16
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "maschine|suchen|pruefen|vergleich|ki"
+    },
+    "objekt": "computer"
+  },
+  "hilfe": {
+    "intro": "Suchen will gelernt sein: Hier siehst du, wie eine Suchmaschine arbeitet, übst gute Suchanfragen, prüfst Treffer und vergleichst Suche und KI. Alle Seiten sind erfunden.",
+    "sections": [
+      {
+        "label": "⚙️ So arbeitet eine Suchmaschine",
+        "text": "① Der Crawler folgt Links von Seite zu Seite. ② Der Index merkt sich Wort für Wort, wo es steht. ③ Beim Ranking verstellst du Titel, Text, Verlinkung und Aktualität und siehst, wie sich die Reihenfolge ändert. Anzeigen sind immer markiert."
+      },
+      {
+        "label": "🔎 Gut suchen",
+        "text": "Zehn Suchaufträge: Stichwörter statt Sätze, \"Anführungszeichen\", -minus, ODER, site:, intitle: und die Filter Art, Seit und Lizenz. Geprüft wird, was die Anfrage findet, nicht, wie sie geschrieben ist."
+      },
+      {
+        "label": "🕵️ Treffer prüfen",
+        "text": "Acht Seiten: Wer hat es geschrieben, wann, wozu, und sagt eine zweite Quelle dasselbe? Danach urteilst du: verwenden, mit Vorsicht oder nicht."
+      },
+      {
+        "label": "⚖️ Suchmaschinen vergleichen",
+        "text": "Dieselbe Anfrage an eine allgemeine Suche, eine Kindersuche und eine Lexikon-Suche. Dazu die Frage, was sie mit deinen Daten tun, und vier Fragen zum Vergleich."
+      },
+      {
+        "label": "🤖 Suche gegen KI",
+        "text": "Eine vorbereitete KI-Antwort mit richtigen, falschen, veralteten und erfundenen Sätzen. Du belegst jeden Satz mit einer Seite oder sagst »nicht beweisbar«. Dazu die Wortvorhersage: Ein Sprachmodell setzt Text mit wahrscheinlichen Wörtern fort, es schlägt nichts nach. Es wird keine echte KI aufgerufen."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät. Die Lehrkraft sieht im Dashboard, welche Aufträge geschafft sind."
+      }
+    ]
+  }
+}

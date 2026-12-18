@@ -51,6 +51,7 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "stroemung": () => import("./stroemung/lexi.json"),
   "stromkreis": () => import("./stromkreis/lexi.json"),
   "strukturformeln": () => import("./strukturformeln/lexi.json"),
+  "suche": () => import("./suche/lexi.json"),
   "tippen": () => import("./tippen/lexi.json"),
   "trigonometrie": () => import("./trigonometrie/lexi.json"),
   "uhrzeit": () => import("./uhrzeit/lexi.json"),
