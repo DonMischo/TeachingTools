@@ -96,7 +96,7 @@ Fakten aus dem Datenbestand:
 | Wärme | Bimetall, Aggregatzustände, Wasserbad, Wärmeübertragung sichtbar | mittel |
 | Halbleiter | Diode, LED, Solarzelle, LDR als Kennlinien-Bauteile in `netz.ts` | klein |
 | Wellen | 1D-Wellenseil, Interferenz, Töne (Mikrofon, Stimmgabel) | mittel |
-| Kernphysik | Präparat, Zählrohr, Zerfall (Zufall, Halbwertszeit), Abschirmung | klein |
+| Kernphysik | **da:** Präparat, Zählrohr, Zerfall (Zufall, Halbwertszeit), Abschirmung (`kern/radioaktiv.ts`: Poisson-Würfel mit festem Anfang, Fensterwinkel p = A/(4πr²)). **Offen:** Absorber mit Dicke und Werkstoff, Zerfallsreihen | klein |
 | Gas/Dampf | Kolben, ideales Gas, Carnot-Kreis, Dampfmaschine | mittel |
 | Messgeräte | Voltmeter, Amperemeter, Lichtschranke, Stoppuhr, Thermometer, Kraftmesser | klein |
 

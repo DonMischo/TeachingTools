@@ -67,6 +67,8 @@ export const SCHWELLE = {
   magnet: [0.05, 0.02] as const,
   /** Ein Pendel am Magneten schaltet ständig an und aus: je Teil höchstens alle so viele Sekunden. */
   feldPause: 3,
+  /** Zählrohr: ab 5 Impulsen je Sekunde, wieder scharf unter 2. */
+  zaehlrate: [5, 2] as const,
 };
 
 /** Zahl für Menschen: wenige gültige Stellen, Komma statt Punkt. */
@@ -82,7 +84,7 @@ const NAMEN: Record<string, string> = {
   kugel: "Kugel", klotz: "Klotz", brett: "Brett", stange: "Stange", scheibe: "Scheibe", zahnrad: "Zahnrad",
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
-  bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule",
+  bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
 };
 
 /** Die Schallgeschwindigkeit in Luft bei 20 °C, in m/s. */
@@ -292,6 +294,47 @@ export class Beobachter {
               formel: "U = −N · ΔΦ/Δt   (Lenz: sie wirkt der Ursache entgegen)",
               eingesetzt: `−(${zahl(-emk)} Wb/s)`,
               ergebnis: `${zahl(emk)} V`,
+            },
+          });
+        }
+      }
+
+      // Radioaktivität: das Zählrohr beginnt zu zählen, und das Präparat hat seine Hälfte verloren.
+      if (teil.art === "zaehlrohr") {
+        const z = welt.zaehlrohr(teil.id);
+        if (z && this.flanke(`zaehlrate:${teil.id}`, z.rate, SCHWELLE.zaehlrate)) {
+          mach({
+            art: "zerfall", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)} zählt`,
+            werte: [
+              { name: "Impulse in der letzten Sekunde", wert: z.rate, einheit: "1/s" },
+              { name: "Zählstand", wert: z.stand, einheit: "" },
+            ],
+            rechnung: {
+              formel: "p = A_Fenster / (4π r²) · Durchlass · Nachweis",
+              eingesetzt: "Teilchen fliegen in alle Richtungen; nur die, die das Fenster treffen, zählen",
+              ergebnis: `${zahl(z.rate)} Impulse/s`,
+            },
+          });
+        }
+      }
+      if (teil.art === "praeparat") {
+        const p = welt.praeparat(teil.id);
+        if (p && p.kerne <= p.start / 2 && !this.scharf.get(`halb:${teil.id}`)) {
+          this.scharf.set(`halb:${teil.id}`, true);
+          const t12 = teil.werte.halbwertszeit ?? 8;
+          mach({
+            art: "zerfall", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `Die Hälfte von ${this.name(teil.id)} ist zerfallen`,
+            werte: [
+              { name: "Kerne übrig", wert: p.kerne, einheit: "" },
+              { name: "Kerne zu Beginn", wert: p.start, einheit: "" },
+              { name: "Halbwertszeit", wert: t12, einheit: "s" },
+            ],
+            rechnung: {
+              formel: "N(t) = N₀ · 2^(−t/T½)",
+              eingesetzt: `${zahl(p.start)} · 2^(−${zahl(t)} s / ${zahl(t12)} s)`,
+              ergebnis: `≈ ${zahl(p.start * 2 ** (-t / t12))} Kerne erwartet, ${zahl(p.kerne)} gezählt`,
             },
           });
         }

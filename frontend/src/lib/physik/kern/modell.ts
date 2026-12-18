@@ -24,7 +24,7 @@ export type TeilArt =
   /** Optik: sie lenken Licht um, statt es zu schlucken. */
   | "linse" | "spiegel"
   /** Wärme und Schall: ein Streifen, der sich beim Erwärmen krümmt, und etwas, das klingt, wenn man es trifft. */
-  | "bimetall" | "glocke"
+  | "bimetall" | "glocke" | "praeparat" | "zaehlrohr"
   /** Magnetismus: ein Dauermagnet und eine Spule, mit oder ohne Eisenkern. */
   | "magnet" | "spule";
 

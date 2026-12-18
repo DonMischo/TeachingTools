@@ -80,7 +80,16 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     ];
   }
 
+  const strahlung = t.art === "praeparat" ? [
+    g("kerne", "Radioaktive Kerne", "", w => w.praeparat(t.id)?.kerne),
+    g("aktivitaet", "Aktivität", "1/s", w => w.aktivitaet(t.id), "A = λ · N"),
+  ] : t.art === "zaehlrohr" ? [
+    g("zaehlstand", "Zählstand", "", w => w.zaehlrohr(t.id)?.stand),
+    g("rate", "Impulse in der letzten Sekunde", "1/s", w => w.zaehlrohr(t.id)?.rate),
+  ] : [];
+
   return [
+    ...strahlung,
     ...waerme,
     g("y", "Höhe", "m", w => w.zustand(t.id)?.y),
     g("x", "Ort waagerecht", "m", w => w.zustand(t.id)?.x),

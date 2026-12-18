@@ -364,7 +364,29 @@ function kompass(): Aufbau {
   return a;
 }
 
+/**
+ * Zählrohr vor einem Präparat: Zerfall ist Zufall, aber nicht beliebig.
+ *
+ * β-Strahler mit 20 000 Kernen und 8 s Halbwertszeit, das Zählrohr 15 cm davor.
+ * Der Zählstand wächst zuerst schnell und flacht ab — und zittert dabei, weil
+ * jeder einzelne Zerfall ausgewürfelt ist. Nach 8 s ist die Hälfte der Kerne weg.
+ */
+function zaehlrohrAmPraeparat(): Aufbau {
+  let a = neuerAufbau();
+  const p = teil(a, "praeparat", { x: -0.12, y: 0.8 }, { kerne: 20000, halbwertszeit: 8, art: 1 });
+  a = festAnDieWand(p.aufbau, p.id, { x: -0.12, y: 0.8 });
+  const z = teil(a, "zaehlrohr", { x: 0.12, y: 0.8 });
+  a = festAnDieWand(z.aufbau, z.id, { x: 0.12, y: 0.8 });
+  return a;
+}
+
 export const BAUPLAENE: Bauplan[] = [
+  {
+    id: "zaehlrohr", name: "Zählrohr am Präparat", icon: "☢️",
+    beschreibung: "Ein β-Strahler zerfällt, ein Zählrohr zählt mit. Zerfall ist Zufall: der Zählstand zittert, doch die Hälfte der Kerne ist nach einer Halbwertszeit weg.",
+    aufbau: zaehlrohrAmPraeparat(),
+    amBoden: true,
+  },
   {
     id: "pendel", name: "Pendel", icon: "🕰️",
     beschreibung: "Gewicht am Seil — schwingt mit 2π√(L/g).",

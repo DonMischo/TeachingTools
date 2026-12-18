@@ -68,7 +68,7 @@ export const KAPITEL: Kapitel[] = [
   { id: "erhaltung", titel: "Arbeit, Goldene Regel, Erhaltungssätze", icon: "⚖️", block: "9/10", bereich: "Mechanik", lernbereich: "Erhaltungssätze", bauteile: ["scheibe", "seil", "massestueck", "zahnrad", "~kugelstoss"], bauplan: "flaschenzug", ereignisse: ["stoss"], stand: "teils" },
   { id: "schwingung", titel: "Schwingungen und Wellen", icon: "〰️", block: "9/10", bereich: "Schwingungen und Wellen", lernbereich: "Mechanische Schwingungen und Wellen", bauteile: ["massestueck", "feder", "seil", "glocke", "~wellenwanne", "~stimmgabel", "~mikrofon"], bauplan: "pendel", ereignisse: ["schwingung"], stand: "teils" },
   { id: "spektrum", titel: "Elektromagnetisches Spektrum", icon: "🌈", block: "9/10", bereich: "Schwingungen und Wellen", lernbereich: "Elektromagnetisches Spektrum", bauteile: ["strahler", "~prisma", "~gitter", "~schirm", "~sensor"], bauplan: "~spektrum", ereignisse: ["licht"], stand: "geplant" },
-  { id: "kern", titel: "Radioaktivität und Kernphysik", icon: "☢️", block: "9/10", bereich: "Kernphysik", lernbereich: "Bedeutung von Radioaktivität", bauteile: ["~praeparat", "~zaehlrohr", "~abschirmung"], bauplan: "~zerfall", ereignisse: ["zerfall"], stand: "geplant" },
+  { id: "kern", titel: "Radioaktivität und Kernphysik", icon: "☢️", block: "9/10", bereich: "Kernphysik", lernbereich: "Bedeutung von Radioaktivität", bauteile: ["praeparat", "zaehlrohr", "brett", "klotz"], bauplan: "zaehlrohr", ereignisse: ["zerfall"], stand: "da" },
 ];
 
 /** Teilname ohne Vormerk-`~`; `~` heißt »gibt es noch nicht«. */

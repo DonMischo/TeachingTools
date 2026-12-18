@@ -346,6 +346,32 @@ export const TEILE: TeilTyp[] = [
   },
 
   {
+    // Ein Präparat strahlt von selbst — ohne Strom, ohne Stoß. Wie schnell es abklingt,
+    // sagt die Halbwertszeit; im Labor ist sie auf Sekunden gekürzt, damit man zusehen kann.
+    art: "praeparat",
+    name: "Präparat",
+    icon: "☢️",
+    parameter: [
+      { schluessel: "kerne", name: "Radioaktive Kerne", einheit: "", standard: 20000, min: 100, max: 100000 },
+      { schluessel: "halbwertszeit", name: "Halbwertszeit", einheit: "s", standard: 8, min: 1, max: 60 },
+      {
+        schluessel: "art", name: "Strahlung", einheit: "", standard: 1, min: 0, max: 2,
+        optionen: [{ wert: 0, name: "α (Alpha)" }, { wert: 1, name: "β (Beta)" }, { wert: 2, name: "γ (Gamma)" }],
+      },
+      { ...MASSE_VORGABE, standard: 0.05 },
+    ],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.04, h: 0.04 }],
+    volumen: () => 0.04 * 0.04 * 0.02,
+  },
+  {
+    art: "zaehlrohr",
+    name: "Zählrohr",
+    icon: "📟",
+    parameter: [{ ...MASSE_VORGABE, standard: 0.3 }],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.12, h: 0.03 }],
+    volumen: () => 0.12 * 0.03 * 0.03,
+  },
+  {
     art: "magnet",
     name: "Magnet",
     icon: "🧲",
@@ -430,6 +456,8 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   // den man einstellt — sie haben deshalb gar keine Werkstoffwahl.
   if (istElektrisch(t.art)) return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
+  if (t.art === "praeparat") return { reibung: 0.5, sprung: 0.1, farbe: "#a3e635" };
+  if (t.art === "zaehlrohr") return { reibung: 0.5, sprung: 0.1, farbe: "#64748b" };
   if (t.art === "glocke") return { reibung: 0.3, sprung: 0.3, farbe: "#fbbf24" };
   if (t.art === "magnet") return { reibung: 0.4, sprung: 0.1, farbe: "#94a3b8" };
   if (t.art === "spiegel") return { reibung: 0.2, sprung: 0.2, farbe: "#e2e8f0" };

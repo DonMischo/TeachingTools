@@ -30,6 +30,7 @@ import { Stromkreis, type Messung } from "./strom";
 import { Optik, istLeuchte, type Strahlstueck } from "./optik";
 import { Waermenetz } from "./waerme";
 import { Magnetik, gesamtFeld, type Dipol } from "./magnetik";
+import { Radioaktiv } from "./radioaktiv";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
 
 /** Aufsummierte Energieflüsse, in Joule. */
@@ -150,6 +151,7 @@ export class Welt {
   /** Bimetallstreifen: sein Gelenk und ob er gerade umgesprungen ist. */
   private bimetalle = new Map<string, { gelenk: b2JointId; schnappt: boolean }>();
   private magnetik: Magnetik;
+  private radioaktiv: Radioaktiv;
   private magnetEmk = new Map<string, number>();
   private magnetFluss = new Map<string, number>();
   private magnetKraefte = new Map<string, { f: Punkt; moment: number }>();
@@ -184,6 +186,7 @@ export class Welt {
 
     this.kreis = new Stromkreis(aufbau);
     this.magnetik = new Magnetik(aufbau);
+    this.radioaktiv = new Radioaktiv(aufbau, id => this.magnetLage(id).pos);
     this.waerme = new Waermenetz(aufbau);
     this.optik = new Optik(aufbau);
     // Ein Motor gibt sein Moment über die Achse ab, die an ihm sitzt — das
@@ -469,6 +472,7 @@ export class Welt {
     this.induziereMagnetismus();
     this.treibeMotoren();
     this.wirkeMagnetismus();
+    if (!this.radioaktiv.leer) this.radioaktiv.rechne(TAKT, Math.round(1 / TAKT));
     // Licht braucht keine Zeit: die Bahnen werden bei jedem Takt neu verfolgt,
     // und wo ein Strahl endet, steht schon die nächste Wärmequelle.
     this.optik.rechne(id => {
@@ -693,6 +697,13 @@ export class Welt {
       if (k.moment) b2.b2Body_ApplyTorque(koerper, k.moment, true);
     }
   }
+
+  /** Das Präparat: Kerne übrig, Kerne zu Beginn, Zerfälle bisher. */
+  praeparat(id: string) { return this.radioaktiv.praeparat(id); }
+  /** Das Zählrohr: Zählstand und Impulse in der letzten Sekunde. */
+  zaehlrohr(id: string) { return this.radioaktiv.zaehlrohr(id); }
+  /** Aktivität eines Präparats in Bq (1/s). */
+  aktivitaet(id: string): number { return this.radioaktiv.aktivitaet(id); }
 
   /** Fluss und Induktionsspannung einer Spule im letzten Takt. */
   induktion(spule: string): { fluss: number; emk: number } {

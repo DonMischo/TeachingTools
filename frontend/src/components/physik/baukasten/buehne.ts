@@ -129,6 +129,7 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "widerstand" || t.art === "lampe") return `R = ${formatiere(t.werte.widerstand ?? 0, "Ohm")}`;
   if (t.art === "linse") return `f = ${formatiere(t.werte.brennweite ?? 0, "m")}`;
   if (t.art === "motor") return "M";
+  if (t.art === "praeparat") return `T½ = ${formatiere(t.werte.halbwertszeit ?? 8, "s")} · ${["α", "β", "γ"][Math.round(t.werte.art ?? 1)] ?? "β"}`;
   if (t.art === "spule") return `N = ${Math.round(t.werte.windungen ?? 200)}${(t.werte.kern ?? 0) >= 0.5 ? " + Fe" : ""}`;
   if (t.art === "glocke") return `f = ${formatiere(t.werte.frequenz ?? 880, "Hz")}`;
   return null;
