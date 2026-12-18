@@ -50,29 +50,30 @@ import m46 from "./rechenzeichen/modul.json";
 import m47 from "./regeln/modul.json";
 import m48 from "./ruhe-safari/modul.json";
 import m49 from "./schichten/modul.json";
-import m50 from "./schriftlich/modul.json";
-import m51 from "./sonnensystem/modul.json";
-import m52 from "./spielalgo/modul.json";
-import m53 from "./stadt/modul.json";
-import m54 from "./stellenwert/modul.json";
-import m55 from "./stochastik/modul.json";
-import m56 from "./strahlensaetze/modul.json";
-import m57 from "./stroemung/modul.json";
-import m58 from "./stromkreis/modul.json";
-import m59 from "./strukturformeln/modul.json";
-import m60 from "./tippen/modul.json";
-import m61 from "./trigonometrie/modul.json";
-import m62 from "./uebung/modul.json";
-import m63 from "./uhrzeit/modul.json";
-import m64 from "./verkehr/modul.json";
-import m65 from "./vierecke/modul.json";
-import m66 from "./vokabeln/modul.json";
-import m67 from "./vulkan/modul.json";
-import m68 from "./wfc/modul.json";
-import m69 from "./wilson/modul.json";
-import m70 from "./zahlenbereiche/modul.json";
-import m71 from "./zeitstrahl/modul.json";
-import m72 from "./zettelbombe/modul.json";
+import m50 from "./schreibwerkstatt/modul.json";
+import m51 from "./schriftlich/modul.json";
+import m52 from "./sonnensystem/modul.json";
+import m53 from "./spielalgo/modul.json";
+import m54 from "./stadt/modul.json";
+import m55 from "./stellenwert/modul.json";
+import m56 from "./stochastik/modul.json";
+import m57 from "./strahlensaetze/modul.json";
+import m58 from "./stroemung/modul.json";
+import m59 from "./stromkreis/modul.json";
+import m60 from "./strukturformeln/modul.json";
+import m61 from "./tippen/modul.json";
+import m62 from "./trigonometrie/modul.json";
+import m63 from "./uebung/modul.json";
+import m64 from "./uhrzeit/modul.json";
+import m65 from "./verkehr/modul.json";
+import m66 from "./vierecke/modul.json";
+import m67 from "./vokabeln/modul.json";
+import m68 from "./vulkan/modul.json";
+import m69 from "./wfc/modul.json";
+import m70 from "./wilson/modul.json";
+import m71 from "./zahlenbereiche/modul.json";
+import m72 from "./zeitstrahl/modul.json";
+import m73 from "./zettelbombe/modul.json";
 
 export const MANIFESTE = [
   m0,
@@ -148,4 +149,5 @@ export const MANIFESTE = [
   m70,
   m71,
   m72,
+  m73,
 ] as unknown as Modul[];
