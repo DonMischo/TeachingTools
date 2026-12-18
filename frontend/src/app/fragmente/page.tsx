@@ -70,7 +70,7 @@ function CollectionCard({
               title="Einstellungen" aria-label="Einstellungen">⚙️</button>
           )}
           {(coll.art === "materialsammlung" ? isAdmin : coll.is_owner || isAdmin) && (
-            <button className="text-xs px-2 py-1 rounded-sm hover:bg-red-500/10 text-red-500" onClick={onDelete}>Löschen</button>
+            <button className="text-xs px-2 py-1 rounded-sm hover:bg-bad/10 text-bad" onClick={onDelete}>Löschen</button>
           )}
         </div>
       </div>

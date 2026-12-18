@@ -257,7 +257,7 @@ export default function BingoEditor({ editId }: { editId?: number }) {
             <input className="input text-sm py-1" placeholder={`Antwort ${i + 1}`}
               value={p.answer} onChange={e => updatePair(i, "answer", e.target.value)} />
             <button onClick={() => setPairs(prev => prev.filter((_, idx) => idx !== i))}
-              className="text-muted hover:text-red-400 text-lg w-6">🗑</button>
+              className="text-muted hover:text-bad text-lg w-6">🗑</button>
           </div>
         ))}
         <button onClick={() => setPairs(prev => [...prev, BLANK()])}

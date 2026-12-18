@@ -100,7 +100,7 @@ export function ToolPicker({ refs: start, onConfirm, onClose, sammlung, nurTypen
             <label className="text-xs text-muted block mb-1">URL</label>
             <input value={url} onChange={e => setUrl(e.target.value)} placeholder="https://…" className="input text-sm py-2 w-full" />
             {url.trim() && !urlOk && (
-              <p className="text-xs text-red-400 mt-1">Bitte eine gültige http(s)-Adresse eingeben.</p>
+              <p className="text-xs text-bad mt-1">Bitte eine gültige http(s)-Adresse eingeben.</p>
             )}
           </div>
         )}

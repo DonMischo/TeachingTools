@@ -23,7 +23,7 @@ function PlanCard({ plan, onDelete }: { plan: LessonPlanOut; onDelete: () => voi
       <div className="flex items-start justify-between gap-2">
         <div className="font-bold text-sm leading-snug">{plan.title}</div>
         {!plan.is_owner && (
-          <span className="text-xs bg-blue-500/15 text-blue-400 px-2 py-0.5 rounded-full shrink-0">geteilt</span>
+          <span className="text-xs bg-info/15 text-info px-2 py-0.5 rounded-full shrink-0">geteilt</span>
         )}
       </div>
       <div className="text-xs text-muted flex flex-col gap-0.5">
@@ -37,7 +37,7 @@ function PlanCard({ plan, onDelete }: { plan: LessonPlanOut; onDelete: () => voi
           {plan.is_owner ? "Bearbeiten" : "Ansehen"}
         </button>
         {plan.is_owner && (
-          <button onClick={onDelete} className="text-xs px-2 py-1 rounded-sm border border-red-400 text-red-400 hover:bg-red-400/10 transition-colors">
+          <button onClick={onDelete} className="text-xs px-2 py-1 rounded-sm border border-bad text-bad hover:bg-bad/10 transition-colors">
             🗑
           </button>
         )}

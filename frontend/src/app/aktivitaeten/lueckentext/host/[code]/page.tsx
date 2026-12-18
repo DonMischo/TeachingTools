@@ -66,7 +66,7 @@ export default function LueckentextHostPage() {
         )}
         {status === "active" && (
           <button onClick={handleFinish}
-            className="text-sm border border-red-400/50 text-red-400 hover:bg-red-400/10 rounded-xl px-4 py-1.5 transition-colors">
+            className="text-sm border border-bad/50 text-bad hover:bg-bad/10 rounded-xl px-4 py-1.5 transition-colors">
             ■ Beenden
           </button>
         )}

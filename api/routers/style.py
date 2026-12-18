@@ -23,6 +23,10 @@ ALLOWED_ICONS = {
 CSS_VARS = [
     "bg", "surface", "surface-hover", "border", "text", "text-muted",
     "accent", "accent-text",
+    # Statusfarben (text-ok, text-bad, text-warn, text-info)
+    "green", "red", "warn", "info",
+    # eigene Schriftwerte für text-ok / text-bad
+    "green-text", "red-text",
 ]
 
 

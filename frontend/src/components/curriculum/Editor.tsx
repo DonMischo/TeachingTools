@@ -568,7 +568,7 @@ export function CurriculumEditor({ start, guestToken, planAktionen = [] }: {
                   onDragStart={e => { e.dataTransfer.setData("text/plain", `thema:${t.id}`); e.dataTransfer.effectAllowed = "move"; }}
                   onClick={() => setOffen({ art: "thema", thema: t, klasse: nr })}
                   title="Klicken zum Bearbeiten · ziehen zum Verschieben · Karten hierher ziehen ordnet sie nach Niveau zu"
-                  className={`border-r border-b-2 border-line p-2 cursor-pointer hover:bg-surface-hover ${s.konflikte.length ? "bg-red-500/10" : "bg-surface"} ${hell(`h${t.id}`)}`}>
+                  className={`border-r border-b-2 border-line p-2 cursor-pointer hover:bg-surface-hover ${s.konflikte.length ? "bg-bad/10" : "bg-surface"} ${hell(`h${t.id}`)}`}>
                   <div className="flex items-start gap-1">
                     {!nurLesen && <span className="text-muted cursor-grab" aria-hidden>⠿</span>}
                     <span className="font-semibold flex-1 leading-tight">{t.titel || "(ohne Titel)"}</span>
@@ -637,7 +637,7 @@ export function CurriculumEditor({ start, guestToken, planAktionen = [] }: {
                         }}
                         title={gilt && !nurLesen ? "Anklicken = Ziel für Strg+V" : undefined}
                         className={`border-r border-b border-line p-1.5 flex flex-col gap-1 min-h-[2.5rem] ${hell(key)} ${
-                          zielZelle?.themaId === t.id && zielZelle.niveau === n ? "ring-2 ring-sky-500 ring-inset" : ""}`}
+                          zielZelle?.themaId === t.id && zielZelle.niveau === n ? "ring-2 ring-info ring-inset" : ""}`}
                         style={{ background: `${NIVEAU_FARBE[n]}12` }}>
                         {!gilt ? <span className="text-xs text-muted">— (Hauptschulniveau endet mit Kl. 9)</span> : (
                           <>

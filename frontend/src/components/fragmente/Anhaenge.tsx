@@ -51,7 +51,7 @@ export function Anhaenge({ media, onPdf, onLoeschen }: {
             {endung && <span className="text-[9px] font-mono font-bold px-1 rounded bg-page border border-line text-muted">{endung}</span>}
             <a href={m.path} download={m.name ?? undefined} className="text-muted hover:text-accent text-sm" title="Herunterladen" aria-label={`${name} herunterladen`}>⬇</a>
             {onLoeschen && (
-              <button onClick={() => onLoeschen(m.id)} className="text-muted hover:text-red-500 text-sm" title="Entfernen" aria-label={`${name} entfernen`}>×</button>
+              <button onClick={() => onLoeschen(m.id)} className="text-muted hover:text-bad text-sm" title="Entfernen" aria-label={`${name} entfernen`}>×</button>
             )}
           </li>
         );
@@ -72,7 +72,7 @@ export function GewaehlteDateien({ dateien, onEntfernen }: { dateien: File[]; on
             <span aria-hidden>{icon}</span>
             <span className="flex-1 min-w-0 truncate font-medium">{f.name}</span>
             <span className="text-[10px] text-muted whitespace-nowrap">{endung} · {groesse(f.size)}</span>
-            <button type="button" onClick={() => onEntfernen(i)} className="text-muted hover:text-red-500" aria-label={`${f.name} nicht hochladen`}>×</button>
+            <button type="button" onClick={() => onEntfernen(i)} className="text-muted hover:text-bad" aria-label={`${f.name} nicht hochladen`}>×</button>
           </li>
         );
       })}

@@ -58,7 +58,7 @@ function Knopf({ an, onClick, children, klein }: {
       onClick={onClick}
       className={`rounded-xl border font-bold transition-colors ${klein ? "px-3 py-1 text-xs" : "px-3.5 py-1.5 text-sm"} ${
         an
-          ? "border-accent bg-accent text-white"
+          ? "border-accent bg-accent text-accent-fg"
           : "border-line bg-surface hover:bg-surface-hover"
       }`}
     >
@@ -115,7 +115,7 @@ function Eigenes({ platzhalter, onSubmit, fehler }: {
         />
         <Knopf onClick={() => onSubmit(text)}>Übernehmen</Knopf>
       </form>
-      {fehler && <span className="text-xs text-red-500">{fehler}</span>}
+      {fehler && <span className="text-xs text-bad">{fehler}</span>}
     </div>
   );
 }
@@ -176,12 +176,12 @@ function Loesungsfeld({ loesung, onGeprueft, onZeigen }: {
         <Knopf onClick={pruefe} klein>Prüfen</Knopf>
         {onZeigen && !urteil && <Knopf onClick={onZeigen} klein>Lösung zeigen</Knopf>}
       </form>
-      {fehler && <span className="text-xs text-red-500">{fehler}</span>}
+      {fehler && <span className="text-xs text-bad">{fehler}</span>}
       {urteil === "richtig" && (
-        <span className="text-sm font-bold text-green-600 dark:text-green-400">✔ Richtig!</span>
+        <span className="text-sm font-bold text-ok">✔ Richtig!</span>
       )}
       {urteil === "falsch" && (
-        <span className="text-sm font-bold text-amber-600 dark:text-amber-400">
+        <span className="text-sm font-bold text-warn">
           ✘ Noch nicht — rechne am Bild nach und probier es noch einmal.
         </span>
       )}
@@ -248,7 +248,7 @@ function Korb({ inhalt, frucht }: { inhalt: number; frucht: string }) {
     <span className="flex flex-col items-center gap-0.5 px-1.5 pt-1 pb-0.5 rounded-b-2xl rounded-t-md
       border-2 border-amber-600/60 bg-amber-500/10">
       <Haufen n={inhalt} frucht={frucht} />
-      <span className="text-[10px] font-bold text-amber-700 dark:text-amber-500">je {inhalt}</span>
+      <span className="text-[10px] font-bold text-warn">je {inhalt}</span>
     </span>
   );
 }
@@ -458,11 +458,11 @@ function Obstkorb({ melde, fest }: { melde: (richtig: boolean, text: string) => 
       </div>
 
       <Tipp text={hinweis} titel="✋ Noch nicht">
-        <p className="text-sm font-bold text-amber-600 dark:text-amber-400">✋ {hinweis}</p>
+        <p className="text-sm font-bold text-warn">✋ {hinweis}</p>
       </Tipp>
 
       {fertig && (
-        <div className="p-4 rounded-2xl border-2 border-green-500/50 bg-green-500/10 flex flex-col gap-1">
+        <div className="p-4 rounded-2xl border-2 border-ok/50 bg-ok/10 flex flex-col gap-1">
           <p className="font-black text-lg">✅ {src} = {render(baum)}</p>
           {linksRechts !== null && richtig !== null && linksRechts !== richtig && (
             <p className="text-sm text-muted">
@@ -620,7 +620,7 @@ function Rechenzug({ fest }: { fest?: string }) {
                   onClick={() => tippGruppe(gi)}
                   className={`w-full px-2 py-0.5 rounded-t-lg border-2 border-b-0 text-[10px] font-bold uppercase tracking-wide transition-colors ${
                     auswahl?.art === "gruppe" && auswahl.i === gi
-                      ? "border-accent bg-accent text-white"
+                      ? "border-accent bg-accent text-accent-fg"
                       : "border-line bg-surface-hover text-muted hover:border-accent/60"
                   }`}
                 >
@@ -631,8 +631,8 @@ function Rechenzug({ fest }: { fest?: string }) {
                     <div key={idx} className="flex items-end">
                       {k > 0 && (
                         <span className="flex flex-col items-center pb-4 px-0.5">
-                          <span className="text-xl font-black text-amber-600">{opZeichen(zug.ops[idx - 1])}</span>
-                          <span className="text-[9px] uppercase tracking-wide text-amber-600">fest</span>
+                          <span className="text-xl font-black text-warn">{opZeichen(zug.ops[idx - 1])}</span>
+                          <span className="text-[9px] uppercase tracking-wide text-warn">fest</span>
                         </span>
                       )}
                       <Waggon
@@ -649,7 +649,7 @@ function Rechenzug({ fest }: { fest?: string }) {
         </div>
       </div>
 
-      {meldung && <p className="text-sm font-bold text-amber-600 dark:text-amber-400">✋ {meldung}</p>}
+      {meldung && <p className="text-sm font-bold text-warn">✋ {meldung}</p>}
 
       {/* Waage: wiegt der Zug noch dasselbe? */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -659,7 +659,7 @@ function Rechenzug({ fest }: { fest?: string }) {
         </div>
         <div className={`p-3 rounded-2xl border-2 ${
           !veraendert ? "border-line bg-surface"
-            : gleich ? "border-green-500/60 bg-green-500/10" : "border-red-500/60 bg-red-500/10"
+            : gleich ? "border-ok/60 bg-ok/10" : "border-bad/60 bg-bad/10"
         }`}>
           <p className="text-xs font-bold uppercase tracking-wide text-muted">Jetzt</p>
           <p className="font-mono text-lg font-black">{zugTerm(zug)} = {fmt(wertJetzt)}</p>
@@ -667,7 +667,7 @@ function Rechenzug({ fest }: { fest?: string }) {
       </div>
 
       {veraendert && (
-        <p className={`text-sm font-bold ${gleich ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
+        <p className={`text-sm font-bold ${gleich ? "text-ok" : "text-bad"}`}>
           {gleich
             ? "✅ Gleich geblieben — hier darfst du vertauschen. Bei + und · ist die Reihenfolge egal."
             : `❌ Jetzt kommt ${fmt(wertJetzt)} heraus statt ${fmt(wertStart)}. ${grund}`}
@@ -806,7 +806,7 @@ function Stufenzahlen({ melde, fest }: {
         {feld(bText, setBText, "zweite Zahl")}
       </div>
 
-      {fehler && <p className="text-sm font-bold text-amber-600 dark:text-amber-400">✋ {fehler}</p>}
+      {fehler && <p className="text-sm font-bold text-warn">✋ {fehler}</p>}
 
       {z && (
         <Loesungsfeld

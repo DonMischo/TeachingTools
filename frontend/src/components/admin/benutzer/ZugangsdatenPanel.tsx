@@ -66,7 +66,7 @@ export function ZugangsdatenPanel({ darfSchueler, darfLehrkraefte }: { darfSchue
             <button onClick={downloadStudentCsv} className="btn-secondary text-sm">⬇ Alle Zugänge (CSV)</button>
           </div>
           {studentCredErrors.length > 0 && (
-            <div className="text-xs rounded-lg p-3 bg-yellow-900/30 text-yellow-300">
+            <div className="text-xs rounded-lg p-3 bg-warn/15 text-warn">
               <strong>{studentCredErrors.length} übersprungen:</strong>
               {studentCredErrors.map((e, i) => <div key={i} className="mt-1 opacity-80">{e}</div>)}
             </div>

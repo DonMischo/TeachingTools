@@ -61,9 +61,9 @@ function JoinInner() {
             {isLoading ? (
               <span className="text-muted">Prüfe Code…</span>
             ) : open ? (
-              <span className="text-green-600">✓ {status?.collection_name} · {status?.permission === "contribute" ? "darf beitragen" : "nur lesen"}</span>
+              <span className="text-ok">✓ {status?.collection_name} · {status?.permission === "contribute" ? "darf beitragen" : "nur lesen"}</span>
             ) : (
-              <span className="text-red-500">Kein gültiger oder freigeschalteter Code.</span>
+              <span className="text-bad">Kein gültiger oder freigeschalteter Code.</span>
             )}
           </div>
         )}

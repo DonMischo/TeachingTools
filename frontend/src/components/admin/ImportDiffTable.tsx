@@ -6,8 +6,8 @@ export type Filter = "all" | "new" | "update";
 
 const ACTION_LABEL: Record<string, string> = { new: "NEU", update: "GEÄNDERT", unchanged: "–" };
 const ACTION_COLOR: Record<string, string> = {
-  new: "bg-green-900/40 text-green-300",
-  update: "bg-yellow-900/40 text-yellow-300",
+  new: "bg-ok/20 text-ok",
+  update: "bg-warn/20 text-warn",
   unchanged: "text-muted",
 };
 const FIELD_LABELS: Record<string, string> = { nummer: "Nr.", email: "E-Mail", klasse: "Klasse", role: "Rolle" };
@@ -89,7 +89,7 @@ export function ImportDiffTable({ rows, summary, filter, setFilter, selected, se
                         {row.changed_fields.map(f => <FieldDiff key={f} field={f} csvVal={row.csv_data[f] ?? ""} dbVal={row.db_data?.[f]} />)}
                       </div>
                     ) : <span className="opacity-30">–</span>}
-                  {"hinweis" in row && row.hinweis && <p className="text-yellow-300">⚠️ {row.hinweis}</p>}
+                  {"hinweis" in row && row.hinweis && <p className="text-warn">⚠️ {row.hinweis}</p>}
                 </td>
               </tr>
             ))}

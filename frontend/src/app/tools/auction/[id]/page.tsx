@@ -48,7 +48,7 @@ export default function AuctionSetDetailPage() {
 
   if (!canEdit) return <div className="p-8 text-muted">Nur für Lehrkräfte.</div>;
   if (setsLoading) return <div className="p-6 text-muted text-sm">Laden…</div>;
-  if (!set) return <div className="p-6 text-red-500 text-sm">Auktion nicht gefunden.</div>;
+  if (!set) return <div className="p-6 text-bad text-sm">Auktion nicht gefunden.</div>;
 
   return (
     <div className="page">
@@ -90,7 +90,7 @@ export default function AuctionSetDetailPage() {
                       Öffnen
                     </button>
                     <button onClick={() => deleteMut.mutate(s.code)} disabled={deleteMut.isPending}
-                      className="text-xs border border-red-400/30 text-red-400/70 hover:bg-red-400/10 hover:text-red-400 rounded-xl px-3 py-1 transition-colors disabled:opacity-40">
+                      className="text-xs border border-bad/30 text-bad/70 hover:bg-bad/10 hover:text-bad rounded-xl px-3 py-1 transition-colors disabled:opacity-40">
                       Löschen
                     </button>
                   </div>

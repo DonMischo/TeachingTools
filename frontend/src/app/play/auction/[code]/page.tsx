@@ -151,7 +151,7 @@ export default function AuctionPlayPage() {
         <h1 className="text-2xl font-black tracking-tight text-center">Auktion beitreten</h1>
         <p className="text-sm text-muted font-mono tracking-widest">{code}</p>
 
-        {joinError && <p className="text-red-400 text-sm text-center">{joinError}</p>}
+        {joinError && <p className="text-bad text-sm text-center">{joinError}</p>}
 
         {auth?.student && !joinError && (
           <p className="text-muted text-sm animate-pulse">Verbinde…</p>
@@ -248,7 +248,7 @@ export default function AuctionPlayPage() {
         {status === "bidding" && is_haussprecher && (
           <div className="flex flex-col gap-3">
             {my_bid !== null && (
-              <div className="text-center text-sm text-green-400">
+              <div className="text-center text-sm text-ok">
                 Aktuelles Gebot: <b>{my_bid} Punkte</b> ✓
               </div>
             )}

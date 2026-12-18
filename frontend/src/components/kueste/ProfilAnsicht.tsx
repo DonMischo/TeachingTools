@@ -291,7 +291,7 @@ export default function ProfilAnsicht({ melden, onArt }: { melden?: (e: KuesteEr
             💨 {w.bft} Bft {w.auflandig ? "→ auflandig" : "← ablandig"}
           </span>
           <span className="px-2 py-1 rounded-lg bg-black/55 text-white">🌊 Wasser {vz(W, 1)} m</span>
-          {p.flut && <span className="px-2 py-1 rounded-lg bg-red-600/90 text-white animate-pulse">Sturmflut!</span>}
+          {p.flut && <span className="px-2 py-1 rounded-lg bg-bad/90 text-white animate-pulse">Sturmflut!</span>}
         </div>
         {quiz && (
           <div className="absolute top-2 right-2 max-w-[60%] px-3 py-2 rounded-xl bg-white/95 text-gray-900 text-sm shadow-sm">
@@ -324,7 +324,7 @@ export default function ProfilAnsicht({ melden, onArt }: { melden?: (e: KuesteEr
         <button onClick={() => { sturmflut(profil.current, 0.55); melden?.({ art: "sturmflut", wo: ARTEN.find(a => a.id === art)!.name, stark: false }); if (tempo === "min") setTempo("std"); }}
           className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover">🌊 Sturmflut</button>
         <button onClick={() => { sturmflut(profil.current, 1); melden?.({ art: "sturmflut", wo: ARTEN.find(a => a.id === art)!.name, stark: true }); if (tempo === "min") setTempo("std"); }}
-          className="px-3 py-1.5 rounded-lg text-sm font-bold border border-red-500/50 text-red-600 dark:text-red-400 hover:bg-surface-hover">🌪️ Schwere Sturmflut</button>
+          className="px-3 py-1.5 rounded-lg text-sm font-bold border border-bad/50 text-bad hover:bg-surface-hover">🌪️ Schwere Sturmflut</button>
         <button onClick={() => neu(art)} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover">↺ Neu</button>
         <label className="flex items-center gap-1.5 text-sm ml-auto">
           <input type="checkbox" checked={schilderAn} onChange={e => setSchilderAn(e.target.checked)} /> Begriffe
@@ -387,14 +387,14 @@ export default function ProfilAnsicht({ melden, onArt }: { melden?: (e: KuesteEr
             </>}
             {art === "marsch" && <>
               <span>Deichkrone</span><b className="text-fg">{zahl(k.duene)} m über NHN</b>
-              <span>Binnenböschung</span><b className={p.deichGebrochen ? "text-red-500" : "text-fg"}>{p.deichGebrochen ? "gebrochen!" : `${Math.round(Math.min(1, p.deichSchaden) * 100)} % ausgespült`}</b>
+              <span>Binnenböschung</span><b className={p.deichGebrochen ? "text-bad" : "text-fg"}>{p.deichGebrochen ? "gebrochen!" : `${Math.round(Math.min(1, p.deichSchaden) * 100)} % ausgespült`}</b>
             </>}
             <span>Von Wellen abgetragen</span><b className="text-fg">{Math.round(p.bilanz.abgetragen)} m³/m</b>
             <span>Vom Längsstrom weg</span><b className="text-fg">{Math.round(p.bilanz.weggetragen)} m³/m</b>
             {art === "flach" && <><span>In die Düne geweht</span><b className="text-fg">{Math.round(p.bilanz.angeweht)} m³/m</b></>}
             {p.bilanz.aufgespuelt > 0 && <><span>Aufgespült</span><b className="text-fg">{Math.round(p.bilanz.aufgespuelt)} m³/m</b></>}
             <span>Kosten (1 km)</span><b className="text-fg">{zahl(p.kosten, 2)} Mio. €</b>
-            <span>Schäden</span><b className={p.schaden > 0 ? "text-red-500" : "text-fg"}>{zahl(p.schaden, 1)} Mio. €</b>
+            <span>Schäden</span><b className={p.schaden > 0 ? "text-bad" : "text-fg"}>{zahl(p.schaden, 1)} Mio. €</b>
           </div>
           <p className="text-[11px] text-muted">m³/m = Kubikmeter je Meter Küste. Kosten sind grobe Richtwerte.</p>
         </section>
@@ -405,8 +405,8 @@ export default function ProfilAnsicht({ melden, onArt }: { melden?: (e: KuesteEr
           {p.meldungen.length === 0 && <p className="text-sm text-muted">Noch ist alles ruhig. Dreh den Wind auf oder löse eine Sturmflut aus.</p>}
           {[...p.meldungen].reverse().slice(0, 12).map((m, i) => (
             <div key={`${m.stunde}-${i}`} className={`text-sm rounded-lg px-2 py-1 border-l-4 ${
-              m.art === "schaden" ? "border-red-500 bg-red-500/10" : m.art === "warnung" ? "border-amber-500 bg-amber-500/10"
-                : m.art === "gut" ? "border-green-500 bg-green-500/10" : "border-sky-500 bg-sky-500/10"}`}>
+              m.art === "schaden" ? "border-bad bg-bad/10" : m.art === "warnung" ? "border-warn bg-warn/10"
+                : m.art === "gut" ? "border-ok bg-ok/10" : "border-info bg-info/10"}`}>
               <span className="text-[11px] text-muted mr-1">{MONATE[monatVon(m.stunde)].slice(0, 3)} {jahrVon(m.stunde)}</span>
               {m.text}
             </div>
@@ -416,7 +416,7 @@ export default function ProfilAnsicht({ melden, onArt }: { melden?: (e: KuesteEr
 
       {/* Begriff erklärt */}
       {markierterBegriff && !quiz && (
-        <div className="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-3 text-sm">
+        <div className="rounded-2xl border border-warn/50 bg-warn/10 p-3 text-sm">
           <b>{markierterBegriff.name}:</b> {markierterBegriff.text}
         </div>
       )}
@@ -444,8 +444,8 @@ export default function ProfilAnsicht({ melden, onArt }: { melden?: (e: KuesteEr
               <p className="text-xs text-muted">{m.was}</p>
               {offen === m.id && (
                 <div className="text-xs flex flex-col gap-1">
-                  <p><b className="text-green-600 dark:text-green-400">＋</b> {m.plus}</p>
-                  <p><b className="text-red-600 dark:text-red-400">－</b> {m.minus}</p>
+                  <p><b className="text-ok">＋</b> {m.plus}</p>
+                  <p><b className="text-bad">－</b> {m.minus}</p>
                 </div>
               )}
               <div className="flex gap-2 mt-1">

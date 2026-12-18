@@ -139,7 +139,7 @@ export function LessonGuideSidebar() {
 
       {/* Footer */}
       <div className="p-3 border-t border-line shrink-0">
-        <button onClick={end} className="w-full btn-secondary text-sm py-2 text-red-400 border-red-400/30 hover:bg-red-400/10">
+        <button onClick={end} className="w-full btn-secondary text-sm py-2 text-bad border-bad/30 hover:bg-bad/10">
           ⏹ Stunde beenden
         </button>
       </div>

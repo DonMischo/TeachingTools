@@ -79,7 +79,7 @@ export function StudentImportSection() {
         </label>
       </div>
       {applyResult && (
-        <div className={`text-sm rounded-lg p-3 ${applyResult.errors.length ? "bg-yellow-900/30 text-yellow-300" : "bg-green-900/30 text-green-300"}`}>
+        <div className={`text-sm rounded-lg p-3 ${applyResult.errors.length ? "bg-warn/15 text-warn" : "bg-ok/15 text-ok"}`}>
           <strong>{applyResult.applied} übernommen{applyResult.deleted > 0 ? `, ${applyResult.deleted} gelöscht` : ""}.</strong>
           {applyResult.errors.map((e, i) => <div key={i} className="text-xs mt-1 opacity-80">{e}</div>)}
         </div>
@@ -94,18 +94,18 @@ export function StudentImportSection() {
           {preview.absent.length > 0 && (
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-sm font-semibold text-red-300">Nicht in der Liste ({preview.absent.length})</h3>
+                <h3 className="text-sm font-semibold text-bad">Nicht in der Liste ({preview.absent.length})</h3>
                 <span className="text-xs text-muted">— nur in Klassen der Datei; Häkchen zum Löschen setzen (standardmäßig aus).</span>
                 <button onClick={() => setDeleteIds(new Set(preview.absent.map(a => a.id)))} className="text-xs underline opacity-70 hover:opacity-100">Alle</button>
                 <button onClick={() => setDeleteIds(new Set())} className="text-xs underline opacity-70 hover:opacity-100">Keine</button>
               </div>
-              <div className="overflow-x-auto max-h-[30vh] overflow-y-auto rounded-lg border border-red-900/40">
+              <div className="overflow-x-auto max-h-[30vh] overflow-y-auto rounded-lg border border-bad/40">
                 <table className="w-full text-xs border-collapse">
                   <thead className="sticky top-0 bg-surface z-10">
                     <tr className="border-b border-line text-muted">
                       <th className="w-16 py-2 px-2 text-left">
                         <label className="inline-flex items-center gap-1 cursor-pointer" title="Alle zum Löschen auswählen">
-                          <input type="checkbox" className="accent-red-500"
+                          <input type="checkbox" className="accent-bad"
                             checked={deleteIds.size === preview.absent.length && preview.absent.length > 0}
                             ref={el => { if (el) el.indeterminate = deleteIds.size > 0 && deleteIds.size < preview.absent.length; }}
                             onChange={e => setDeleteIds(e.target.checked ? new Set(preview.absent.map(a => a.id)) : new Set())} />
@@ -120,9 +120,9 @@ export function StudentImportSection() {
                   <tbody>
                     {preview.absent.map(a => (
                       <tr key={a.id} onClick={() => toggleDelete(a.id)}
-                        className={`border-b border-line/40 cursor-pointer hover:bg-surface-hover ${deleteIds.has(a.id) ? "bg-red-900/20" : ""}`}>
+                        className={`border-b border-line/40 cursor-pointer hover:bg-surface-hover ${deleteIds.has(a.id) ? "bg-bad/10" : ""}`}>
                         <td className="py-1.5 px-2 text-center">
-                          <input type="checkbox" checked={deleteIds.has(a.id)} onChange={() => toggleDelete(a.id)} onClick={e => e.stopPropagation()} className="accent-red-500" />
+                          <input type="checkbox" checked={deleteIds.has(a.id)} onChange={() => toggleDelete(a.id)} onClick={e => e.stopPropagation()} className="accent-bad" />
                         </td>
                         <td className="py-1.5 px-2 font-medium">{a.vorname}</td>
                         <td className="py-1.5 px-2">{a.nachname}</td>
@@ -132,7 +132,7 @@ export function StudentImportSection() {
                   </tbody>
                 </table>
               </div>
-              {deleteIds.size > 0 && <p className="text-xs text-red-300">{deleteIds.size} Schüler werden endgültig gelöscht.</p>}
+              {deleteIds.size > 0 && <p className="text-xs text-bad">{deleteIds.size} Schüler werden endgültig gelöscht.</p>}
             </div>
           )}
 
@@ -203,7 +203,7 @@ export function TeacherImportSection() {
         </label>
       </div>
       {applyResult && (
-        <div className={`text-sm rounded-lg p-3 ${applyResult.errors.length ? "bg-yellow-900/30 text-yellow-300" : "bg-green-900/30 text-green-300"}`}>
+        <div className={`text-sm rounded-lg p-3 ${applyResult.errors.length ? "bg-warn/15 text-warn" : "bg-ok/15 text-ok"}`}>
           <strong>{applyResult.applied} Lehrkräfte importiert.</strong>
           {applyResult.errors.map((e, i) => <div key={i} className="text-xs mt-1 opacity-80">{e}</div>)}
         </div>

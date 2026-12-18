@@ -97,7 +97,7 @@ export default function AdminGeneratorsPage() {
           <textarea className="input text-xs py-2 font-mono min-h-64" value={levelsJson} onChange={e => setLevelsJson(e.target.value)} />
         </label>
         {errors.length > 0 && (
-          <ul className="text-xs text-red-400 flex flex-col gap-0.5">
+          <ul className="text-xs text-bad flex flex-col gap-0.5">
             {errors.map((e, i) => <li key={i}>• {e}</li>)}
           </ul>
         )}
@@ -119,7 +119,7 @@ export default function AdminGeneratorsPage() {
                 <span className="text-xs text-muted">({d.slug} · {d.subject} · {d.levels.length} Stufen)</span>
                 <div className="flex-1" />
                 <button onClick={() => { if (confirm(`"${d.label}" löschen?`)) deleteMut.mutate(d.slug); }}
-                  className="text-xs text-red-400 hover:underline">Löschen</button>
+                  className="text-xs text-bad hover:underline">Löschen</button>
               </li>
             ))}
           </ul>

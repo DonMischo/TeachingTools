@@ -80,7 +80,7 @@ export function SharedTimeline({ code, guestToken, zugang, speicherSchluessel }:
           {(["ansehen", "ueben"] as const).map(t => (
             <button key={t} onClick={() => setTab(t)}
               className={`text-sm px-3 py-1.5 rounded-lg transition-colors ${
-                tab === t ? "bg-accent text-white font-semibold" : "hover:bg-surface-hover"
+                tab === t ? "bg-accent text-accent-fg font-semibold" : "hover:bg-surface-hover"
               }`}>
               {t === "ansehen" ? "🔍 Ansehen" : "🎯 Üben"}
             </button>

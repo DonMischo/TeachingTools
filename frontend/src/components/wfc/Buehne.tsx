@@ -186,7 +186,7 @@ export default function Buehne({ modell, b, h, pinsel, zeichneZelle, mischfarbe,
           <button onClick={() => setZahlen(z => !z)} className={chip(zahlen)}>🔢 Möglichkeiten</button>
         </div>
         <p className="text-sm text-center text-muted" data-status>
-          {unmoeglich ? <b className="text-red-500">❌ Diese Festlegungen passen nicht zusammen — entferne eine.</b>
+          {unmoeglich ? <b className="text-bad">❌ Diese Festlegungen passen nicht zusammen — entferne eine.</b>
             : w.fertig ? <><b className="text-fg">fertig</b> nach {w.schritte} Schritten{versuche > 1 && <> · {versuche - 1}× Widerspruch, neu begonnen</>}</>
             : <>Schritt <b className="text-fg">{w.schritte}</b> · noch <b className="text-fg">{offen}</b> Zellen offen{versuche > 1 && <> · {versuche - 1}× Widerspruch</>}</>}
         </p>

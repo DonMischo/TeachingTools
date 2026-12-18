@@ -162,7 +162,7 @@ export default function CaputhsPage() {
       )}
 
       {error && (
-        <p className="mb-4 p-3 bg-red-500/10 border border-red-500/30 text-red-400 rounded-lg text-sm">{error}</p>
+        <p className="mb-4 p-3 bg-bad/10 border border-bad/30 text-bad rounded-lg text-sm">{error}</p>
       )}
 
       {/* Filters */}
@@ -327,7 +327,7 @@ function QuizCard({
           )}
           {canDelete && (
             <button onClick={onDelete}
-              className="px-3 py-1.5 text-sm border border-red-400/30 text-red-400 rounded-lg hover:bg-red-400/10 transition-colors">
+              className="px-3 py-1.5 text-sm border border-bad/30 text-bad rounded-lg hover:bg-bad/10 transition-colors">
               Löschen
             </button>
           )}

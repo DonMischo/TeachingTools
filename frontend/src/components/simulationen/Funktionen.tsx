@@ -597,9 +597,9 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
               </div>
               {f.src.trim() === "" && f.name !== "f" ? null
                 : !f.parsed.ok
-                  ? <p className="text-sm text-red-500">{f.parsed.error}</p>
+                  ? <p className="text-sm text-bad">{f.parsed.error}</p>
                   : !hasX(f.parsed.node)
-                    ? <p className="text-sm text-amber-500">In dem Term steht kein x — der Graph ist eine waagerechte Linie.</p>
+                    ? <p className="text-sm text-warn">In dem Term steht kein x — der Graph ist eine waagerechte Linie.</p>
                     : null}
             </div>
           ))}

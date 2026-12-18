@@ -22,7 +22,7 @@ export function Schwaerzen({ onFertig }: { onFertig?: () => void }) {
       <p className="card p-3 leading-8">
         {SCHWAERZ_TEXT.map((s, i) => {
           const schwarz = weg.has(i);
-          const farbe = geprueft ? (s.privat && !schwarz ? "ring-2 ring-red-500" : !s.privat && schwarz ? "ring-2 ring-amber-500" : "") : "";
+          const farbe = geprueft ? (s.privat && !schwarz ? "ring-2 ring-bad" : !s.privat && schwarz ? "ring-2 ring-warn" : "") : "";
           return (
             <button key={i} onClick={() => umschalten(i)} aria-pressed={schwarz}
               className={`rounded px-0.5 ${farbe} ${schwarz ? "bg-black text-black dark:bg-white dark:text-white" : "hover:bg-surface-hover"}`}>

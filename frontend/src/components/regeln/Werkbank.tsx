@@ -132,7 +132,7 @@ export default function Werkbank({ vorlage, start, maxRegeln, pruefe, onGeloest,
           {zeigeTreffer && lauf.letzte.length > 0 && <> · <span className="text-yellow-500 font-bold">gelb</span> = eben ersetzt</>}
         </p>
         {pruefe && (
-          <div className={`rounded-xl border p-3 text-sm ${geloest ? "border-green-500 bg-green-500/10" : "border-line bg-surface"}`}>
+          <div className={`rounded-xl border p-3 text-sm ${geloest ? "border-ok bg-ok/10" : "border-line bg-surface"}`}>
             {zuViele ? <>⚠️ Du benutzt {regelZahl} Regeln – erlaubt sind höchstens {maxRegeln}.</>
               : !lauf.fertig ? <>Lass das Programm bis zum Ende laufen, dann wird geprüft.</>
               : geloest ? <b>✅ Geschafft!</b>
@@ -196,7 +196,7 @@ function TextEditor({ prog, onProg }: { prog: Programm; onProg: (p: Programm) =>
           try { onProg(programm(e.target.value)); setFehler(null); } catch (err) { setFehler((err as Error).message); }
         }}
         className="font-mono text-sm rounded-lg border border-line bg-page p-2" />
-      {fehler ? <p className="text-xs text-red-500">{fehler}</p> : (
+      {fehler ? <p className="text-xs text-bad">{fehler}</p> : (
         <p className="text-xs text-muted">
           Eine Zeile je Block: <code>markov: RBB=GGR, RGG=WWR</code> · Schrittgrenze: <code>eins x12: …</code> · mehrzeilige Muster mit <code>/</code> · <code>*</code> = Joker ·
           gleichrangig in markov: <code>a | b</code> · Richtung: <code>spiegel</code>, <code>fest</code> · Chance: <code>alle p40: …</code> ·

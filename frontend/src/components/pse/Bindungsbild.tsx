@@ -111,7 +111,7 @@ function Atom({ a, cx, cy, farbe, richtungen, nummer, statisch }: {
       ))}
       {/* Bilanz: wie viele Elektronen liegen um dieses Atom */}
       <text x={cx} y={cy + R + 17} textAnchor="middle" fontSize={11} className="font-bold tabular-nums"
-        fill={a.erfuellt ? "var(--green)" : "var(--red)"}>
+        fill={a.erfuellt ? "var(--green-text)" : "var(--red-text)"}>
         {a.huelle}e⁻{a.erfuellt ? " ✓" : ` statt ${a.soll}`}
       </text>
     </g>

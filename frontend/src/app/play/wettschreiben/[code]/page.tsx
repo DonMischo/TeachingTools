@@ -323,7 +323,7 @@ export default function WettschreibenPlayPage() {
       <div className="flex flex-wrap items-center justify-center gap-2">
         <Wert label="Anschläge/Min" wert={String(w.anschlaegeProMinute)} farbe="var(--accent)" />
         <Wert label="Fehlerquote" wert={`${Math.round(w.fehlerquote * 100)} %`}
-          farbe={w.fehlerquote > 0.05 ? "var(--red)" : "var(--green)"} />
+          farbe={w.fehlerquote > 0.05 ? "var(--red-text)" : "var(--green-text)"} />
         <Wert label="Zeit" wert={`${w.dauer.toFixed(0)} s`} />
       </div>
 

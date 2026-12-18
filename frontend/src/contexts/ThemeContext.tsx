@@ -32,15 +32,19 @@ const Ctx = createContext<ThemeCtx>({
 
 export function useTheme() { return useContext(Ctx); }
 
-function applyCustomColors(vars: Record<string, string>) {
+export function applyCustomColors(vars: Record<string, string>) {
   const el = document.documentElement;
   for (const [k, v] of Object.entries(vars)) {
     if (v) el.style.setProperty(`--${k}`, v);
   }
+  // Ein Paket, das nur den Flächenwert setzt, färbt auch die Schrift: sonst bliebe sie beim Theme.
+  for (const k of ["green", "red"]) {
+    if (vars[k] && !vars[`${k}-text`]) el.style.setProperty(`--${k}-text`, vars[k]);
+  }
 }
 
 function clearCustomColors() {
-  const VARS = ["bg", "surface", "surface-hover", "border", "text", "text-muted", "accent", "accent-text"];
+  const VARS = ["bg", "surface", "surface-hover", "border", "text", "text-muted", "accent", "accent-text", "green", "green-text", "red", "red-text", "warn", "info"];
   const el = document.documentElement;
   for (const k of VARS) el.style.removeProperty(`--${k}`);
 }

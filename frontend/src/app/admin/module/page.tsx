@@ -139,7 +139,7 @@ export default function ModulSeite() {
                     <span className={`text-2xl ${an ? "" : "grayscale opacity-50"}`}>{m.icon}</span>
                     <span className="flex-1 min-w-0">
                       <span className="block text-sm font-semibold">{m.titel}</span>
-                      {zustand && <span className="block text-xs font-bold text-red-400">{zustand}</span>}
+                      {zustand && <span className="block text-xs font-bold text-bad">{zustand}</span>}
                       <span className="block text-xs text-muted">{hinweise(m).join(" · ")}</span>
                     </span>
                     <input type="checkbox" role="switch" className="accent-accent w-5 h-5 mt-0.5" aria-label={`${m.titel} an`}
@@ -150,12 +150,12 @@ export default function ModulSeite() {
                     <div className="text-xs text-muted px-3 flex flex-wrap items-center gap-x-3 gap-y-1" data-aktivitaet={akt.slug}>
                       {akt.entfernt
                         ? <>
-                            <span className="font-bold text-red-400">entfernt (Tabellen gelöscht)</span>
+                            <span className="font-bold text-bad">entfernt (Tabellen gelöscht)</span>
                             <button className="underline" disabled={einrichten.isPending} onClick={() => einrichten.mutate(akt.slug)}>Wieder einrichten</button>
                           </>
                         : <>
                             <span>🗄 {akt.tabellen.map(t => `${t.name}: ${t.zeilen}`).join(", ")} · {akt.sitzungen} Sitzung(en)</span>
-                            <button className="text-red-400 underline" disabled={entfernen.isPending} onClick={() => entferne(akt)}>Entfernen …</button>
+                            <button className="text-bad underline" disabled={entfernen.isPending} onClick={() => entferne(akt)}>Entfernen …</button>
                           </>}
                     </div>
                   )}

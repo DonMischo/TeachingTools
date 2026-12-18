@@ -108,7 +108,7 @@ function MethodenChips({ phase, readOnly, onChange }: { phase: Phase; readOnly: 
             📚 {name(id)}
           </a>
           {!readOnly && (
-            <button onClick={() => onChange({ ...phase, methoden: ids.filter(x => x !== id) })} className="text-red-400 hover:underline">✕</button>
+            <button onClick={() => onChange({ ...phase, methoden: ids.filter(x => x !== id) })} className="text-bad hover:underline">✕</button>
           )}
         </span>
       ))}
@@ -197,7 +197,7 @@ function MaterialChips({ planId, phaseId, readOnly }: { planId: number; phaseId:
             {materialIcon(m.original_filename)} {m.original_filename}
           </button>
           {!readOnly && (
-            <button onClick={() => handleDelete(m.id)} className="text-red-400 hover:underline">🗑</button>
+            <button onClick={() => handleDelete(m.id)} className="text-bad hover:underline">🗑</button>
           )}
         </span>
       ))}
@@ -255,7 +255,7 @@ function PhaseCard({ phase, index, total, refs, planId, klasse, readOnly, onChan
         <div className="flex gap-1 shrink-0" onClick={e => e.stopPropagation()}>
           <button onClick={() => onMove(-1)} disabled={index === 0} className="text-xs px-1.5 py-0.5 rounded-sm hover:bg-surface-hover disabled:opacity-30">↑</button>
           <button onClick={() => onMove(1)} disabled={index === total - 1} className="text-xs px-1.5 py-0.5 rounded-sm hover:bg-surface-hover disabled:opacity-30">↓</button>
-          <button onClick={onDelete} className="text-xs px-1.5 py-0.5 rounded-sm text-red-400 hover:bg-red-400/10">🗑</button>
+          <button onClick={onDelete} className="text-xs px-1.5 py-0.5 rounded-sm text-bad hover:bg-bad/10">🗑</button>
         </div>
         <span className="text-xs text-muted shrink-0">{expanded ? "▾" : "▸"}</span>
       </div>
@@ -326,7 +326,7 @@ function PhaseCard({ phase, index, total, refs, planId, klasse, readOnly, onChan
                   className="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border border-accent text-accent hover:bg-accent/10 transition-colors disabled:opacity-50">
                   {starting ? "Startet…" : <>▶ {phase.tool_link.label || phase.tool_link.type}</>}
                 </button>
-                <button onClick={() => set("tool_link", null)} className="text-xs text-red-400 hover:underline">entfernen</button>
+                <button onClick={() => set("tool_link", null)} className="text-xs text-bad hover:underline">entfernen</button>
               </div>
             ) : (
               <button onClick={() => setShowPicker(true)} className="text-xs text-muted hover:text-accent transition-colors border border-dashed border-line px-3 py-1 rounded-full hover:border-accent">
@@ -423,7 +423,7 @@ function SharePanel({ plan, onUpdate }: { plan: LessonPlanOut; onUpdate: (p: Les
           {plan.shared_with.map(s => (
             <li key={s.teacher_id} className="flex items-center justify-between text-sm">
               <span>{s.name}</span>
-              <button onClick={() => remove(s.teacher_id)} className="text-xs text-red-400 hover:underline">entfernen</button>
+              <button onClick={() => remove(s.teacher_id)} className="text-xs text-bad hover:underline">entfernen</button>
             </li>
           ))}
         </ul>
@@ -494,7 +494,7 @@ function ClassSharePanel({ planId }: { planId: number }) {
           {shared.map(s => (
             <li key={s.class_id} className="flex items-center justify-between text-sm">
               <span>{s.display_name} ({s.code})</span>
-              <button onClick={() => remove(s.class_id)} className="text-xs text-red-400 hover:underline">entfernen</button>
+              <button onClick={() => remove(s.class_id)} className="text-xs text-bad hover:underline">entfernen</button>
             </li>
           ))}
         </ul>
@@ -516,7 +516,7 @@ function TimeBar({ phasen, total }: { phasen: Phase[]; total: number }) {
       <div className="flex-1 h-2 bg-line rounded-full overflow-hidden">
         <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, background: over ? "#f87171" : "var(--accent)" }} />
       </div>
-      <span className={over ? "text-red-400 font-semibold" : ""}>{used} / {total} min</span>
+      <span className={over ? "text-bad font-semibold" : ""}>{used} / {total} min</span>
     </div>
   );
 }
@@ -662,7 +662,7 @@ export default function StundenplanerEditor() {
         </button>
         <div className="flex-1" />
         {readOnly && (
-          <span className="text-xs bg-blue-500/15 text-blue-400 px-2 py-0.5 rounded-full">Nur Ansicht · von {plan.owner_name}</span>
+          <span className="text-xs bg-info/15 text-info px-2 py-0.5 rounded-full">Nur Ansicht · von {plan.owner_name}</span>
         )}
         <button
           onClick={() => lessonIsThisPlan ? lessonSession.setCollapsed(false) : lessonSession.start(plan.id)}
@@ -758,7 +758,7 @@ export default function StundenplanerEditor() {
                   className="input text-sm flex-1 resize-none"
                 />
                 {!readOnly && (
-                  <button onClick={() => removeLernziel(i)} className="text-red-400 text-xs mt-2 hover:underline shrink-0">✕</button>
+                  <button onClick={() => removeLernziel(i)} className="text-bad text-xs mt-2 hover:underline shrink-0">✕</button>
                 )}
               </div>
             ))}

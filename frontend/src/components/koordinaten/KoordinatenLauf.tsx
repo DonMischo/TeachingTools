@@ -163,7 +163,7 @@ function DemoLeiste({ lauf, stopp }: { lauf: Lauf; stopp: () => void }) {
 
 const Sterne = ({ n, gross }: { n: number; gross?: boolean }) => (
   <span className={gross ? "text-3xl" : "text-sm"} aria-label={`${n} von 3 Sternen`}>
-    {[1, 2, 3].map(i => <span key={i} className={i <= n ? "text-amber-400" : "text-muted opacity-40"}>★</span>)}
+    {[1, 2, 3].map(i => <span key={i} className={i <= n ? "text-accent" : "text-muted opacity-40"}>★</span>)}
   </span>
 );
 
@@ -500,7 +500,7 @@ export default function KoordinatenLauf({ speicherSchluessel = kontoSchluessel("
           So entstehen Punkte, Figuren, Spiegelbilder und am Ende ganze Geraden.
         </p>
         <span className="chip" data-testid="koordinaten-gesamt">
-          <span className="text-amber-400">★</span> {gesamt} von {LEVEL.length * 3}
+          <span className="text-accent">★</span> {gesamt} von {LEVEL.length * 3}
         </span>
       </div>
       {inhalt}

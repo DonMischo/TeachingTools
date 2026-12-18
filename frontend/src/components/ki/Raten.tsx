@@ -161,8 +161,8 @@ export function Raten() {
                   onClick={() => tippe(wort)}
                   disabled={wahl !== null}
                   className={`px-3 py-1.5 rounded-xl border text-sm font-bold disabled:opacity-90 ${
-                    istRichtig ? "border-ok bg-ok text-white"
-                      : istFalsch ? "border-bad bg-bad text-white"
+                    istRichtig ? "border-ok bg-green-700 text-white"
+                      : istFalsch ? "border-bad bg-red-600 text-white"
                         : "border-line bg-surface hover:bg-surface-hover"
                   }`}
                 >

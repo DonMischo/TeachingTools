@@ -75,7 +75,7 @@ export default function Spiel({ z, onRunde }: { z: Zustand; onRunde: (v: Verteil
         <span className="font-black text-lg">{t.icon} {z.land}</span>
         <span className="tabular-nums">Jahr <b>{jahr}</b> · Runde <b>{z.runde + 1}</b> von {z.einst.runden}</span>
         {z.einst.sichtbar && <span>{KRISE_TEXT[z.einst.krise].icon} {KRISE_TEXT[z.einst.krise].name}</span>}
-        {z.regierung.autokrat && <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-bad text-white">👑 Autokrat an der Macht</span>}
+        {z.regierung.autokrat && <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-red-600 text-white">👑 Autokrat an der Macht</span>}
         {z.regierung.geschlossen && !z.regierung.autokrat && <span className="px-2 py-0.5 rounded-full text-xs font-bold border border-line">Einparteienstaat – keine Wahlen</span>}
         {z.status === "wiederaufbau" && <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-accent text-accent-fg">🏗️ Wiederaufbau</span>}
         {wahlJahr && !z.regierung.geschlossen && <span className="text-xs text-muted">🗳️ Nach dieser Runde wird gewählt.</span>}
@@ -182,7 +182,7 @@ export default function Spiel({ z, onRunde }: { z: Zustand; onRunde: (v: Verteil
               ))}
             </div>
             {z.kipppunkte.length > 0 && (
-              <p className="text-xs mt-2" style={{ color: "var(--red)" }}>
+              <p className="text-xs mt-2" style={{ color: "var(--red-text)" }}>
                 🧊 Überschritten: Kipppunkt{z.kipppunkte.length > 1 ? "e" : ""} bei {z.kipppunkte.join(", ")} – die Klimalast sinkt nicht mehr darunter.
               </p>
             )}

@@ -128,7 +128,7 @@ export default function LueckentextePage() {
                   </a>
                 </div>
                 <button onClick={() => { if (confirm(`"${s.title}" wirklich löschen?`)) deleteMut.mutate(s.id); }}
-                  className="text-xs text-red-400 hover:underline">
+                  className="text-xs text-bad hover:underline">
                   Löschen
                 </button>
               </div>

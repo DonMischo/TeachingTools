@@ -161,7 +161,7 @@ export default function ExitTicketPage() {
                 )}
                 {canEdit && (
                   <button onClick={() => deleteMut.mutate(s.code)}
-                    className="shrink-0 w-auto text-xs border border-red-400/50 text-red-400 hover:bg-red-400/10 rounded-xl px-3 py-1 transition-colors">
+                    className="shrink-0 w-auto text-xs border border-bad/50 text-bad hover:bg-bad/10 rounded-xl px-3 py-1 transition-colors">
                     Löschen
                   </button>
                 )}

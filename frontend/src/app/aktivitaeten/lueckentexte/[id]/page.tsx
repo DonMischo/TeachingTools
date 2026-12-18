@@ -223,7 +223,7 @@ export default function LueckentextDetailPage() {
       </div>
 
       {mismatches.length > 0 && (
-        <div className="rounded-lg border border-yellow-500/50 bg-yellow-500/10 p-3 text-xs text-yellow-700 dark:text-yellow-300">
+        <div className="rounded-lg border border-warn/50 bg-warn/10 p-3 text-xs text-warn">
           {mismatches.map((m, i) => <div key={i}>{m}</div>)}
         </div>
       )}
@@ -299,7 +299,7 @@ export default function LueckentextDetailPage() {
                 <input value={g.hint ?? ""} onChange={e => patchGap(idx, { hint: e.target.value || null })}
                   className="border border-line rounded-lg px-2 py-1 bg-transparent w-40" />
               </label>
-              <button onClick={() => removeGap(idx)} className="text-xs text-red-400 hover:underline mb-1">Löschen</button>
+              <button onClick={() => removeGap(idx)} className="text-xs text-bad hover:underline mb-1">Löschen</button>
             </div>
             {g.type === "multiple_choice" && (
               <div className="flex flex-col gap-1">
@@ -308,7 +308,7 @@ export default function LueckentextDetailPage() {
                   <div key={cIdx} className="flex gap-2 items-center">
                     <input value={c} onChange={e => patchChoice(idx, cIdx, e.target.value)}
                       className="border border-line rounded-lg px-2 py-1 bg-transparent text-xs w-48" />
-                    <button onClick={() => removeChoice(idx, cIdx)} className="text-xs text-red-400 hover:underline">×</button>
+                    <button onClick={() => removeChoice(idx, cIdx)} className="text-xs text-bad hover:underline">×</button>
                   </div>
                 ))}
                 <button onClick={() => addChoice(idx)} className="text-xs border border-line rounded-lg px-2 py-0.5 w-fit hover:border-accent">
@@ -333,7 +333,7 @@ export default function LueckentextDetailPage() {
           <div key={idx} className="flex gap-2 items-center">
             <input value={d} onChange={e => patchDistractor(idx, e.target.value)}
               className="border border-line rounded-lg px-2 py-1 bg-transparent text-sm w-48" />
-            <button onClick={() => removeDistractor(idx)} className="text-xs text-red-400 hover:underline">×</button>
+            <button onClick={() => removeDistractor(idx)} className="text-xs text-bad hover:underline">×</button>
           </div>
         ))}
         <button onClick={addDistractor} className="text-xs border border-line rounded-lg px-2 py-1 w-fit hover:border-accent">

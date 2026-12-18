@@ -87,7 +87,7 @@ export default function Toolbar({ editor, isTeacher, mode, onModeChange, onMarkF
   return (
     <div style={{
       display: "flex", flexWrap: "wrap", gap: 2, padding: "6px 10px",
-      borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)", alignItems: "center",
+      borderBottom: "1px solid var(--border)", background: "var(--surface-hover)", alignItems: "center",
     }}>
       <Btn onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive("bold")} title="Bold (Ctrl+B)"><b>B</b></Btn>
       <Btn onClick={() => editor.chain().focus().toggleItalic().run()} active={editor.isActive("italic")} title="Italic (Ctrl+I)"><i>I</i></Btn>

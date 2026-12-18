@@ -32,7 +32,7 @@ export function Trend({ g, delta }: { g: Groesse; delta: number }) {
   if (Math.abs(delta) < 0.5) return <span className="text-muted text-xs w-8 text-right">±0</span>;
   const gut = HOCH_SCHLECHT.has(g) ? delta < 0 : delta > 0;
   return (
-    <span className="text-xs font-bold w-8 text-right tabular-nums" style={{ color: gut ? "var(--green)" : "var(--red)" }}>
+    <span className="text-xs font-bold w-8 text-right tabular-nums" style={{ color: gut ? "var(--green-text)" : "var(--red-text)" }}>
       {delta > 0 ? "▲" : "▼"}{Math.abs(Math.round(delta))}
     </span>
   );
@@ -92,7 +92,7 @@ export function Warum({ g }: { g: Groesse }) {
                 <div>
                   <b>{BEREICH[r.von].icon} {BEREICH[r.von].name}</b>{" "}
                   {r.nurUeber50 ? "(ab 50) " : ""}
-                  <span style={{ color: plus ? "var(--green)" : "var(--red)" }}>{plus ? "hoch → steigt" : "hoch → sinkt"}</span>
+                  <span style={{ color: plus ? "var(--green-text)" : "var(--red-text)" }}>{plus ? "hoch → steigt" : "hoch → sinkt"}</span>
                   {r.verzoegerung > 0 && <span className="text-muted"> · wirkt nach {r.verzoegerung * 2} Jahren</span>}
                 </div>
                 <div className="text-muted mt-0.5">{QUELLEN[r.quelle]?.befund}</div>

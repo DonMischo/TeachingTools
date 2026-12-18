@@ -197,7 +197,7 @@ export default function SitzungDashboard({ code, ansicht: vorgegeben, quelle, ta
               {f != null
                 ? <div className="flex-1 min-w-24 flex items-center gap-2"><div className="flex-1"><Balken wert={f} /></div><span className="text-xs text-muted w-10 text-right tabular-nums">{Math.round(f * 100)} %</span></div>
                 : <span className="flex-1 text-xs text-muted truncate" title={z.aktuell ?? undefined}>{z.aktuell ?? "—"}</span>}
-              <span className={`text-xs px-2 py-0.5 rounded-full border ${z.fertig_am ? "border-green-500/40 text-green-500" : "border-line text-muted"}`}>
+              <span className={`text-xs px-2 py-0.5 rounded-full border ${z.fertig_am ? "border-ok/40 text-ok" : "border-line text-muted"}`}>
                 {z.fertig_am ? "fertig" : "läuft"}
               </span>
               {spalten.map(sp => {

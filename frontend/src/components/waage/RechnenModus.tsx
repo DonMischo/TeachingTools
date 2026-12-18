@@ -211,7 +211,7 @@ export default function RechnenModus() {
           left={left} right={right}
         />
         <p className="text-center text-xl sm:text-2xl font-black mt-2">
-          {satz(links)} <span className="text-sky-400 mx-1">{verdeckt ? "?" : zeichen}</span> {satz(rechts)}
+          {satz(links)} <span className="text-info mx-1">{verdeckt ? "?" : zeichen}</span> {satz(rechts)}
         </p>
         {!verdeckt && zeichen !== "=" && (
           <p className="text-center text-sm text-muted mt-1">

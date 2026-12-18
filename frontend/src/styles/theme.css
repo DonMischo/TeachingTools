@@ -6,6 +6,9 @@
      border-line  border-line-active         Rahmen
      accent / accent-fg                      Akzent und Schrift darauf
      ok / bad                                richtig / falsch
+                                             (text-ok / text-bad nehmen einen eigenen,
+                                             lesbaren Schriftwert: --green-text / --red-text)
+     warn / info                             Achtung, fast richtig / Hinweis, neutral
      antwort-1 … antwort-4                   Antwortfelder A–D (Caputh)
      max-w-seite                             Inhaltsbreite aller Seiten
 
@@ -25,6 +28,11 @@
   --color-accent-fg: var(--accent-text);
   --color-ok: var(--green);
   --color-bad: var(--red);
+  /* Schrift braucht mehr Kontrast als eine Fläche: text-ok / text-bad haben eigene Werte. */
+  --text-color-ok: var(--green-text);
+  --text-color-bad: var(--red-text);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
   --container-seite: var(--seite-breite);
   /* Antwortfelder im Caputh (A–D): bg-antwort-1 … bg-antwort-4, Schrift darauf weiß */
   --color-antwort-1: var(--antwort-1);
@@ -57,6 +65,10 @@
   --accent-text: #111111;
   --green: #4caf50;
   --red: #f44336;
+  --green-text: #6abe6e;
+  --red-text: #f88077;
+  --warn: #ffa726;
+  --info: #64b5f6;
   --logo-filter: none;
 }
 
@@ -73,6 +85,10 @@
   --accent-text: #070b14;
   --green: #00e040;
   --red: #ff1050;
+  --green-text: #00e040;
+  --red-text: #ff366c;
+  --warn: #ffc400;
+  --info: #7aa7ff;
   --logo-filter: drop-shadow(0 0 6px #00ffff88);
 }
 [data-theme="cyberpunk"] body::before {
@@ -108,6 +124,10 @@
   --accent-text: #120c1c;
   --green: #48844a;
   --red: #c04040;
+  --green-text: #57a05a;
+  --red-text: #d07272;
+  --warn: #e8894a;
+  --info: #7fa8e8;
   --logo-filter: drop-shadow(0 0 4px #c8a04088);
 }
 [data-theme="fantasy"] body::before {
@@ -135,6 +155,10 @@
   --accent-text: #ffffff;
   --green: #6a921a;
   --red: #c83030;
+  --green-text: #516f14;
+  --red-text: #b52c2c;
+  --warn: #8a5d00;
+  --info: #1f6fb5;
   --logo-filter: none;
 }
 
@@ -245,7 +269,7 @@
     @apply border-line text-fg hover:bg-surface-hover;
   }
   .btn-danger {
-    @apply border-bad text-bad hover:bg-bad hover:text-white;
+    @apply border-bad text-bad hover:bg-red-600 hover:text-white;
   }
 
   /* Umschalter/Filter: .chip plus .chip-on für den gewählten */

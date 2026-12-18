@@ -108,7 +108,7 @@ export function SimKnopf({ sim, frage, zurueck = "✓ Zur Antwort" }: { sim: Exi
   const { aus, laedt } = useStationAus();
 
   if (!eintrag) {
-    return <p className="text-xs text-red-400">Das Werkzeug »{sim.tool}« gibt es nicht.</p>;
+    return <p className="text-xs text-bad">Das Werkzeug »{sim.tool}« gibt es nicht.</p>;
   }
   if (laedt || aus(sim.tool)) return null;
   return (

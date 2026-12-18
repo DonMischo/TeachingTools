@@ -79,7 +79,7 @@ export default function Detektiv({ brett, theme, lauf, zurKarte }: ModusProps) {
         <div className="dt-regen" aria-hidden />
         {kopf}
         <div className="dt-akte relative rounded-sm p-4 flex flex-col gap-3" role="group" aria-label="Fallakte">
-          <span className="dt-stempel-fest absolute right-3 top-3 border-4 border-red-700 text-red-700 font-black px-2 rotate-12" aria-hidden>VERTRAULICH</span>
+          <span className="dt-stempel-fest absolute right-3 top-3 border-4 border-bad/50 text-bad font-black px-2 rotate-12" aria-hidden>VERTRAULICH</span>
           <p className="dt-schreib text-xs">POLIZEIPRÄSIDIUM · KRIMINALPOLIZEI · AKTENZEICHEN {aktenzeichen}</p>
           <h2 className="dt-schreib text-2xl font-black">Fall: »{fall}«</h2>
           <p className="dt-schreib text-sm leading-relaxed">
@@ -144,7 +144,7 @@ export default function Detektiv({ brett, theme, lauf, zurKarte }: ModusProps) {
                   <Frage x={c} icon="💬" />
                 </span>
               </button>
-              {fertig && <span className="dt-stempel absolute right-2 bottom-2 border-4 border-red-700 text-red-700 bg-white/70 font-black px-2" role="status">WIDERLEGT</span>}
+              {fertig && <span className="dt-stempel absolute right-2 bottom-2 border-4 border-bad/50 text-bad bg-white/70 font-black px-2" role="status">WIDERLEGT</span>}
               {grinst && <p className="dt-schreib text-xs px-2 pb-1" aria-live="polite">»Beweisen Sie das erst mal!«{letztes!.treffer ? " – aber er wird nervös." : ""}</p>}
               {g && (
                 <div className="flex flex-col px-2 pb-8">
@@ -180,7 +180,7 @@ export default function Detektiv({ brett, theme, lauf, zurKarte }: ModusProps) {
       {ergebnis && <Treffermeldung antwort={ergebnis.r} />}
       {gestempelt && (
         <div className="flex flex-col items-center gap-2" role="status">
-          <span className="dt-stempel border-4 border-green-700 text-green-700 bg-white/80 font-black text-3xl px-3 rounded">FALL GELÖST!</span>
+          <span className="dt-stempel border-4 border-ok/50 text-ok bg-white/80 font-black text-3xl px-3 rounded">FALL GELÖST!</span>
           <p className="dt-akte dt-schreib rounded-sm p-2 text-sm">Aktenvermerk {aktenzeichen}: Alle {brett.challenges.length} Aussagen widerlegt. Fall »{fall}« abgeschlossen.</p>
         </div>
       )}

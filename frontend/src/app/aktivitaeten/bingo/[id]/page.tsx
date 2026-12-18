@@ -66,7 +66,7 @@ export default function BingoSetDetailPage() {
 
   if (!canEdit) return <div className="p-8 text-muted">Nur für Lehrkräfte.</div>;
   if (setsLoading) return <div className="p-6 text-muted text-sm">Laden…</div>;
-  if (!set) return <div className="p-6 text-red-500 text-sm">Bingo-Set nicht gefunden.</div>;
+  if (!set) return <div className="p-6 text-bad text-sm">Bingo-Set nicht gefunden.</div>;
 
   return (
     <div className="page">

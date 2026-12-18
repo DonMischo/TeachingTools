@@ -95,7 +95,7 @@ export default function ChallengeSeite() {
               </div>
               <div className="flex justify-end mt-1">
                 <button onClick={() => { if (confirm(`"${s.title}" wirklich löschen?`)) loeschen.mutate(s.id); }}
-                  className="text-xs text-red-400 hover:underline" aria-label={`${s.title} löschen`}>
+                  className="text-xs text-bad hover:underline" aria-label={`${s.title} löschen`}>
                   🗑 Löschen
                 </button>
               </div>

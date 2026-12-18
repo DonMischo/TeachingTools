@@ -30,11 +30,11 @@ function formatM(wert: number): string {
 function phaseFarbe(p: Phase): string {
   switch (p) {
     case "Flut":
-      return "bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-500/40";
+      return "bg-blue-500/20 text-fg border-blue-500/40";
     case "Ebbe":
-      return "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40";
+      return "bg-amber-500/20 text-fg border-amber-500/40";
     default:
-      return "bg-gray-400/20 text-gray-600 dark:text-gray-300 border-gray-400/40";
+      return "bg-gray-400/20 text-fg border-gray-400/40";
   }
 }
 

@@ -94,7 +94,7 @@ function AufgabeForm({ task, onChange, katalog, name, leichter = true, bilder }:
           <div className="flex gap-4">
             {(task.answers ?? []).map((a, j) => (
               <label key={j} className="flex items-center gap-2">
-                <input type="radio" name={name} checked={!!a.correct} className="accent-green-600"
+                <input type="radio" name={name} checked={!!a.correct} className="accent-ok"
                   onChange={() => onChange({ ...task, answers: (task.answers ?? []).map((x, k) => ({ ...x, correct: k === j })) })} />
                 {a.text}
               </label>

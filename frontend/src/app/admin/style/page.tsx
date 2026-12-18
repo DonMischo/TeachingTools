@@ -19,6 +19,12 @@ const COLOR_VARS: { key: string; label: string; hint: string }[] = [
   { key: "text-muted",   label: "Text (gedimmt)",    hint: "Sekundärtext, Hints" },
   { key: "accent",       label: "Akzentfarbe",       hint: "Buttons, aktive Elemente" },
   { key: "accent-text",  label: "Akzent-Text",       hint: "Text auf Akzentfläche" },
+  { key: "green",        label: "Richtig (Fläche)",  hint: "Flächen, Rahmen, Balken (ok)" },
+  { key: "green-text",   label: "Richtig (Schrift)", hint: "Text: richtig, erledigt" },
+  { key: "red",          label: "Falsch (Fläche)",   hint: "Flächen, Rahmen, Balken (bad)" },
+  { key: "red-text",     label: "Falsch (Schrift)",  hint: "Text: Fehler, Löschen" },
+  { key: "warn",         label: "Achtung",           hint: "Warnung, fast richtig" },
+  { key: "info",         label: "Hinweis",           hint: "Neutrale Hinweise" },
 ];
 
 const NAV_KEYS = ["home","caputh","sportundspiele","haeuser","schreibraum","admin","punkte","user","login"] as const;
@@ -184,7 +190,7 @@ function StyleStatus({ manifest, onReset }: { manifest: StyleManifest; onReset: 
           <div className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={manifest.logo} alt="custom logo" className="h-8 w-auto rounded-sm" />
-            <span className="text-xs text-green-400">✓ aktiv</span>
+            <span className="text-xs text-ok">✓ aktiv</span>
           </div>
         ) : (
           <span className="text-xs text-muted">–</span>
@@ -199,7 +205,7 @@ function StyleStatus({ manifest, onReset }: { manifest: StyleManifest; onReset: 
             <span key={k}
               className={`text-xs px-2 py-0.5 rounded-full border ${
                 manifest.icons.includes(k)
-                  ? "border-green-700 bg-green-900/30 text-green-300"
+                  ? "border-ok/50 bg-ok/15 text-ok"
                   : "border-line text-muted opacity-40"
               }`}>
               {k}
@@ -218,7 +224,7 @@ function StyleStatus({ manifest, onReset }: { manifest: StyleManifest; onReset: 
                 className="w-5 h-5 rounded-full border border-line"
                 style={{ backgroundColor: v }} />
             ))}
-            <span className="text-xs text-green-400 ml-1">✓ {Object.keys(manifest.theme).length} Variablen</span>
+            <span className="text-xs text-ok ml-1">✓ {Object.keys(manifest.theme).length} Variablen</span>
           </div>
         ) : (
           <span className="text-xs text-muted">–</span>
@@ -227,7 +233,7 @@ function StyleStatus({ manifest, onReset }: { manifest: StyleManifest; onReset: 
 
       <button
         onClick={onReset}
-        className="self-start text-xs px-3 py-1.5 rounded-lg border border-red-800 text-red-400 hover:bg-red-900/20 transition-colors mt-1"
+        className="self-start text-xs px-3 py-1.5 rounded-lg border border-bad/50 text-bad hover:bg-bad/10 transition-colors mt-1"
       >
         ✕ Alles zurücksetzen
       </button>
@@ -345,20 +351,20 @@ export default function AdminStylePage() {
             <DropZone onFile={handleZip} />
             {uploading && <p className="text-sm text-muted animate-pulse">Verarbeite ZIP…</p>}
             {uploadResult && !uploadResult.error && (
-              <div className="text-sm rounded-lg p-3 bg-green-900/30 text-green-300">
+              <div className="text-sm rounded-lg p-3 bg-ok/15 text-ok">
                 <strong>Erfolgreich importiert:</strong>
                 {uploadResult.logo && <div>• Logo: {uploadResult.logo}</div>}
                 {uploadResult.icons?.length > 0 && <div>• Icons: {uploadResult.icons.join(", ")}</div>}
                 {uploadResult.theme && <div>• Farbschema</div>}
                 {uploadResult.errors?.length > 0 && (
-                  <div className="mt-1 text-yellow-400 text-xs">
+                  <div className="mt-1 text-warn text-xs">
                     Warnungen: {uploadResult.errors.join("; ")}
                   </div>
                 )}
               </div>
             )}
             {uploadResult?.error && (
-              <div className="text-sm rounded-lg p-3 bg-red-900/30 text-red-300">{uploadResult.error}</div>
+              <div className="text-sm rounded-lg p-3 bg-bad/15 text-bad">{uploadResult.error}</div>
             )}
           </section>
 

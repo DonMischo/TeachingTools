@@ -105,7 +105,7 @@ export default function Tastenjagd({
           <span
             data-ziel={ziel}
             className="font-mono font-black leading-none"
-            style={{ fontSize: "6rem", color: verfehlt ? "var(--red)" : "var(--accent)" }}
+            style={{ fontSize: "6rem", color: verfehlt ? "var(--red-text)" : "var(--accent)" }}
           >
             {ziel === " " ? "␣" : ziel}
           </span>
@@ -159,7 +159,7 @@ export default function Tastenjagd({
       <div className="flex flex-wrap items-center justify-center gap-2 py-1">
         <Wert label="Schnitt" wert={schnitt(jagd) ? `${schnitt(jagd)} ms` : "—"} farbe="var(--accent)" />
         <Wert label="Getroffen" wert={`${jagd.index}/${jagd.ziele.length || RUNDE}`} />
-        <Wert label="Fehlgriffe" wert={String(jagd.fehler)} farbe={jagd.fehler > 0 ? "var(--red)" : undefined} />
+        <Wert label="Fehlgriffe" wert={String(jagd.fehler)} farbe={jagd.fehler > 0 ? "var(--red-text)" : undefined} />
       </div>
 
       <Tastatur naechste={naechste} gedrueckt={gedrueckt} zeigeFinger={zeigeFinger} />

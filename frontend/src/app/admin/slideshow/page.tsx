@@ -85,7 +85,7 @@ function SlotEditor({ item, onSave, onClose }: {
         <input type="date" className="input flex-1" value={until} onChange={(e) => setUntil(e.target.value)} />
       </div>
       <div className="flex justify-between pt-1">
-        <button className="text-xs text-red-400" onClick={() => {
+        <button className="text-xs text-bad" onClick={() => {
           onSave({ slot_days: [], slot_start: null, slot_end: null, slot_from: null, slot_until: null });
           onClose();
         }}>Zeitfenster entfernen</button>
@@ -171,7 +171,7 @@ function CalendarConfig({ item, meta, onChange }: {
                 </span>
                 <span className="font-medium">{ev.title}</span>
                 <span className="text-xs text-muted">{ev.category}</span>
-                {hidden && <span className="text-xs text-amber-500">nicht sichtbar für {AUDIENCE_LABEL[item.audience]}</span>}
+                {hidden && <span className="text-xs text-warn">nicht sichtbar für {AUDIENCE_LABEL[item.audience]}</span>}
               </div>
             );
           })}
@@ -325,7 +325,7 @@ export default function AdminSlideshowPage() {
           )}
           <span className="flex-1" />
           <button className="text-muted hover:text-fg" onClick={() => setSelected([])}>Auswahl aufheben</button>
-          <button className="text-red-400 disabled:opacity-40" disabled={deletable.length === 0} onClick={() => {
+          <button className="text-bad disabled:opacity-40" disabled={deletable.length === 0} onClick={() => {
             if (confirm(`${deletable.length} Einträge wirklich löschen?`)) removeMut.mutate(deletable);
           }}>
             Löschen ({deletable.length})
@@ -414,11 +414,11 @@ export default function AdminSlideshowPage() {
                   </td>
                   <td className="p-2 relative">
                     {item.warnings.length > 0 && (
-                      <button title={item.warnings.join("\n")} className="text-amber-500"
+                      <button title={item.warnings.join("\n")} className="text-warn"
                         onClick={() => setOpenWarn(openWarn === item.id ? null : item.id)}>⚠</button>
                     )}
                     {openWarn === item.id && (
-                      <div className="absolute z-20 mt-1 right-0 w-64 rounded-lg border border-amber-500/50 bg-surface p-2 text-xs space-y-1">
+                      <div className="absolute z-20 mt-1 right-0 w-64 rounded-lg border border-warn/50 bg-surface p-2 text-xs space-y-1">
                         {item.warnings.map((w, i) => <div key={i}>{w}</div>)}
                       </div>
                     )}

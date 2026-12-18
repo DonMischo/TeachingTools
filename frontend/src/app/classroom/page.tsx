@@ -299,7 +299,7 @@ function TimerWidget() {
       )}
 
       {finished && (
-        <div className="text-red-400 text-sm font-bold animate-pulse">Zeit abgelaufen!</div>
+        <div className="text-bad text-sm font-bold animate-pulse">Zeit abgelaufen!</div>
       )}
 
       <div className="flex gap-2">

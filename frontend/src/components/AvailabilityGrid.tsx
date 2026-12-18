@@ -136,7 +136,7 @@ export function AvailabilityGrid(
               onClick={() => apply(slug, cap, audience, o.key)}
               className={`px-2 py-1 leading-none transition-colors ${
                 active
-                  ? "bg-accent text-white font-semibold"
+                  ? "bg-accent text-accent-fg font-semibold"
                   : "bg-surface text-muted hover:bg-surface-hover"
               } ${!canEdit ? "cursor-not-allowed opacity-60" : ""}`}
             >
@@ -152,7 +152,7 @@ export function AvailabilityGrid(
     <div key={t.slug} className="rounded-xl border border-line bg-surface p-3">
       <div className="font-semibold text-sm mb-2">{t.label}</div>
       {t.abgeschaltet && (
-        <p className="text-xs text-red-400 mb-2">
+        <p className="text-xs text-bad mb-2">
           Schulweit abgeschaltet (Admin → Module). Die Regeln hier gelten erst wieder, wenn das Modul an ist.
         </p>
       )}

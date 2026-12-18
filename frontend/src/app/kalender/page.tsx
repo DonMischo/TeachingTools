@@ -183,7 +183,7 @@ function EntryModal({ draft, categories, tags, onClose, onSaved, onCreateTag, on
             {d.id ? "Speichern" : "Erstellen"}
           </button>
           {d.id && canDelete && onDelete && (
-            <button onClick={onDelete} className="text-sm border border-red-400/50 text-red-400 hover:bg-red-400/10 rounded-lg px-3 py-1.5">
+            <button onClick={onDelete} className="text-sm border border-bad/50 text-bad hover:bg-bad/10 rounded-lg px-3 py-1.5">
               Löschen
             </button>
           )}
@@ -222,7 +222,7 @@ function MonthGrid({ year, month, entries, tagColors, isTeacher, onDayClick, onE
       <div className={`grid ${GRID_COLS} border-b border-line bg-page`}>
         <div className="text-center text-xs font-semibold py-1.5 text-muted">KW</div>
         {WEEKDAYS.map((w, i) => (
-          <div key={w} className={`text-center text-xs font-semibold py-1.5 ${i >= 5 ? "text-green-600" : "text-muted"}`}>{w}</div>
+          <div key={w} className={`text-center text-xs font-semibold py-1.5 ${i >= 5 ? "text-ok" : "text-muted"}`}>{w}</div>
         ))}
       </div>
       <div className={`grid ${GRID_COLS}`}>
@@ -251,9 +251,9 @@ function MonthGrid({ year, month, entries, tagColors, isTeacher, onDayClick, onE
               onClick={() => isTeacher && onDayClick(dateStr)}
               title={holidayName}
               className={`min-h-22 border-b border-r border-line/30 p-1 flex flex-col gap-0.5 ${isTeacher ? "cursor-pointer hover:bg-surface-hover" : ""} ${
-                holidayName ? "bg-green-500/10" : isWeekend ? "bg-page" : ""
+                holidayName ? "bg-ok/10" : isWeekend ? "bg-page" : ""
               }`}>
-              <span className={`text-xs px-1 ${holidayName ? "font-bold text-green-600" : isToday ? "font-bold text-accent" : "text-muted"}`}>
+              <span className={`text-xs px-1 ${holidayName ? "font-bold text-ok" : isToday ? "font-bold text-accent" : "text-muted"}`}>
                 {day}
               </span>
               {dayEntries.slice(0, 3).map(e => (

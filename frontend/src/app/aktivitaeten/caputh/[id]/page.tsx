@@ -40,7 +40,7 @@ export default function CaputhDetailPage() {
     return <div className="p-8 text-muted">Nur für Lehrkräfte.</div>;
   }
   if (isLoading) return <p className="p-6 text-muted">Wird geladen…</p>;
-  if (!quiz) return <p className="p-6 text-red-500">Caputh nicht gefunden.</p>;
+  if (!quiz) return <p className="p-6 text-bad">Caputh nicht gefunden.</p>;
 
   return (
     <div className="p-6 max-w-seite mx-auto w-full">

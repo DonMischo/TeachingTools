@@ -99,7 +99,7 @@ function TransactionLog({ cls, onClose }: { cls: ClassOut; onClose: () => void }
                       {tx.teacher_name} · {new Date(tx.ts).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })}
                     </span>
                   </div>
-                  <span className={`text-sm font-bold shrink-0 ${tx.points > 0 ? "text-green-400" : "text-red-400"}`}>
+                  <span className={`text-sm font-bold shrink-0 ${tx.points > 0 ? "text-ok" : "text-bad"}`}>
                     {tx.points > 0 ? "+" : ""}{tx.points}
                   </span>
                 </li>

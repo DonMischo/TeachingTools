@@ -94,7 +94,7 @@ function Graph({ s, ziele }: { s: Extract<Szene, { art: "graph" }>; ziele?: Skiz
         </g>,
       ))}
       {kurven.filter(k => k.fehler).map((k, i) => (
-        <text key={`e${i}`} x={GW / 2} y={20 + i * 16} textAnchor="middle" fontSize={12} fill="var(--red)">»{k.t.term}«: {k.fehler}</text>
+        <text key={`e${i}`} x={GW / 2} y={20 + i * 16} textAnchor="middle" fontSize={12} fill="var(--red-text)">»{k.t.term}«: {k.fehler}</text>
       ))}
     </svg>
   );

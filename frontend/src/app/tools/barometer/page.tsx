@@ -274,7 +274,7 @@ export default function BarometerPage() {
                   <button onClick={() => api.barometer.get(s.code).then(loadIntoForm)}
                     className="shrink-0 w-auto border border-line text-muted hover:text-fg hover:border-accent rounded-lg px-2 py-1 text-xs transition-colors">✏️</button>
                   <button onClick={() => deleteMut.mutate(s.code)}
-                    className="shrink-0 w-auto text-red-400 hover:text-red-300 border border-red-400/40 rounded-lg px-2 py-1 text-xs transition-colors">🗑</button>
+                    className="shrink-0 w-auto text-bad hover:text-bad border border-bad/40 rounded-lg px-2 py-1 text-xs transition-colors">🗑</button>
                 </>
               )}
             </div>

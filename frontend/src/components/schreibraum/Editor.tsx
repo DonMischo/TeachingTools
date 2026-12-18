@@ -588,7 +588,7 @@ const Editor = forwardRef<EditorHandle, Props>(function Editor(
     editorProps: {
       attributes: {
         style:
-          "min-height: 400px; outline-solid: none; padding: 16px; font-size: 16px; line-height: 1.7; color: var(--text-primary);",
+          "min-height: 400px; outline-solid: none; padding: 16px; font-size: 16px; line-height: 1.7; color: var(--text);",
       },
       handleKeyDown(view, event) {
         // Bracket wrapping
@@ -731,10 +731,10 @@ const Editor = forwardRef<EditorHandle, Props>(function Editor(
   }
 
   return (
-    <div style={{ background: "var(--bg-card)", borderRadius: 10, border: "1.5px solid var(--border)", overflow: "clip" }}>
+    <div style={{ background: "var(--surface)", borderRadius: 10, border: "1.5px solid var(--border)", overflow: "clip" }}>
       <div style={{
         position: "sticky", top: 0, zIndex: 20,
-        background: "var(--bg-card)",
+        background: "var(--surface)",
         borderBottom: "1px solid var(--border)",
         borderRadius: "10px 10px 0 0",
         boxShadow: "0 2px 6px var(--shadow)",
@@ -746,7 +746,7 @@ const Editor = forwardRef<EditorHandle, Props>(function Editor(
           {participant.is_teacher && (
             <button
               onClick={handleSave}
-              style={{ fontSize: 12, padding: "2px 10px", borderRadius: 5, border: "1px solid var(--border)", background: "var(--bg-subtle)", cursor: "pointer", color: "var(--text-secondary)" }}
+              style={{ fontSize: 12, padding: "2px 10px", borderRadius: 5, border: "1px solid var(--border)", background: "var(--surface-hover)", cursor: "pointer", color: "var(--text-muted)" }}
             >
               💾 Speichern
             </button>

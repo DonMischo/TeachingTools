@@ -383,7 +383,7 @@ export default function MausFuehrerschein({
         }
       >
         {r.icon} {r.label}
-        {n > 0 && <span className="ml-1 text-amber-500 tracking-tighter" aria-label={`${n} Sterne`}>{"★".repeat(n)}</span>}
+        {n > 0 && <span className="ml-1 text-accent tracking-tighter" aria-label={`${n} Sterne`}>{"★".repeat(n)}</span>}
       </button>
     );
   }
@@ -573,7 +573,7 @@ function PruefungsErgebnis({
           const n = e ? sterne(id, e.punkte) : 0;
           return (
             <li key={id} className="rounded-lg border border-line px-3 py-1.5">
-              {NAMEN[id]} <span className="text-amber-500">{n ? "★".repeat(n) : "–"}</span>
+              {NAMEN[id]} <span className="text-accent">{n ? "★".repeat(n) : "–"}</span>
             </li>
           );
         })}

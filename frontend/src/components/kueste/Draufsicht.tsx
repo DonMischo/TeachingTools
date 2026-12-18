@@ -319,13 +319,13 @@ export default function Draufsicht({ melden }: { melden?: (e: KuesteEreignis) =>
           <span className="text-muted">Sand in den Haken</span><b>{zahl(k.haken / 1000)} Tsd. m³</b>
           <span className="text-muted">Sand vom Kliff</span><b>{zahl(k.geliefert / 1000)} Tsd. m³</b>
           <span className="text-muted">Kliff zurück</span><b>{zahl(rueckgang, 1)} m</b>
-          <span className="text-muted">Häuser verloren</span><b className={verloren ? "text-red-500" : ""}>{verloren} von {k.haeuser.length}</b>
+          <span className="text-muted">Häuser verloren</span><b className={verloren ? "text-bad" : ""}>{verloren} von {k.haeuser.length}</b>
           <span className="text-muted">Kosten</span><b>{zahl(k.kosten, 1)} Mio. €</b>
         </section>
         <section className="card p-4 text-sm flex flex-col gap-2">
           <h3 className="font-black">📰 Meldungen</h3>
           {k.meldungen.length === 0 ? <p className="text-muted">Noch nichts passiert.</p>
-            : [...k.meldungen].reverse().slice(0, 5).map((m, i) => <p key={i} className="border-l-4 border-red-500 bg-red-500/10 px-2 py-1 rounded-sm">{m}</p>)}
+            : [...k.meldungen].reverse().slice(0, 5).map((m, i) => <p key={i} className="border-l-4 border-bad bg-bad/10 px-2 py-1 rounded-sm">{m}</p>)}
         </section>
       </div>
 

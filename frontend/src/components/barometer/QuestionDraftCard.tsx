@@ -95,7 +95,7 @@ export function QuestionDraftCard({ item, index, items, onChange, onRemove, canR
           className="input text-sm py-1.5 flex-1"
         />
         {canRemove && (
-          <button onClick={onRemove} className="text-muted hover:text-red-400 text-sm px-1">✕</button>
+          <button onClick={onRemove} className="text-muted hover:text-bad text-sm px-1">✕</button>
         )}
       </div>
 
@@ -149,7 +149,7 @@ export function QuestionDraftCard({ item, index, items, onChange, onRemove, canR
             </label>
           </div>
           {smileyTooManySteps && (
-            <span className="text-xs text-red-400">Smileys: höchstens 7 Stufen</span>
+            <span className="text-xs text-bad">Smileys: höchstens 7 Stufen</span>
           )}
         </div>
       )}
@@ -170,7 +170,7 @@ export function QuestionDraftCard({ item, index, items, onChange, onRemove, canR
               <input value={opt} onChange={e => updateOption(oi, e.target.value)}
                 placeholder={`Option ${oi + 1}`} className="input text-xs py-1 flex-1" />
               <button onClick={() => removeOption(oi)}
-                className="text-muted hover:text-red-400 text-xs px-1">✕</button>
+                className="text-muted hover:text-bad text-xs px-1">✕</button>
             </div>
           ))}
           <button onClick={addOption}

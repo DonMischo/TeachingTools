@@ -46,7 +46,7 @@ export default function SportfestSetupPage() {
               className="w-4 h-4 accent-accent"
             />
             <span className="font-medium text-sm">{disc.name}</span>
-            <span className={`ml-auto text-xs ${disc.enabled ? "text-green-400" : "text-muted"}`}>
+            <span className={`ml-auto text-xs ${disc.enabled ? "text-ok" : "text-muted"}`}>
               {disc.enabled ? "Aktiv" : "Inaktiv"}
             </span>
           </label>

@@ -2,7 +2,7 @@
 
 TT soll sich wie ein Stück anfühlen. Deshalb baut keine Simulation, kein Spiel und keine Aktivität ihren Kopf, ihre Sitzungsliste oder ihr Dashboard selbst. Es gibt je einen Baustein, und den nehmen alle. Vorbild für Sitzungen und Dashboard ist der TaskCrawler.
 
-Stand 2026-11-26. Wer einen neuen Baustein braucht, erweitert den bestehenden, statt eine Kopie anzulegen.
+Stand 2026-12-18. Wer einen neuen Baustein braucht, erweitert den bestehenden, statt eine Kopie anzulegen.
 
 ## 1. Grundlagen
 
@@ -15,6 +15,7 @@ Stand 2026-11-26. Wer einen neuen Baustein braucht, erweitert den bestehenden, s
 | Rahmen | `border-line`, `border-line-active` |
 | Akzent | `accent`, `accent-fg` (Schrift auf Akzent) |
 | richtig / falsch | `ok`, `bad` |
+| Achtung, fast richtig / neutraler Hinweis | `warn`, `info` |
 | Antwortfelder A–D (Caputh) | `antwort-1` … `antwort-4`, Schrift darauf weiß |
 
 **Bausteine:**
@@ -26,7 +27,30 @@ Stand 2026-11-26. Wer einen neuen Baustein braucht, erweitert den bestehenden, s
 
 **Seitenbreite:** Jede Seite nutzt `max-w-seite` (1440 px). Ausnahmen sind `/play/*` und schmale Formulare.
 
-**Keine festen Farben** wie `text-yellow-400`, außer für Status-Pillen (Abschnitt 4).
+**Keine festen Farben** wie `text-red-400` oder `text-amber-600`. Sie passen zu genau einem Theme und sind in den anderen schlecht lesbar (`text-red-400` hat im hellen Theme einen Kontrast von 2,9). Für jede Bedeutung gibt es ein Token:
+
+| Bedeutung | Schrift | getönte Fläche | Rahmen |
+|---|---|---|---|
+| Fehler, Löschen, falsch | `text-bad` | `bg-bad/10` | `border-bad/40` |
+| richtig, erledigt, gespeichert | `text-ok` | `bg-ok/10` | `border-ok/40` |
+| Achtung, fast richtig, »✋ Noch nicht« | `text-warn` | `bg-warn/10` | `border-warn/40` |
+| neutraler Hinweis, geteilt, Entwurf | `text-info` | `bg-info/10` | `border-info/40` |
+| hervorgehoben, gewählt | `text-accent` | `bg-accent/15` | `border-accent` |
+
+- Rot und Grün haben je Theme zwei Werte: einen Flächenwert (`--red`, `--green`: `bg-bad`, `border-ok`, Balken, die Antwortfelder im Caputh) und einen Schriftwert (`--red-text`, `--green-text`), den nur `text-bad` und `text-ok` nehmen. Der Schriftwert erreicht auf Seite, Karte und getönter Fläche 4,5:1. Wer Schrift per `style` färbt, nimmt `var(--red-text)` und nicht `var(--red)`.
+- Schrift auf einer Akzentfläche ist `text-accent-fg`, nicht `text-white` (der Akzent ist im Standard-Theme gelb).
+- Kein `dark:` für Farben. Es folgt dem Betriebssystem und nicht dem gewählten TT-Theme.
+- Vollflächen mit eigener fester Schrift (`bg-red-600 text-white`, `bg-green-700 text-white`, `bg-amber-400 text-black`) sind in sich lesbar und dürfen bleiben. Umgekehrt gilt: keine weiße Schrift auf `bg-ok`, `bg-bad`, `bg-warn`, `bg-info`, denn die Fläche wechselt mit dem Theme.
+- Sterne, Punkte und der erste Platz sind eine Hervorhebung und nehmen `accent`, nicht `warn`.
+
+**Wer das Aussehen ändern kann:** Jede Person wählt eines von vier Themes (Standard dunkel, Cyberpunk, Fantasy, EGE hell). Unter Admin → Style überschreibt die Schule einzelne Farben oder lädt ein Style Pack (`theme.json`). Ein neues Token braucht deshalb einen Wert in **allen vier** Themes in `theme.css` und einen Eintrag in `COLOR_VARS` (`app/admin/style/page.tsx`), `clearCustomColors` (`contexts/ThemeContext.tsx`) und `CSS_VARS` (`api/routers/style.py`).
+
+**Ausnahmen, mit Absicht bunt:**
+- Sims mit eigener Bühne oder eigener Farbsprache setzen ihren Hintergrund selbst: Sonnensystem, Rock your Life, Verkehr, Gebäude, Klikk, Play-Along, Elemon, Medien (gezeichnete Geräte), Schichtenmodell (Bytes farblich codiert), Pixel-Studio.
+- Kategorien, die keine Bewertung sind: Sitzungsarten im Caputh, Kurse I–III, Ticket-Stufen, Änderungsarten im Curriculum.
+- Status-Pillen (Abschnitt 4), Druckbögen auf weißem Papier, gezeichnete Dinge und Schrift auf festem Weiß über Karten und 3D-Ansichten.
+
+Der Test `src/tests/stil.farben.test.ts` hält die Liste fest. Außerhalb davon schlägt er bei jeder neuen festen Farbe fehl. Wer eine Ausnahme braucht, trägt sie dort mit Grund ein.
 
 ## 2. Kopf einer Simulation, eines Spiels oder einer Aktivität: `SimKopf`
 

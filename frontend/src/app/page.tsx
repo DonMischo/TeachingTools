@@ -23,7 +23,7 @@ export default function Home() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center space-y-2">
-          <p className="text-red-400 font-semibold">API nicht erreichbar</p>
+          <p className="text-bad font-semibold">API nicht erreichbar</p>
           <p className="text-muted text-sm">Ist der Server gestartet? <code>start.bat</code></p>
           <button className="btn-primary mt-4 w-48" onClick={() => window.location.reload()}>Neu laden</button>
         </div>

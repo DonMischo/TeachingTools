@@ -117,7 +117,7 @@ export default function Zyklisch() {
         <Notiz ablauf={ablauf} />
         <Steuerung ablauf={ablauf} seed={seed} setSeed={setSeed} />
         {p && (
-          <p className={`text-sm text-center font-bold ${p.loesbar ? "text-green-600" : "text-rose-600"}`} data-pruefung>
+          <p className={`text-sm text-center font-bold ${p.loesbar ? "text-ok" : "text-bad"}`} data-pruefung>
             {p.loesbar ? `✔ lösbar${p.brauchtSchluessel ? " – nur mit Schlüssel" : ""}` : "✘ nicht lösbar"}
             {k && k.notloesungen > 0 && <span className="font-normal text-muted"> · {k.notloesungen} Gang musste einen anderen kreuzen</span>}
           </p>

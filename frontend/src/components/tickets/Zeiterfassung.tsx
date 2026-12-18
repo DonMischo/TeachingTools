@@ -29,7 +29,7 @@ export function UhrAnzeige({ t }: { t: TicketOut }) {
   if (!t.uhr_seit && !t.zeit_minuten) return null;
   return (
     <span className="text-xs text-muted tabular-nums" title="erfasste Zeit">
-      {t.uhr_seit && <span className="text-green-500" aria-label="Uhr läuft">● </span>}⏱ {dauer(t.zeit_minuten + laufend)}
+      {t.uhr_seit && <span className="text-ok" aria-label="Uhr läuft">● </span>}⏱ {dauer(t.zeit_minuten + laufend)}
     </span>
   );
 }

@@ -68,7 +68,7 @@ export default function Lewisbild({ v }: { v: Verbindung }) {
               Formel genauso gut aus wie eine richtige. */}
           {!a.erfuellt && (
             <text x={orte[i].x + 13} y={orte[i].y - 11} textAnchor="middle" fontSize={11}
-              className="font-bold" fill="var(--red)">!</text>
+              className="font-bold" fill="var(--red-text)">!</text>
           )}
         </g>
       ))}

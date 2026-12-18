@@ -232,7 +232,7 @@ function Quiz() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {PHASEN.map(p => {
           const stil = !antwort ? "border-line hover:bg-surface-hover"
-            : p.id === richtig.id ? "bg-green-600 text-white border-transparent"
+            : p.id === richtig.id ? "bg-green-700 text-white border-transparent"
             : p.id === antwort ? "bg-red-600 text-white border-transparent" : "border-line opacity-60";
           return (
             <button key={p.id} onClick={() => waehle(p.id)} className={`rounded-xl border px-3 py-2 text-sm font-bold text-left ${stil}`}>

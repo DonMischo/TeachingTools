@@ -55,7 +55,7 @@ export function FirstRunSetup({ onComplete }: { onComplete: () => void }) {
             <input className="input" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
           </div>
 
-          {error && <p className="text-red-400 text-sm">{error}</p>}
+          {error && <p className="text-bad text-sm">{error}</p>}
 
           <button type="submit" disabled={loading} className="btn-primary mt-2 w-full">
             {loading ? "Erstelle Account…" : "Admin-Account erstellen"}

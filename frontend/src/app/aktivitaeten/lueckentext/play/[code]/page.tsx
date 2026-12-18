@@ -411,9 +411,9 @@ function Gap({
   onOpenSim: () => void;
 }) {
   const matchClass =
-    attempt?.match === "exact" ? "border-green-500 bg-green-500/10 text-green-600"
-    : attempt?.match === "near" ? "border-amber-500 bg-amber-500/10 text-amber-600 border-dashed"
-    : attempt?.match === "wrong" ? "border-red-500 bg-red-500/10 text-red-600"
+    attempt?.match === "exact" ? "border-ok bg-ok/10 text-ok"
+    : attempt?.match === "near" ? "border-warn bg-warn/10 text-warn border-dashed"
+    : attempt?.match === "wrong" ? "border-bad bg-bad/10 text-bad"
     : "border-line";
 
   const { setNodeRef, isOver } = useDroppable({ id: gap.id });
@@ -428,7 +428,7 @@ function Gap({
   ) : null;
 
   const rueckmeldung = <>
-    {attempt?.match === "near" && <span className="text-xs text-amber-600">fast richtig!</span>}
+    {attempt?.match === "near" && <span className="text-xs text-warn">fast richtig!</span>}
     {attempt?.revealed && attempt.hint && <span className="text-xs text-muted">{attempt.hint}</span>}
   </>;
 

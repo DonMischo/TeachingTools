@@ -268,7 +268,7 @@ export default function BingoPlayPage() {
                   disabled={isMarked || isWrong}
                   className={`aspect-square min-w-0 overflow-hidden rounded-xl border-2 font-semibold transition-all duration-150 flex items-center justify-center p-1 text-center leading-tight wrap-break-word hyphens-auto ${
                     isMarked ? "scale-95 border-accent"
-                    : isWrong ? "scale-95 border-red-500 cursor-not-allowed"
+                    : isWrong ? "scale-95 border-bad cursor-not-allowed"
                     : "border-line text-muted cursor-pointer hover:scale-105"
                   }`}
                   style={{

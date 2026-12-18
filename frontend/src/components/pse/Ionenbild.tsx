@@ -59,7 +59,7 @@ function IonBild({ ion, nummer, cx, cy }: { ion: Ion; nummer: number; cx: number
         {ladungsZeichen(ion.ladung)}
       </text>
       <text x={cx} y={cy + R + 16} textAnchor="middle" fontSize={11}
-        className="font-bold tabular-nums" fill={ion.voll ? "var(--green)" : "var(--red)"}>
+        className="font-bold tabular-nums" fill={ion.voll ? "var(--green-text)" : "var(--red-text)"}>
         {ion.aussen}e⁻{ion.voll ? " ✓" : ""}
       </text>
     </g>

@@ -178,7 +178,7 @@ export default function BingoHostPage() {
               {remaining > 0 ? `Nächsten Begriff rufen (${remaining} übrig)` : "Alle Begriffe gerufen"}
             </button>
             <button onClick={() => send({ action: "close" })}
-              className="text-sm border border-red-400/50 text-red-400 hover:bg-red-400/10 rounded-xl px-4 py-1.5 transition-colors">
+              className="text-sm border border-bad/50 text-bad hover:bg-bad/10 rounded-xl px-4 py-1.5 transition-colors">
               Spiel beenden
             </button>
           </>

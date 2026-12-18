@@ -155,9 +155,9 @@ function PracticePanel({ topic, zugang }: { topic: PracticeTopicOut; zugang?: Pr
           ) : (
             <div className="flex flex-col gap-2">
               {result.correct ? (
-                <p className="text-sm text-green-500">✔ Richtig!{result.leveled === "up" && " Schwierigkeit erhöht — stark!"}</p>
+                <p className="text-sm text-ok">✔ Richtig!{result.leveled === "up" && " Schwierigkeit erhöht — stark!"}</p>
               ) : (
-                <p className="text-sm text-red-400">
+                <p className="text-sm text-bad">
                   ✘ Leider falsch. Lösung: <span className="font-mono">{result.solution}</span>
                   {result.leveled === "down" && " — die nächsten Aufgaben werden etwas leichter."}
                 </p>

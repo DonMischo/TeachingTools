@@ -66,7 +66,7 @@ export function Abschluss({ zus, szene, stil, punkte, onNochmal, onZurueck }: {
                 ⭐ {punkte.anzahl} Hauspunkte für {punkte.klasse} vergeben
               </button>
         )}
-        {vergeben === "fehler" && <p className="text-sm text-red-300">Die Punkte ließen sich nicht buchen.</p>}
+        {vergeben === "fehler" && <p className="text-sm text-bad">Die Punkte ließen sich nicht buchen.</p>}
         <div className="flex gap-2">
           <button type="button" className="btn-primary" onClick={onNochmal}>▶ Nochmal</button>
           {/* heller Text auf dem dunklen Abschluss (btn-secondary hat sonst Themen-Schrift) */}

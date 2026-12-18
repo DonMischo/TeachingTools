@@ -288,7 +288,7 @@ export function CollectionModal({
                   <option value="contribute">Beitragen</option>
                   <option value="manage">Verwalten</option>
                 </select>
-                <button className="text-muted hover:text-red-500 px-2 text-lg shrink-0" onClick={() => removeGrant(i)} title="Entfernen">×</button>
+                <button className="text-muted hover:text-bad px-2 text-lg shrink-0" onClick={() => removeGrant(i)} title="Entfernen">×</button>
               </div>
             ))}
           </div>
@@ -312,7 +312,7 @@ export function CollectionModal({
               + Lehrer…
             </button>
             {selectedGrantIdx.size > 0 && (
-              <button className="text-xs px-2 py-1 rounded-sm border border-red-500/40 text-red-500 hover:bg-red-500/10 ml-auto"
+              <button className="text-xs px-2 py-1 rounded-sm border border-bad/40 text-bad hover:bg-bad/10 ml-auto"
                 onClick={() => {
                   setGrants(g => g.filter((_, i) => !selectedGrantIdx.has(i)));
                   setSelectedGrantIdx(new Set());

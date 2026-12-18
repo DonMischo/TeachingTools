@@ -151,7 +151,7 @@ export default function Lektionen({
         <Wert
           label="Fehlerquote"
           wert={`${Math.round(w.fehlerquote * 100)} %`}
-          farbe={w.fehlerquote > 0.05 ? "var(--red)" : "var(--green)"}
+          farbe={w.fehlerquote > 0.05 ? "var(--red-text)" : "var(--green-text)"}
         />
         <Wert label="Zeit" wert={`${w.dauer.toFixed(0)} s`} />
         <Wert label="Fehler" wert={String(stand.fehler)} />

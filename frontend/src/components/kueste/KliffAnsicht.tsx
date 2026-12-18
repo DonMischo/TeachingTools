@@ -268,7 +268,7 @@ export default function KliffAnsicht({ melden }: { melden?: (e: KuesteEreignis) 
           <span className="px-2 py-1 rounded-lg bg-black/55 text-white">💨 {w.bft} Bft {w.auflandig ? "→ auflandig" : "← ablandig"}</span>
           <span className="px-2 py-1 rounded-lg bg-black/55 text-white">🌊 {W >= 0 ? "+" : "−"}{zahl(Math.abs(W))} m</span>
           <span className="px-2 py-1 rounded-lg bg-black/55 text-white">💧 Grundwasser {Math.round(k.saettigung * 100)} %</span>
-          {k.flut && <span className="px-2 py-1 rounded-lg bg-red-600/90 text-white animate-pulse">Sturmflut!</span>}
+          {k.flut && <span className="px-2 py-1 rounded-lg bg-bad/90 text-white animate-pulse">Sturmflut!</span>}
           {bewegung && <span className="px-2 py-1 rounded-lg bg-amber-500 text-black animate-pulse">
             {bewegung.art === "fall" ? "Abbruch!" : bewegung.art === "rutsch" ? "Rutschung!" : "Gleitung!"} — die Zeit steht, bis alles liegt
           </span>}
@@ -296,7 +296,7 @@ export default function KliffAnsicht({ melden }: { melden?: (e: KuesteEreignis) 
           ))}
         </div>
         <button onClick={() => { kSturmflut(kliff.current, 0.6); melden?.({ art: "sturmflut", wo: KLIFF_TYPEN.find(t => t.id === typ)!.name, stark: false }); }} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover">🌊 Sturmflut</button>
-        <button onClick={() => { kSturmflut(kliff.current, 1); melden?.({ art: "sturmflut", wo: KLIFF_TYPEN.find(t => t.id === typ)!.name, stark: true }); }} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-red-500/50 text-red-600 dark:text-red-400 hover:bg-surface-hover">🌪️ Schwere Sturmflut</button>
+        <button onClick={() => { kSturmflut(kliff.current, 1); melden?.({ art: "sturmflut", wo: KLIFF_TYPEN.find(t => t.id === typ)!.name, stark: true }); }} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-bad/50 text-bad hover:bg-surface-hover">🌪️ Schwere Sturmflut</button>
         <button onClick={() => { kliff.current.saettigung = 1; setModus("hand"); setHand({ ...hand, regen: true }); }} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover" title="Wochenlanger Regen: das Grundwasser steigt auf 100 %">🌧️ Dauerregen</button>
         <button onClick={() => neu(typ)} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover">↺ Neu</button>
         <label className="flex items-center gap-1.5 text-sm ml-auto"><input type="checkbox" checked={schilderAn} onChange={e => setSchilderAn(e.target.checked)} /> Begriffe</label>
@@ -305,7 +305,7 @@ export default function KliffAnsicht({ melden }: { melden?: (e: KuesteEreignis) 
       </div>
 
       {markierterBegriff && !quiz && (
-        <div className="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-3 text-sm"><b>{markierterBegriff.name}:</b> {markierterBegriff.text}</div>
+        <div className="rounded-2xl border border-warn/50 bg-warn/10 p-3 text-sm"><b>{markierterBegriff.name}:</b> {markierterBegriff.text}</div>
       )}
       {schilderAn && !quiz && (
         <div className="flex flex-wrap gap-1.5">
@@ -379,7 +379,7 @@ export default function KliffAnsicht({ melden }: { melden?: (e: KuesteEreignis) 
           <h3 className="font-black">📰 Meldungen</h3>
           {k.meldungen.length === 0 && <p className="text-sm text-muted">Noch ist alles ruhig. Dreh den Wind auf, lass es regnen oder frieren — oder nimm den Jahreslauf.</p>}
           {[...k.meldungen].reverse().slice(0, 12).map((m, i) => (
-            <div key={`${m.stunde}-${i}`} className={`text-sm rounded-lg px-2 py-1 border-l-4 ${m.art === "schaden" ? "border-red-500 bg-red-500/10" : m.art === "warnung" ? "border-amber-500 bg-amber-500/10" : m.art === "gut" ? "border-green-500 bg-green-500/10" : "border-sky-500 bg-sky-500/10"}`}>
+            <div key={`${m.stunde}-${i}`} className={`text-sm rounded-lg px-2 py-1 border-l-4 ${m.art === "schaden" ? "border-bad bg-bad/10" : m.art === "warnung" ? "border-warn bg-warn/10" : m.art === "gut" ? "border-ok bg-ok/10" : "border-info bg-info/10"}`}>
               <span className="text-[11px] text-muted mr-1">{MONATE[monatVon(m.stunde)].slice(0, 3)} {jahrVon(m.stunde)}</span>{m.text}
             </div>
           ))}
@@ -391,7 +391,7 @@ export default function KliffAnsicht({ melden }: { melden?: (e: KuesteEreignis) 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {[...PROZESSE].filter(p => p.st[typ] > 0).sort((a, b) => b.st[typ] - a.st[typ]).map(p => (
             <div key={p.name} className="rounded-xl border border-line p-2.5 text-sm">
-              <div className="flex justify-between gap-2"><b>{p.icon} {p.name}</b><span className="text-amber-500 tracking-widest" title="Wie wichtig an diesem Kliff">{"●".repeat(p.st[typ])}<span className="opacity-25">{"●".repeat(3 - p.st[typ])}</span></span></div>
+              <div className="flex justify-between gap-2"><b>{p.icon} {p.name}</b><span className="text-accent tracking-widest" title="Wie wichtig an diesem Kliff">{"●".repeat(p.st[typ])}<span className="opacity-25">{"●".repeat(3 - p.st[typ])}</span></span></div>
               <p className="text-xs text-muted mt-1">{p.text}</p>
             </div>
           ))}
@@ -405,7 +405,7 @@ export default function KliffAnsicht({ melden }: { melden?: (e: KuesteEreignis) 
             <div key={m.id} className="rounded-xl border border-line p-3 flex flex-col gap-1.5">
               <div className="flex items-center justify-between gap-2"><b>{m.icon} {m.name}</b><span className="text-xs text-muted whitespace-nowrap">≈ {zahl(m.kosten, m.kosten < 1 ? 2 : 0)} Mio. €/km</span></div>
               <p className="text-xs text-muted">{m.was}</p>
-              {offen === m.id && <div className="text-xs flex flex-col gap-1"><p><b className="text-green-600 dark:text-green-400">＋</b> {m.plus}</p><p><b className="text-red-600 dark:text-red-400">－</b> {m.minus}</p></div>}
+              {offen === m.id && <div className="text-xs flex flex-col gap-1"><p><b className="text-ok">＋</b> {m.plus}</p><p><b className="text-bad">－</b> {m.minus}</p></div>}
               <div className="flex gap-2 mt-1">
                 <button onClick={() => { kMassnahme(kliff.current, m.id); melden?.({ art: "massnahme", name: `${m.name} (${KLIFF_TYPEN.find(t => t.id === typ)!.name})` }); setTick(x => x + 1); }} className="btn-primary px-3 py-1 text-sm">Bauen</button>
                 <button onClick={() => setOffen(offen === m.id ? null : m.id)} className="px-3 py-1 rounded-lg text-sm border border-line hover:bg-surface-hover">{offen === m.id ? "weniger" : "Vor- und Nachteile"}</button>
@@ -421,7 +421,7 @@ export default function KliffAnsicht({ melden }: { melden?: (e: KuesteEreignis) 
           <ul className="text-sm list-disc pl-5 flex flex-col gap-1">{FAKTEN[typ].punkte.map(t => <li key={t}>{t}</li>)}</ul>
           <div className="mt-3"><BildStreifen bilder={bilderZuKliff(typ)} /></div>
         </section>
-        <section className="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-4">
+        <section className="rounded-2xl border border-warn/50 bg-warn/10 p-4">
           <h3 className="font-black mb-2">⚠️ Regeln an der Steilküste</h3>
           <ul className="text-sm list-disc pl-5 flex flex-col gap-1">
             <li>Abstand zur Kante halten — sie kann unterhöhlt sein und ohne Warnung abbrechen.</li>

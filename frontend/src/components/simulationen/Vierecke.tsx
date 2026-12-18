@@ -475,7 +475,7 @@ function VierEcke({ action, vorgabe, onTab }: { action?: ReactNode; vorgabe?: Vo
       {(tab === "umfang" || (tab === "flaeche" && shape.gridable)) && (
         <>
           {!shape.gridable && (
-            <p className="text-sm rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2">
+            <p className="text-sm rounded-xl border border-warn/40 bg-warn/10 px-3 py-2">
               Den Zaun Feld für Feld legen geht nur beim Quadrat und beim Rechteck. Gerechnet wird
               hier deshalb am Rechteck {a} × {b}.
             </p>

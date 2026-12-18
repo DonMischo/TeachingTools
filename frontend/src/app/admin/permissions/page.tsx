@@ -83,7 +83,7 @@ export default function AdminPermissionsPage() {
                       key={r.id}
                       onClick={() => toggleRole(f.slug, r.id)}
                       className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
-                        on ? "bg-accent text-white border-transparent"
+                        on ? "bg-accent text-accent-fg border-transparent"
                            : "border-line text-muted hover:border-accent"
                       }`}
                     >{on ? "✓ " : ""}{r.name}</button>

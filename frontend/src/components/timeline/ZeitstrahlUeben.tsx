@@ -237,7 +237,7 @@ export function PracticeTab({ set, visibleEvents, isTeacher, onRunde }: {
               Prüfen
             </button>
           ) : (
-            <p className={`text-sm font-semibold ${result.ratio >= 1 ? "text-green-500" : result.ratio >= 0.5 ? "text-yellow-500" : "text-red-400"}`}>
+            <p className={`text-sm font-semibold ${result.ratio >= 1 ? "text-ok" : result.ratio >= 0.5 ? "text-warn" : "text-bad"}`}>
               {result.ratio >= 1 ? "🎉 Alles richtig!" : `${Math.round(result.ratio * 100)} % richtig — grün zeigt die korrekten Positionen.`}
             </p>
           )}

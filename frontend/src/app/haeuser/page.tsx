@@ -528,7 +528,7 @@ function HausVerwaltenModal({
                     >
                       {logoMut.isPending ? "Lade hoch…" : "Bild hochladen"}
                     </button>
-                    {haus.logo_path && <span className="text-xs text-green-400">✓ Logo gesetzt</span>}
+                    {haus.logo_path && <span className="text-xs text-ok">✓ Logo gesetzt</span>}
                   </div>
                 </div>
               </div>
@@ -652,7 +652,7 @@ function HausCard({
               </button>
               <button
                 onClick={() => { if (confirm(`„${haus.name}" wirklich löschen?`)) deleteMut.mutate(); }}
-                className="px-2 py-1.5 text-xs rounded-lg text-red-400 hover:bg-red-900/20 border border-red-900/40 transition-colors"
+                className="px-2 py-1.5 text-xs rounded-lg text-bad hover:bg-bad/10 border border-bad/40 transition-colors"
               >
                 🗑
               </button>
@@ -717,7 +717,7 @@ function HausCard({
                 {logoMut.isPending ? "Lade hoch…" : "Logo hochladen"}
               </button>
               {haus.logo_path && (
-                <span className="text-xs text-green-400">✓ Logo vorhanden</span>
+                <span className="text-xs text-ok">✓ Logo vorhanden</span>
               )}
             </div>
 
@@ -860,7 +860,7 @@ function StudentChorePopover({
         onClick={() => setOpen(o => !o)}
         title={`${totalCompleted} Dienste erledigt — Verlauf anzeigen`}
         className={`min-w-6 h-6 px-1.5 rounded-full border text-xs font-bold flex items-center justify-center transition-colors tabular-nums
-          ${open ? "bg-accent border-accent text-white" : "border-line text-muted hover:border-accent hover:text-accent"}`}
+          ${open ? "bg-accent border-accent text-accent-fg" : "border-line text-muted hover:border-accent hover:text-accent"}`}
       >{totalCompleted}×</button>
 
       {open && (
@@ -926,7 +926,7 @@ function ChoreSelector({
         <span className="flex-1 text-left text-muted">
           🧹 Dienste auswählen
         </span>
-        <span className="text-xs bg-accent text-white rounded-full px-2 py-0.5">{activeCount} aktiv</span>
+        <span className="text-xs bg-accent text-accent-fg rounded-full px-2 py-0.5">{activeCount} aktiv</span>
         <span className="text-muted">{open ? "▲" : "▼"}</span>
       </button>
 
@@ -1017,7 +1017,7 @@ function RoleSelector({
         className="flex items-center gap-2 px-3 py-2 text-sm border border-line rounded-lg bg-surface hover:bg-surface-hover w-full"
       >
         <span className="flex-1 text-left text-muted">👑 Rollen auswählen</span>
-        <span className="text-xs bg-accent text-white rounded-full px-2 py-0.5">{active.length} aktiv</span>
+        <span className="text-xs bg-accent text-accent-fg rounded-full px-2 py-0.5">{active.length} aktiv</span>
         <span className="text-muted">{open ? "▲" : "▼"}</span>
       </button>
 
@@ -1430,7 +1430,7 @@ function TrackingSection({
                         {canEdit && (
                           <button
                             onClick={() => deleteTracker.mutate(t.id)}
-                            className="text-muted hover:text-red-400 text-[10px] leading-none transition-colors"
+                            className="text-muted hover:text-bad text-[10px] leading-none transition-colors"
                             title="Tracker löschen"
                           >🗑 löschen</button>
                         )}
@@ -1553,7 +1553,7 @@ function EinstellungenSection({ cls, canEdit }: { cls: ClassOut; canEdit: boolea
             >
               {uploadMut.isPending ? "Lade hoch…" : "🖼 Bild hochladen"}
             </button>
-            {uploadError && <span className="text-xs text-red-400">{uploadError}</span>}
+            {uploadError && <span className="text-xs text-bad">{uploadError}</span>}
           </div>
           <input ref={fileRef} type="file"
             accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
@@ -1625,7 +1625,7 @@ function EinstellungenSection({ cls, canEdit }: { cls: ClassOut; canEdit: boolea
                     <td className="py-1.5 px-2 text-muted whitespace-nowrap">
                       {new Date(tx.ts).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" })}
                     </td>
-                    <td className={`py-1.5 px-2 font-mono font-bold whitespace-nowrap ${tx.points >= 0 ? "text-green-400" : "text-red-400"}`}>
+                    <td className={`py-1.5 px-2 font-mono font-bold whitespace-nowrap ${tx.points >= 0 ? "text-ok" : "text-bad"}`}>
                       {tx.points > 0 ? "+" : ""}{tx.points}
                     </td>
                     <td className="py-1.5 px-2 text-muted truncate max-w-48">{tx.reason ?? "–"}</td>
@@ -1732,7 +1732,7 @@ function GroupEinstellungenSection({
                 remove.mutate();
             }}
             disabled={remove.isPending}
-            className="self-start px-3 py-2 text-sm rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 disabled:opacity-40"
+            className="self-start px-3 py-2 text-sm rounded-lg border border-bad/30 text-bad hover:bg-bad/10 disabled:opacity-40"
           >
             🗑 Kurs löschen
           </button>

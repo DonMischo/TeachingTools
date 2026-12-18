@@ -41,7 +41,7 @@ function Flug({ von, nach, t, start }: { von: Ort; nach: Ort; t: string; start: 
   if (!start) return null;
   const p = da ? nach : von;
   return (
-    <span className="absolute flex items-center justify-center rounded-full bg-bad text-white font-black text-sm shadow-lg pointer-events-none z-10"
+    <span className="absolute flex items-center justify-center rounded-full bg-red-600 text-white font-black text-sm shadow-lg pointer-events-none z-10"
       style={{ left: `${p.c * ZELLE + 0.45}rem`, top: `${p.r * ZELLE + 0.45}rem`, width: `${ZELLE - 0.9}rem`, height: `${ZELLE - 0.9}rem`,
         transition: `left ${FLUG}ms ease-in-out, top ${FLUG}ms ease-in-out` }} aria-hidden>{t}</span>
   );

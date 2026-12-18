@@ -147,7 +147,7 @@ export default function ZeitstrahlPage() {
               </div>
               <div className="flex justify-end mt-1">
                 <button onClick={() => { if (confirm(`"${s.title}" wirklich löschen?`)) deleteMut.mutate(s.id); }}
-                  className="text-xs text-red-400 hover:underline">
+                  className="text-xs text-bad hover:underline">
                   Löschen
                 </button>
               </div>

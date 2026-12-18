@@ -174,7 +174,7 @@ export default function GruppenauswertungPage() {
         {loading ? "Lade Vorschau…" : "Vorschau berechnen"}
       </button>
 
-      {error && <p className="text-sm text-red-400 mb-4">{error}</p>}
+      {error && <p className="text-sm text-bad mb-4">{error}</p>}
 
       {/* Preview */}
       {preview && (
@@ -207,20 +207,20 @@ export default function GruppenauswertungPage() {
                         const pts = Math.round(maxPoints + t * (trostpreis - maxPoints));
                         const topTeacher = Object.entries(e.teacher_counts).sort((a, b) => b[1] - a[1])[0];
                         return (
-                          <tr key={e.class_id} className={i === 0 ? "bg-yellow-900/10" : ""}>
+                          <tr key={e.class_id} className={i === 0 ? "bg-accent/10" : ""}>
                             <td className="px-3 py-2 text-muted text-xs">
                               {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : e.rank}
                             </td>
                             <td className="px-3 py-2 font-medium">
                               {e.class_name}
                               {e.suspicious && (
-                                <span className="ml-2 text-xs text-amber-400" title="Mehr als 60% der Sessions von einer Lehrkraft">⚠️</span>
+                                <span className="ml-2 text-xs text-warn" title="Mehr als 60% der Sessions von einer Lehrkraft">⚠️</span>
                               )}
                             </td>
                             <td className="px-3 py-2 text-center text-fg">{e.sessions}</td>
                             <td className="px-3 py-2 text-center text-muted">{e.raw_avg?.toFixed(2)}</td>
                             {isTue && <td className="px-3 py-2 text-center text-accent font-semibold">{e.adjusted?.toFixed(2)}</td>}
-                            <td className="px-3 py-2 text-center font-bold text-yellow-400">{pts}</td>
+                            <td className="px-3 py-2 text-center font-bold text-accent">{pts}</td>
                             <td className="px-3 py-2 text-center text-xs text-muted">
                               {topTeacher ? `${topTeacher[0]} (${topTeacher[1]})` : "—"}
                             </td>
@@ -248,7 +248,7 @@ export default function GruppenauswertungPage() {
               )}
 
               {isTue && (
-                <div className="p-3 rounded-xl border border-indigo-900 bg-indigo-950/30 text-xs text-indigo-300 space-y-1">
+                <div className="p-3 rounded-xl border border-info/50 bg-info/10 text-xs text-info space-y-1">
                   <p className="font-semibold">Bayesianische Normalisierung aktiv (C={priorStrength})</p>
                   <p>„Adj." = (C × Gesamtmittel + n × Ø Raw) / (C + n) — Klassen mit wenigen Sessions werden Richtung Gesamtmittel gezogen.</p>
                   <p>⚠️ erscheint wenn &gt;60% der Sessions einer Klasse von derselben Lehrkraft stammen.</p>
@@ -267,13 +267,13 @@ export default function GruppenauswertungPage() {
 
       {/* Committed result */}
       {committed && (
-        <div className="p-4 bg-green-900/20 border border-green-800 rounded-xl">
-          <p className="font-bold text-green-300 mb-3">🏆 Gruppenauswertung abgeschlossen — Hauspunkte vergeben!</p>
+        <div className="p-4 bg-ok/10 border border-ok/50 rounded-xl">
+          <p className="font-bold text-ok mb-3">🏆 Gruppenauswertung abgeschlossen — Hauspunkte vergeben!</p>
           <div className="space-y-1">
             {committed.map((e, i) => (
               <div key={e.class_id} className="flex justify-between text-sm">
                 <span className="text-fg">{i + 1}. {e.class_name}</span>
-                <span className="text-yellow-400 font-bold">+{e.points_awarded} Pkte</span>
+                <span className="text-accent font-bold">+{e.points_awarded} Pkte</span>
               </div>
             ))}
           </div>

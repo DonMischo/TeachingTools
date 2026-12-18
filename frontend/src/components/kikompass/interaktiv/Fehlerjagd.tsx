@@ -26,8 +26,8 @@ export function Fehlerjagd({ onFertig }: { onFertig?: () => void }) {
         <p className="leading-7">
           {FEHLERJAGD.stuecke.map((s, i) => {
             const an = markiert.has(i);
-            let stil = an ? "bg-amber-200 dark:bg-amber-800" : "hover:bg-surface-hover";
-            if (aufgeloest) stil = s.fehler ? (an ? "bg-green-200 dark:bg-green-900" : "bg-red-200 dark:bg-red-900") : an ? "bg-amber-200 dark:bg-amber-800 line-through" : "";
+            let stil = an ? "bg-warn/20" : "hover:bg-surface-hover";
+            if (aufgeloest) stil = s.fehler ? (an ? "bg-ok/20" : "bg-bad/20") : an ? "bg-warn/20 line-through" : "";
             return (
               <button key={i} onClick={() => umschalten(i)} aria-pressed={an} className={`rounded text-left ${stil}`}>{s.text}</button>
             );

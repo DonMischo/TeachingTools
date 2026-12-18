@@ -426,7 +426,7 @@ export default function Netpbm({ festesFormat }: { festesFormat?: Magic | null }
           />
 
           {p.error ? (
-            <p className="text-sm rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2">⚠️ {p.error}</p>
+            <p className="text-sm rounded-xl border border-bad/40 bg-bad/10 px-3 py-2">⚠️ {p.error}</p>
           ) : (
             <p className="text-sm rounded-xl border border-line bg-surface px-3 py-2">
               {complete ? "✅ " : "✏️ "}
@@ -435,7 +435,7 @@ export default function Netpbm({ festesFormat }: { festesFormat?: Magic | null }
             </p>
           )}
           {p.notes.map(n => (
-            <p key={n} className="text-sm rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2">💡 {n}</p>
+            <p key={n} className="text-sm rounded-xl border border-warn/40 bg-warn/10 px-3 py-2">💡 {n}</p>
           ))}
 
           {/* Aufbau der Datei */}

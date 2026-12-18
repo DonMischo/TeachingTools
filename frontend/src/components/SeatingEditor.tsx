@@ -514,7 +514,7 @@ export function SeatingEditor({ scope }: { scope: SeatingScope }) {
         {planId != null && canEdit && (
           <button
             onClick={() => { if (confirm(`Raum „${name}" löschen?`)) deleteMut.mutate(planId); }}
-            className="text-sm px-2.5 py-1.5 rounded-lg text-red-400 border border-red-900/40 hover:bg-red-900/20"
+            className="text-sm px-2.5 py-1.5 rounded-lg text-bad border border-bad/40 hover:bg-bad/10"
           >🗑</button>
         )}
 
@@ -536,7 +536,7 @@ export function SeatingEditor({ scope }: { scope: SeatingScope }) {
                 <button
                   key={o}
                   onClick={() => setOrientation(o)}
-                  className={`px-3 py-1.5 font-semibold ${orientation === o ? "bg-accent text-white" : "text-muted"}`}
+                  className={`px-3 py-1.5 font-semibold ${orientation === o ? "bg-accent text-accent-fg" : "text-muted"}`}
                 >{o === "landscape" ? "Querformat" : "Hochformat"}</button>
               ))}
             </div>
@@ -544,7 +544,7 @@ export function SeatingEditor({ scope }: { scope: SeatingScope }) {
             {/* Snap */}
             <button
               onClick={() => setSnap(s => !s)}
-              className={`text-sm px-3 py-1.5 rounded-lg border ${snap ? "bg-accent text-white border-accent" : "border-line text-muted"}`}
+              className={`text-sm px-3 py-1.5 rounded-lg border ${snap ? "bg-accent text-accent-fg border-accent" : "border-line text-muted"}`}
             >🧲 Raster {snap ? "an" : "aus"}</button>
 
             {/* Fit all items into the 5 mm print area */}
@@ -762,13 +762,13 @@ export function SeatingEditor({ scope }: { scope: SeatingScope }) {
             <div className="card p-4 flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-sm">{KIND_EMOJI[selected.kind]} {ITEM_SIZES[selected.kind].label}</span>
-                <button onClick={() => removeItem(selected.id)} className="text-red-400 text-sm hover:underline">Löschen</button>
+                <button onClick={() => removeItem(selected.id)} className="text-bad text-sm hover:underline">Löschen</button>
               </div>
               <div className="flex gap-2">
                 <button onClick={() => rotate(selected.id)} className="flex-1 text-sm px-3 py-1.5 rounded-lg border border-line hover:bg-surface-hover">↻ 45°</button>
                 <button
                   onClick={() => toggleLock(selected.id)}
-                  className={`flex-1 text-sm px-3 py-1.5 rounded-lg border ${selected.locked ? "bg-accent text-white border-accent" : "border-line"}`}
+                  className={`flex-1 text-sm px-3 py-1.5 rounded-lg border ${selected.locked ? "bg-accent text-accent-fg border-accent" : "border-line"}`}
                 >{selected.locked ? "🔒 Gesperrt" : "🔓 Frei"}</button>
               </div>
 
@@ -829,7 +829,7 @@ export function SeatingEditor({ scope }: { scope: SeatingScope }) {
                           <button
                             onClick={() => toggleSeatLock(selected.id, seat.id)}
                             title="Platz fixieren — wird beim Zufällig-Verteilen nicht getauscht"
-                            className={`text-sm px-2 py-1.5 rounded-lg border ${seat.locked ? "bg-accent text-white border-accent" : "border-line"}`}
+                            className={`text-sm px-2 py-1.5 rounded-lg border ${seat.locked ? "bg-accent text-accent-fg border-accent" : "border-line"}`}
                           >{seat.locked ? "📌" : "📍"}</button>
                         </div>
                         {isSb && (

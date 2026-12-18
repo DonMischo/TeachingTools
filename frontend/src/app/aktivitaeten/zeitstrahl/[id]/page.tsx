@@ -86,7 +86,7 @@ export default function ZeitstrahlDetailPage() {
 
   if (!auth) return <div className="p-8 text-sm text-muted">Bitte einloggen.</div>;
   if (isLoading) return <div className="p-8 text-sm text-muted">Lade…</div>;
-  if (isError || !set) return <div className="p-8 text-sm text-red-400">Zeitstrahl nicht gefunden.</div>;
+  if (isError || !set) return <div className="p-8 text-sm text-bad">Zeitstrahl nicht gefunden.</div>;
 
   function toggleLane(laneId: string) {
     setHiddenLanes(prev => {
@@ -118,7 +118,7 @@ export default function ZeitstrahlDetailPage() {
           {(["ansehen", "ueben", ...(canEdit ? ["bearbeiten"] as Tab[] : [])] as Tab[]).map(t => (
             <button key={t} onClick={() => setTab(t)}
               className={`text-sm px-3 py-1.5 rounded-lg transition-colors ${
-                tab === t ? "bg-accent text-white font-semibold" : "hover:bg-surface-hover"
+                tab === t ? "bg-accent text-accent-fg font-semibold" : "hover:bg-surface-hover"
               }`}>
               {t === "ansehen" ? "🔍 Ansehen" : t === "ueben" ? "🎯 Üben" : "✏️ Bearbeiten"}
             </button>
@@ -168,7 +168,7 @@ export default function ZeitstrahlDetailPage() {
                 className={`text-xs px-2.5 py-1 rounded-full border transition-all ${
                   off
                     ? "opacity-40 border-line line-through"
-                    : "bg-accent text-white border-transparent font-semibold"
+                    : "bg-accent text-accent-fg border-transparent font-semibold"
                 }`}>
                 {cat} <span className="opacity-60">{n}</span>
               </button>
@@ -279,27 +279,27 @@ function DiffPanel({ diff, onApply, onCancel }: {
       ) : (
         <>
           <div className="flex gap-3 text-xs flex-wrap">
-            <span className="text-green-500">+{diff.added.length} neu</span>
-            <span className="text-red-400">−{diff.removed.length} entfernt</span>
-            <span className="text-yellow-500">~{diff.changed.length} geändert</span>
+            <span className="text-ok">+{diff.added.length} neu</span>
+            <span className="text-bad">−{diff.removed.length} entfernt</span>
+            <span className="text-warn">~{diff.changed.length} geändert</span>
             <span className="text-muted">{diff.unchanged} unverändert</span>
           </div>
           <div className="max-h-56 overflow-y-auto flex flex-col gap-0.5 text-xs">
             {diff.added.map(e => (
-              <div key={`a-${e.id}`} className="text-green-500">+ {e.label}</div>
+              <div key={`a-${e.id}`} className="text-ok">+ {e.label}</div>
             ))}
             {diff.removed.map(e => (
-              <div key={`r-${e.id}`} className="text-red-400">− {e.label}</div>
+              <div key={`r-${e.id}`} className="text-bad">− {e.label}</div>
             ))}
             {diff.changed.map(c => (
-              <div key={`c-${c.after.id}`} className="text-yellow-500">
+              <div key={`c-${c.after.id}`} className="text-warn">
                 ~ {c.after.label}{" "}
                 <span className="text-muted">({c.fields.join(", ")})</span>
               </div>
             ))}
           </div>
           {diff.removed.length > 0 && (
-            <p className="text-xs text-red-400">
+            <p className="text-xs text-bad">
               Achtung: {diff.removed.length} Eintrag/Einträge fehlen in der Datei und werden entfernt.
             </p>
           )}
@@ -526,7 +526,7 @@ function EditTab({ set, onSaved }: { set: TimelineSetDetail; onSaved: () => void
               <input className="input text-sm flex-1" value={l.label}
                 onChange={e => setDraft(d => ({ ...d, lanes: d.lanes.map((x, j) => j === i ? { ...x, label: e.target.value } : x) }))} />
               <span className="text-[10px] font-mono text-muted">{l.id}</span>
-              <button onClick={() => removeLane(l.id)} className="text-xs text-red-400 hover:underline">Entfernen</button>
+              <button onClick={() => removeLane(l.id)} className="text-xs text-bad hover:underline">Entfernen</button>
             </div>
           ))}
           {draft.lanes.length === 0 && <p className="text-xs text-muted">Keine Spuren — alle Einträge liegen auf einer Linie.</p>}
@@ -597,7 +597,7 @@ function EditTab({ set, onSaved }: { set: TimelineSetDetail; onSaved: () => void
                   </td>
                   <td className="p-1 text-right">
                     <button onClick={() => setDraft(d => ({ ...d, events: d.events.filter((_, j) => j !== i) }))}
-                      className="text-red-400 hover:underline">✕</button>
+                      className="text-bad hover:underline">✕</button>
                   </td>
                 </tr>
               ))}

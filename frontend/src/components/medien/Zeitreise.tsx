@@ -44,7 +44,7 @@ export default function Zeitreise({ fortschritt, aendere, zuruecksetzen, start, 
                         style={{ borderColor: i === index ? e.farbe : "transparent", background: zu ? "transparent" : "var(--color-surface)" }}>
                         <span aria-hidden>{zu ? "🔒" : x.icon}</span>
                         <span className="sr-only">{x.name}</span>
-                        {fertig && <span className="absolute -bottom-0.5 -right-0.5 text-[10px] bg-ok text-white rounded-full w-4 h-4 flex items-center justify-center">✓</span>}
+                        {fertig && <span className="absolute -bottom-0.5 -right-0.5 text-[10px] bg-green-700 text-white rounded-full w-4 h-4 flex items-center justify-center">✓</span>}
                         {x.flop && !zu && <span className="absolute -top-1 -right-1 text-[11px]" title="Flop">💀</span>}
                       </button>
                     );

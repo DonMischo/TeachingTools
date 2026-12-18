@@ -138,7 +138,7 @@ export default function ExitTicketHostPage() {
             <input type="checkbox" checked={eRating} onChange={e => setERating(e.target.checked)} />
             Bewertungsskala (1–5 Sterne)
           </label>
-          {saveError && <div className="text-sm text-red-400">{saveError}</div>}
+          {saveError && <div className="text-sm text-bad">{saveError}</div>}
           <div className="flex gap-2">
             <button onClick={save} disabled={!eTitle.trim() || !eQuestion.trim() || saving}
               className="btn-primary">{saving ? "Speichere…" : "Speichern"}</button>

@@ -122,14 +122,14 @@ function SchrittBeitraege({ beitraege, laufend, vorher, onVerfolgen }: {
             className="w-full grid grid-cols-[minmax(0,11rem)_1fr_4.5rem_5.5rem] gap-2 items-center px-1 py-1 text-sm text-left">
             <span className="truncate">{BEREICH[g].icon} {BEREICH[g].name}</span>
             <MittelBalken wert={summe} max={max} gut={gut(g, summe)} />
-            <span className="text-right font-bold tabular-nums" style={{ color: gut(g, summe) ? "var(--green)" : "var(--red)" }}>{zahl(summe)}</span>
+            <span className="text-right font-bold tabular-nums" style={{ color: gut(g, summe) ? "var(--green-text)" : "var(--red-text)" }}>{zahl(summe)}</span>
             <span className="text-right tabular-nums text-muted">{Math.round(vorher[g])} → <b className="text-fg">{Math.round(laufend[g])}</b></span>
           </button>
           {offen === g && (
             <ul className="px-3 pb-2 space-y-1 text-sm">
               {bs.map((b, j) => (
                 <li key={j} className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="font-bold tabular-nums w-12 text-right" style={{ color: gut(g, b.wert) ? "var(--green)" : "var(--red)" }}>{zahl(b.wert)}</span>
+                  <span className="font-bold tabular-nums w-12 text-right" style={{ color: gut(g, b.wert) ? "var(--green-text)" : "var(--red-text)" }}>{zahl(b.wert)}</span>
                   <span>{b.grund}</span>
                   {b.quelle && b.quelle !== "annahme" && <QuelleLink id={b.quelle} />}
                 </li>
@@ -218,7 +218,7 @@ function Wasserfall({ r, g, onWahl }: { r: Rechnung; g: Groesse; onWahl: (g: Gro
           return (
             <Zeile key={j} label={<>{z.label} <span className="text-[11px] text-muted">· {z.schritt}</span>{z.quelle && z.quelle !== "annahme" && <> · <QuelleLink id={z.quelle} /></>}</>}
               balken={<div className="absolute top-1 bottom-1 rounded-xs" style={{ left: x(links), width: `max(2px, calc(${x(rechts)} - ${x(links)}))`, background: g0 ? "var(--green)" : "var(--red)" }} />}
-              rechts={<span style={{ color: g0 ? "var(--green)" : "var(--red)" }}>{zahl(z.wert ?? 0)}</span>} />
+              rechts={<span style={{ color: g0 ? "var(--green-text)" : "var(--red-text)" }}>{zahl(z.wert ?? 0)}</span>} />
           );
         })}
         <Zeile label={<b>Ende der Runde</b>} balken={<Punkt x={x(ende)} />} rechts={<b>{Math.round(ende)}</b>} />

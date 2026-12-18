@@ -130,7 +130,7 @@ export default function Leviathan({ action, code, lehrkraft = false, speicherSch
         <LehrkraftPanel key={JSON.stringify(vorgabe)} einst={vorgabe ?? STANDARD_EINSTELLUNGEN} onSpeichern={speichern} />
       )}
 
-      {fehler && <p role="alert" className="text-sm" style={{ color: "var(--red)" }}>{fehler}</p>}
+      {fehler && <p role="alert" className="text-sm" style={{ color: "var(--red-text)" }}>{fehler}</p>}
 
       {stand.fuer !== schluessel ? null
         : !z ? <Start key={JSON.stringify(einst)} einst={einst} krisenWahl={krisenWahl} onStart={starten} />

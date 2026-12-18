@@ -21,7 +21,7 @@ export function BlockDraftCard({ item, index, items, onChange, onRemove, canRemo
         <span className="text-xs text-muted w-5 shrink-0">{index + 1}.</span>
         <span className="text-sm font-semibold">Aussagen-Block</span>
         {canRemove && (
-          <button onClick={onRemove} className="ml-auto text-muted hover:text-red-400 text-sm px-1">✕</button>
+          <button onClick={onRemove} className="ml-auto text-muted hover:text-bad text-sm px-1">✕</button>
         )}
       </div>
 
@@ -68,7 +68,7 @@ export function BlockDraftCard({ item, index, items, onChange, onRemove, canRemo
         </label>
       </div>
       {smileyTooManySteps && (
-        <span className="text-xs text-red-400 ml-7">Smileys: höchstens 7 Stufen</span>
+        <span className="text-xs text-bad ml-7">Smileys: höchstens 7 Stufen</span>
       )}
 
       <div className="flex flex-col gap-2 ml-7">
@@ -77,7 +77,7 @@ export function BlockDraftCard({ item, index, items, onChange, onRemove, canRemo
             <input value={s} onChange={e => updateStatement(si, e.target.value)}
               placeholder={`Aussage ${si + 1}`} className="input text-xs py-1 flex-1" />
             <button onClick={() => removeStatement(si)}
-              className="text-muted hover:text-red-400 text-xs px-1">✕</button>
+              className="text-muted hover:text-bad text-xs px-1">✕</button>
           </div>
         ))}
         <button onClick={addStatement}

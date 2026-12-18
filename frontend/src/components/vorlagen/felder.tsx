@@ -44,7 +44,7 @@ export function ZeilenKnoepfe({ index, count, onMove, onRemove, what = "Eintrag"
     <span className="inline-flex gap-1 shrink-0">
       <button type="button" onClick={() => onMove(-1)} disabled={index === 0} className={KLEIN_BTN} aria-label={`${what} nach oben`}>↑</button>
       <button type="button" onClick={() => onMove(1)} disabled={index === count - 1} className={KLEIN_BTN} aria-label={`${what} nach unten`}>↓</button>
-      <button type="button" onClick={onRemove} className={`${KLEIN_BTN} hover:border-red-400! hover:text-red-400!`} aria-label={`${what} löschen`}>🗑</button>
+      <button type="button" onClick={onRemove} className={`${KLEIN_BTN} hover:border-bad! hover:text-bad!`} aria-label={`${what} löschen`}>🗑</button>
     </span>
   );
 }
@@ -148,9 +148,9 @@ export function AntwortListe({ answers, onChange, mode, name, ziele }: {
           {(mode === "single" || mode === "multi") && (
             <input type={mode === "single" ? "radio" : "checkbox"} name={name} checked={!!a.correct}
               onChange={e => setCorrect(i, e.target.checked)} aria-label={`Antwort ${i + 1} ist richtig`}
-              className="w-4 h-4 accent-green-600 shrink-0" />
+              className="w-4 h-4 accent-ok shrink-0" />
           )}
-          <input className={`input flex-1 text-sm ${a.correct && mode !== "none" && mode !== "order" ? "border-green-500" : ""}`}
+          <input className={`input flex-1 text-sm ${a.correct && mode !== "none" && mode !== "order" ? "border-ok" : ""}`}
             value={a.text} placeholder={`Antwort ${i + 1}`} aria-label={`Antwort ${i + 1}`}
             onChange={e => onChange(answers.map((x, j) => j === i ? { ...x, text: e.target.value } : x))} />
           {ziele && ziele.length > 0 && (
@@ -242,12 +242,12 @@ export function BildFeld({ value, onChange, upload, urlFor, label = "Bild" }: {
           <input type="file" accept="image/*" className="hidden" onChange={waehlen} aria-label={`${label} hochladen`} />
         </label>
         {value && (
-          <button type="button" onClick={() => onChange(null)} className={`${KLEIN_BTN} hover:border-red-400! hover:text-red-400!`}>
+          <button type="button" onClick={() => onChange(null)} className={`${KLEIN_BTN} hover:border-bad! hover:text-bad!`}>
             🗑 Bild entfernen
           </button>
         )}
       </div>
-      {fehler && <span className="text-xs text-red-500">{fehler}</span>}
+      {fehler && <span className="text-xs text-bad">{fehler}</span>}
     </Gruppe>
   );
 }

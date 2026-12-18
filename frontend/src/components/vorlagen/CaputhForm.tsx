@@ -157,7 +157,7 @@ export function FrageForm({ q, i, onChange, upload, katalog, typen = FRAGE_TYPEN
           <div className="flex gap-4">
             {answers.map((a, j) => (
               <label key={j} className="flex items-center gap-2">
-                <input type="radio" name={`tf-${i}`} checked={!!a.correct} className="accent-green-600"
+                <input type="radio" name={`tf-${i}`} checked={!!a.correct} className="accent-ok"
                   onChange={() => onChange({ ...q, answers: answers.map((x, k) => ({ ...x, correct: k === j })) })} />
                 {a.text}
               </label>

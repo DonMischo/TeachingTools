@@ -289,7 +289,7 @@ function SingleTaskWidget({
 
   if (solved) {
     return (
-      <div className="rounded-xl border border-green-500/30 bg-green-500/10 p-3 text-sm text-green-500 flex items-center gap-2 flex-wrap">
+      <div className="rounded-xl border border-ok/30 bg-ok/10 p-3 text-sm text-ok flex items-center gap-2 flex-wrap">
         <span>✔ Richtig gelöst!</span>
         {task.codeFragment && (
           <span>🔑 Codeschnipsel: <span className="font-mono font-bold">{task.codeFragment}</span></span>
@@ -353,7 +353,7 @@ function SingleTaskWidget({
           {answerOptions.map(a => (
             <button key={a.text} onClick={() => submitSingle(a.text)}
               className={`text-sm px-3 py-1.5 rounded-lg border transition-colors ${
-                selected === a.text && feedback === "wrong" ? "border-red-400 text-red-400" : "border-line hover:border-accent"
+                selected === a.text && feedback === "wrong" ? "border-bad text-bad" : "border-line hover:border-accent"
               }`} data-vorlesen>
               <MathText text={a.text} />
             </button>
@@ -419,7 +419,7 @@ function SingleTaskWidget({
         </div>
       )}
 
-      {feedback === "wrong" && <p className="text-xs text-red-400">Nicht ganz — versuch's nochmal.</p>}
+      {feedback === "wrong" && <p className="text-xs text-bad">Nicht ganz — versuch's nochmal.</p>}
 
       {secondsLeft != null && (
         <p className="text-xs text-muted">
@@ -502,7 +502,7 @@ function DoorCodePanel({
       </div>
 
       {solved ? (
-        <p className="text-sm text-green-500">✔ Die Tür ist offen!</p>
+        <p className="text-sm text-ok">✔ Die Tür ist offen!</p>
       ) : (
         <div className="flex flex-col gap-2">
           <input className="input text-sm py-1.5 w-full" value={value} placeholder="Code eingeben…"
@@ -513,7 +513,7 @@ function DoorCodePanel({
         </div>
       )}
 
-      {wrong && <p className="text-xs text-red-400">Der Code passt nicht.</p>}
+      {wrong && <p className="text-xs text-bad">Der Code passt nicht.</p>}
       {openSlides.length > 0 && (
         <div className="text-xs flex flex-col gap-1">
           <span className="text-muted">Diese Aufgaben fehlen dir noch:</span>

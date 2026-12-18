@@ -44,7 +44,7 @@ function Rahmen({ titel, rest, punkte, best, children }: { titel: string; rest?:
     <div className="card p-4 sm:p-5 flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <h3 className="text-lg font-black flex-1">{titel}</h3>
-        {rest !== undefined && <span className={`rounded-full px-3 py-1 font-black tabular-nums ${rest <= 10 ? "bg-bad text-white" : "bg-surface-hover"}`}>⏱ {rest} s</span>}
+        {rest !== undefined && <span className={`rounded-full px-3 py-1 font-black tabular-nums ${rest <= 10 ? "bg-red-600 text-white" : "bg-surface-hover"}`}>⏱ {rest} s</span>}
         <span className="rounded-full bg-accent text-accent-fg px-3 py-1 font-black tabular-nums">{punkte}</span>
         <span className="text-xs text-muted">Bestwert {best}</span>
       </div>

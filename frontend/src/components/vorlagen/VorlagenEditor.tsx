@@ -125,12 +125,12 @@ export function VorlagenEditor<T, R>({
 
   if (value === null) {
     if (oeffnen !== undefined) {
-      return errors.length ? <span className="flex flex-col gap-1">{errors.map((m, i) => <span key={i} className="text-xs text-red-500">{m}</span>)}</span> : null;
+      return errors.length ? <span className="flex flex-col gap-1">{errors.map((m, i) => <span key={i} className="text-xs text-bad">{m}</span>)}</span> : null;
     }
     return (
       <span className="inline-flex flex-col gap-1">
         <button onClick={open} disabled={busy} className={BTN}>{busy ? "Lädt…" : label}</button>
-        {errors.map((m, i) => <span key={i} className="text-xs text-red-500">{m}</span>)}
+        {errors.map((m, i) => <span key={i} className="text-xs text-bad">{m}</span>)}
       </span>
     );
   }
@@ -158,7 +158,7 @@ export function VorlagenEditor<T, R>({
       {/* Bleibt bei langen Formularen am unteren Rand sichtbar. */}
       <div className="sticky bottom-0 -mx-4 -mb-4 px-4 py-3 bg-surface border-t border-line rounded-b-2xl flex flex-col gap-2">
         {errors.length > 0 && (
-          <ul className="text-xs text-red-500 list-disc pl-5">
+          <ul className="text-xs text-bad list-disc pl-5">
             {errors.map((m, i) => <li key={i}>{m}</li>)}
           </ul>
         )}

@@ -16,9 +16,9 @@ const MASSE_GESAMT = schalenMasse(0, ERDRADIUS, 2000);
 const VOLUMEN_GESAMT = schalenVolumen(0, ERDRADIUS);
 
 export const ZUSTAND_STIL: Record<string, string> = {
-  fest: "bg-slate-500/20 text-slate-600 dark:text-slate-300",
-  plastisch: "bg-orange-500/20 text-orange-700 dark:text-orange-300",
-  "flüssig": "bg-sky-500/20 text-sky-700 dark:text-sky-300",
+  fest: "bg-slate-500/20 text-fg",
+  plastisch: "bg-orange-500/20 text-fg",
+  "flüssig": "bg-sky-500/20 text-fg",
 };
 
 function Zeile({ k, children }: { k: string; children: ReactNode }) {

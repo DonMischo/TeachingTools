@@ -43,8 +43,8 @@ export function Scoreboard({ classes }: Props) {
             onClick={() => setMerged(m => !m)}
             className={`text-xs px-2 py-1 rounded-lg border transition-colors ${
               merged
-                ? "border-indigo-500 bg-indigo-900/30 text-indigo-300"
-                : "border-line text-muted hover:border-indigo-500 hover:text-indigo-300"
+                ? "border-accent bg-accent/15 text-accent"
+                : "border-line text-muted hover:border-accent hover:text-accent"
             }`}
           >
             {merged ? "⊕ Klassen zusammengefasst" : "⊕ Klassen zusammenfassen"}

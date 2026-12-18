@@ -209,7 +209,7 @@ export default function BarometerHostPage() {
     <div className="page">
       <SitzungKopf titel={`📊 ${session?.title ?? "…"}`} code={code} pfad={`/play/barometer/${code}`} gast="barometer" selbst={false}
         zurueck={{ href: "/tools/barometer", label: "Barometer" }}
-        info={[`${live.participants} Teilnehmer`, ...(live.status === "closed" ? [<span key="z" className="text-amber-400">Abgeschlossen</span>] : [])]}
+        info={[`${live.participants} Teilnehmer`, ...(live.status === "closed" ? [<span key="z" className="text-warn">Abgeschlossen</span>] : [])]}
         untertitel={live.mode === "self" && <span className="text-xs">Selbst ausfüllen: Die Teilnehmenden sehen alle Fragen auf einmal.</span>}
         qrExtra={<>
           <label className="flex items-center gap-2 text-xs cursor-pointer mt-1">
@@ -325,12 +325,12 @@ export default function BarometerHostPage() {
           </button>
         ) : (
           <button onClick={() => send({ action: "close" })}
-            className="self-start text-sm border border-red-400/50 text-red-400 hover:bg-red-400/10 rounded-xl px-4 py-1.5 transition-colors">
+            className="self-start text-sm border border-bad/50 text-bad hover:bg-bad/10 rounded-xl px-4 py-1.5 transition-colors">
             Umfrage beenden
           </button>
         )}
         <button onClick={zuruecksetzen}
-          className="self-start text-sm border border-red-400/50 text-red-400 hover:bg-red-400/10 rounded-xl px-4 py-1.5 transition-colors">
+          className="self-start text-sm border border-bad/50 text-bad hover:bg-bad/10 rounded-xl px-4 py-1.5 transition-colors">
           🗑 Umfrage zurücksetzen
         </button>
         <button onClick={handleExport}

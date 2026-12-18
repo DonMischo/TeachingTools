@@ -138,7 +138,7 @@ describe("Multiple Choice", () => {
     const schnee = screen.getByRole("button", { name: "Schnee" });
     await userEvent.click(regen);
 
-    await waitFor(() => expect(regen.className).toContain("border-green-500"));
-    expect(schnee.className).not.toContain("border-green-500");
+    await waitFor(() => expect(regen.className).toContain("border-ok"));
+    expect(schnee.className).not.toContain("border-ok");
   });
 });

@@ -42,7 +42,7 @@ export function UploadErrorDialog({
     <div className="fixed inset-0 z-70 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
       <div className="w-full max-w-lg rounded-2xl border border-line p-5 shadow-2xl flex flex-col gap-3"
         style={{ background: "var(--bg)" }} onClick={e => e.stopPropagation()}>
-        <h3 className="text-base font-semibold text-red-400">⚠️ {title}</h3>
+        <h3 className="text-base font-semibold text-bad">⚠️ {title}</h3>
 
         <p className="text-sm whitespace-pre-line">{error.message}</p>
 

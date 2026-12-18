@@ -260,7 +260,7 @@ export default function Umrechnen() {
           </div>
         )}
         <Leiter k={k} gewaehlt={gewaehlt} waehle={waehle} alsLaenge={alsLaenge} />
-        {k.hinweis && <p className="text-sm rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2">⚠️ {k.hinweis}</p>}
+        {k.hinweis && <p className="text-sm rounded-xl border border-warn/40 bg-warn/10 px-3 py-2">⚠️ {k.hinweis}</p>}
       </div>
 
       <div className="card p-4 flex flex-col gap-3">

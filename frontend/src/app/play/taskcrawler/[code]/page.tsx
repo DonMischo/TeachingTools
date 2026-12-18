@@ -154,7 +154,7 @@ export default function ExitgamePlayPage() {
     );
   }
   if (isLoading) return <div className="p-8 text-sm text-muted">Lade…</div>;
-  if (isError || !start) return <div className="p-8 text-sm text-red-400">Diese Sitzung ist nicht verfügbar (geschlossen oder nicht gefunden).</div>;
+  if (isError || !start) return <div className="p-8 text-sm text-bad">Diese Sitzung ist nicht verfügbar (geschlossen oder nicht gefunden).</div>;
 
   if (finished && finalSummary) {
     return (

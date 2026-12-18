@@ -178,7 +178,7 @@ function Saetze({ k, aendern, sprache, baende }: { k: Kapitel; aendern: (f: (k: 
               </div>
             ))}
             {unbekannt.length > 0 && (
-              <p className="text-xs text-amber-600" role="note">⚠ Noch nicht im Wörterbuch bis Kapitel {k.nr}: <b>{unbekannt.join(", ")}</b>
+              <p className="text-xs text-warn" role="note">⚠ Noch nicht im Wörterbuch bis Kapitel {k.nr}: <b>{unbekannt.join(", ")}</b>
                 <button className="underline ml-2" onClick={() => aendern(x => ({ ...x, bekannt: [...new Set([...x.bekannt, ...unbekannt])] }))}>als bekannt markieren</button></p>
             )}
           </div>

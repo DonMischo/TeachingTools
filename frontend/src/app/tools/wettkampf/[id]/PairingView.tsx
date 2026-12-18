@@ -27,13 +27,13 @@ function MatchRow({ m, canEdit, onSelectMatch, onDeleteMatch }: {
     <div
       onClick={canClick ? () => onSelectMatch?.(m) : undefined}
       className={`flex items-center gap-3 p-3 rounded-xl border transition-colors ${
-        isDone && canClick ? "border-line cursor-pointer hover:border-yellow-600 opacity-80"
+        isDone && canClick ? "border-line cursor-pointer hover:border-accent opacity-80"
         : isDone ? "border-line opacity-80"
         : canClick ? "border-accent cursor-pointer hover:border-accent"
         : "border-line"
       }`}
     >
-      <span className={`flex-1 text-sm font-medium text-right ${m.winner_id === m.p1?.id ? "text-green-300" : "text-fg"}`}>
+      <span className={`flex-1 text-sm font-medium text-right ${m.winner_id === m.p1?.id ? "text-ok" : "text-fg"}`}>
         {m.p1?.name ?? "—"}
       </span>
       <span className="text-xs text-muted shrink-0 w-16 text-center">
@@ -41,19 +41,19 @@ function MatchRow({ m, canEdit, onSelectMatch, onDeleteMatch }: {
           ? `${m.score_p1 ?? "—"} : ${m.score_p2 ?? "—"} 🤝`
           : m.score_p1 != null && m.score_p2 != null ? `${m.score_p1} : ${m.score_p2}` : "vs"}
       </span>
-      <span className={`flex-1 text-sm font-medium ${m.winner_id === m.p2?.id ? "text-green-300" : "text-fg"}`}>
+      <span className={`flex-1 text-sm font-medium ${m.winner_id === m.p2?.id ? "text-ok" : "text-fg"}`}>
         {m.p2?.name ?? "—"}
       </span>
       <div className="flex items-center gap-1 shrink-0">
         {isDone
-          ? <span className="text-green-500 text-xs">✓</span>
+          ? <span className="text-ok text-xs">✓</span>
           : canEdit && m.p1 && m.p2
           ? <span className="text-accent text-xs">→</span>
           : null}
         {canEdit && (
           <button
             onClick={e => { e.stopPropagation(); if (confirm("Paarung löschen?")) onDeleteMatch?.(m.id); }}
-            className="text-muted hover:text-red-400 text-xs ml-1 transition-colors"
+            className="text-muted hover:text-bad text-xs ml-1 transition-colors"
             title="Paarung löschen"
           >🗑</button>
         )}
@@ -102,7 +102,7 @@ export default function PairingView({ participants, matches, stats, onSelectMatc
   function AddForm({ groupKey, groupParticipants }: { groupKey: string; groupParticipants: WettkampfParticipant[] }) {
     if (!addState || addState.groupKey !== groupKey) return null;
     return (
-      <div className="flex items-center gap-2 mt-2 p-3 rounded-xl border border-dashed border-indigo-700 bg-indigo-950/20">
+      <div className="flex items-center gap-2 mt-2 p-3 rounded-xl border border-dashed border-info/50 bg-info/10">
         <select className="input flex-1 text-sm" value={addState.p1}
           onChange={e => setAddState(s => s ? { ...s, p1: e.target.value } : s)} autoFocus>
           <option value="">— Teilnehmer 1 —</option>
@@ -297,7 +297,7 @@ export default function PairingView({ participants, matches, stats, onSelectMatc
               ))}
             </div>
             {addState?.groupKey === String(r) && (
-              <div className="flex items-center gap-2 mt-2 p-3 rounded-xl border border-dashed border-indigo-700 bg-indigo-950/20">
+              <div className="flex items-center gap-2 mt-2 p-3 rounded-xl border border-dashed border-info/50 bg-info/10">
                 <select className="input flex-1 text-sm" value={addState.p1}
                   onChange={e => setAddState(s => s ? { ...s, p1: e.target.value } : s)} autoFocus>
                   <option value="">— Teilnehmer 1 —</option>
@@ -328,7 +328,7 @@ export default function PairingView({ participants, matches, stats, onSelectMatc
         addState?.groupKey === `r${nextRoundNo}` ? (
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wide text-muted mb-2">Runde {nextRoundNo + 1}</h3>
-            <div className="flex items-center gap-2 p-3 rounded-xl border border-dashed border-indigo-700 bg-indigo-950/20">
+            <div className="flex items-center gap-2 p-3 rounded-xl border border-dashed border-info/50 bg-info/10">
               <select className="input flex-1 text-sm" value={addState.p1}
                 onChange={e => setAddState(s => s ? { ...s, p1: e.target.value } : s)} autoFocus>
                 <option value="">— Teilnehmer 1 —</option>
@@ -393,9 +393,9 @@ function StandingsTable({ participants, showGroup, stats, hasDraw }: {
             <th className="text-left px-3 py-2">Name</th>
             {showGroup && <th className="text-left px-3 py-2">Gruppe</th>}
             <th className="px-3 py-2 text-center">Sp</th>
-            <th className="px-3 py-2 text-center text-green-400">S</th>
-            {hasDraw && <th className="px-3 py-2 text-center text-yellow-400">U</th>}
-            <th className="px-3 py-2 text-center text-red-400">N</th>
+            <th className="px-3 py-2 text-center text-ok">S</th>
+            {hasDraw && <th className="px-3 py-2 text-center text-warn">U</th>}
+            <th className="px-3 py-2 text-center text-bad">N</th>
             <th className="px-3 py-2 text-center">+</th>
             <th className="px-3 py-2 text-center">−</th>
             <th className="px-3 py-2 text-center">Diff</th>
@@ -406,17 +406,17 @@ function StandingsTable({ participants, showGroup, stats, hasDraw }: {
           {sorted.map((p, i) => {
             const s = stats[p.id] ?? { w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 };
             return (
-              <tr key={p.id} className={i === 0 && s.pts > 0 ? "bg-yellow-900/10" : ""}>
+              <tr key={p.id} className={i === 0 && s.pts > 0 ? "bg-accent/10" : ""}>
                 <td className="px-3 py-2 text-muted text-xs">{i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
                 <td className="px-3 py-2 font-medium">{p.name}</td>
                 {showGroup && <td className="px-3 py-2 text-xs text-muted">{p.group ?? "—"}</td>}
                 <td className="px-3 py-2 text-center text-muted">{s.w + s.d + s.l}</td>
-                <td className="px-3 py-2 text-center text-green-400 font-semibold">{s.w}</td>
-                {hasDraw && <td className="px-3 py-2 text-center text-yellow-400">{s.d}</td>}
-                <td className="px-3 py-2 text-center text-red-400">{s.l}</td>
+                <td className="px-3 py-2 text-center text-ok font-semibold">{s.w}</td>
+                {hasDraw && <td className="px-3 py-2 text-center text-warn">{s.d}</td>}
+                <td className="px-3 py-2 text-center text-bad">{s.l}</td>
                 <td className="px-3 py-2 text-center text-fg">{s.gf}</td>
                 <td className="px-3 py-2 text-center text-muted">{s.ga}</td>
-                <td className={`px-3 py-2 text-center font-semibold ${s.gd > 0 ? "text-green-400" : s.gd < 0 ? "text-red-400" : "text-muted"}`}>
+                <td className={`px-3 py-2 text-center font-semibold ${s.gd > 0 ? "text-ok" : s.gd < 0 ? "text-bad" : "text-muted"}`}>
                   {s.gd > 0 ? "+" : ""}{s.gd}
                 </td>
                 <td className="px-3 py-2 text-center font-bold text-fg">{s.pts}</td>
@@ -503,7 +503,7 @@ function GesamtstandTable({ participants, groups, stats, hasDraw }: {
           {canMerge && (
             <button
               onClick={toggleMerged}
-              className={`text-xs px-2 py-1 rounded-lg border transition-colors ${merged ? "border-indigo-500 bg-accent/15 text-accent" : "border-line text-muted hover:border-accent hover:text-accent"}`}
+              className={`text-xs px-2 py-1 rounded-lg border transition-colors ${merged ? "border-accent bg-accent/15 text-accent" : "border-line text-muted hover:border-accent hover:text-accent"}`}
             >
               {merged ? "⊕ Zusammengefasst" : "⊕ Zusammenfassen"}
             </button>

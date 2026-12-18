@@ -89,7 +89,7 @@ export default function ExportDialog({ titel, jahrgang, sprache, baende, kapitel
 
         <div>
           <p className="text-sm"><b>{aus.anzahl}</b> Wörter · ca. <b>{aus.tokens.toLocaleString("de-DE")}</b> Tokens
-            {aus.tokens > 12000 && <span className="text-amber-600"> · groß: für eine KI besser die Textliste oder weniger Kapitel nehmen</span>}</p>
+            {aus.tokens > 12000 && <span className="text-warn"> · groß: für eine KI besser die Textliste oder weniger Kapitel nehmen</span>}</p>
           <pre className="mt-2 text-xs bg-surface-hover rounded-lg p-3 max-h-48 overflow-auto whitespace-pre-wrap" aria-label="Vorschau">{aus.text.slice(0, 1500)}{aus.text.length > 1500 ? "\n…" : ""}</pre>
           <p className="text-xs text-muted mt-1">Die Datei enthält nur Inhalt (Wörter, Grammatik), keine Namen und keine Lernstände. TT sendet nichts an eine KI; das machst du selbst.</p>
         </div>

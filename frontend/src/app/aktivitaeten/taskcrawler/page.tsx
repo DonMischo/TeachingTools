@@ -163,7 +163,7 @@ export default function ExitgamePage() {
               </div>
               <div className="flex justify-end mt-1">
                 <button onClick={() => { if (confirm(`"${g.title}" wirklich löschen?`)) deleteMut.mutate(g.id); }}
-                  className="text-xs text-red-400 hover:underline">
+                  className="text-xs text-bad hover:underline">
                   Löschen
                 </button>
               </div>

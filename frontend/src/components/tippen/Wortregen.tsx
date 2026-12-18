@@ -254,7 +254,7 @@ export default function Wortregen({
         <Wert
           label="Fehlerquote"
           wert={`${Math.round(fehlerquote * 100)} %`}
-          farbe={fehlerquote > 0.05 ? "var(--red)" : "var(--green)"}
+          farbe={fehlerquote > 0.05 ? "var(--red-text)" : "var(--green-text)"}
         />
         <Wert label="Durchgelassen" wert={String(r.verpasst)} />
       </div>

@@ -65,7 +65,7 @@ function AddTabDialog({ existing, onAdd, onClose }: { existing: string[]; onAdd:
       <input className="input" autoFocus value={name} onChange={e => setName(e.target.value)}
         placeholder="z. B. Quellen" maxLength={50}
         onKeyDown={e => { if (e.key === "Enter" && valid) { onAdd(trimmed); onClose(); } }} />
-      {dupe && <p className="text-xs text-red-500 mt-1">Dieser Tab existiert bereits.</p>}
+      {dupe && <p className="text-xs text-bad mt-1">Dieser Tab existiert bereits.</p>}
       <p className="text-[11px] text-muted mt-2">Neue Tabs erscheinen vor „Archiv".</p>
       <div className="flex justify-end gap-2 mt-5">
         <button className="px-4 py-2 text-sm rounded-lg border border-line hover:bg-surface-hover" onClick={onClose}>Abbrechen</button>
@@ -238,7 +238,7 @@ function FragmentCard({
           <span className="truncate">{frag.author_name ?? ""}</span>
         </div>
         {editable && (
-          <button className="opacity-0 group-hover:opacity-100 hover:text-red-500 transition-opacity shrink-0"
+          <button className="opacity-0 group-hover:opacity-100 hover:text-bad transition-opacity shrink-0"
             onClick={() => setConfirmDel(true)} title="Löschen">Löschen</button>
         )}
       </div>
@@ -459,7 +459,7 @@ function ClippingCard({ item, onEdit }: { item: ResearchItemOut; onEdit: () => v
             </>
           )}
           {item.can_edit && active.id >= 0 && (
-            <button className="absolute top-1 right-1 bg-black/60 text-white rounded-sm px-1.5 opacity-0 group-hover:opacity-100 hover:bg-red-600/80"
+            <button className="absolute top-1 right-1 bg-black/60 text-white rounded-sm px-1.5 opacity-0 group-hover:opacity-100 hover:bg-bad/80"
               onClick={() => delMedia.mutate(active.id)} title="Bild entfernen">×</button>
           )}
         </div>
@@ -476,7 +476,7 @@ function ClippingCard({ item, onEdit }: { item: ResearchItemOut; onEdit: () => v
         <button className="flex-1 text-sm font-semibold text-left line-clamp-2 hover:text-accent" onClick={onEdit}>{displayTitle}</button>
         {klapp === "zu" && item.media.length > 0 && <span className="text-[10px] text-muted shrink-0" title="Anhänge">📎{item.media.length}</span>}
         {item.can_edit && (
-          <button className="opacity-0 group-hover:opacity-100 text-muted hover:text-red-500 text-xs transition-opacity"
+          <button className="opacity-0 group-hover:opacity-100 text-muted hover:text-bad text-xs transition-opacity"
             onClick={() => setConfirmDel(true)} title="Löschen">×</button>
         )}
       </div>

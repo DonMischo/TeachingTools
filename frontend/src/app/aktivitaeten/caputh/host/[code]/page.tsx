@@ -728,7 +728,7 @@ export default function HostPage() {
                     <button
                       title="Rauswerfen"
                       onClick={() => { if (confirm(`${p.name} rauswerfen?`)) send("kick", { participant_id: p.id }); }}
-                      className="bg-bad text-white text-xs px-1 rounded-sm"
+                      className="bg-red-600 text-white text-xs px-1 rounded-sm"
                     >✕</button>
                   </div>
                 </div>
@@ -1019,7 +1019,7 @@ export default function HostPage() {
                 if (!a) return null;
                 return (
                   <div key={cid} className="flex items-center gap-3 bg-ok/15 border border-ok rounded-xl px-4 py-3">
-                    <span className="w-8 h-8 rounded-full bg-ok text-white flex items-center justify-center text-base font-black shrink-0">{pos + 1}</span>
+                    <span className="w-8 h-8 rounded-full bg-green-700 text-white flex items-center justify-center text-base font-black shrink-0">{pos + 1}</span>
                     <span className="flex-1 font-semibold text-lg">{a.text}</span>
                   </div>
                 );

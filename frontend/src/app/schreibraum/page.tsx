@@ -194,7 +194,7 @@ export default function SchreibraumListPage() {
       </div>
 
       {loading && <div className="text-muted text-sm">Laden…</div>}
-      {error && <div className="text-red-400 text-sm mb-4">{error}</div>}
+      {error && <div className="text-bad text-sm mb-4">{error}</div>}
 
       {!loading && filtered.length === 0 && (
         <div className="text-muted text-center mt-12 text-sm">
@@ -216,7 +216,7 @@ export default function SchreibraumListPage() {
               <span>Code: <b>{room.code}</b></span>
               <span>von {room.creator_name}</span>
               <span>{room.mode === "add-line" ? "Zeile hinzufügen" : "Nächste freie Zeile"}</span>
-              {!room.is_permanent && <span className="text-amber-400">Temporär</span>}
+              {!room.is_permanent && <span className="text-warn">Temporär</span>}
               {room.access.length > 0 && (
                 <span>{room.access.length} Zugang{room.access.length !== 1 ? "sregeln" : ""}</span>
               )}
@@ -231,7 +231,7 @@ export default function SchreibraumListPage() {
               {isTeacher && room.created_by === auth.teacher?.id && (
                 <button
                   onClick={() => handleDelete(room)}
-                  className="text-xs px-2 py-1 rounded-sm border border-red-400 text-red-400 hover:bg-red-400/10 transition-colors"
+                  className="text-xs px-2 py-1 rounded-sm border border-bad text-bad hover:bg-bad/10 transition-colors"
                 >
                   🗑
                 </button>

@@ -82,7 +82,7 @@ export function D2Bild({ code, gross = false, onFehler }: { code: string; gross?
         gross ? "[&_svg]:max-h-[420px]" : "[&_svg]:max-h-72"}`}
         onClick={() => setZoom(true)} title="Groß anzeigen" data-testid="d2-bild"
         dangerouslySetInnerHTML={{ __html: svg }} />
-      {fehler.length > 0 && <p className="text-[11px] text-red-500">⚠ {fehler[0]} (zeigt den letzten gültigen Stand)</p>}
+      {fehler.length > 0 && <p className="text-[11px] text-bad">⚠ {fehler[0]} (zeigt den letzten gültigen Stand)</p>}
       {zoom && (
         <Gross onClose={() => setZoom(false)}>
           {/* D2-SVGs tragen nur eine viewBox — feste Maße, sonst schrumpft das Bild auf ein Quadrat */}
@@ -292,14 +292,14 @@ export function WorkflowCard({ item, onEdit }: { item: ResearchItemOut; onEdit: 
           🔀 {item.title || "Workflow"}
         </button>
         {item.can_edit && (
-          <button className="opacity-0 group-hover:opacity-100 text-muted hover:text-red-500 text-xs transition-opacity"
+          <button className="opacity-0 group-hover:opacity-100 text-muted hover:text-bad text-xs transition-opacity"
             onClick={() => setLoeschen(true)} title="Löschen">×</button>
         )}
       </div>
       {loeschen && (
-        <div className="text-xs rounded border border-red-500/40 p-2 flex items-center gap-2">
+        <div className="text-xs rounded border border-bad/40 p-2 flex items-center gap-2">
           <span className="flex-1">Workflow und Bilder löschen?</span>
-          <button className="text-red-500 font-medium" onClick={() => del.mutate()}>Löschen</button>
+          <button className="text-bad font-medium" onClick={() => del.mutate()}>Löschen</button>
           <button className="text-muted" onClick={() => setLoeschen(false)}>Abbrechen</button>
         </div>
       )}
@@ -309,7 +309,7 @@ export function WorkflowCard({ item, onEdit }: { item: ResearchItemOut; onEdit: 
         <div key={m.id} className="relative rounded-lg overflow-hidden bg-surface-hover">
           <img src={m.path} alt="" className="w-full h-auto cursor-zoom-in" onClick={() => setBildGross(m.path)} />
           {item.can_edit && (
-            <button className="absolute top-1 right-1 bg-black/60 text-white rounded-sm px-1.5 opacity-0 group-hover:opacity-100 hover:bg-red-600/80"
+            <button className="absolute top-1 right-1 bg-black/60 text-white rounded-sm px-1.5 opacity-0 group-hover:opacity-100 hover:bg-bad/80"
               onClick={() => delMedia.mutate(m.id)} title="Bild entfernen">×</button>
           )}
         </div>

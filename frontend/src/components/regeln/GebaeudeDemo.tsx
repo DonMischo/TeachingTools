@@ -192,7 +192,7 @@ export default function GebaeudeDemo() {
           <div className="flex flex-wrap gap-1">
             {(karten[stock]?.raeume ?? []).map((_, k) => (
               <button key={k} onClick={() => setAuftrag(a => ({ ort: { art: "raum", raum: k }, nr: (a?.nr ?? 0) + 1 }))}
-                className={`px-2 py-1 rounded-lg border text-xs font-bold ${besucht[stock]?.[k] ? "border-green-500 text-green-600" : "border-line"}`}>
+                className={`px-2 py-1 rounded-lg border text-xs font-bold ${besucht[stock]?.[k] ? "border-ok text-ok" : "border-line"}`}>
                 {besucht[stock]?.[k] ? "✔" : verlies ? "👾" : "🚪"} Zimmer {k + 1}
               </button>
             ))}

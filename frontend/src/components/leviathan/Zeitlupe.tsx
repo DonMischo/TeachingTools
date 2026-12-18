@@ -130,7 +130,7 @@ export default function Zeitlupe({ z, tempo, onTempo, autostart = false, onFerti
                 <li key={g} className="rounded-xl border border-line px-3 py-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold">{BEREICH[g].icon} {BEREICH[g].name}</span>
-                    <span className="tabular-nums font-black" style={{ color: gut(g, summe) ? "var(--green)" : "var(--red)" }}>{zahl(summe)}</span>
+                    <span className="tabular-nums font-black" style={{ color: gut(g, summe) ? "var(--green-text)" : "var(--red-text)" }}>{zahl(summe)}</span>
                   </div>
                   <div className="relative h-2.5 mt-1 rounded-full bg-surface-hover">
                     <div className="absolute top-0 bottom-0 rounded-full"

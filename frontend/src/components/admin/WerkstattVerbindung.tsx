@@ -61,7 +61,7 @@ export function WerkstattVerbindung() {
           {speichern.isPending ? "Prüft…" : "Speichern und prüfen"}
         </button>
         {data?.url && (
-          <button type="button" className="text-sm text-red-400" disabled={speichern.isPending}
+          <button type="button" className="text-sm text-bad" disabled={speichern.isPending}
             onClick={() => {
               if (confirm("Verbindung zum Werkstatttool trennen? Der Schlüssel wird gelöscht.")) {
                 setUrl("");

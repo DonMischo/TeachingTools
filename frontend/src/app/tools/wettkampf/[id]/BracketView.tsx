@@ -19,12 +19,12 @@ function ParticipantSlot({ p, isWinner }: { p: WettkampfParticipant | null; isWi
     <div
       className={`h-8 flex items-center justify-between px-3 rounded text-sm font-medium transition-colors ${
         isWinner
-          ? "bg-green-800/60 border border-green-600 text-green-200"
+          ? "bg-ok/30 border border-ok text-ok"
           : "bg-surface text-fg"
       }`}
     >
       <span className="truncate">{p.name}</span>
-      {isWinner && <span className="text-green-400 ml-2 text-xs shrink-0">✓</span>}
+      {isWinner && <span className="text-ok ml-2 text-xs shrink-0">✓</span>}
     </div>
   );
 }

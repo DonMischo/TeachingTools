@@ -150,7 +150,7 @@ function RevealPassword({ teacherId, name }: { teacherId: number; name: string }
 
 function ZugangPille({ an }: { an: boolean }) {
   return an
-    ? <span className="text-xs px-2 py-0.5 rounded-full border border-green-500/40 text-green-500">aktiv</span>
+    ? <span className="text-xs px-2 py-0.5 rounded-full border border-ok/40 text-ok">aktiv</span>
     : <span className="text-xs px-2 py-0.5 rounded-full border border-line text-muted">kein Zugang</span>;
 }
 

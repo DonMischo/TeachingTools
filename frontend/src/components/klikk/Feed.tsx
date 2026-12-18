@@ -17,7 +17,7 @@ import { nachweis } from "./PostMedien";
 
 const Clip3D = lazy(() => import("./Clip3D"));
 const zahl = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(".", ",")}k` : String(n);
-const RISIKO_FARBE = { harmlos: "bg-ok text-white", riskant: "bg-amber-500 text-white", gefaehrlich: "bg-bad text-white" };
+const RISIKO_FARBE = { harmlos: "bg-green-700 text-white", riskant: "bg-amber-500 text-white", gefaehrlich: "bg-red-600 text-white" };
 
 type Setze = (f: (s: Stand) => Stand) => void;
 

@@ -117,7 +117,7 @@ export default function Handy({ s, setze, online }: { s: Stand; setze: Setze; on
                 <button key={a.id} onClick={() => oeffne(a.id)} className="flex flex-col items-center gap-1 relative">
                   <span className="w-14 h-14 rounded-2xl grid place-items-center text-2xl shadow" style={{ background: a.farbe }}>{a.icon}</span>
                   <span className="text-[11px]">{a.name}</span>
-                  {badge > 0 && <span className="absolute -top-1 right-2 bg-bad text-white text-[10px] font-bold rounded-full px-1.5">{badge}</span>}
+                  {badge > 0 && <span className="absolute -top-1 right-2 bg-red-600 text-white text-[10px] font-bold rounded-full px-1.5">{badge}</span>}
                 </button>
               );
             })}
