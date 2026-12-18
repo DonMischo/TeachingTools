@@ -378,6 +378,18 @@ aktivitaeten:
       - Dorfleute erzählen Gerüchte, scheue Wesen zeigen sich erst aus der Nähe
       - Kartenduell »Drei Orte« gegen den Computer (drei Stufen), sechs Klassenfähigkeiten, Deck mit 12 Karten/24 Sternen, Dorfhüter als Kapitel-Abschluss; vor Runde 2 und 3 kommen die nachgezogenen Karten einzeln auf die Hand (aus 20 Kacheln gebaut, wackeln nach Sternen und drehen sich um, zehn goldene Punkte zeigen den Weg, Fallen mit Staub, Ausbruch je Klasse, Sternstein), überspringbar per Knopf, Klick oder Esc
 simulationen:
+  - id: schreibwerkstatt
+    name: "Schreibwerkstatt"
+    faehigkeiten: {use: [true, true]}
+    kann:
+      - "Allein einen Text schreiben (MBI Kl. 5/6), ohne Raum und Code: Überschriften 1–3, fett, kursiv, durchgestrichen, Listen, Zitat, Trennlinie, Tabellen (Zeilen und Spalten ergänzen und entfernen) und Bilder (beim Einfügen auf 800 px verkleinert, höchstens sechs, stehen in der Datei)"
+      - "Gliederung aus Kapiteln (#) und Abschnitten (##) neben dem Text, Klick springt hin; Inhaltsverzeichnis für Word und PDF zuschaltbar"
+      - "Formatvorlagen Text, Überschrift 1–3 und Zitat mit je vier Schriften, drei Größen und sechs Farben; eine Änderung gilt für alle Stellen dieser Art und steht im Kopfblock der Datei"
+      - "Als echte .md-Datei speichern (»Speichern unter« in Chrome/Edge, sonst Download) und wieder öffnen; speichern, öffnen, speichern ergibt dieselben Zeichen; Schalter »Markdown dahinter«"
+      - Export als Word (.docx, mit echten Formatvorlagen Überschrift 1–3 und Zitat) und PDF (Druckfenster)
+      - Entwurf je Person im Browser; Rechtschreibprüfung des Browsers (lang de)
+      - "Fünf geführte Übungen: Textelemente benennen, Tabelle bauen, Vorlage ändern, Kapitel und Abschnitte, »Was die Rechtschreibprüfung nicht findet«; Stand an die Sitzung, nie der Text"
+      - Gerüst »Spielkonzept« mit fünf Kapiteln, Lexi-Rundgänge
   - id: uhrzeit
     name: "Uhrzeit"
     kann:
