@@ -1,0 +1,69 @@
+{
+  "rundgaenge": [
+    {
+      "id": "labor",
+      "titel": "Was macht ein Kanal mit meinem Satz?",
+      "ort": "labor",
+      "schritte": [
+        {
+          "id": "satz",
+          "titel": "Dein Satz",
+          "text": "Hier probierst du die Kanäle allein aus. Du brauchst dafür keine Sitzung und kein Internet.",
+          "achte": "Ändere den Satz im Feld »Satz zum Ausprobieren«. Alle Karten darunter rechnen sofort mit."
+        },
+        {
+          "id": "schnell",
+          "titel": "Kurz und gestört",
+          "text": "Das Telegramm lässt nur 20 Zeichen durch. Beim Rauschen fehlt etwa jeder dritte Buchstabe.",
+          "achte": "Drücke bei »Rauschen« auf »Anders rauschen« und schau, ob du den Satz trotzdem errätst.",
+          "bei": "erkundet:labor"
+        },
+        {
+          "id": "bilder",
+          "titel": "Ohne Wörter",
+          "text": "Bei den Emojis und bei der Zeichnung darfst du keine Wörter benutzen. Das ist schwerer, als es klingt.",
+          "achte": "Erzähle den Satz mit Emojis nach oder zeichne ihn. Würde jemand ihn daraus erraten?",
+          "bei": "erkundet:labor"
+        },
+        {
+          "id": "ende",
+          "titel": "Nachfragen fehlt",
+          "text": "Im Gespräch hättest du nachgefragt. Bei Stille Post geht das nicht, und genau deshalb geht so viel verloren.",
+          "achte": "Lies unten den Kasten »Im Gespräch hättest du nachgefragt«. Welcher Kanal hat deinen Satz am meisten kaputt gemacht?"
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "titel": "So spielt ihr Stille Post 3000",
+      "ort": "spiel",
+      "schritte": [
+        {
+          "id": "sitzung",
+          "titel": "Erst die Sitzung",
+          "text": "Das Spiel läuft live mit der ganzen Klasse. Die Lehrkraft startet oben rechts eine Sitzung, und alle treten mit dem Code bei.",
+          "achte": "Ohne Sitzung steht hier eine Karte mit dieser Erklärung. Zum Üben gibt es das Kanal-Labor."
+        },
+        {
+          "id": "runde",
+          "titel": "Deine Runde",
+          "text": "Jede Runde bekommst du eine Nachricht und gibst sie weiter. Der Kanal oben auf der Karte sagt dir, wie.",
+          "achte": "Lies die Regel des Kanals. Dann schreibst, wählst oder zeichnest du und drückst auf »Abschicken«."
+        },
+        {
+          "id": "aufdecken",
+          "titel": "Alles kommt heraus",
+          "text": "Am Ende deckt die Lehrkraft jede Kette Schritt für Schritt auf. Alle sehen dasselbe, aber ohne Namen.",
+          "achte": "Schau, an welcher Stelle sich der Satz verändert hat.",
+          "bei": "erkundet:spiel"
+        },
+        {
+          "id": "verloren",
+          "titel": "Was ging verloren?",
+          "text": "Am Ende der Kette fragt ihr: Was ging hier verloren? Jeder Kanal kann etwas nicht transportieren.",
+          "achte": "Unter der Kette steht für jeden Kanal ein Satz dazu. Stimmt das mit eurer Kette überein?"
+        }
+      ]
+    }
+  ]
+}

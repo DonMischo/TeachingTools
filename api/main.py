@@ -115,6 +115,10 @@ from .routers import medien as medien_router
 app.include_router(medien_router.router)
 from .routers import medien_live as medien_live_router
 app.include_router(medien_live_router.router)
+from .routers import stillepost as stillepost_router
+app.include_router(stillepost_router.router)
+from .routers import hoellenpost as hoellenpost_router
+app.include_router(hoellenpost_router.router)
 from .routers import sitzungen as sitzungen_router
 app.include_router(sitzungen_router.router)
 from .routers import klikk as klikk_router

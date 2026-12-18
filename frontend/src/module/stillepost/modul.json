@@ -1,0 +1,37 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "stillepost",
+  "titel": "Stille Post 3000",
+  "icon": "📡",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/stillepost",
+  "beschreibung": "Stille Post über enge Kanäle: Blitzblick, Telegramm, Emojis, Zeichnung und Rauschen. Was geht unterwegs verloren?",
+  "farbe": "#7c3aed",
+  "reihenfolge": 573,
+  "faecher": [
+    "Informatik",
+    "Sozialkunde",
+    "Deutsch"
+  ],
+  "komponente": "@/components/stillepost/Stillepost",
+  "ansicht": "@/lib/stillepost/sitzung#stillepostAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "hilfe": {
+    "intro": "Eine Nachricht wandert von Person zu Person, aber nur durch enge Kanäle. Am Ende seht ihr, was verloren ging.",
+    "sections": [
+      {
+        "label": "📡 Spiel",
+        "text": "Die Lehrkraft startet eine Sitzung, alle treten mit dem Code bei. Jede Runde bekommst du eine Nachricht und gibst sie durch den Kanal der Runde weiter."
+      },
+      {
+        "label": "🧪 Kanal-Labor",
+        "text": "Ohne Sitzung: Tippe einen Satz und sieh, was jeder Kanal daraus macht."
+      }
+    ]
+  }
+}

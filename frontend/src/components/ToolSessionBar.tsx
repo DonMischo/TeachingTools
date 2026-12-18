@@ -27,6 +27,7 @@ import type { SitzungAnsicht, SitzungQuelle } from "@/lib/sitzung/typen";
 import { WikiAnsicht } from "@/components/wiki/WikiAnsicht";
 import { TicketMelden } from "@/components/tickets/TicketMelden";
 import { BindenDialog } from "@/components/unterricht/BindenDialog";
+import { SITZUNG_GEWAEHLT } from "@/hooks/useLiveZugang";
 
 type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln" | "wiki" | "ticket" | "start" | "teilen" | "binden";
 
@@ -83,6 +84,7 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
     if (!isTeacher || !eigeneWahl || intern.laedt) return;
     if (gewaehlt) {
       try { sessionStorage.setItem(merk, gewaehlt); } catch { /* nur für jetzt */ }
+      window.dispatchEvent(new Event(SITZUNG_GEWAEHLT));
       setFenster(f => (f === "start" ? null : f));
       return;
     }
@@ -99,6 +101,7 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
 
   function ohneSitzung() {
     try { sessionStorage.setItem(merk, "ohne"); } catch { /* nur für jetzt */ }
+    window.dispatchEvent(new Event(SITZUNG_GEWAEHLT));
     setFenster(null);
   }
 

@@ -1,0 +1,53 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "hoellenpost",
+  "titel": "Höllenpost",
+  "icon": "😈",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/hoellenpost",
+  "beschreibung": "Lerne von hinten: Stifte als Lehrling-Teufel Missverständnisse im Chat, rette sie als Schutzengel und verhöre am Himmelstor Chat-Apps. Am Ende stehen eure eigenen Chat-Regeln auf einem Plakat.",
+  "farbe": "#b91c1c",
+  "reihenfolge": 572,
+  "faecher": [
+    "Informatik",
+    "Sozialkunde"
+  ],
+  "komponente": "@/components/hoellenpost/Hoellenpost",
+  "ansicht": "@/lib/hoellenpost/sitzung#hoellenpostAnsicht",
+  "speicher": {
+    "maxKB": 16
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "hoelle|himmel|tor|live"
+    },
+    "objekt": "computer"
+  },
+  "hilfe": {
+    "intro": "Du arbeitest erst für die Hölle, dann für den Himmel. So erfährst du, was ein Chat gegenüber einem Gespräch verliert und welche Regeln helfen. Alle Namen und Apps sind erfunden.",
+    "sections": [
+      {
+        "label": "😈 Teufelslehre",
+        "text": "Wähle einen Fall und einen Trick. Der Trick verändert die Nachricht, und du siehst, was die andere Person daraus macht. Der Trick mit dem meisten Drama löst den Fall. In der Tabelle »Gespräch gegen Chat« füllt sich, was ein Chat verlieren kann."
+      },
+      {
+        "label": "😇 Schutzengel",
+        "text": "Du siehst eine kaputte Nachricht und wählst eine Rettung. Hilft sie, schaltest du einen Regelsatz frei. Wähle bis zu fünf Regeln, schreibe sie in deine Worte um und drucke sie als Plakat für eure Klasse."
+      },
+      {
+        "label": "⚖️ Himmelstor",
+        "text": "Verhöre eine Chat-App: Wer bezahlt, was will sie wissen, ab wann ist sie erlaubt, was hält dich fest? Sortiere jede Antwort danach, wem sie nützt. Am Ende sprichst du dein eigenes Urteil: Himmel, Fegefeuer oder Hölle."
+      },
+      {
+        "label": "🔥 Teufel gegen Engel",
+        "text": "Die Lehrkraft startet eine Sitzung, alle treten mit dem Code bei. Ihr spielt in zwei Teams: Die Teufel wählen den schlimmsten Trick, die Engel die beste Rettung. Am Ende wählt die ganze Klasse die Regeln für euer Plakat."
+      }
+    ]
+  }
+}

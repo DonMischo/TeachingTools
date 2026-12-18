@@ -1,0 +1,163 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Was ist die Höllenpost?",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Willkommen, Lehrling",
+          "text": "Hier lernst du von hinten: Erst bist du ein kleiner Teufel und stiftest Missverständnisse. Dann bist du Schutzengel und rettest sie. Alle Namen und Apps sind erfunden.",
+          "achte": "Oben stehen vier Blätter: Teufelslehre, Schutzengel, Himmelstor und Teufel gegen Engel."
+        },
+        {
+          "id": "warum",
+          "titel": "Was ein Chat nicht kann",
+          "text": "Wenn du jemandem schreibst, fehlen Stimme, Gesicht und die Möglichkeit, gleich nachzufragen. Genau das machen sich die Teufel zunutze.",
+          "achte": "Auf dem Blatt Teufelslehre füllt sich eine Tabelle: Gespräch gegen Chat."
+        },
+        {
+          "id": "ende",
+          "titel": "Am Ende ein Plakat",
+          "text": "Aus den Rettungen entstehen Regeln für euren Chat. Die darfst du in deine eigenen Worte schreiben und als Plakat drucken.",
+          "achte": "Die Regeln findest du unten auf dem Blatt Schutzengel."
+        }
+      ]
+    },
+    {
+      "id": "hoelle",
+      "titel": "Teufelslehre: Missverständnisse stiften",
+      "ort": "hoelle",
+      "schritte": [
+        {
+          "id": "fall",
+          "titel": "Such dir einen Fall aus",
+          "text": "Jeder Fall ist eine ganz normale Nachricht zwischen zwei Kindern. Du siehst auch, was die Person eigentlich gemeint hat.",
+          "achte": "Klick auf einen Fall und lies die Nachricht im Handy. Dann lies, was die Person wirklich meint."
+        },
+        {
+          "id": "trick",
+          "titel": "Wähle einen Trick",
+          "text": "Drei Tricks stehen in deiner Werkzeugkiste. Jeder verändert die Nachricht anders. Der Trick mit dem meisten Drama löst den Fall.",
+          "achte": "Probiere die Tricks aus. Schau, wie sich die Sprechblase verändert und wie viele Flammen leuchten.",
+          "bei": "geloest:stoeren-kommst-du"
+        },
+        {
+          "id": "akte",
+          "titel": "Die Akte",
+          "text": "Nach jedem Trick sagt die Akte, was im Chat gefehlt hat. Außerdem steht dort, wie es im direkten Gespräch gelaufen wäre.",
+          "achte": "Vergleiche die Zeile »Fehlte im Chat« mit der Zeile »Im direkten Gespräch«."
+        },
+        {
+          "id": "tabelle",
+          "titel": "Gespräch gegen Chat",
+          "text": "Mit jedem gelösten Fall zeigt die Tabelle mehr: Was ein Gespräch trägt und was ein Chat verliert. Wer viele Fälle löst, steigt im Rang auf.",
+          "achte": "Die Zeilen mit drei Fragezeichen sind noch nicht entdeckt."
+        }
+      ]
+    },
+    {
+      "id": "himmel",
+      "titel": "Schutzengel: Nachrichten retten",
+      "ort": "himmel",
+      "schritte": [
+        {
+          "id": "kaputt",
+          "titel": "So kam es an",
+          "text": "Du siehst die Nachricht so, wie sie nach dem schlimmsten Trick angekommen ist, und was die andere Person denkt. Das ist der Kummer.",
+          "achte": "Die Heiligenscheine zeigen, wie viel Frieden schon zurück ist. Am Anfang leuchtet keiner."
+        },
+        {
+          "id": "rettung",
+          "titel": "Wähle eine Rettung",
+          "text": "Nicht jede Rettung passt zu jedem Fehler. Frag dich: Was hat der Nachricht gefehlt?",
+          "achte": "Probiere die Rettungen aus, bis alle drei Heiligenscheine leuchten. Dann bekommst du eine neue Regel.",
+          "bei": "geloest:retten-kommst-du"
+        },
+        {
+          "id": "regeln",
+          "titel": "Unsere Regeln",
+          "text": "Jede geglückte Rettung schaltet einen Regelsatz frei. Du darfst bis zu fünf wählen und in deine eigenen Worte ändern. Du kannst auch eine ganz eigene Regel dazuschreiben.",
+          "achte": "Setze einen Haken bei einer Regel und ändere den Text im Feld darunter."
+        },
+        {
+          "id": "plakat",
+          "titel": "Das Plakat",
+          "text": "Mit dem Knopf druckst du eure Regeln als Plakat. So kann die Klasse sie aufhängen.",
+          "achte": "Klick auf »Als Plakat drucken«. Du musst vorher mindestens eine Regel gewählt haben.",
+          "bei": "erkundet:plakat"
+        },
+        {
+          "id": "schluss",
+          "titel": "Regeln, die ihr selbst macht",
+          "text": "Regeln, die ihr selbst aufgeschrieben habt, kann man leichter einhalten als Regeln, die jemand vorgibt.",
+          "achte": "Überlegt in der Klasse, welche Regel euch am wichtigsten ist."
+        }
+      ]
+    },
+    {
+      "id": "tor",
+      "titel": "Himmelstor: Apps verhören",
+      "ort": "tor",
+      "schritte": [
+        {
+          "id": "app",
+          "titel": "Wähle eine App",
+          "text": "Vier Chat-Apps stehen vor dem Tor. Alle sind erfunden, aber sie verhalten sich wie echte.",
+          "achte": "Klick auf eine App. Unter dem Namen stehen sechs Fragen."
+        },
+        {
+          "id": "fragen",
+          "titel": "Frage die App",
+          "text": "Jede Frage deckt eine Karte auf. Entscheide dann, wem das nützt: dir, der Firma oder beiden.",
+          "achte": "Sortiere alle Karten der Plaudertasche richtig.",
+          "bei": "geloest:tor-plaudertasche"
+        },
+        {
+          "id": "alter",
+          "titel": "Das Mindestalter",
+          "text": "Jede App nennt ein Mindestalter. Schau nach, wovor es dich schützen soll, und sprich mit deinen Eltern darüber.",
+          "achte": "Lies die Karte zur Frage »Ab wie vielen Jahren?«."
+        },
+        {
+          "id": "urteil",
+          "titel": "Dein Urteil",
+          "text": "Wenn alles sortiert ist, sprichst du dein Urteil: Himmel, Fegefeuer oder Hölle. Das ist deine Meinung, es gibt kein Richtig oder Falsch.",
+          "achte": "Such dir einen Grund aus und prüfe, ob der Stempel auf der App erscheint."
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "titel": "Teufel gegen Engel: die Klasse spielt",
+      "ort": "live",
+      "schritte": [
+        {
+          "id": "teams",
+          "titel": "Zwei Teams",
+          "text": "Die Klasse spielt gemeinsam. Du bist entweder im Team Teufel oder im Team Engel. Die Lehrkraft startet die Fälle.",
+          "achte": "Lies oben, in welchem Team du bist."
+        },
+        {
+          "id": "abstimmen",
+          "titel": "Gemeinsam wählen",
+          "text": "Erst wählen die Teufel einen Trick. Dann wählen die Engel eine Rettung. Bis die Lehrkraft weitergeht, darfst du deine Wahl ändern.",
+          "achte": "Wenn dein Team dran ist, tippe auf einen Knopf. Das andere Team überlegt schon, was im Gespräch nicht passieren würde."
+        },
+        {
+          "id": "ergebnis",
+          "titel": "Das Ergebnis",
+          "text": "Danach seht ihr, was passiert ist, wie viele Punkte jedes Team bekommt und was ein direktes Gespräch getragen hätte.",
+          "achte": "Schau auf die zwei Balken: Wer liegt vorn?",
+          "bei": "erkundet:live"
+        },
+        {
+          "id": "plakat",
+          "titel": "Eure Regeln",
+          "text": "Am Ende wählt ihr bis zu drei Regeln. Die mit den meisten Stimmen stehen auf dem Klassenplakat.",
+          "achte": "Setze höchstens drei Haken. Mehr geht nicht."
+        }
+      ]
+    }
+  ]
+}
