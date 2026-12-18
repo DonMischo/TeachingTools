@@ -19,8 +19,10 @@ export function Sternreihe({ n, gross }: { n: number; gross?: boolean }) {
   );
 }
 
-export function Aufgaben({ aktiv, sterne, pruefung, beschaeftigt, onWaehle, onAlle, onPruefe, onZu }: {
+export function Aufgaben({ aktiv, sichtbar = () => true, sterne, pruefung, beschaeftigt, onWaehle, onAlle, onPruefe, onZu }: {
   aktiv: Aufgabe | null;
+  /** Welche Aufgaben die Lehrkraft für die Klasse freigegeben hat. */
+  sichtbar?: (a: Aufgabe) => boolean;
   sterne: Sterne;
   pruefung: Pruefung | null;
   beschaeftigt: boolean;
@@ -29,12 +31,13 @@ export function Aufgaben({ aktiv, sterne, pruefung, beschaeftigt, onWaehle, onAl
   onPruefe: () => void;
   onZu: () => void;
 }) {
-  const reihenfolge = KAPITEL.filter(k => AUFGABEN.some(a => a.kapitel === k.id));
-  const gesamt = AUFGABEN.reduce((s, a) => s + (sterne[a.id] ?? 0), 0);
+  const liste = AUFGABEN.filter(sichtbar);
+  const reihenfolge = KAPITEL.filter(k => liste.some(a => a.kapitel === k.id));
+  const gesamt = liste.reduce((s, a) => s + (sterne[a.id] ?? 0), 0);
   return (
     <section aria-label="Aufgaben" className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 flex flex-col gap-3 text-sm">
       <div className="flex items-center gap-2">
-        <h3 className="font-bold grow">🎯 Aufgaben <span className="font-normal text-[var(--text-muted)]">· {gesamt} von {AUFGABEN.length * 3} ★</span></h3>
+        <h3 className="font-bold grow">🎯 Aufgaben <span className="font-normal text-[var(--text-muted)]">· {gesamt} von {liste.length * 3} ★</span></h3>
         <button onClick={onZu} className="rounded-xl border border-[var(--border)] px-2 py-1" aria-label="Aufgaben schließen">✕</button>
       </div>
 
@@ -44,7 +47,7 @@ export function Aufgaben({ aktiv, sterne, pruefung, beschaeftigt, onWaehle, onAl
             <div key={k.id} className="flex flex-col gap-1">
               <p className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">{k.icon} {k.titel}</p>
               <div className="flex flex-wrap gap-2">
-                {AUFGABEN.filter(a => a.kapitel === k.id).map(a => (
+                {liste.filter(a => a.kapitel === k.id).map(a => (
                   <button key={a.id} onClick={() => onWaehle(a)}
                     className="rounded-xl border border-[var(--border)] px-3 py-2 text-left flex flex-col gap-0.5 hover:bg-[var(--surface-hover)]">
                     <span className="font-bold"><span aria-hidden="true">{a.icon}</span> {a.titel}</span>

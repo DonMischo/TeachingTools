@@ -125,7 +125,7 @@ Baukasten bedienbar (wie in v2, Test in jsdom). Schwere Modelle:
 5. **Kapitel nach Lehrplan** in der Reihenfolge Kl. 7/8 → 9/10, je Kapitel: Bauteile,
    Bauplan, Aufgabe, Test.
 6. **Modi**: Aufgaben mit Sternen (**da**: `lib/physik/aufgaben.ts`, Ziele als Daten,
-   `pruefe` lässt den Aufbau laufen, Musterlösung je Aufgabe als Test), Teilesätze je Klasse (Verfügbarkeit),
+   `pruefe` lässt den Aufbau laufen, Musterlösung je Aufgabe als Test), Teilesätze je Klasse (**da**: `lib/physik/klasse.ts`, `KlassePanel`, `ToolSession.settings`; Seite `simulationen/physik/page.tsx` gibt der Lehrkraft ihren Code),
    Live-Sitzung (geteilte Ketten per Code, Beitritt über `useSimZugang`).
 7. **Lexi-Rundgänge** je Kapitel (`lexi.json`), README, Wiki.
 

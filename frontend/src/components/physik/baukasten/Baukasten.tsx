@@ -39,6 +39,8 @@ import { Buehne3D } from "./buehne3d";
 import { EreignisKarte, Pins, Zeitleiste } from "./Ereignisse";
 import { Energiebuch } from "./Energiebuch";
 import { Aufgaben } from "./Aufgaben";
+import { KlassePanel } from "./KlassePanel";
+import { FREI, aufgabeErlaubt, bauplanErlaubt, teilErlaubt, type Vorgabe } from "@/lib/physik/klasse";
 import { pruefe, type Aufgabe, type Pruefung, type Sterne } from "@/lib/physik/aufgaben";
 import { useGemerkt } from "@/hooks/useGemerkt";
 import { klingeln } from "./klang";
@@ -54,9 +56,13 @@ type Werkzeug =
 const BILD_TOLERANZ = 8; // Pixel, in denen ein Verbinder als getroffen gilt
 const DREHSCHRITT = Math.PI / 12; // 15°
 
-export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
+export default function Baukasten({ action, speicherSchluessel = "geraet", vorgabe = FREI, klasse }: {
   action?: ReactNode;
   speicherSchluessel?: string;
+  /** Was die Lehrkraft für diese Sitzung freigegeben hat (Schüler·innen); ohne Angabe ist alles frei. */
+  vorgabe?: Vorgabe;
+  /** Nur für die Lehrkraft: die Vorgabe der Sitzung ansehen und ändern. */
+  klasse?: { vorgabe: Vorgabe; festlegen: (v: Vorgabe) => Promise<void> };
 }) {
   // Der Verlauf trägt mit, zu welchem Speicherplatz er gehört — sonst
   // überschriebe der Speicher-Effekt unter StrictMode einen gespeicherten
@@ -103,6 +109,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
   const [feldbild, setFeldbild] = useState(false);
   // Aufgaben: welche gerade gilt, wie die letzte Prüfung ausfiel, und die Sterne je Person.
   const [aufgabenOffen, setAufgabenOffen] = useState(false);
+  const [klasseOffen, setKlasseOffen] = useState(false);
   const [aufgabe, setAufgabe] = useState<Aufgabe | null>(null);
   const [pruefung, setPruefung] = useState<Pruefung | null>(null);
   const [sterne, setSterne] = useGemerkt<Sterne>("physik-aufgaben-sterne", {});
@@ -668,6 +675,13 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
             className={`px-3 py-2 font-bold ${versuch ? "bg-[var(--accent)] text-[var(--accent-text,#111)]" : "text-[var(--text-muted)]"}`}
           >🧪 Versuch</button>
         </div>
+        {klasse && (
+          <button onClick={() => setKlasseOffen(o => !o)} aria-pressed={klasseOffen}
+            className={`${knopf} ${klasseOffen ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
+            title="Teile und Aufgaben für die Klasse freigeben">
+            👩‍🏫 Klasse
+          </button>
+        )}
         <button onClick={() => setAufgabenOffen(o => !o)} aria-pressed={aufgabenOffen}
           className={`${knopf} ${aufgabenOffen ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
           title="Aufgaben mit Zielen und Sternen">
@@ -719,8 +733,9 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
         )}
       </div>
 
+      {klasse && klasseOffen && <KlassePanel vorgabe={klasse.vorgabe} festlegen={klasse.festlegen} onZu={() => setKlasseOffen(false)} />}
       {aufgabenOffen && (
-        <Aufgaben aktiv={aufgabe} sterne={sterne} pruefung={pruefung} beschaeftigt={false}
+        <Aufgaben aktiv={aufgabe} sichtbar={a => aufgabeErlaubt(vorgabe, a)} sterne={sterne} pruefung={pruefung} beschaeftigt={false}
           onWaehle={waehleAufgabe} onAlle={() => { setAufgabe(null); setPruefung(null); }}
           onPruefe={pruefeAufgabe} onZu={() => setAufgabenOffen(false)} />
       )}
@@ -735,7 +750,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
           <button onClick={() => setWerkzeug({ art: "auswahl" })} disabled={versuch}
             className={`${aktivKnopf(werkzeug.art === "auswahl" && !versuch)} text-left disabled:opacity-40`}>↖ Auswählen</button>
           <Gruppe titel="Teile">
-            {TEILE.map(t => (
+            {TEILE.filter(t => teilErlaubt(vorgabe, t.art)).map(t => (
               <button key={t.art} disabled={versuch} aria-label={`${t.name} hinstellen`}
                 onClick={() => { setWerkzeug({ art: "teil", teil: t.art }); setSpannStart(null); }}
                 className={`${aktivKnopf(werkzeug.art === "teil" && werkzeug.teil === t.art)} text-left flex gap-2 disabled:opacity-40`}>
@@ -744,7 +759,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
             ))}
           </Gruppe>
           <Gruppe titel="Baupläne">
-            {[...BAUPLAENE, ...eigene].map(p => (
+            {[...BAUPLAENE, ...eigene].filter(p => bauplanErlaubt(vorgabe, p)).map(p => (
               <div key={p.id} className="flex gap-1">
                 <button
                   disabled={versuch}
