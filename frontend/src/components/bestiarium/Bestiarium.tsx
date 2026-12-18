@@ -35,7 +35,7 @@ import { BIOTOP } from "@/lib/bestiarium/umland";
 import { gangIn, SCHWEREN, verlassen, verliesFuer, type Verlies } from "@/lib/bestiarium/verlies";
 import Aufstellung from "./Aufstellung";
 import VerliesFenster from "./VerliesFenster";
-import { useSimZugang } from "@/contexts/SimSitzungContext";
+import { useSimMitspiel } from "@/contexts/SimSitzungContext";
 import dynamic from "next/dynamic";
 import { LagerBild } from "./Lager";
 import Welt, { type WeltObjekt } from "./Welt";
@@ -247,7 +247,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   // Zählerstände prüfen, kurz nachdem sich der Spielstand geändert hat
   useEffect(() => { const id = window.setTimeout(() => erfolge.melde({ typ: "stand" }), 500); return () => window.clearTimeout(id); }, [stand, erfolge.melde]);   // eslint-disable-line react-hooks/exhaustive-deps
   // Die Landschaft hängt an der Saat: in einer Sitzung der Sitzungscode (alle teilen dieselbe Welt), sonst die feste Saat
-  const zugang = useSimZugang();
+  const zugang = useSimMitspiel();
   const geteilt = useGeteilteWelt(zugang);
   // Duelle gegeneinander: offenes Duell (Kennung), und welches man selbst geschlossen hat (öffnet sich dann nicht von selbst wieder)
   const [spielerDuell, setSpielerDuell] = useState<number | null>(null);

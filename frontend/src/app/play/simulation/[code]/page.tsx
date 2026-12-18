@@ -111,7 +111,8 @@ export default function SimulationJoinPage() {
 
   // Jede Sim liest den Zugang über useSimZugang() (Stand ans Dashboard melden)
   const mitZugang = (
-    <SimZugangGeben zugang={lernend ? { code, token: auth ? null : guest.token } : undefined}>
+    <SimZugangGeben zugang={lernend ? { code, token: auth ? null : guest.token } : undefined}
+      mitspiel={auth && !lernend ? { code, token: null } : undefined}>
       <Suspense fallback={<Hinweis icon="⏳" title="Einen Moment" text="Das Werkzeug wird geladen." />}>{body}</Suspense>
     </SimZugangGeben>
   );

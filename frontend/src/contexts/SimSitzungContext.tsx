@@ -27,8 +27,23 @@ export function useSimZugang(): MausZugang | undefined {
   return useContext(Ctx);
 }
 
-export function SimZugangGeben({ zugang, children }: { zugang: MausZugang | undefined; children: ReactNode }) {
-  return <Ctx.Provider value={zugang}>{children}</Ctx.Provider>;
+/** Wie `Ctx`, aber auch für angemeldete Lehrkräfte, die über den Code mitspielen (melden keinen Stand) */
+const MitspielCtx = createContext<MausZugang | undefined>(undefined);
+
+/**
+ * Sitzung für Sims mit geteilter Live-Welt (Bestiarium: Sperren, Tausch, Duelle): Lernende wie `useSimZugang()`,
+ * dazu Lehrkräfte, die über `/play/simulation/<code>` beigetreten sind. Wer nur Stand melden will, nimmt `useSimZugang()`.
+ */
+export function useSimMitspiel(): MausZugang | undefined {
+  const mit = useContext(MitspielCtx);
+  const lernend = useContext(Ctx);
+  return lernend ?? mit;
+}
+
+export function SimZugangGeben({ zugang, mitspiel, children }: {
+  zugang: MausZugang | undefined; mitspiel?: MausZugang; children: ReactNode;
+}) {
+  return <Ctx.Provider value={zugang}><MitspielCtx.Provider value={mitspiel}>{children}</MitspielCtx.Provider></Ctx.Provider>;
 }
 
 const SIM_PFAD = /^\/simulationen\/([^/]+)\/?$/;
