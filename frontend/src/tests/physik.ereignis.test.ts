@@ -3,6 +3,7 @@
  * jedes einmal, mit Zahlen, die zur Formel passen, und jedes Mal gleich.
  */
 import { afterEach, describe, expect, it } from "vitest";
+import { Ablauf, spule, wende } from "@/lib/physik/kern/ablauf";
 import { Beobachter, zahl, type LaborEreignis } from "@/lib/physik/kern/ereignis";
 import { amTeil, fuegeTeilHinzu, neuerAufbau, verbinde, wand, type Aufbau, type TeilArt } from "@/lib/physik/kern/modell";
 import { standardWerteTeil } from "@/lib/physik/kern/teile";
@@ -125,5 +126,47 @@ describe("Die Kette Schalter → Strom → Licht → Wärme", () => {
     const erste = lauf(a, 5, schliesse);
     const zweite = lauf(a, 5, schliesse);
     expect(zweite).toEqual(erste);
+  });
+});
+
+describe("Zurückspulen", () => {
+  it("baut aus Aufbau und Eingaben denselben Versuch wieder auf", () => {
+    const { a, schalter, brett } = lichtkette();
+    // Live: Schalter bei 0,5 s, aufgezeichnet.
+    const ablauf = new Ablauf();
+    const w = new Welt(a);
+    welten.push(w);
+    const b = new Beobachter(a);
+    const live: LaborEreignis[] = [];
+    for (let i = 0; i < 6 * 60; i++) {
+      if (i === 30) {
+        const e = { t: w.t, art: "wert" as const, teil: schalter.id, werte: { geschlossen: 1 } };
+        ablauf.nimm(e);
+        wende(w, e);
+      }
+      w.schritt();
+      live.push(...b.beobachte(w));
+    }
+    expect(ablauf.spulbar).toBe(true);
+
+    const nochmal = spule(a, ablauf.eingaben, 6);
+    welten.push(nochmal.welt);
+    expect(nochmal.ereignisse).toEqual(live);
+    expect(nochmal.welt.t).toBeCloseTo(w.t, 9);
+    expect(nochmal.welt.uebertemperatur(brett.id)).toBeCloseTo(w.uebertemperatur(brett.id), 12);
+  });
+
+  it("hält an jedem Ereignis den Zustand von damals", () => {
+    const { a, schalter, s } = lichtkette();
+    const schliesse = [{ t: 0.5, art: "wert" as const, teil: schalter.id, werte: { geschlossen: 1 } }];
+    const voll = spule(a, schliesse, 3);
+    welten.push(voll.welt);
+    const strom = voll.ereignisse.find(e => e.art === "strom" && e.von === s.id)!;
+    // Eine Sekunde vor dem Ereignis fließt noch nichts, danach schon.
+    const davor = spule(a, schliesse, strom.t - 0.1);
+    const danach = spule(a, schliesse, strom.t + 0.1);
+    welten.push(davor.welt, danach.welt);
+    expect(Math.abs(davor.welt.stromMessung(s.id).strom)).toBeLessThan(1e-3);
+    expect(Math.abs(danach.welt.stromMessung(s.id).strom)).toBeGreaterThan(1);
   });
 });

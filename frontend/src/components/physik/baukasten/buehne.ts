@@ -39,6 +39,10 @@ export interface Bild {
   seilAblauf?: (id: string) => Punkt | undefined;
   /** Im Versuch die Bahn eines Seils über Rollen — sie liegt, wie der Löser sie hält. */
   seilBahn?: (id: string) => Punkt[] | undefined;
+  /** Der Strom durch ein Bauteil in Ampere (für die Ladungsblitze im Kabel, nur 3D). */
+  stromstaerke?: (teil: string) => number;
+  /** Ein Bedienwert im Versuch, etwa die Stellung eines Schalters (nur 3D). */
+  teilWert?: (teil: string, schluessel: string) => number | undefined;
   /** Wie hell ein Lämpchen brennt: 0 aus, 1 bei Nennleistung. */
   leuchten?: (id: string) => number;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */

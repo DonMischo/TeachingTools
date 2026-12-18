@@ -23,8 +23,10 @@ import {
 } from "@/lib/physik/kern/bearbeiten";
 import {
   entferneVerbinder, fuegeTeilHinzu, neuerAufbau,
-  type TeilArt, type VerbinderArt,
+  type Aufbau, type TeilArt, type VerbinderArt,
 } from "@/lib/physik/kern/modell";
+import { Ablauf, spule, wende, type Eingabe } from "@/lib/physik/kern/ablauf";
+import { Beobachter, type LaborEreignis } from "@/lib/physik/kern/ereignis";
 import { BAUPLAENE, fuegeBauplanEin, umDenUrsprung, type Bauplan } from "@/lib/physik/kern/bauplan";
 import { ladeAufbau, ladeBauplaene, speichereAufbau, speichereBauplaene } from "@/lib/physik/kern/speicher";
 import { istElektrisch, standardWerteTeil, TEILE } from "@/lib/physik/kern/teile";
@@ -33,6 +35,8 @@ import { VERBINDER, verbinderTyp } from "@/lib/physik/kern/verbinder";
 import { TAKT, Welt } from "@/lib/physik/kern/welt";
 import type { Blick, Punkt } from "@/lib/physik/typen";
 import { Buehne, type Auswahl, type Bild, type Tafel } from "./buehne";
+import { Buehne3D } from "./buehne3d";
+import { EreignisKarte, Pins, Zeitleiste } from "./Ereignisse";
 import { Inspektor } from "./Inspektor";
 import Schreiber from "./Schreiber";
 
@@ -87,6 +91,15 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
   const [takt, setTakt] = useState(0);
   const welt = useRef<Welt | null>(null);
   const geloest = useRef(new Set<string>());
+  // Die Übergänge zwischen den Rechenwerken: Pins, Karte, Zeitleiste.
+  const [ereignisse, setEreignisse] = useState<LaborEreignis[]>([]);
+  const [gewaehlteE, setGewaehlteE] = useState<number | null>(null);
+  const [ansicht3d, setAnsicht3d] = useState(false);
+  const [spulbar, setSpulbar] = useState(true);
+  const beobachter = useRef<Beobachter | null>(null);
+  const ablauf = useRef<Ablauf | null>(null);
+  const aufbauStart = useRef<Aufbau | null>(null);
+  const buehne3d = useRef<Buehne3D | null>(null);
 
   const huelle = useRef<HTMLDivElement>(null);
   const buehne = useRef<Buehne | null>(null);
@@ -127,6 +140,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
       const r2 = el.getBoundingClientRect();
       setBlick(b => ({ ...b, breite: Math.round(r2.width), hoehe: Math.round(r2.height) }));
       buehne.current?.groesse(r2.width, r2.height);
+      buehne3d.current?.groesse(r2.width, r2.height);
     });
     beobachter.observe(el);
     return () => {
@@ -137,6 +151,29 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
     };
   }, []);
 
+  // Die 3D-Bühne gibt es nur zum Zuschauen und nur auf Wunsch: kein WebGL, keine Bühne.
+  useEffect(() => {
+    const el = huelle.current;
+    if (!ansicht3d || !versuch || !el) return;
+    let aus = false;
+    const r = el.getBoundingClientRect();
+    void Buehne3D.erzeuge(el, r.width, r.height).then(b => {
+      if (aus) { b?.zerstoere(); return; }
+      if (!b) {
+        setAnsicht3d(false);
+        setFehler("3D braucht WebGL — dieser Browser kann es gerade nicht.");
+        return;
+      }
+      buehne3d.current = b;
+      setTakt(x => x + 1);
+    });
+    return () => {
+      aus = true;
+      buehne3d.current?.zerstoere();
+      buehne3d.current = null;
+    };
+  }, [ansicht3d, versuch]);
+
   // ── Versuch ─────────────────────────────────────────────────────────────────
   // Jeder Start und jedes »Von vorn« baut die Welt neu aus dem Aufbau.
   useEffect(() => {
@@ -145,9 +182,17 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
     welt.current = w;
     geloest.current = new Set();
     aufzeichnung.current = new Aufzeichnung(messgroessen(aufbau));
+    beobachter.current = new Beobachter(aufbau);
+    ablauf.current = new Ablauf();
+    aufbauStart.current = aufbau;
+    setEreignisse([]);
+    setGewaehlteE(null);
+    setSpulbar(true);
     return () => {
+      // Nach dem Spulen steht eine andere Welt im Ref als die, die hier gebaut wurde.
+      welt.current?.zerstoere();
       w.zerstoere();
-      if (welt.current === w) welt.current = null;
+      welt.current = null;
     };
     // Der Aufbau ist im Versuch fest; neu gebaut wird nur bei Start und Neustart.
   }, [versuch, durchlauf]);
@@ -192,6 +237,8 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
     seilBahn: id => welt.current?.seilBahn(id),
     uebertemperatur: id => welt.current?.uebertemperatur(id) ?? 0,
     strahlen: () => welt.current?.strahlen() ?? [],
+    stromstaerke: id => Math.abs(welt.current?.stromMessung(id).strom ?? 0),
+    teilWert: (id, k) => welt.current?.teilWert(id, k),
     anschluesse: zeigeAnschluesse ? anschluesse(aufbau, lage).map(a => a.welt) : [],
     tafel,
     schaltplan,
@@ -207,11 +254,17 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
   // jedes Mal Rechenzeit, gerade wenn man etwas mit der Hand zieht.
   const bildRef = useRef(bild);
   bildRef.current = bild;
+  const dreiD = useRef(false);
+  dreiD.current = ansicht3d && versuch && !schaltplan;
+  const zeichneBild = useCallback((b: Bild) => {
+    const b3 = dreiD.current ? buehne3d.current : null;
+    if (b3) b3.zeichne(b); else buehne.current?.zeichne(b);
+  }, []);
 
   // Im Bauen wird gezeichnet, wenn sich etwas ändert; im Versuch je Bild.
   useEffect(() => {
-    if (!versuch || !laeuft) buehne.current?.zeichne(bild());
-  }, [bild, versuch, laeuft, takt]);
+    if (!versuch || !laeuft) zeichneBild(bild());
+  }, [bild, versuch, laeuft, takt, ansicht3d, zeichneBild]);
 
   useEffect(() => {
     if (!versuch || !laeuft) return;
@@ -220,22 +273,25 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
       rest += Math.min(0.1, (jetzt - vorher) / 1000);
       vorher = jetzt;
       const w = welt.current;
+      const neu: LaborEreignis[] = [];
       while (w && rest >= TAKT) {
         w.schritt();
         aufzeichnung.current?.nimmAuf(w);
-        for (const e of w.holeEreignisse()) {
-          if (e.art === "bruch" || e.art === "geloest") geloest.current.add(e.verbinder);
+        for (const e of beobachter.current?.beobachte(w) ?? []) {
+          if (e.art === "bruch" || e.art === "geloest") geloest.current.add(e.von);
+          neu.push(e);
         }
         rest -= TAKT;
       }
-      buehne.current?.zeichne(bildRef.current());
+      if (neu.length) setEreignisse(alt => [...alt, ...neu]);
+      zeichneBild(bildRef.current());
       // Die Werte im Inspektor laufen mit, aber nicht 60-mal je Sekunde.
       if (++bilder % 15 === 0) setTakt(x => x + 1);
       id = requestAnimationFrame(rahmen);
     };
     id = requestAnimationFrame(rahmen);
     return () => cancelAnimationFrame(id);
-  }, [versuch, laeuft]);
+  }, [versuch, laeuft, zeichneBild]);
 
   const starteVersuch = () => {
     setWerkzeug({ art: "auswahl" });
@@ -342,8 +398,14 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
       setSchwebt(treffer(p));
       return;
     }
-    if (z.art === "hand") welt.current?.ziehe(p);
-    else if (z.art === "teil") {
+    if (z.art === "hand") {
+      welt.current?.ziehe(p);
+      // Erst wer wirklich zieht, macht den Versuch unwiederholbar — ein bloßes Antippen nicht.
+      if (ablauf.current?.spulbar) {
+        ablauf.current.unspulbar();
+        setSpulbar(false);
+      }
+    } else if (z.art === "teil") {
       const ziel = { x: p.x - z.griff.x, y: p.y - z.griff.y };
       aendere(v => setze(v, schaltplan ? setzePlanlage(v.jetzt, z.id, ziel) : setzeLage(v.jetzt, z.id, ziel)));
     }
@@ -450,17 +512,43 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
   }, [versuch, auswahl, aufbau, aendere]);
 
   // ── Aktionen des Inspektors ─────────────────────────────────────────────────
+  /** Eine Eingabe im Versuch: wirkt sofort und wird für das Zurückspulen aufgezeichnet. */
+  const gib = (e: Eingabe) => {
+    const w = welt.current;
+    if (!w) return;
+    ablauf.current?.nimm(e);
+    wende(w, e);
+  };
+
+  /** Den Versuch bis zur Zeit `t` neu aufbauen — gleicher Aufbau, gleiche Eingaben, gleicher Verlauf. */
+  const springe = (t: number) => {
+    const start = aufbauStart.current, a = ablauf.current;
+    if (!start || !a || !a.spulbar) return;
+    setLaeuft(false);
+    const aufz = new Aufzeichnung(messgroessen(start));
+    const r = spule(start, a.eingaben, t, w => aufz.nimmAuf(w));
+    welt.current?.zerstoere();
+    welt.current = r.welt;
+    beobachter.current = r.beobachter;
+    aufzeichnung.current = aufz;
+    // Was danach kam, wird neu geschrieben.
+    a.eingaben = a.eingaben.filter(e => e.t < r.welt.t - 1e-9);
+    geloest.current = new Set(r.ereignisse.filter(e => e.art === "bruch" || e.art === "geloest").map(e => e.von));
+    setEreignisse(r.ereignisse);
+    setTakt(x => x + 1);
+  };
+
   const aktionen = {
     teilWerte: (id: string, w: Record<string, number>) => {
       aendere(v => tue(v, setzeTeilWerte(v.jetzt, id, w)));
       // Bedienelemente wirken auch im laufenden Versuch: der Schalter legt um,
       // die Spannung steigt, ohne dass der Aufbau neu gebaut wird.
-      if (versuch) welt.current?.setzeTeilWert(id, w);
+      if (versuch) gib({ t: welt.current?.t ?? 0, art: "wert", teil: id, werte: w });
     },
     verbinderWerte: (id: string, w: Record<string, number>) => {
       aendere(v => tue(v, setzeVerbinderWerte(v.jetzt, id, w)));
       // Bedienelemente wirken auch im laufenden Versuch.
-      if (versuch && w.drehzahl !== undefined) welt.current?.setzeDrehzahl(id, w.drehzahl);
+      if (versuch && w.drehzahl !== undefined) gib({ t: welt.current?.t ?? 0, art: "drehzahl", verbinder: id, drehzahl: w.drehzahl });
     },
     drehe: (id: string, winkel: number) => {
       const t = aufbau.teile.find(x => x.id === id);
@@ -474,7 +562,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
       setAuswahl(null);
     },
     loese: (id: string) => {
-      welt.current?.loese(id);
+      gib({ t: welt.current?.t ?? 0, art: "loese", verbinder: id });
       geloest.current.add(id);
       setTakt(x => x + 1);
     },
@@ -497,6 +585,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
           : "Teile ziehen, mit R drehen, Entf entfernt (auch das, worauf der Zeiger liegt). Strg+Z macht rückgängig.";
 
   const messGroessen = useMemo(() => messgroessen(aufbau), [aufbau]);
+  const gewaehltesEreignis = ereignisse.find(e => e.nr === gewaehlteE) ?? null;
 
   const knopf = "rounded-xl border border-[var(--border)] px-3 py-2 text-sm";
   const aktivKnopf = (an: boolean) => `${knopf} ${an ? "border-[var(--accent)] text-[var(--accent)] font-bold" : "text-[var(--text-muted)] hover:text-[var(--text)]"}`;
@@ -550,6 +639,11 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
               {laeuft ? "⏸️ Anhalten" : "▶️ Laufen"}
             </button>
             <button onClick={() => { setDurchlauf(d => d + 1); setLaeuft(true); }} className={knopf}>⏮️ Von vorn</button>
+            <button onClick={() => setAnsicht3d(a => !a)} aria-pressed={ansicht3d} disabled={schaltplan}
+              className={`${knopf} disabled:opacity-40 ${ansicht3d ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
+              title="Das Diorama in 3D: Licht, Schatten, Glühen. Zum Zuschauen — gebaut wird in 2D.">
+              🎬 3D
+            </button>
           </>
         ) : (
           <>
@@ -670,12 +764,26 @@ export default function Baukasten({ action, speicherSchluessel = "geraet" }: {
                 {fehler}
               </div>
             )}
+            {versuch && (
+              <Pins ereignisse={ereignisse} blick={blick} jetzt={welt.current?.t ?? 0}
+                gewaehlt={gewaehlteE} onWaehle={setGewaehlteE} />
+            )}
             {aufbau.teile.length === 0 && !versuch && (
               <p className="absolute inset-0 flex items-center justify-center pointer-events-none text-sm text-slate-400 text-center px-6">
                 Die Wand ist leer. Links ein Teil wählen und auf die Wand tippen.
               </p>
             )}
           </div>
+          {versuch && (
+            <>
+              <Zeitleiste ereignisse={ereignisse} jetzt={welt.current?.t ?? 0} gewaehlt={gewaehlteE}
+                spulbar={spulbar} onWaehle={setGewaehlteE} onSpringe={springe} />
+              {gewaehltesEreignis && (
+                <EreignisKarte ereignis={gewaehltesEreignis} spulbar={spulbar}
+                  onSpule={() => springe(gewaehltesEreignis.t)} onZu={() => setGewaehlteE(null)} />
+              )}
+            </>
+          )}
           <p className="text-xs text-[var(--text-muted)]" role="status">{hinweis}</p>
         </div>
 

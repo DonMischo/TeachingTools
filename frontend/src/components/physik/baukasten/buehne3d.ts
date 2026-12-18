@@ -1,0 +1,484 @@
+/**
+ * Die Bühne in three.js: dasselbe Bild wie `Buehne`, aber als Diorama auf dem
+ * Labortisch — Tiefe, Licht, Schatten, Glühen, Strahlen mit Bloom.
+ *
+ * Gerechnet wird weiter in der Ebene (Box2D, x/y); die Tiefe ist nur Körper.
+ * Die Kamera blickt senkrecht auf die Ebene z = 0, mit demselben Ausschnitt
+ * (`Blick`) wie die 2D-Bühne: Pixel ↔ Meter stimmen dort exakt überein, also
+ * bleiben Greifen, Zoomen und die Pins (`projiziere`) ohne Umrechnung richtig.
+ * Was vor der Ebene ragt, wird durch die Perspektive ein wenig größer — das ist
+ * der ganze Unterschied, und er sieht nach Tiefe aus.
+ *
+ * Nur zum Zuschauen: Bauen (Vorschau, Anschlüsse, Auswahl) bleibt in 2D.
+ * Wie `Buehne` kommt three erst hier ins Spiel, weil es auf dem Server weder
+ * Fenster noch WebGL gibt; ohne WebGL liefert `erzeuge` null.
+ */
+import type {
+  BufferGeometry, Group, Light, Material, Mesh, MeshStandardMaterial, Object3D, PerspectiveCamera,
+  PointLight, Scene, WebGLRenderer,
+} from "three";
+import type { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { verbinderWeg, zumBild } from "@/lib/physik/kern/bearbeiten";
+import { istElektrisch, linsenDicke, oberflaeche, teilTyp, type Form } from "@/lib/physik/kern/teile";
+import type { Teil, Verbinder } from "@/lib/physik/kern/modell";
+import { TIEFE } from "@/lib/physik/material";
+import type { Punkt } from "@/lib/physik/typen";
+import type { Bild } from "./buehne";
+
+type T3 = typeof import("three");
+
+const BLICKFELD = 28; // Grad, senkrecht
+const LAMPEN_MAX = 4;
+const MAX_STRAHLEN = 80;
+
+/** Glühfarbe nach Übertemperatur — absichtlich überhöht: 60 K genügen für Rotglut. */
+export function gluehen(dT: number): [number, number, number] {
+  const x = Math.min(1, Math.max(0, dT / 60));
+  return [x * 1.6, x * x * 0.7, x * x * x * 0.2];
+}
+
+interface TeilObjekt { gruppe: Group; schluessel: string; glut: MeshStandardMaterial[]; lampe?: MeshStandardMaterial; hebel?: Object3D }
+interface VerbinderObjekt { gruppe: Group; schluessel: string; kurve?: { getPointAt(u: number, p?: unknown): { x: number; y: number; z: number } }; pulse: Mesh[] }
+
+const tiefeVon = (t: Teil): number => {
+  const w = t.werte.tiefe;
+  if (t.art === "brett" && w) return w;
+  if (t.art === "klotz" && w) return w;
+  if (istElektrisch(t.art)) return 0.04;
+  if (t.art === "scheibe" || t.art === "zahnrad") return t.werte.dicke ?? 0.03;
+  return TIEFE;
+};
+
+export class Buehne3D {
+  private teile = new Map<string, TeilObjekt>();
+  private verbinder = new Map<string, VerbinderObjekt>();
+  private strahlenPool: Mesh[] = [];
+  private lichter: PointLight[] = [];
+  private blick: Bild["blick"] = { mitte: { x: 0, y: 0.7 }, skala: 320, breite: 800, hoehe: 520 };
+  private zeit = 0;
+
+  private constructor(
+    private THREE: T3,
+    private renderer: WebGLRenderer,
+    private composer: EffectComposer | null,
+    private scene: Scene,
+    private kamera: PerspectiveCamera,
+    private sonne: Light & { target: Object3D; shadow: { camera: { left: number; right: number; top: number; bottom: number; updateProjectionMatrix(): void } } },
+  ) {}
+
+  static async erzeuge(el: HTMLElement, breite: number, hoehe: number): Promise<Buehne3D | null> {
+    try {
+      const THREE = await import("three");
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+      renderer.setSize(Math.max(1, breite), Math.max(1, hoehe), false);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      const c = renderer.domElement;
+      c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none";
+      el.appendChild(c);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0f1622);
+      const kamera = new THREE.PerspectiveCamera(BLICKFELD, breite / Math.max(1, hoehe), 0.05, 60);
+
+      scene.add(new THREE.HemisphereLight(0xaec4ff, 0x1a1f2c, 0.9));
+      const sonne = new THREE.DirectionalLight(0xfff1dc, 2.4);
+      sonne.castShadow = true;
+      sonne.shadow.mapSize.set(2048, 2048);
+      sonne.shadow.bias = -0.0004;
+      sonne.shadow.radius = 4;
+      scene.add(sonne, sonne.target);
+
+      // Lochwand und Tisch.
+      const tex = lochTextur(THREE);
+      const wand = new THREE.Mesh(
+        new THREE.PlaneGeometry(60, 30),
+        new THREE.MeshStandardMaterial({ map: tex, color: 0x24324a, roughness: 0.85, metalness: 0.05 }),
+      );
+      wand.position.set(0, 12, -0.09);
+      wand.receiveShadow = true;
+      scene.add(wand);
+      const tisch = new THREE.Mesh(
+        new THREE.BoxGeometry(60, 0.6, 1.2),
+        new THREE.MeshStandardMaterial({ color: 0x5a4a3a, roughness: 0.6, metalness: 0.05 }),
+      );
+      tisch.position.set(0, -0.3, 0.5);
+      tisch.receiveShadow = true;
+      scene.add(tisch);
+
+      // Glühen und Strahlen strahlen nach: Bloom, wenn die Grafikkarte es trägt.
+      let composer: EffectComposer | null = null;
+      try {
+        const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+          import("three/examples/jsm/postprocessing/EffectComposer.js"),
+          import("three/examples/jsm/postprocessing/RenderPass.js"),
+          import("three/examples/jsm/postprocessing/UnrealBloomPass.js"),
+          import("three/examples/jsm/postprocessing/OutputPass.js"),
+        ]);
+        composer = new EffectComposer(renderer);
+        composer.setSize(breite, hoehe);
+        composer.addPass(new RenderPass(scene, kamera));
+        composer.addPass(new UnrealBloomPass(new THREE.Vector2(breite, hoehe), 0.7, 0.55, 0.92));
+        composer.addPass(new OutputPass());
+      } catch {
+        composer = null;
+      }
+
+      const b = new Buehne3D(THREE, renderer, composer, scene, kamera, sonne);
+      for (let i = 0; i < LAMPEN_MAX; i++) {
+        const l = new THREE.PointLight(0xffe2a8, 0, 2.5, 1.6);
+        l.position.z = 0.25;
+        scene.add(l);
+        b.lichter.push(l);
+      }
+      return b;
+    } catch {
+      return null;
+    }
+  }
+
+  groesse(breite: number, hoehe: number) {
+    const b = Math.max(1, breite), h = Math.max(1, hoehe);
+    this.renderer.setSize(b, h, false);
+    this.composer?.setSize(b, h);
+    this.kamera.aspect = b / h;
+    this.kamera.updateProjectionMatrix();
+  }
+
+  /** Weltpunkt → Pixel im Element. Auf der Ebene z = 0 exakt wie `zumBild`. */
+  projiziere(p: Punkt): Punkt {
+    return zumBild(p, this.blick);
+  }
+
+  zerstoere() {
+    this.scene.traverse(o => {
+      const m = o as Mesh;
+      m.geometry?.dispose();
+      const mat = m.material as Material | Material[] | undefined;
+      if (Array.isArray(mat)) mat.forEach(x => x.dispose()); else mat?.dispose();
+    });
+    this.composer?.dispose();
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
+  }
+
+  private stellKamera(b: Bild["blick"]) {
+    this.blick = b;
+    const { kamera, THREE } = this;
+    const halbeHoehe = b.hoehe / 2 / b.skala;
+    const d = halbeHoehe / Math.tan(THREE.MathUtils.degToRad(BLICKFELD / 2));
+    kamera.aspect = b.breite / Math.max(1, b.hoehe);
+    kamera.position.set(b.mitte.x, b.mitte.y, d);
+    kamera.lookAt(b.mitte.x, b.mitte.y, 0);
+    kamera.updateProjectionMatrix();
+    const s = this.sonne;
+    s.position.set(b.mitte.x - 1.2, b.mitte.y + 2.6, 3.2);
+    s.target.position.set(b.mitte.x, b.mitte.y, 0);
+    const reichweite = Math.max(halbeHoehe * kamera.aspect, halbeHoehe) * 1.4;
+    Object.assign(s.shadow.camera, { left: -reichweite, right: reichweite, top: reichweite, bottom: -reichweite });
+    s.shadow.camera.updateProjectionMatrix();
+  }
+
+  zeichne(bild: Bild) {
+    this.zeit += 1 / 60;
+    this.stellKamera(bild.blick);
+    this.zeichneTeile(bild);
+    this.zeichneVerbinder(bild);
+    this.zeichneStrahlen(bild);
+    // Das Hervorheben der Auswahl bleibt der 2D-Bühne vorbehalten.
+    if (this.composer) this.composer.render();
+    else this.renderer.render(this.scene, this.kamera);
+  }
+
+  // ── Teile ───────────────────────────────────────────────────────────────────
+
+  private baueTeil(t: Teil): TeilObjekt {
+    const { THREE } = this;
+    const gruppe = new THREE.Group();
+    const glut: MeshStandardMaterial[] = [];
+    const typ = teilTyp(t.art);
+    const f = oberflaeche(t);
+    const farbe = new THREE.Color(f.farbe);
+    const tiefe = tiefeVon(t);
+    const stoff = (c: number | InstanceType<T3["Color"]>, rau = 0.55, metall = 0.2) => {
+      const m = new THREE.MeshStandardMaterial({ color: c, roughness: rau, metalness: metall, emissive: 0x000000 });
+      glut.push(m);
+      return m;
+    };
+    const hinzu = (geo: BufferGeometry, mat: Material, pos: [number, number, number] = [0, 0, 0], schatten = true) => {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(...pos);
+      m.castShadow = schatten;
+      m.receiveShadow = true;
+      gruppe.add(m);
+      return m;
+    };
+
+    const objekt: TeilObjekt = { gruppe, schluessel: "", glut };
+    const formen: Form[] = typ?.formen(t) ?? [];
+
+    if (t.art === "linse") {
+      const dicke = linsenDicke(t);
+      const d = t.werte.durchmesser ?? 0.12;
+      const glas = new THREE.MeshPhysicalMaterial({
+        color: 0xbfe8ff, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.42, clearcoat: 1,
+      });
+      const m = hinzu(new THREE.SphereGeometry(1, 40, 24), glas, [0, 0, 0], false);
+      m.scale.set(dicke / 2, d / 2, d / 2 * 0.35);
+      const rand = hinzu(new THREE.TorusGeometry(d / 2, 0.004, 8, 40), stoff(0xb08d57, 0.4, 0.8), [0, 0, 0]);
+      rand.rotation.y = Math.PI / 2;
+      return objekt;
+    }
+    if (t.art === "spiegel") {
+      for (const fo of formen) if (fo.art === "kasten") {
+        hinzu(new THREE.BoxGeometry(fo.b, fo.h, 0.012), stoff(0xe2e8f0, 0.08, 1));
+      }
+      return objekt;
+    }
+
+    for (const fo of formen) {
+      if (fo.art === "kasten") {
+        const m = hinzu(new THREE.BoxGeometry(fo.b, fo.h, tiefe), stoff(farbe), [fo.mitte.x, fo.mitte.y, 0]);
+        m.rotation.z = fo.winkel ?? 0;
+      } else if (fo.art === "kreis") {
+        if (t.art === "kugel") {
+          hinzu(new THREE.SphereGeometry(fo.r, 32, 20), stoff(farbe, 0.25, 0.7), [fo.mitte.x, fo.mitte.y, 0]);
+        } else {
+          const m = hinzu(new THREE.CylinderGeometry(fo.r, fo.r, tiefe, 28), stoff(farbe, 0.45, 0.4), [fo.mitte.x, fo.mitte.y, 0]);
+          m.rotation.x = Math.PI / 2;
+        }
+      } else {
+        const laenge = Math.hypot(fo.b.x - fo.a.x, fo.b.y - fo.a.y);
+        const m = hinzu(new THREE.CapsuleGeometry(fo.r, laenge, 6, 14), stoff(farbe, 0.5, 0.5),
+          [(fo.a.x + fo.b.x) / 2, (fo.a.y + fo.b.y) / 2, 0]);
+        m.rotation.z = Math.atan2(fo.b.y - fo.a.y, fo.b.x - fo.a.x) - Math.PI / 2;
+      }
+    }
+
+    // Was ein elektrisches Teil von außen verrät.
+    const k = formen[0]?.art === "kasten" ? formen[0] : null;
+    if (k && t.art === "lampe") {
+      const mat = stoff(0xfff0c8, 0.2, 0);
+      objekt.lampe = mat;
+      hinzu(new THREE.SphereGeometry(Math.min(k.h, k.b) * 0.5, 24, 16), mat, [0, 0, tiefe * 0.4], false);
+    } else if (k && t.art === "strahler") {
+      const mat = stoff(0xfff0c8, 0.2, 0);
+      objekt.lampe = mat;
+      hinzu(new THREE.CylinderGeometry(k.h * 0.38, k.h * 0.38, 0.01, 24), mat, [k.b * 0.5 + 0.004, 0, 0], false)
+        .rotation.z = Math.PI / 2;
+    } else if (k && t.art === "batterie") {
+      hinzu(new THREE.CylinderGeometry(k.h * 0.18, k.h * 0.18, 0.012, 16), stoff(0xd4d4d8, 0.3, 0.9), [k.b / 2 + 0.006, 0, 0])
+        .rotation.z = Math.PI / 2;
+    } else if (k && t.art === "schalter") {
+      const hebel = hinzu(new THREE.BoxGeometry(k.b * 0.6, 0.008, 0.012), stoff(0xd4d4d8, 0.3, 0.9), [0, 0, tiefe / 2 + 0.006]);
+      objekt.hebel = hebel;
+    } else if (k && t.art === "motor") {
+      hinzu(new THREE.CylinderGeometry(0.006, 0.006, 0.06, 12), stoff(0xd4d4d8, 0.3, 0.9), [k.b / 2 + 0.03, 0, 0])
+        .rotation.z = Math.PI / 2;
+    }
+    return objekt;
+  }
+
+  private zeichneTeile(bild: Bild) {
+    const gesehen = new Set<string>();
+    const lampenLicht: { pos: Punkt; staerke: number }[] = [];
+    for (const t of bild.aufbau.teile) {
+      gesehen.add(t.id);
+      const schluessel = `${t.art}|${JSON.stringify(t.werte)}`;
+      let o = this.teile.get(t.id);
+      if (!o || o.schluessel !== schluessel) {
+        if (o) this.entferne(o.gruppe);
+        o = this.baueTeil(t);
+        o.schluessel = schluessel;
+        this.scene.add(o.gruppe);
+        this.teile.set(t.id, o);
+      }
+      const l = bild.lage(t);
+      o.gruppe.position.set(l.pos.x, l.pos.y, 0);
+      o.gruppe.rotation.z = l.winkel;
+
+      const dT = bild.uebertemperatur?.(t.id) ?? 0;
+      const [r, g, b] = gluehen(dT);
+      for (const m of o.glut) m.emissive.setRGB(r, g, b);
+      const hell = bild.leuchten?.(t.id) ?? 0;
+      if (o.lampe) {
+        const x = Math.min(2.5, hell * 1.4);
+        o.lampe.emissive.setRGB(1.0 * x, 0.78 * x, 0.4 * x);
+        if (hell > 0.02) lampenLicht.push({ pos: l.pos, staerke: Math.min(4, hell * 2.2) });
+      }
+      if (o.hebel) {
+        const zu = (bild.teilWert?.(t.id, "geschlossen") ?? t.werte.geschlossen ?? 1) >= 0.5;
+        o.hebel.rotation.z = zu ? 0 : 0.5;
+      }
+    }
+    for (const [id, o] of this.teile) {
+      if (gesehen.has(id)) continue;
+      this.entferne(o.gruppe);
+      this.teile.delete(id);
+    }
+    this.lichter.forEach((l, i) => {
+      const x = lampenLicht[i];
+      l.intensity = x ? x.staerke : 0;
+      if (x) l.position.set(x.pos.x, x.pos.y, 0.28);
+    });
+  }
+
+  // ── Verbinder ───────────────────────────────────────────────────────────────
+
+  private zeichneVerbinder(bild: Bild) {
+    const { THREE } = this;
+    const gesehen = new Set<string>();
+    for (const v of bild.aufbau.verbinder) {
+      if (bild.geloest.has(v.id)) continue;
+      gesehen.add(v.id);
+      const weg = (bild.seilBahn?.(v.id) ?? verbinderWeg(bild.aufbau, v, bild.lage)).map(p => new THREE.Vector3(p.x, p.y, 0.02));
+      if (weg.length < 2) continue;
+      const schluessel = `${v.art}|${weg.map(p => `${p.x.toFixed(4)},${p.y.toFixed(4)}`).join(";")}`;
+      let o = this.verbinder.get(v.id);
+      if (!o || o.schluessel !== schluessel) {
+        if (o) this.entferne(o.gruppe);
+        o = this.baueVerbinder(v, weg);
+        o.schluessel = schluessel;
+        this.scene.add(o.gruppe);
+        this.verbinder.set(v.id, o);
+      }
+      if (v.art === "kabel" && o.kurve) {
+        const strom = Math.max(bild.stromstaerke?.(v.a.teil ?? "") ?? 0, bild.stromstaerke?.(v.b.teil ?? "") ?? 0);
+        const an = strom > 1e-3;
+        o.pulse.forEach((p, i) => {
+          p.visible = an;
+          if (!an) return;
+          const u = (this.zeit * Math.min(0.9, 0.12 + strom * 0.12) + i / o.pulse.length) % 1;
+          const q = o.kurve!.getPointAt(u);
+          p.position.set(q.x, q.y, q.z + 0.004);
+        });
+      }
+    }
+    for (const [id, o] of this.verbinder) {
+      if (gesehen.has(id)) continue;
+      this.entferne(o.gruppe);
+      this.verbinder.delete(id);
+    }
+  }
+
+  private baueVerbinder(v: Verbinder, weg: InstanceType<T3["Vector3"]>[]): VerbinderObjekt {
+    const { THREE } = this;
+    const gruppe = new THREE.Group();
+    const o: VerbinderObjekt = { gruppe, schluessel: "", pulse: [] };
+    const rohr = (punkte: InstanceType<T3["Vector3"]>[], r: number, farbe: number, rau = 0.7, metall = 0.1) => {
+      const bahn = new THREE.CurvePath<InstanceType<T3["Vector3"]>>();
+      for (let i = 1; i < punkte.length; i++) bahn.add(new THREE.LineCurve3(punkte[i - 1], punkte[i]));
+      const geo = new THREE.TubeGeometry(bahn as unknown as import("three").Curve<import("three").Vector3>, Math.max(2, punkte.length * 12), r, 6, false);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: farbe, roughness: rau, metalness: metall }));
+      m.castShadow = true;
+      gruppe.add(m);
+      return bahn;
+    };
+
+    if (v.art === "seil") {
+      rohr(weg, 0.0035, 0xd6b98c, 0.9, 0);
+    } else if (v.art === "kabel") {
+      const bahn = rohr(weg, 0.0045, 0xb91c1c, 0.5, 0.05);
+      o.kurve = bahn as unknown as VerbinderObjekt["kurve"];
+      const pulsMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.9, 0.5) });
+      for (let i = 0; i < 4; i++) {
+        const p = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 10, 8), pulsMat);
+        p.visible = false;
+        gruppe.add(p);
+        o.pulse.push(p);
+      }
+    } else if (v.art === "feder") {
+      const a = weg[0], b = weg[weg.length - 1];
+      const laenge = a.distanceTo(b);
+      const achse = b.clone().sub(a).normalize();
+      const quer = new THREE.Vector3(-achse.y, achse.x, 0);
+      const windungen = Math.max(4, Math.round(laenge / 0.02));
+      const pts: InstanceType<T3["Vector3"]>[] = [];
+      for (let i = 0; i <= windungen * 12; i++) {
+        const u = i / (windungen * 12);
+        const w = u * windungen * 2 * Math.PI;
+        const r = 0.012 * Math.min(1, u * 12, (1 - u) * 12);
+        pts.push(a.clone().lerp(b, u).addScaledVector(quer, Math.sin(w) * r).add(new THREE.Vector3(0, 0, Math.cos(w) * r)));
+      }
+      const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length, 0.0025, 5, false);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.3, metalness: 0.9 }));
+      m.castShadow = true;
+      gruppe.add(m);
+    } else {
+      // Achse und Schraube: ein Kopf an jedem Ende.
+      for (const p of [weg[0], weg[weg.length - 1]]) {
+        const m = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.011, 0.011, 0.012, 18),
+          new THREE.MeshStandardMaterial({ color: v.art === "achse" ? 0xb8c2d0 : 0x8a94a4, roughness: 0.3, metalness: 0.95 }),
+        );
+        m.rotation.x = Math.PI / 2;
+        m.position.set(p.x, p.y, 0.035);
+        m.castShadow = true;
+        gruppe.add(m);
+      }
+    }
+    return o;
+  }
+
+  // ── Strahlen ────────────────────────────────────────────────────────────────
+
+  private zeichneStrahlen(bild: Bild) {
+    const { THREE } = this;
+    const liste = (bild.strahlen?.() ?? []).slice(0, MAX_STRAHLEN);
+    while (this.strahlenPool.length < liste.length) {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }),
+      );
+      this.scene.add(m);
+      this.strahlenPool.push(m);
+    }
+    this.strahlenPool.forEach((m, i) => {
+      const s = liste[i];
+      m.visible = !!s;
+      if (!s) return;
+      const dx = s.nach.x - s.von.x, dy = s.nach.y - s.von.y;
+      const laenge = Math.hypot(dx, dy);
+      m.position.set((s.von.x + s.nach.x) / 2, (s.von.y + s.nach.y) / 2, 0.03);
+      m.rotation.z = Math.atan2(dy, dx);
+      const dicke = 0.006 + Math.min(0.012, Math.sqrt(s.leistung) * 0.0012);
+      m.scale.set(Math.max(1e-4, laenge), dicke, 1);
+      const hell = Math.min(3, 0.6 + Math.sqrt(s.leistung) * 0.35);
+      (m.material as InstanceType<T3["MeshBasicMaterial"]>).color.setRGB(hell, hell * 0.86, hell * 0.5);
+    });
+  }
+
+  private entferne(o: Object3D) {
+    this.scene.remove(o);
+    o.traverse(x => {
+      const m = x as Mesh;
+      m.geometry?.dispose();
+      const mat = m.material as Material | Material[] | undefined;
+      if (Array.isArray(mat)) mat.forEach(y => y.dispose()); else mat?.dispose();
+    });
+  }
+}
+
+/** Lochwand: dunkle Platte mit Lochraster alle 5 cm, als Kachel. */
+function lochTextur(THREE: T3) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d");
+  if (g) {
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, 64, 64);
+    g.fillStyle = "#6b7a93";
+    g.beginPath();
+    g.arc(32, 32, 7, 0, Math.PI * 2);
+    g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(60 / 0.05, 30 / 0.05);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
