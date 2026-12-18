@@ -40,9 +40,15 @@ import { EreignisKarte, Pins, Zeitleiste } from "./Ereignisse";
 import { Energiebuch } from "./Energiebuch";
 import { Aufgaben } from "./Aufgaben";
 import { KlassePanel } from "./KlassePanel";
+import { Kettenboerse } from "./Kettenboerse";
+import { useKettenboerse } from "@/lib/physik/live";
+import { useLiveZugang } from "@/hooks/useLiveZugang";
 import { FREI, aufgabeErlaubt, bauplanErlaubt, teilErlaubt, type Vorgabe } from "@/lib/physik/klasse";
 import { pruefe, type Aufgabe, type Pruefung, type Sterne } from "@/lib/physik/aufgaben";
 import { useGemerkt } from "@/hooks/useGemerkt";
+import { useSimStand } from "@/hooks/useSimStand";
+import { geloest as standGeloest, leererSimStand, type SimStand } from "@/lib/simStand";
+import { mitSternen } from "@/lib/physik/sitzung";
 import { klingeln } from "./klang";
 import { Inspektor } from "./Inspektor";
 import Schreiber from "./Schreiber";
@@ -110,9 +116,12 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
   // Aufgaben: welche gerade gilt, wie die letzte Prüfung ausfiel, und die Sterne je Person.
   const [aufgabenOffen, setAufgabenOffen] = useState(false);
   const [klasseOffen, setKlasseOffen] = useState(false);
+  const [boerseOffen, setBoerseOffen] = useState(false);
   const [aufgabe, setAufgabe] = useState<Aufgabe | null>(null);
   const [pruefung, setPruefung] = useState<Pruefung | null>(null);
   const [sterne, setSterne] = useGemerkt<Sterne>("physik-aufgaben-sterne", {});
+  // Mit Sitzung sieht die Lehrkraft, wer welche Aufgabe mit wie vielen Sternen geschafft hat.
+  const { aendern: meldeStand } = useSimStand<SimStand>("physik", leererSimStand, aufgabe ? `🎯 ${aufgabe.titel}` : null);
   const feldbildRef = useRef(false);
   feldbildRef.current = feldbild;
   const [spulbar, setSpulbar] = useState(true);
@@ -341,6 +350,14 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
     setLaeuft(false);
   };
 
+  // Die Kettenbörse der Sitzung: nur mit Sitzung, sonst gibt es sie nicht.
+  const liveZugang = useLiveZugang("physik");
+  const boerse = useKettenboerse(liveZugang, (a) => {
+    zumBauen();
+    setAuswahl(null);
+    aendere(v => tue(v, a));
+  });
+
   const waehleAufgabe = (a: Aufgabe) => {
     zumBauen();
     setAufgabe(a);
@@ -355,6 +372,9 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
     const p = pruefe(aufgabe, aufbau);
     setPruefung(p);
     setSterne(s => (p.sterne > (s[aufgabe.id] ?? 0) ? { ...s, [aufgabe.id]: p.sterne } : s));
+    meldeStand(s => mitSternen(
+      standGeloest(s, aufgabe.id, p.sterne > 0, `${aufgabe.titel}: ${p.sterne > 0 ? "★".repeat(p.sterne) : "noch nicht geschafft"}`),
+      aufgabe.id, p.sterne));
   };
 
   // ── Zeiger ──────────────────────────────────────────────────────────────────
@@ -675,6 +695,13 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
             className={`px-3 py-2 font-bold ${versuch ? "bg-[var(--accent)] text-[var(--accent-text,#111)]" : "text-[var(--text-muted)]"}`}
           >🧪 Versuch</button>
         </div>
+        {liveZugang && (
+          <button onClick={() => setBoerseOffen(o => !o)} aria-pressed={boerseOffen}
+            className={`${knopf} ${boerseOffen ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
+            title="Ketten mit der Klasse teilen">
+            🔗 Ketten
+          </button>
+        )}
         {klasse && (
           <button onClick={() => setKlasseOffen(o => !o)} aria-pressed={klasseOffen}
             className={`${knopf} ${klasseOffen ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
@@ -733,6 +760,9 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
         )}
       </div>
 
+      {liveZugang && boerseOffen && (
+        <Kettenboerse boerse={boerse} leer={!aufbau.teile.length} onTeilen={() => boerse.teilen(aufbau)} onZu={() => setBoerseOffen(false)} />
+      )}
       {klasse && klasseOffen && <KlassePanel vorgabe={klasse.vorgabe} festlegen={klasse.festlegen} onZu={() => setKlasseOffen(false)} />}
       {aufgabenOffen && (
         <Aufgaben aktiv={aufgabe} sichtbar={a => aufgabeErlaubt(vorgabe, a)} sterne={sterne} pruefung={pruefung} beschaeftigt={false}
