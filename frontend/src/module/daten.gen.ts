@@ -41,42 +41,43 @@ import m37 from "./medien/modul.json";
 import m38 from "./minenquiz/modul.json";
 import m39 from "./nachbarzahlen/modul.json";
 import m40 from "./pcbau/modul.json";
-import m41 from "./pixel/modul.json";
-import m42 from "./playalong/modul.json";
-import m43 from "./prozent/modul.json";
-import m44 from "./pse/modul.json";
-import m45 from "./quadratisch/modul.json";
-import m46 from "./rechenregeln/modul.json";
-import m47 from "./rechenzeichen/modul.json";
-import m48 from "./regeln/modul.json";
-import m49 from "./ruhe-safari/modul.json";
-import m50 from "./schichten/modul.json";
-import m51 from "./schreibwerkstatt/modul.json";
-import m52 from "./schriftlich/modul.json";
-import m53 from "./sonnensystem/modul.json";
-import m54 from "./spielalgo/modul.json";
-import m55 from "./stadt/modul.json";
-import m56 from "./stellenwert/modul.json";
-import m57 from "./stillepost/modul.json";
-import m58 from "./stochastik/modul.json";
-import m59 from "./strahlensaetze/modul.json";
-import m60 from "./stroemung/modul.json";
-import m61 from "./stromkreis/modul.json";
-import m62 from "./strukturformeln/modul.json";
-import m63 from "./suche/modul.json";
-import m64 from "./tippen/modul.json";
-import m65 from "./trigonometrie/modul.json";
-import m66 from "./uebung/modul.json";
-import m67 from "./uhrzeit/modul.json";
-import m68 from "./verkehr/modul.json";
-import m69 from "./vierecke/modul.json";
-import m70 from "./vokabeln/modul.json";
-import m71 from "./vulkan/modul.json";
-import m72 from "./wfc/modul.json";
-import m73 from "./wilson/modul.json";
-import m74 from "./zahlenbereiche/modul.json";
-import m75 from "./zeitstrahl/modul.json";
-import m76 from "./zettelbombe/modul.json";
+import m41 from "./physik/modul.json";
+import m42 from "./pixel/modul.json";
+import m43 from "./playalong/modul.json";
+import m44 from "./prozent/modul.json";
+import m45 from "./pse/modul.json";
+import m46 from "./quadratisch/modul.json";
+import m47 from "./rechenregeln/modul.json";
+import m48 from "./rechenzeichen/modul.json";
+import m49 from "./regeln/modul.json";
+import m50 from "./ruhe-safari/modul.json";
+import m51 from "./schichten/modul.json";
+import m52 from "./schreibwerkstatt/modul.json";
+import m53 from "./schriftlich/modul.json";
+import m54 from "./sonnensystem/modul.json";
+import m55 from "./spielalgo/modul.json";
+import m56 from "./stadt/modul.json";
+import m57 from "./stellenwert/modul.json";
+import m58 from "./stillepost/modul.json";
+import m59 from "./stochastik/modul.json";
+import m60 from "./strahlensaetze/modul.json";
+import m61 from "./stroemung/modul.json";
+import m62 from "./stromkreis/modul.json";
+import m63 from "./strukturformeln/modul.json";
+import m64 from "./suche/modul.json";
+import m65 from "./tippen/modul.json";
+import m66 from "./trigonometrie/modul.json";
+import m67 from "./uebung/modul.json";
+import m68 from "./uhrzeit/modul.json";
+import m69 from "./verkehr/modul.json";
+import m70 from "./vierecke/modul.json";
+import m71 from "./vokabeln/modul.json";
+import m72 from "./vulkan/modul.json";
+import m73 from "./wfc/modul.json";
+import m74 from "./wilson/modul.json";
+import m75 from "./zahlenbereiche/modul.json";
+import m76 from "./zeitstrahl/modul.json";
+import m77 from "./zettelbombe/modul.json";
 
 export const MANIFESTE = [
   m0,
@@ -156,4 +157,5 @@ export const MANIFESTE = [
   m74,
   m75,
   m76,
+  m77,
 ] as unknown as Modul[];

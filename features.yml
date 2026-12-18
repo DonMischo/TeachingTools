@@ -431,6 +431,12 @@ simulationen:
       - Reiter »Üben« in fünf Stufen (volle Stunden bis genau): Uhr lesen, Uhr finden, Uhr stellen, Tageszeit, Tätigkeit zur Zeit, AM oder PM, Wie spät dann? – alles zum Antippen, ohne Zeitgrenze; die Lehrkraft sieht je Aufgabenart, wie es läuft
       - TaskCrawler-Station mit Vorgaben für Reiter, Stufe und Anzeige
       - Lexi: Rundgang durch jedes Blatt und einen Überblick (mit Vorlesen und »Weiter, wenn ich etwas tue«), Tipp nach einer falschen Antwort, Hilfeangebot nach zwei Fehlern (zeigt die richtige Antwort oder Uhr) und Freude bei richtigen Antworten und abgehakten Schritten
+  - id: physik
+    name: "Physiklabor"
+    kann:
+      - Baukasten mit einem Physik-Löser (Box2D): Bretter, Stangen, Klötze, Murmeln, Scheiben, Massestücke, verbunden mit Achsen, Schrauben, Seilen, Federn, Zahnrädern
+      - Strom, Wärme und Optik teilen sich dieselbe Welt (Netz-Löser, Strahlen, Wärmenetz); Schaltplan als zweite Lage
+      - Baupläne (Pendel, Wippe, Winde, Flaschenzug, Trebuchet), Messschreiber, Bauen/Versuch getrennt
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

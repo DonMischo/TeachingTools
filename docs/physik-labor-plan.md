@@ -1,0 +1,132 @@
+# Physiklabor: Kettenreaktionen über alle Rechenwerke
+
+Stand: 2026-12-18, Zweig `feat/physiklabor-3d`. Aufgabe: ein Labor, in dem
+Mechanik, Strom, Wärme, Licht, Magnetismus, Schwingungen und Kernphysik **in
+einer Kette** zusammenarbeiten (Kugel rollt → Hebel → Schalter → Lampe →
+Brennglas → Bimetall → Glocke) und jede Übergabe anklickbar ist.
+
+## 1. Was schon da ist (aus `feat/physiklabor-v2`, hier übernommen)
+
+`lib/physik/kern/`: ein Box2D-Löser (`welt.ts`), Seil über Rollen (`seilzug.ts`),
+ein domänenfreier MNA-Löser (`netz.ts`) für Strom (`strom.ts`) **und** Wärme
+(`waerme.ts`), Strahlenoptik (`optik.ts`), Messgrößen (`messen.ts`), Baupläne,
+Rückgängig, Schaltplan als zweite Lage. 14 Testdateien. Zeichner bisher PixiJS
+(`components/physik/baukasten/buehne.ts`).
+
+Entscheidungen (2026-12-18): **2.5D** — gerechnet wird in einer Ebene (Box2D),
+gezeichnet mit three.js samt Tiefe, Licht, Bloom. Das Labor bleibt unter dem
+Slug `physik`. Alle vier Modi: freier Baukasten, Aufgaben mit Sternen,
+Teilesätze je Klasse (Lehrkraft), Live-Sitzung mit Klasse.
+
+## 2. Vier Ideen, die das Labor ausmachen
+
+### 2.1 Jedes Gerät hat ein Innenleben
+Ein Kasten in der Szene (Schaltung, Motor, Lampe, Kessel) wird per Klick
+**geöffnet**: Kamera fährt heran, daneben der Schaltplan bzw. das Prozessbild
+mit Knotenspannungen, Strömen und dem **Rechenweg** (Kirchhoff, P = U·I, …).
+Technisch ist das die zweite Lage (`Teil.plan`) aus v2, nur mit Rechenweg
+und Kamerafahrt.
+
+### 2.2 Drei Maßstabsebenen
+1. **Maschine** — das Diorama auf dem Labortisch.
+2. **Plan** — Schaltplan, Strahlengang, Wärmenetz, Zustandsdiagramm.
+3. **Teilchen** — Elektronengas im Draht, Gasteilchen im Kolben, Gitterschwingung,
+   Zerfall eines Kerns. Reine Veranschaulichung derselben Zahlen (kein
+   eigener Löser), damit das Teilchenmodell aus Kl. 7/8 sichtbar wird.
+
+### 2.3 Ereignis-Pins (die Übergaben)
+Wo ein Rechenwerk an das nächste übergibt, entsteht ein **Ereignis**:
+
+```ts
+interface LaborEreignis {
+  id: string;
+  t: number;               // s seit Versuchsbeginn
+  art: Ereignis;           // stoss | kontakt | strom | licht | waerme | magnet | induktion | schwingung | zerfall | ladung | druck
+  ort: Punkt;              // wo das Icon steht
+  von: string; nach?: string;   // Teil-Kennungen
+  werte: { name: string; wert: number; einheit: string }[];
+  rechnung: { formel: string; eingesetzt: string; ergebnis: string };
+  kapitel: string;         // Kapitel aus lib/physik/lehrplan.ts
+}
+```
+
+Der Löser erzeugt sie an den Brücken (Stoß ≥ Schwelle, Kontakt schließt/öffnet,
+Strahl trifft Teil, Wärmequelle geht an, Induktion durch Flussänderung …).
+Anzeige: kleines Icon am Ort; Klick öffnet die Karte (Art, Wert, Formel mit
+eingesetzten Zahlen). **Zeitleiste:** alle Ereignisse in einer Reihe; weil der
+Versuch deterministisch ist (festes 60 Hz), kann man zurückspulen und
+Ereignisse nacheinander anspringen.
+
+### 2.4 Energiebuch
+Aus den Ereignissen entsteht von selbst ein **Energieflussdiagramm** (Sankey):
+Hubarbeit → Bewegungsenergie → elektrische → Licht + Wärme, mit Wirkungsgrad je
+Stufe und Summe = Erhaltung. Trifft Lehrplan Kl. 8 (Energieflussdiagramme,
+Wirkungsgrad, Erhaltung, Entwertung) und Kl. 9/10 (Leistung, Kosten) und prüft
+sich selbst: summiert sich die Bilanz nicht, ist ein Ereignis vergessen worden.
+
+## 3. Lehrplan-Bindung (eine Tabelle, drei Verbraucher)
+
+`lib/physik/lehrplan.ts` hat je Lernbereich des Thüringer Lehrplans Physik 2026
+ein **Kapitel**: Bauteile, Bauplan, Ereignisarten, Stand. Daraus lesen:
+
+- der Kapitel-Wähler im Labor (Thema → Teile und Bauplan bereit),
+- die Teilesätze je Klasse (Lehrkraft sperrt/gibt frei nach `bauteile`),
+- `scripts/physik-lehrplan-links.mjs`: schreibt den Link »🔬 Physiklabor« an jede
+  Karte (JSON `public/curriculum/physik_thueringen.json`),
+- der Test `physik.lehrplan.test.ts`: jede Karte außer Astronomie gehört zu einem
+  Kapitel. Kommt ein Lernbereich im Lehrplan dazu, wird der Test rot.
+
+Fakten aus dem Datenbestand:
+- Der Lehrplan heißt »Physik und Astronomie«, Blöcke **7/8** und **9/10**. Astronomie
+  (Sonnensystem, Sterne, Universum, Strahlungshaushalt) bleibt draußen.
+- **RS und GY ordnen verschieden ein:** Elektrizitätslehre und Magnetismus liegen
+  im Gymnasium in 7/8, in der Regelschule in 9/10 (`blockRS`); »Elektrische Energie
+  und Leistung im Alltag« ist im GY ein Bereich Energie, in der RS Elektrizitätslehre.
+  Darum matcht das Kapitel über den Lernbereich, nicht den Bereich.
+- **Kl. 5/6** ist in Thüringen »Natur und Technik«; dieser Lehrplan fehlt im
+  Datenbestand. Die vier Kapitel dafür sind Platzhalter ohne Karten (gleiche
+  Pipeline, sobald das PDF da ist). **Kl. 11/12** (Kursstufe) ebenfalls.
+
+## 4. Neue Rechenwerke (Lücken gegenüber v2)
+
+| Kapitel | Was fehlt | Aufwand |
+|---|---|---|
+| Magnetismus/Induktion | Magnet, Spule, Eisenkern, Fluss, ΔΦ/Δt, Lenz, Trafo, Dynamo-Brücke | mittel |
+| Elektrostatik | Ladung, Elektroskop, Feld (Kl. 8) | klein |
+| Wärme | Bimetall, Aggregatzustände, Wasserbad, Wärmeübertragung sichtbar | mittel |
+| Halbleiter | Diode, LED, Solarzelle, LDR als Kennlinien-Bauteile in `netz.ts` | klein |
+| Wellen | 1D-Wellenseil, Interferenz, Töne (Mikrofon, Stimmgabel) | mittel |
+| Kernphysik | Präparat, Zählrohr, Zerfall (Zufall, Halbwertszeit), Abschirmung | klein |
+| Gas/Dampf | Kolben, ideales Gas, Carnot-Kreis, Dampfmaschine | mittel |
+| Messgeräte | Voltmeter, Amperemeter, Lichtschranke, Stoppuhr, Thermometer, Kraftmesser | klein |
+
+## 5. Aussehen (three.js)
+
+Dunkles Labor, Diorama auf einem Tisch mit leichtem Tilt-Shift, PBR-Material.
+Strahlen als leuchtende Volumen mit Bloom; Strom als wandernde Lichtpunkte im
+Kabel; Wärme als Glühfarbe nach Planck und Flimmern über heißen Teilen;
+Feldlinien als Partikel. Ablauf: Box2D rechnet in `x/y`, die Szene bekommt aus
+Teilmaß + Tiefe (`TIEFE` in `material.ts`) einen Körper. Ohne WebGL bleibt der
+Baukasten bedienbar (wie in v2, Test in jsdom). Schwere Modelle:
+`docs/physik-modelle-auftrag.md`.
+
+## 6. Reihenfolge
+
+1. **Übernahme** (erledigt): v2 als Modul `physik`, Tests, Lehrplan-Tabelle.
+2. **Ereignisse**: `lib/physik/kern/ereignis.ts` (Erzeugung an den Brücken) + Tests,
+   Pin-Icons + Karte in der Oberfläche, Zeitleiste mit Spulen.
+3. **three.js-Bühne**: Pixi → three.js (Teile, Verbinder, Strahlen, Glühen), Pixi-Pfad als Rückfall.
+4. **Erste Kette** (Kugel → Hebel → Schalter → Lampe → Brennglas → Bimetall → Glocke),
+   Energiebuch.
+5. **Kapitel nach Lehrplan** in der Reihenfolge Kl. 7/8 → 9/10, je Kapitel: Bauteile,
+   Bauplan, Aufgabe, Test.
+6. **Modi**: Aufgaben mit Sternen (Challenges), Teilesätze je Klasse (Verfügbarkeit),
+   Live-Sitzung (geteilte Ketten per Code, Beitritt über `useSimZugang`).
+7. **Lexi-Rundgänge** je Kapitel (`lexi.json`), README, Wiki.
+
+## 7. Offen
+
+- Natur-und-Technik-Lehrplan 5/6 (PDF) und ggf. Kursstufe 11/12.
+- Schwere Modelle auf dem großen Rechner (Auftragsdatei).
+- Ob Box2D in 60-Hz-Takten für Ketten mit > 300 Körpern in einen Web Worker muss
+  (v2 misst: 300 Körper = 40 % Echtzeit).

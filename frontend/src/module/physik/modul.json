@@ -1,0 +1,31 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "physik",
+  "titel": "Physiklabor",
+  "icon": "🔬",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/physik",
+  "beschreibung": "Ein Baukasten, in dem alles zusammenwirkt: Mechanik, Strom, Wärme und Licht in einer Kettenreaktion. Bauen, zusehen, auf Ereignisse klicken und nachrechnen.",
+  "farbe": "#2dd4bf",
+  "reihenfolge": 240,
+  "faecher": [
+    "Physik"
+  ],
+  "komponente": "@/components/physik/Physiklabor",
+  "ansicht": "@/lib/physik/sitzung#physikAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "hilfe": {
+    "intro": "Ein Baukasten an der Lochwand: aus Brettern, Stangen, Klötzen, Murmeln, Scheiben und Massestücken, verbunden mit Achsen, Schrauben, Seilen und Federn, baut man Pendel, Hebel, Flaschenzüge oder ein Trebuchet. Dazu kommen Strom, Wärme und Licht.",
+    "sections": [
+      {
+        "label": "🛠️ Bauen · 🧪 Versuch",
+        "text": "Im Bauen steht alles still. Im Versuch wird aus dem Aufbau eine Welt, und die Uhr läuft."
+      }
+    ]
+  }
+}
