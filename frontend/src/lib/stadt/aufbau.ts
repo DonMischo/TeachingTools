@@ -18,7 +18,7 @@ import type { P } from "./geometrie";
 import { BAUTEN, ZONEN, type BauTyp, type HausArt, type Stil } from "./modell";
 import { BAUPLAENE, pruefeOrt, type Bewertung, type Ort } from "./bauen";
 import {
-  ANBIETER, ARBEITSLOS, aufStufen, baustoffe, EINFUHR, KETTE, LAGER_MAX, LUXUS, LUXUS_JE, START_LAGER, WAREN, ZIEGEL_JE_BUERGERHAUS, ERLOES_JE_STELLE, ERWERBSQUOTE, KUNDEN, grundVon, kosten, METER_JE_MINUTE, NAHRUNG_JE_HOF, palette, SCHICHTEN, SEKTOREN, SELBST, START_TALER, STELLEN, steuern,
+  ANBIETER, ARBEITSLOS, aufStufen, baustoffe, EINFUHR, KETTE, LAGER_MAX, LUXUS, LUXUS_JE, START_LAGER, WAREN, ZIEGEL_JE_BUERGERHAUS, ERLOES_JE_STELLE, ERWERBSQUOTE, FERNMARKT, KUNDEN, grundVon, kosten, METER_JE_MINUTE, NAHRUNG_JE_HOF, palette, SCHICHTEN, SEKTOREN, SELBST, START_TALER, STELLEN, steuern,
   TROCKEN_KOSTEN, unterhalt, VORRANG, VORSTUFE, zentrumTyp, type Gut, type Sektor, type Ware,
 } from "./aufbauRegeln";
 
@@ -70,8 +70,11 @@ export interface Welt {
   version: { strassen: number; haeuser: number; bauten: number };
   /** Lager am Markt: Baustoffe und Waren */
   lager: Record<Ware, number>;
-  /** letzter Schritt: erzeugt und verbraucht je Ware (nicht gespeichert) */
-  fluss?: Record<Ware, { plus: number; minus: number }>;
+  /**
+   * letzter Schritt je Ware (nicht gespeichert): plus/minus = Lagerveränderung samt Handel; erzeugt/verbraucht =
+   * was Betriebe und Bürger gemacht und gebraucht haben (ohne Handel, erzeugt auch bei vollem Lager)
+   */
+  fluss?: Record<Ware, { plus: number; minus: number; erzeugt: number; verbraucht: number }>;
   /** Betriebe, denen ein Rohstoff fehlt (nicht gespeichert) */
   stillstand?: Set<number>;
   /** Anteil der Bürger, die Bier und Tuch bekommen (0…1; nicht gespeichert) */
@@ -196,11 +199,16 @@ function werkstatt(w: Welt, bes: Besetzung, typ: BauTyp, max: number) {
 
 /**
  * Verkauf der Werkstätten: jeder laufende Betrieb verdient je besetzter Stelle, solange die Kundschaft reicht.
- * Gleiche Betriebe teilen sich die Kunden (Absatz < 100 %); ohne Vorstufe (Bäckerei ohne Mühle) kein Verkauf,
- * je Mühle beliefert sie höchstens zwei Bäckereien.
+ * Gleiche Betriebe teilen sich zuerst die Kunden der Stadt (Absatz < 100 %). Was die Stadt nicht abnimmt, geht mit
+ * laufendem Kontor in den Fernmarkt — begrenzt (FERNMARKT) und nur zu 80 % des Preises. Ohne Vorstufe (Bäckerei
+ * ohne Mühle) kein Verkauf, je Mühle beliefert sie höchstens zwei Bäckereien.
+ * `fern` = Anteil der Kundschaft aus dem Fernmarkt.
  */
-export function gewerbe(w: Welt, bes = besetzung(w)): { summe: number; je: Map<number, { absatz: number; ertrag: number; grund?: string }> } {
-  const je = new Map<number, { absatz: number; ertrag: number; grund?: string }>();
+type Verkauf = { absatz: number; ertrag: number; fern: number; grund?: string };
+export function gewerbe(w: Welt, bes = besetzung(w)): { summe: number; je: Map<number, Verkauf> } {
+  const je = new Map<number, Verkauf>();
+  // der Fernmarkt öffnet sich mit dem Verkehr, den Kontor (und Verladehafen) tragen können — das ist der Stand des letzten Handelsschritts
+  const oeffnung = Math.min(1, (w.handelStand?.kapazitaet ?? 0) / FERNMARKT.voll);
   let summe = 0;
   for (const typ of Object.keys(KUNDEN) as BauTyp[]) {
     const liste = w.bauten.filter(b => b.bau === typ && !b.dorf).sort((a, b) => (bes.quote.get(b.id) ?? 0) - (bes.quote.get(a.id) ?? 0) || a.id - b.id);
@@ -209,12 +217,14 @@ export function gewerbe(w: Welt, bes = besetzung(w)): { summe: number; je: Map<n
     const vor = typ === "baecker" ? VORSTUFE[typ] : undefined;
     const erlaubt = vor ? 2 * w.bauten.filter(b => b.bau === vor && laeuft(bes, b)).length : Infinity;
     const aktiv = liste.filter((b, k) => laeuft(bes, b) && !w.stillstand?.has(b.id) && k < erlaubt);
-    const absatz = aktiv.length ? Math.min(1, w.einwohner / (aktiv.length * KUNDEN[typ]!)) : 0;
+    const bedarf = aktiv.length * KUNDEN[typ]!;
+    const stadt = Math.min(bedarf, w.einwohner), fern = Math.min(bedarf - stadt, KUNDEN[typ]! * FERNMARKT.maxKunden * oeffnung);
+    const absatz = bedarf ? (stadt + fern * FERNMARKT.preis) / bedarf : 0, fernAnteil = bedarf ? fern / bedarf : 0;
     for (const b of liste) {
       const q = bes.quote.get(b.id) ?? 0;
-      if (!aktiv.includes(b)) { je.set(b.id, { absatz: 0, ertrag: 0, grund: b.still !== undefined ? "stillgelegt" : !laeuft(bes, b) ? "kein Personal" : w.stillstand?.has(b.id) ? "Rohstoff fehlt" : `keine ${BAUTEN[vor!].label}` }); continue; }
+      if (!aktiv.includes(b)) { je.set(b.id, { absatz: 0, ertrag: 0, fern: 0, grund: b.still !== undefined ? "stillgelegt" : !laeuft(bes, b) ? "kein Personal" : w.stillstand?.has(b.id) ? "Rohstoff fehlt" : `keine ${BAUTEN[vor!].label}` }); continue; }
       const ertrag = ERLOES_JE_STELLE * STELLEN[typ]!.n * q * absatz;
-      je.set(b.id, { absatz, ertrag });
+      je.set(b.id, { absatz, ertrag, fern: fernAnteil });
       summe += ertrag;
     }
   }
@@ -227,7 +237,7 @@ export function gewerbe(w: Welt, bes = besetzung(w)): { summe: number; je: Map<n
  * und Tuch.
  */
 export function produziere(w: Welt) {
-  const bes = besetzung(w), fluss = Object.fromEntries(Object.keys(WAREN).map(k => [k, { plus: 0, minus: 0 }])) as Record<Ware, { plus: number; minus: number }>;
+  const bes = besetzung(w), fluss = Object.fromEntries(Object.keys(WAREN).map(k => [k, { plus: 0, minus: 0, erzeugt: 0, verbraucht: 0 }])) as NonNullable<Welt["fluss"]>;
   const still = new Set<number>();
   const betriebe = w.bauten.filter(b => KETTE[b.bau] && !b.dorf).sort((a, b) => (KETTE[a.bau]!.ein ? 1 : 0) - (KETTE[b.bau]!.ein ? 1 : 0) || a.id - b.id);
   for (const b of betriebe) {
@@ -235,8 +245,8 @@ export function produziere(w: Welt) {
     if (q < 0.5) continue;
     const f = q * (k.ein ? 1 : b.faktor);
     if (k.ein && (Object.entries(k.ein) as [Ware, number][]).some(([wa, x]) => w.lager[wa] < x * f)) { still.add(b.id); continue; }
-    for (const [wa, x] of Object.entries(k.ein ?? {}) as [Ware, number][]) { w.lager[wa] -= x * f; fluss[wa].minus += x * f; }
-    for (const [wa, x] of Object.entries(k.aus ?? {}) as [Ware, number][]) { const neu = Math.min(LAGER_MAX, w.lager[wa] + x * f); fluss[wa].plus += neu - w.lager[wa]; w.lager[wa] = neu; }
+    for (const [wa, x] of Object.entries(k.ein ?? {}) as [Ware, number][]) { w.lager[wa] -= x * f; fluss[wa].minus += x * f; fluss[wa].verbraucht += x * f; }
+    for (const [wa, x] of Object.entries(k.aus ?? {}) as [Ware, number][]) { const neu = Math.min(LAGER_MAX, w.lager[wa] + x * f); fluss[wa].plus += neu - w.lager[wa]; fluss[wa].erzeugt += x * f; w.lager[wa] = neu; }
   }
   // Bürger wollen Bier und Tuch (nur, wenn der Stadttyp sie überhaupt herstellen kann)
   const buerger = w.haeuser.filter(h => h.schicht === 2).reduce((a, h) => a + h.bewohner, 0);
@@ -245,7 +255,7 @@ export function produziere(w: Welt) {
   let luxus = 1;
   for (const wa of gibt) {
     const brauch = buerger / LUXUS_JE, da = Math.min(brauch, w.lager[wa]);
-    w.lager[wa] -= da; fluss[wa].minus += da;
+    w.lager[wa] -= da; fluss[wa].minus += da; fluss[wa].verbraucht += da;
     if (brauch > 0) luxus = Math.min(luxus, da / brauch);
   }
   w.fluss = fluss; w.stillstand = still; w.luxus = gibt.length ? luxus : 1;

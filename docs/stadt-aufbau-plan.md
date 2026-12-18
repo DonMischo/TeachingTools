@@ -261,3 +261,13 @@ Felder kaum sichtbar, kein Holz. Plan in drei Schritten, jeder für sich spielba
   (Wald), Steinbruch (Hang), Lehmgrube (Wassernähe); Bürgerhäuser brauchen 4 Ziegel, Bürger Bier und Tuch.
 - Offen: eigene Blender-Modelle für die neuen Betriebe (bisher geliehene Modelle bzw. Kästen), Holzfäller lichten den
   Wald sichtbar, Industriestufe (Erz, Kohle, Hütte).
+
+### Fernmarkt und Überschuss (2026-12-18)
+- **Absatz der Werkstätten** (`gewerbe` in `aufbau.ts`): Die Stadt (Einwohner) wird zuerst bedient. Was sie nicht abnimmt, geht mit
+  laufendem Kontor in den **Fernmarkt** (`FERNMARKT` in `aufbauRegeln.ts`): höchstens 3 × `KUNDEN` zusätzliche Kunden je Art
+  (alle Betriebe der Art teilen sie), geöffnet nach dem Verkehr (`handelStand.kapazitaet` / 16: Kontor allein 25 %, mit
+  Verladehafen voll), zu 80 % des Preises. Ohne Kontor bleibt es bei der Stadt. Die Betriebsliste zeigt »davon Fernmarkt n %«.
+- **Erzeugt / verbraucht / Überschuss** je Ware und Schritt (`Welt.fluss.erzeugt/verbraucht`, ohne Handel, auch bei vollem Lager).
+  Die Handelstabelle zeigt sie und hat je Ware ein Zahlenfeld (− verkaufen, + kaufen), 📤 »Überschuss verkaufen« und
+  »Alle Überschüsse verkaufen«. Das Handelsergebnis steht jetzt in der Geld-Bilanz (Kopfzeile, Übersicht, Statusleiste).
+- Nur die klassische Fassung; die »neue« (`lib/stadt/neu/`) hat eine eigene Wirtschaft (volle Lager gehen automatisch nach außen).

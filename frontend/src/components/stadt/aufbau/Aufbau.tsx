@@ -493,7 +493,7 @@ export default function Aufbau({ g, stil, setStil, aktiv = true, speicherSchlues
     return [...gebraucht].filter(x => da.has(x)).map(x => ({ gut: x, anteil: stadtHaeuser.filter(h => abd.get(x)?.[h.tor]).length / stadtHaeuser.length }));
   })();
   const schichten = SCHICHTEN.map((sch, k) => ({ name: sch.name, leute: w.haeuser.filter(h => h.schicht === k).reduce((a2, h) => a2 + h.bewohner, 0) })).filter(x => x.leute);
-  const netto = w.bilanz.steuern - w.bilanz.unterhalt;
+  const netto = w.bilanz.steuern - w.bilanz.unterhalt + (w.bilanz.handel ?? 0);
   const bes = besetzung(w);
   const erwerb = Object.values(bes.sektoren).reduce((a2, x) => a2 + x, 0);
   const offen = bes.fehlend.map((n, k) => ({ n: Math.round(n), name: SCHICHTEN[k].name })).filter(x => x.n > 0);
@@ -594,7 +594,7 @@ export default function Aufbau({ g, stil, setStil, aktiv = true, speicherSchlues
             <div className="rounded-lg bg-surface-hover/60 p-2">
               <div className="font-bold">💰 {zahl(w.taler)} Taler</div>
               <div className={netto >= 0 ? "text-ok" : "text-bad"}>{netto >= 0 ? "+" : ""}{netto.toFixed(1).replace(".", ",")} je Schritt</div>
-              <div className="text-muted">Steuern {w.bilanz.steuern.toFixed(1).replace(".", ",")} · Unterhalt {w.bilanz.unterhalt.toFixed(1).replace(".", ",")}</div>
+              <div className="text-muted">Steuern {w.bilanz.steuern.toFixed(1).replace(".", ",")} · Unterhalt {w.bilanz.unterhalt.toFixed(1).replace(".", ",")}{w.bilanz.handel ? ` · Handel ${w.bilanz.handel > 0 ? "+" : ""}${w.bilanz.handel.toFixed(1).replace(".", ",")}` : ""}</div>
             </div>
             <div className="rounded-lg bg-surface-hover/60 p-2">
               <div className="font-bold">🌾 Nahrung {zahl(w.bilanz.nahrung)}</div>
@@ -764,6 +764,7 @@ const ENGPASS = {
 function Uebersicht({ w, zu, aendern }: { w: Welt; zu: () => void; aendern: (f: (x: Welt) => void) => void }) {
   const geld = geldDetails(w), nah = nahrungsDetails(w), bes = besetzung(w), verk = gewerbe(w, bes);
   const f = (x: number) => x.toFixed(1).replace(".", ",");
+  const geldNetto = geld.steuern - geld.unterhalt + (w.bilanz.handel ?? 0);
   const betriebe = w.bauten.filter(b => STELLEN[b.bau] && !b.dorf);
   return (
     <div className="absolute inset-x-4 top-12 z-10 max-h-[75%] overflow-auto rounded-xl border border-line bg-surface/97 p-3 text-xs shadow-xl">
@@ -773,7 +774,7 @@ function Uebersicht({ w, zu, aendern }: { w: Welt; zu: () => void; aendern: (f: 
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <section>
-          <div className="mb-1 font-bold">💰 Geld je Schritt: {geld.steuern - geld.unterhalt >= 0 ? "+" : ""}{f(geld.steuern - geld.unterhalt)}</div>
+          <div className="mb-1 font-bold">💰 Geld je Schritt: {geldNetto >= 0 ? "+" : ""}{f(geldNetto)}</div>
           {geld.steuernJe.map((x, k) => x > 0.05 && <div key={k} className="flex justify-between"><span>Steuern {SCHICHTEN[k].name}</span><span className="text-ok">+{f(x)}</span></div>)}
           {geld.verkauf > 0.05 && <div className="flex justify-between"><span>Verkauf der Werkstätten</span><span className="text-ok">+{f(geld.verkauf)}</span></div>}
           <div className="flex justify-between text-muted"><span>Zufriedenheit · Handel (Weberei)</span><span>{Math.round(geld.zufriedenheit * 100)} % · +{Math.round(geld.handel * 100)} %</span></div>
@@ -828,7 +829,7 @@ function Uebersicht({ w, zu, aendern }: { w: Welt; zu: () => void; aendern: (f: 
             const q = bes.quote.get(b.id) ?? 1, v = verk.je.get(b.id);
             if (b.still !== undefined) return <div key={b.id} className="flex justify-between gap-2"><span>{BAUTEN[b.bau].icon} {BAUTEN[b.bau].label}</span><span className="text-[#ca8a04]">{zustandText(b)}</span></div>;
           return <div key={b.id} className="flex justify-between gap-2"><span>{BAUTEN[b.bau].icon} {BAUTEN[b.bau].label}</span><span className={q >= 1 ? "text-ok" : q >= 0.5 ? "text-[#ca8a04]" : "text-bad"}>{Math.round(q * 100)} % besetzt{q < 0.5 ? " · steht still" : w.stillstand?.has(b.id) ? " · Rohstoff fehlt" : ""}
-              {v && (v.grund ? <span className="text-bad"> · verkauft nichts ({v.grund})</span> : <span className={v.absatz < 0.7 ? "text-[#ca8a04]" : "text-muted"}> · Absatz {Math.round(v.absatz * 100)} % · +{f(v.ertrag)}</span>)}</span></div>;
+              {v && (v.grund ? <span className="text-bad"> · verkauft nichts ({v.grund})</span> : <span className={v.absatz < 0.7 ? "text-[#ca8a04]" : "text-muted"} title="Stadt zuerst; was sie nicht abnimmt, geht mit Kontor in den begrenzten Fernmarkt (80 % Preis)"> · Absatz {Math.round(v.absatz * 100)} %{v.fern > 0.005 ? ` (davon Fernmarkt ${Math.round(v.fern * 100)} %)` : ""} · +{f(v.ertrag)}</span>)}</span></div>;
           })}
         </section>
       </div>
@@ -851,17 +852,26 @@ function Handel({ w, aendern }: { w: Welt; aendern: (f: (x: Welt) => void) => vo
       ) : (
         <p className="text-muted">{st.kontore} Kontor{st.kontore > 1 ? "e" : ""} (je {HANDEL.jeKontor} mit Fuhrwerken){st.haefen ? ` · ${st.haefen} Verladehafen mit Kähnen (je ${HANDEL.jeHafen})` : " · ⚓ Verladehafen am Fluss bringt Kähne dazu"}. Einkauf kostet das Doppelte des Grundpreises — selbst herstellen ist billiger.</p>
       )}
-      <div className="mt-1 grid grid-cols-[1fr_auto_auto_auto] items-center gap-x-3 gap-y-0.5">
-        <span className="text-muted">Ware</span><span className="text-muted">Kauf / Verkauf je Stück</span><span className="text-muted">Auftrag je Schritt</span><span className="text-muted">zuletzt</span>
+      <p className="mt-1 text-muted">Verkaufst du, was die Stadt nicht braucht (Überschuss), steigt dein Geld. Der Überschuss ist, was Betriebe je Schritt mehr erzeugen als Betriebe und Bürger verbrauchen. Auftrag: − verkaufen, + kaufen.</p>
+      <button className="chip mt-1" onClick={() => aendern(x => { for (const wa of Object.keys(WAREN) as Ware[]) { const fl = x.fluss?.[wa], ue = Math.floor((fl?.erzeugt ?? 0) - (fl?.verbraucht ?? 0) + 1e-9); if (ue >= 1) setzeAuftrag(x, wa, -ue); } })}>📤 Alle Überschüsse verkaufen</button>
+      <div className="mt-1 grid grid-cols-[1fr_auto_auto_auto_auto_auto_auto] items-center gap-x-3 gap-y-0.5">
+        <span className="text-muted">Ware (Lager)</span><span className="text-muted" title="erzeugt je Schritt">erzeugt</span><span className="text-muted" title="verbraucht je Schritt (Betriebe und Bürger)">verbraucht</span><span className="text-muted" title="erzeugt minus verbraucht">Überschuss</span><span className="text-muted">Kauf / Verkauf je Stück</span><span className="text-muted">Auftrag je Schritt</span><span className="text-muted">zuletzt</span>
         {(Object.keys(WAREN) as Ware[]).map(wa => {
-          const a = w.handel[wa] ?? 0, zuletzt = st?.je[wa];
+          const a = w.handel[wa] ?? 0, zuletzt = st?.je[wa], fl = w.fluss?.[wa];
+          const erz = fl?.erzeugt ?? 0, verb = fl?.verbraucht ?? 0, ue = erz - verb, ueGanz = Math.floor(ue + 1e-9);
           return [
             <span key={`n${wa}`}>{WAREN[wa].icon} {WAREN[wa].label} <span className="text-muted">({Math.floor(w.lager[wa])})</span></span>,
+            <span key={`e${wa}`} className="text-right text-muted">{erz > 0.005 ? f(erz) : "—"}</span>,
+            <span key={`v${wa}`} className="text-right text-muted">{verb > 0.005 ? f(verb) : "—"}</span>,
+            <span key={`u${wa}`} className={`text-right font-bold ${ue > 0.005 ? "text-ok" : ue < -0.005 ? "text-bad" : "text-muted"}`}>{Math.abs(ue) > 0.005 ? `${ue > 0 ? "+" : ""}${f(ue)}` : "—"}</span>,
             <span key={`p${wa}`} className="text-muted">{f(kaufpreis(wa))} / {f(verkaufspreis(wa))}</span>,
             <span key={`a${wa}`} className="flex items-center gap-1">
               <button className="chip px-1.5 py-0" aria-label={`${WAREN[wa].label} weniger kaufen / mehr verkaufen`} onClick={() => aendern(x => setzeAuftrag(x, wa, a - 1))}>−</button>
-              <span className={`w-16 text-center ${a > 0 ? "text-bad" : a < 0 ? "text-ok" : "text-muted"}`}>{a > 0 ? `kauf ${a}` : a < 0 ? `verk. ${-a}` : "—"}</span>
+              <input type="number" min={-HANDEL.maxAuftrag} max={HANDEL.maxAuftrag} step={1} value={a} aria-label={`${WAREN[wa].label}: Auftrag je Schritt (− verkaufen, + kaufen)`}
+                className={`w-14 rounded border border-line bg-surface px-1 text-center ${a > 0 ? "text-bad" : a < 0 ? "text-ok" : "text-muted"}`}
+                onChange={e => { const v = Number.parseInt(e.target.value, 10); aendern(x => setzeAuftrag(x, wa, Number.isNaN(v) ? 0 : v)); }} />
               <button className="chip px-1.5 py-0" aria-label={`${WAREN[wa].label} mehr kaufen / weniger verkaufen`} onClick={() => aendern(x => setzeAuftrag(x, wa, a + 1))}>+</button>
+              <button className="chip px-1.5 py-0" disabled={ueGanz < 1} title="den Überschuss je Schritt verkaufen" aria-label={`${WAREN[wa].label}: Überschuss verkaufen`} onClick={() => aendern(x => setzeAuftrag(x, wa, -ueGanz))}>📤</button>
             </span>,
             <span key={`z${wa}`} className="text-muted">{zuletzt ? `${zuletzt > 0 ? "+" : ""}${f(zuletzt)}` : ""}</span>,
           ];

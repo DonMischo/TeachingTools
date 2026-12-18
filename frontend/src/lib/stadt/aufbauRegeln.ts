@@ -97,6 +97,13 @@ export const ERLOES_JE_STELLE = 0.25;
 export const KUNDEN: Partial<Record<BauTyp, number>> = {
   muehle: 300, baecker: 150, brauerei: 300, schmiede: 250, zimmerei: 250, weberei: 400,
 };
+/**
+ * Fernmarkt: Was die Stadt nicht selbst abnimmt, verkauft ein laufendes Kontor in die Ferne. Der Weltmarkt ist
+ * begrenzt: je Art höchstens `maxKunden` × KUNDEN zusätzliche Kunden (alle Betriebe der Art teilen sie), und er
+ * öffnet sich erst mit dem Verkehr — voll bei `voll` Waren je Schritt (Kontor allein 4, mit Verladehafen 16).
+ * Fernkunden zahlen nur `preis` des Stadtpreises.
+ */
+export const FERNMARKT = { maxKunden: 3, voll: 16, preis: 0.8 };
 
 /**
  * Selbstständige je Schicht als Anteil der Stadtbevölkerung (Handwerker in der eigenen Werkstatt, Kaufleute,
