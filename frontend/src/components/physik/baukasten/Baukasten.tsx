@@ -46,6 +46,8 @@ import { useLiveZugang } from "@/hooks/useLiveZugang";
 import { FREI, aufgabeErlaubt, bauplanErlaubt, teilErlaubt, type Vorgabe } from "@/lib/physik/klasse";
 import { pruefe, type Aufgabe, type Pruefung, type Sterne } from "@/lib/physik/aufgaben";
 import { useGemerkt } from "@/hooks/useGemerkt";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 import { useSimStand } from "@/hooks/useSimStand";
 import { geloest as standGeloest, leererSimStand, type SimStand } from "@/lib/simStand";
 import { mitSternen } from "@/lib/physik/sitzung";
@@ -111,6 +113,9 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
   // Die Übergänge zwischen den Rechenwerken: Pins, Karte, Zeitleiste.
   const [ereignisse, setEreignisse] = useState<LaborEreignis[]>([]);
   const [gewaehlteE, setGewaehlteE] = useState<number | null>(null);
+  // Lexis Rundgänge (src/module/physik/lexi.json)
+  const lexi = useLexiEreignis();
+  useLexiOrt(versuch ? "versuch" : "bauen");
   const [ansicht3d, setAnsicht3d] = useState(false);
   const [feldbild, setFeldbild] = useState(false);
   // Aufgaben: welche gerade gilt, wie die letzte Prüfung ausfiel, und die Sterne je Person.
@@ -594,6 +599,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
   /** Den Versuch bis zur Zeit `t` neu aufbauen — gleicher Aufbau, gleiche Eingaben, gleicher Verlauf. */
   const springe = (t: number) => {
     const start = aufbauStart.current, a = ablauf.current;
+    lexi(ereignisName("erkundet", "spulen"));
     if (!start || !a || !a.spulbar) return;
     setLaeuft(false);
     const aufz = new Aufzeichnung(messgroessen(start));
@@ -733,7 +739,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
             </button>
             <button onClick={() => { setDurchlauf(d => d + 1); setLaeuft(true); }} className={knopf}>⏮️ Von vorn</button>
             {aufbau.teile.some(t => t.art === "magnet" || t.art === "spule") && (
-              <button onClick={() => setFeldbild(x => !x)} aria-pressed={feldbild} disabled={schaltplan || ansicht3d}
+              <button onClick={() => { if (!feldbild) lexi(ereignisName("erkundet", "feldbild")); setFeldbild(x => !x); }} aria-pressed={feldbild} disabled={schaltplan || ansicht3d}
                 className={`${knopf} disabled:opacity-40 ${feldbild ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
                 title="Eisenfeilspäne: zeigt das Magnetfeld (2D)">
                 🧲 Feld
@@ -880,7 +886,8 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
             )}
             {versuch && (
               <Pins ereignisse={ereignisse} blick={blick} jetzt={welt.current?.t ?? 0}
-                gewaehlt={gewaehlteE} onWaehle={setGewaehlteE} />
+                gewaehlt={gewaehlteE}
+                onWaehle={n => { if (n !== null) lexi(ereignisName("erkundet", "ereignis")); setGewaehlteE(n); }} />
             )}
             {aufbau.teile.length === 0 && !versuch && (
               <p className="absolute inset-0 flex items-center justify-center pointer-events-none text-sm text-muted text-center px-6">

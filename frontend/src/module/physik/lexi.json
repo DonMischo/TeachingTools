@@ -1,0 +1,72 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Von der Kugel zur Glocke",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Im Physiklabor baust du Maschinen, in denen alles zusammenwirkt: Mechanik, Strom, Wärme, Licht und Magnete. Links liegen die Teile, darunter die fertigen Baupläne.",
+          "achte": "Wähle links unter »Baupläne« die »Kettenreaktion« und tippe auf die Wand."
+        },
+        {
+          "id": "versuch",
+          "titel": "Zusehen",
+          "text": "Gebaut wird oben bei »Bauen«. Wenn alles steht, wechselst du auf »Versuch«. Dann läuft die Zeit, und die Physik rechnet mit.",
+          "achte": "Tippe oben auf »Versuch« und sieh zu, wie die Kugel das Brett kippt."
+        },
+        {
+          "id": "ereignis",
+          "titel": "Wo etwas übergibt",
+          "text": "Jedes Mal, wenn eine Sache etwas an eine andere weitergibt, erscheint ein kleines Symbol: ein Stoß, ein Kontakt, Strom, Licht, Wärme oder ein Ton. Es zeigt dir die Rechnung dahinter.",
+          "achte": "Tippe ein Symbol an. Welche Formel steht in der Karte, und welche Zahlen sind eingesetzt?",
+          "bei": "erkundet:ereignis"
+        },
+        {
+          "id": "spulen",
+          "titel": "Zurückspulen",
+          "text": "Unten läuft die Zeitleiste mit allen Ereignissen. Du kannst an jede Stelle zurückspringen und noch einmal hinschauen.",
+          "achte": "Zieh den Regler »Spulen« ein Stück zurück oder tippe ein Ereignis in der Zeitleiste an.",
+          "bei": "erkundet:spulen"
+        },
+        {
+          "id": "energie",
+          "titel": "Wohin ging die Energie?",
+          "text": "Das Energiebuch zeigt, wie viel Energie die Batterie abgegeben hat und wo sie gelandet ist: als Bewegung, Licht oder Wärme. Nichts geht verloren, es wird nur umgewandelt.",
+          "achte": "Such das Energiebuch unter der Bühne. Wie viel Prozent der Batterie sind am Ende Wärme?"
+        },
+        {
+          "id": "aufgaben",
+          "titel": "Jetzt du",
+          "text": "Mit »Aufgaben« bekommst du Ziele, zum Beispiel »Läute die Glocke«. Ein Stern gibt es fürs Schaffen, zwei fürs Sparen und drei für den eleganten Weg. Gebaut wird mit freien Teilen, dein Tisch ist leer."
+        }
+      ]
+    },
+    {
+      "id": "induktion",
+      "titel": "Strom aus Bewegung",
+      "schritte": [
+        {
+          "id": "bauplan",
+          "titel": "Magnet über Spule",
+          "text": "Ein Magnet hängt an einem Seil und schwingt über eine Spule. Es gibt keine Batterie, und trotzdem kann Strom fließen.",
+          "achte": "Wähle den Bauplan »Magnet über Spule«, tippe auf die Wand und starte den Versuch."
+        },
+        {
+          "id": "feld",
+          "titel": "Das Feld sehen",
+          "text": "Eisenfeilspäne legen sich längs der Feldlinien. So siehst du, wie das Magnetfeld des Magneten durch die Spule geht, während er schwingt.",
+          "achte": "Tippe oben im Versuch auf »Feld«. Wo laufen die Striche dichter zusammen?",
+          "bei": "erkundet:feldbild"
+        },
+        {
+          "id": "lenz",
+          "titel": "Die Spule bremst",
+          "text": "Ändert sich das Feld in der Spule, entsteht eine Spannung: U = −N · ΔΦ/Δt. Der Strom, der fließt, bremst den Magneten wieder ab. Das ist die Regel von Lenz, und es ist Energieerhaltung: Was dem Magneten fehlt, wird im Draht Wärme.",
+          "achte": "Öffne den Schalter im Versuch. Schwingt der Magnet danach länger?"
+        }
+      ]
+    }
+  ]
+}

@@ -105,6 +105,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Sonnensystem** — 3D-Modell mit echten Bahnen und Mehrspieler-Flugmodus
 - **Stromkreise** — Schaltungen bauen und rechnen, Schaltplan oder realistisch, Wassermodell
 - **Druck und Strömung** — Wasser und Luft in Rohren, gerechnet wie ein Stromkreis
+- **Physiklabor** — Baukasten, in dem Mechanik, Strom, Wärme, Licht und Magnetismus zusammenwirken (ein Box2D-Löser, 2D und 3D); Kettenreaktionen bauen, jede Übergabe anklicken und nachrechnen, zurückspulen, Energiebuch; Aufgaben mit Sternen, Teile und Aufgaben je Klasse freigeben, Kettenbörse in der Sitzung
 - **Periodensystem** — alle 118 Elemente mit Steckbrief und PSE-Rallye
 - **Atommodelle** — fünf Atommodelle, Bindungs- und Lewis-Labor, Teilchenmodell
 - **Strukturformeln** — IUPAC-Namen eintippen, Strukturformel und 3D-Modell entstehen

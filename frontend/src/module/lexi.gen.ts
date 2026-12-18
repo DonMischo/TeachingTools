@@ -33,6 +33,7 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "medien": () => import("./medien/lexi.json"),
   "nachbarzahlen": () => import("./nachbarzahlen/lexi.json"),
   "pcbau": () => import("./pcbau/lexi.json"),
+  "physik": () => import("./physik/lexi.json"),
   "pixel": () => import("./pixel/lexi.json"),
   "playalong": () => import("./playalong/lexi.json"),
   "prozent": () => import("./prozent/lexi.json"),
