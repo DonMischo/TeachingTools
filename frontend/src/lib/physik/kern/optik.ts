@@ -29,7 +29,7 @@ const RAUS = 1e-4;
 /** Die optischen Teile: sie lenken Licht um, statt es zu schlucken. */
 export const OPTISCHE_ARTEN = new Set(["linse", "spiegel"]);
 /** Teile, die Licht aussenden. */
-export const LEUCHTENDE_ARTEN = new Set(["strahler", "lampe"]);
+export const LEUCHTENDE_ARTEN = new Set(["strahler", "lampe", "led"]);
 export const istOptisch = (art: string) => OPTISCHE_ARTEN.has(art);
 export const istLeuchte = (art: string) => LEUCHTENDE_ARTEN.has(art);
 
@@ -143,7 +143,7 @@ export class Optik {
   /** Die Strahlen, mit denen eine Leuchte anfängt. */
   private strahlenVon(t: Teil, l: Lage, leistung: number): [Punkt, Punkt, number][] {
     const aus: [Punkt, Punkt, number][] = [];
-    if (t.art === "lampe") {
+    if (t.art === "lampe" || t.art === "led") {
       // Ein Lämpchen strahlt rundum; in der Ebene verteilt sich seine Leistung
       // auf den Umfang, nicht auf die Kugelfläche.
       const n = 16;

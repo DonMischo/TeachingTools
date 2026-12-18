@@ -116,7 +116,7 @@ function elektrisch(
 }
 
 /** Die elektrischen Bauteile — sie hängen am Stromkreis statt am Werkstoff. */
-export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule"]);
+export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led"]);
 export const istElektrisch = (art: TeilArt | string) => ELEKTRISCHE_ARTEN.has(art as TeilArt);
 
 /**
@@ -283,6 +283,16 @@ export const TEILE: TeilTyp[] = [
     { schluessel: "widerstand", name: "Widerstand", einheit: "Ohm", standard: 20, min: 0.5, max: 2000 },
     { schluessel: "nennleistung", name: "Nennleistung", einheit: "W", standard: 1, min: 0.05, max: 100 },
     WIRKUNGSGRAD(0.1),
+  ]),
+  // Halbleiter: ein Strom, der nur in einer Richtung fließt. Anode ist der rechte Anschluss
+  // (das Dreieck zeigt nach links, zur Kathode), die Kennlinie steht in `halbleiter.ts`.
+  elektrisch("diode", "Diode", "➡️", 0.08, 0.04, 0.01, [
+    { schluessel: "fluss", name: "Flussspannung bei 10 mA", einheit: "V", standard: 0.7, min: 0.2, max: 4 },
+  ]),
+  elektrisch("led", "Leuchtdiode", "🔴", 0.06, 0.06, 0.01, [
+    { schluessel: "fluss", name: "Flussspannung bei 10 mA", einheit: "V", standard: 2, min: 0.5, max: 4 },
+    { schluessel: "nennleistung", name: "Volle Helligkeit bei", einheit: "W", standard: 0.04, min: 0.005, max: 1 },
+    WIRKUNGSGRAD(0.25),
   ]),
   elektrisch("strahler", "Strahler", "🔦", 0.1, 0.06, 0.15, [
     { schluessel: "widerstand", name: "Widerstand", einheit: "Ohm", standard: 5, min: 0.5, max: 500 },

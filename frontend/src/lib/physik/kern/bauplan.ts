@@ -198,6 +198,29 @@ function stromkreis(): Aufbau {
 }
 
 /**
+ * Leuchtdiode mit Vorwiderstand.
+ *
+ * 4,5 V an einer LED, die bei 2 V Flussspannung 10 mA zieht: der Widerstand muss
+ * die übrigen 2,5 V tragen — R = U_R / I = 2,5 V / 15 mA ≈ 150 Ω. Ohne ihn
+ * stiege der Strom, bis die Batterie oder die LED aufgibt; die Kennlinie ist so steil,
+ * dass 0,1 V mehr den Strom verzehnfachen.
+ */
+function ledMitVorwiderstand(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.45, y: 2 }, { spannung: 4.5, innenwiderstand: 0.5 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.45, y: 2 });
+  const r = teil(a, "widerstand", { x: -0.1, y: 2 }, { widerstand: 150 });
+  a = festAnDieWand(r.aufbau, r.id, { x: -0.1, y: 2 });
+  const led = teil(a, "led", { x: 0.25, y: 2 }, { fluss: 2 });
+  a = festAnDieWand(led.aufbau, led.id, { x: 0.25, y: 2 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(r.id)).aufbau;
+  // Die Anode ist der rechte Anschluss: der Strom kommt von rechts, durch die LED nach links.
+  a = verbinde(a, "kabel", rechterPol(r.id), rechterPol(led.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(led.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
  * Motor mit Winde: Strom hebt eine Last.
  *
  * Der Aufbau, an dem sich die ganze Kopplung zeigt — schaltet man ein, steigt
@@ -412,6 +435,11 @@ export const BAUPLAENE: Bauplan[] = [
     id: "stromkreis", name: "Stromkreis", icon: "🔌",
     beschreibung: "Batterie, Schalter, Lämpchen. Einschalten — und am Kraftmesser für Strom sieht man U = R · I.",
     aufbau: umDenUrsprung(stromkreis()),
+  },
+  {
+    id: "led", name: "LED mit Vorwiderstand", icon: "🔴",
+    beschreibung: "Eine Leuchtdiode lässt Strom nur in einer Richtung durch und braucht einen Vorwiderstand. Dreh sie um — dann bleibt sie dunkel.",
+    aufbau: umDenUrsprung(ledMitVorwiderstand()),
   },
   {
     id: "motorwinde", name: "Motor mit Winde", icon: "⚡",

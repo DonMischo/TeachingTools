@@ -127,6 +127,7 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "massestueck") return `m = ${formatiere(teilMasse(t), "kg")}`;
   if (t.art === "batterie") return `U = ${formatiere(t.werte.spannung ?? 0, "V")}`;
   if (t.art === "widerstand" || t.art === "lampe") return `R = ${formatiere(t.werte.widerstand ?? 0, "Ohm")}`;
+  if (t.art === "diode" || t.art === "led") return `U_F = ${formatiere(t.werte.fluss ?? 0.7, "V")}`;
   if (t.art === "linse") return `f = ${formatiere(t.werte.brennweite ?? 0, "m")}`;
   if (t.art === "motor") return "M";
   if (t.art === "praeparat") return `T½ = ${formatiere(t.werte.halbwertszeit ?? 8, "s")} · ${["α", "β", "γ"][Math.round(t.werte.art ?? 1)] ?? "β"}`;
@@ -619,7 +620,7 @@ export class Buehne {
     const s = blick.skala;
     const [links, rechts] = pole(t);
 
-    if (t.art === "lampe" && glut > 0) {
+    if ((t.art === "lampe" || t.art === "led") && glut > 0) {
       const m = bild(0, 0);
       const r = (form.b / 2) * s;
       for (const [f, a] of [[2.2, 0.16], [1.5, 0.3], [1, 0.75]] as const) {
@@ -658,6 +659,18 @@ export class Buehne {
       g.circle(m.x, m.y, Math.max(3, b * 0.6 * s)).stroke(strich);
       linie([[-b * 0.42, -h * 0.42], [b * 0.42, h * 0.42]]);
       linie([[-b * 0.42, h * 0.42], [b * 0.42, -h * 0.42]]);
+    } else if (t.art === "diode" || t.art === "led") {
+      // Das Dreieck zeigt in Stromrichtung — von der Anode (rechts) zur Kathode (links) —,
+      // der Balken ist die Kathode.
+      linie([[b * 0.45, -h * 0.7], [b * 0.45, h * 0.7], [-b * 0.4, 0], [b * 0.45, -h * 0.7]]);
+      linie([[-b * 0.4, -h * 0.7], [-b * 0.4, h * 0.7]]);
+      if (t.art === "led") {
+        // Zwei Pfeile, die vom Bauteil wegzeigen: es strahlt.
+        for (const dy of [0.05, 0.4]) {
+          linie([[b * 0.1, h * (1.0 + dy)], [b * 0.55, h * (1.55 + dy)]]);
+          linie([[b * 0.55, h * (1.25 + dy)], [b * 0.55, h * (1.55 + dy)], [b * 0.25, h * (1.55 + dy)]]);
+        }
+      }
     } else if (t.art === "schalter") {
       const zu = (t.werte.geschlossen ?? 1) >= 0.5;
       linie([[-b, 0], [-b * 0.5, 0]]);

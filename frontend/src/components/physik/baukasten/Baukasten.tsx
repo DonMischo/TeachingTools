@@ -288,7 +288,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
     schaltplan,
     leuchten: id => {
       const t = aufbau.teile.find(x => x.id === id);
-      if (t?.art !== "lampe") return 0;
+      if (t?.art !== "lampe" && t?.art !== "led") return 0;
       const p = Math.abs(welt.current?.stromMessung(id).leistung ?? 0);
       return p / Math.max(0.01, t.werte.nennleistung ?? 1);
     },
