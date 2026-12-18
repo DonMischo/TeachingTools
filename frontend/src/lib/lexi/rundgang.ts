@@ -15,7 +15,7 @@ export interface Schritt {
   text: string;
   /** »Achte auf …«: was man in der Sim sehen oder ausprobieren soll. */
   achte?: string;
-  /** Ereignis der Sim, das den Schritt von selbst weiterschaltet (»geloest:speicher«, »erkundet:zoom«). */
+  /** Ereignis, das den Schritt von selbst weiterschaltet (»geloest:speicher«, »erkundet:zoom«, »geaendert:qualitaet«). */
   bei?: string;
   /** Anderer Wortlaut fürs Vorlesen (Zahlen, Zeichen, die man anders spricht). */
   ton?: string;
@@ -34,12 +34,13 @@ export interface LexiDatei { rundgaenge: Rundgang[] }
 export const GRENZEN = { rundgaenge: 20, schritte: 30, kennung: 40, titel: 80, text: 420, achte: 260, ton: 520 } as const;
 
 const KENNUNG = /^[a-z0-9][a-z0-9-]*$/;
-/** Ereignisse, wie die Sim sie meldet: Art, Doppelpunkt, Kennung (geloest:speicher, erkundet:zoom). */
-const EREIGNIS = /^(geloest|erkundet):[A-Za-z0-9_-]{1,40}$/;
+/** Ereignisse: Art, Doppelpunkt, Kennung (geloest:speicher, erkundet:zoom). `geaendert:<kennung>` meldet Lexi selbst,
+ *  wenn jemand einen Regler, ein Auswahlfeld oder einen Schalter verstellt (lib/lexi/aenderung.ts). */
+const EREIGNIS = /^(geloest|erkundet|geaendert):[A-Za-z0-9_-]{1,40}$/;
 /** Etwas, das wie ein HTML-Tag aussieht. Wird als Text gezeigt, soll aber gar nicht erst in den Daten stehen. */
 const TAG = /<\/?[a-zA-Z!][^>]*>/;
 
-export const ereignisName = (art: "geloest" | "erkundet", kennung: string) => `${art}:${kennung}`;
+export const ereignisName = (art: "geloest" | "erkundet" | "geaendert", kennung: string) => `${art}:${kennung}`;
 
 const istText = (x: unknown, max: number, min = 1): x is string =>
   typeof x === "string" && x.trim().length >= min && x.length <= max && !TAG.test(x);

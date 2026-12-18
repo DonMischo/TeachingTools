@@ -16,13 +16,19 @@
  *   sagen ihr, welches Werkzeug läuft.
  * - `zeige(aktion)`: sie spielt eine Aktion vor, z. B. `zeige("freuen")`, wenn eine
  *   Aufgabe gelöst ist (Aktionen: AKTIONEN in lib/begleiterin.ts).
- * - `ort` / `ereignis`: für Rundgänge (src/module/<slug>/lexi.json). Die Sim sagt mit
+ * - `ort` / `meldeEreignis`: für Rundgänge (src/module/<slug>/lexi.json). Die Sim sagt mit
  *   `useLexiOrt(blatt)`, wo sie gerade steht, und meldet mit `useLexiEreignis()`, was die Lernenden
  *   getan haben; ein Schritt mit passendem `bei` geht dann von selbst weiter.
+ *   Ereignisse laufen über `hoereEreignisse(fn)` (kein React-Zustand: ein Ereignis rendert nichts neu,
+ *   und zwei im selben Takt gehen nicht verloren). Wer sie braucht, hört nur zu, solange er da ist.
+ * - `geaendert:<kennung>` meldet der Kontext selbst, solange Lexi bereit ist: wer in einer Sim einen
+ *   Regler, ein Auswahlfeld, einen Schalter oder Farbwähler verstellt (lib/lexi/aenderung.ts).
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { AUSSEHEN, begleiterinSichtbar, featureAusPfad, type Aussehen, type BegleitAktion } from "@/lib/begleiterin";
+import { hoereAufAenderungen } from "@/lib/lexi/aenderung";
+import { ereignisName } from "@/lib/lexi/rundgang";
 
 const LS_KEY = "hp_begleiterin";
 const LS_AUSSEHEN = "hp_begleiterin_aussehen";
@@ -52,9 +58,10 @@ interface Wert {
   /** Blatt/Reiter der Sim, auf dem die Lernenden gerade sind (für Rundgänge). */
   ort: string | null;
   setOrt: (ort: string | null) => void;
-  /** Letztes gemeldetes Ereignis der Sim (»geloest:speicher«); `id` ändert sich bei jedem. */
-  ereignis: { id: number; name: string } | null;
+  /** Ein Ereignis (»geloest:speicher«, »geaendert:qualitaet«) an alle, die gerade zuhören. */
   meldeEreignis: (name: string) => void;
+  /** Hört auf Ereignisse, ab jetzt (frühere gehen nicht nach); gibt die Abmeldung zurück. */
+  hoereEreignisse: (fn: (name: string) => void) => () => void;
 }
 
 const Ctx = createContext<Wert | null>(null);
@@ -68,7 +75,7 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
   const [buehne, setAufDerBuehne] = useState(0);
   const [wunsch, setWunsch] = useState<Wert["wunsch"]>(null);
   const [ort, setOrt] = useState<string | null>(null);
-  const [ereignis, setEreignis] = useState<Wert["ereignis"]>(null);
+  const hoerer = useRef(new Set<(name: string) => void>());
   const zaehler = useRef(0);
 
   // Nur lesen; geschrieben wird beim Umschalten (sonst überschreibt StrictMode den Stand).
@@ -106,14 +113,26 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
     setWunsch({ id: ++zaehler.current, name });
   }, []);
 
-  const meldeEreignis = useCallback((name: string) => setEreignis({ id: ++zaehler.current, name }), []);
+  const meldeEreignis = useCallback((name: string) => { [...hoerer.current].forEach(fn => fn(name)); }, []);
+  const hoereEreignisse = useCallback((fn: (name: string) => void) => {
+    hoerer.current.add(fn);
+    return () => { hoerer.current.delete(fn); };
+  }, []);
 
   const sichtbar = begleiterinSichtbar(pfad);
   const feature = featureOverride ?? featureAusPfad(pfad);
+  const bereit = an && sichtbar;
+
+  // Was in einer Sim verstellt wird, weiß Lexi von selbst; die Sim muss nichts melden.
+  useEffect(() => {
+    if (!bereit) return;
+    return hoereAufAenderungen(document, kennung => meldeEreignis(ereignisName("geaendert", kennung)));
+  }, [bereit, meldeEreignis]);
+
   const wert = useMemo<Wert>(() => ({
-    an, umschalten, aussehen, setAussehen, sichtbar, bereit: an && sichtbar, feature, nachricht, sage, verstumme, setFeature,
-    aufDerBuehne: buehne > 0, setAufDerBuehne, wunsch, zeige, ort, setOrt, ereignis, meldeEreignis,
-  }), [an, umschalten, aussehen, setAussehen, sichtbar, feature, nachricht, sage, verstumme, buehne, wunsch, zeige, ort, ereignis, meldeEreignis]);
+    an, umschalten, aussehen, setAussehen, sichtbar, bereit, feature, nachricht, sage, verstumme, setFeature,
+    aufDerBuehne: buehne > 0, setAufDerBuehne, wunsch, zeige, ort, setOrt, meldeEreignis, hoereEreignisse,
+  }), [an, umschalten, aussehen, setAussehen, sichtbar, bereit, feature, nachricht, sage, verstumme, buehne, wunsch, zeige, ort, meldeEreignis, hoereEreignisse]);
   return <Ctx.Provider value={wert}>{children}</Ctx.Provider>;
 }
 
@@ -121,7 +140,7 @@ const AUS: Wert = {
   an: false, umschalten: () => {}, aussehen: "pixel", setAussehen: () => {}, sichtbar: false, bereit: false, feature: null, nachricht: null,
   sage: () => 0, verstumme: () => {}, setFeature: () => {},
   aufDerBuehne: false, setAufDerBuehne: () => {}, wunsch: null, zeige: () => {},
-  ort: null, setOrt: () => {}, ereignis: null, meldeEreignis: () => {},
+  ort: null, setOrt: () => {}, meldeEreignis: () => {}, hoereEreignisse: () => () => {},
 };
 
 /** Ohne Provider (Tests, Standalone) ist sie einfach aus. */

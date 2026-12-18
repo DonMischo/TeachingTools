@@ -20,12 +20,11 @@ export function RundgangBlase({ rundgang, onEnde, links, onSeite }: {
   /** Steht die Blase links? `onSeite` wechselt die Seite (die Sim darunter bleibt bedienbar). */
   links?: boolean; onSeite?: () => void;
 }) {
-  const { zeige, ereignis } = useBegleiterin();
+  const { zeige, hoereEreignisse } = useBegleiterin();
   const [i, setI] = useState(0);
   const [ton, setTon] = useGemerkt("hp_lexi_ton", false);
   const [auto, setAuto] = useGemerkt("hp_lexi_auto", false);
   const schritt = rundgang.schritte[i];
-  const letzteEreignisId = useRef(ereignis?.id ?? 0);
   const hatStimme = stimmeMoeglich();
 
   useEffect(() => { stimmeVorwaermen(); return schweige; }, []);
@@ -42,15 +41,16 @@ export function RundgangBlase({ rundgang, onEnde, links, onSeite }: {
   }
 
   // Meldet die Sim, was die Lernenden getan haben, geht ein Schritt mit passendem `bei` von selbst weiter.
-  useEffect(() => {
-    if (!ereignis || ereignis.id === letzteEreignisId.current) return;
-    letzteEreignisId.current = ereignis.id;
-    if (auto && schaltetWeiter(schritt, ereignis.name)) {
-      const n = naechster(rundgang, i);
-      zeige("nicken");
-      if (n === null) onEnde(); else setI(n);
-    }
-  }, [ereignis, auto, schritt, rundgang, i, zeige, onEnde]);
+  // Ereignisse von vor dem Start oder vor dem Schalter kommen nicht nach: man hört erst ab jetzt zu.
+  const jetzt = useRef({ auto, schritt, rundgang, i, onEnde });
+  useEffect(() => { jetzt.current = { auto, schritt, rundgang, i, onEnde }; });
+  useEffect(() => hoereEreignisse(name => {
+    const { auto, schritt, rundgang, i, onEnde } = jetzt.current;
+    if (!auto || !schaltetWeiter(schritt, name)) return;
+    const n = naechster(rundgang, i);
+    zeige("nicken");
+    if (n === null) onEnde(); else setI(n);
+  }), [hoereEreignisse, zeige]);
 
   const letzter = i === rundgang.schritte.length - 1;
   return (
