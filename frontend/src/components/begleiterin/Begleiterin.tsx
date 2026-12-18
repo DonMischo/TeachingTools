@@ -54,7 +54,7 @@ function schonGegruesst(feature: string): boolean {
 }
 
 export function Begleiterin() {
-  const { bereit, feature, nachricht, sage, verstumme, umschalten, aussehen, setAussehen, aufDerBuehne, wunsch, ort } = useBegleiterin();
+  const { bereit, feature, nachricht, sage, verstumme, umschalten, aussehen, setAussehen, aufDerBuehne, wunsch, ort, hoereEreignisse } = useBegleiterin();
   const { auth } = useAuth();
   const [menue, setMenue] = useState<"zu" | "menue" | "hilfe">("zu");
   const [wiki, setWiki] = useState(false);
@@ -152,6 +152,18 @@ export function Begleiterin() {
       arten.forEach(a => window.removeEventListener(a, eingabe));
     };
   }, [bereit]);
+
+  // Verstellt jemand zum ersten Mal einen Regler oder Schalter, staunt sie mit (einmal je Regler und Werkzeug).
+  // Sagt sie gerade etwas (Tipp, Frage, Rundgang, Menü), bleibt sie dabei; die Regler zählen trotzdem als gesehen.
+  const beschaeftigt = useRef(false);
+  useEffect(() => { beschaeftigt.current = menue !== "zu" || !!rundgangId || (!!nachricht && nachricht.art !== "info"); });
+  const verstellt = useRef(new Set<string>());
+  useEffect(() => { verstellt.current.clear(); }, [feature]);
+  useEffect(() => hoereEreignisse(name => {
+    if (!name.startsWith("geaendert:") || verstellt.current.has(name)) return;
+    verstellt.current.add(name);
+    if (!beschaeftigt.current) setAktion({ id: ++zaehler.current, name: "staunen" });
+  }), [hoereEreignisse]);
 
   // Infos verschwinden von selbst, Tipps bleiben, solange die Sim sie zeigt.
   useEffect(() => {
