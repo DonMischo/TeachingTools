@@ -128,6 +128,8 @@ export class Beobachter {
   private schalter = new Map<string, number>();
   private umgesprungen = new Map<string, boolean>();
   /** Kondensatoren: Spitze des Stroms im laufenden Vorgang, Energie dabei und Ruhelage der Kapazität. */
+  /** Schwingkreis: die Zeiten, zu denen die Kondensatorspannung durch null ging, und ihr letztes Vorzeichen. */
+  private kondSchwing = new Map<string, { kreuz: number[]; vz: number }>();
   private kondVorgang = new Map<string, { spitze: number; emax: number; cLetzt: number; cAnker: number; qAnker: number; still: number }>();
   /** Wellenseil: wie viele Knoten zuletzt gezählt wurden und seit wie vielen Takten das so ist. */
   private seilKnoten = new Map<string, { k: number; n: number; gemeldet: number }>();
@@ -1045,6 +1047,62 @@ export class Beobachter {
             st.spitze = 0;
             st.emax = k.energie;
           }
+          // Schwingkreis: freie Schwingung (Nulldurchgänge der Spannung) und Resonanz unter Antrieb.
+          const sk = welt.schwingkreis(teil.id);
+          if (sk && !welt.hatWechselstrom) {
+            const s = this.kondSchwing.get(teil.id) ?? { kreuz: [], vz: 0 };
+            this.kondSchwing.set(teil.id, s);
+            if (Math.abs(k.u) > 0.1) {
+              const vz = Math.sign(k.u);
+              if (s.vz !== 0 && vz !== s.vz) s.kreuz.push(t);
+              s.vz = vz;
+            }
+            if (s.kreuz.length && t - s.kreuz[s.kreuz.length - 1] > 3 / sk.f0 + 1) s.kreuz = [];
+            if (this.flanke(`schwing:${teil.id}`, s.kreuz.length, [5, 1])) {
+              const T = (2 * (s.kreuz[s.kreuz.length - 1] - s.kreuz[0])) / (s.kreuz.length - 1);
+              mach({
+                art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+                titel: `${this.name(teil.id)} und Spule schwingen`,
+                werte: [
+                  { name: "Gemessene Frequenz", wert: 1 / T, einheit: "Hz" },
+                  { name: "Eigenfrequenz nach Thomson", wert: sk.f0, einheit: "Hz" },
+                  { name: "Induktivität", wert: sk.l, einheit: "H" },
+                  { name: "Kapazität", wert: sk.c, einheit: "F" },
+                  { name: "Güte", wert: sk.guete, einheit: "" },
+                ],
+                rechnung: {
+                  formel: "f₀ = 1 / (2π · √(L · C))   (Thomson-Formel),   Q = √(L/C) / R",
+                  eingesetzt: `f₀ = 1 / (2π · √(${formatiere(sk.l, "H")} · ${formatiere(sk.c, "F")})) = ${formatiere(sk.f0, "Hz")}; Q = √(${formatiere(sk.l, "H")} / ${formatiere(sk.c, "F")}) / ${formatiere(sk.r, "Ohm")} = ${zahl(sk.guete)}`,
+                  ergebnis: `gemessen ${formatiere(1 / T, "Hz")}. Die Energie pendelt zwischen dem elektrischen Feld des Kondensators (½·C·U²) und dem magnetischen der Spule (½·L·I²); der Drahtwiderstand verheizt sie, die Schwingung klingt ab`,
+                },
+              });
+            }
+          }
+          const wk0 = welt.kondensatorWechsel(teil.id);
+          const quelleId = welt.wechselquelleId();
+          if (sk && wk0 && quelleId && t >= 3 / wk0.f) {
+            const nah = 1 - Math.abs(wk0.f / sk.f0 - 1);
+            if (this.flanke(`reso:${teil.id}`, nah, [0.92, 0.85]) && wk0.i > 1e-3) {
+              const uq = welt.effektiv(quelleId)?.u ?? 0;
+              mach({
+                art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+                titel: `Resonanz im Schwingkreis (${this.name(teil.id)})`,
+                werte: [
+                  { name: "Antriebsfrequenz", wert: wk0.f, einheit: "Hz" },
+                  { name: "Eigenfrequenz", wert: sk.f0, einheit: "Hz" },
+                  { name: "Strom (effektiv)", wert: wk0.i, einheit: "A" },
+                  { name: "Spannung am Kondensator (effektiv)", wert: wk0.u, einheit: "V" },
+                  { name: "Spannung der Quelle (effektiv)", wert: uq, einheit: "V" },
+                ],
+                rechnung: {
+                  formel: "X_L = 2π · f · L  und  X_C = 1 / (2π · f · C):  Resonanz bei X_L = X_C",
+                  eingesetzt: `X_L = ${formatiere(sk.xl(wk0.f), "Ohm")}, X_C = ${formatiere(wk0.xc, "Ohm")}`,
+                  ergebnis: `Beide heben sich auf, nur der Drahtwiderstand bremst: der Strom ist am größten. Am Kondensator liegt ${zahl(uq > 0 ? wk0.u / uq : 0)}-mal die Spannung der Quelle (Spannungsüberhöhung, etwa die Güte)`,
+                },
+              });
+            }
+          }
+
           // Wechselstrom: der Kondensator hat einen Blindwiderstand, und der Strom eilt der Spannung um 90° voraus.
           const wk = welt.kondensatorWechsel(teil.id);
           if (wk && t >= 1.5 / wk.f && this.flanke(`xc:${teil.id}`, wk.i, SCHWELLE.strom)) {

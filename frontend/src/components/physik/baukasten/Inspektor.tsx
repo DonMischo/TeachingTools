@@ -226,12 +226,16 @@ function Stromwerte({ welt, id, art }: { welt: Welt | null; id: string; art: str
       ["Energie im Feld", formatiere(welt?.feldEnergie(id) ?? 0, "J"), "E = ½ · L · I²"],
     ] as [string, string, string][] : []),
     ...(art === "kondensator" || art === "plattenkondensator" ? (() => {
-      const k = welt?.kondensator(id), wk = welt?.kondensatorWechsel(id);
+      const k = welt?.kondensator(id), wk = welt?.kondensatorWechsel(id), sk = welt?.schwingkreis(id);
       if (!k) return [];
       return [
         ["Kapazität", formatiere(k.c, "F"), art === "plattenkondensator" ? "C = ε₀ · ε_r · A / d" : "C = Q / U"],
         ["Ladung", formatiere(k.q, "C"), "Q = C · U"],
         ["Gespeicherte Energie", formatiere(k.energie, "J"), "E = ½ · C · U²"],
+        ...(sk ? [
+          ["Eigenfrequenz mit der Spule", formatiere(sk.f0, "Hz"), "f₀ = 1 / (2π · √(L · C))"],
+          ["Güte", sk.guete.toFixed(1).replace(".", ","), "Q = √(L/C) / R"],
+        ] as [string, string, string][] : []),
         ...(wk ? [
           ["Blindwiderstand", formatiere(wk.xc, "Ohm"), "X_C = 1 / (2π · f · C)"],
           ["Phase Strom gegen Spannung", `${wk.phi.toFixed(0)}°`, "cos φ = P / (U_eff · I_eff); der Strom eilt voraus"],

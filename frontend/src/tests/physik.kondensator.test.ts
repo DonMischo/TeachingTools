@@ -225,3 +225,68 @@ describe("Kondensator am Wechselstrom", () => {
     expect(verh(5)).toBeLessThan(0.25);
   });
 });
+
+describe("Schwingkreis", () => {
+  it("freie Schwingung: f = f₀ nach Thomson, die Amplitude klingt ab, das Labor meldet es", () => {
+    const a = bauplan("schwingkreis")!.aufbau;
+    const w = new Welt(a), beo = new Beobachter(a);
+    const c = a.teile.find(t => t.art === "kondensator")!.id;
+    const titel: string[] = [];
+    const kreuz: number[] = [];
+    let vor = 1, spitzen: number[] = [], max = 0;
+    for (let n = 0; n < 6 / TAKT; n++) {
+      w.schritt();
+      for (const e of beo.beobachte(w)) titel.push(e.titel);
+      const u = w.kondensator(c)!.u;
+      if (Math.sign(u) !== vor && Math.abs(u) > 0.02) { kreuz.push(w.t); vor = Math.sign(u); spitzen.push(max); max = 0; }
+      max = Math.max(max, Math.abs(u));
+    }
+    const sk = w.schwingkreis(c)!;
+    expect(sk.f0).toBeGreaterThan(2.8);
+    expect(sk.f0).toBeLessThan(3.1);
+    const T = (2 * (kreuz[4] - kreuz[0])) / 4;
+    expect(1 / T / sk.f0).toBeGreaterThan(0.96);
+    expect(1 / T / sk.f0).toBeLessThan(1.04);
+    // klingt ab: jede Halbschwingung kleiner als die vorige
+    expect(spitzen[3]).toBeLessThan(spitzen[1]);
+    // Hüllkurve exp(−R·t/2L): nach zwei Halbschwingungen etwa e^(−R·T/2L)
+    const erwartet = Math.exp((-sk.r * (kreuz[3] - kreuz[1])) / (2 * sk.l));
+    expect(spitzen[3] / spitzen[1]).toBeGreaterThan(erwartet * 0.8);
+    expect(spitzen[3] / spitzen[1]).toBeLessThan(erwartet * 1.25);
+    expect(titel.some(t => t.includes("schwingen"))).toBe(true);
+    w.zerstoere();
+  });
+
+  it("4-faches C halbiert f₀", () => {
+    const a = bauplan("schwingkreis")!.aufbau;
+    const w = new Welt(a);
+    const c = a.teile.find(t => t.art === "kondensator")!;
+    for (let n = 0; n < 5; n++) w.schritt();
+    const f1 = w.schwingkreis(c.id)!.f0;
+    w.setzeTeilWert(c.id, { kapazitaet: 4.7e-3 * 4 });
+    w.schritt();
+    expect(w.schwingkreis(c.id)!.f0 / f1).toBeCloseTo(0.5, 2);
+    w.zerstoere();
+  });
+
+  it("Resonanz: bei f₀ ist der Strom am größten, der Kondensator hat mehr Spannung als die Quelle", () => {
+    const strom = (f: number) => {
+      const a = bauplan("schwingkreis-resonanz")!.aufbau;
+      const w = new Welt(a), beo = new Beobachter(a);
+      w.setzeTeilWert(a.teile.find(t => t.art === "wechselquelle")!.id, { frequenz: f });
+      const titel: string[] = [];
+      for (let n = 0; n < 14 / TAKT; n++) { w.schritt(); for (const e of beo.beobachte(w)) titel.push(e.titel); }
+      const r = a.teile.find(t => t.art === "widerstand")!.id, c = a.teile.find(t => t.art === "kondensator")!.id, q = a.teile.find(t => t.art === "wechselquelle")!.id;
+      const aus = { i: w.effektiv(r)!.i, ueber: w.effektiv(c)!.u / w.effektiv(q)!.u, f0: w.schwingkreis(c)!.f0, titel };
+      w.zerstoere();
+      return aus;
+    };
+    const f0 = strom(1).f0;
+    const bei = strom(f0), darunter = strom(f0 * 0.5), darueber = strom(f0 * 2);
+    expect(bei.i).toBeGreaterThan(darunter.i * 2);
+    expect(bei.i).toBeGreaterThan(darueber.i * 2);
+    expect(bei.ueber).toBeGreaterThan(1.5);
+    expect(bei.titel.some(t => t.includes("Resonanz"))).toBe(true);
+    expect(darunter.titel.some(t => t.includes("Resonanz"))).toBe(false);
+  });
+});

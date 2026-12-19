@@ -907,6 +907,21 @@ export class Welt {
     return { f, xc: 1 / (2 * Math.PI * f * k.c), phi, u: e.u, i: e.i };
   }
 
+  /**
+   * Der Schwingkreis aus dem Kondensator und der (einzigen) Spule im Aufbau: die Eigenfrequenz nach
+   * Thomson, f₀ = 1/(2π·√(L·C)), und die Güte der Reihenschaltung, Q = √(L/C) / R (R der Spulendraht).
+   * Ohne genau eine Spule gibt es keinen eindeutigen Schwingkreis.
+   */
+  schwingkreis(id: string): { l: number; c: number; r: number; f0: number; guete: number; xl: (f: number) => number } | undefined {
+    const k = this.kondensator(id);
+    const spulen = this.aufbau.teile.filter(t => t.art === "spule");
+    const t = this.aufbau.teile.find(x => x.id === id);
+    if (!k || t?.art !== "kondensator" || spulen.length !== 1) return undefined;
+    const l = induktivitaet(spulen[0]);
+    const r = Math.max(1e-6, this.teilWert(spulen[0].id, "widerstand") ?? 1);
+    return { l, c: k.c, r, f0: 1 / (2 * Math.PI * Math.sqrt(l * k.c)), guete: Math.sqrt(l / k.c) / r, xl: f => 2 * Math.PI * f * l };
+  }
+
   /** Die Feldlinien aller geladenen Kugeln und Elektroskope, soweit sie in `grenzen` laufen. */
   feldlinien(grenzen: Grenzen): Feldlinie[] {
     if (this.elektro.leer) return [];

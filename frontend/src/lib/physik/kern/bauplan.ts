@@ -495,6 +495,57 @@ function oszi2(): Aufbau {
 }
 
 /**
+ * Schwingkreis: ein geladener Kondensator und eine Spule.
+ *
+ * Der Elko (4,7 mF) startet mit 9 V und entlädt sich über die Spule (0,62 H, Eisenkern). Der
+ * Strom baut ein Magnetfeld auf, das den Kondensator wieder umlädt: die Energie pendelt zwischen
+ * ½·C·U² und ½·L·I². Die Frequenz ist f₀ = 1/(2π·√(L·C)) ≈ 3 Hz; der Drahtwiderstand (1 Ω)
+ * verheizt die Energie, die Schwingung klingt ab. Das Oszilloskop liegt am Kondensator.
+ */
+function schwingkreis(): Aufbau {
+  let a = neuerAufbau();
+  const c = teil(a, "kondensator", { x: -0.3, y: 1.5 }, { kapazitaet: 4.7e-3, vorspannung: 9 });
+  a = festAnDieWand(c.aufbau, c.id, { x: -0.3, y: 1.5 });
+  const s = teil(a, "spule", { x: 0.2, y: 1.5 }, { windungen: 1000, durchmesser: 0.05, laenge: 0.08, widerstand: 1, kern: 1 });
+  a = festAnDieWand(s.aufbau, s.id, { x: 0.2, y: 1.5 });
+  a = verbinde(a, "kabel", rechterPol(c.id), linkerPol(s.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(s.id), linkerPol(c.id)).aufbau;
+  const os = teil(a, "oszilloskop", { x: -0.3, y: 0.95 }, { zeitbasis: 0.05, volt: 5 });
+  a = festAnDieWand(os.aufbau, os.id, { x: -0.3, y: 0.95 });
+  return parallel(a, os.id, c.id);
+}
+
+/**
+ * Resonanz: ein Schwingkreis wird angetrieben.
+ *
+ * Wechselquelle, Widerstand (2 Ω), Spule (0,62 H, 2 Ω Draht) und Elko (4,7 mF) in Reihe. Bei
+ * der Eigenfrequenz f₀ ≈ 3 Hz heben sich X_L = 2π·f·L und X_C = 1/(2π·f·C) auf, nur noch
+ * die 4 Ω bremsen: der Strom ist am größten, und am Kondensator steht ein Vielfaches der
+ * Quellenspannung. Start bei 1 Hz — dreh die Frequenz zur Resonanz. Kanal 1 liegt am
+ * Widerstand (Strom), der Tastkopf am Kondensator.
+ */
+function schwingkreisAntrieb(): Aufbau {
+  let a = neuerAufbau();
+  const quelle = teil(a, "wechselquelle", { x: -0.7, y: 1.5 }, { spitze: 6, frequenz: 1, innenwiderstand: 0.2 });
+  a = festAnDieWand(quelle.aufbau, quelle.id, { x: -0.7, y: 1.5 });
+  const r = teil(a, "widerstand", { x: -0.3, y: 1.5 }, { widerstand: 2 });
+  a = festAnDieWand(r.aufbau, r.id, { x: -0.3, y: 1.5 });
+  const s = teil(a, "spule", { x: 0.1, y: 1.5 }, { windungen: 1000, durchmesser: 0.05, laenge: 0.08, widerstand: 2, kern: 1 });
+  a = festAnDieWand(s.aufbau, s.id, { x: 0.1, y: 1.5 });
+  const c = teil(a, "kondensator", { x: 0.5, y: 1.5 }, { kapazitaet: 4.7e-3 });
+  a = festAnDieWand(c.aufbau, c.id, { x: 0.5, y: 1.5 });
+  a = verbinde(a, "kabel", rechterPol(quelle.id), linkerPol(r.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(r.id), linkerPol(s.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(s.id), linkerPol(c.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(c.id), linkerPol(quelle.id)).aufbau;
+  const os = teil(a, "oszilloskop", { x: -0.3, y: 0.95 }, { zeitbasis: 0.1, volt: 2, volt2: 5 });
+  a = festAnDieWand(os.aufbau, os.id, { x: -0.3, y: 0.95 });
+  const sonde = teil(a, "tastkopf", { x: 0.5, y: 1.1 });
+  a = festAnDieWand(sonde.aufbau, sonde.id, { x: 0.5, y: 1.1 });
+  return parallel(parallel(a, os.id, r.id), sonde.id, c.id);
+}
+
+/**
  * Kondensator am Wechselstrom: Strom und Spannung laufen auseinander.
  *
  * Quelle (6 V, 1 Hz), Vorwiderstand (100 Ω) und Kondensator (1 mF) in Reihe. Kanal 1 liegt am
@@ -903,6 +954,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "wanne-spiegel", name: "Wellenwanne: Reflexion", icon: "🌊",
     beschreibung: "Ebene Wellen treffen schräg auf eine Wand und werden zurückgeworfen: Einfallswinkel gleich Ausfallswinkel. Die Welle dreht dabei um das Doppelte des Winkels, um den die Wand gekippt ist.",
     aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 3, winkel: bogen(20), frequenz: 2, rand: 0 })),
+  },
+  {
+    id: "schwingkreis", name: "Schwingkreis: Kondensator und Spule schwingen", icon: "🔁",
+    beschreibung: "Ein Elko (4,7 mF, 9 V) entlädt sich über eine Spule (0,62 H). Strom und Magnetfeld laden ihn wieder um: die Energie pendelt zwischen ½·C·U² und ½·L·I², mit f₀ = 1/(2π·√(L·C)) ≈ 3 Hz. Der Drahtwiderstand dämpft. Tausch die Kapazität: vierfaches C halbiert f₀.",
+    aufbau: umDenUrsprung(schwingkreis()),
+  },
+  {
+    id: "schwingkreis-resonanz", name: "Resonanz: Schwingkreis antreiben", icon: "📻",
+    beschreibung: "Quelle, Widerstand, Spule und Elko in Reihe. Dreh die Frequenz zur Eigenfrequenz f₀ ≈ 3 Hz: dort ist X_L = X_C, der Strom wird am größten, und am Kondensator liegt ein Vielfaches der Quellenspannung. Darüber und darunter bremst der Blindwiderstand.",
+    aufbau: umDenUrsprung(schwingkreisAntrieb()),
   },
   {
     id: "kondensator-wechsel", name: "Kondensator am Wechselstrom: Strom eilt voraus", icon: "📺",
