@@ -559,10 +559,10 @@ def _run_migrations(db_engine):
         "ALTER TABLE school_settings ADD COLUMN IF NOT EXISTS guest_token_minutes INTEGER NOT NULL DEFAULT 90",
         "ALTER TABLE school_settings ADD COLUMN IF NOT EXISTS student_token_minutes INTEGER NOT NULL DEFAULT 480",
         "ALTER TABLE school_settings ADD COLUMN IF NOT EXISTS tool_faecher JSON NOT NULL DEFAULT '{}'",
+        "ALTER TABLE sim_beitraege ADD COLUMN IF NOT EXISTS art VARCHAR(20) NOT NULL DEFAULT 'text'",
         "ALTER TABLE school_settings ADD COLUMN IF NOT EXISTS ki_enabled BOOLEAN NOT NULL DEFAULT FALSE",
         "ALTER TABLE school_settings ADD COLUMN IF NOT EXISTS ki_api_key_enc TEXT NOT NULL DEFAULT ''",
         "ALTER TABLE school_settings ADD COLUMN IF NOT EXISTS ki_kette JSON NOT NULL DEFAULT '[]'",
-        "ALTER TABLE sim_beitraege ADD COLUMN IF NOT EXISTS art VARCHAR(20) NOT NULL DEFAULT 'text'",
         # New tables in models.py need nothing here — Base.metadata.create_all()
         # (above) creates any table that doesn't exist yet. Only add a line here
         # for a genuinely new *column* on a table that may already exist from an

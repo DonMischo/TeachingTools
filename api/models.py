@@ -1421,6 +1421,12 @@ class SchoolSettings(Base):
     guest_token_minutes: Mapped[int] = mapped_column(
         Integer, nullable=False, default=90, server_default="90"
     )
+    # Wie lange eine Schueler-Anmeldung gilt, in Minuten (Admin › Gastzugang).
+    # Das Cookie ist zusaetzlich ein Sitzungs-Cookie und faellt beim Schliessen
+    # des Browsers weg.
+    student_token_minutes: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=480, server_default="480"
+    )
     # Von Hand gesetzte Fächer je Werkzeug ({slug: ["Physik", ...]}). Fehlt ein
     # Slug, gelten die Voreinstellungen aus dem Frontend (lib/faecher.ts).
     tool_faecher: Mapped[dict] = mapped_column(
@@ -1434,6 +1440,12 @@ class SchoolSettings(Base):
     werkstatt_api_key_enc: Mapped[str] = mapped_column(
         Text, nullable=False, default="", server_default=""
     )
+
+
+# ---------------------------------------------------------------------------
+# TaskCrawler — self-paced, session-based exit game (see api/routers/exitgame.py)
+# ---------------------------------------------------------------------------
+
     # KI direkt aus den Werkzeugen (api/ki_openrouter.py, routers/ki.py): Schalter,
     # OpenRouter-Schlüssel (verschlüsselt) und die Modellkette in der Reihenfolge,
     # in der probiert wird: [{"model": "...", "bezahlt": bool, "bild": bool}].
@@ -1465,12 +1477,6 @@ class ExitGame(Base):
     per-question WS lockstep here (unlike Quiz), so relational decomposition
     isn't needed. subject/grade/tags are denormalized copies of data fields
     for library filtering without parsing the blob."""
-
-
-# ---------------------------------------------------------------------------
-# TaskCrawler — self-paced, session-based exit game (see api/routers/exitgame.py)
-# ---------------------------------------------------------------------------
-
     __tablename__ = "exitgames"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

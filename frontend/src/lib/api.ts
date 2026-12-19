@@ -402,6 +402,10 @@ export type GuestSettingsOut = {
   student_max_minutes: number;
 };
 
+export type TeacherDiffRow = {
+  key: string;
+  action: "new" | "update" | "unchanged";
+  csv_data: Record<string, string>;
 // ── KI direkt (api/routers/ki.py) ─────────────────────────────────────────────
 export type KiHinweis = { version: string; titel: string; punkte: { titel: string; text: string }[]; bestaetigung: string };
 export type KiStatus = { aktiv: boolean; bestaetigt: boolean; bilder: boolean; hinweis: KiHinweis; max_bilder: number };
@@ -415,10 +419,6 @@ export type KiAdmin = {
 };
 export type KiModell = { id: string; name: string; gratis: boolean; bild: boolean; kontext: number };
 
-export type TeacherDiffRow = {
-  key: string;
-  action: "new" | "update" | "unchanged";
-  csv_data: Record<string, string>;
   db_data: Record<string, string> | null;
   changed_fields: string[];
 };
@@ -2839,6 +2839,10 @@ export const api = {
       }),
   },
 
+  students: {
+    list: (params?: { klasse?: string; jahrgang?: number; group_id?: number }) => {
+      const q = new URLSearchParams();
+      if (params?.klasse) q.set("klasse", params.klasse);
   ki: {
     status: () => apiFetch<KiStatus>("ki/status"),
     bestaetigen: (version: string) =>
@@ -2853,10 +2857,6 @@ export const api = {
     sperrenAufheben: () => apiFetch<{ ok: boolean }>("ki/admin/sperren", { method: "DELETE" }),
   },
 
-  students: {
-    list: (params?: { klasse?: string; jahrgang?: number; group_id?: number }) => {
-      const q = new URLSearchParams();
-      if (params?.klasse) q.set("klasse", params.klasse);
       if (params?.jahrgang != null) q.set("jahrgang", String(params.jahrgang));
       if (params?.group_id != null) q.set("group_id", String(params.group_id));
       return apiFetch<StudentOut[]>(`students${q.size ? "?" + q : ""}`);
