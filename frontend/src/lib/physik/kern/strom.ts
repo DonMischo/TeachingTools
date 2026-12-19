@@ -28,7 +28,9 @@
 import { Knotenzaehler, loeseNetz, type Zweig } from "./netz";
 import type { Aufbau, Teil } from "./modell";
 import { istElektrisch, polAn } from "./teile";
-import { diodenstrom, diodenLeitwert, begrenze } from "./halbleiter";
+import {
+  diodenstrom, diodenLeitwert, begrenze, beleuchtungsstaerke, ldrWiderstand, photostrom, LDR_FLAECHE,
+} from "./halbleiter";
 
 /** Was ein Bauteil gerade tut. */
 export interface Messung {
@@ -102,7 +104,7 @@ export class Stromkreis {
     const zweige: Zweig[] = [];
     const ohmsch: { teil: string; ohm: number }[] = [];
     /** Dioden und Leuchtdioden: ihre Kennlinie ist krumm, also wird sie in Schritten gerade gemacht. */
-    const dioden: { teil: string; links: number; rechts: number; fluss: number }[] = [];
+    const dioden: { teil: string; links: number; rechts: number; fluss: number; n: number; photo: number }[] = [];
     /** Bauteile, deren Strom aus dem Zweigstrom einer Quelle abfällt. */
     const ueberQuelle: string[] = [];
 
@@ -115,8 +117,20 @@ export class Stromkreis {
         const ohm = Math.max(1e-6, v.widerstand ?? 1);
         zweige.push({ art: "leitwert", a: links, b: rechts, wert: 1 / ohm });
         ohmsch.push({ teil: t.id, ohm });
-      } else if (t.art === "diode" || t.art === "led") {
-        dioden.push({ teil: t.id, links, rechts, fluss: v.fluss ?? (t.art === "led" ? 2 : 0.7) });
+      } else if (t.art === "ldr") {
+        // Der Fotowiderstand ist ein Widerstand, den das Licht einstellt: `licht` ist die Leistung, die der Strahl auf ihn bringt.
+        const ohm = ldrWiderstand(beleuchtungsstaerke(v.licht ?? 0, LDR_FLAECHE, v.zusatz ?? 0), v.r10 ?? 10000);
+        zweige.push({ art: "leitwert", a: links, b: rechts, wert: 1 / ohm });
+        ohmsch.push({ teil: t.id, ohm });
+      } else if (t.art === "diode" || t.art === "led" || t.art === "solarzelle") {
+        // Die Solarzelle ist eine Diode mit einer Stromquelle gegen die Durchlassrichtung: dem Photostrom.
+        const solar = t.art === "solarzelle";
+        dioden.push({
+          teil: t.id, links, rechts,
+          fluss: v.fluss ?? (t.art === "led" ? 2 : 0.7),
+          n: solar ? Math.max(1, Math.round(v.zellen ?? 1)) : 1,
+          photo: solar ? photostrom(v.licht ?? 0, v.flaeche ?? 0.01, v.zusatz ?? 0, Math.max(1, Math.round(v.zellen ?? 1))) : 0,
+        });
       } else if (t.art === "schalter") {
         if ((v.geschlossen ?? 1) >= 0.5) {
           zweige.push({ art: "quelle", a: rechts, b: links, wert: 0, id: t.id });
@@ -154,22 +168,22 @@ export class Stromkreis {
         const mitDioden: Zweig[] = [...zweige];
         for (const d of dioden) {
           const u0 = this.diodenSpannung.get(d.teil) ?? 0;
-          const g = diodenLeitwert(u0, d.fluss);
+          const g = diodenLeitwert(u0, d.fluss, d.n);
           mitDioden.push({ art: "leitwert", a: d.rechts, b: d.links, wert: g });
-          mitDioden.push({ art: "strom", a: d.rechts, b: d.links, wert: diodenstrom(u0, d.fluss) - g * u0 });
+          mitDioden.push({ art: "strom", a: d.rechts, b: d.links, wert: diodenstrom(u0, d.fluss, d.n) - g * u0 - d.photo });
         }
         loesung = loeseNetz({ knoten: this.anzahlKnoten, zweige: mitDioden });
         let fehler = 0;
         for (const d of dioden) {
           const alt = this.diodenSpannung.get(d.teil) ?? 0;
-          const neu = begrenze(alt, (loesung.potenzial[d.rechts] ?? 0) - (loesung.potenzial[d.links] ?? 0), d.fluss);
+          const neu = begrenze(alt, (loesung.potenzial[d.rechts] ?? 0) - (loesung.potenzial[d.links] ?? 0), d.fluss, d.n);
           fehler = Math.max(fehler, Math.abs(neu - alt));
           this.diodenSpannung.set(d.teil, neu);
         }
         if (fehler < 1e-7) break;
       }
       for (const d of dioden) {
-        const u = this.diodenSpannung.get(d.teil) ?? 0, i = diodenstrom(u, d.fluss);
+        const u = this.diodenSpannung.get(d.teil) ?? 0, i = diodenstrom(u, d.fluss, d.n) - d.photo;
         this.messungen.set(d.teil, { spannung: u, strom: i, leistung: u * i });
       }
     }

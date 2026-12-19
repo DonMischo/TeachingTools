@@ -136,6 +136,8 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "massestueck") return `m = ${formatiere(teilMasse(t), "kg")}`;
   if (t.art === "batterie") return `U = ${formatiere(t.werte.spannung ?? 0, "V")}`;
   if (t.art === "widerstand" || t.art === "lampe") return `R = ${formatiere(t.werte.widerstand ?? 0, "Ohm")}`;
+  if (t.art === "ldr") return `R₁₀ = ${formatiere(t.werte.r10 ?? 10000, "Ohm")}`;
+  if (t.art === "solarzelle") return `${Math.round(t.werte.zellen ?? 1)} Zellen`;
   if (t.art === "diode" || t.art === "led") return `U_F = ${formatiere(t.werte.fluss ?? 0.7, "V")}`;
   if (t.art === "stimmgabel" || t.art === "lautsprecher") return `f = ${formatiere(t.werte.frequenz ?? 440, "Hz")}`;
   if (t.art === "ladung") return `Q = ${formatiere((t.werte.ladung ?? 0) * 1e-9, "C")}`;
@@ -563,6 +565,46 @@ export class Buehne {
           if (q > 0) g.moveTo(m.x, m.y - s).lineTo(m.x, m.y + s).stroke({ width: w, color: c, cap: "round" });
         }
       }
+      // Solarzelle: ein blaues Feld mit Zellgitter; Fotowiderstand: die Mäanderbahn auf braunem Grund.
+      if (t.art === "solarzelle" && f.art === "kasten") {
+        const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
+        const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+        const z = Math.max(1, Math.round(t.werte.zellen ?? 1));
+        const b = f.b * 0.9, h = f.h * 0.8;
+        for (let k = 1; k < z; k++) {
+          const x = -b / 2 + (b * k) / z, o = pt(x, h / 2), u = pt(x, -h / 2);
+          g.moveTo(o.x, o.y).lineTo(u.x, u.y).stroke({ width: 1, color: 0x93c5fd, alpha: 0.8 });
+        }
+        const a1 = pt(-b / 2, 0), a2 = pt(b / 2, 0);
+        g.moveTo(a1.x, a1.y).lineTo(a2.x, a2.y).stroke({ width: 1, color: 0x93c5fd, alpha: 0.5 });
+        const licht = this.statik.wert?.(t.id, "zusatz") ?? t.werte.zusatz ?? 0;
+        if (licht > 0) {
+          // Das Zusatzlicht: ein paar kleine Strahlen von oben, desto kräftiger, je heller.
+          const stark = Math.min(1, licht / 100000);
+          for (const dx of [-0.35, 0, 0.35]) {
+            const von = pt(dx * f.b, f.h * 1.6), nach = pt(dx * f.b, f.h * 0.6);
+            g.moveTo(von.x, von.y).lineTo(nach.x, nach.y).stroke({ width: 2, color: 0xfde047, alpha: 0.3 + 0.6 * stark });
+          }
+        }
+      }
+      if (t.art === "ldr" && f.art === "kasten") {
+        const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
+        const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+        const b = f.b * 0.7, h = f.h * 0.6;
+        for (let k = 0; k < 6; k++) {
+          const y0 = h / 2 - (h * k) / 5, x0 = k % 2 ? b / 2 : -b / 2, x1 = k % 2 ? -b / 2 : b / 2;
+          const p = pt(x0, y0), q = pt(x1, y0);
+          g.moveTo(p.x, p.y).lineTo(q.x, q.y).stroke({ width: 1.5, color: 0xfcd34d, alpha: 0.8 });
+        }
+        const licht = this.statik.wert?.(t.id, "zusatz") ?? t.werte.zusatz ?? 0;
+        if (licht > 0) {
+          const stark = Math.min(1, licht / 5000);
+          for (const dx of [-0.3, 0.3]) {
+            const von = pt(dx * f.b, f.h * 1.6), nach = pt(dx * f.b, f.h * 0.6);
+            g.moveTo(von.x, von.y).lineTo(nach.x, nach.y).stroke({ width: 2, color: 0xfde047, alpha: 0.3 + 0.6 * stark });
+          }
+        }
+      }
       // Wellenseil: die Auslenkung als Linie, die Hülle blass, Knoten als Punkte, Enden und Erreger.
       if (t.art === "wellenseil" && f.art === "kasten") {
         const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
@@ -845,6 +887,21 @@ export class Buehne {
           linie([[b * 0.1, h * (1.0 + dy)], [b * 0.55, h * (1.55 + dy)]]);
           linie([[b * 0.55, h * (1.25 + dy)], [b * 0.55, h * (1.55 + dy)], [b * 0.25, h * (1.55 + dy)]]);
         }
+      }
+    } else if (t.art === "ldr") {
+      // Das Widerstandsrechteck, darüber zwei Pfeile: Licht fällt ein.
+      linie([[-b * 0.6, -h * 0.4], [b * 0.6, -h * 0.4], [b * 0.6, h * 0.4], [-b * 0.6, h * 0.4], [-b * 0.6, -h * 0.4]]);
+      for (const dx of [-0.2, 0.2]) {
+        linie([[b * (dx - 0.25), h * 1.5], [b * dx, h * 0.6]]);
+        linie([[b * dx, h * 0.6], [b * dx - 0.02 * b, h * 0.95], [b * dx + 0.18 * b, h * 0.85], [b * dx, h * 0.6]]);
+      }
+    } else if (t.art === "solarzelle") {
+      // Eine Diode mit zwei Pfeilen, die hineinzeigen: Licht wird zu Strom.
+      linie([[b * 0.3, -h * 0.5], [b * 0.3, h * 0.5], [-b * 0.25, 0], [b * 0.3, -h * 0.5]]);
+      linie([[-b * 0.25, -h * 0.5], [-b * 0.25, h * 0.5]]);
+      for (const dy of [0.05, 0.4]) {
+        linie([[b * 0.55, h * (1.55 + dy)], [b * 0.1, h * (1.0 + dy)]]);
+        linie([[b * 0.1, h * (1.25 + dy)], [b * 0.1, h * (1.0 + dy)], [b * 0.4, h * (1.0 + dy)]]);
       }
     } else if (t.art === "lautsprecher") {
       // Ein Kasten mit Membran: das Trapez öffnet sich nach vorn.

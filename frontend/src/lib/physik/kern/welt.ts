@@ -34,6 +34,7 @@ import { Radioaktiv } from "./radioaktiv";
 import { Schall } from "./schall";
 import { Gas } from "./gas";
 import { Wellen } from "./welle";
+import { beleuchtungsstaerke, LDR_FLAECHE, photostrom } from "./halbleiter";
 import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
 
@@ -593,7 +594,12 @@ export class Welt {
    */
   private treibeMotoren() {
     if (this.kreis.leer) return;
-    this.kreis.rechne(id => this.bedienung.get(id) ?? {}, id => this.wellendrehzahl(id));
+    this.kreis.rechne(id => {
+      const b = this.bedienung.get(id) ?? {};
+      // Fotowiderstand und Solarzelle bekommen das Licht, das der Strahl auf sie bringt.
+      const licht = this.optik.aufgenommen(id);
+      return licht > 0 ? { ...b, licht } : b;
+    }, id => this.wellendrehzahl(id));
 
     for (const [id, welle] of this.wellen) {
       const teil = this.aufbau.teile.find(t => t.id === id);
@@ -623,11 +629,13 @@ export class Welt {
     for (const t of this.aufbau.teile) {
       // Was ein Strahl irgendwo abgibt, wird dort zu Wärme — Brennglas und
       // Sonnenkollektor brauchen dafür keinen eigenen Fall.
-      zu(t.id, this.optik.aufgenommen(t.id));
+      // Eine Solarzelle verheizt nur, was sie nicht als Strom abgibt.
+      if (t.art !== "solarzelle") zu(t.id, this.optik.aufgenommen(t.id));
       if (t.art === "gaszylinder") zu(t.id, this.teilWert(t.id, "heizung") ?? 0);
       if (!istElektrisch(t.art)) continue;
       const m = this.kreis.messung(t.id);
-      if (t.art === "widerstand" || t.art === "lautsprecher") zu(t.id, Math.abs(m.leistung));
+      if (t.art === "widerstand" || t.art === "lautsprecher" || t.art === "ldr") zu(t.id, Math.abs(m.leistung));
+      else if (t.art === "solarzelle") zu(t.id, this.optik.aufgenommen(t.id) + m.leistung);
       // Eine Leuchte behält nur, was nicht als Licht hinausgeht.
       else if (istLeuchte(t.art)) zu(t.id, Math.abs(m.leistung) - this.lichtleistung(t.id));
       else if (t.art === "motor") zu(t.id, m.strom ** 2 * Math.max(1e-6, t.werte.widerstand ?? 1));
@@ -853,7 +861,8 @@ export class Welt {
       b.waerme += (this.waermequellen.get(t.id) ?? 0) * TAKT;
       if (!istElektrisch(t.art)) continue;
       const p = Math.abs(this.kreis.messung(t.id).leistung);
-      if (t.art === "spule") continue;
+      // Der Strom der Solarzelle stammt aus dem Licht, das schon unter »aufgenommen« gebucht ist.
+      if (t.art === "spule" || t.art === "solarzelle") continue;
       if (t.art === "batterie") {
         // Die Klemmenleistung ist, was nach außen geht; der Innenwiderstand
         // verheizt zusätzlich I²·Rᵢ — beides kommt aus der Batterie.
@@ -880,6 +889,27 @@ export class Welt {
   /** Alle Strahlstücke des Augenblicks — zum Zeichnen. */
   strahlen(): Strahlstueck[] {
     return this.optik.strahlen();
+  }
+
+  /**
+   * Die Beleuchtungsstärke an einem Fotowiderstand oder einer Solarzelle in lx:
+   * der Strahl, der auf sie fällt, geteilt durch ihre Fläche, mal der Lichtausbeute — plus Zusatzlicht.
+   */
+  beleuchtung(teil: string): number {
+    const t = this.aufbau.teile.find(x => x.id === teil);
+    if (!t) return 0;
+    const flaeche = t.art === "ldr" ? LDR_FLAECHE : (t.werte.flaeche ?? 0.01);
+    return beleuchtungsstaerke(this.optik.aufgenommen(teil), flaeche, this.teilWert(teil, "zusatz") ?? 0);
+  }
+
+  /** Der Photostrom einer Solarzelle in A. */
+  photostromVon(teil: string): number {
+    const t = this.aufbau.teile.find(x => x.id === teil);
+    if (!t || t.art !== "solarzelle") return 0;
+    return photostrom(
+      this.optik.aufgenommen(teil), t.werte.flaeche ?? 0.01, this.teilWert(teil, "zusatz") ?? 0,
+      Math.max(1, Math.round(t.werte.zellen ?? 1)),
+    );
   }
 
   /** Wie viel Strahlungsleistung ein Teil gerade aufnimmt, in Watt. */

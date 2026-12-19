@@ -116,7 +116,7 @@ function elektrisch(
 }
 
 /** Die elektrischen Bauteile — sie hängen am Stromkreis statt am Werkstoff. */
-export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher"]);
+export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle"]);
 export const istElektrisch = (art: TeilArt | string) => ELEKTRISCHE_ARTEN.has(art as TeilArt);
 
 /**
@@ -288,6 +288,18 @@ export const TEILE: TeilTyp[] = [
   // (das Dreieck zeigt nach links, zur Kathode), die Kennlinie steht in `halbleiter.ts`.
   elektrisch("diode", "Diode", "➡️", 0.08, 0.04, 0.01, [
     { schluessel: "fluss", name: "Flussspannung bei 10 mA", einheit: "V", standard: 0.7, min: 0.2, max: 4 },
+  ]),
+  // Licht und Halbleiter: der Fotowiderstand sinkt mit dem Licht, die Solarzelle liefert einen Photostrom.
+  elektrisch("ldr", "Fotowiderstand (LDR)", "🌗", 0.06, 0.04, 0.01, [
+    { schluessel: "r10", name: "Widerstand bei 10 lx", einheit: "Ohm", standard: 10000, min: 1000, max: 100000 },
+    // Wer keinen Strahler aufstellen will, dreht hier das Licht auf — wie eine Lampe über dem Tisch.
+    { schluessel: "zusatz", name: "Zusatzlicht", einheit: "lx", standard: 0, min: 0, max: 5000, bedienung: true },
+  ]),
+  elektrisch("solarzelle", "Solarzelle", "☀️", 0.1, 0.05, 0.03, [
+    { schluessel: "flaeche", name: "Fläche des Moduls", einheit: "m^2", standard: 0.01, min: 0.002, max: 0.05 },
+    { schluessel: "zellen", name: "Zellen in Reihe", einheit: "", standard: 4, min: 1, max: 8 },
+    { schluessel: "fluss", name: "Flussspannung je Zelle bei 10 mA", einheit: "V", standard: 0.4, min: 0.25, max: 0.6 },
+    { schluessel: "zusatz", name: "Zusatzlicht", einheit: "lx", standard: 0, min: 0, max: 120000, bedienung: true },
   ]),
   elektrisch("led", "Leuchtdiode", "🔴", 0.06, 0.06, 0.01, [
     { schluessel: "fluss", name: "Flussspannung bei 10 mA", einheit: "V", standard: 2, min: 0.5, max: 4 },
@@ -586,6 +598,8 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   // den man einstellt — sie haben deshalb gar keine Werkstoffwahl.
   if (istElektrisch(t.art)) return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
+  if (t.art === "ldr") return { reibung: 0.5, sprung: 0.1, farbe: "#b45309" };
+  if (t.art === "solarzelle") return { reibung: 0.5, sprung: 0.1, farbe: "#1e3a8a" };
   if (t.art === "wellenseil") return { reibung: 0.5, sprung: 0.1, farbe: "#1e293b" };
   if (t.art === "gaszylinder" || t.art === "dampfzylinder") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };
   if (t.art === "stimmgabel") return { reibung: 0.4, sprung: 0.1, farbe: "#cbd5e1" };

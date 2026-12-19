@@ -221,6 +221,49 @@ function ledMitVorwiderstand(): Aufbau {
 }
 
 /**
+ * Solarzelle mit Lämpchen: Licht macht Strom.
+ *
+ * Vier Zellen in Reihe, hundert Quadratzentimeter, 0,6 Sonnen Zusatzlicht — und ein
+ * Lämpchen als Last. Die Zelle verhält sich wie eine Diode, die ein Licht-Strom antreibt:
+ * die Kennlinie hängt vom Licht ab, und wie viel Leistung man herausholt, vom Widerstand
+ * der Last. Tausch das Lämpchen gegen einen anderen Widerstand und suche den größten Wert.
+ */
+function solarlampe(): Aufbau {
+  let a = neuerAufbau();
+  const s = teil(a, "solarzelle", { x: -0.2, y: 2 }, { zusatz: 60000 });
+  a = festAnDieWand(s.aufbau, s.id, { x: -0.2, y: 2 });
+  const l = teil(a, "lampe", { x: 0.25, y: 2 }, { widerstand: 6 });
+  a = festAnDieWand(l.aufbau, l.id, { x: 0.25, y: 2 });
+  // Der Pluspol der Zelle ist die Anode, der rechte Anschluss.
+  a = verbinde(a, "kabel", rechterPol(s.id), linkerPol(l.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(l.id), linkerPol(s.id)).aufbau;
+  return a;
+}
+
+/**
+ * Dämmerungsschalter: ein Fotowiderstand steuert eine LED.
+ *
+ * Im Dunkeln hat der LDR Megaohm: kein Strom, die LED bleibt aus. Dreh im Versuch das
+ * Zusatzlicht auf — ab etwa 1000 lx fällt R auf unter 1 kΩ, und der Strom macht die LED hell.
+ */
+function ldrLicht(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.5, y: 2 }, { spannung: 4.5, innenwiderstand: 0.5 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.5, y: 2 });
+  const ldr = teil(a, "ldr", { x: -0.15, y: 2 }, { r10: 10000, zusatz: 0 });
+  a = festAnDieWand(ldr.aufbau, ldr.id, { x: -0.15, y: 2 });
+  const r = teil(a, "widerstand", { x: 0.15, y: 2 }, { widerstand: 100 });
+  a = festAnDieWand(r.aufbau, r.id, { x: 0.15, y: 2 });
+  const led = teil(a, "led", { x: 0.5, y: 2 }, { fluss: 2 });
+  a = festAnDieWand(led.aufbau, led.id, { x: 0.5, y: 2 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(ldr.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(ldr.id), linkerPol(r.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(r.id), rechterPol(led.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(led.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
  * Motor mit Winde: Strom hebt eine Last.
  *
  * Der Aufbau, an dem sich die ganze Kopplung zeigt — schaltet man ein, steigt
@@ -584,6 +627,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "led", name: "LED mit Vorwiderstand", icon: "🔴",
     beschreibung: "Eine Leuchtdiode lässt Strom nur in einer Richtung durch und braucht einen Vorwiderstand. Dreh sie um — dann bleibt sie dunkel.",
     aufbau: umDenUrsprung(ledMitVorwiderstand()),
+  },
+  {
+    id: "solarlampe", name: "Solarzelle mit Lämpchen", icon: "☀️",
+    beschreibung: "Eine Solarzelle (4 Zellen, 100 cm²) mit 0,6 Sonnen Licht treibt ein Lämpchen. Verstell im Versuch das Zusatzlicht — und tausch das Lämpchen gegen andere Widerstände, um den größten Wert zu finden.",
+    aufbau: umDenUrsprung(solarlampe()),
+  },
+  {
+    id: "ldr-licht", name: "Dämmerungsschalter mit LDR", icon: "🌗",
+    beschreibung: "Ein Fotowiderstand in Reihe mit einer LED. Im Dunkeln sperrt er, mit Licht fließt Strom. Dreh im Versuch das Zusatzlicht des LDR auf.",
+    aufbau: umDenUrsprung(ldrLicht()),
   },
   {
     id: "motorwinde", name: "Motor mit Winde", icon: "⚡",

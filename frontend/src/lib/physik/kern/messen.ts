@@ -18,6 +18,7 @@
 import { G, grad, type AnzeigeEinheit, type Einheit } from "../einheiten";
 import { Messbus, signalId, type SignalId } from "../messbus";
 import type { Aufbau, Teil, Verbinder } from "./modell";
+import { leerlaufspannung, LICHTAUSBEUTE, maximaleLeistung } from "./halbleiter";
 import { istElektrisch, teilMasse, teilTyp } from "./teile";
 import type { Welt } from "./welt";
 
@@ -86,6 +87,22 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
       return z?.dampf && z.dampf.waerme > 1 ? Math.max(0, m * 9.81 * (z.h - z.start)) / z.dampf.waerme : undefined;
     }, "η = m·g·Δh / Q", "%"),
   ] : [];
+  const licht = t.art === "ldr" ? [
+    g("beleuchtung", "Beleuchtungsstärke", "lx", w => w.beleuchtung(t.id), "E = P / A · 100 lm/W"),
+  ] : t.art === "solarzelle" ? [
+    g("beleuchtung", "Beleuchtungsstärke", "lx", w => w.beleuchtung(t.id), "E = P / A · 100 lm/W"),
+    g("photostrom", "Photostrom", "A", w => w.photostromVon(t.id), "I_ph = S · P_Licht / n"),
+    g("leerlauf", "Leerlaufspannung", "V", w => {
+      const i = w.photostromVon(t.id);
+      return leerlaufspannung(i, t.werte.fluss ?? 0.4, Math.max(1, Math.round(t.werte.zellen ?? 1)));
+    }, "U_oc = n · UT · ln(I_ph / I_S + 1)"),
+    g("mpp", "Größte Leistung (MPP)", "W", w => maximaleLeistung(w.photostromVon(t.id), t.werte.fluss ?? 0.4, Math.max(1, Math.round(t.werte.zellen ?? 1))).p),
+    g("wirkungsgrad", "Wirkungsgrad", "", w => {
+      const p = -w.stromMessung(t.id).leistung;
+      const licht = w.strahlung(t.id) + ((w.teilWert(t.id, "zusatz") ?? 0) * (t.werte.flaeche ?? 0.01)) / LICHTAUSBEUTE;
+      return licht > 1e-6 ? Math.max(0, p) / licht : undefined;
+    }, "η = P_el / P_Licht", "%"),
+  ] : [];
   const welle = t.art === "wellenseil" ? [
     g("c", "Wellengeschwindigkeit", "m/s", w => w.seil(t.id)?.c, "c = √(F / μ)"),
     g("lambda", "Wellenlänge (Erreger links)", "m", w => {
@@ -141,6 +158,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
   return [
     ...statik,
     ...gas,
+    ...licht,
     ...welle,
     ...schall,
     ...strahlung,

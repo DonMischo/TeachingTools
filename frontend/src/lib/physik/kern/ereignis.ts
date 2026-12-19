@@ -17,6 +17,7 @@ import type { Punkt } from "../typen";
 import type { Aufbau } from "./modell";
 import { UMGEBUNG } from "./waerme";
 import { verdampfungswaerme } from "./gas";
+import { EMPFINDLICHKEIT, LDR_GAMMA, LICHTAUSBEUTE, leerlaufspannung, maximaleLeistung } from "./halbleiter";
 import type { Welt } from "./welt";
 
 export type EreignisArt =
@@ -70,6 +71,10 @@ export const SCHWELLE = {
   feldPause: 3,
   /** Gas: Kolben ab 1 cm von der Anfangshöhe, wieder scharf unter 3 mm. */
   gasHub: [0.01, 0.003] as const,
+  /** Fotowiderstand: es ist hell ab 100 lx, wieder scharf unter 30 lx. */
+  hell: [100, 30] as const,
+  /** Solarzelle: sie liefert ab 5 mW, wieder scharf unter 1 mW. */
+  solar: [0.005, 0.001] as const,
   /** Sieden: der Dampfdruck erreicht 98 % des Außendrucks, wieder scharf unter 90 %. */
   siedet: [0.98, 0.9] as const,
   /** Lautsprecher: ab 0,1 mW Schallleistung. */
@@ -100,7 +105,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  wellenseil: "Wellenseil", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wellenseil: "Wellenseil", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -292,6 +297,58 @@ export class Beobachter {
               formel: "P = U·I",
               eingesetzt: `${zahl(Math.abs(m.spannung))} V · ${zahl(Math.abs(m.strom))} A`,
               ergebnis: `${zahl(Math.abs(p))} W`,
+            },
+          });
+        }
+      }
+
+      // Fotowiderstand: es wird hell, der Widerstand sinkt.
+      if (teil.art === "ldr") {
+        const e = welt.beleuchtung(teil.id);
+        if (this.flanke(`hell:${teil.id}`, e, SCHWELLE.hell)) {
+          const r10 = teil.werte.r10 ?? 10000;
+          const ohm = Math.max(50, r10 * (e / 10) ** -LDR_GAMMA);
+          mach({
+            art: "licht", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)}: Es wird hell, der Widerstand sinkt`,
+            werte: [
+              { name: "Beleuchtungsstärke", wert: e, einheit: "lx" },
+              { name: "Widerstand", wert: ohm, einheit: "Ohm" },
+              { name: "Widerstand bei 10 lx", wert: r10, einheit: "Ohm" },
+            ],
+            rechnung: {
+              formel: "R = R₁₀ · (E / 10 lx)^−γ,  γ = 0,8",
+              eingesetzt: `R = ${zahl(r10)} Ω · (${zahl(e)} lx / 10 lx)^−0,8`,
+              ergebnis: `R = ${zahl(ohm)} Ω — mehr Licht setzt Ladungsträger frei, der Widerstand fällt`,
+            },
+          });
+        }
+      }
+
+      // Solarzelle: sie liefert Strom aus Licht.
+      if (teil.art === "solarzelle") {
+        const m = welt.stromMessung(teil.id);
+        const abgabe = -m.leistung;
+        if (this.flanke(`solar:${teil.id}`, abgabe, SCHWELLE.solar)) {
+          const n = Math.max(1, Math.round(teil.werte.zellen ?? 1)), fluss = teil.werte.fluss ?? 0.4;
+          const iph = welt.photostromVon(teil.id);
+          const lichtP = welt.strahlung(teil.id) + ((welt.teilWert(teil.id, "zusatz") ?? 0) * (teil.werte.flaeche ?? 0.01)) / LICHTAUSBEUTE;
+          const uoc = leerlaufspannung(iph, fluss, n), mpp = maximaleLeistung(iph, fluss, n);
+          mach({
+            art: "strom", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)} liefert Strom`,
+            werte: [
+              { name: "Photostrom", wert: iph, einheit: "A" },
+              { name: "Leerlaufspannung", wert: uoc, einheit: "V" },
+              { name: "Spannung", wert: m.spannung, einheit: "V" },
+              { name: "Strom", wert: -m.strom, einheit: "A" },
+              { name: "Abgegebene Leistung", wert: abgabe, einheit: "W" },
+              { name: "Größte Leistung (MPP)", wert: mpp.p, einheit: "W" },
+            ],
+            rechnung: {
+              formel: "I_ph = S · P_Licht / n,  P = U · I,  η = P / P_Licht  (S = 0,35 A/W, n Zellen in Reihe)",
+              eingesetzt: `I_ph = ${EMPFINDLICHKEIT} A/W · ${zahl(lichtP)} W / ${n} = ${zahl(iph)} A; P = ${zahl(m.spannung)} V · ${zahl(-m.strom)} A`,
+              ergebnis: `P = ${zahl(abgabe)} W, η = ${zahl(lichtP > 0 ? (100 * abgabe) / lichtP : 0)} % (am MPP wären es ${zahl(mpp.p)} W)`,
             },
           });
         }
