@@ -37,7 +37,11 @@ export function gluehen(dT: number): [number, number, number] {
   return [x * 1.6, x * x * 0.7, x * x * x * 0.2];
 }
 
-interface TeilObjekt { gruppe: Group; schluessel: string; glut: MeshStandardMaterial[]; lampe?: MeshStandardMaterial; hebel?: Object3D }
+interface TeilObjekt {
+  gruppe: Group; schluessel: string; glut: MeshStandardMaterial[]; lampe?: MeshStandardMaterial; hebel?: Object3D;
+  /** Die Wasserfläche der Wellenwanne: ein Gitter, dessen Höhe jeden Takt aus dem Feld kommt. */
+  wasser?: { geo: BufferGeometry; sx: number; sy: number; schritt: number };
+}
 interface VerbinderObjekt { gruppe: Group; schluessel: string; kurve?: { getPointAt(u: number, p?: unknown): { x: number; y: number; z: number } }; pulse: Mesh[] }
 
 const tiefeVon = (t: Teil): number => {
@@ -220,6 +224,19 @@ export class Buehne3D {
     const objekt: TeilObjekt = { gruppe, schluessel: "", glut };
     const formen: Form[] = typ?.formen(t) ?? [];
 
+    if (t.art === "wellenwanne") {
+      const B = t.werte.breite ?? 1.2, H = t.werte.hoehe ?? 0.8;
+      // Wanne: flacher Kasten, darin eine Wasserfläche, die sich mit dem Feld hebt und senkt.
+      hinzu(new THREE.BoxGeometry(B + 0.04, H + 0.04, 0.03), stoff(farbe, 0.6, 0.2), [0, 0, 0]);
+      const schritt = 2;
+      const sx = Math.round(B / 0.01 / schritt), sy = Math.round(H / 0.01 / schritt);
+      const geo = new THREE.PlaneGeometry(B, H, sx, sy);
+      const wasser = new THREE.MeshStandardMaterial({ color: 0x2b8fd0, roughness: 0.08, metalness: 0.25, emissive: 0x041a2c });
+      hinzu(geo, wasser, [0, 0, 0.018], false);
+      objekt.wasser = { geo, sx, sy, schritt };
+      return objekt;
+    }
+
     if (t.art === "linse") {
       const dicke = linsenDicke(t);
       const d = t.werte.durchmesser ?? 0.12;
@@ -308,6 +325,22 @@ export class Buehne3D {
         const x = Math.min(2.5, hell * 1.4);
         o.lampe.emissive.setRGB(1.0 * x, 0.78 * x, 0.4 * x);
         if (hell > 0.02) lampenLicht.push({ pos: l.pos, staerke: Math.min(4, hell * 2.2) });
+      }
+      const wa = o.wasser && bild.wanne?.(t.id);
+      if (o.wasser && wa) {
+        const { geo, sx, sy, schritt } = o.wasser;
+        const pos = geo.attributes.position;
+        const MASSSTAB = 6;
+        for (let iy = 0; iy <= sy; iy++) {
+          const j = Math.min(wa.ny - 1, (sy - iy) * schritt);
+          for (let ix = 0; ix <= sx; ix++) {
+            const i = Math.min(wa.nx - 1, ix * schritt);
+            const k = j * wa.nx + i;
+            pos.setZ(iy * (sx + 1) + ix, wa.wand[k] ? 0.03 : wa.u[k] * MASSSTAB);
+          }
+        }
+        pos.needsUpdate = true;
+        geo.computeVertexNormals();
       }
       if (o.hebel) {
         const zu = (bild.teilWert?.(t.id, "geschlossen") ?? t.werte.geschlossen ?? 1) >= 0.5;

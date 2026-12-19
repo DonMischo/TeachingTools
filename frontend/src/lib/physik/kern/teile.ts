@@ -368,6 +368,46 @@ export const TEILE: TeilTyp[] = [
     formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "laenge", 2), h: 0.04 }],
     volumen: t => w(t, "laenge", 2) * 0.04 * 0.01,
   },
+  // Die Wellenwanne: siehe `wanne.ts`. Das Becken ist 1,2 m × 0,8 m, c = 0,3 m/s.
+  {
+    art: "wellenwanne",
+    name: "Wellenwanne",
+    icon: "🌊",
+    parameter: [
+      { schluessel: "breite", name: "Breite", einheit: "m", standard: 1.2, min: 0.6, max: 1.6 },
+      { schluessel: "hoehe", name: "Höhe", einheit: "m", standard: 0.8, min: 0.4, max: 1 },
+      {
+        schluessel: "quelle", name: "Erreger", einheit: "", standard: 0, min: 0, max: 2, bedienung: true,
+        optionen: [{ wert: 0, name: "ein Punkt" }, { wert: 1, name: "zwei Punkte" }, { wert: 2, name: "Linie (ebene Wellen)" }],
+      },
+      { schluessel: "frequenz", name: "Frequenz", einheit: "Hz", standard: 2, min: 0.5, max: 4, bedienung: true },
+      { schluessel: "amplitude", name: "Auslenkung", einheit: "m", standard: 0.004, min: 0, max: 0.01, bedienung: true },
+      { schluessel: "abstand", name: "Abstand der zwei Erreger", einheit: "m", standard: 0.2, min: 0.04, max: 0.5, bedienung: true },
+      { schluessel: "perioden", name: "Perioden (0 = dauernd)", einheit: "", standard: 0, min: 0, max: 6, bedienung: true },
+      {
+        schluessel: "hindernis", name: "Im Wasser", einheit: "", standard: 0, min: 0, max: 4, bedienung: true,
+        optionen: [
+          { wert: 0, name: "nichts" }, { wert: 1, name: "Spalt" }, { wert: 2, name: "Doppelspalt" },
+          { wert: 3, name: "Spiegelwand" }, { wert: 4, name: "Flachwasser" },
+        ],
+      },
+      { schluessel: "spalt", name: "Spaltbreite", einheit: "m", standard: 0.08, min: 0.02, max: 0.3, bedienung: true },
+      { schluessel: "spaltabstand", name: "Abstand der Spalte (Mitte zu Mitte)", einheit: "m", standard: 0.2, min: 0.08, max: 0.5, bedienung: true },
+      { schluessel: "winkel", name: "Schräge von Wand oder Grenze", einheit: "rad", anzeige: "grad", standard: bogen(30), min: 0, max: bogen(60), bedienung: true },
+      { schluessel: "verhaeltnis", name: "Flachwasser: c₂ / c₁", einheit: "", standard: 0.5, min: 0.3, max: 1, bedienung: true },
+      {
+        schluessel: "rand", name: "Rand", einheit: "", standard: 0, min: 0, max: 1, bedienung: true,
+        optionen: [{ wert: 0, name: "offen (Strand)" }, { wert: 1, name: "Wand" }],
+      },
+      {
+        schluessel: "anzeige", name: "Anzeige", einheit: "", standard: 0, min: 0, max: 1, bedienung: true,
+        optionen: [{ wert: 0, name: "Wellen" }, { wert: 1, name: "Intensität (Mittel)" }],
+      },
+      { ...MASSE_VORGABE, standard: 2 },
+    ],
+    formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "breite", 1.2), h: w(t, "hoehe", 0.8) }],
+    volumen: t => w(t, "breite", 1.2) * w(t, "hoehe", 0.8) * 0.03,
+  },
   // Schall: siehe `schall.ts`.
   elektrisch("lautsprecher", "Lautsprecher", "🔊", 0.1, 0.1, 0.4, [
     { schluessel: "widerstand", name: "Widerstand", einheit: "Ohm", standard: 8, min: 1, max: 100 },
@@ -613,6 +653,7 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   if (t.art === "ldr") return { reibung: 0.5, sprung: 0.1, farbe: "#b45309" };
   if (t.art === "solarzelle") return { reibung: 0.5, sprung: 0.1, farbe: "#1e3a8a" };
   if (t.art === "wellenseil") return { reibung: 0.5, sprung: 0.1, farbe: "#1e293b" };
+  if (t.art === "wellenwanne") return { reibung: 0.5, sprung: 0.1, farbe: "#0c4a6e" };
   if (t.art === "gaszylinder" || t.art === "dampfzylinder") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };
   if (t.art === "stimmgabel") return { reibung: 0.4, sprung: 0.1, farbe: "#cbd5e1" };
   if (t.art === "mikrofon") return { reibung: 0.5, sprung: 0.1, farbe: "#334155" };

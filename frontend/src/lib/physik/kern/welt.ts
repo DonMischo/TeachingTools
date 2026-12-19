@@ -34,6 +34,7 @@ import { Radioaktiv } from "./radioaktiv";
 import { Schall } from "./schall";
 import { Gas } from "./gas";
 import { Wellen } from "./welle";
+import { Wannen } from "./wanne";
 import { Effektivwerte, type Effektiv } from "./wechsel";
 import { beleuchtungsstaerke, LDR_FLAECHE, photostrom } from "./halbleiter";
 import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
@@ -168,6 +169,7 @@ export class Welt {
   private schall: Schall;
   private gasWelt: Gas;
   private seilWellen: Wellen;
+  private wannen: Wannen;
   private elektroWirkung = new Map<string, Wirkung>();
   private elektroskopZustand = new Map<string, { spannung: number; ausschlag: number; qBlatt: number }>();
   private magnetEmk = new Map<string, number>();
@@ -210,6 +212,7 @@ export class Welt {
     this.schall = new Schall(aufbau);
     this.gasWelt = new Gas(aufbau);
     this.seilWellen = new Wellen(aufbau);
+    this.wannen = new Wannen(aufbau);
     this.waerme = new Waermenetz(aufbau);
     this.optik = new Optik(aufbau);
     // Ein Motor gibt sein Moment über die Achse ab, die an ihm sitzt — das
@@ -507,6 +510,7 @@ export class Welt {
       );
     }
     if (!this.seilWellen.leer) this.seilWellen.rechne(TAKT, (id, k) => this.teilWert(id, k));
+    if (!this.wannen.leer) this.wannen.rechne(TAKT, (id, k) => this.teilWert(id, k));
     if (!this.radioaktiv.leer) this.radioaktiv.rechne(TAKT, Math.round(1 / TAKT));
     // Licht braucht keine Zeit: die Bahnen werden bei jedem Takt neu verfolgt,
     // und wo ein Strahl endet, steht schon die nächste Wärmequelle.
@@ -823,6 +827,9 @@ export class Welt {
   }
   /** Das Elektroskop: Spannung gegen die Umgebung, Ladung auf den Blättchen, Ausschlag eines Blättchens in rad. */
   elektroskop(id: string) { return this.elektroskopZustand.get(id); }
+
+  /** Die Wellenwanne: das Feld der Auslenkung, die Intensität, Wände und Wellengeschwindigkeit. */
+  wanne(id: string) { return this.wannen.wanne(id); }
 
   /** Das Wellenseil: Auslenkung je Punkt, Hüllkurve, Wellengeschwindigkeit, Knoten. */
   seil(id: string) { return this.seilWellen.seil(id); }

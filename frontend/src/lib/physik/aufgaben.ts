@@ -23,7 +23,7 @@ import { TAKT, Welt } from "./kern/welt";
 /** Etwas, das in einem Versuch wahr oder falsch ist. `text` steht in der Checkliste. */
 export type Bedingung = { text: string } & (
   /** Ein Ereignis dieser Art ist eingetreten — wenn `teil` steht, an einem Teil dieser Art. */
-  | { art: "ereignis"; ereignis: EreignisArt; teil?: TeilArt }
+  | { art: "ereignis"; ereignis: EreignisArt; teil?: TeilArt; titel?: string }
   /** Ein Teil dieser Art ist mindestens `um` Meter höher gekommen, als es lag. */
   | { art: "hoch"; teil: TeilArt; um: number }
   /** Ein Teil dieser Art hat sich mindestens um `um` Radiant gedreht. */
@@ -91,7 +91,7 @@ const artVon = (a: Aufbau, id: string): TeilArt | undefined => a.teile.find(t =>
 function lies(b: Bedingung, l: Lauf, erreicht: number | null): boolean {
   switch (b.art) {
     case "ereignis":
-      return l.ereignisse.some(e => e.art === b.ereignis && (!b.teil || artVon(l.aufbau, e.von) === b.teil || (!!e.nach && artVon(l.aufbau, e.nach) === b.teil)));
+      return l.ereignisse.some(e => e.art === b.ereignis && (!b.titel || e.titel.includes(b.titel)) && (!b.teil || artVon(l.aufbau, e.von) === b.teil || (!!e.nach && artVon(l.aufbau, e.nach) === b.teil)));
     case "hoch":
       return l.aufbau.teile.some(t => t.art === b.teil && (l.steigt.get(t.id) ?? 0) >= b.um);
     case "dreht":
@@ -339,6 +339,51 @@ export const AUFGABEN: Aufgabe[] = [
     stern2: [{ text: "Schon nach 8 Sekunden", art: "zeit", hoechstens: 8 }],
     stern3: [{ text: "Schon nach 5 Sekunden", art: "zeit", hoechstens: 5 }],
     loesung: () => plan("wellenseil"),
+  },
+  {
+    id: "wanne-beugung",
+    kapitel: "schwingung",
+    titel: "Welle um die Ecke",
+    icon: "🌊",
+    auftrag: "Zeig mit der Wellenwanne, dass Wasserwellen sich hinter einem Spalt ausbreiten, statt nur geradeaus zu laufen.",
+    hinweis: "Ebene Wellen brauchen den Linienerreger. Dahinter muss eine Wand mit einem Spalt stehen. Je enger der Spalt im Vergleich zur Wellenlänge, desto breiter der Fächer.",
+    start: leer,
+    sekunden: 12,
+    regeln: [],
+    ziele: [{ text: "Das Labor meldet die Beugung am Spalt", art: "ereignis", ereignis: "schwingung", teil: "wellenwanne", titel: "Beugung" }],
+    stern2: [{ text: "Schon nach 8 Sekunden", art: "zeit", hoechstens: 8 }],
+    stern3: [{ text: "Nur die Wanne, sonst nichts", art: "teile", hoechstens: 1 }],
+    loesung: () => plan("wanne-spalt"),
+  },
+  {
+    id: "wanne-interferenz",
+    kapitel: "schwingung",
+    titel: "Wellen löschen sich aus",
+    icon: "🌊",
+    auftrag: "Lass zwei Wellen in der Wanne so zusammentreffen, dass es Linien gibt, auf denen sie sich verstärken, und andere, auf denen sie sich auslöschen.",
+    hinweis: "Zwei Erreger im Gleichtakt oder ein Doppelspalt: Wo der Gangunterschied ein Vielfaches von λ ist, verstärken sie sich, bei einem halben mehr löschen sie sich aus.",
+    start: leer,
+    sekunden: 12,
+    regeln: [],
+    ziele: [{ text: "Das Labor meldet die Interferenz", art: "ereignis", ereignis: "schwingung", teil: "wellenwanne", titel: "Interferenz" }],
+    stern2: [{ text: "Schon nach 8 Sekunden", art: "zeit", hoechstens: 8 }],
+    stern3: [{ text: "Nur die Wanne, sonst nichts", art: "teile", hoechstens: 1 }],
+    loesung: () => plan("wanne-zwei"),
+  },
+  {
+    id: "wanne-brechung",
+    kapitel: "schwingung",
+    titel: "Wellen knicken ab",
+    icon: "🌊",
+    auftrag: "Bring Wasserwellen dazu, an einer schrägen Grenze zum Flachwasser abzuknicken.",
+    hinweis: "Im flachen Wasser ist c kleiner, also auch λ (die Frequenz bleibt). Triffst die Welle die Grenze schräg, knickt sie zum Lot hin: sin α / sin β = c₁ / c₂.",
+    start: leer,
+    sekunden: 12,
+    regeln: [],
+    ziele: [{ text: "Das Labor meldet die Brechung", art: "ereignis", ereignis: "schwingung", teil: "wellenwanne", titel: "Brechung" }],
+    stern2: [{ text: "Schon nach 8 Sekunden", art: "zeit", hoechstens: 8 }],
+    stern3: [{ text: "Nur die Wanne, sonst nichts", art: "teile", hoechstens: 1 }],
+    loesung: () => plan("wanne-brechung"),
   },
   {
     id: "dampf-hebt",

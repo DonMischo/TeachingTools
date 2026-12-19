@@ -17,6 +17,7 @@ import type { Punkt } from "../typen";
 import type { Aufbau } from "./modell";
 import { UMGEBUNG } from "./waerme";
 import { verdampfungswaerme } from "./gas";
+import { C_TIEF, HINDERNIS, QUELLE, Wannen } from "./wanne";
 import { EMPFINDLICHKEIT, LDR_GAMMA, LICHTAUSBEUTE, leerlaufspannung, maximaleLeistung } from "./halbleiter";
 import type { Welt } from "./welt";
 
@@ -107,7 +108,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -560,6 +561,90 @@ export class Beobachter {
             });
           } else if (st.k === 0 && st.n > 120) st.gemeldet = 0;
           this.seilKnoten.set(teil.id, st);
+        }
+      }
+
+      // Wellenwanne: Ausbreitung, Beugung, Interferenz, Reflexion, Brechung — jeweils, wenn das Muster steht.
+      if (teil.art === "wellenwanne") {
+        const wa = welt.wanne(teil.id);
+        if (wa) {
+          const v = (k: string, d: number) => welt.teilWert(teil.id, k) ?? teil.werte[k] ?? d;
+          const f = v("frequenz", 2), lambda = wa.lambda, amp = v("amplitude", 0.004);
+          const quelle = Math.round(v("quelle", 0)), hind = Math.round(v("hindernis", 0));
+          const abstand = v("abstand", 0.2), b = v("spalt", 0.08), a = v("spaltabstand", 0.2);
+          const winkel = (v("winkel", Math.PI / 6) * 180) / Math.PI, verh = v("verhaeltnis", 0.5);
+          // Das Muster steht, wenn die Welle hinter dem Hindernis angekommen ist und zwei Perioden vergangen sind.
+          const steht = amp > 0 && wa.hintenSeit >= 0 && wa.t >= wa.hintenSeit + 2 / f ? 1 : 0;
+          const ort = this.ort(welt, teil.id);
+          const grund = { art: "schwingung" as const, ort, von: teil.id };
+          const lam = { name: "Wellenlänge", wert: lambda, einheit: "m" };
+          if (hind === HINDERNIS.frei && quelle !== QUELLE.zwei && this.flanke(`wanne:welle:${teil.id}`, steht, [1, 0.5])) {
+            mach({
+              ...grund,
+              titel: `${this.name(teil.id)}: ${quelle === QUELLE.linie ? "Ebene" : "Kreis"}wellen breiten sich aus`,
+              werte: [{ name: "Wellengeschwindigkeit", wert: C_TIEF, einheit: "m/s" }, { name: "Frequenz", wert: f, einheit: "Hz" }, lam, { name: "Periode", wert: 1 / f, einheit: "s" }],
+              rechnung: {
+                formel: "c = λ · f,   λ = c / f",
+                eingesetzt: `λ = ${zahl(C_TIEF)} m/s / ${zahl(f)} Hz = ${zahl(lambda)} m`,
+                ergebnis: `die Wellenberge haben ${zahl(lambda)} m Abstand und laufen mit ${zahl(C_TIEF)} m/s; je höher f, desto kürzer λ`,
+              },
+            });
+          }
+          if (hind === HINDERNIS.spalt && this.flanke(`wanne:spalt:${teil.id}`, steht, [1, 0.5])) {
+            const al = Wannen.erstesMinimum(lambda, b);
+            mach({
+              ...grund,
+              titel: `${this.name(teil.id)}: Beugung am Spalt`,
+              werte: [lam, { name: "Spaltbreite", wert: b, einheit: "m" }, { name: "Verhältnis λ / b", wert: lambda / b, einheit: "" }, ...(al === null ? [] : [{ name: "Erstes Minimum", wert: al, einheit: "°" }])],
+              rechnung: {
+                formel: "sin α₁ = λ / b   (erstes Minimum; geht nur für b > λ)",
+                eingesetzt: `sin α₁ = ${zahl(lambda)} m / ${zahl(b)} m = ${zahl(lambda / b)}`,
+                ergebnis: al === null
+                  ? "der Spalt ist enger als die Wellenlänge: hinter ihm läuft eine Kreiswelle (b < λ)"
+                  : `α₁ = ${zahl(al)}° — je enger der Spalt, desto breiter der Fächer`,
+              },
+            });
+          }
+          const doppel = hind === HINDERNIS.doppel;
+          if ((doppel || (quelle === QUELLE.zwei && hind === HINDERNIS.frei)) && this.flanke(`wanne:inter:${teil.id}`, steht, [1, 0.5])) {
+            const d = doppel ? a : abstand;
+            const s1 = Math.min(1, lambda / d);
+            mach({
+              ...grund,
+              titel: `${this.name(teil.id)}: Interferenz von zwei Wellen`,
+              werte: [lam, { name: doppel ? "Abstand der Spalte" : "Abstand der Erreger", wert: d, einheit: "m" }, { name: "Verstärkungslinien", wert: Wannen.maxima(d, lambda), einheit: "" }, { name: "Erstes Maximum", wert: (Math.asin(s1) * 180) / Math.PI, einheit: "°" }],
+              rechnung: {
+                formel: "Verstärkung: Δs = k · λ;  Auslöschung: Δs = (k + ½) · λ;  sin α_k = k · λ / d",
+                eingesetzt: `sin α₁ = ${zahl(lambda)} m / ${zahl(d)} m = ${zahl(s1)}`,
+                ergebnis: lambda >= d ? "d < λ: es gibt nur die mittlere Verstärkungslinie" : `es gibt ${Wannen.maxima(d, lambda)} Verstärkungslinien (k = 0, ±1, …); dazwischen löschen sich die Wellen aus`,
+              },
+            });
+          }
+          if (hind === HINDERNIS.spiegel && this.flanke(`wanne:refl:${teil.id}`, steht || wa.t > 2.2 / f + 1.2 ? 1 : 0, [1, 0.5])) {
+            mach({
+              ...grund,
+              titel: `${this.name(teil.id)}: Reflexion an der Wand`,
+              werte: [{ name: "Einfallswinkel", wert: winkel, einheit: "°" }, { name: "Ausfallswinkel", wert: winkel, einheit: "°" }, { name: "Drehung der Welle", wert: 2 * winkel, einheit: "°" }, lam],
+              rechnung: {
+                formel: "α = α′   (Einfallswinkel = Ausfallswinkel, beide zum Lot)",
+                eingesetzt: `α = α′ = ${zahl(winkel)}°`,
+                ergebnis: `die reflektierte Welle läuft um 2 · ${zahl(winkel)}° = ${zahl(2 * winkel)}° gedreht zurück; die Wellenlänge bleibt ${zahl(lambda)} m`,
+              },
+            });
+          }
+          if (hind === HINDERNIS.flach && this.flanke(`wanne:bruch:${teil.id}`, steht, [1, 0.5])) {
+            const beta = Wannen.brechung(winkel, verh);
+            mach({
+              ...grund,
+              titel: `${this.name(teil.id)}: Brechung im Flachwasser`,
+              werte: [{ name: "Einfallswinkel α", wert: winkel, einheit: "°" }, { name: "Brechungswinkel β", wert: beta, einheit: "°" }, { name: "c im Flachen", wert: C_TIEF * verh, einheit: "m/s" }, { name: "λ im Flachen", wert: lambda * verh, einheit: "m" }],
+              rechnung: {
+                formel: "sin α / sin β = c₁ / c₂ = λ₁ / λ₂",
+                eingesetzt: `sin β = sin ${zahl(winkel)}° · ${zahl(verh)} = ${zahl(Math.sin((winkel * Math.PI) / 180) * verh)}`,
+                ergebnis: `β = ${zahl(beta)}° — beim Gang ins langsamere Wasser knickt die Welle zum Lot hin; f bleibt ${zahl(f)} Hz, λ schrumpft auf ${zahl(lambda * verh)} m`,
+              },
+            });
+          }
         }
       }
 

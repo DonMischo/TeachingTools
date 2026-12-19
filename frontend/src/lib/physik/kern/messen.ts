@@ -20,6 +20,7 @@ import { Messbus, signalId, type SignalId } from "../messbus";
 import type { Aufbau, Teil, Verbinder } from "./modell";
 import { leerlaufspannung, LICHTAUSBEUTE, maximaleLeistung } from "./halbleiter";
 import { istElektrisch, teilMasse, teilTyp } from "./teile";
+import { C_TIEF, HINDERNIS } from "./wanne";
 import type { Welt } from "./welt";
 
 export interface Messgroesse {
@@ -116,6 +117,26 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     g("knoten", "Knoten im Seil", "", w => w.seil(t.id)?.knoten),
     g("seilenergie", "Schwingungsenergie", "J", w => w.seilEnergie(t.id), "E = ½μ∫v² + ½F∫(∂y/∂x)²"),
   ] : [];
+  const wanne = t.art === "wellenwanne" ? [
+    g("c", "Wellengeschwindigkeit", "m/s", w => w.wanne(t.id) ? C_TIEF : undefined, "c = λ · f"),
+    g("lambda", "Wellenlänge", "m", w => w.wanne(t.id)?.lambda, "λ = c / f"),
+    g("periode", "Periode", "s", w => 1 / (w.teilWert(t.id, "frequenz") ?? t.werte.frequenz ?? 2), "T = 1 / f"),
+    g("lambdaflach", "Wellenlänge im Flachen", "m", w => {
+      const f = w.wanne(t.id);
+      return f && Math.round(w.teilWert(t.id, "hindernis") ?? t.werte.hindernis ?? 0) === HINDERNIS.flach
+        ? f.lambda * (w.teilWert(t.id, "verhaeltnis") ?? t.werte.verhaeltnis ?? 0.5) : undefined;
+    }, "λ₂ = λ₁ · c₂ / c₁"),
+    g("beugung", "Erstes Minimum hinter dem Spalt", "rad", w => {
+      const f = w.wanne(t.id);
+      if (!f || Math.round(w.teilWert(t.id, "hindernis") ?? t.werte.hindernis ?? 0) !== HINDERNIS.spalt) return undefined;
+      const b = w.teilWert(t.id, "spalt") ?? t.werte.spalt ?? 0.08;
+      return f.lambda < b ? Math.asin(f.lambda / b) : undefined;
+    }, "sin α₁ = λ / b", "grad"),
+    g("hub", "Größte Auslenkung", "m", w => {
+      const f = w.wanne(t.id);
+      return f ? f.u.reduce((m, v) => Math.max(m, Math.abs(v)), 0) : undefined;
+    }),
+  ] : [];
   const schall = t.art === "mikrofon" ? [
     g("pegel", "Schallpegel", "dB", w => w.hoert(t.id)?.pegel, "L = 10 · lg(I / I₀)"),
     g("intensitaet", "Schallintensität", "W/m^2", w => w.hoert(t.id)?.intensitaet, "I = P / (4π r²)"),
@@ -180,6 +201,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     ...gas,
     ...licht,
     ...welle,
+    ...wanne,
     ...schall,
     ...strahlung,
     ...waerme,

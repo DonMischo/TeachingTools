@@ -519,6 +519,17 @@ function wellenseil(perioden = 0): Aufbau {
 }
 
 /**
+ * Wellenwanne: ein Becken von 1,2 m × 0,8 m, von oben gesehen, mit Wasserwellen von c = 0,3 m/s.
+ * Jede Einstellung ist ein Versuch aus dem Schulbuch: Ausbreitung, Reflexion, Beugung am Spalt,
+ * Interferenz, Brechung. Die Wanne hängt an der Wand wie jedes andere Teil.
+ */
+function wellenwanne(werte: Record<string, number>): Aufbau {
+  const a = neuerAufbau();
+  const w = teil(a, "wellenwanne", { x: 0, y: 1.5 }, werte);
+  return festAnDieWand(w.aufbau, w.id, { x: 0, y: 1.5 });
+}
+
+/**
  * Dampfmaschine: ein Gramm Wasser im Zylinder, 150 W darunter, ein Kilo auf dem Kolben.
  *
  * Luft ist keine im Zylinder, der Kolben liegt auf dem Wasser. Erst steigt die
@@ -622,6 +633,36 @@ export const BAUPLAENE: Bauplan[] = [
     id: "wellenpuls", name: "Wellenseil: ein einzelner Puls", icon: "〰️",
     beschreibung: "Der Erreger sendet nur eine Periode. Sieh zu, wie der Puls am festen Ende umgekehrt zurückläuft — und stell das Ende auf lose, dann kommt er aufrecht zurück.",
     aufbau: umDenUrsprung(wellenseil(1)),
+  },
+  {
+    id: "wanne", name: "Wellenwanne: Kreiswellen", icon: "🌊",
+    beschreibung: "Ein Erreger tippt mit 2 Hz aufs Wasser. Die Wellen laufen als Ringe nach außen: Wellenlänge λ = c / f = 0,15 m. Dreh an der Frequenz und sieh, wie λ schrumpft. Mit »zwei Punkte« siehst du Interferenz.",
+    aufbau: umDenUrsprung(wellenwanne({ quelle: 0, frequenz: 2 })),
+  },
+  {
+    id: "wanne-zwei", name: "Wellenwanne: zwei Erreger", icon: "🌊",
+    beschreibung: "Zwei Erreger im Abstand 0,3 m schwingen im Gleichtakt. Wo sich Berg und Berg treffen, verstärken die Wellen sich; wo Berg auf Tal trifft, löschen sie sich aus. Stell die Anzeige auf »Intensität«, dann siehst du die Linien als helle und dunkle Streifen.",
+    aufbau: umDenUrsprung(wellenwanne({ quelle: 1, abstand: 0.3, frequenz: 2 })),
+  },
+  {
+    id: "wanne-spalt", name: "Wellenwanne: Beugung am Spalt", icon: "🌊",
+    beschreibung: "Ebene Wellen treffen auf eine Wand mit einem Spalt. Ist der Spalt breit, geht der Strahl fast geradeaus; wird er enger als die Wellenlänge, läuft dahinter eine Kreiswelle. Dreh an der Spaltbreite.",
+    aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 1, spalt: 0.08, frequenz: 2 })),
+  },
+  {
+    id: "wanne-doppel", name: "Wellenwanne: Doppelspalt", icon: "🌊",
+    beschreibung: "Zwei enge Spalte wirken wie zwei Erreger im Gleichtakt: dahinter entstehen Verstärkungs- und Auslöschungslinien mit sin α = k · λ / d. Stell die Anzeige auf »Intensität«.",
+    aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 2, spalt: 0.04, spaltabstand: 0.3, frequenz: 2 })),
+  },
+  {
+    id: "wanne-brechung", name: "Wellenwanne: Brechung im Flachwasser", icon: "🌊",
+    beschreibung: "Rechts der schrägen Grenze ist das Wasser flach: c sinkt auf die Hälfte, die Wellenlänge schrumpft mit, und die Wellenfronten knicken zum Lot hin ab: sin α / sin β = c₁ / c₂. Verstell das Verhältnis c₂ / c₁ und die Schräge.",
+    aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 4, verhaeltnis: 0.5, winkel: bogen(30), frequenz: 2 })),
+  },
+  {
+    id: "wanne-spiegel", name: "Wellenwanne: Reflexion", icon: "🌊",
+    beschreibung: "Ebene Wellen treffen schräg auf eine Wand und werden zurückgeworfen: Einfallswinkel gleich Ausfallswinkel. Die Welle dreht dabei um das Doppelte des Winkels, um den die Wand gekippt ist.",
+    aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 3, winkel: bogen(20), frequenz: 2, rand: 0 })),
   },
   {
     id: "dampfmaschine", name: "Dampfmaschine", icon: "♨️",

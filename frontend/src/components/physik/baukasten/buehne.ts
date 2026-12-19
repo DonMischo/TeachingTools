@@ -20,6 +20,12 @@ import type { Blick, Punkt } from "@/lib/physik/typen";
 
 export interface Auswahl { art: "teil" | "verbinder"; id: string }
 
+export interface WannenBild {
+  nx: number; ny: number; breite: number; hoehe: number;
+  u: Float32Array; intensitaet: Float32Array; wand: Uint8Array; c: Float32Array;
+  quellen: [number, number][];
+}
+
 export interface Bild {
   aufbau: Aufbau;
   lage: Lage;
@@ -54,6 +60,8 @@ export interface Bild {
   gas?: (id: string) => { h: number; temperatur: number; fluessig?: number } | undefined;
   /** Wellenseil: Auslenkung je Punkt, Hüllkurve und Zahl der Knoten. */
   seil?: (id: string) => { y: Float64Array; huelle: Float64Array; knoten: number } | undefined;
+  /** Wellenwanne: das Feld der Auslenkung (von oben gesehen), die Intensität, die Wände und die Erreger. */
+  wanne?: (id: string) => WannenBild | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
   uebertemperatur?: (id: string) => number;
   /** Die Strahlbahnen des Augenblicks. */
@@ -228,10 +236,11 @@ export class Buehne {
     gas?: (id: string) => { h: number; temperatur: number; fluessig?: number } | undefined;
     wert?: (teil: string, schluessel: string) => number | undefined;
     seil?: (id: string) => { y: Float64Array; huelle: Float64Array; knoten: number } | undefined;
+    wanne?: (id: string) => WannenBild | undefined;
   } = {};
 
   zeichne(bild: Bild) {
-    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil };
+    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil, wanne: bild.wanne };
     const tafel: Tafel = bild.tafel ?? "werkbank";
     FARBE = PALETTEN[tafel];
     buchseite = tafel === "schulbuch";
@@ -310,6 +319,60 @@ export class Buehne {
   }
 
   // ── Die Lochwand ────────────────────────────────────────────────────────────
+
+  /**
+   * Die Wellenwanne von oben: jede Zelle ein Farbfeld, Wellenberge hell, Täler dunkel —
+   * oder, in der Anzeige »Intensität«, hell, wo die Wellen sich verstärken, dunkel, wo sie
+   * sich auslöschen. Wände grau, Flachwasser etwas heller, Erreger als grüne Punkte.
+   */
+  private zeichneWanne(t: Teil, l: { pos: Punkt; winkel: number }, blick: Blick) {
+    const g = this.teile;
+    const wa = this.statik.wanne?.(t.id);
+    const teil = { ...t, pos: l.pos, winkel: l.winkel };
+    const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+    const B = wa?.breite ?? t.werte.breite ?? 1.2, H = wa?.hoehe ?? t.werte.hoehe ?? 0.8;
+    const dx = B / (wa?.nx ?? 120);
+    const wert = (k: string, d: number) => this.statik.wert?.(t.id, k) ?? t.werte[k] ?? d;
+    const intensitaet = wert("anzeige", 0) > 0.5;
+    const quad = (x0: number, y0: number, x1: number, y1: number, farbe: number, alpha = 1) => {
+      const p = [pt(x0, y0), pt(x1, y0), pt(x1, y1), pt(x0, y1)];
+      g.poly(p.flatMap(q => [q.x, q.y])).fill({ color: farbe, alpha });
+    };
+    // Das Wasser als Grund.
+    quad(-B / 2, -H / 2, B / 2, H / 2, 0x0b3b5c);
+    if (wa) {
+      const schritt = Math.max(1, Math.ceil(Math.sqrt((wa.nx * wa.ny) / 3000)));
+      const amp = Math.max(1e-6, wert("amplitude", 0.004));
+      for (let j = 0; j < wa.ny; j += schritt) {
+        for (let i = 0; i < wa.nx; i += schritt) {
+          const k = j * wa.nx + i;
+          const x0 = -B / 2 + i * dx, y0 = -H / 2 + j * dx, x1 = x0 + schritt * dx, y1 = y0 + schritt * dx;
+          if (wa.wand[k]) { quad(x0, y0, x1, y1, 0x94a3b8); continue; }
+          // Im Flachen ist das Wasser heller: man sieht, wo die Wellen langsamer sind.
+          const flach = wa.c[k] < 0.29 ? 0.18 : 0;
+          if (intensitaet) {
+            const s = Math.min(1, Math.sqrt(wa.intensitaet[k]) / (0.8 * amp));
+            quad(x0, y0, x1, y1, mische(0x0b2540, 0xfde68a, s), 1);
+          } else {
+            const s = Math.max(-1, Math.min(1, wa.u[k] / amp));
+            quad(x0, y0, x1, y1, s >= 0 ? mische(mische(0x0b3b5c, 0x38bdf8, flach), 0xe0f2fe, s) : mische(mische(0x0b3b5c, 0x38bdf8, flach), 0x03121f, -s), 1);
+          }
+        }
+      }
+      for (const [i, j] of wa.quellen) {
+        const m = pt(-B / 2 + (i + 0.5) * dx, -H / 2 + (j + 0.5) * dx);
+        g.circle(m.x, m.y, Math.max(3, 0.014 * blick.skala)).fill({ color: 0x22c55e });
+      }
+      // Der Linienerreger ist ein Balken am linken Rand.
+      if (Math.round(wert("quelle", 0)) === 2) {
+        const o = pt(-B / 2 + 14 * dx, H / 2 - 12 * dx), u = pt(-B / 2 + 14 * dx, -H / 2 + 12 * dx);
+        g.moveTo(o.x, o.y).lineTo(u.x, u.y).stroke({ width: Math.max(3, 0.012 * blick.skala), color: 0x22c55e });
+      }
+    }
+    // Der Beckenrand.
+    const r = [pt(-B / 2, -H / 2), pt(B / 2, -H / 2), pt(B / 2, H / 2), pt(-B / 2, H / 2)];
+    g.poly(r.flatMap(q => [q.x, q.y])).stroke({ width: 2.5, color: 0x64748b });
+  }
 
   /**
    * Eine Linse, wie sie geschliffen ist: sammelnd bauchig, zerstreuend tailliert.
@@ -671,6 +734,7 @@ export class Buehne {
           }
         }
       }
+      if (t.art === "wellenwanne" && f.art === "kasten") this.zeichneWanne(t, lage(t), blick);
       // Gaszylinder: Gasfüllung bis zum Kolben (rötlicher, wenn wärmer), Kolben mit Last darüber.
       if ((t.art === "gaszylinder" || t.art === "dampfzylinder") && f.art === "kasten") {
         const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
