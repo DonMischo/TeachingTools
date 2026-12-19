@@ -10,7 +10,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from ..auth import GUEST_MINUTES_MAX, GUEST_MINUTES_MIN, get_current_user, require_admin
+from ..auth import (
+    GUEST_MINUTES_MAX, GUEST_MINUTES_MIN, STUDENT_MINUTES_MAX, STUDENT_MINUTES_MIN,
+    get_current_user, require_admin,
+)
 from ..database import get_db
 from ..models import SchoolSettings
 from ..tool_catalog import CATALOG
@@ -34,17 +37,27 @@ class GuestSettingsOut(BaseModel):
     guest_minutes: int
     min_minutes: int = GUEST_MINUTES_MIN
     max_minutes: int = GUEST_MINUTES_MAX
+    # Wie lange eine Schueler-Anmeldung gilt (wer sich nicht abmeldet, muss danach neu rein).
+    student_minutes: int
+    student_min_minutes: int = STUDENT_MINUTES_MIN
+    student_max_minutes: int = STUDENT_MINUTES_MAX
 
 
 class GuestSettingsIn(BaseModel):
     guest_minutes: int = Field(ge=GUEST_MINUTES_MIN, le=GUEST_MINUTES_MAX)
+    # Fehlt der Wert, bleibt die Schueler-Zeit wie sie ist.
+    student_minutes: int | None = Field(default=None, ge=STUDENT_MINUTES_MIN, le=STUDENT_MINUTES_MAX)
+
+
+def _guest_out(row: SchoolSettings) -> GuestSettingsOut:
+    return GuestSettingsOut(guest_minutes=row.guest_token_minutes, student_minutes=row.student_token_minutes)
 
 
 @router.get("/guest-settings", response_model=GuestSettingsOut)
 def get_guest_settings(db: Session = Depends(get_db), _=Depends(get_current_user)):
     """Lesen darf jede Lehrkraft — die Hostansicht schreibt die Zahl an den
     Schalter »Gäste erlauben«."""
-    return GuestSettingsOut(guest_minutes=_settings(db).guest_token_minutes)
+    return _guest_out(_settings(db))
 
 
 @router.put("/guest-settings", response_model=GuestSettingsOut)
@@ -60,8 +73,10 @@ def set_guest_settings(
     """
     row = _settings(db)
     row.guest_token_minutes = body.guest_minutes
+    if body.student_minutes is not None:
+        row.student_token_minutes = body.student_minutes
     db.commit()
-    return GuestSettingsOut(guest_minutes=row.guest_token_minutes)
+    return _guest_out(row)
 
 
 # ── Fächer je Werkzeug ──────────────────────────────────────────────────────

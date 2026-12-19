@@ -1440,6 +1440,31 @@ class SchoolSettings(Base):
 # TaskCrawler — self-paced, session-based exit game (see api/routers/exitgame.py)
 # ---------------------------------------------------------------------------
 
+    # KI direkt aus den Werkzeugen (api/ki_openrouter.py, routers/ki.py): Schalter,
+    # OpenRouter-Schlüssel (verschlüsselt) und die Modellkette in der Reihenfolge,
+    # in der probiert wird: [{"model": "...", "bezahlt": bool, "bild": bool}].
+    # Aus, bis ein Admin es einschaltet.
+    ki_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=sql_expr.false()
+    )
+    ki_api_key_enc: Mapped[str] = mapped_column(
+        Text, nullable=False, default="", server_default=""
+    )
+    ki_kette: Mapped[list] = mapped_column(
+        JSON, nullable=False, default=list, server_default="[]"
+    )
+
+
+class KiEinwilligung(Base):
+    """Eine Lehrkraft hat den Hinweis zur KI-Nutzung bestätigt (Kinderschutz,
+    keine personenbezogenen Daten, EU-KI-Verordnung). Eine Zeile je Lehrkraft;
+    steigt KI_HINWEIS_VERSION, gilt die Bestätigung nicht mehr und wird neu
+    verlangt."""
+    __tablename__ = "ki_einwilligungen"
+
+    teacher_id: Mapped[int] = mapped_column(Integer, ForeignKey("teachers.id", ondelete="CASCADE"), primary_key=True)
+    version: Mapped[str] = mapped_column(String(20), nullable=False)
+    accepted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 class ExitGame(Base):
     """Authored content: a self-contained JSON document of ordered slides
     (explanation/example/task/door), stored as one blob in `data` — no

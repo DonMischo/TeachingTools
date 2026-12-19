@@ -396,6 +396,10 @@ export type GuestSettingsOut = {
   guest_minutes: number;
   min_minutes: number;
   max_minutes: number;
+  /** Wie lange eine Schüler-Anmeldung gilt, danach muss neu angemeldet werden. */
+  student_minutes: number;
+  student_min_minutes: number;
+  student_max_minutes: number;
 };
 
 export type TeacherDiffRow = {
@@ -2816,9 +2820,9 @@ export const api = {
         method: "PUT", body: JSON.stringify({ faecher }),
       }),
     guestSettings: () => apiFetch<GuestSettingsOut>("school/guest-settings"),
-    setGuestSettings: (guest_minutes: number) =>
+    setGuestSettings: (guest_minutes: number, student_minutes?: number) =>
       apiFetch<GuestSettingsOut>("school/guest-settings", {
-        method: "PUT", body: JSON.stringify({ guest_minutes }),
+        method: "PUT", body: JSON.stringify({ guest_minutes, student_minutes }),
       }),
   },
 
