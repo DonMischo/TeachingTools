@@ -899,6 +899,24 @@ function elektroskopInfluenz(): Aufbau {
 }
 
 /**
+ * Funkenstrecke: zwei entgegengesetzt geladene Kugeln kommen sich näher.
+ *
+ * Links hängt eine Kugel mit +200 nC an der Wand, rechts rollt eine mit −200 nC auf dem Brett auf sie
+ * zu (die Anziehung zieht sie). Die Spannung zwischen den Kugeln beträgt knapp 170 kV. Erst wenn der
+ * Luftspalt so schmal ist, dass E = U/d die 3 MV/m der Luft erreicht (etwa 6 cm), schlägt die Luft
+ * durch und ein Funke gleicht die Ladungen aus: beide Kugeln sind danach neutral.
+ */
+function funkenstrecke(qa: number, qb: number): Aufbau {
+  let a = neuerAufbau();
+  const brett = teil(a, "brett", { x: 0, y: 1 }, { laenge: 0.6, dicke: 0.02, stoff: 0 });
+  a = festAnDieWand(brett.aufbau, brett.id, { x: 0, y: 1 });
+  const links = teil(a, "ladung", { x: -0.2, y: 1.03 }, { ladung: qa, durchmesser: 0.04 });
+  a = festAnDieWand(links.aufbau, links.id, { x: -0.2, y: 1.03 });
+  a = teil(a, "ladung", { x: 0.12, y: 1.03 }, { ladung: qb, durchmesser: 0.04 }).aufbau;
+  return a;
+}
+
+/**
  * Reibungselektrizität: ein Tuch rutscht an einem schrägen Stab entlang.
  *
  * Der Stab liegt 30° geneigt an der Wand, das Tuch gleitet von selbst hinunter und reibt dabei
@@ -1000,6 +1018,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "wanne-spiegel", name: "Wellenwanne: Reflexion", icon: "🌊",
     beschreibung: "Ebene Wellen treffen schräg auf eine Wand und werden zurückgeworfen: Einfallswinkel gleich Ausfallswinkel. Die Welle dreht dabei um das Doppelte des Winkels, um den die Wand gekippt ist.",
     aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 3, winkel: bogen(20), frequenz: 2, rand: 0 })),
+  },
+  {
+    id: "funkenstrecke", name: "Funkenstrecke: die Luft schlägt durch", icon: "⚡",
+    beschreibung: "Zwei Kugeln mit +200 nC und −200 nC, die rechte rollt auf die linke zu. Bei etwa 6 cm Luftspalt erreicht die Feldstärke E = U/d die 3 MV/m der Luft: ein Funke gleicht die Ladung aus, beide Kugeln sind neutral. Das Labor rechnet Spannung, Feldstärke und Funkenenergie vor.",
+    aufbau: umDenUrsprung(funkenstrecke(200, -200)),
+  },
+  {
+    id: "funke-teilt", name: "Funke teilt die Ladung: geladene und neutrale Kugel", icon: "✨",
+    beschreibung: "Eine Kugel mit +300 nC, daneben eine neutrale auf einem Brett. Zieh die neutrale mit dem Zeiger näher: bei kleinem Spalt schlägt ein Funke über, und die Ladung verteilt sich so, dass beide dasselbe Potential haben — bei gleich großen Kugeln je zur Hälfte.",
+    aufbau: umDenUrsprung(funkenstrecke(300, 0)),
   },
   {
     id: "reiben-rutsche", name: "Reiben: Glas und Seide laden sich auf", icon: "🪄",

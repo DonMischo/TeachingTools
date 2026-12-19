@@ -226,6 +226,24 @@ export class Beobachter {
           werte: [{ name: "Kraft", wert: e.kraft, einheit: "N" }],
           rechnung: { formel: "F ≥ F_Bruch", eingesetzt: `${zahl(e.kraft)} N ≥ Bruchkraft`, ergebnis: "reißt" },
         });
+      } else if (e.art === "funke") {
+        mach({
+          art: "ladung", ort: e.ort, von: e.a, nach: e.b,
+          titel: `Funke springt über: ${this.name(e.a)} und ${this.name(e.b)}`,
+          werte: [
+            { name: "Spannung vor dem Funken", wert: Math.abs(e.u), einheit: "V" },
+            { name: "Luftspalt", wert: e.spalt, einheit: "m" },
+            { name: "Feldstärke im Spalt", wert: e.e, einheit: "V/m" },
+            { name: "Energie des Funkens", wert: e.energie, einheit: "J" },
+            { name: `${this.name(e.a)} danach`, wert: e.nachher[0], einheit: "nC" },
+            { name: `${this.name(e.b)} danach`, wert: e.nachher[1], einheit: "nC" },
+          ],
+          rechnung: {
+            formel: "E = U / d ≥ E_Durchschlag ≈ 3 MV/m (Luft);   W = ½·Q·U",
+            eingesetzt: `E = ${formatiere(Math.abs(e.u), "V")} / ${formatiere(e.spalt, "m")} = ${formatiere(e.e, "V/m")} ≥ 3 MV/m`,
+            ergebnis: `Die Luft wird leitend, die Ladung fließt über den Funken, bis beide Kugeln dasselbe Potential haben (${zahl(e.nachher[0])} nC und ${zahl(e.nachher[1])} nC); die Ladungssumme bleibt, ${formatiere(e.energie, "J")} werden zu Licht, Schall und Wärme`,
+          },
+        });
       } else if (e.art === "ladung") {
         const [qa, qb] = e.vorher, [na, nb] = e.nachher;
         mach({

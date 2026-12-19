@@ -5,8 +5,10 @@ import { describe, expect, it } from "vitest";
 import { Beobachter } from "@/lib/physik/kern/ereignis";
 import {
   K_COULOMB, NC, R_ELEKTROSKOP, blattwinkel, feldDerLadungen, kapazitaet, potentialDerLadungen,
+  pruefeFunken,
 } from "@/lib/physik/kern/elektrostatik";
 import { fuegeTeilHinzu, neuerAufbau, type Aufbau } from "@/lib/physik/kern/modell";
+import { bauplan, fuegeBauplanEin } from "@/lib/physik/kern/bauplan";
 import { standardWerteTeil } from "@/lib/physik/kern/teile";
 import { TAKT, Welt } from "@/lib/physik/kern/welt";
 
@@ -179,5 +181,89 @@ describe("Bauplan »Papierschnipsel springen«", () => {
       expect(y, `Q = ${q}`).toBeGreaterThan(start + 0.001);
       w.zerstoere();
     }
+  });
+});
+
+describe("Durchschlag und Funke", () => {
+  const kugel = (x: number, q: number) => ({ pos: { x, y: 0 }, r: 0.02, q });
+
+  it("unter 3 MV/m kein Funke, darüber einer", () => {
+    expect(pruefeFunken(kugel(0, 200), kugel(0.35, -200))).toBeNull();
+    const f = pruefeFunken(kugel(0, 200), kugel(0.08, -200));
+    expect(f).not.toBeNull();
+    expect(f!.e).toBeGreaterThanOrEqual(3e6);
+    expect(f!.spalt).toBeCloseTo(0.04, 6);
+  });
+
+  it("gleichgroße Kugeln mit ±Q: beide danach neutral; die Energie ist ½·C_eff·U²", () => {
+    const f = pruefeFunken(kugel(0, 200), kugel(0.08, -200))!;
+    expect(f.nachher[0]).toBeCloseTo(0, 6);
+    expect(f.nachher[1]).toBeCloseTo(0, 6);
+    expect(f.energie).toBeGreaterThan(0);
+    // Gegenprobe: Energie des Feldes zweier Ladungen ±Q auf Kugeln: ½·Q·U mit U der Potentialdifferenz.
+    expect(f.energie).toBeCloseTo(0.5 * 200e-9 * f.u, 4);
+  });
+
+  it("neutrale Kugel neben +300 nC: gleiche Radien, danach je 150 nC; Ladung bleibt", () => {
+    const f = pruefeFunken(kugel(0, 300), kugel(0.06, 0))!;
+    expect(f).not.toBeNull();
+    expect(f.nachher[0] + f.nachher[1]).toBeCloseTo(300, 6);
+    expect(f.nachher[0]).toBeCloseTo(150, 3);
+  });
+
+  it("zwei gleich geladene Kugeln haben keine Spannung: nie ein Funke", () => {
+    expect(pruefeFunken(kugel(0, 300), kugel(0.045, 300))).toBeNull();
+  });
+});
+
+describe("Funkenstrecke im Labor", () => {
+  function lauf(id: string, sek: number) {
+    const a = fuegeBauplanEin(neuerAufbau(), bauplan(id)!, { x: 0, y: 2 }).aufbau;
+    const w = new Welt(a), beo = new Beobachter(a);
+    const titel: string[] = [];
+    let funkenZeit = -1;
+    for (let n = 0; n < sek / TAKT; n++) {
+      w.schritt();
+      for (const e of beo.beobachte(w)) { titel.push(e.titel); if (e.titel.includes("Funke springt über") && funkenZeit < 0) funkenZeit = w.t; }
+    }
+    return { a, w, titel, funkenZeit };
+  }
+
+  it("die rollende Kugel löst den Funken aus und beide sind danach neutral", () => {
+    const { a, w, titel, funkenZeit } = lauf("funkenstrecke", 4);
+    expect(titel.some(t => t.includes("Funke springt über"))).toBe(true);
+    expect(funkenZeit).toBeGreaterThan(0.2);
+    expect(funkenZeit).toBeLessThan(3);
+    for (const k of a.teile.filter(t => t.art === "ladung")) expect(Math.abs(w.ladung(k.id))).toBeLessThan(1);
+    w.zerstoere();
+  });
+
+  it("wirklich erst bei 3 MV/m: der Spalt beim Funken ist klein", () => {
+    const a = fuegeBauplanEin(neuerAufbau(), bauplan("funkenstrecke")!, { x: 0, y: 2 }).aufbau;
+    const w = new Welt(a);
+    let spalt = -1;
+    const kugeln = a.teile.filter(t => t.art === "ladung");
+    for (let n = 0; n < 4 / TAKT && spalt < 0; n++) {
+      const vor = kugeln.map(k => w.ladung(k.id));
+      w.schritt();
+      if (kugeln.some((k, i) => Math.abs(w.ladung(k.id) - vor[i]) > 100)) {
+        const l = (id: string) => (w as unknown as { magnetLage: (i: string) => { pos: { x: number; y: number } } }).magnetLage(id).pos;
+        spalt = Math.hypot(l(kugeln[0].id).x - l(kugeln[1].id).x, l(kugeln[0].id).y - l(kugeln[1].id).y) - 0.04;
+      }
+    }
+    expect(spalt).toBeGreaterThan(0.03);
+    expect(spalt).toBeLessThan(0.09);
+    w.zerstoere();
+  });
+});
+
+describe("Funke teilt die Ladung", () => {
+  it("der Bauplan beginnt ohne Funken (der Spalt ist groß)", () => {
+    const a = fuegeBauplanEin(neuerAufbau(), bauplan("funke-teilt")!, { x: 0, y: 2 }).aufbau;
+    const w = new Welt(a), beo = new Beobachter(a);
+    const titel: string[] = [];
+    for (let n = 0; n < 1 / TAKT; n++) { w.schritt(); for (const e of beo.beobachte(w)) titel.push(e.titel); }
+    expect(titel.some(t => t.includes("Funke"))).toBe(false);
+    w.zerstoere();
   });
 });

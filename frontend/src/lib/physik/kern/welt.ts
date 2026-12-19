@@ -43,6 +43,7 @@ import { Carnots } from "./carnot";
 import { Effektivwerte, type Effektiv } from "./wechsel";
 import { beleuchtungsstaerke, LDR_FLAECHE, photostrom } from "./halbleiter";
 import { trenne, MIN_GLEITEN, reibStoff } from "./reibung";
+import { pruefeFunken } from "./elektrostatik";
 import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
 
@@ -108,7 +109,8 @@ export type Ereignis =
   | { art: "stoss"; a: string; b: string; ort: Punkt; tempo: number; t: number }
   | { art: "bruch"; verbinder: string; kraft: number; ort: Punkt; t: number }
   | { art: "geloest"; verbinder: string; ort: Punkt; t: number }
-  | { art: "ladung"; a: string; b: string; ort: Punkt; vorher: [number, number]; nachher: [number, number]; t: number };
+  | { art: "ladung"; a: string; b: string; ort: Punkt; vorher: [number, number]; nachher: [number, number]; t: number }
+  | { art: "funke"; a: string; b: string; ort: Punkt; vorher: [number, number]; nachher: [number, number]; u: number; spalt: number; e: number; energie: number; t: number };
 
 const vec = (p: Punkt) => new b2.b2Vec2(p.x, p.y);
 
@@ -182,6 +184,8 @@ export class Welt {
   private elektroWirkung = new Map<string, Wirkung>();
   /** Reiben: je Stab der letzte Reibpartner, der Reibweg und wie voll die Ladungstrennung ist. */
   private reibZustand = new Map<string, { tuch: string; weg: number; anteil: number; qMax: number; stufen: number }>();
+  /** Funken der letzten Zehntelsekunden, zum Zeichnen. */
+  private funkenJetzt: { a: string; b: string; t: number }[] = [];
   private elektroskopZustand = new Map<string, { spannung: number; ausschlag: number; qBlatt: number }>();
   private magnetEmk = new Map<string, number>();
   private magnetFluss = new Map<string, number>();
@@ -815,6 +819,27 @@ export class Welt {
       }
     }
 
+    // Funken: zwischen zwei Kugeln mit großer Spannung schlägt die Luft durch.
+    const kugeln = this.elektro.traeger.filter(t => t.art === "ladung");
+    for (let i = 0; i < kugeln.length; i++) {
+      for (let j = i + 1; j < kugeln.length; j++) {
+        const a = kugeln[i], b = kugeln[j];
+        const qa = q(a.id), qb = q(b.id);
+        if (qa === 0 && qb === 0) continue;
+        const pa = lage(a.id), pb = lage(b.id);
+        const f = pruefeFunken({ pos: pa, r: radiusLadung(a), q: qa }, { pos: pb, r: radiusLadung(b), q: qb });
+        if (!f) continue;
+        this.setzeTeilWert(a.id, { ladung: f.nachher[0] });
+        this.setzeTeilWert(b.id, { ladung: f.nachher[1] });
+        this.funkenJetzt.push({ a: a.id, b: b.id, t: this.zeit });
+        this.ereignisse.push({
+          art: "funke", a: a.id, b: b.id, ort: { x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2 },
+          vorher: [qa, qb], nachher: f.nachher, u: f.u, spalt: f.spalt, e: f.e, energie: f.energie, t: this.zeit,
+        });
+      }
+    }
+    this.funkenJetzt = this.funkenJetzt.filter(f => this.zeit - f.t < 0.4);
+
     // Erden: das Potential des Elektroskops wird null, also bleibt q_eigen = −C·V_außen.
     for (const e of this.elektro.alleElektroskope) {
       if ((this.teilWert(e.id, "geerdet") ?? 0) < 0.5) continue;
@@ -885,6 +910,11 @@ export class Welt {
     const partner = this.aufbau.teile.find(t => t.id === z.tuch);
     const s = this.aufbau.teile.find(t => t.id === stab);
     return partner && s ? { ...z, stabStoff: reibStoff(s).name, tuchStoff: reibStoff(partner).name } : undefined;
+  }
+
+  /** Die Funken der letzten 0,4 s: Anfang, Ende (Lage der Kugeln) und Alter in s. */
+  funken(): { von: Punkt; nach: Punkt; alter: number }[] {
+    return this.funkenJetzt.map(f => ({ von: this.magnetLage(f.a).pos, nach: this.magnetLage(f.b).pos, alter: this.zeit - f.t }));
   }
 
   /** Die Ladung eines Teils in nC (Bedienwert). */

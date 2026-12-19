@@ -78,6 +78,8 @@ export interface Bild {
   kondensator?: (id: string) => KondensatorBild | undefined;
   /** Die elektrischen Feldlinien der geladenen Kugeln im sichtbaren Ausschnitt — nur gesetzt, wenn das Feldlinienbild an ist. */
   feldlinien?: (grenzen: Grenzen) => Feldlinie[];
+  /** Funken der letzten Zehntelsekunden zwischen Kugeln. */
+  funken?: () => { von: Punkt; nach: Punkt; alter: number }[];
   /** Wellenwanne: das Feld der Auslenkung (von oben gesehen), die Intensität, die Wände und die Erreger. */
   wanne?: (id: string) => WannenBild | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
@@ -300,6 +302,7 @@ export class Buehne {
     this.zeichneStrahlen(bild.strahlen?.() ?? [], blick);
     if (bild.feld) this.zeichneFeld(bild.feld, blick);
     if (bild.feldlinien) this.zeichneFeldlinien(bild.feldlinien, blick);
+    if (bild.funken) this.zeichneFunken(bild.funken(), blick);
 
     // Hervorhebungen obendrauf.
     for (const [a, c, breite] of [[bild.schwebt, FARBE.schweben, 1.5], [bild.auswahl, FARBE.auswahl, 2.5]] as const) {
@@ -1031,6 +1034,30 @@ export class Buehne {
    * Die elektrischen Feldlinien: von jeder positiven Ladung nach außen oder zur negativen hin,
    * mit einem Pfeil in der Mitte, der die Richtung zeigt (die Kraft auf eine positive Probeladung).
    */
+  /** Ein Funke: eine zackige Linie mit Leuchthof, die in 0,4 s verblasst. */
+  private zeichneFunken(funken: { von: Punkt; nach: Punkt; alter: number }[], blick: Blick) {
+    const g = this.oben;
+    for (const f of funken) {
+      const a = zumBild(f.von, blick), b = zumBild(f.nach, blick);
+      const dx = b.x - a.x, dy = b.y - a.y, laenge = Math.hypot(dx, dy) || 1;
+      const nx = -dy / laenge, ny = dx / laenge;
+      const stark = Math.max(0, 1 - f.alter / 0.4);
+      // Ein Zackenmuster, das alle 60 ms neu gewürfelt wird: so flackert der Funke.
+      let z = Math.floor(f.alter / 0.06) * 7919 + 13;
+      const zufall = () => { z = (z * 1103515245 + 12345) & 0x7fffffff; return z / 0x7fffffff - 0.5; };
+      const n = 9, punkte: Punkt[] = [];
+      for (let k = 0; k <= n; k++) {
+        const s = k / n, ab = k === 0 || k === n ? 0 : zufall() * laenge * 0.09;
+        punkte.push({ x: a.x + dx * s + nx * ab, y: a.y + dy * s + ny * ab });
+      }
+      for (const [breite, farbe, alpha] of [[9, 0xa5b4fc, 0.25], [4, 0xe0e7ff, 0.6], [1.6, 0xffffff, 1]] as const) {
+        g.moveTo(punkte[0].x, punkte[0].y);
+        for (const p of punkte.slice(1)) g.lineTo(p.x, p.y);
+        g.stroke({ width: breite, color: farbe, alpha: alpha * stark, join: "round", cap: "round" });
+      }
+    }
+  }
+
   private zeichneFeldlinien(holen: (g: Grenzen) => Feldlinie[], blick: Blick) {
     const g = this.oben;
     const hb = blick.breite / 2 / blick.skala, hh = blick.hoehe / 2 / blick.skala;

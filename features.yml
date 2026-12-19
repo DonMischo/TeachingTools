@@ -459,6 +459,7 @@ simulationen:
       - Kondensator am Wechselstrom: Blindwiderstand X_C = 1/(2π·f·C), I = U/X_C und die Phase zwischen Strom und Spannung (der Strom eilt um 90° voraus, die Wirkleistung ist null) im Inspektor, Messschreiber und als Ereignis mit Rechnung; zwei Baupläne mit Oszilloskop (Strom und Kondensatorspannung; Tiefpass an der Grenzfrequenz f_g = 1/(2π·R·C) mit 71 % und 45°) und zwei Aufgaben
       - Schwingkreis: Kondensator und Spule schwingen frei (Eigenfrequenz nach Thomson f₀ = 1/(2π·√(L·C)), Güte, gedämpft durch den Drahtwiderstand; das Labor misst die Frequenz) und treten unter Antrieb in Resonanz (X_L = X_C, größter Strom, Spannungsüberhöhung am Kondensator); zwei Baupläne mit Oszilloskop und zwei Aufgaben
       - Reibungselektrizität: Reibstab (Glas, Acryl, Hartgummi, PVC, Bernstein) und Reibtuch (Seide, Wolle, Fell, Leinen) trennen beim Gleiten Ladung nach der Spannungsreihe, genau gegengleich und mit Sättigung; das Tuch lässt sich mit dem Zeiger über den Stab ziehen oder rutscht von selbst; Ereignis mit Elektronenzahl, Plus- und Minuszeichen auf den Teilen; drei Baupläne und zwei Aufgaben
+      - Durchschlag und Funke: zwischen geladenen Kugeln schlägt die Luft ab 3 MV/m durch (E = U/d über den Luftspalt); ein Funke gleicht die Potentiale aus, die Ladung bleibt, die Energie ½·Q·U wird als Ereignis mit Rechnung gemeldet und der Funke gezeichnet; zwei Baupläne (rollende Kugel, neutrale Kugel von Hand) und eine Aufgabe
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

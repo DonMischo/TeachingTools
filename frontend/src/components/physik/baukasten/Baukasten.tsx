@@ -298,6 +298,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
     carnot: id => welt.current?.carnot(id),
     kondensator: id => welt.current?.kondensator(id),
     feldlinien: elektrofeldRef.current && welt.current ? gr => welt.current!.feldlinien(gr) : undefined,
+    funken: welt.current ? () => welt.current!.funken() : undefined,
     gas: id => { const z = welt.current?.gas(id); return z && { h: z.h, temperatur: z.temperatur, fluessig: z.dampf ? 1 - z.dampf.nDampf / z.dampf.nWasser : undefined }; },
     ladung: id => welt.current?.ladung(id),
     ausschlag: id => welt.current?.elektroskop(id)?.ausschlag,

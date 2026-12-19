@@ -78,6 +78,46 @@ export function blattwinkel(q: number): number {
   return (lo + hi) / 2;
 }
 
+/** Die Durchschlagfeldstärke der Luft in V/m: ab etwa 3 kV je Millimeter springt ein Funke. */
+export const E_DURCHSCHLAG_LUFT = 3e6;
+
+export interface Funke {
+  /** Spannung zwischen den Kugeln vor dem Funken in V. */
+  u: number;
+  /** Der Luftspalt zwischen den Oberflächen in m. */
+  spalt: number;
+  /** Mittlere Feldstärke im Spalt in V/m. */
+  e: number;
+  /** Die Ladungen danach in nC, in der Reihenfolge der Kugeln. */
+  nachher: [number, number];
+  /** Was im Funken frei wird, in J. */
+  energie: number;
+}
+
+/**
+ * Springt zwischen zwei leitenden Kugeln ein Funke über? Die Kugeln sind Punktladungen
+ * im Mittelpunkt (wie überall in diesem Modul). Die Spannung ist der Unterschied ihrer
+ * Oberflächenpotentiale, V_a = k·q_a/R_a + k·q_b/D; über den Luftspalt gerechnet ist die
+ * mittlere Feldstärke E = U/d, und bei E ≥ 3 MV/m schlägt die Luft durch (die Kugeln
+ * haben dann keine Spannung mehr, nur noch eine Gesamtladung). Danach haben beide dasselbe
+ * Potential; die Ladung bleibt erhalten, und die Energiedifferenz ist die Energie des Funkens.
+ */
+export function pruefeFunken(a: { pos: Punkt; r: number; q: number }, b: { pos: Punkt; r: number; q: number }): Funke | null {
+  const dist = Math.hypot(a.pos.x - b.pos.x, a.pos.y - b.pos.y);
+  const spalt = dist - a.r - b.r;
+  if (spalt <= 1e-4) return null;
+  const qa = a.q * NC, qb = b.q * NC;
+  const ka = K_COULOMB / a.r, kb = K_COULOMB / b.r, m = K_COULOMB / dist;
+  const va = ka * qa + m * qb, vb = m * qa + kb * qb;
+  const u = va - vb;
+  const e = Math.abs(u) / spalt;
+  if (e < E_DURCHSCHLAG_LUFT) return null;
+  const summe = qa + qb;
+  const na = (summe * (kb - m)) / (ka + kb - 2 * m), nb = summe - na;
+  const w = (x: number, y: number) => 0.5 * (x * (ka * x + m * y) + y * (m * x + kb * y));
+  return { u, spalt, e, nachher: [na / NC, nb / NC], energie: Math.max(0, w(qa, qb) - w(na, nb)) };
+}
+
 export interface Ladungspunkt { id: string; pos: Punkt; q: number; radius: number }
 
 /** Das Feld E (V/m) am Punkt p, ohne den Beitrag von `ohne`. */
