@@ -1238,6 +1238,27 @@ export class Beobachter {
           });
         }
       }
+      // Aufladen durch Berühren mit einem geladenen Stab.
+      if (teil.art === "elektroskop" || teil.art === "ladung") {
+        const bz = welt.beruehrAufladung(teil.id);
+        if (bz && this.flanke(`beruehr:${teil.id}`, Math.abs(bz.menge), [5, 2])) {
+          const rest = welt.ladung(bz.von);
+          mach({
+            art: "ladung", ort: this.ort(welt, teil.id), von: teil.id, nach: bz.von,
+            titel: `${this.name(teil.id)} wird durch Berühren aufgeladen`,
+            werte: [
+              { name: "Übergegangene Ladung", wert: bz.menge, einheit: "nC" },
+              { name: `Ladung ${this.name(teil.id)}`, wert: welt.ladung(teil.id), einheit: "nC" },
+              { name: `Ladung ${this.name(bz.von)}`, wert: rest, einheit: "nC" },
+            ],
+            rechnung: {
+              formel: "Q₁ + Q₂ bleibt; der Leiter bekommt Ladung vom Stab, bis das Potential passt (nur an der Berührstelle)",
+              eingesetzt: `Der Stab gibt ${zahl(Math.abs(bz.menge))} nC ab; er behält ${zahl(rest)} nC`,
+              ergebnis: `Der Leiter trägt jetzt ${zahl(welt.ladung(teil.id))} nC mit demselben Vorzeichen wie der Stab — nimmt man den Stab weg, bleibt die Ladung (Aufladen durch Berühren, gleichnamig)`,
+            },
+          });
+        }
+      }
       if (teil.art === "elektroskop") {
         const z = welt.elektroskop(teil.id);
         if (z && this.flanke(`ausschlag:${teil.id}`, z.ausschlag, SCHWELLE.ausschlag)) {

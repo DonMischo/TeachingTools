@@ -461,6 +461,7 @@ simulationen:
       - Reibungselektrizität: Reibstab (Glas, Acryl, Hartgummi, PVC, Bernstein) und Reibtuch (Seide, Wolle, Fell, Leinen) trennen beim Gleiten Ladung nach der Spannungsreihe, genau gegengleich und mit Sättigung; das Tuch lässt sich mit dem Zeiger über den Stab ziehen oder rutscht von selbst; Ereignis mit Elektronenzahl, Plus- und Minuszeichen auf den Teilen; drei Baupläne und zwei Aufgaben
       - Durchschlag und Funke: zwischen geladenen Kugeln schlägt die Luft ab 3 MV/m durch (E = U/d über den Luftspalt); ein Funke gleicht die Potentiale aus, die Ladung bleibt, die Energie ½·Q·U wird als Ereignis mit Rechnung gemeldet und der Funke gezeichnet; zwei Baupläne (rollende Kugel, neutrale Kugel von Hand) und eine Aufgabe
       - Hoch- und Tiefpass: das Labor meldet die Grenzfrequenz f_g = 1/(2π·R·C) eines RC-Glieds mit dem Durchlass am Kondensator (Tiefpass) und am Widerstand (Hochpass), im Inspektor und Messschreiber; Bauplan Hochpass mit Oszilloskop (71 % und 45° bei f_g) und eine Aufgabe
+      - Aufladen durch Berühren: ein geladener Reibstab gibt an Elektroskop oder Kugel einen Teil seiner Ladung ab (nur an der Berührstelle, gleichnamig, Summe bleibt); die Ladung bleibt nach dem Wegnehmen; Ereignis mit Rechnung, Bauplan und Aufgabe
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

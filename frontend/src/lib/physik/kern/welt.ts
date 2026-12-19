@@ -182,6 +182,8 @@ export class Welt {
   private echos: Echos;
   private carnots: Carnots;
   private elektroWirkung = new Map<string, Wirkung>();
+  /** Aufladen durch Berühren: je Leiter, von welchem Stab und wie viel nC insgesamt übergegangen sind. */
+  private beruehrZustand = new Map<string, { von: string; menge: number }>();
   /** Reiben: je Stab der letzte Reibpartner, der Reibweg und wie voll die Ladungstrennung ist. */
   private reibZustand = new Map<string, { tuch: string; weg: number; anteil: number; qMax: number; stufen: number }>();
   /** Funken der letzten Zehntelsekunden, zum Zeichnen. */
@@ -800,6 +802,7 @@ export class Welt {
     const q = (id: string) => this.teilWert(id, "ladung") ?? 0;
 
     this.reibe(q);
+    this.beruehreLeiter(q);
 
     // Berührende Leiter teilen sich die Ladung im Verhältnis ihrer Kapazitäten (∝ Radius).
     for (const [a, b] of this.elektro.beruehrungen(lage)) {
@@ -902,6 +905,42 @@ export class Welt {
       }
     }
   }
+
+  /**
+   * Aufladen durch Berühren: Legt man einen geladenen Isolierstab an einen Leiter (Kugel, Elektroskop), geht ein
+   * Teil der Ladung hinüber — nur ein Teil, denn ein Isolator gibt Ladung nur an der berührten Stelle ab. Das Modell
+   * gleicht wie bei zwei Leitern aus (Ladung im Verhältnis der Kapazitäten), aber mit der Wirksamkeit 25 % und
+   * der Zeitkonstante 0,5 s. Wer den Stab wegnimmt, lässt die Ladung auf dem Leiter zurück.
+   */
+  private beruehreLeiter(q: (id: string) => number) {
+    for (const stab of this.aufbau.teile.filter(t => t.art === "reibstab")) {
+      const koerper = this.koerper.get(stab.id);
+      if (!koerper) continue;
+      const n = b2.b2Body_GetContactData(koerper, this.kontaktPuffer, this.kontaktPuffer.length);
+      const gesehen = new Set<string>();
+      for (let i = 0; i < n; i++) {
+        const a = b2.b2Body_GetUserData(b2.b2Shape_GetBody(this.kontaktPuffer[i].shapeIdA)) as string;
+        const b = b2.b2Body_GetUserData(b2.b2Shape_GetBody(this.kontaktPuffer[i].shapeIdB)) as string;
+        const anderes = a === stab.id ? b : a;
+        if (gesehen.has(anderes)) continue;
+        gesehen.add(anderes);
+        const leiter = this.aufbau.teile.find(t => t.id === anderes && (t.art === "ladung" || t.art === "elektroskop"));
+        if (!leiter) continue;
+        const qs = q(stab.id), ql = q(leiter.id);
+        const cs = kapazitaet(0.12), cl = kapazitaet(radiusLadung(leiter));
+        const ziel = ((qs + ql) * cl) / (cs + cl);
+        const d = (ziel - ql) * 0.25 * (1 - Math.exp(-TAKT / 0.5));
+        if (Math.abs(d) < 1e-9) continue;
+        this.setzeTeilWert(leiter.id, { ladung: ql + d });
+        this.setzeTeilWert(stab.id, { ladung: qs - d });
+        const alt = this.beruehrZustand.get(leiter.id);
+        this.beruehrZustand.set(leiter.id, { von: stab.id, menge: (alt?.von === stab.id ? alt.menge : 0) + d });
+      }
+    }
+  }
+
+  /** Was ein Leiter durch Berühren mit einem geladenen Stab bekommen hat. */
+  beruehrAufladung(leiter: string) { return this.beruehrZustand.get(leiter); }
 
   /** Der Stand der Reibung am Stab: Partner, Reibweg in m, Füllstand der Trennung (0–1), Grenzladung in nC, Stufen der Spannungsreihe. */
   reibung(stab: string) {

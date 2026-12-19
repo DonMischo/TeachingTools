@@ -20,7 +20,7 @@ function lauf(id: string, sek: number, aendere?: (a: Aufbau) => void) {
   const w = new Welt(a), beo = new Beobachter(a);
   const titel: string[] = [];
   for (let n = 0; n < sek / TAKT; n++) { w.schritt(); for (const e of beo.beobachte(w)) titel.push(e.titel); }
-  return { w, a, titel, stab: teilArt(a, "reibstab").id, tuch: teilArt(a, "reibtuch").id };
+  return { w, a, titel, stab: teilArt(a, "reibstab").id, tuch: a.teile.find(t => t.art === "reibtuch")?.id ?? "" };
 }
 
 describe("Ladungstrennung (reine Regel)", () => {
@@ -109,6 +109,26 @@ describe("ohne Gleiten keine Ladung", () => {
     w.lasse();
     expect(ladungen[0]).toBeGreaterThan(1);
     expect(ladungen[5]).toBeGreaterThan(ladungen[0]);
+    w.zerstoere();
+  });
+});
+
+describe("Aufladen durch Berühren", () => {
+  it("ein Teil der Stabladung geht aufs Elektroskop, die Summe bleibt, und das Labor meldet es", () => {
+    const { w, a, titel, stab } = lauf("beruehren-laden", 4);
+    const e = teilArt(a, "elektroskop").id;
+    const qe = w.ladung(e), qs = w.ladung(stab);
+    expect(qe).toBeGreaterThan(5);
+    expect(qe).toBeLessThan(75);
+    expect(qe + qs).toBeCloseTo(150, 3);
+    expect(titel.some(t => t.includes("durch Berühren aufgeladen"))).toBe(true);
+    w.zerstoere();
+  });
+
+  it("ohne Berührung (Stab weit weg) geht nichts über", () => {
+    const { w, a, stab } = lauf("beruehren-laden", 2, au => { teilArt(au, "reibstab").pos.x += 0.5; });
+    expect(w.ladung(teilArt(a, "elektroskop").id)).toBe(0);
+    expect(w.ladung(stab)).toBeCloseTo(150, 6);
     w.zerstoere();
   });
 });

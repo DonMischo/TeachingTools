@@ -926,6 +926,24 @@ function elektroskopInfluenz(): Aufbau {
 }
 
 /**
+ * Aufladen durch Berühren: ein geladener Stab liegt am Elektroskop an.
+ *
+ * Der Stab trägt +150 nC (zum Beispiel vom Reiben) und berührt das Elektroskop mit einem Ende. Ein Isolator gibt Ladung nur
+ * an der berührten Stelle ab; das Elektroskop bekommt einen Teil, mit gleichem Vorzeichen. Zieh
+ * den Stab mit dem Zeiger weg: die Blättchen bleiben gespreizt, weil die Ladung auf dem Leiter sitzt —
+ * anders als bei der Influenz, wo sie beim Wegnehmen sofort zusammenfallen.
+ */
+function beruehrenLaden(): Aufbau {
+  let a = neuerAufbau();
+  const e = teil(a, "elektroskop", { x: 0, y: 1 });
+  a = festAnDieWand(e.aufbau, e.id, { x: 0, y: 1 });
+  const brett = teil(a, "brett", { x: 0.2, y: 0.98 }, { laenge: 0.3, dicke: 0.02, stoff: 0 });
+  a = festAnDieWand(brett.aufbau, brett.id, { x: 0.2, y: 0.98 });
+  a = teil(a, "reibstab", { x: 0.2005, y: 1.0 }, { material: 0, ladung: 150 }).aufbau;
+  return a;
+}
+
+/**
  * Funkenstrecke: zwei entgegengesetzt geladene Kugeln kommen sich näher.
  *
  * Links hängt eine Kugel mit +200 nC an der Wand, rechts rollt eine mit −200 nC auf dem Brett auf sie
@@ -1045,6 +1063,11 @@ export const BAUPLAENE: Bauplan[] = [
     id: "wanne-spiegel", name: "Wellenwanne: Reflexion", icon: "🌊",
     beschreibung: "Ebene Wellen treffen schräg auf eine Wand und werden zurückgeworfen: Einfallswinkel gleich Ausfallswinkel. Die Welle dreht dabei um das Doppelte des Winkels, um den die Wand gekippt ist.",
     aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 3, winkel: bogen(20), frequenz: 2, rand: 0 })),
+  },
+  {
+    id: "beruehren-laden", name: "Aufladen durch Berühren: Stab am Elektroskop", icon: "🤝",
+    beschreibung: "Ein Stab mit +150 nC liegt am Elektroskop an. Ein Teil der Ladung geht hinüber; zieh den Stab mit dem Zeiger weg, und die Blättchen bleiben gespreizt. Vergleich mit der Influenz: dort fallen sie beim Wegnehmen zusammen.",
+    aufbau: umDenUrsprung(beruehrenLaden()),
   },
   {
     id: "funkenstrecke", name: "Funkenstrecke: die Luft schlägt durch", icon: "⚡",
