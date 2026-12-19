@@ -287,6 +287,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
     tafel,
     schaltplan,
     schall: id => welt.current?.schallLeistung(id),
+    gas: id => { const z = welt.current?.gas(id); return z && { h: z.h, temperatur: z.temperatur }; },
     ladung: id => welt.current?.ladung(id),
     ausschlag: id => welt.current?.elektroskop(id)?.ausschlag,
     leuchten: id => {

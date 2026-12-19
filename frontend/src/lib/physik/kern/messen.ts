@@ -69,6 +69,12 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     g("strahlung", "Aufgenommenes Licht", "W", w => w.strahlung(t.id)),
   ];
 
+  const gas = t.art === "gaszylinder" ? [
+    g("druck", "Gasdruck", "Pa", w => w.gas(t.id)?.druck, "p = n·R·T / V"),
+    g("volumen", "Gasvolumen", "m^3", w => w.gas(t.id)?.volumen, "V = A · h"),
+    g("kolben", "Kolbenhöhe", "m", w => w.gas(t.id)?.h),
+    g("arbeit", "Arbeit des Gases", "J", w => w.gas(t.id)?.arbeit, "W = ∫ p dV"),
+  ] : [];
   const schall = t.art === "mikrofon" ? [
     g("pegel", "Schallpegel", "dB", w => w.hoert(t.id)?.pegel, "L = 10 · lg(I / I₀)"),
     g("intensitaet", "Schallintensität", "W/m^2", w => w.hoert(t.id)?.intensitaet, "I = P / (4π r²)"),
@@ -110,6 +116,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
 
   return [
     ...statik,
+    ...gas,
     ...schall,
     ...strahlung,
     ...waerme,

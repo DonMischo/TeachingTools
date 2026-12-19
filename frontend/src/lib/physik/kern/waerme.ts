@@ -47,6 +47,8 @@ function spezifischeWaerme(t: Teil): number {
   // Messing beim Massestück, Gehäusekunststoff bei den elektrischen Bauteilen —
   // beides hat keine Werkstoffwahl, also steht die Zahl hier.
   if (t.art === "massestueck" || t.art === "glocke") return 380;
+  // Ein dünnwandiger Zylinder aus Aluminium.
+  if (t.art === "gaszylinder") return 900;
   if (istElektrisch(t.art)) return 1000;
   return feststoff(t.werte.stoff ?? 0).waerme;
 }

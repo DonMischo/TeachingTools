@@ -50,6 +50,8 @@ export interface Bild {
   ausschlag?: (id: string) => number | undefined;
   /** Die Schallleistung, die ein Teil gerade abgibt, in Watt — daraus werden die Wellenringe. */
   schall?: (id: string) => number | undefined;
+  /** Gas im Zylinder: Kolbenhöhe über dem Boden in m und Temperatur in K. */
+  gas?: (id: string) => { h: number; temperatur: number } | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
   uebertemperatur?: (id: string) => number;
   /** Die Strahlbahnen des Augenblicks. */
@@ -215,10 +217,12 @@ export class Buehne {
   private statik: {
     ladung?: (id: string) => number | undefined; ausschlag?: (id: string) => number | undefined;
     schall?: (id: string) => number | undefined;
+    gas?: (id: string) => { h: number; temperatur: number } | undefined;
+    wert?: (teil: string, schluessel: string) => number | undefined;
   } = {};
 
   zeichne(bild: Bild) {
-    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall };
+    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert };
     const tafel: Tafel = bild.tafel ?? "werkbank";
     FARBE = PALETTEN[tafel];
     buchseite = tafel === "schulbuch";
@@ -554,6 +558,30 @@ export class Buehne {
           const s = r * 0.55, w = Math.max(2, r * 0.18);
           g.moveTo(m.x - s, m.y).lineTo(m.x + s, m.y).stroke({ width: w, color: c, cap: "round" });
           if (q > 0) g.moveTo(m.x, m.y - s).lineTo(m.x, m.y + s).stroke({ width: w, color: c, cap: "round" });
+        }
+      }
+      // Gaszylinder: Gasfüllung bis zum Kolben (rötlicher, wenn wärmer), Kolben mit Last darüber.
+      if (t.art === "gaszylinder" && f.art === "kasten") {
+        const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
+        const zustand = this.statik.gas?.(t.id);
+        const lang = t.werte.laenge ?? 0.2, d = t.werte.durchmesser ?? 0.06;
+        const h = zustand?.h ?? t.werte.hoehe ?? 0.1;
+        const warm = Math.min(1, Math.max(0, ((zustand?.temperatur ?? 293.15) - 293.15) / 80));
+        const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+        const flaeche = (y0: number, y1: number, farbe: number, alpha: number) => {
+          const p = [pt(-d / 2, y0), pt(d / 2, y0), pt(d / 2, y1), pt(-d / 2, y1)];
+          g.poly(p.flatMap(q => [q.x, q.y])).fill({ color: farbe, alpha });
+        };
+        const boden = -lang / 2;
+        flaeche(boden, boden + h, warm > 0.05 ? 0xf97316 : 0x7dd3fc, 0.25 + 0.4 * warm);
+        const kolbenOben = boden + h + 0.012;
+        flaeche(boden + h, kolbenOben, 0xcbd5e1, 1);
+        // Die Last als Klotz auf dem Kolben, Höhe nach Masse.
+        const last = Math.max(0, this.statik.wert?.(t.id, "last") ?? t.werte.last ?? 0);
+        if (last > 0) {
+          const hl = 0.012 + 0.004 * Math.min(10, last);
+          const p = [pt(-d / 2 * 0.8, kolbenOben), pt(d / 2 * 0.8, kolbenOben), pt(d / 2 * 0.8, kolbenOben + hl), pt(-d / 2 * 0.8, kolbenOben + hl)];
+          g.poly(p.flatMap(q => [q.x, q.y])).fill({ color: 0x475569 }).stroke({ width: 1, color: 0xe2e8f0 });
         }
       }
       // Eine Stimmgabel hat zwei Zinken mit Spalt, ein Mikrofon einen Kopf mit Gitter.

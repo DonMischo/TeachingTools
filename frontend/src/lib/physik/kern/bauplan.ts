@@ -388,6 +388,21 @@ function kompass(): Aufbau {
 }
 
 /**
+ * Gaszylinder mit Last: Wärme hebt ein Gewicht — die einfachste Wärmekraftmaschine.
+ *
+ * Der Zylinder trägt 0,5 kg auf dem Kolben und wird mit 100 W geheizt. Das Gas
+ * dehnt sich bei fast konstantem Druck aus (Gay-Lussac: V/T = const) und leistet
+ * dabei Arbeit. Wirf in der Mitte des Versuchs die Last auf 15 kg hoch: bei gleicher
+ * Temperatur wird das Gas zusammengedrückt, p·V bleibt gleich (Boyle-Mariotte).
+ */
+function gaskolben(): Aufbau {
+  let a = neuerAufbau();
+  const z = teil(a, "gaszylinder", { x: 0, y: 1.2 }, { heizung: 100, last: 0.5 });
+  a = festAnDieWand(z.aufbau, z.id, { x: 0, y: 1.2 });
+  return a;
+}
+
+/**
  * Resonanz: ein Lautsprecher spielt 440 Hz, zwei Stimmgabeln hören zu.
  *
  * Die linke Gabel hat genau 440 Hz — sie nimmt aus dem Schall Leistung auf, schwingt
@@ -467,6 +482,11 @@ function zaehlrohrAmPraeparat(): Aufbau {
 }
 
 export const BAUPLAENE: Bauplan[] = [
+  {
+    id: "gaskolben", name: "Gas hebt ein Gewicht", icon: "🧯",
+    beschreibung: "Geheiztes Gas dehnt sich aus und hebt den belasteten Kolben: V/T bleibt gleich. Stell im Versuch die Last um — p·V bleibt gleich.",
+    aufbau: umDenUrsprung(gaskolben()),
+  },
   {
     id: "resonanz", name: "Resonanz: zwei Stimmgabeln", icon: "🎼",
     beschreibung: "Ein Lautsprecher spielt 440 Hz. Die Gabel mit 440 Hz schwingt mit, die mit 480 Hz kaum. Stell im Versuch die Tonhöhe um.",

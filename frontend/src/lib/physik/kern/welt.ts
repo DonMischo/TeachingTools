@@ -32,6 +32,7 @@ import { Waermenetz } from "./waerme";
 import { Magnetik, gesamtFeld, type Dipol } from "./magnetik";
 import { Radioaktiv } from "./radioaktiv";
 import { Schall } from "./schall";
+import { Gas } from "./gas";
 import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
 
@@ -157,6 +158,7 @@ export class Welt {
   private radioaktiv: Radioaktiv;
   private elektro: Elektrostatik;
   private schall: Schall;
+  private gasWelt: Gas;
   private elektroWirkung = new Map<string, Wirkung>();
   private elektroskopZustand = new Map<string, { spannung: number; ausschlag: number; qBlatt: number }>();
   private magnetEmk = new Map<string, number>();
@@ -196,6 +198,7 @@ export class Welt {
     this.radioaktiv = new Radioaktiv(aufbau, id => this.magnetLage(id).pos);
     this.elektro = new Elektrostatik(aufbau);
     this.schall = new Schall(aufbau);
+    this.gasWelt = new Gas(aufbau);
     this.waerme = new Waermenetz(aufbau);
     this.optik = new Optik(aufbau);
     // Ein Motor gibt sein Moment über die Achse ab, die an ihm sitzt — das
@@ -485,6 +488,7 @@ export class Welt {
     if (!this.schall.leer) {
       this.schall.rechne(TAKT, id => this.magnetLage(id).pos, id => Math.abs(this.kreis.messung(id).leistung), (id, k) => this.teilWert(id, k));
     }
+    if (!this.gasWelt.leer) this.gasWelt.rechne(TAKT, id => this.waerme.temperatur(id), (id, k) => this.teilWert(id, k));
     if (!this.radioaktiv.leer) this.radioaktiv.rechne(TAKT, Math.round(1 / TAKT));
     // Licht braucht keine Zeit: die Bahnen werden bei jedem Takt neu verfolgt,
     // und wo ein Strahl endet, steht schon die nächste Wärmequelle.
@@ -610,6 +614,7 @@ export class Welt {
       // Was ein Strahl irgendwo abgibt, wird dort zu Wärme — Brennglas und
       // Sonnenkollektor brauchen dafür keinen eigenen Fall.
       zu(t.id, this.optik.aufgenommen(t.id));
+      if (t.art === "gaszylinder") zu(t.id, this.teilWert(t.id, "heizung") ?? 0);
       if (!istElektrisch(t.art)) continue;
       const m = this.kreis.messung(t.id);
       if (t.art === "widerstand" || t.art === "lautsprecher") zu(t.id, Math.abs(m.leistung));
@@ -778,6 +783,9 @@ export class Welt {
   }
   /** Das Elektroskop: Spannung gegen die Umgebung, Ladung auf den Blättchen, Ausschlag eines Blättchens in rad. */
   elektroskop(id: string) { return this.elektroskopZustand.get(id); }
+
+  /** Das Gas im Zylinder: Kolbenhöhe, Druck, Volumen, Temperatur, Stoffmenge, Arbeit. */
+  gas(id: string) { return this.gasWelt.gas(id); }
 
   /** Schall: abgegebene Leistung (W), Schwingungsenergie (J), was ein Mikrofon hört, wodurch eine Gabel klingt. */
   schallLeistung(id: string): number { return this.schall.leistung(id); }

@@ -24,7 +24,7 @@ export type TeilArt =
   /** Optik: sie lenken Licht um, statt es zu schlucken. */
   | "linse" | "spiegel"
   /** Wärme und Schall: ein Streifen, der sich beim Erwärmen krümmt, und etwas, das klingt, wenn man es trifft. */
-  | "bimetall" | "glocke" | "praeparat" | "zaehlrohr" | "diode" | "led" | "ladung" | "schnipsel" | "elektroskop" | "stimmgabel" | "mikrofon" | "lautsprecher"
+  | "bimetall" | "glocke" | "praeparat" | "zaehlrohr" | "diode" | "led" | "ladung" | "schnipsel" | "elektroskop" | "stimmgabel" | "mikrofon" | "lautsprecher" | "gaszylinder"
   /** Magnetismus: ein Dauermagnet und eine Spule, mit oder ohne Eisenkern. */
   | "magnet" | "spule";
 

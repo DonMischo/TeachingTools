@@ -67,6 +67,8 @@ export const SCHWELLE = {
   magnet: [0.05, 0.02] as const,
   /** Ein Pendel am Magneten schaltet ständig an und aus: je Teil höchstens alle so viele Sekunden. */
   feldPause: 3,
+  /** Gas: Kolben ab 1 cm von der Anfangshöhe, wieder scharf unter 3 mm. */
+  gasHub: [0.01, 0.003] as const,
   /** Lautsprecher: ab 0,1 mW Schallleistung. */
   spielt: [1e-4, 2e-5] as const,
   /** Mikrofon: ab 50 dB, wieder scharf unter 40 dB. */
@@ -95,7 +97,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  gaszylinder: "Gaszylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -365,6 +367,41 @@ export class Beobachter {
               ergebnis: `≈ ${zahl(p.start * 2 ** (-t / t12))} Kerne erwartet, ${zahl(p.kerne)} gezählt`,
             },
           });
+        }
+      }
+
+      // Gas: der Kolben ist merklich gewandert.
+      if (teil.art === "gaszylinder") {
+        const gz = welt.gas(teil.id);
+        if (gz) {
+          const hub = gz.h - gz.start;
+          for (const [vorzeichen, titel] of [[1, "Gas dehnt sich aus"], [-1, "Gas wird zusammengedrückt"]] as const) {
+            if (!this.flanke(`gas${vorzeichen}:${teil.id}`, vorzeichen * hub, SCHWELLE.gasHub)) continue;
+            const waermer = Math.abs(gz.temperatur - 293.15) > 2;
+            const v0 = gz.start * gz.flaeche;
+            mach({
+              art: "druck", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: ${titel}`,
+              werte: [
+                { name: "Druck", wert: gz.druck, einheit: "Pa" },
+                { name: "Volumen", wert: gz.volumen, einheit: "m³" },
+                { name: "Temperatur", wert: gz.temperatur, einheit: "K" },
+                { name: "Stoffmenge", wert: gz.n, einheit: "mol" },
+                { name: "Arbeit des Gases", wert: gz.arbeit, einheit: "J" },
+              ],
+              rechnung: waermer
+                ? {
+                  formel: "bei konstantem Druck: V / T = const (Gay-Lussac), W = p · ΔV",
+                  eingesetzt: `V = ${zahl(v0 * 1e6)} cm³ · ${zahl(gz.temperatur)} K / 293,15 K`,
+                  ergebnis: `${zahl(gz.volumen * 1e6)} cm³, W = ${zahl(gz.arbeit)} J`,
+                }
+                : {
+                  formel: "bei konstanter Temperatur: p₁ · V₁ = p₂ · V₂ (Boyle-Mariotte)",
+                  eingesetzt: `${zahl(gz.druck0)} Pa · ${zahl(v0 * 1e6)} cm³ = p · ${zahl(gz.volumen * 1e6)} cm³`,
+                  ergebnis: `p = ${zahl(gz.druck0 * v0 / gz.volumen)} Pa`,
+                },
+            });
+          }
         }
       }
 
