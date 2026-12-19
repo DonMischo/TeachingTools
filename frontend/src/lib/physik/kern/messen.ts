@@ -19,6 +19,7 @@ import { G, grad, type AnzeigeEinheit, type Einheit } from "../einheiten";
 import { Messbus, signalId, type SignalId } from "../messbus";
 import type { Aufbau, Teil, Verbinder } from "./modell";
 import { leerlaufspannung, LICHTAUSBEUTE, maximaleLeistung } from "./halbleiter";
+import { C_ZEITLUPE } from "./echo";
 import { istElektrisch, teilMasse, teilTyp } from "./teile";
 import { C_TIEF, HINDERNIS } from "./wanne";
 import type { Welt } from "./welt";
@@ -147,6 +148,18 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
       return p == null ? undefined : (p * Math.PI) / 180;
     }, "Δφ = 360° · Δt / T", "grad"),
   ] : [];
+  const echo = t.art === "horcher" ? [
+    g("echoF", "Gehörte Frequenz", "Hz", w => w.empfang(t.id)?.f ?? undefined, "f′ = f · (c + v_B) / (c − v_Q)"),
+    g("echoFsend", "Gesendete Frequenz", "Hz", w => w.empfang(t.id)?.fSend ?? undefined),
+    g("echoVerz", "Echo: Verzögerung", "s", w => w.empfang(t.id)?.verzoegerung ?? w.empfang(t.id)?.laufzeit ?? undefined, "Δt = 2s / c"),
+    g("echoWand", "Abstand zur Wand aus dem Echo", "m", w => {
+      const e = w.empfang(t.id);
+      const dt = e?.verzoegerung ?? e?.laufzeit;
+      return dt == null ? undefined : (C_ZEITLUPE * dt) / 2;
+    }, "s = c · Δt / 2"),
+  ] : t.art === "schallquelle" ? [
+    g("quellTempo", "Geschwindigkeit der Sirene", "m/s", w => w.quelltempo(t.id), "Mach 1 bei c = 2 m/s (Zeitlupe)"),
+  ] : [];
   const schall = t.art === "mikrofon" ? [
     g("pegel", "Schallpegel", "dB", w => w.hoert(t.id)?.pegel, "L = 10 · lg(I / I₀)"),
     g("intensitaet", "Schallintensität", "W/m^2", w => w.hoert(t.id)?.intensitaet, "I = P / (4π r²)"),
@@ -213,6 +226,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     ...welle,
     ...wanne,
     ...oszi,
+    ...echo,
     ...schall,
     ...strahlung,
     ...waerme,

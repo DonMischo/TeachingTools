@@ -472,6 +472,43 @@ export const TEILE: TeilTyp[] = [
     formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.04, h: 0.08 }],
     volumen: () => 0.04 * 0.08 * 0.04,
   },
+  // Echo und Doppler: Schall in Zeitlupe, siehe `echo.ts`.
+  {
+    art: "schallquelle",
+    name: "Sirene",
+    icon: "🚨",
+    parameter: [
+      { schluessel: "an", name: "Sirene", einheit: "", standard: 1, min: 0, max: 1, bedienung: true, optionen: [{ wert: 1, name: "an" }, { wert: 0, name: "aus" }] },
+      {
+        schluessel: "modus", name: "Ton", einheit: "", standard: 0, min: 0, max: 1, bedienung: true,
+        optionen: [{ wert: 0, name: "Dauerton" }, { wert: 1, name: "Knall (ein Berg in Abständen)" }],
+      },
+      { schluessel: "frequenz", name: "Tonhöhe (Zeitlupe)", einheit: "Hz", standard: 3, min: 0.5, max: 6, bedienung: true },
+      { schluessel: "pause", name: "Pause zwischen Knallen", einheit: "s", standard: 2, min: 0.5, max: 5, bedienung: true },
+      { ...MASSE_VORGABE, standard: 0.2 },
+    ],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.08, h: 0.08 }],
+    volumen: () => 0.08 * 0.08 * 0.05,
+  },
+  {
+    art: "horcher",
+    name: "Ohr",
+    icon: "👂",
+    parameter: [{ ...MASSE_VORGABE, standard: 0.1 }],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.07, h: 0.1 }],
+    volumen: () => 0.07 * 0.1 * 0.04,
+  },
+  {
+    art: "schallwand",
+    name: "Echowand",
+    icon: "🧱",
+    parameter: [
+      { schluessel: "laenge", name: "Länge", einheit: "m", standard: 0.8, min: 0.2, max: 2 },
+      { ...MASSE_VORGABE, standard: 3 },
+    ],
+    formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.04, h: w(t, "laenge", 0.8) }],
+    volumen: t => 0.04 * w(t, "laenge", 0.8) * 0.1,
+  },
   // Elektrostatik: Ladungen in nC, siehe `elektrostatik.ts`.
   {
     art: "ladung",
@@ -695,6 +732,9 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   if (t.art === "gaszylinder" || t.art === "dampfzylinder") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };
   if (t.art === "stimmgabel") return { reibung: 0.4, sprung: 0.1, farbe: "#cbd5e1" };
   if (t.art === "mikrofon") return { reibung: 0.5, sprung: 0.1, farbe: "#334155" };
+  if (t.art === "schallquelle") return { reibung: 0.5, sprung: 0.1, farbe: "#b91c1c" };
+  if (t.art === "horcher") return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
+  if (t.art === "schallwand") return { reibung: 0.6, sprung: 0.05, farbe: "#78716c" };
   if (t.art === "ladung") return { reibung: 0.3, sprung: 0.2, farbe: "#facc15" };
   if (t.art === "schnipsel") return { reibung: 0.6, sprung: 0.05, farbe: "#f5f5f4" };
   if (t.art === "elektroskop") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };

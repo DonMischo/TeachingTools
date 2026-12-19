@@ -15,7 +15,7 @@
  * verlangen drei Sterne — eine Aufgabe, die niemand lösen kann, kommt nicht
  * durch.
  */
-import { bauplan } from "./kern/bauplan";
+import { bauplan, fuegeBauplanEin } from "./kern/bauplan";
 import { Beobachter, type EreignisArt, type LaborEreignis } from "./kern/ereignis";
 import { neuerAufbau, type Aufbau, type TeilArt } from "./kern/modell";
 import { TAKT, Welt } from "./kern/welt";
@@ -158,6 +158,9 @@ export function pruefe(aufgabe: Aufgabe, aufbau: Aufbau): Pruefung {
 
 const leer = (): Aufbau => neuerAufbau();
 const plan = (id: string): Aufbau => bauplan(id)!.aufbau;
+
+/** Ein Bauplan, der sich dreht und deshalb in der Luft hängen muss, nicht am Boden. */
+const hochgehaengt = (id: string): Aufbau => fuegeBauplanEin(neuerAufbau(), bauplan(id)!, { x: 0, y: 2 }).aufbau;
 
 /** Ein Bauplan mit einem anderen Wert an allen Teilen einer Art. */
 const mitWert = (a: Aufbau, art: TeilArt, werte: Record<string, number>): Aufbau => ({
@@ -447,6 +450,51 @@ export const AUFGABEN: Aufgabe[] = [
     stern2: [{ text: "Ein Mikrofon misst den Pegel", art: "ereignis", ereignis: "schwingung", teil: "mikrofon" }],
     stern3: [{ text: "Schon nach 2 Sekunden", art: "zeit", hoechstens: 2 }],
     loesung: () => plan("resonanz"),
+  },
+  {
+    id: "echo-lot",
+    kapitel: "schwingung",
+    titel: "Abstand aus dem Echo",
+    icon: "🧱",
+    auftrag: "Miss mit einem Ohr die Verzögerung eines Echos. Der Schall läuft hier in Zeitlupe (2 m/s).",
+    hinweis: "Eine Sirene im Knall-Betrieb sendet einzelne Berge, eine Echowand wirft sie zurück, ein Ohr daneben hört beides. Aus der Verzögerung Δt folgt der Abstand: s = c · Δt / 2.",
+    start: leer,
+    sekunden: 8,
+    regeln: [],
+    ziele: [{ text: "Das Ohr hört ein Echo", art: "ereignis", ereignis: "schwingung", teil: "horcher", titel: "Echo nach" }],
+    stern2: [{ text: "Schon nach 3 Sekunden", art: "zeit", hoechstens: 3 }],
+    stern3: [{ text: "Höchstens drei Teile", art: "teile", hoechstens: 3 }],
+    loesung: () => plan("echolot"),
+  },
+  {
+    id: "doppler-ton",
+    kapitel: "schwingung",
+    titel: "Der Ton wird höher",
+    icon: "🚨",
+    auftrag: "Lass ein Ohr einen Ton hören, der höher klingt, als die Sirene ihn sendet: der Doppler-Effekt.",
+    hinweis: "Die Sirene muss sich bewegen, am einfachsten im Kreis auf einer angetriebenen Scheibe. Wo sie sich auf das Ohr zubewegt, kommen die Wellenberge dichter an.",
+    start: leer,
+    sekunden: 10,
+    regeln: [],
+    ziele: [{ text: "Das Ohr hört einen höheren Ton", art: "ereignis", ereignis: "schwingung", teil: "horcher", titel: "Ton höher" }],
+    stern2: [{ text: "Schon nach 6 Sekunden", art: "zeit", hoechstens: 6 }],
+    stern3: [{ text: "Auch der tiefere Ton am anderen Ohr", art: "ereignis", ereignis: "schwingung", teil: "horcher", titel: "Ton tiefer" }],
+    loesung: () => hochgehaengt("doppler"),
+  },
+  {
+    id: "ueberschall-kegel",
+    kapitel: "schwingung",
+    titel: "Schneller als der Schall",
+    icon: "💥",
+    auftrag: "Bring eine Sirene dazu, schneller zu sein als der Schall (2 m/s in dieser Zeitlupe).",
+    hinweis: "Auf einer Scheibe ist die Bahngeschwindigkeit v = ω · r. Dreh die Scheibe schneller, oder nimm eine größere.",
+    start: leer,
+    sekunden: 8,
+    regeln: [],
+    ziele: [{ text: "Das Labor meldet: schneller als der Schall", art: "ereignis", ereignis: "schwingung", teil: "schallquelle", titel: "schneller als der Schall" }],
+    stern2: [{ text: "Schon nach 6 Sekunden", art: "zeit", hoechstens: 6 }],
+    stern3: [{ text: "Höchstens fünf Teile", art: "teile", hoechstens: 5 }],
+    loesung: () => hochgehaengt("ueberschall"),
   },
   {
     id: "schnipsel-springen",

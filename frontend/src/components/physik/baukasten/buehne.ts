@@ -16,6 +16,7 @@ import { weltpunkt, type Aufbau, type Teil, type Verbinder } from "@/lib/physik/
 import { istElektrisch, linsenDicke, oberflaeche, pole, teilMasse, teilTyp, type Form } from "@/lib/physik/kern/teile";
 import { formatiere } from "@/lib/physik/einheiten";
 import { osziSpuren, TEILUNGEN, TEILUNGEN_HOCH, type OsziBild } from "@/lib/physik/kern/oszi";
+import type { Empfang, Ring } from "@/lib/physik/kern/echo";
 import { feststoff } from "@/lib/physik/material";
 import type { Blick, Punkt } from "@/lib/physik/typen";
 
@@ -63,6 +64,9 @@ export interface Bild {
   seil?: (id: string) => { y: Float64Array; huelle: Float64Array; knoten: number } | undefined;
   /** Oszilloskop: das Bild (beide Kanäle) und die Zahlen dazu. */
   oszi?: (id: string) => OsziBild | undefined;
+  /** Echo und Doppler: die Wellenberge einer Sirene und was ein Ohr gehört hat. */
+  schallwellen?: (id: string) => Ring[];
+  empfang?: (id: string) => Empfang | undefined;
   /** Wellenwanne: das Feld der Auslenkung (von oben gesehen), die Intensität, die Wände und die Erreger. */
   wanne?: (id: string) => WannenBild | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
@@ -241,10 +245,12 @@ export class Buehne {
     seil?: (id: string) => { y: Float64Array; huelle: Float64Array; knoten: number } | undefined;
     wanne?: (id: string) => WannenBild | undefined;
     oszi?: (id: string) => OsziBild | undefined;
+    schallwellen?: (id: string) => Ring[];
+    empfang?: (id: string) => Empfang | undefined;
   } = {};
 
   zeichne(bild: Bild) {
-    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil, wanne: bild.wanne, oszi: bild.oszi };
+    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil, wanne: bild.wanne, oszi: bild.oszi, schallwellen: bild.schallwellen, empfang: bild.empfang };
     const tafel: Tafel = bild.tafel ?? "werkbank";
     FARBE = PALETTEN[tafel];
     buchseite = tafel === "schulbuch";
@@ -824,6 +830,51 @@ export class Buehne {
         g.circle(kopf.x, kopf.y, r).fill({ color: 0x64748b }).stroke({ width: 1, color: 0xe2e8f0 });
         for (const dy of [-0.5, 0, 0.5]) {
           g.moveTo(kopf.x - r * 0.8, kopf.y + r * dy).lineTo(kopf.x + r * 0.8, kopf.y + r * dy).stroke({ width: 1, color: 0xe2e8f0, alpha: 0.7 });
+        }
+      }
+      // Echo und Doppler: Sirene mit Trichter und echten Wellenbergen, Ohr mit Aufleuchten bei jedem Berg, Wand als Mauer.
+      if (t.art === "schallquelle" && f.art === "kasten") {
+        const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
+        const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+        const tr = [pt(f.b * 0.5, f.h * 0.15), pt(f.b * 0.5 + 0.05, f.h * 0.5), pt(f.b * 0.5 + 0.05, -f.h * 0.5), pt(f.b * 0.5, -f.h * 0.15)];
+        g.poly(tr.flatMap(q => [q.x, q.y])).fill({ color: 0xfca5a5 }).stroke({ width: 1, color: 0xe2e8f0 });
+        for (const r of this.statik.schallwellen?.(t.id) ?? []) {
+          const farbe = r.echo ? 0xfb923c : 0x38bdf8;
+          const alpha = Math.max(0, 1 - r.alter) ** 1.3 * 0.85;
+          for (const b of r.bogen) {
+            if (b.length < 2) continue;
+            const p0 = zumBild(b[0], blick);
+            g.moveTo(p0.x, p0.y);
+            for (const p of b.slice(1)) { const q = zumBild(p, blick); g.lineTo(q.x, q.y); }
+            g.stroke({ width: 2, color: farbe, alpha });
+          }
+        }
+      }
+      if (t.art === "horcher" && f.art === "kasten") {
+        const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
+        const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+        // Eine Ohrmuschel: ein offener Bogen und ein Gang.
+        const m = pt(0, 0.01), rr = 0.028 * blick.skala;
+        g.arc(m.x, m.y, rr, Math.PI * 0.6, Math.PI * 2.1).stroke({ width: 2, color: 0xe2e8f0 });
+        g.circle(m.x, m.y, rr * 0.35).stroke({ width: 1.5, color: 0xe2e8f0 });
+        const e = this.statik.empfang?.(t.id);
+        if (e?.letzte) {
+          const alt = e.jetzt - e.letzte.t;
+          if (alt >= 0 && alt < 0.35) {
+            const u = alt / 0.35;
+            g.circle(m.x, m.y, (0.04 + 0.1 * u) * blick.skala)
+              .stroke({ width: 3, color: e.letzte.art === "echo" ? 0xfb923c : 0xfacc15, alpha: 1 - u });
+          }
+        }
+      }
+      if (t.art === "schallwand" && f.art === "kasten") {
+        const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
+        const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+        // Ziegelfugen quer über die Wand.
+        for (let k = 1; k < 8; k++) {
+          const y = -f.h / 2 + (f.h * k) / 8;
+          const a = pt(-f.b / 2, y), b = pt(f.b / 2, y);
+          g.moveTo(a.x, a.y).lineTo(b.x, b.y).stroke({ width: 1, color: 0x292524, alpha: 0.6 });
         }
       }
       // Wer Schall abgibt, sendet Wellenringe — kräftiger bei mehr Leistung, sonst unsichtbar.

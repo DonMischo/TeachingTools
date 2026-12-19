@@ -19,6 +19,7 @@ import { UMGEBUNG } from "./waerme";
 import { verdampfungswaerme } from "./gas";
 import { C_TIEF, HINDERNIS, QUELLE, Wannen } from "./wanne";
 import { EMPFINDLICHKEIT, LDR_GAMMA, LICHTAUSBEUTE, leerlaufspannung, maximaleLeistung } from "./halbleiter";
+import { C_LUFT, C_ZEITLUPE } from "./echo";
 import type { Welt } from "./welt";
 
 export type EreignisArt =
@@ -108,7 +109,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -843,6 +844,76 @@ export class Beobachter {
               formel: "L = 10 · lg(I / I₀),  I = P / (4π r²),  I₀ = 10⁻¹² W/m²",
               eingesetzt: `10 · lg(${zahl(h.intensitaet)} W/m² / 10⁻¹² W/m²)`,
               ergebnis: `${zahl(h.pegel)} dB`,
+            },
+          });
+        }
+      }
+
+      // Echo und Doppler: der Schall in Zeitlupe (c = 2 m/s). Das Ohr merkt, wann ein Berg ankommt.
+      if (teil.art === "horcher") {
+        const h = welt.empfang(teil.id);
+        const c = C_ZEITLUPE;
+        if (h && h.echoN > 0 && h.laufzeit !== null && this.flanke(`echo:${teil.id}`, h.echoN, [1, 0.5])) {
+          const dt = h.verzoegerung ?? h.laufzeit;
+          const s = (c * dt) / 2;
+          mach({
+            art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)}: Echo nach ${zahl(dt)} s`,
+            werte: [
+              { name: "Verzögerung des Echos", wert: dt, einheit: "s" },
+              { name: "Schallgeschwindigkeit (Zeitlupe)", wert: c, einheit: "m/s" },
+              { name: "Weg hin und zurück", wert: c * dt, einheit: "m" },
+              { name: "Abstand zur Wand (berechnet)", wert: s, einheit: "m" },
+              ...(h.wandAbstand !== null ? [{ name: "Abstand zur Wand (wirklich)", wert: h.wandAbstand, einheit: "m" }] : []),
+            ],
+            rechnung: {
+              formel: "s = c · Δt / 2   (der Schall läuft hin und zurück)",
+              eingesetzt: `s = ${zahl(c)} m/s · ${zahl(dt)} s / 2`,
+              ergebnis: `${zahl(s)} m${h.wandAbstand !== null ? `; die Wand steht wirklich ${zahl(h.wandAbstand)} m entfernt — das stimmt, wenn Sirene und Ohr nebeneinander stehen` : ""}`,
+            },
+          });
+        }
+        if (h && h.f && h.fSend && h.n >= 3) {
+          const hoch = this.flanke(`doppler:hoch:${teil.id}`, h.f / h.fSend, [1.12, 1.05]);
+          const tief = this.flanke(`doppler:tief:${teil.id}`, h.fSend / h.f, [1.12, 1.05]);
+          if (hoch || tief) {
+            mach({
+              art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: Doppler-Effekt, Ton ${hoch ? "höher" : "tiefer"}`,
+              werte: [
+                { name: "gesendete Frequenz f", wert: h.fSend, einheit: "Hz" },
+                { name: "gehörte Frequenz f′", wert: h.f, einheit: "Hz" },
+                { name: "Quelle auf das Ohr zu", wert: h.vQ, einheit: "m/s" },
+                { name: "Ohr auf die Quelle zu", wert: h.vB, einheit: "m/s" },
+                { name: "Schallgeschwindigkeit (Zeitlupe)", wert: c, einheit: "m/s" },
+              ],
+              rechnung: {
+                formel: "f′ = f · (c + v_B) / (c − v_Q)",
+                eingesetzt: h.fTheorie !== null
+                  ? `f′ = ${zahl(h.fSend)} Hz · (${zahl(c)} + ${zahl(h.vB)}) / (${zahl(c)} − ${zahl(h.vQ)}) = ${zahl(h.fTheorie)} Hz`
+                  : "die Quelle ist schneller als der Schall: die Formel gilt nicht mehr",
+                ergebnis: `gehört ${zahl(h.f)} Hz statt ${zahl(h.fSend)} Hz: ${hoch ? "die Wellenberge werden gestaucht, sie kommen dichter an" : "die Wellenberge werden gedehnt, sie kommen seltener an"}`,
+              },
+            });
+          }
+        }
+      }
+      if (teil.art === "schallquelle") {
+        const v = welt.quelltempo(teil.id);
+        if (this.flanke(`mach:${teil.id}`, v / C_ZEITLUPE, [1, 0.9])) {
+          mach({
+            art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)} ist schneller als der Schall`,
+            werte: [
+              { name: "Geschwindigkeit der Quelle", wert: v, einheit: "m/s" },
+              { name: "Schallgeschwindigkeit (Zeitlupe)", wert: C_ZEITLUPE, einheit: "m/s" },
+              { name: "Machzahl", wert: v / C_ZEITLUPE, einheit: "" },
+              { name: "Öffnungswinkel des Machschen Kegels", wert: (Math.asin(C_ZEITLUPE / v) * 180) / Math.PI, einheit: "°" },
+            ],
+            rechnung: {
+              formel: "sin α = c / v   (Machscher Kegel)",
+              eingesetzt: `sin α = ${zahl(C_ZEITLUPE)} m/s / ${zahl(v)} m/s`,
+              ergebnis: `α = ${zahl((Math.asin(C_ZEITLUPE / v) * 180) / Math.PI)}°: die Wellenberge laufen der Quelle nicht mehr voraus, sondern bilden einen Kegel (in Luft wären es ${zahl(C_LUFT)} m/s; hier läuft der Schall in Zeitlupe)`,
             },
           });
         }

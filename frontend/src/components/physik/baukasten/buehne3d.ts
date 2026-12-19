@@ -14,7 +14,7 @@
  * Fenster noch WebGL gibt; ohne WebGL liefert `erzeuge` null.
  */
 import type {
-  BufferGeometry, Group, Light, Material, Mesh, MeshStandardMaterial, Object3D, PerspectiveCamera,
+  BufferGeometry, Group, Light, LineSegments, Material, Mesh, MeshStandardMaterial, Object3D, PerspectiveCamera,
   PointLight, Scene, WebGLRenderer,
 } from "three";
 import type { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
@@ -25,6 +25,10 @@ import { TIEFE } from "@/lib/physik/material";
 import type { Punkt } from "@/lib/physik/typen";
 import type { Bild } from "./buehne";
 import { osziSpuren, TEILUNGEN, TEILUNGEN_HOCH } from "@/lib/physik/kern/oszi";
+import type { Ring } from "@/lib/physik/kern/echo";
+
+/** Wie viele Linienenden die Wellenberge einer Sirene höchstens haben. */
+const WELLEN_KAPAZITAET = 24000;
 
 type T3 = typeof import("three");
 
@@ -44,6 +48,8 @@ interface TeilObjekt {
   wasser?: { geo: BufferGeometry; sx: number; sy: number; schritt: number };
   /** Der Bildschirm des Oszilloskops: eine Leinwand, die jeden Takt neu gemalt wird. */
   schirm?: { tex: { needsUpdate: boolean }; ctx: CanvasRenderingContext2D };
+  /** Die Wellenberge einer Sirene: Linien, getrennt nach direktem Schall und Echo, jeden Takt neu gefüllt. */
+  wellen?: { direkt: LineSegments; echo: LineSegments };
 }
 interface VerbinderObjekt { gruppe: Group; schluessel: string; kurve?: { getPointAt(u: number, p?: unknown): { x: number; y: number; z: number } }; pulse: Mesh[] }
 
@@ -313,8 +319,49 @@ export class Buehne3D {
     } else if (k && t.art === "motor") {
       hinzu(new THREE.CylinderGeometry(0.006, 0.006, 0.06, 12), stoff(0xd4d4d8, 0.3, 0.9), [k.b / 2 + 0.03, 0, 0])
         .rotation.z = Math.PI / 2;
+    } else if (k && t.art === "schallquelle") {
+      // Ein Trichter vorne, und die Wellenberge als Linien, die in der Wandebene liegen.
+      hinzu(new THREE.CylinderGeometry(k.h * 0.45, k.h * 0.12, 0.05, 20), stoff(0xfca5a5, 0.4, 0.3), [k.b / 2 + 0.025, 0, 0])
+        .rotation.z = -Math.PI / 2;
+      const bau = () => {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(WELLEN_KAPAZITAET * 3), 3));
+        geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(WELLEN_KAPAZITAET * 3), 3));
+        geo.setDrawRange(0, 0);
+        const mat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+        const l = new THREE.LineSegments(geo, mat);
+        l.frustumCulled = false;
+        gruppe.add(l);
+        return l;
+      };
+      objekt.wellen = { direkt: bau(), echo: bau() };
     }
     return objekt;
+  }
+
+  /** Schreibt die Wellenberge einer Sirene in eine Linienmenge (in den Koordinaten des Teils, nicht der Welt). */
+  private fuelleWellen(linien: LineSegments, ringe: Ring[], lage: { pos: Punkt; winkel: number }, farbe: [number, number, number]) {
+    const geo = linien.geometry;
+    const pos = geo.attributes.position, col = geo.attributes.color;
+    const c = Math.cos(-lage.winkel), s = Math.sin(-lage.winkel);
+    const z = 0.03;
+    let n = 0;
+    for (const r of ringe) {
+      const hell = Math.max(0, 1 - r.alter) ** 1.4;
+      for (const b of r.bogen) {
+        for (let i = 1; i < b.length && n + 2 <= WELLEN_KAPAZITAET; i++) {
+          for (const p of [b[i - 1], b[i]]) {
+            const dx = p.x - lage.pos.x, dy = p.y - lage.pos.y;
+            pos.setXYZ(n, dx * c - dy * s, dx * s + dy * c, z);
+            col.setXYZ(n, farbe[0] * hell, farbe[1] * hell, farbe[2] * hell);
+            n++;
+          }
+        }
+      }
+    }
+    geo.setDrawRange(0, n);
+    pos.needsUpdate = true;
+    col.needsUpdate = true;
   }
 
   private zeichneTeile(bild: Bild) {
@@ -343,6 +390,11 @@ export class Buehne3D {
         const x = Math.min(2.5, hell * 1.4);
         o.lampe.emissive.setRGB(1.0 * x, 0.78 * x, 0.4 * x);
         if (hell > 0.02) lampenLicht.push({ pos: l.pos, staerke: Math.min(4, hell * 2.2) });
+      }
+      if (o.wellen) {
+        const ringe = bild.schallwellen?.(t.id) ?? [];
+        this.fuelleWellen(o.wellen.direkt, ringe.filter(r => !r.echo), l, [0.22, 0.74, 0.97]);
+        this.fuelleWellen(o.wellen.echo, ringe.filter(r => r.echo), l, [0.98, 0.57, 0.24]);
       }
       const os = o.schirm && bild.oszi?.(t.id);
       if (o.schirm) {

@@ -13,6 +13,7 @@ import type { Aufbau } from "@/lib/physik/kern/modell";
 import { aufhaengung } from "@/lib/physik/kern/bearbeiten";
 import { istElektrisch, teilMasse, teilTyp } from "@/lib/physik/kern/teile";
 import { verbinderTyp } from "@/lib/physik/kern/verbinder";
+import { C_ZEITLUPE } from "@/lib/physik/kern/echo";
 import type { Welt } from "@/lib/physik/kern/welt";
 import type { ParameterDef } from "@/lib/physik/typen";
 import type { Auswahl } from "./buehne";
@@ -86,7 +87,10 @@ export function Inspektor({ aufbau, auswahl, versuch, welt, geloest, takt, aktio
             ))}
             {istElektrisch(t.art)
               ? <Stromwerte welt={welt} id={t.id} art={t.art} />
-              : <Messwerte welt={welt} id={t.id} masse={masse} />}
+              : <>
+                {t.art === "horcher" && <Hoerwerte welt={welt} id={t.id} />}
+                <Messwerte welt={welt} id={t.id} masse={masse} />
+              </>}
           </>
         ) : (
           <>
@@ -221,6 +225,34 @@ function Stromwerte({ welt, id, art }: { welt: Welt | null; id: string; art: str
       ["Energie im Feld", formatiere(welt?.feldEnergie(id) ?? 0, "J"), "E = ½ · L · I²"],
     ] as [string, string, string][] : []),
     ["Temperatur", formatiere(welt?.temperatur(id) ?? 0, "K", "°C"), ""],
+  ];
+  return (
+    <div className="flex flex-col gap-1.5">
+      {zeilen.map(([name, wert, formel]) => (
+        <div key={name}>
+          <div className="flex justify-between"><span className="text-[var(--text-muted)]">{name}</span><b className="tabular-nums">{wert}</b></div>
+          {formel && <div className="text-xs text-[var(--text-muted)] font-mono">{formel}</div>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Was ein Ohr hört: Frequenz, Doppler-Vorhersage und das Echo, jeweils mit der Formel dahinter. */
+function Hoerwerte({ welt, id }: { welt: Welt | null; id: string }) {
+  const e = welt?.empfang(id);
+  if (!e || (e.n === 0 && e.echoN === 0)) return <div className="text-xs text-[var(--text-muted)]">Noch kein Berg angekommen. Schall läuft hier in Zeitlupe, c = {C_ZEITLUPE} m/s.</div>;
+  const dt = e.verzoegerung ?? e.laufzeit;
+  const zeilen: [string, string, string][] = [
+    ...(e.f && e.fSend ? [
+      ["Gehörte Frequenz", formatiere(e.f, "Hz"), "f′ = 1 / (Abstand zweier Berge)"],
+      ["Gesendet", formatiere(e.fSend, "Hz"), ""],
+      ...(e.fTheorie ? [["Doppler-Vorhersage", formatiere(e.fTheorie, "Hz"), "f′ = f · (c + v_B) / (c − v_Q)"]] : []),
+    ] as [string, string, string][] : []),
+    ...(dt !== null && e.echoN > 0 ? [
+      ["Echo nach", formatiere(dt, "s"), "Δt = Ankunft Echo − Ankunft Knall"],
+      ["Abstand aus dem Echo", formatiere((C_ZEITLUPE * dt) / 2, "m"), "s = c · Δt / 2"],
+    ] as [string, string, string][] : []),
   ];
   return (
     <div className="flex flex-col gap-1.5">

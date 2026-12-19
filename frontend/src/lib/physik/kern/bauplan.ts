@@ -495,6 +495,53 @@ function oszi2(): Aufbau {
 }
 
 /**
+ * Echolot: eine Sirene knallt, das Ohr daneben hört den Knall und danach das Echo von der Wand.
+ *
+ * Der Schall läuft hier in Zeitlupe (c = 2 m/s). Die Wand steht 0,8 m entfernt, das Echo kommt
+ * nach 2 · 0,8 m / 2 m/s = 0,8 s. Umgekehrt: aus der Verzögerung folgt der Abstand, s = c · Δt / 2 —
+ * so misst ein Echolot die Wassertiefe. Schieb die Wand heran oder weg und miss neu.
+ */
+function echolot(): Aufbau {
+  let a = neuerAufbau();
+  const sirene = teil(a, "schallquelle", { x: -0.5, y: 1.3 }, { modus: 1, pause: 3 });
+  a = festAnDieWand(sirene.aufbau, sirene.id, { x: -0.5, y: 1.3 });
+  const ohr = teil(a, "horcher", { x: -0.38, y: 1.3 });
+  a = festAnDieWand(ohr.aufbau, ohr.id, { x: -0.38, y: 1.3 });
+  const wand = teil(a, "schallwand", { x: 0.3, y: 1.3 }, { laenge: 1 });
+  return festAnDieWand(wand.aufbau, wand.id, { x: 0.3, y: 1.3 });
+}
+
+/**
+ * Doppler-Effekt: eine Sirene kreist auf einer Scheibe, zwei Ohren stehen links und rechts.
+ *
+ * Die Sirene sendet 3 Hz in Zeitlupe-Schall (c = 2 m/s) und kreist mit etwa 0,8 m/s. Kommt sie auf ein Ohr zu,
+ * ist der Ton dort höher, f′ = f · c / (c − v); fährt sie weg, tiefer, f′ = f · c / (c + v). Die beiden
+ * Ohren hören das genau gegenläufig. Die Wellenberge zeigen warum: vor der Sirene liegen sie dichter.
+ */
+function doppler(drehzahl = 3.5): Aufbau {
+  const r = 0.2;
+  let a = neuerAufbau();
+  const scheibe = teil(a, "scheibe", { x: 0, y: 1.3 }, { durchmesser: r * 2, dicke: 0.03, stoff: 0 }); a = scheibe.aufbau;
+  a = verbinde(a, "achse", amTeil(scheibe.id), wand({ x: 0, y: 1.3 }),
+    { reibung: 0, motorMoment: 2, drehzahl }).aufbau;
+  const sirene = teil(a, "schallquelle", { x: r + 0.04, y: 1.3 }, { frequenz: 3, masseVorgabe: 0.05 }); a = sirene.aufbau;
+  a = verbinde(a, "schraube", amTeil(scheibe.id, { x: r, y: 0 }), amTeil(sirene.id, { x: -0.04, y: 0 }), standardWerteVerbinder("schraube")).aufbau;
+  for (const x of [-1.1, 1.1]) {
+    const ohr = teil(a, "horcher", { x, y: 1.3 });
+    a = festAnDieWand(ohr.aufbau, ohr.id, { x, y: 1.3 });
+  }
+  return a;
+}
+
+/**
+ * Überschall: dieselbe Sirene, aber schneller als der Schall.
+ *
+ * Bei etwa 2,6 m/s ist die Sirene schneller als die 2 m/s des Schalls. Die Wellenberge kommen nicht mehr
+ * voraus, sie werden von der Quelle überholt und legen sich zu einem Kegel, dem Machschen Kegel mit sin α = c / v.
+ */
+function ueberschall(): Aufbau { return doppler(11); }
+
+/**
  * Fahrraddynamo: ein Magnet auf einer angetriebenen Scheibe, daneben eine Spule am Lämpchen.
  *
  * Der Magnet läuft am Rand um und wechselt für die Spule bei jeder Umdrehung die
@@ -716,6 +763,21 @@ export const BAUPLAENE: Bauplan[] = [
     id: "wanne-spiegel", name: "Wellenwanne: Reflexion", icon: "🌊",
     beschreibung: "Ebene Wellen treffen schräg auf eine Wand und werden zurückgeworfen: Einfallswinkel gleich Ausfallswinkel. Die Welle dreht dabei um das Doppelte des Winkels, um den die Wand gekippt ist.",
     aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 3, winkel: bogen(20), frequenz: 2, rand: 0 })),
+  },
+  {
+    id: "echolot", name: "Echolot: Abstand aus dem Echo", icon: "🧱",
+    beschreibung: "Die Sirene knallt, das Ohr daneben hört erst den Knall, dann das Echo von der Wand. Der Schall läuft hier in Zeitlupe (2 m/s). Miss die Verzögerung Δt und rechne den Abstand: s = c · Δt / 2. Schieb die Wand heran oder weg.",
+    aufbau: umDenUrsprung(echolot()),
+  },
+  {
+    id: "doppler", name: "Doppler-Effekt: kreisende Sirene", icon: "🚨",
+    beschreibung: "Eine Sirene kreist auf einer Scheibe, zwei Ohren stehen links und rechts. Wo sie sich nähert, ist der Ton höher, wo sie sich entfernt, tiefer: f′ = f · c / (c ∓ v). Die Wellenberge liegen vor der Sirene dichter.",
+    aufbau: umDenUrsprung(doppler()),
+  },
+  {
+    id: "ueberschall", name: "Überschall: Machscher Kegel", icon: "💥",
+    beschreibung: "Dieselbe Sirene, aber mit 11 rad/s: sie ist schneller als der Schall und überholt ihre eigenen Wellenberge. Sie legen sich zu einem Kegel, sin α = c / v.",
+    aufbau: umDenUrsprung(ueberschall()),
   },
   {
     id: "oszi", name: "Oszilloskop: Wechselspannung messen", icon: "📺",
