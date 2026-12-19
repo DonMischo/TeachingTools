@@ -116,7 +116,7 @@ function elektrisch(
 }
 
 /** Die elektrischen Bauteile — sie hängen am Stromkreis statt am Werkstoff. */
-export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle", "wechselquelle"]);
+export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle", "wechselquelle", "oszilloskop", "tastkopf"]);
 export const istElektrisch = (art: TeilArt | string) => ELEKTRISCHE_ARTEN.has(art as TeilArt);
 
 /**
@@ -408,6 +408,44 @@ export const TEILE: TeilTyp[] = [
     formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "breite", 1.2), h: w(t, "hoehe", 0.8) }],
     volumen: t => w(t, "breite", 1.2) * w(t, "hoehe", 0.8) * 0.03,
   },
+  // Messgeräte: siehe `oszi.ts`. Beide hängen mit 10 MΩ am Kreis und zeichnen die Spannung zwischen ihren Anschlüssen auf.
+  elektrisch("oszilloskop", "Oszilloskop", "📺", 0.36, 0.3, 1.2, [
+    {
+      schluessel: "zeitbasis", name: "Zeitbasis", einheit: "", standard: 0.2, min: 0.02, max: 2, bedienung: true,
+      optionen: [
+        { wert: 0.02, name: "20 ms / Div" }, { wert: 0.05, name: "50 ms / Div" }, { wert: 0.1, name: "0,1 s / Div" },
+        { wert: 0.2, name: "0,2 s / Div" }, { wert: 0.5, name: "0,5 s / Div" }, { wert: 1, name: "1 s / Div" }, { wert: 2, name: "2 s / Div" },
+      ],
+    },
+    {
+      schluessel: "volt", name: "Kanal 1: Spannung je Teilung", einheit: "", standard: 2, min: 0.1, max: 10, bedienung: true,
+      optionen: [
+        { wert: 0.1, name: "0,1 V / Div" }, { wert: 0.2, name: "0,2 V / Div" }, { wert: 0.5, name: "0,5 V / Div" },
+        { wert: 1, name: "1 V / Div" }, { wert: 2, name: "2 V / Div" }, { wert: 5, name: "5 V / Div" }, { wert: 10, name: "10 V / Div" },
+      ],
+    },
+    {
+      schluessel: "volt2", name: "Kanal 2: Spannung je Teilung", einheit: "", standard: 2, min: 0.1, max: 10, bedienung: true,
+      optionen: [
+        { wert: 0.1, name: "0,1 V / Div" }, { wert: 0.2, name: "0,2 V / Div" }, { wert: 0.5, name: "0,5 V / Div" },
+        { wert: 1, name: "1 V / Div" }, { wert: 2, name: "2 V / Div" }, { wert: 5, name: "5 V / Div" }, { wert: 10, name: "10 V / Div" },
+      ],
+    },
+    { schluessel: "trigger", name: "Triggerpegel", einheit: "V", standard: 0, min: -10, max: 10, bedienung: true },
+    {
+      schluessel: "kopplung", name: "Kopplung", einheit: "", standard: 0, min: 0, max: 1, bedienung: true,
+      optionen: [{ wert: 0, name: "DC (alles)" }, { wert: 1, name: "AC (ohne Gleichanteil)" }],
+    },
+    {
+      schluessel: "modus", name: "Darstellung", einheit: "", standard: 0, min: 0, max: 1, bedienung: true,
+      optionen: [{ wert: 0, name: "Spannung über der Zeit" }, { wert: 1, name: "XY (Kanal 1 gegen Kanal 2)" }],
+    },
+    {
+      schluessel: "halt", name: "Bild", einheit: "", standard: 0, min: 0, max: 1, bedienung: true,
+      optionen: [{ wert: 0, name: "läuft" }, { wert: 1, name: "Standbild" }],
+    },
+  ]),
+  elektrisch("tastkopf", "Tastkopf (Kanal 2)", "🔬", 0.16, 0.06, 0.05, []),
   // Schall: siehe `schall.ts`.
   elektrisch("lautsprecher", "Lautsprecher", "🔊", 0.1, 0.1, 0.4, [
     { schluessel: "widerstand", name: "Widerstand", einheit: "Ohm", standard: 8, min: 1, max: 100 },

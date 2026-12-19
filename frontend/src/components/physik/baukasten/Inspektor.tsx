@@ -194,7 +194,19 @@ function Stromwerte({ welt, id, art }: { welt: Welt | null; id: string; art: str
   const quelle = art === "batterie" || art === "wechselquelle";
   const dreh = quelle ? -1 : 1;
   const eff = welt?.effektiv(id);
-  const zeilen: [string, string, string][] = [
+  const o = art === "oszilloskop" ? welt?.oszi(id) : undefined;
+  // Ein Messgerät zeigt, was es misst — sein eigener Strom (µA) ist nichts, was man ablesen will.
+  const zeilen: [string, string, string][] = art === "oszilloskop" || art === "tastkopf" ? [
+    ["Spannung", formatiere(m.spannung, "V"), "U = V(rechts) − V(links)"],
+    ...(o?.f ? [
+      ["Frequenz", formatiere(o.f, "Hz"), "f = 1 / T"],
+      ["Periode", formatiere(o.periode ?? 0, "s"), "T aus steigenden Nulldurchgängen"],
+      ["Spitzenwert", formatiere(o.upp / 2, "V"), "Û = U_ss / 2"],
+      ["Spitze-Spitze", formatiere(o.upp, "V"), ""],
+      ["Effektivwert", formatiere(o.ueff, "V"), "U_eff = Û / √2 (Sinus)"],
+    ] : o ? [["Gleichanteil", formatiere(o.mittel, "V"), "Mittelwert"]] : []) as [string, string, string][],
+    ...(o?.phase != null ? [["Phase Kanal 2 gegen 1", `${o.phase.toFixed(0).replace("-", "−")}°`, "Δφ = 360° · Δt / T"]] as [string, string, string][] : []),
+  ] : [
     ["Spannung", formatiere(m.spannung, "V"), ""],
     [quelle ? "Abgegebener Strom" : "Strom", formatiere(dreh * m.strom, "A"), ""],
     [quelle ? "Abgegebene Leistung" : "Leistung", formatiere(dreh * m.leistung, "W"), "P = U · I"],

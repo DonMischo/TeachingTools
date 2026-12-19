@@ -35,6 +35,7 @@ import { Schall } from "./schall";
 import { Gas } from "./gas";
 import { Wellen } from "./welle";
 import { Wannen } from "./wanne";
+import { Oszis } from "./oszi";
 import { Effektivwerte, type Effektiv } from "./wechsel";
 import { beleuchtungsstaerke, LDR_FLAECHE, photostrom } from "./halbleiter";
 import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
@@ -170,6 +171,7 @@ export class Welt {
   private gasWelt: Gas;
   private seilWellen: Wellen;
   private wannen: Wannen;
+  private oszis: Oszis;
   private elektroWirkung = new Map<string, Wirkung>();
   private elektroskopZustand = new Map<string, { spannung: number; ausschlag: number; qBlatt: number }>();
   private magnetEmk = new Map<string, number>();
@@ -213,6 +215,7 @@ export class Welt {
     this.gasWelt = new Gas(aufbau);
     this.seilWellen = new Wellen(aufbau);
     this.wannen = new Wannen(aufbau);
+    this.oszis = new Oszis(aufbau);
     this.waerme = new Waermenetz(aufbau);
     this.optik = new Optik(aufbau);
     // Ein Motor gibt sein Moment über die Achse ab, die an ihm sitzt — das
@@ -611,6 +614,7 @@ export class Welt {
       const licht = this.optik.aufgenommen(id);
       return licht > 0 ? { ...b, licht } : b;
     }, id => this.wellendrehzahl(id), { dt: TAKT, zeit: this.zeit, gegen: (a, b) => this.magnetik.gegeninduktivitaet(this.magnetLage, a, b) });
+    if (!this.oszis.leer) this.oszis.rechne(TAKT, id => this.kreis.abtastungen(id), (id, k) => this.teilWert(id, k));
     if (this.wechselquelle) {
       this.effektivWerte.fenster(1 / ((this.teilWert(this.wechselquelle, "frequenz") ?? 1) * TAKT));
       for (const t of this.aufbau.teile) {
@@ -827,6 +831,9 @@ export class Welt {
   }
   /** Das Elektroskop: Spannung gegen die Umgebung, Ladung auf den Blättchen, Ausschlag eines Blättchens in rad. */
   elektroskop(id: string) { return this.elektroskopZustand.get(id); }
+
+  /** Das Bild und die Zahlen eines Oszilloskops. */
+  oszi(id: string) { return this.oszis.oszi(id); }
 
   /** Die Wellenwanne: das Feld der Auslenkung, die Intensität, Wände und Wellengeschwindigkeit. */
   wanne(id: string) { return this.wannen.wanne(id); }

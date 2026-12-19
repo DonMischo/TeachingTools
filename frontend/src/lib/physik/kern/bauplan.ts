@@ -441,6 +441,59 @@ function transformator(): Aufbau {
   return a;
 }
 
+/** Ein Messgerät parallel zu einem Bauteil: so verdrahtet, dass es den Spannungsabfall in Stromrichtung zeigt. */
+function parallel(a: Aufbau, gerat: string, zu: string): Aufbau {
+  a = verbinde(a, "kabel", rechterPol(gerat), linkerPol(zu)).aufbau;
+  return verbinde(a, "kabel", linkerPol(gerat), rechterPol(zu)).aufbau;
+}
+
+/**
+ * Oszilloskop: eine Wechselspannung vermessen.
+ *
+ * Eine Wechselquelle mit 6 V Spitze und 2 Hz treibt einen Widerstand. Das Oszilloskop liegt
+ * parallel dazu und zeigt die Sinuskurve: die Spitze ist 3 Teilungen hoch (2 V / Div), zwei
+ * Perioden füllen das Bild (0,2 s / Div). Aus dem Bild liest man f = 1/T, U_ss = 2·Û
+ * und U_eff = Û/√2 ab.
+ */
+function oszi(): Aufbau {
+  let a = neuerAufbau();
+  const quelle = teil(a, "wechselquelle", { x: -0.45, y: 1.5 }, { spitze: 6, frequenz: 2, innenwiderstand: 0.2 });
+  a = festAnDieWand(quelle.aufbau, quelle.id, { x: -0.45, y: 1.5 });
+  const r = teil(a, "widerstand", { x: 0.2, y: 1.5 }, { widerstand: 12 });
+  a = festAnDieWand(r.aufbau, r.id, { x: 0.2, y: 1.5 });
+  a = verbinde(a, "kabel", rechterPol(quelle.id), linkerPol(r.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(r.id), linkerPol(quelle.id)).aufbau;
+  const os = teil(a, "oszilloskop", { x: -0.1, y: 0.95 });
+  a = festAnDieWand(os.aufbau, os.id, { x: -0.1, y: 0.95 });
+  return parallel(a, os.id, r.id);
+}
+
+/**
+ * Oszilloskop mit zwei Kanälen: Spannung und Strom an einer Spule.
+ *
+ * Quelle, Vorwiderstand (10 Ω) und Spule (2 Ω Draht, 1000 Windungen auf Eisen) in Reihe. Kanal 1
+ * liegt am Widerstand und zeigt den Strom (U = R·I), der Tastkopf an der Spule zeigt deren Spannung.
+ * Wegen der Selbstinduktion eilt die Spannung dem Strom um fast 90° voraus: tan φ = ωL / R.
+ * Stell auf XY, dann wird aus den beiden Kurven eine Ellipse.
+ */
+function oszi2(): Aufbau {
+  let a = neuerAufbau();
+  const quelle = teil(a, "wechselquelle", { x: -0.6, y: 1.5 }, { spitze: 6, frequenz: 1, innenwiderstand: 0.2 });
+  a = festAnDieWand(quelle.aufbau, quelle.id, { x: -0.6, y: 1.5 });
+  const r = teil(a, "widerstand", { x: -0.1, y: 1.5 }, { widerstand: 10 });
+  a = festAnDieWand(r.aufbau, r.id, { x: -0.1, y: 1.5 });
+  const s = teil(a, "spule", { x: 0.35, y: 1.5 }, { windungen: 1000, durchmesser: 0.05, laenge: 0.08, widerstand: 2, kern: 1 });
+  a = festAnDieWand(s.aufbau, s.id, { x: 0.35, y: 1.5 });
+  a = verbinde(a, "kabel", rechterPol(quelle.id), linkerPol(r.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(r.id), linkerPol(s.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(s.id), linkerPol(quelle.id)).aufbau;
+  const os = teil(a, "oszilloskop", { x: -0.15, y: 0.95 }, { zeitbasis: 0.2, volt: 2, volt2: 2 });
+  a = festAnDieWand(os.aufbau, os.id, { x: -0.15, y: 0.95 });
+  const sonde = teil(a, "tastkopf", { x: 0.35, y: 1.1 });
+  a = festAnDieWand(sonde.aufbau, sonde.id, { x: 0.35, y: 1.1 });
+  return parallel(parallel(a, os.id, r.id), sonde.id, s.id);
+}
+
 /**
  * Fahrraddynamo: ein Magnet auf einer angetriebenen Scheibe, daneben eine Spule am Lämpchen.
  *
@@ -663,6 +716,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "wanne-spiegel", name: "Wellenwanne: Reflexion", icon: "🌊",
     beschreibung: "Ebene Wellen treffen schräg auf eine Wand und werden zurückgeworfen: Einfallswinkel gleich Ausfallswinkel. Die Welle dreht dabei um das Doppelte des Winkels, um den die Wand gekippt ist.",
     aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 3, winkel: bogen(20), frequenz: 2, rand: 0 })),
+  },
+  {
+    id: "oszi", name: "Oszilloskop: Wechselspannung messen", icon: "📺",
+    beschreibung: "Das Oszilloskop zeigt die Spannung über der Zeit. Lies ab: wie viele Teilungen dauert eine Periode (T = n · Zeitbasis), wie hoch ist der Berg (Û = n · V / Div)? Daraus f = 1/T und U_eff = Û/√2. Dreh die Frequenz der Quelle, die Zeitbasis und den Triggerpegel.",
+    aufbau: umDenUrsprung(oszi()),
+  },
+  {
+    id: "oszi-phase", name: "Oszilloskop: Phasenverschiebung an der Spule", icon: "📺",
+    beschreibung: "Zwei Kanäle: Kanal 1 am Widerstand (zeigt den Strom), der Tastkopf an der Spule (zeigt ihre Spannung). Die Spannung an der Spule eilt dem Strom um fast 90° voraus. Stell die Darstellung auf XY und sieh die Ellipse; dreh die Frequenz und beobachte, wie sich der Winkel ändert.",
+    aufbau: umDenUrsprung(oszi2()),
   },
   {
     id: "dampfmaschine", name: "Dampfmaschine", icon: "♨️",

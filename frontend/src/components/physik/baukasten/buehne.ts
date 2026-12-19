@@ -15,6 +15,7 @@ import { verbinderEnden, verbinderWeg, zumBild, type Lage } from "@/lib/physik/k
 import { weltpunkt, type Aufbau, type Teil, type Verbinder } from "@/lib/physik/kern/modell";
 import { istElektrisch, linsenDicke, oberflaeche, pole, teilMasse, teilTyp, type Form } from "@/lib/physik/kern/teile";
 import { formatiere } from "@/lib/physik/einheiten";
+import { osziSpuren, TEILUNGEN, TEILUNGEN_HOCH, type OsziBild } from "@/lib/physik/kern/oszi";
 import { feststoff } from "@/lib/physik/material";
 import type { Blick, Punkt } from "@/lib/physik/typen";
 
@@ -60,6 +61,8 @@ export interface Bild {
   gas?: (id: string) => { h: number; temperatur: number; fluessig?: number } | undefined;
   /** Wellenseil: Auslenkung je Punkt, Hüllkurve und Zahl der Knoten. */
   seil?: (id: string) => { y: Float64Array; huelle: Float64Array; knoten: number } | undefined;
+  /** Oszilloskop: das Bild (beide Kanäle) und die Zahlen dazu. */
+  oszi?: (id: string) => OsziBild | undefined;
   /** Wellenwanne: das Feld der Auslenkung (von oben gesehen), die Intensität, die Wände und die Erreger. */
   wanne?: (id: string) => WannenBild | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
@@ -237,10 +240,11 @@ export class Buehne {
     wert?: (teil: string, schluessel: string) => number | undefined;
     seil?: (id: string) => { y: Float64Array; huelle: Float64Array; knoten: number } | undefined;
     wanne?: (id: string) => WannenBild | undefined;
+    oszi?: (id: string) => OsziBild | undefined;
   } = {};
 
   zeichne(bild: Bild) {
-    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil, wanne: bild.wanne };
+    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil, wanne: bild.wanne, oszi: bild.oszi };
     const tafel: Tafel = bild.tafel ?? "werkbank";
     FARBE = PALETTEN[tafel];
     buchseite = tafel === "schulbuch";
@@ -319,6 +323,45 @@ export class Buehne {
   }
 
   // ── Die Lochwand ────────────────────────────────────────────────────────────
+
+  /**
+   * Der Bildschirm des Oszilloskops: schwarzer Grund, Raster mit zehn mal acht Teilungen,
+   * Kanal 1 gelb, Kanal 2 blau. Der Triggerpegel steht als Pfeil am linken Rand.
+   */
+  private zeichneOszi(t: Teil, l: { pos: Punkt; winkel: number }, blick: Blick) {
+    const g = this.teile;
+    const teil = { ...t, pos: l.pos, winkel: l.winkel };
+    const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+    const DIV = 0.03;
+    const halbB = (TEILUNGEN / 2) * DIV, halbH = (TEILUNGEN_HOCH / 2) * DIV;
+    const poly = (ps: Punkt[], farbe: number, alpha: number, breite: number) => {
+      g.moveTo(ps[0].x, ps[0].y);
+      for (const p of ps.slice(1)) g.lineTo(p.x, p.y);
+      g.stroke({ width: breite, color: farbe, alpha, join: "round", cap: "round" });
+    };
+    const flaeche = [pt(-halbB, -halbH), pt(halbB, -halbH), pt(halbB, halbH), pt(-halbB, halbH)];
+    g.poly(flaeche.flatMap(q => [q.x, q.y])).fill({ color: 0x03130a });
+    for (let i = -TEILUNGEN / 2; i <= TEILUNGEN / 2; i++) {
+      poly([pt(i * DIV, -halbH), pt(i * DIV, halbH)], 0x22c55e, i === 0 ? 0.55 : 0.2, 1);
+    }
+    for (let j = -TEILUNGEN_HOCH / 2; j <= TEILUNGEN_HOCH / 2; j++) {
+      poly([pt(-halbB, j * DIV), pt(halbB, j * DIV)], 0x22c55e, j === 0 ? 0.55 : 0.2, 1);
+    }
+    const o = this.statik.oszi?.(t.id);
+    if (o) {
+      for (const s of osziSpuren(o)) {
+        if (s.punkte.length < 2) continue;
+        poly(s.punkte.map(([x, y]) => pt(x * DIV, y * DIV)), s.kanal === 1 ? 0xfacc15 : 0x38bdf8, 0.95, Math.max(1.5, 0.006 * blick.skala));
+      }
+      // Der Triggerpegel: ein Dreieck am linken Rand.
+      if (!o.xy) {
+        const y = Math.max(-TEILUNGEN_HOCH / 2, Math.min(TEILUNGEN_HOCH / 2, o.trigger / o.volt1)) * DIV;
+        const d = [pt(-halbB, y + 0.008), pt(-halbB + 0.014, y), pt(-halbB, y - 0.008)];
+        g.poly(d.flatMap(q => [q.x, q.y])).fill({ color: 0xfacc15 });
+      }
+    }
+    poly([...flaeche, flaeche[0]], 0x64748b, 1, 2);
+  }
 
   /**
    * Die Wellenwanne von oben: jede Zelle ein Farbfeld, Wellenberge hell, Täler dunkel —
@@ -735,6 +778,7 @@ export class Buehne {
         }
       }
       if (t.art === "wellenwanne" && f.art === "kasten") this.zeichneWanne(t, lage(t), blick);
+      if (t.art === "oszilloskop" && f.art === "kasten") this.zeichneOszi(t, lage(t), blick);
       // Gaszylinder: Gasfüllung bis zum Kolben (rötlicher, wenn wärmer), Kolben mit Last darüber.
       if ((t.art === "gaszylinder" || t.art === "dampfzylinder") && f.art === "kasten") {
         const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
@@ -943,6 +987,21 @@ export class Buehne {
       linie(welle);
       linie([[-b, 0], [-h * 0.85, 0]]);
       linie([[h * 0.85, 0], [b, 0]]);
+    } else if (t.art === "oszilloskop") {
+      // Ein Kasten mit einer Sinuskurve darin, die Anschlüsse seitlich.
+      linie([[-b * 0.7, -h * 0.9], [b * 0.7, -h * 0.9], [b * 0.7, h * 0.9], [-b * 0.7, h * 0.9], [-b * 0.7, -h * 0.9]]);
+      const kurve: [number, number][] = [];
+      for (let i = 0; i <= 16; i++) kurve.push([-b * 0.5 + (b * i) / 16, Math.sin((i / 16) * Math.PI * 2) * h * 0.5]);
+      linie(kurve);
+      linie([[-b, 0], [-b * 0.7, 0]]);
+      linie([[b * 0.7, 0], [b, 0]]);
+    } else if (t.art === "tastkopf") {
+      // Ein Kreis mit V: das Zeichen des Spannungsmessers.
+      const m = bild(0, 0);
+      g.circle(m.x, m.y, Math.max(4, h * 0.9 * s)).stroke(strich);
+      linie([[-h * 0.4, h * 0.45], [0, -h * 0.45], [h * 0.4, h * 0.45]]);
+      linie([[-b, 0], [-h * 0.9, 0]]);
+      linie([[h * 0.9, 0], [b, 0]]);
     } else if (t.art === "widerstand") {
       const zacken: [number, number][] = [[-b * 0.6, 0]];
       for (let i = 0; i < 6; i++) zacken.push([-b * 0.6 + (b * 1.2 * (i + 0.5)) / 6, (i % 2 ? -1 : 1) * h * 0.55]);

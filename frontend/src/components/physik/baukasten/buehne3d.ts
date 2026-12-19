@@ -24,6 +24,7 @@ import type { Teil, Verbinder } from "@/lib/physik/kern/modell";
 import { TIEFE } from "@/lib/physik/material";
 import type { Punkt } from "@/lib/physik/typen";
 import type { Bild } from "./buehne";
+import { osziSpuren, TEILUNGEN, TEILUNGEN_HOCH } from "@/lib/physik/kern/oszi";
 
 type T3 = typeof import("three");
 
@@ -41,6 +42,8 @@ interface TeilObjekt {
   gruppe: Group; schluessel: string; glut: MeshStandardMaterial[]; lampe?: MeshStandardMaterial; hebel?: Object3D;
   /** Die Wasserfläche der Wellenwanne: ein Gitter, dessen Höhe jeden Takt aus dem Feld kommt. */
   wasser?: { geo: BufferGeometry; sx: number; sy: number; schritt: number };
+  /** Der Bildschirm des Oszilloskops: eine Leinwand, die jeden Takt neu gemalt wird. */
+  schirm?: { tex: { needsUpdate: boolean }; ctx: CanvasRenderingContext2D };
 }
 interface VerbinderObjekt { gruppe: Group; schluessel: string; kurve?: { getPointAt(u: number, p?: unknown): { x: number; y: number; z: number } }; pulse: Mesh[] }
 
@@ -224,6 +227,21 @@ export class Buehne3D {
     const objekt: TeilObjekt = { gruppe, schluessel: "", glut };
     const formen: Form[] = typ?.formen(t) ?? [];
 
+    if (t.art === "oszilloskop") {
+      const fo = formen[0];
+      if (fo?.art === "kasten") {
+        hinzu(new THREE.BoxGeometry(fo.b, fo.h, tiefe), stoff(farbe, 0.5, 0.3), [0, 0, 0]);
+        const lein = document.createElement("canvas");
+        lein.width = 320; lein.height = 256;
+        const ctx = lein.getContext("2d")!;
+        const tex = new THREE.CanvasTexture(lein);
+        const mat = new THREE.MeshBasicMaterial({ map: tex });
+        const bw = (TEILUNGEN * 0.03), bh = (TEILUNGEN_HOCH * 0.03);
+        hinzu(new THREE.PlaneGeometry(bw, bh), mat, [0, 0, tiefe / 2 + 0.002], false);
+        objekt.schirm = { tex, ctx };
+      }
+      return objekt;
+    }
     if (t.art === "wellenwanne") {
       const B = t.werte.breite ?? 1.2, H = t.werte.hoehe ?? 0.8;
       // Wanne: flacher Kasten, darin eine Wasserfläche, die sich mit dem Feld hebt und senkt.
@@ -325,6 +343,25 @@ export class Buehne3D {
         const x = Math.min(2.5, hell * 1.4);
         o.lampe.emissive.setRGB(1.0 * x, 0.78 * x, 0.4 * x);
         if (hell > 0.02) lampenLicht.push({ pos: l.pos, staerke: Math.min(4, hell * 2.2) });
+      }
+      const os = o.schirm && bild.oszi?.(t.id);
+      if (o.schirm) {
+        const { ctx, tex } = o.schirm;
+        const bw = ctx.canvas.width, bh = ctx.canvas.height;
+        ctx.fillStyle = "#03130a"; ctx.fillRect(0, 0, bw, bh);
+        const px = bw / TEILUNGEN, py = bh / TEILUNGEN_HOCH;
+        for (let i = 0; i <= TEILUNGEN; i++) { ctx.strokeStyle = i === TEILUNGEN / 2 ? "rgba(34,197,94,.55)" : "rgba(34,197,94,.2)"; ctx.beginPath(); ctx.moveTo(i * px, 0); ctx.lineTo(i * px, bh); ctx.stroke(); }
+        for (let j = 0; j <= TEILUNGEN_HOCH; j++) { ctx.strokeStyle = j === TEILUNGEN_HOCH / 2 ? "rgba(34,197,94,.55)" : "rgba(34,197,94,.2)"; ctx.beginPath(); ctx.moveTo(0, j * py); ctx.lineTo(bw, j * py); ctx.stroke(); }
+        if (os) {
+          ctx.lineWidth = 2.5; ctx.lineJoin = "round";
+          for (const s of osziSpuren(os)) {
+            ctx.strokeStyle = s.kanal === 1 ? "#facc15" : "#38bdf8";
+            ctx.beginPath();
+            s.punkte.forEach(([x, y], i) => { const X = bw / 2 + x * px, Y = bh / 2 - y * py; if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); });
+            ctx.stroke();
+          }
+        }
+        tex.needsUpdate = true;
       }
       const wa = o.wasser && bild.wanne?.(t.id);
       if (o.wasser && wa) {

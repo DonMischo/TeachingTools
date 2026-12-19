@@ -59,6 +59,9 @@ const LEER: Messung = { spannung: 0, strom: 0, leistung: 0 };
  */
 const THETA = 0.6;
 
+/** Der Eingangswiderstand von Oszilloskop und Tastkopf in Ohm. */
+export const MESSGERAET_OHM = 1e7;
+
 /** In wie viele Teilschritte ein Takt mit Spulen oder Wechselspannung zerfällt. */
 const TEILSCHRITTE = 4;
 
@@ -102,6 +105,8 @@ export class Stromkreis {
   private feldEnergie = new Map<string, number>();
   /** Die Gegeninduktivitäten des letzten Rechnens, je `${a}|${b}`. */
   private gegenInd = new Map<string, number>();
+  /** Die Spannungen von Oszilloskop und Tastkopf in den Teilschritten des letzten Takts. */
+  private abtastung = new Map<string, number[]>();
 
   constructor(aufbau: Aufbau) {
     this.teile = aufbau.teile.filter(t => istElektrisch(t.art));
@@ -150,9 +155,16 @@ export class Stromkreis {
     const dt = bezug.dt ?? TAKT_STANDARD;
     const n = this.teile.some(t => t.art === "spule" || t.art === "wechselquelle") ? TEILSCHRITTE : 1;
     this.spulenSumme.clear();
+    this.abtastung.clear();
     for (let k = 0; k < n; k++) {
       const vorher = new Map(this.spulenStrom);
       this.eineRechnung(werte, drehzahl, { ...bezug, dt: dt / n, zeit: (bezug.zeit ?? 0) + ((k + 1) * dt) / n });
+      for (const t of this.teile) {
+        if (t.art !== "oszilloskop" && t.art !== "tastkopf") continue;
+        const liste = this.abtastung.get(t.id) ?? [];
+        liste.push(this.messungen.get(t.id)?.spannung ?? 0);
+        this.abtastung.set(t.id, liste);
+      }
       for (const [id, j] of this.spulenStrom) this.spulenSumme.set(id, (this.spulenSumme.get(id) ?? 0) + (j + (vorher.get(id) ?? 0)) / 2);
     }
     for (const [id, s] of this.spulenSumme) this.spulenMittel.set(id, s / n);
@@ -177,8 +189,9 @@ export class Stromkreis {
       const links = this.nr(t.id, 0), rechts = this.nr(t.id, 1);
       if (links < 0 || rechts < 0) continue;
 
-      if (t.art === "widerstand" || t.art === "lampe" || t.art === "strahler" || t.art === "lautsprecher") {
-        const ohm = Math.max(1e-6, v.widerstand ?? 1);
+      if (t.art === "widerstand" || t.art === "lampe" || t.art === "strahler" || t.art === "lautsprecher" || t.art === "oszilloskop" || t.art === "tastkopf") {
+        // Messgeräte hängen mit 10 MΩ am Kreis: sie sehen die Spannung, ohne sie zu stören.
+        const ohm = t.art === "oszilloskop" || t.art === "tastkopf" ? MESSGERAET_OHM : Math.max(1e-6, v.widerstand ?? 1);
         zweige.push({ art: "leitwert", a: links, b: rechts, wert: 1 / ohm });
         ohmsch.push({ teil: t.id, ohm });
       } else if (t.art === "ldr") {
@@ -310,6 +323,11 @@ export class Stromkreis {
       const u = spannung(teil);
       this.messungen.set(teil, { spannung: u, strom: u / ohm, leistung: (u * u) / ohm });
     }
+  }
+
+  /** Die Spannung eines Messgeräts in jedem Teilschritt des letzten Takts. */
+  abtastungen(teil: string): number[] {
+    return this.abtastung.get(teil) ?? [];
   }
 
   /**

@@ -108,7 +108,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -284,7 +284,7 @@ export class Beobachter {
 
     for (const teil of this.aufbau.teile) {
       // Strom: ein Bauteil, durch das zu fließen beginnt.
-      if (teil.art !== "schalter") {
+      if (teil.art !== "schalter" && teil.art !== "oszilloskop" && teil.art !== "tastkopf") {
         const m = welt.stromMessung(teil.id);
         // Bei Wechselstrom geht der Strom ständig durch null; da zählt der Effektivwert, sonst feuerte es bei jedem Nulldurchgang.
         const eff = welt.effektiv(teil.id);
@@ -561,6 +561,53 @@ export class Beobachter {
             });
           } else if (st.k === 0 && st.n > 120) st.gemeldet = 0;
           this.seilKnoten.set(teil.id, st);
+        }
+      }
+
+      // Oszilloskop: die Schwingung ist vermessen, und bei zwei Kanälen die Phase.
+      if (teil.art === "oszilloskop") {
+        const o = welt.oszi(teil.id);
+        if (o && o.f && o.periode) {
+          const spitze = o.upp / 2;
+          if (this.flanke(`oszi:f:${teil.id}`, o.perioden >= 3 ? 1 : 0, [1, 0.5])) {
+            const sinus = o.ueff > 1e-9 && Math.abs((spitze - Math.abs(o.mittel)) / o.ueff - Math.SQRT2) < 0.12;
+            mach({
+              art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: Schwingung vermessen`,
+              werte: [
+                { name: "Frequenz", wert: o.f, einheit: "Hz" }, { name: "Periode", wert: o.periode, einheit: "s" },
+                { name: "Spitzenwert Û", wert: spitze, einheit: "V" }, { name: "Spitze-Spitze", wert: o.upp, einheit: "V" },
+                { name: "Effektivwert", wert: o.ueff, einheit: "V" },
+              ],
+              rechnung: {
+                formel: "f = 1 / T;   U_ss = 2 · Û;   U_eff = Û / √2",
+                eingesetzt: `f = 1 / ${zahl(o.periode)} s = ${zahl(o.f)} Hz;  Û = ${zahl(spitze)} V;  Û / √2 = ${zahl(spitze / Math.SQRT2)} V`,
+                ergebnis: sinus
+                  ? `gemessen U_eff = ${zahl(o.ueff)} V: die Spannung ist sinusförmig (Û / U_eff = √2)`
+                  : `gemessen U_eff = ${zahl(o.ueff)} V weicht von Û/√2 ab: die Kurve ist kein reiner Sinus (oder sie hat einen Gleichanteil)`,
+              },
+            });
+          }
+          if (o.phase !== null && this.flanke(`oszi:phase:${teil.id}`, o.perioden >= 4 ? 1 : 0, [1, 0.5])) {
+            const phi = o.phase, T = o.periode, dt = (phi / 360) * T;
+            const art = Math.abs(phi) < 10 ? "gleichphasig (Berge treffen zusammen)"
+              : Math.abs(phi) > 170 ? "gegenphasig (Berg trifft Tal)"
+              : Math.abs(Math.abs(phi) - 90) < 12 ? "um eine Viertelperiode versetzt (≈ 90°)"
+              : `um ${zahl(Math.abs(phi))}° versetzt`;
+            mach({
+              art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: Phasenverschiebung gemessen`,
+              werte: [
+                { name: "Phasenwinkel", wert: phi, einheit: "°" }, { name: "Zeitversatz", wert: dt, einheit: "s" },
+                { name: "Periode", wert: T, einheit: "s" },
+              ],
+              rechnung: {
+                formel: "Δφ = 360° · Δt / T",
+                eingesetzt: `Δφ = 360° · ${zahl(dt)} s / ${zahl(T)} s = ${zahl(phi)}°`,
+                ergebnis: `Kanal 2 ist gegen Kanal 1 ${art}${phi < -10 && phi > -170 ? "; Kanal 2 eilt voraus" : phi > 10 && phi < 170 ? "; Kanal 2 hinkt nach" : ""}`,
+              },
+            });
+          }
         }
       }
 

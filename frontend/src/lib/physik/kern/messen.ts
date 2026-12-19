@@ -137,6 +137,16 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
       return f ? f.u.reduce((m, v) => Math.max(m, Math.abs(v)), 0) : undefined;
     }),
   ] : [];
+  const oszi = t.art === "oszilloskop" ? [
+    g("osziF", "Frequenz (Oszilloskop)", "Hz", w => w.oszi(t.id)?.f ?? undefined, "f = 1 / T"),
+    g("osziT", "Periode (Oszilloskop)", "s", w => w.oszi(t.id)?.periode ?? undefined, "T = Zeit zwischen zwei steigenden Flanken"),
+    g("osziUss", "Spitze-Spitze", "V", w => w.oszi(t.id)?.upp, "U_ss = 2 · Û"),
+    g("osziUeff", "Effektivwert (Oszilloskop)", "V", w => w.oszi(t.id)?.ueff, "U_eff = Û / √2"),
+    g("osziPhase", "Phase von Kanal 2 gegen Kanal 1", "rad", w => {
+      const p = w.oszi(t.id)?.phase;
+      return p == null ? undefined : (p * Math.PI) / 180;
+    }, "Δφ = 360° · Δt / T", "grad"),
+  ] : [];
   const schall = t.art === "mikrofon" ? [
     g("pegel", "Schallpegel", "dB", w => w.hoert(t.id)?.pegel, "L = 10 · lg(I / I₀)"),
     g("intensitaet", "Schallintensität", "W/m^2", w => w.hoert(t.id)?.intensitaet, "I = P / (4π r²)"),
@@ -202,6 +212,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     ...licht,
     ...welle,
     ...wanne,
+    ...oszi,
     ...schall,
     ...strahlung,
     ...waerme,
