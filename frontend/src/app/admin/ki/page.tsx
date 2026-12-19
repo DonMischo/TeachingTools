@@ -77,7 +77,7 @@ export default function KiAdminPage() {
     [neu[i], neu[j]] = [neu[j], neu[i]];
     setKette(neu);
   };
-  const hinzufuegen = (m: KiModell) => setKette([...aktuell, { model: m.id, bezahlt: !m.gratis, bild: m.bild }]);
+  const hinzufuegen = (m: KiModell) => setKette([...aktuell, { model: m.id, bezahlt: !m.gratis, bild: m.bild, pdf: m.pdf }]);
 
   return (
     <div className="page">
@@ -124,7 +124,8 @@ export default function KiAdminPage() {
             <p className="text-xs text-muted leading-relaxed">
               Von oben nach unten probiert. Ist ein Modell gedrosselt oder ausgefallen, nimmt der Server das nächste und lässt das
               erste eine Stunde aus. Kostenlose Modelle haben Tageslimits, bezahlte kannst du ans Ende hängen. Bei Anfragen mit
-              Bildern zählen nur Modelle mit 🖼.
+              Bildern zählen nur Modelle mit 🖼. Nehmen alle Bildmodelle der Kette auch 📄 PDFs selbst an, wird die PDF unverändert
+              geschickt (die Textebene bleibt erhalten); sonst werden die Seiten im Browser zu Bildern.
             </p>
             {aktuell.length === 0 && <p className="text-sm text-muted">Noch kein Modell.</p>}
             <ol className="flex flex-col gap-1">
@@ -135,6 +136,7 @@ export default function KiAdminPage() {
                     <span className="text-muted w-5 text-right">{i + 1}.</span>
                     <span className="grow truncate font-mono text-xs" title={m.model}>{m.model}</span>
                     {m.bild && <span title="liest Bilder">🖼</span>}
+                    {m.pdf && <span title="liest PDFs direkt">📄</span>}
                     <span className={`text-xs rounded px-1.5 ${m.bezahlt ? "bg-warn/10 text-warn" : "bg-ok/10 text-ok"}`}>{m.bezahlt ? "bezahlt" : "gratis"}</span>
                     {sperre && !geaendert && <span className="text-xs text-bad" title={sperre.grund}>gesperrt noch {Math.ceil(sperre.noch_sekunden / 60)} min</span>}
                     <button type="button" aria-label="nach oben" disabled={i === 0} onClick={() => verschieben(i, -1)} className="px-1 disabled:opacity-30">▲</button>
@@ -173,6 +175,7 @@ export default function KiAdminPage() {
                 <li key={m.id} className="flex items-center gap-2 text-sm rounded px-2 py-1 hover:bg-surface-hover">
                   <span className="grow truncate" title={m.id}>{m.name} <span className="text-xs text-muted font-mono">{m.id}</span></span>
                   {m.bild && <span title="liest Bilder">🖼</span>}
+                  {m.pdf && <span title="liest PDFs direkt">📄</span>}
                   <span className="text-xs text-muted">{m.gratis ? "gratis" : "bezahlt"} · {Math.round(m.kontext / 1000)}k</span>
                   <button type="button" className="btn-secondary text-xs" onClick={() => hinzufuegen(m)}>+ hinzufügen</button>
                 </li>

@@ -16,9 +16,10 @@ import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type KiAntwort } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
-import { bildZuDataUrl, kiFehlertext, pdfSeiten } from "@/lib/kidirekt/dateien";
+import { bildZuDataUrl, dateiAlsDataUrl, kiFehlertext, pdfSeiten, PDF_MAX_BYTES } from "@/lib/kidirekt/dateien";
 
 type Vorschau = { name: string; url: string };
+const MAX_PDFS = 2; // wie api/routers/ki.py
 
 type KiProps = {
   titel: string;
@@ -67,6 +68,7 @@ function KiDialog({ titel, anweisung, werkzeug, jsonErwartet, platzhalter, onClo
   const [haken, setHaken] = useState(false);
   const [text, setText] = useState("");
   const [bilder, setBilder] = useState<(Vorschau & { daten: string })[]>([]);
+  const [pdfs, setPdfs] = useState<{ name: string; daten: string }[]>([]);
   const [lade, setLade] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [antwort, setAntwort] = useState<KiAntwort | null>(null);
@@ -85,7 +87,7 @@ function KiDialog({ titel, anweisung, werkzeug, jsonErwartet, platzhalter, onClo
   });
   const senden = useMutation({
     mutationFn: () => api.ki.anfrage({
-      anweisung, text, bilder: bilder.map(b => b.daten), json_erwartet: jsonErwartet, werkzeug,
+      anweisung, text, bilder: bilder.map(b => b.daten), pdfs: pdfs.map(p => p.daten), json_erwartet: jsonErwartet, werkzeug,
     }),
     onSuccess: setAntwort,
     onError: (e: Error) => setMeldung(kiFehlertext(e)),
@@ -99,7 +101,15 @@ function KiDialog({ titel, anweisung, werkzeug, jsonErwartet, platzhalter, onClo
     setMeldung(null);
     try {
       const neu: (Vorschau & { daten: string })[] = [];
+      const neuePdfs: { name: string; daten: string }[] = [];
       for (const f of Array.from(liste)) {
+        if (f.type === "application/pdf" && status?.pdf_direkt) {
+          // Jedes Bildmodell der Kette liest PDFs selbst: unverändert schicken, kein Umweg über Bilder.
+          if (pdfs.length + neuePdfs.length >= MAX_PDFS) { setMeldung(`Höchstens ${MAX_PDFS} PDFs je Anfrage.`); break; }
+          if (f.size > PDF_MAX_BYTES) { setMeldung(`${f.name} ist zu groß (höchstens ${PDF_MAX_BYTES / 1_000_000} MB).`); continue; }
+          neuePdfs.push({ name: f.name, daten: await dateiAlsDataUrl(f) });
+          continue;
+        }
         if (bilder.length + neu.length >= max) { setMeldung(`Höchstens ${max} Bilder oder Seiten je Anfrage.`); break; }
         if (f.type === "application/pdf") {
           const { seiten, gesamt } = await pdfSeiten(f, max - bilder.length - neu.length);
@@ -113,6 +123,7 @@ function KiDialog({ titel, anweisung, werkzeug, jsonErwartet, platzhalter, onClo
         }
       }
       setBilder(b => [...b, ...neu]);
+      setPdfs(p => [...p, ...neuePdfs]);
     } catch {
       setMeldung("Die Datei konnte nicht gelesen werden.");
     } finally {
@@ -171,6 +182,17 @@ function KiDialog({ titel, anweisung, werkzeug, jsonErwartet, platzhalter, onClo
                 <input ref={dateiRef} type="file" multiple accept="image/*,application/pdf"
                   onChange={e => dateienWaehlen(e.target.files)} className="text-xs" disabled={lade} />
                 {lade && <p className="text-xs text-muted">Bereite vor …</p>}
+                {pdfs.length > 0 && (
+                  <ul className="flex gap-2 flex-wrap text-xs">
+                    {pdfs.map((p, i) => (
+                      <li key={i} className="flex items-center gap-1 rounded border border-line px-2 py-1">
+                        📄 {p.name}
+                        <button type="button" aria-label={`${p.name} entfernen`} onClick={() => setPdfs(pdfs.filter((_, k) => k !== i))}
+                          className="text-muted hover:text-fg leading-none">×</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {bilder.length > 0 && (
                   <ul className="flex gap-2 flex-wrap">
                     {bilder.map((b, i) => (
@@ -195,7 +217,7 @@ function KiDialog({ titel, anweisung, werkzeug, jsonErwartet, platzhalter, onClo
             </p>
             {meldung && <p className="text-xs text-bad" role="alert">{meldung}</p>}
             <button type="button" className="btn-primary self-start"
-              disabled={senden.isPending || lade || (!text.trim() && bilder.length === 0)}
+              disabled={senden.isPending || lade || (!text.trim() && bilder.length === 0 && pdfs.length === 0)}
               onClick={() => { setMeldung(null); senden.mutate(); }}>
               {senden.isPending ? "Die KI arbeitet … (bis zu 2 Minuten)" : "An die KI senden"}
             </button>

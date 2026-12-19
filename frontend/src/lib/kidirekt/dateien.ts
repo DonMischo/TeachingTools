@@ -63,6 +63,19 @@ export async function pdfSeiten(datei: File, max: number): Promise<{ seiten: str
   }
 }
 
+/** PDFs, die unverändert an ein Modell gehen, dürfen höchstens so groß sein (Base64 wächst um ein Drittel). */
+export const PDF_MAX_BYTES = 6_000_000;
+
+/** Eine Datei unverändert als Daten-URL (Base64). */
+export function dateiAlsDataUrl(datei: File): Promise<string> {
+  return new Promise((ok, fehler) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result));
+    r.onerror = () => fehler(new Error("Die Datei konnte nicht gelesen werden."));
+    r.readAsDataURL(datei);
+  });
+}
+
 /** Die Fehlermeldung aus einer Antwort des Servers (apiFetch wirft den Rohtext). */
 export function kiFehlertext(e: unknown): string {
   const roh = e instanceof Error ? e.message : String(e);

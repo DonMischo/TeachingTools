@@ -44,6 +44,7 @@ def _ok(text):
 def _lauf(kette, antworten, **kw):
     client, aufrufe = _client(antworten)
     kw.setdefault("mit_bild", False)
+    kw.setdefault("mit_pdf", False)
     kw.setdefault("json_erwartet", False)
     res = asyncio.run(ki.aufrufen("k", kette, [{"role": "user", "content": "x"}], client=client, **kw))
     return res, aufrufe
@@ -262,3 +263,41 @@ def test_admin_sieht_sperren(client, db, admin_token):
     assert sp[0]["modell"] == "a:free" and sp[0]["noch_sekunden"] > 3500
     assert client.delete("/api/ki/admin/sperren", headers=auth(admin_token)).status_code == 200
     assert client.get("/api/ki/admin", headers=auth(admin_token)).json()["sperren"] == []
+
+
+# ── PDF direkt ──────────────────────────────────────────────────────────────
+
+PDF = "data:application/pdf;base64,JVBERi0xLjQ="
+KP = [{"model": "a:free", "bild": True}, {"model": "p", "bild": True, "pdf": True, "bezahlt": True}]
+
+
+def test_pdf_geht_nur_an_modelle_die_pdfs_lesen():
+    res, aufrufe = _lauf(KP, {"p": _ok("ok")}, mit_bild=True, mit_pdf=True)
+    assert aufrufe == ["p"] and res["modell"] == "p"
+
+
+def test_pdf_ohne_faehiges_modell_wird_klar_abgelehnt():
+    with pytest.raises(ki.KiFehler) as e:
+        _lauf([{"model": "a:free", "bild": True}], {}, mit_bild=True, mit_pdf=True)
+    assert e.value.status == 422 and "PDFs" in e.value.detail
+
+
+def test_status_pdf_direkt_nur_wenn_die_ganze_bildkette_es_kann(client, db, teacher_token):
+    _an(db, [{"model": "p", "bild": True, "pdf": True}])
+    assert client.get("/api/ki/status", headers=auth(teacher_token)).json()["pdf_direkt"] is True
+    _an(db, [{"model": "p", "bild": True, "pdf": True}, {"model": "a:free", "bild": True}])
+    assert client.get("/api/ki/status", headers=auth(teacher_token)).json()["pdf_direkt"] is False
+    _an(db, [{"model": "t", "bild": False}])   # ohne Bildmodell gibt es nichts direkt zu schicken
+    assert client.get("/api/ki/status", headers=auth(teacher_token)).json()["pdf_direkt"] is False
+
+
+def test_pdf_wird_als_datei_weitergereicht_und_geprueft(client, db, teacher, teacher_token, stub):
+    _an(db, [{"model": "p", "bild": True, "pdf": True}])
+    db.add(KiEinwilligung(teacher_id=teacher.id, version=ki_router.KI_HINWEIS_VERSION))
+    db.commit()
+    assert _frage(client, teacher_token, pdfs=["http://x/y.pdf"]).status_code == 422
+    assert _frage(client, teacher_token, pdfs=[PDF] * (ki_router.MAX_PDFS + 1)).status_code == 422
+    r = _frage(client, teacher_token, pdfs=[PDF])
+    assert r.status_code == 200 and stub["mit_pdf"] is True and stub["mit_bild"] is True
+    teil = stub["messages"][1]["content"][1]
+    assert teil["type"] == "file" and teil["file"]["file_data"] == PDF

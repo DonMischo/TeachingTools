@@ -123,14 +123,17 @@ def _grund(daten: dict | None) -> str:
 
 
 async def aufrufen(key: str, kette: list[dict], messages: list[dict], *, mit_bild: bool,
-                   json_erwartet: bool, max_tokens: int = 4000,
+                   json_erwartet: bool, max_tokens: int = 4000, mit_pdf: bool = False,
                    client: httpx.AsyncClient | None = None) -> dict:
     """Die Kette der Reihe nach probieren. Gibt {text, json, modell, versuche} zurück
-    oder wirft KiFehler (mit der Liste der Versuche, ohne Inhalte)."""
-    kandidaten = [m for m in kette if m.get("model") and (m.get("bild") or not mit_bild)]
+    oder wirft KiFehler (mit der Liste der Versuche, ohne Inhalte).
+    `mit_pdf`: die Anfrage enthält eine PDF als Datei; nur Modelle mit `pdf` (nehmen
+    Dateien selbst an) kommen dran, alle anderen bekommen Seitenbilder (mit_bild)."""
+    kandidaten = [m for m in kette if m.get("model") and (m.get("bild") or not mit_bild) and (m.get("pdf") or not mit_pdf)]
     if not kandidaten:
-        raise KiFehler(422, "In der Modellkette steht kein Modell, das Bilder lesen kann."
-                       if mit_bild else "Die Modellkette ist leer.")
+        raise KiFehler(422, "In der Modellkette steht kein Modell, das PDFs direkt liest." if mit_pdf
+                       else "In der Modellkette steht kein Modell, das Bilder lesen kann." if mit_bild
+                       else "Die Modellkette ist leer.")
 
     versuche: list[dict] = []
     abgeschnitten = False
@@ -225,6 +228,7 @@ async def modelle_laden(client: httpx.AsyncClient | None = None) -> list[dict]:
         aus.append({
             "id": m["id"], "name": m.get("name", m["id"]), "gratis": gratis,
             "bild": "image" in (arch.get("input_modalities") or []),
+            "pdf": "file" in (arch.get("input_modalities") or []),
             "kontext": m.get("context_length") or 0,
         })
     return aus

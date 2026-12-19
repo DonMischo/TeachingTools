@@ -19,7 +19,7 @@ const HINWEIS = {
   version: "v1", titel: "Bevor du eine KI nutzt", bestaetigung: "Ich habe den Hinweis gelesen.",
   punkte: [{ titel: "Keine personenbezogenen Daten", text: "Keine Namen." }],
 };
-const status = (over = {}) => ({ aktiv: true, bestaetigt: false, bilder: true, hinweis: HINWEIS, max_bilder: 8, ...over });
+const status = (over = {}) => ({ aktiv: true, bestaetigt: false, bilder: true, pdf_direkt: false, hinweis: HINWEIS, max_bilder: 8, ...over });
 
 function zeige(onErgebnis = vi.fn()) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -74,6 +74,23 @@ describe("KiDirekt", () => {
 
     fireEvent.click(await screen.findByText("Übernehmen"));
     expect(ergebnis).toHaveBeenCalledWith({ karten: [] }, "{}");
+  });
+
+  it("schickt eine PDF unverändert, wenn die ganze Kette PDFs liest (kein Umwandeln in Bilder)", async () => {
+    ki.status.mockResolvedValue(status({ bestaetigt: true, pdf_direkt: true }));
+    ki.anfrage.mockResolvedValue({ text: "{}", json: {}, modell: "p", versuche: [] });
+    zeige();
+    fireEvent.click(await screen.findByText(/Direkt mit KI/));
+    const eingabe = (await screen.findByText(/Fotos, Scans oder PDF/)).parentElement!.querySelector("input[type=file]")!;
+    const pdf = new File(["%PDF-1.4 test"], "arbeitsblatt.pdf", { type: "application/pdf" });
+    fireEvent.change(eingabe, { target: { files: [pdf] } });
+    expect(await screen.findByText(/arbeitsblatt\.pdf/)).toBeTruthy();
+    fireEvent.click(screen.getByText("An die KI senden"));
+    await waitFor(() => expect(ki.anfrage).toHaveBeenCalled());
+    const arg = ki.anfrage.mock.calls[0][0];
+    expect(arg.bilder).toEqual([]);
+    expect(arg.pdfs).toHaveLength(1);
+    expect(arg.pdfs[0]).toMatch(/^data:application\/pdf;base64,/);
   });
 
   it("zeigt die Meldung des Servers, wenn alle Modelle ausfallen", async () => {
