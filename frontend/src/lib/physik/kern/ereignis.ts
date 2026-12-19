@@ -67,6 +67,12 @@ export const SCHWELLE = {
   magnet: [0.05, 0.02] as const,
   /** Ein Pendel am Magneten schaltet ständig an und aus: je Teil höchstens alle so viele Sekunden. */
   feldPause: 3,
+  /** Lautsprecher: ab 0,1 mW Schallleistung. */
+  spielt: [1e-4, 2e-5] as const,
+  /** Mikrofon: ab 50 dB, wieder scharf unter 40 dB. */
+  pegel: [50, 40] as const,
+  /** Resonanz: eine Gabel, die ohne Schlag über 10 µW abstrahlt. */
+  resonanz: [1e-5, 3e-6] as const,
   /** Elektrische Kraft auf ein Teil: ab 2 mN, wieder scharf unter 1 mN. */
   elektroKraft: [0.002, 0.001] as const,
   /** Ausschlag eines Elektroskop-Blättchens: ab 10°, wieder scharf unter 5°. */
@@ -89,6 +95,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
+  stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -169,12 +176,12 @@ export class Beobachter {
           },
         });
         // Eine Glocke, die getroffen wird, klingt: ihre Tonhöhe steht an ihr.
-        const glocke = [e.a, e.b].map(id => this.aufbau.teile.find(x => x.id === id)).find(x => x?.art === "glocke");
+        const glocke = [e.a, e.b].map(id => this.aufbau.teile.find(x => x.id === id)).find(x => x?.art === "glocke" || x?.art === "stimmgabel");
         if (glocke) {
           const f = glocke.werte.frequenz ?? 880;
           mach({
             art: "schwingung", ort: e.ort, von: glocke.id,
-            titel: "Glocke klingt",
+            titel: glocke.art === "glocke" ? "Glocke klingt" : "Stimmgabel klingt",
             werte: [
               { name: "Tonhöhe", wert: f, einheit: "Hz" },
               { name: "Schwingungsdauer", wert: 1 / f, einheit: "s" },
@@ -356,6 +363,73 @@ export class Beobachter {
               formel: "N(t) = N₀ · 2^(−t/T½)",
               eingesetzt: `${zahl(p.start)} · 2^(−${zahl(t)} s / ${zahl(t12)} s)`,
               ergebnis: `≈ ${zahl(p.start * 2 ** (-t / t12))} Kerne erwartet, ${zahl(p.kerne)} gezählt`,
+            },
+          });
+        }
+      }
+
+      // Schall: eine Gabel schwingt mit, ein Mikrofon hört.
+      if (teil.art === "stimmgabel" && welt.gabelAnregung(teil.id) === "resonanz") {
+        const p = welt.schallLeistung(teil.id);
+        if (this.flanke(`resonanz:${teil.id}`, p, SCHWELLE.resonanz)) {
+          const f0 = teil.werte.frequenz ?? 440;
+          mach({
+            art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)} schwingt mit (Resonanz)`,
+            werte: [
+              { name: "Tonhöhe", wert: f0, einheit: "Hz" },
+              { name: "Schwingungsenergie", wert: welt.schwingungsenergie(teil.id), einheit: "J" },
+              { name: "Schallleistung", wert: p, einheit: "W" },
+            ],
+            rechnung: {
+              formel: "Resonanz: f_Erreger = f_Eigen,  g(f) = 1 / (1 + (2Q·Δf/f₀)²)",
+              eingesetzt: "die Gabel nimmt aus dem Schall mit ihrer Eigenfrequenz Leistung auf (A = λ²/4π) und strahlt sie wieder ab",
+              ergebnis: `${zahl(p)} W Schallleistung`,
+            },
+          });
+        }
+      }
+      if (teil.art === "lautsprecher") {
+        const p = welt.schallLeistung(teil.id);
+        if (this.flanke(`spielt:${teil.id}`, p, SCHWELLE.spielt)) {
+          const f = welt.teilWert(teil.id, "frequenz") ?? 440;
+          const eta = welt.teilWert(teil.id, "wirkungsgrad") ?? 0.005;
+          mach({
+            art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)} spielt`,
+            werte: [
+              { name: "Tonhöhe", wert: f, einheit: "Hz" },
+              { name: "Wellenlänge in Luft", wert: SCHALL / f, einheit: "m" },
+              { name: "Schallleistung", wert: p, einheit: "W" },
+            ],
+            rechnung: {
+              formel: "P_Schall = η · P_el,  λ = c / f",
+              eingesetzt: `${zahl(eta * 100)} % der elektrischen Leistung; ${zahl(SCHALL)} m/s / ${zahl(f)} Hz`,
+              ergebnis: `${zahl(p)} W Schall, λ = ${zahl(SCHALL / f)} m`,
+            },
+          });
+        }
+      }
+      if (teil.art === "mikrofon") {
+        const h = welt.hoert(teil.id);
+        if (h && this.flanke(`pegel:${teil.id}`, h.pegel, SCHWELLE.pegel)) {
+          const q = h.lauteste;
+          mach({
+            art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)} hört ${zahl(h.pegel)} dB`,
+            werte: [
+              { name: "Schallpegel", wert: h.pegel, einheit: "dB" },
+              { name: "Intensität", wert: h.intensitaet, einheit: "W/m²" },
+              ...(q ? [
+                { name: "Frequenz der lautesten Quelle", wert: q.frequenz, einheit: "Hz" },
+                { name: "Abstand zu ihr", wert: q.abstand, einheit: "m" },
+                { name: "Laufzeit des Schalls", wert: q.abstand / SCHALL, einheit: "s" },
+              ] : []),
+            ],
+            rechnung: {
+              formel: "L = 10 · lg(I / I₀),  I = P / (4π r²),  I₀ = 10⁻¹² W/m²",
+              eingesetzt: `10 · lg(${zahl(h.intensitaet)} W/m² / 10⁻¹² W/m²)`,
+              ergebnis: `${zahl(h.pegel)} dB`,
             },
           });
         }

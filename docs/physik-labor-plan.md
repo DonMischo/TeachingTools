@@ -95,7 +95,7 @@ Fakten aus dem Datenbestand:
 | Elektrostatik | **da:** Ladung, Coulomb, Influenz, Ladungsausgleich, Elektroskop mit Erdung (`kern/elektrostatik.ts`). **Offen:** Feldlinienbild, Kondensator, Reibungselektrizität (Aufladen durch Reiben) | klein |
 | Wärme | Bimetall, Aggregatzustände, Wasserbad, Wärmeübertragung sichtbar | mittel |
 | Halbleiter | Diode, LED, Solarzelle, LDR als Kennlinien-Bauteile in `netz.ts` | klein |
-| Wellen | 1D-Wellenseil, Interferenz, Töne (Mikrofon, Stimmgabel) | mittel |
+| Wellen | **da:** Töne — Glocke, Stimmgabel, Lautsprecher, Mikrofon, Pegel, Resonanz (`kern/schall.ts`). **Offen:** 1D-Wellenseil und Interferenz (braucht einen eigenen Wellenlöser), Laufzeit/Echo, Doppler | mittel |
 | Kernphysik | **da:** Präparat, Zählrohr, Zerfall (Zufall, Halbwertszeit), Abschirmung (`kern/radioaktiv.ts`: Poisson-Würfel mit festem Anfang, Fensterwinkel p = A/(4πr²)). **Offen:** Absorber mit Dicke und Werkstoff, Zerfallsreihen | klein |
 | Gas/Dampf | Kolben, ideales Gas, Carnot-Kreis, Dampfmaschine | mittel |
 | Messgeräte | Voltmeter, Amperemeter, Lichtschranke, Stoppuhr, Thermometer, Kraftmesser | klein |

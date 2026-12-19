@@ -48,6 +48,8 @@ export interface Bild {
   /** Elektrostatik: die Ladung eines Teils in nC und der Ausschlag eines Elektroskop-Blättchens in rad. */
   ladung?: (id: string) => number | undefined;
   ausschlag?: (id: string) => number | undefined;
+  /** Die Schallleistung, die ein Teil gerade abgibt, in Watt — daraus werden die Wellenringe. */
+  schall?: (id: string) => number | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
   uebertemperatur?: (id: string) => number;
   /** Die Strahlbahnen des Augenblicks. */
@@ -131,6 +133,7 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "batterie") return `U = ${formatiere(t.werte.spannung ?? 0, "V")}`;
   if (t.art === "widerstand" || t.art === "lampe") return `R = ${formatiere(t.werte.widerstand ?? 0, "Ohm")}`;
   if (t.art === "diode" || t.art === "led") return `U_F = ${formatiere(t.werte.fluss ?? 0.7, "V")}`;
+  if (t.art === "stimmgabel" || t.art === "lautsprecher") return `f = ${formatiere(t.werte.frequenz ?? 440, "Hz")}`;
   if (t.art === "ladung") return `Q = ${formatiere((t.werte.ladung ?? 0) * 1e-9, "C")}`;
   if (t.art === "linse") return `f = ${formatiere(t.werte.brennweite ?? 0, "m")}`;
   if (t.art === "motor") return "M";
@@ -209,10 +212,13 @@ export class Buehne {
   }
 
   /** Die Elektrostatik-Werte des laufenden Bildes — der Zeichner reicht sie nicht von Aufruf zu Aufruf weiter. */
-  private statik: { ladung?: (id: string) => number | undefined; ausschlag?: (id: string) => number | undefined } = {};
+  private statik: {
+    ladung?: (id: string) => number | undefined; ausschlag?: (id: string) => number | undefined;
+    schall?: (id: string) => number | undefined;
+  } = {};
 
   zeichne(bild: Bild) {
-    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag };
+    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall };
     const tafel: Tafel = bild.tafel ?? "werkbank";
     FARBE = PALETTEN[tafel];
     buchseite = tafel === "schulbuch";
@@ -550,6 +556,36 @@ export class Buehne {
           if (q > 0) g.moveTo(m.x, m.y - s).lineTo(m.x, m.y + s).stroke({ width: w, color: c, cap: "round" });
         }
       }
+      // Eine Stimmgabel hat zwei Zinken mit Spalt, ein Mikrofon einen Kopf mit Gitter.
+      if (t.art === "stimmgabel" && f.art === "kasten") {
+        const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
+        const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+        const schlitz = [pt(-0.006, f.h * 0.5), pt(0.006, f.h * 0.5), pt(0.006, -f.h * 0.1), pt(-0.006, -f.h * 0.1)];
+        g.poly(schlitz.flatMap(p => [p.x, p.y])).fill({ color: FARBE.wand });
+      }
+      if (t.art === "mikrofon" && f.art === "kasten") {
+        const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
+        const kopf = zumBild(weltpunkt(teil, { x: 0, y: f.h * 0.25 }), blick);
+        const r = 0.02 * blick.skala;
+        g.circle(kopf.x, kopf.y, r).fill({ color: 0x64748b }).stroke({ width: 1, color: 0xe2e8f0 });
+        for (const dy of [-0.5, 0, 0.5]) {
+          g.moveTo(kopf.x - r * 0.8, kopf.y + r * dy).lineTo(kopf.x + r * 0.8, kopf.y + r * dy).stroke({ width: 1, color: 0xe2e8f0, alpha: 0.7 });
+        }
+      }
+      // Wer Schall abgibt, sendet Wellenringe — kräftiger bei mehr Leistung, sonst unsichtbar.
+      if ((t.art === "glocke" || t.art === "stimmgabel" || t.art === "lautsprecher") && f.art === "kasten") {
+        const p = this.statik.schall?.(t.id) ?? 0;
+        if (p > 1e-6) {
+          const m = zumBild(lage(t).pos, blick);
+          const stark = Math.min(1, Math.log10(p / 1e-6) / 4);
+          const phase = (performance.now() / 1600) % 1;
+          for (let k = 0; k < 3; k++) {
+            const u = (phase + k / 3) % 1;
+            g.circle(m.x, m.y, (0.04 + 0.28 * u) * blick.skala)
+              .stroke({ width: 2, color: 0x38bdf8, alpha: (1 - u) * (0.25 + 0.55 * stark) });
+          }
+        }
+      }
       // Das Elektroskop: Kugel oben, Stab, zwei Blättchen, die sich spreizen — um den Winkel aus der Rechnung.
       if (t.art === "elektroskop" && f.art === "kasten") {
         const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
@@ -710,6 +746,9 @@ export class Buehne {
           linie([[b * 0.55, h * (1.25 + dy)], [b * 0.55, h * (1.55 + dy)], [b * 0.25, h * (1.55 + dy)]]);
         }
       }
+    } else if (t.art === "lautsprecher") {
+      // Ein Kasten mit Membran: das Trapez öffnet sich nach vorn.
+      linie([[-b * 0.7, -h * 0.35], [-b * 0.3, -h * 0.35], [b * 0.6, -h * 0.85], [b * 0.6, h * 0.85], [-b * 0.3, h * 0.35], [-b * 0.7, h * 0.35], [-b * 0.7, -h * 0.35]]);
     } else if (t.art === "schalter") {
       const zu = (t.werte.geschlossen ?? 1) >= 0.5;
       linie([[-b, 0], [-b * 0.5, 0]]);

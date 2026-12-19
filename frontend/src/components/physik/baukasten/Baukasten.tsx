@@ -51,7 +51,7 @@ import { ereignisName } from "@/lib/lexi/rundgang";
 import { useSimStand } from "@/hooks/useSimStand";
 import { geloest as standGeloest, leererSimStand, type SimStand } from "@/lib/simStand";
 import { mitSternen } from "@/lib/physik/sitzung";
-import { klingeln } from "./klang";
+import { klingeln, ton as reinerTon } from "./klang";
 import { Inspektor } from "./Inspektor";
 import Schreiber from "./Schreiber";
 
@@ -286,6 +286,7 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
     anschluesse: zeigeAnschluesse ? anschluesse(aufbau, lage).map(a => a.welt) : [],
     tafel,
     schaltplan,
+    schall: id => welt.current?.schallLeistung(id),
     ladung: id => welt.current?.ladung(id),
     ausschlag: id => welt.current?.elektroskop(id)?.ausschlag,
     leuchten: id => {
@@ -332,7 +333,13 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
       if (neu.length) {
         setEreignisse(alt => [...alt, ...neu]);
         if (tonRef.current) {
-          for (const e of neu) if (e.art === "schwingung") klingeln(e.werte.find(w => w.name === "Tonhöhe")?.wert ?? 880);
+          for (const e of neu) {
+            const f = e.werte.find(w => w.name === "Tonhöhe")?.wert;
+            if (e.art !== "schwingung" || f === undefined) continue;
+            // Stimmgabel und Lautsprecher klingen rein, die Glocke mit ihren Obertönen.
+            const art = (aufbauStart.current ?? aufbau).teile.find(x => x.id === e.von)?.art;
+            if (art === "stimmgabel" || art === "lautsprecher") reinerTon(f); else klingeln(f);
+          }
         }
       }
       zeichneBild(bildRef.current());

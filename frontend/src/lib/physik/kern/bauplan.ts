@@ -388,6 +388,34 @@ function kompass(): Aufbau {
 }
 
 /**
+ * Resonanz: ein Lautsprecher spielt 440 Hz, zwei Stimmgabeln hören zu.
+ *
+ * Die linke Gabel hat genau 440 Hz — sie nimmt aus dem Schall Leistung auf, schwingt
+ * auf und klingt selbst. Die rechte hat 480 Hz, nur gut 9 % daneben, und bleibt fast
+ * stumm: die Resonanzkurve ist schmal. Das Mikrofon in der Mitte zeigt den Pegel.
+ * Dreh im Versuch die Tonhöhe des Lautsprechers auf 480 Hz — dann tauschen die Gabeln.
+ */
+function resonanz(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.4, y: 2 }, { spannung: 4.5, innenwiderstand: 0.5 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.4, y: 2 });
+  const schalter = teil(a, "schalter", { x: -0.15, y: 2 }, { geschlossen: 1 });
+  a = festAnDieWand(schalter.aufbau, schalter.id, { x: -0.15, y: 2 });
+  const ls = teil(a, "lautsprecher", { x: 0.2, y: 2 }, { frequenz: 440 });
+  a = festAnDieWand(ls.aufbau, ls.id, { x: 0.2, y: 2 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(schalter.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(schalter.id), linkerPol(ls.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(ls.id), linkerPol(bat.id)).aufbau;
+  for (const [x, f] of [[-0.15, 440], [0.55, 480]] as const) {
+    const g = teil(a, "stimmgabel", { x, y: 1.55 }, { frequenz: f });
+    a = festAnDieWand(g.aufbau, g.id, { x, y: 1.55 });
+  }
+  const mik = teil(a, "mikrofon", { x: 0.2, y: 1.55 });
+  a = festAnDieWand(mik.aufbau, mik.id, { x: 0.2, y: 1.55 });
+  return a;
+}
+
+/**
  * Geladene Kugel über Papierschnipseln: der Klassiker der Elektrostatik.
  *
  * Die Kugel trägt 60 nC, die Schnipsel sind neutral. Trotzdem springen sie hoch:
@@ -439,6 +467,11 @@ function zaehlrohrAmPraeparat(): Aufbau {
 }
 
 export const BAUPLAENE: Bauplan[] = [
+  {
+    id: "resonanz", name: "Resonanz: zwei Stimmgabeln", icon: "🎼",
+    beschreibung: "Ein Lautsprecher spielt 440 Hz. Die Gabel mit 440 Hz schwingt mit, die mit 480 Hz kaum. Stell im Versuch die Tonhöhe um.",
+    aufbau: umDenUrsprung(resonanz()),
+  },
   {
     id: "influenz", name: "Papierschnipsel springen", icon: "📄",
     beschreibung: "Eine geladene Kugel hebt neutrale Schnipsel: Coulomb-Kraft auf die influenzierten Ladungen. Dreh das Vorzeichen — die Schnipsel springen trotzdem.",

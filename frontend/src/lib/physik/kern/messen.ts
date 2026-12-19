@@ -69,6 +69,15 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     g("strahlung", "Aufgenommenes Licht", "W", w => w.strahlung(t.id)),
   ];
 
+  const schall = t.art === "mikrofon" ? [
+    g("pegel", "Schallpegel", "dB", w => w.hoert(t.id)?.pegel, "L = 10 · lg(I / I₀)"),
+    g("intensitaet", "Schallintensität", "W/m^2", w => w.hoert(t.id)?.intensitaet, "I = P / (4π r²)"),
+  ] : t.art === "stimmgabel" || t.art === "glocke" ? [
+    g("schwingung", "Schwingungsenergie", "J", w => w.schwingungsenergie(t.id)),
+    g("schallleistung", "Schallleistung", "W", w => w.schallLeistung(t.id), "P = E / τ"),
+  ] : t.art === "lautsprecher" ? [
+    g("schallleistung", "Schallleistung", "W", w => w.schallLeistung(t.id), "P_Schall = η · P_el"),
+  ] : [];
   if (istElektrisch(t.art)) {
     const dreh = t.art === "batterie" ? -1 : 1;
     return [
@@ -76,6 +85,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
       g("i", t.art === "batterie" ? "Abgegebener Strom" : "Strom", "A",
         w => dreh * w.stromMessung(t.id).strom),
       g("p", "Leistung", "W", w => dreh * w.stromMessung(t.id).leistung, "P = U · I"),
+      ...schall,
       ...waerme,
     ];
   }
@@ -100,6 +110,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
 
   return [
     ...statik,
+    ...schall,
     ...strahlung,
     ...waerme,
     g("y", "Höhe", "m", w => w.zustand(t.id)?.y),

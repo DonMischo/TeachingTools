@@ -116,7 +116,7 @@ function elektrisch(
 }
 
 /** Die elektrischen Bauteile — sie hängen am Stromkreis statt am Werkstoff. */
-export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led"]);
+export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher"]);
 export const istElektrisch = (art: TeilArt | string) => ELEKTRISCHE_ARTEN.has(art as TeilArt);
 
 /**
@@ -294,6 +294,32 @@ export const TEILE: TeilTyp[] = [
     { schluessel: "nennleistung", name: "Volle Helligkeit bei", einheit: "W", standard: 0.04, min: 0.005, max: 1 },
     WIRKUNGSGRAD(0.25),
   ]),
+  // Schall: siehe `schall.ts`.
+  elektrisch("lautsprecher", "Lautsprecher", "🔊", 0.1, 0.1, 0.4, [
+    { schluessel: "widerstand", name: "Widerstand", einheit: "Ohm", standard: 8, min: 1, max: 100 },
+    // Die Tonhöhe stellt man im Versuch am Lautsprecher ein, wie am Funktionsgenerator.
+    { schluessel: "frequenz", name: "Tonhöhe", einheit: "Hz", standard: 440, min: 100, max: 2000, bedienung: true },
+    { schluessel: "wirkungsgrad", name: "Anteil als Schall", einheit: "", anzeige: "%", standard: 0.005, min: 0.001, max: 0.05 },
+  ]),
+  {
+    art: "stimmgabel",
+    name: "Stimmgabel",
+    icon: "🎼",
+    parameter: [
+      { schluessel: "frequenz", name: "Eigenfrequenz", einheit: "Hz", standard: 440, min: 100, max: 2000 },
+      { ...MASSE_VORGABE, standard: 0.1 },
+    ],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.04, h: 0.14 }],
+    volumen: () => 0.04 * 0.14 * 0.01,
+  },
+  {
+    art: "mikrofon",
+    name: "Mikrofon",
+    icon: "🎤",
+    parameter: [{ ...MASSE_VORGABE, standard: 0.05 }],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.04, h: 0.08 }],
+    volumen: () => 0.04 * 0.08 * 0.04,
+  },
   // Elektrostatik: Ladungen in nC, siehe `elektrostatik.ts`.
   {
     art: "ladung",
@@ -505,6 +531,8 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   // den man einstellt — sie haben deshalb gar keine Werkstoffwahl.
   if (istElektrisch(t.art)) return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
+  if (t.art === "stimmgabel") return { reibung: 0.4, sprung: 0.1, farbe: "#cbd5e1" };
+  if (t.art === "mikrofon") return { reibung: 0.5, sprung: 0.1, farbe: "#334155" };
   if (t.art === "ladung") return { reibung: 0.3, sprung: 0.2, farbe: "#facc15" };
   if (t.art === "schnipsel") return { reibung: 0.6, sprung: 0.05, farbe: "#f5f5f4" };
   if (t.art === "elektroskop") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };

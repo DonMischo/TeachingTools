@@ -31,6 +31,7 @@ import { Optik, istLeuchte, type Strahlstueck } from "./optik";
 import { Waermenetz } from "./waerme";
 import { Magnetik, gesamtFeld, type Dipol } from "./magnetik";
 import { Radioaktiv } from "./radioaktiv";
+import { Schall } from "./schall";
 import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
 
@@ -155,6 +156,7 @@ export class Welt {
   private magnetik: Magnetik;
   private radioaktiv: Radioaktiv;
   private elektro: Elektrostatik;
+  private schall: Schall;
   private elektroWirkung = new Map<string, Wirkung>();
   private elektroskopZustand = new Map<string, { spannung: number; ausschlag: number; qBlatt: number }>();
   private magnetEmk = new Map<string, number>();
@@ -193,6 +195,7 @@ export class Welt {
     this.magnetik = new Magnetik(aufbau);
     this.radioaktiv = new Radioaktiv(aufbau, id => this.magnetLage(id).pos);
     this.elektro = new Elektrostatik(aufbau);
+    this.schall = new Schall(aufbau);
     this.waerme = new Waermenetz(aufbau);
     this.optik = new Optik(aufbau);
     // Ein Motor gibt sein Moment über die Achse ab, die an ihm sitzt — das
@@ -479,6 +482,9 @@ export class Welt {
     this.treibeMotoren();
     this.wirkeMagnetismus();
     this.wirkeElektrostatik();
+    if (!this.schall.leer) {
+      this.schall.rechne(TAKT, id => this.magnetLage(id).pos, id => Math.abs(this.kreis.messung(id).leistung), (id, k) => this.teilWert(id, k));
+    }
     if (!this.radioaktiv.leer) this.radioaktiv.rechne(TAKT, Math.round(1 / TAKT));
     // Licht braucht keine Zeit: die Bahnen werden bei jedem Takt neu verfolgt,
     // und wo ein Strahl endet, steht schon die nächste Wärmequelle.
@@ -519,6 +525,14 @@ export class Welt {
       const a = b2.b2Body_GetUserData(b2.b2Shape_GetBody(e.shapeIdA)) as string;
       const b = b2.b2Body_GetUserData(b2.b2Shape_GetBody(e.shapeIdB)) as string;
       this.ereignisse.push({ art: "stoss", a, b, ort: { x: e.pointX, y: e.pointY }, tempo: e.approachSpeed, t: this.zeit });
+      // Ein Schlag auf Glocke oder Gabel: von der Stoßenergie bleibt ein kleiner Teil als Schwingung.
+      if (e.approachSpeed > 0.1 && !this.schall.leer) {
+        const ma = this.masse(a), mb = this.masse(b);
+        const m = ma > 0 && mb > 0 ? (ma * mb) / (ma + mb) : Math.max(ma, mb);
+        const ek = 0.5 * m * e.approachSpeed ** 2;
+        this.schall.anrege(a, ek);
+        this.schall.anrege(b, ek);
+      }
     }
   }
 
@@ -598,7 +612,7 @@ export class Welt {
       zu(t.id, this.optik.aufgenommen(t.id));
       if (!istElektrisch(t.art)) continue;
       const m = this.kreis.messung(t.id);
-      if (t.art === "widerstand") zu(t.id, Math.abs(m.leistung));
+      if (t.art === "widerstand" || t.art === "lautsprecher") zu(t.id, Math.abs(m.leistung));
       // Eine Leuchte behält nur, was nicht als Licht hinausgeht.
       else if (istLeuchte(t.art)) zu(t.id, Math.abs(m.leistung) - this.lichtleistung(t.id));
       else if (t.art === "motor") zu(t.id, m.strom ** 2 * Math.max(1e-6, t.werte.widerstand ?? 1));
@@ -764,6 +778,12 @@ export class Welt {
   }
   /** Das Elektroskop: Spannung gegen die Umgebung, Ladung auf den Blättchen, Ausschlag eines Blättchens in rad. */
   elektroskop(id: string) { return this.elektroskopZustand.get(id); }
+
+  /** Schall: abgegebene Leistung (W), Schwingungsenergie (J), was ein Mikrofon hört, wodurch eine Gabel klingt. */
+  schallLeistung(id: string): number { return this.schall.leistung(id); }
+  schwingungsenergie(id: string): number { return this.schall.schwingung(id); }
+  hoert(id: string) { return this.schall.hoert(id); }
+  gabelAnregung(id: string) { return this.schall.anregung(id); }
 
   /** Das Präparat: Kerne übrig, Kerne zu Beginn, Zerfälle bisher. */
   praeparat(id: string) { return this.radioaktiv.praeparat(id); }
