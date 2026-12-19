@@ -89,6 +89,7 @@ export function Inspektor({ aufbau, auswahl, versuch, welt, geloest, takt, aktio
               ? <Stromwerte welt={welt} id={t.id} art={t.art} />
               : <>
                 {t.art === "horcher" && <Hoerwerte welt={welt} id={t.id} />}
+                {t.art === "carnotmaschine" && <Carnotwerte welt={welt} id={t.id} />}
                 <Messwerte welt={welt} id={t.id} masse={masse} />
               </>}
           </>
@@ -231,6 +232,40 @@ function Stromwerte({ welt, id, art }: { welt: Welt | null; id: string; art: str
       {zeilen.map(([name, wert, formel]) => (
         <div key={name}>
           <div className="flex justify-between"><span className="text-[var(--text-muted)]">{name}</span><b className="tabular-nums">{wert}</b></div>
+          {formel && <div className="text-xs text-[var(--text-muted)] font-mono">{formel}</div>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Was die Carnot-Maschine gerade tut und was ein Umlauf gebracht hat, jeweils mit der Formel dahinter. */
+function Carnotwerte({ welt, id }: { welt: Welt | null; id: string }) {
+  const c = welt?.carnot(id);
+  if (!c) return null;
+  const z = c.letzter;
+  const prozent = (x: number) => `${(x * 100).toFixed(1).replace(".", ",")} %`;
+  const zeilen: [string, string, string][] = [
+    ["Takt", c.laeuft ? c.taktName : c.grund ?? "steht", ""],
+    ["Gas", `${formatiere(c.T, "K", "°C")}, ${formatiere(c.p, "Pa")}`, "p · V = n · R · T"],
+    ...(z ? (z.richtung === 1 ? [
+      ["Wirkungsgrad", prozent(z.eta ?? 0), "η = W / Q_zu"],
+      ["Carnot-Grenze", prozent(z.etaGrenze), "η_C = 1 − T_k / T_h"],
+      ["Aufgenommen / abgegeben", `${formatiere(z.qHeiss, "J")} / ${formatiere(-z.qKalt, "J")}`, "Q_zu, Q_ab"],
+      ["Nutzarbeit", formatiere(z.arbeit, "J"), "W = Q_zu − Q_ab = Fläche im p-V-Diagramm"],
+      ["Leistung", formatiere(c.leistung, "W"), "P = W / Umlaufzeit"],
+    ] : [
+      ["Leistungszahl Heizen", (z.copHeizen ?? 0).toFixed(2).replace(".", ","), "ε = Q_ab / W"],
+      ["Grenze", z.copHeizenGrenze.toFixed(2).replace(".", ","), "T_h / (T_h − T_k)"],
+      ["Arbeit hinein", formatiere(-z.arbeit, "J"), "W = Fläche im p-V-Diagramm"],
+      ["Wärme heraus / hinein", `${formatiere(-z.qHeiss, "J")} / ${formatiere(z.qKalt, "J")}`, "Q_ab, Q_zu"],
+    ]).concat([["Entropie erzeugt", `${z.entropie.toFixed(3).replace(".", ",")} J/K`, "ΔS = Q_ab / T_k − Q_zu / T_h"]]) as [string, string, string][] : []),
+  ];
+  return (
+    <div className="flex flex-col gap-1.5">
+      {zeilen.map(([name, wert, formel]) => (
+        <div key={name}>
+          <div className="flex justify-between gap-2"><span className="text-[var(--text-muted)]">{name}</span><b className="tabular-nums text-right">{wert}</b></div>
           {formel && <div className="text-xs text-[var(--text-muted)] font-mono">{formel}</div>}
         </div>
       ))}

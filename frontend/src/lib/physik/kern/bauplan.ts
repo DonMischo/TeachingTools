@@ -495,6 +495,21 @@ function oszi2(): Aufbau {
 }
 
 /**
+ * Carnot-Maschine: die beste Wärmekraftmaschine zwischen 227 °C und 27 °C.
+ *
+ * Das Gas durchläuft isotherm-adiabatisch-isotherm-adiabatisch; die Fläche im p-V-Diagramm ist
+ * die Nutzarbeit. Die Grenze 1 − T_k/T_h = 40 % erreicht keine Maschine: der Wärmeübergang
+ * (4 W/K) lässt das Gas beim Aufnehmen kälter und beim Abgeben wärmer sein als die Bäder.
+ * Dreh den Umlauf langsamer oder den Wärmeübergang größer, dann rückt η an die Grenze.
+ */
+function carnot(richtung = 1): Aufbau {
+  let a = neuerAufbau();
+  const m = teil(a, "carnotmaschine", { x: 0, y: 1.2 },
+    richtung === 1 ? { richtung: 1 } : { richtung: 0, heiss: 350, kalt: 280, zeit: 10, leitwert: 6 });
+  return festAnDieWand(m.aufbau, m.id, { x: 0, y: 1.2 });
+}
+
+/**
  * Echolot: eine Sirene knallt, das Ohr daneben hört den Knall und danach das Echo von der Wand.
  *
  * Der Schall läuft hier in Zeitlupe (c = 2 m/s). Die Wand steht 0,8 m entfernt, das Echo kommt
@@ -763,6 +778,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "wanne-spiegel", name: "Wellenwanne: Reflexion", icon: "🌊",
     beschreibung: "Ebene Wellen treffen schräg auf eine Wand und werden zurückgeworfen: Einfallswinkel gleich Ausfallswinkel. Die Welle dreht dabei um das Doppelte des Winkels, um den die Wand gekippt ist.",
     aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 3, winkel: bogen(20), frequenz: 2, rand: 0 })),
+  },
+  {
+    id: "carnot", name: "Carnot-Maschine: beste Wärmekraftmaschine", icon: "♻️",
+    beschreibung: "Ein Gas im Zylinder, zwei Wärmebäder (227 °C und 27 °C): isotherm expandieren, adiabatisch expandieren, isotherm komprimieren, adiabatisch komprimieren. Die Fläche im p-V-Diagramm ist die Arbeit. η = 1 − T_k/T_h ist die Grenze für jede Maschine. Der Wärmeübergang bremst: Wärme fließt nur bei einem Gefälle.",
+    aufbau: umDenUrsprung(carnot()),
+  },
+  {
+    id: "carnot-pumpe", name: "Carnot rückwärts: Wärmepumpe", icon: "♨️",
+    beschreibung: "Dieselbe Maschine rückwärts: Arbeit hinein, Wärme vom kalten (7 °C) ins heiße Bad (77 °C). Die Leistungszahl ε = Q_ab/W ist am größten, wenn die Temperaturen dicht beieinander liegen: T_h/(T_h − T_k).",
+    aufbau: umDenUrsprung(carnot(-1)),
   },
   {
     id: "echolot", name: "Echolot: Abstand aus dem Echo", icon: "🧱",

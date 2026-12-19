@@ -109,7 +109,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", carnotmaschine: "Carnot-Maschine", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -844,6 +844,78 @@ export class Beobachter {
               formel: "L = 10 · lg(I / I₀),  I = P / (4π r²),  I₀ = 10⁻¹² W/m²",
               eingesetzt: `10 · lg(${zahl(h.intensitaet)} W/m² / 10⁻¹² W/m²)`,
               ergebnis: `${zahl(h.pegel)} dB`,
+            },
+          });
+        }
+      }
+
+      // Carnot-Kreisprozess: ein Umlauf ist geschlossen, die Grenze ist fast erreicht, oder die Maschine steht.
+      if (teil.art === "carnotmaschine") {
+        const c = welt.carnot(teil.id);
+        const z = c?.letzter;
+        if (c && z) {
+          const vor = z.richtung === 1;
+          const th = c.heiss, tk = c.kalt;
+          if (this.flanke(`carnot:zyklus:${teil.id}:${z.richtung}`, c.zyklen, [1, 0.5])) {
+            const verloren = Math.abs(z.qHeiss + z.qKalt - z.arbeit);
+            mach({
+              art: "waerme", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: vor
+                ? `${this.name(teil.id)}: Umlauf, η = ${zahl((z.eta ?? 0) * 100)} %`
+                : `${this.name(teil.id)}: Wärmepumpe, ε = ${zahl(z.copHeizen ?? 0)}`,
+              werte: vor ? [
+                { name: "aufgenommene Wärme Q_zu", wert: z.qHeiss, einheit: "J" },
+                { name: "abgegebene Wärme Q_ab", wert: -z.qKalt, einheit: "J" },
+                { name: "Nutzarbeit W", wert: z.arbeit, einheit: "J" },
+                { name: "Wirkungsgrad η", wert: z.eta ?? 0, einheit: "" },
+                { name: "Carnot-Grenze 1 − T_k/T_h", wert: z.etaGrenze, einheit: "" },
+                { name: "Leistung", wert: z.arbeit / z.zeit, einheit: "W" },
+                { name: "erzeugte Entropie", wert: z.entropie, einheit: "J/K" },
+              ] : [
+                { name: "aufgenommene Arbeit", wert: -z.arbeit, einheit: "J" },
+                { name: "dem kalten Bad entzogen", wert: z.qKalt, einheit: "J" },
+                { name: "an das heiße Bad abgegeben", wert: -z.qHeiss, einheit: "J" },
+                { name: "Leistungszahl Heizen ε", wert: z.copHeizen ?? 0, einheit: "" },
+                { name: "Grenze T_h/(T_h − T_k)", wert: z.copHeizenGrenze, einheit: "" },
+                { name: "Leistungszahl Kühlen", wert: z.copKuehlen ?? 0, einheit: "" },
+                { name: "erzeugte Entropie", wert: z.entropie, einheit: "J/K" },
+              ],
+              rechnung: vor ? {
+                formel: "η = W / Q_zu = 1 − Q_ab / Q_zu;   η_Carnot = 1 − T_k / T_h",
+                eingesetzt: `η = ${zahl(z.arbeit)} J / ${zahl(z.qHeiss)} J = ${zahl((z.eta ?? 0) * 100)} %;   η_Carnot = 1 − ${zahl(tk)} K / ${zahl(th)} K = ${zahl(z.etaGrenze * 100)} %`,
+                ergebnis: (z.eta ?? 0) > z.etaGrenze * 0.97
+                  ? `fast an der Grenze: besser geht es zwischen diesen Temperaturen nicht (Energie bleibt erhalten: Q_zu − Q_ab − W = ${zahl(verloren)} J)`
+                  : `${zahl(z.etaGrenze * 100 - (z.eta ?? 0) * 100)} Prozentpunkte unter der Grenze: der Wärmeübergang ist zu langsam, es entstehen ${zahl(z.entropie)} J/K Entropie`,
+              } : {
+                formel: "ε_heizen = Q_ab / W;   Grenze T_h / (T_h − T_k)",
+                eingesetzt: `ε = ${zahl(-z.qHeiss)} J / ${zahl(-z.arbeit)} J = ${zahl(z.copHeizen ?? 0)};   Grenze = ${zahl(th)} K / (${zahl(th)} K − ${zahl(tk)} K) = ${zahl(z.copHeizenGrenze)}`,
+                ergebnis: `je ${zahl(-z.arbeit)} J Arbeit werden ${zahl(-z.qHeiss)} J ins heiße Bad gepumpt, ${zahl(z.qKalt)} J stammen aus dem kalten`,
+              },
+            });
+          }
+          const nah = vor ? (z.eta ?? 0) / z.etaGrenze : (z.copHeizen ?? 0) / z.copHeizenGrenze;
+          if (this.flanke(`carnot:nah:${teil.id}:${z.richtung}`, nah, [0.9, 0.8])) {
+            mach({
+              art: "waerme", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: nahe der Carnot-Grenze (${zahl(nah * 100)} %)`,
+              werte: [{ name: "erreicht von der Grenze", wert: nah, einheit: "" }, { name: "erzeugte Entropie je Umlauf", wert: z.entropie, einheit: "J/K" }],
+              rechnung: {
+                formel: "ΔS = Q_ab / T_k − Q_zu / T_h ≥ 0",
+                eingesetzt: `ΔS = ${zahl(z.entropie)} J/K`,
+                ergebnis: "je kleiner die Entropie, desto näher an der Grenze; bei ΔS = 0 wäre der Prozess umkehrbar",
+              },
+            });
+          }
+        }
+        if (c && this.flanke(`carnot:steht:${teil.id}`, !c.laeuft && c.grund ? 1 : 0, [1, 0.5])) {
+          mach({
+            art: "waerme", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)} kann nicht laufen`,
+            werte: [{ name: "heißes Bad", wert: c.heiss, einheit: "K" }, { name: "kaltes Bad", wert: c.kalt, einheit: "K" }],
+            rechnung: {
+              formel: "Wärme fließt nur bei einem Temperaturgefälle",
+              eingesetzt: `T_h = ${zahl(c.heiss)} K, T_k = ${zahl(c.kalt)} K, Wärmeübergang ${zahl(c.leitwert)} W/K, Umlauf ${zahl(c.zeit)} s`,
+              ergebnis: c.grund ?? "",
             },
           });
         }

@@ -17,6 +17,8 @@ import { istElektrisch, linsenDicke, oberflaeche, pole, teilMasse, teilTyp, type
 import { formatiere } from "@/lib/physik/einheiten";
 import { osziSpuren, TEILUNGEN, TEILUNGEN_HOCH, type OsziBild } from "@/lib/physik/kern/oszi";
 import type { Empfang, Ring } from "@/lib/physik/kern/echo";
+import type { CarnotBild } from "@/lib/physik/kern/carnot";
+import { zeichneCarnot } from "./carnotBild";
 import { feststoff } from "@/lib/physik/material";
 import type { Blick, Punkt } from "@/lib/physik/typen";
 
@@ -67,6 +69,8 @@ export interface Bild {
   /** Echo und Doppler: die Wellenberge einer Sirene und was ein Ohr gehört hat. */
   schallwellen?: (id: string) => Ring[];
   empfang?: (id: string) => Empfang | undefined;
+  /** Carnot-Maschine: Zustand und Bahn im p-V-Diagramm. */
+  carnot?: (id: string) => CarnotBild | undefined;
   /** Wellenwanne: das Feld der Auslenkung (von oben gesehen), die Intensität, die Wände und die Erreger. */
   wanne?: (id: string) => WannenBild | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
@@ -247,10 +251,11 @@ export class Buehne {
     oszi?: (id: string) => OsziBild | undefined;
     schallwellen?: (id: string) => Ring[];
     empfang?: (id: string) => Empfang | undefined;
+    carnot?: (id: string) => CarnotBild | undefined;
   } = {};
 
   zeichne(bild: Bild) {
-    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil, wanne: bild.wanne, oszi: bild.oszi, schallwellen: bild.schallwellen, empfang: bild.empfang };
+    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil, wanne: bild.wanne, oszi: bild.oszi, schallwellen: bild.schallwellen, empfang: bild.empfang, carnot: bild.carnot };
     const tafel: Tafel = bild.tafel ?? "werkbank";
     FARBE = PALETTEN[tafel];
     buchseite = tafel === "schulbuch";
@@ -329,6 +334,34 @@ export class Buehne {
   }
 
   // ── Die Lochwand ────────────────────────────────────────────────────────────
+
+  /** Die Carnot-Maschine: Zylinder zwischen zwei Wärmebädern und das p-V-Diagramm, gezeichnet von `carnotBild.ts`. */
+  private zeichneCarnotTeil(t: Teil, l: { pos: Punkt; winkel: number }, blick: Blick) {
+    const g = this.teile;
+    const teil = { ...t, pos: l.pos, winkel: l.winkel };
+    const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+    zeichneCarnot({
+      linie: (punkte, o) => {
+        const ps = punkte.map(([x, y]) => pt(x, y));
+        if (ps.length < 2) return;
+        if (o.zu) {
+          g.poly(ps.flatMap(q => [q.x, q.y]));
+          if (o.fuell !== undefined) g.fill({ color: o.fuell, alpha: o.fuellAlpha ?? 1 });
+          if (o.strich !== undefined) g.stroke({ width: Math.max(1, (o.breite ?? 0.003) * blick.skala), color: o.strich, alpha: o.alpha ?? 1 });
+          return;
+        }
+        g.moveTo(ps[0].x, ps[0].y);
+        for (const q of ps.slice(1)) g.lineTo(q.x, q.y);
+        g.stroke({ width: Math.max(1, (o.breite ?? 0.003) * blick.skala), color: o.strich ?? 0xffffff, alpha: o.alpha ?? 1, join: "round", cap: "round" });
+      },
+      kreis: (x, y, r, o) => {
+        const m = pt(x, y);
+        g.circle(m.x, m.y, r * blick.skala);
+        if (o.fuell !== undefined) g.fill({ color: o.fuell, alpha: o.fuellAlpha ?? 1 });
+        if (o.strich !== undefined) g.stroke({ width: Math.max(1, (o.breite ?? 0.003) * blick.skala), color: o.strich });
+      },
+    }, this.statik.carnot?.(t.id));
+  }
 
   /**
    * Der Bildschirm des Oszilloskops: schwarzer Grund, Raster mit zehn mal acht Teilungen,
@@ -785,6 +818,7 @@ export class Buehne {
       }
       if (t.art === "wellenwanne" && f.art === "kasten") this.zeichneWanne(t, lage(t), blick);
       if (t.art === "oszilloskop" && f.art === "kasten") this.zeichneOszi(t, lage(t), blick);
+      if (t.art === "carnotmaschine" && f.art === "kasten") this.zeichneCarnotTeil(t, lage(t), blick);
       // Gaszylinder: Gasfüllung bis zum Kolben (rötlicher, wenn wärmer), Kolben mit Last darüber.
       if ((t.art === "gaszylinder" || t.art === "dampfzylinder") && f.art === "kasten") {
         const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };

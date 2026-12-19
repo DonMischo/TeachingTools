@@ -509,6 +509,31 @@ export const TEILE: TeilTyp[] = [
     formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.04, h: w(t, "laenge", 0.8) }],
     volumen: t => 0.04 * w(t, "laenge", 0.8) * 0.1,
   },
+  // Carnot-Kreisprozess: siehe `carnot.ts`. Zwei Wärmebäder und ein Zylinder in einem Gehäuse.
+  {
+    art: "carnotmaschine",
+    name: "Carnot-Maschine",
+    icon: "♻️",
+    parameter: [
+      { schluessel: "an", name: "Betrieb", einheit: "", standard: 1, min: 0, max: 1, bedienung: true, optionen: [{ wert: 1, name: "läuft" }, { wert: 0, name: "steht" }] },
+      {
+        schluessel: "richtung", name: "Richtung", einheit: "", standard: 1, min: 0, max: 1, bedienung: true,
+        optionen: [{ wert: 1, name: "Kraftmaschine (Wärme → Arbeit)" }, { wert: 0, name: "Wärmepumpe (Arbeit → Wärme)" }],
+      },
+      { schluessel: "heiss", name: "Heißes Bad", einheit: "K", anzeige: "°C", standard: 500, min: 320, max: 900, bedienung: true },
+      { schluessel: "kalt", name: "Kaltes Bad", einheit: "K", anzeige: "°C", standard: 300, min: 250, max: 400, bedienung: true },
+      { schluessel: "zeit", name: "Dauer eines Umlaufs", einheit: "s", standard: 8, min: 2, max: 40, bedienung: true },
+      { schluessel: "leitwert", name: "Wärmeübergang (je Bad)", einheit: "", standard: 4, min: 0.5, max: 100, bedienung: true },
+      { schluessel: "verhaeltnis", name: "Hubverhältnis V₂/V₁", einheit: "", standard: 2, min: 1.2, max: 5 },
+      {
+        schluessel: "gamma", name: "Gas", einheit: "", standard: 1.4, min: 1.3, max: 1.7,
+        optionen: [{ wert: 1.4, name: "zweiatomig (Luft), γ = 1,4" }, { wert: 5 / 3, name: "einatomig (Helium), γ = 5/3" }],
+      },
+      { ...MASSE_VORGABE, standard: 2 },
+    ],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.5, h: 0.34 }],
+    volumen: () => 0.5 * 0.34 * 0.1,
+  },
   // Elektrostatik: Ladungen in nC, siehe `elektrostatik.ts`.
   {
     art: "ladung",
@@ -732,6 +757,7 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   if (t.art === "gaszylinder" || t.art === "dampfzylinder") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };
   if (t.art === "stimmgabel") return { reibung: 0.4, sprung: 0.1, farbe: "#cbd5e1" };
   if (t.art === "mikrofon") return { reibung: 0.5, sprung: 0.1, farbe: "#334155" };
+  if (t.art === "carnotmaschine") return { reibung: 0.5, sprung: 0.1, farbe: "#1e293b" };
   if (t.art === "schallquelle") return { reibung: 0.5, sprung: 0.1, farbe: "#b91c1c" };
   if (t.art === "horcher") return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "schallwand") return { reibung: 0.6, sprung: 0.05, farbe: "#78716c" };

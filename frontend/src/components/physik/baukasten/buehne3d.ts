@@ -26,6 +26,7 @@ import type { Punkt } from "@/lib/physik/typen";
 import type { Bild } from "./buehne";
 import { osziSpuren, TEILUNGEN, TEILUNGEN_HOCH } from "@/lib/physik/kern/oszi";
 import type { Ring } from "@/lib/physik/kern/echo";
+import { CARNOT_B, CARNOT_H, zeichneCarnot } from "./carnotBild";
 
 /** Wie viele Linienenden die Wellenberge einer Sirene höchstens haben. */
 const WELLEN_KAPAZITAET = 24000;
@@ -50,6 +51,8 @@ interface TeilObjekt {
   schirm?: { tex: { needsUpdate: boolean }; ctx: CanvasRenderingContext2D };
   /** Die Wellenberge einer Sirene: Linien, getrennt nach direktem Schall und Echo, jeden Takt neu gefüllt. */
   wellen?: { direkt: LineSegments; echo: LineSegments };
+  /** Die Leinwand der Carnot-Maschine: Zylinder und p-V-Diagramm, jeden Takt neu gemalt. */
+  carnot?: { tex: { needsUpdate: boolean }; ctx: CanvasRenderingContext2D };
 }
 interface VerbinderObjekt { gruppe: Group; schluessel: string; kurve?: { getPointAt(u: number, p?: unknown): { x: number; y: number; z: number } }; pulse: Mesh[] }
 
@@ -248,6 +251,16 @@ export class Buehne3D {
       }
       return objekt;
     }
+    if (t.art === "carnotmaschine") {
+      hinzu(new THREE.BoxGeometry(CARNOT_B + 0.02, CARNOT_H + 0.02, tiefe), stoff(farbe, 0.5, 0.3), [0, 0, 0]);
+      const lein = document.createElement("canvas");
+      lein.width = 800; lein.height = Math.round((800 * CARNOT_H) / CARNOT_B);
+      const ctx = lein.getContext("2d")!;
+      const tex = new THREE.CanvasTexture(lein);
+      hinzu(new THREE.PlaneGeometry(CARNOT_B, CARNOT_H), new THREE.MeshBasicMaterial({ map: tex }), [0, 0, tiefe / 2 + 0.002], false);
+      objekt.carnot = { tex, ctx };
+      return objekt;
+    }
     if (t.art === "wellenwanne") {
       const B = t.werte.breite ?? 1.2, H = t.werte.hoehe ?? 0.8;
       // Wanne: flacher Kasten, darin eine Wasserfläche, die sich mit dem Feld hebt und senkt.
@@ -395,6 +408,32 @@ export class Buehne3D {
         const ringe = bild.schallwellen?.(t.id) ?? [];
         this.fuelleWellen(o.wellen.direkt, ringe.filter(r => !r.echo), l, [0.22, 0.74, 0.97]);
         this.fuelleWellen(o.wellen.echo, ringe.filter(r => r.echo), l, [0.98, 0.57, 0.24]);
+      }
+      if (o.carnot) {
+        const { ctx, tex } = o.carnot;
+        const px = ctx.canvas.width / CARNOT_B;
+        const X = (x: number) => (x + CARNOT_B / 2) * px, Y = (y: number) => (CARNOT_H / 2 - y) * px;
+        const hex = (c: number) => `#${c.toString(16).padStart(6, "0")}`;
+        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+        ctx.lineJoin = "round"; ctx.lineCap = "round";
+        zeichneCarnot({
+          linie: (punkte, o2) => {
+            if (punkte.length < 2) return;
+            ctx.beginPath();
+            punkte.forEach(([x, y], i) => { if (i === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y)); });
+            if (o2.zu) ctx.closePath();
+            if (o2.fuell !== undefined) { ctx.globalAlpha = o2.fuellAlpha ?? 1; ctx.fillStyle = hex(o2.fuell); ctx.fill(); }
+            if (o2.strich !== undefined) { ctx.globalAlpha = o2.alpha ?? 1; ctx.strokeStyle = hex(o2.strich); ctx.lineWidth = Math.max(1, (o2.breite ?? 0.003) * px); ctx.stroke(); }
+            ctx.globalAlpha = 1;
+          },
+          kreis: (x, y, r, o2) => {
+            ctx.beginPath(); ctx.arc(X(x), Y(y), r * px, 0, Math.PI * 2);
+            if (o2.fuell !== undefined) { ctx.globalAlpha = o2.fuellAlpha ?? 1; ctx.fillStyle = hex(o2.fuell); ctx.fill(); }
+            if (o2.strich !== undefined) { ctx.globalAlpha = 1; ctx.strokeStyle = hex(o2.strich); ctx.lineWidth = Math.max(1, (o2.breite ?? 0.003) * px); ctx.stroke(); }
+            ctx.globalAlpha = 1;
+          },
+        }, bild.carnot?.(t.id));
+        tex.needsUpdate = true;
       }
       const os = o.schirm && bild.oszi?.(t.id);
       if (o.schirm) {

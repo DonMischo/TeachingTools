@@ -148,6 +148,16 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
       return p == null ? undefined : (p * Math.PI) / 180;
     }, "Δφ = 360° · Δt / T", "grad"),
   ] : [];
+  const carnot = t.art === "carnotmaschine" ? [
+    g("carnotDruck", "Druck im Gas", "Pa", w => w.carnot(t.id)?.p, "p = n R T / V"),
+    g("carnotV", "Volumen", "m^3", w => w.carnot(t.id)?.V),
+    g("carnotT", "Gastemperatur", "K", w => w.carnot(t.id)?.T, "isotherm: T = const; adiabatisch: T V^(γ−1) = const", "°C"),
+    g("carnotEta", "Wirkungsgrad (letzter Umlauf)", "", w => w.carnot(t.id)?.letzter?.eta ?? undefined, "η = W / Q_zu"),
+    g("carnotGrenze", "Carnot-Grenze", "", w => w.carnot(t.id)?.letzter?.etaGrenze, "η_C = 1 − T_k / T_h"),
+    g("carnotArbeit", "Nutzarbeit je Umlauf", "J", w => w.carnot(t.id)?.letzter?.arbeit, "W = Fläche im p-V-Diagramm"),
+    g("carnotLeistung", "Leistung", "W", w => w.carnot(t.id)?.leistung, "P = W / Umlaufzeit"),
+    g("carnotEntropie", "Erzeugte Entropie je Umlauf (J/K)", "", w => w.carnot(t.id)?.letzter?.entropie, "ΔS = Q_ab / T_k − Q_zu / T_h"),
+  ] : [];
   const echo = t.art === "horcher" ? [
     g("echoF", "Gehörte Frequenz", "Hz", w => w.empfang(t.id)?.f ?? undefined, "f′ = f · (c + v_B) / (c − v_Q)"),
     g("echoFsend", "Gesendete Frequenz", "Hz", w => w.empfang(t.id)?.fSend ?? undefined),
@@ -227,6 +237,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     ...wanne,
     ...oszi,
     ...echo,
+    ...carnot,
     ...schall,
     ...strahlung,
     ...waerme,

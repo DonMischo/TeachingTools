@@ -37,6 +37,7 @@ import { Wellen } from "./welle";
 import { Wannen } from "./wanne";
 import { Oszis } from "./oszi";
 import { Echos } from "./echo";
+import { Carnots } from "./carnot";
 import { Effektivwerte, type Effektiv } from "./wechsel";
 import { beleuchtungsstaerke, LDR_FLAECHE, photostrom } from "./halbleiter";
 import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
@@ -174,6 +175,7 @@ export class Welt {
   private wannen: Wannen;
   private oszis: Oszis;
   private echos: Echos;
+  private carnots: Carnots;
   private elektroWirkung = new Map<string, Wirkung>();
   private elektroskopZustand = new Map<string, { spannung: number; ausschlag: number; qBlatt: number }>();
   private magnetEmk = new Map<string, number>();
@@ -219,6 +221,7 @@ export class Welt {
     this.wannen = new Wannen(aufbau);
     this.oszis = new Oszis(aufbau);
     this.echos = new Echos(aufbau);
+    this.carnots = new Carnots(aufbau);
     this.waerme = new Waermenetz(aufbau);
     this.optik = new Optik(aufbau);
     // Ein Motor gibt sein Moment über die Achse ab, die an ihm sitzt — das
@@ -517,6 +520,7 @@ export class Welt {
     }
     if (!this.seilWellen.leer) this.seilWellen.rechne(TAKT, (id, k) => this.teilWert(id, k));
     if (!this.wannen.leer) this.wannen.rechne(TAKT, (id, k) => this.teilWert(id, k));
+    if (!this.carnots.leer) this.carnots.rechne(TAKT, (id, k) => this.teilWert(id, k));
     if (!this.echos.leer) this.echos.rechne(TAKT, this.magnetLage, (id, k) => this.teilWert(id, k));
     if (!this.radioaktiv.leer) this.radioaktiv.rechne(TAKT, Math.round(1 / TAKT));
     // Licht braucht keine Zeit: die Bahnen werden bei jedem Takt neu verfolgt,
@@ -835,6 +839,9 @@ export class Welt {
   }
   /** Das Elektroskop: Spannung gegen die Umgebung, Ladung auf den Blättchen, Ausschlag eines Blättchens in rad. */
   elektroskop(id: string) { return this.elektroskopZustand.get(id); }
+
+  /** Der Carnot-Kreisprozess: Zustand, Bahn im p-V-Diagramm, Energiebuchführung. */
+  carnot(id: string) { return this.carnots.carnot(id); }
 
   /** Echo und Doppler: was ein Ohr gehört hat, die Wellenberge einer Sirene, wie schnell sie fährt. */
   empfang(id: string) { return this.echos.empfang(id); }
