@@ -495,6 +495,75 @@ function oszi2(): Aufbau {
 }
 
 /**
+ * RC-Glied: ein Kondensator lädt sich über einen Widerstand auf.
+ *
+ * 9 V, 470 Ω, 2,2 mF: die Zeitkonstante τ = R·C ≈ 1 s. Nach einer Zeitkonstante hat der
+ * Kondensator 63 % der Spannung, nach fünf ist er (fast) voll. Der Strom ist anfangs U/R
+ * und fällt im gleichen Takt, weil die Spannung am Widerstand mit der am Kondensator
+ * zusammen immer die Batteriespannung ergibt (Maschenregel).
+ */
+function rcGlied(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.55, y: 2 }, { spannung: 9, innenwiderstand: 0.5 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.55, y: 2 });
+  const s = teil(a, "schalter", { x: -0.25, y: 2.25 });
+  a = festAnDieWand(s.aufbau, s.id, { x: -0.25, y: 2.25 });
+  const r = teil(a, "widerstand", { x: 0.05, y: 2 }, { widerstand: 470 });
+  a = festAnDieWand(r.aufbau, r.id, { x: 0.05, y: 2 });
+  const c = teil(a, "kondensator", { x: 0.4, y: 2 }, { kapazitaet: 2.2e-3 });
+  a = festAnDieWand(c.aufbau, c.id, { x: 0.4, y: 2 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(s.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(s.id), linkerPol(r.id)).aufbau;
+  // Der Pluspol des Kondensators ist der rechte Anschluss: U = V(rechts) − V(links) wird positiv.
+  a = verbinde(a, "kabel", rechterPol(r.id), rechterPol(c.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(c.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
+ * Blitz: ein geladener Kondensator entlädt sich durch eine Leuchtdiode.
+ *
+ * Keine Batterie im Kreis: der Elko startet mit 9 V und gibt seine Energie ½·C·U² ab — in
+ * Wärme im Widerstand und in Licht. Die LED leuchtet, solange die Spannung über ihrer
+ * Flussspannung (2 V) liegt, dann ist Schluss: ein Blitz. Mit größerer Kapazität blitzt sie länger.
+ */
+function blitz(): Aufbau {
+  let a = neuerAufbau();
+  const c = teil(a, "kondensator", { x: -0.3, y: 2 }, { kapazitaet: 2.2e-3, vorspannung: 9 });
+  a = festAnDieWand(c.aufbau, c.id, { x: -0.3, y: 2 });
+  const r = teil(a, "widerstand", { x: 0.05, y: 2 }, { widerstand: 100 });
+  a = festAnDieWand(r.aufbau, r.id, { x: 0.05, y: 2 });
+  const led = teil(a, "led", { x: 0.4, y: 2 }, { fluss: 2 });
+  a = festAnDieWand(led.aufbau, led.id, { x: 0.4, y: 2 });
+  a = verbinde(a, "kabel", rechterPol(c.id), linkerPol(r.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(r.id), rechterPol(led.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(led.id), linkerPol(c.id)).aufbau;
+  return a;
+}
+
+/**
+ * Plattenkondensator an 9 V, mit Schalter.
+ *
+ * C = ε₀·ε_r·A/d: 100 cm² Plattenfläche und 2 mm Abstand ergeben 44 pF. Das Aufladen ist in
+ * Mikrosekunden fertig, im Labor also sofort. Der Versuch beginnt danach: öffne den Schalter
+ * (die Ladung hat nirgends mehr hin), ziehe die Platten auseinander — und die Spannung steigt,
+ * denn Q bleibt und C fällt. Schiebe Glas dazwischen, und sie fällt wieder.
+ */
+function plattenkondensator(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.5, y: 2 }, { spannung: 9, innenwiderstand: 0.5 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.5, y: 2 });
+  const s = teil(a, "schalter", { x: -0.15, y: 2.25 });
+  a = festAnDieWand(s.aufbau, s.id, { x: -0.15, y: 2.25 });
+  const p = teil(a, "plattenkondensator", { x: 0.3, y: 2 });
+  a = festAnDieWand(p.aufbau, p.id, { x: 0.3, y: 2 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(s.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(s.id), rechterPol(p.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(p.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
  * Carnot-Maschine: die beste Wärmekraftmaschine zwischen 227 °C und 27 °C.
  *
  * Das Gas durchläuft isotherm-adiabatisch-isotherm-adiabatisch; die Fläche im p-V-Diagramm ist
@@ -778,6 +847,21 @@ export const BAUPLAENE: Bauplan[] = [
     id: "wanne-spiegel", name: "Wellenwanne: Reflexion", icon: "🌊",
     beschreibung: "Ebene Wellen treffen schräg auf eine Wand und werden zurückgeworfen: Einfallswinkel gleich Ausfallswinkel. Die Welle dreht dabei um das Doppelte des Winkels, um den die Wand gekippt ist.",
     aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 3, winkel: bogen(20), frequenz: 2, rand: 0 })),
+  },
+  {
+    id: "rc-glied", name: "RC-Glied: Kondensator laden", icon: "🥫",
+    beschreibung: "Batterie, Schalter, Widerstand (470 Ω) und Elko (2,2 mF): schließt du den Schalter, lädt sich der Kondensator auf — erst schnell, dann immer langsamer. Die Zeitkonstante τ = R·C beträgt etwa 1 s; nach 5 τ ist er voll. Q = C·U, E = ½·C·U².",
+    aufbau: umDenUrsprung(rcGlied()),
+  },
+  {
+    id: "blitz", name: "Blitz: Kondensator entlädt sich über eine LED", icon: "⚡",
+    beschreibung: "Der Elko startet mit 9 V und hat keine Batterie: er gibt seine gespeicherte Energie ½·C·U² an Widerstand und LED ab. Die LED blitzt, solange die Spannung über 2 V liegt. Wechsle die Kapazität, und der Blitz wird länger oder kürzer.",
+    aufbau: umDenUrsprung(blitz()),
+  },
+  {
+    id: "plattenkondensator", name: "Plattenkondensator: Abstand und Dielektrikum", icon: "▥",
+    beschreibung: "Ein Plattenkondensator an 9 V (C = ε₀·ε_r·A/d, hier 44 pF). Öffne den Schalter, dann bleibt die Ladung Q: ziehst du die Platten auseinander, fällt C und die Spannung U = Q/C steigt; ein Dielektrikum (Glas) senkt sie wieder.",
+    aufbau: umDenUrsprung(plattenkondensator()),
   },
   {
     id: "carnot", name: "Carnot-Maschine: beste Wärmekraftmaschine", icon: "♻️",

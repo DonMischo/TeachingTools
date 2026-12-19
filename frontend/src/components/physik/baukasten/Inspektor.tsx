@@ -225,6 +225,19 @@ function Stromwerte({ welt, id, art }: { welt: Welt | null; id: string; art: str
       ["Induktivität", formatiere(welt?.induktivitaet(id) ?? 0, "H"), "L = μ₀ μ N² A / l"],
       ["Energie im Feld", formatiere(welt?.feldEnergie(id) ?? 0, "J"), "E = ½ · L · I²"],
     ] as [string, string, string][] : []),
+    ...(art === "kondensator" || art === "plattenkondensator" ? (() => {
+      const k = welt?.kondensator(id);
+      if (!k) return [];
+      return [
+        ["Kapazität", formatiere(k.c, "F"), art === "plattenkondensator" ? "C = ε₀ · ε_r · A / d" : "C = Q / U"],
+        ["Ladung", formatiere(k.q, "C"), "Q = C · U"],
+        ["Gespeicherte Energie", formatiere(k.energie, "J"), "E = ½ · C · U²"],
+        ...(art === "plattenkondensator" ? [
+          ["Feldstärke zwischen den Platten", formatiere(k.feld, "V/m"), "E = U / d"],
+          ["Anziehung der Platten", formatiere(k.kraft, "N"), "F = ½ · Q · E"],
+        ] : []),
+      ] as [string, string, string][];
+    })() : []),
     ["Temperatur", formatiere(welt?.temperatur(id) ?? 0, "K", "°C"), ""],
   ];
   return (

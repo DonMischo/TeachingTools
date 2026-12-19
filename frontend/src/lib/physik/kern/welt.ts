@@ -27,6 +27,8 @@ import type { Punkt } from "../typen";
 import { endeInWelt, type Aufbau, type Ende, type Teil, type Verbinder } from "./modell";
 import { Seilzug, type Seilknoten } from "./seilzug";
 import { Stromkreis, type Messung } from "./strom";
+import { istKondensator, type KondensatorBild } from "./kondensator";
+import { feldlinien, type Feldlinie, type Grenzen } from "./feldlinien";
 import { Optik, istLeuchte, type Strahlstueck } from "./optik";
 import { Waermenetz } from "./waerme";
 import { Magnetik, gesamtFeld, induktivitaet, type Dipol } from "./magnetik";
@@ -889,6 +891,20 @@ export class Welt {
     return k ? Math.hypot(k.f.x, k.f.y) : 0;
   }
 
+  /** Was ein Kondensator gerade speichert: Ladung, Spannung, Energie, Feldstärke. */
+  kondensator(id: string): KondensatorBild | undefined { return this.kreis.kondensator(id); }
+
+  /** Die Feldlinien aller geladenen Kugeln und Elektroskope, soweit sie in `grenzen` laufen. */
+  feldlinien(grenzen: Grenzen): Feldlinie[] {
+    if (this.elektro.leer) return [];
+    return feldlinien(this.elektro.quellen(id => this.magnetLage(id).pos, id => this.teilWert(id, "ladung") ?? 0), grenzen);
+  }
+
+  /** Ob es geladene Körper gibt, deren Feld ein Bild lohnt. */
+  get hatLadungen(): boolean {
+    return this.elektro.traeger.length > 0;
+  }
+
   /** Das Magnetfeld an einem Punkt der Werkbank, in Tesla — fürs Feldbild. */
   feldBei(p: Punkt): Punkt {
     return gesamtFeld(this.dipoleJetzt, p);
@@ -916,6 +932,8 @@ export class Welt {
       // Der Strom der Solarzelle stammt aus dem Licht, das schon unter »aufgenommen« gebucht ist.
       if (t.art === "solarzelle") continue;
       // Eine Spule nimmt auf, was ihr Draht verheizt; was im Feld steckt, kommt beim Abschalten zurück.
+      // Ein Kondensator verbraucht nichts: was er aufnimmt, steckt im elektrischen Feld (unten) und kommt zurück.
+      if (istKondensator(t.art)) continue;
       if (t.art === "spule") { b.verbraucht += this.kreis.messung(t.id).strom ** 2 * Math.max(1e-6, t.werte.widerstand ?? 1) * TAKT; continue; }
       if (t.art === "batterie" || t.art === "wechselquelle") {
         // Die Klemmenleistung ist, was nach außen geht; der Innenwiderstand
@@ -930,7 +948,10 @@ export class Welt {
     }
     // Was die Spulen im Feld speichern, hat die Quelle geliefert, ohne dass es schon Wärme ist.
     let feld = 0;
-    for (const t of this.aufbau.teile) if (t.art === "spule") feld += this.kreis.feld(t.id);
+    for (const t of this.aufbau.teile) {
+      if (t.art === "spule") feld += this.kreis.feld(t.id);
+      if (istKondensator(t.art)) feld += this.kreis.kondensator(t.id)?.energie ?? 0;
+    }
     b.verbraucht += feld - (b.feld ?? 0);
     b.feld = feld;
   }

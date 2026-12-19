@@ -11,7 +11,8 @@
  * ohne dass man es sagen muss. Wer eine bestimmte Masse braucht, gibt sie vor
  * — dann gilt die, und die Dichte richtet sich danach.
  */
-import { bogen } from "../einheiten";
+import { bogen, formatiere } from "../einheiten";
+import { DIELEKTRIKA } from "./kondensator";
 import { FESTSTOFF_AUSWAHL, feststoff } from "../material";
 import type { ParameterDef, Punkt } from "../typen";
 import type { Teil, TeilArt } from "./modell";
@@ -116,7 +117,7 @@ function elektrisch(
 }
 
 /** Die elektrischen Bauteile — sie hängen am Stromkreis statt am Werkstoff. */
-export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle", "wechselquelle", "oszilloskop", "tastkopf"]);
+export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle", "wechselquelle", "oszilloskop", "tastkopf", "kondensator", "plattenkondensator"]);
 export const istElektrisch = (art: TeilArt | string) => ELEKTRISCHE_ARTEN.has(art as TeilArt);
 
 /**
@@ -312,6 +313,23 @@ export const TEILE: TeilTyp[] = [
     { schluessel: "fluss", name: "Flussspannung bei 10 mA", einheit: "V", standard: 2, min: 0.5, max: 4 },
     { schluessel: "nennleistung", name: "Volle Helligkeit bei", einheit: "W", standard: 0.04, min: 0.005, max: 1 },
     WIRKUNGSGRAD(0.25),
+  ]),
+  // Kondensatoren: siehe `kondensator.ts`. Der Elko hat eine gewählte Kapazität, der Plattenkondensator
+  // rechnet sie aus der Bauform — und lässt sich im Versuch verstellen.
+  elektrisch("kondensator", "Kondensator (Elko)", "🥫", 0.1, 0.06, 0.03, [
+    {
+      schluessel: "kapazitaet", name: "Kapazität", einheit: "F", standard: 2.2e-3, min: 1e-5, max: 1e-2,
+      optionen: [1e-5, 1e-4, 4.7e-4, 1e-3, 2.2e-3, 4.7e-3, 1e-2].map(wert => ({ wert, name: formatiere(wert, "F") })),
+    },
+    { schluessel: "vorspannung", name: "Anfangsspannung (vorgeladen)", einheit: "V", standard: 0, min: -24, max: 24 },
+  ]),
+  elektrisch("plattenkondensator", "Plattenkondensator", "▥", 0.14, 0.12, 0.2, [
+    { schluessel: "flaeche", name: "Plattenfläche", einheit: "m^2", standard: 0.01, min: 0.002, max: 0.04 },
+    { schluessel: "abstand", name: "Plattenabstand", einheit: "m", standard: 0.002, min: 0.0005, max: 0.01, bedienung: true },
+    {
+      schluessel: "epsr", name: "Dielektrikum", einheit: "", standard: 1, min: 1, max: 80, bedienung: true,
+      optionen: DIELEKTRIKA,
+    },
   ]),
   // Gas: siehe `gas.ts`. Das Gas hat die Temperatur des Teils; geheizt wird am Teil.
   {

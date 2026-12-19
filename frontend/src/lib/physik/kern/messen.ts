@@ -20,6 +20,7 @@ import { Messbus, signalId, type SignalId } from "../messbus";
 import type { Aufbau, Teil, Verbinder } from "./modell";
 import { leerlaufspannung, LICHTAUSBEUTE, maximaleLeistung } from "./halbleiter";
 import { C_ZEITLUPE } from "./echo";
+import { istKondensator } from "./kondensator";
 import { istElektrisch, teilMasse, teilTyp } from "./teile";
 import { C_TIEF, HINDERNIS } from "./wanne";
 import type { Welt } from "./welt";
@@ -191,6 +192,15 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
         return p === undefined ? undefined : dreh * p;
       }, "P = U_eff · I_eff · cos φ"),
     ];
+    const kond = istKondensator(t.art) ? [
+      g("kapazitaet", "Kapazität", "F", w => w.kondensator(t.id)?.c, "C = Q / U"),
+      g("ladung", "Ladung", "C", w => w.kondensator(t.id)?.q, "Q = C · U"),
+      g("energie", "Gespeicherte Energie", "J", w => w.kondensator(t.id)?.energie, "E = ½ · C · U²"),
+      ...(t.art === "plattenkondensator" ? [
+        g("feld", "Feldstärke zwischen den Platten", "V/m", w => w.kondensator(t.id)?.feld, "E = U / d"),
+        g("kraft", "Anziehung der Platten", "N", w => w.kondensator(t.id)?.kraft, "F = ½ · Q · E"),
+      ] : []),
+    ] : [];
     const spule = t.art === "spule" ? [
       g("induktivitaet", "Induktivität", "H", w => w.induktivitaet(t.id), "L = μ₀ μ N² A / l"),
       g("feld", "Energie im Magnetfeld", "J", w => w.feldEnergie(t.id), "E = ½ · L · I²"),
@@ -206,6 +216,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
       g("p", "Leistung", "W", w => dreh * w.stromMessung(t.id).leistung, "P = U · I"),
       ...wechsel,
       ...spule,
+      ...kond,
       ...schall,
       ...waerme,
     ];

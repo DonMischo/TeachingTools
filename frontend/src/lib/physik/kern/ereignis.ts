@@ -14,6 +14,8 @@
  * deterministisch), sodass man eine Kettenreaktion zurückspulen kann.
  */
 import type { Punkt } from "../typen";
+import { formatiere } from "../einheiten";
+import { istKondensator } from "./kondensator";
 import type { Aufbau } from "./modell";
 import { UMGEBUNG } from "./waerme";
 import { verdampfungswaerme } from "./gas";
@@ -109,7 +111,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", carnotmaschine: "Carnot-Maschine", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", carnotmaschine: "Carnot-Maschine", kondensator: "Kondensator", plattenkondensator: "Plattenkondensator", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -125,6 +127,8 @@ export class Beobachter {
   private scharf = new Map<string, boolean>();
   private schalter = new Map<string, number>();
   private umgesprungen = new Map<string, boolean>();
+  /** Kondensatoren: Spitze des Stroms im laufenden Vorgang, Energie dabei und Ruhelage der Kapazität. */
+  private kondVorgang = new Map<string, { spitze: number; emax: number; cLetzt: number; cAnker: number; qAnker: number; still: number }>();
   /** Wellenseil: wie viele Knoten zuletzt gezählt wurden und seit wie vielen Takten das so ist. */
   private seilKnoten = new Map<string, { k: number; n: number; gemeldet: number }>();
 
@@ -988,6 +992,90 @@ export class Beobachter {
               ergebnis: `α = ${zahl((Math.asin(C_ZEITLUPE / v) * 180) / Math.PI)}°: die Wellenberge laufen der Quelle nicht mehr voraus, sondern bilden einen Kegel (in Luft wären es ${zahl(C_LUFT)} m/s; hier läuft der Schall in Zeitlupe)`,
             },
           });
+        }
+      }
+
+      // Kondensator: geladen, entladen — und beim Plattenkondensator: was die Kapazität verändert hat.
+      if (istKondensator(teil.art)) {
+        const k = welt.kondensator(teil.id);
+        if (k) {
+          const st = this.kondVorgang.get(teil.id) ?? { spitze: 0, emax: k.energie, cLetzt: k.c, cAnker: k.c, qAnker: k.q, still: 0 };
+          this.kondVorgang.set(teil.id, st);
+          const i = Math.abs(k.i);
+          if (i > st.spitze) st.spitze = i;
+          st.emax = Math.max(st.emax, k.energie);
+          // Ein Vorgang zählt, wenn die Spannung im Spitzenwert mit mehr als 0,1 V/s wandert (i = C·dU/dt);
+          // er ist zu Ende, wenn der Strom auf 3 % seiner Spitze gefallen ist.
+          const gross = st.spitze > 0.1 * k.c;
+          if (this.flanke(`kond:${teil.id}`, gross ? 1 - i / st.spitze : 0, [0.97, 0.8]) && Math.abs(k.u) > 0.05) {
+            const name = this.name(teil.id);
+            const abgegeben = st.emax - k.energie;
+            // Geladen oder entladen? Das Vorzeichen des Stroms sagt es nicht (beim Einschalten schwingt es kurz um),
+            // die Energie schon: ist mehr als die Hälfte des Höchststands weg, war es ein Entladen.
+            mach(k.energie >= 0.5 * st.emax
+              ? {
+                art: "ladung", ort: this.ort(welt, teil.id), von: teil.id,
+                titel: `${name} ist geladen`,
+                werte: [
+                  { name: "Spannung", wert: Math.abs(k.u), einheit: "V" },
+                  { name: "Ladung", wert: Math.abs(k.q), einheit: "C" },
+                  { name: "Kapazität", wert: k.c, einheit: "F" },
+                  { name: "Gespeicherte Energie", wert: k.energie, einheit: "J" },
+                ],
+                rechnung: {
+                  formel: "Q = C · U,   E = ½ · C · U²",
+                  eingesetzt: `Q = ${formatiere(k.c, "F")} · ${formatiere(Math.abs(k.u), "V")};  E = ½ · ${formatiere(k.c, "F")} · (${formatiere(Math.abs(k.u), "V")})²`,
+                  ergebnis: `Q = ${formatiere(Math.abs(k.q), "C")}, E = ${formatiere(k.energie, "J")} — die Hälfte dessen, was die Quelle geliefert hat; die andere Hälfte ist im Widerstand Wärme geworden`,
+                },
+              }
+              : {
+                art: "ladung", ort: this.ort(welt, teil.id), von: teil.id,
+                titel: `${name} hat sich entladen`,
+                werte: [
+                  { name: "Restspannung", wert: Math.abs(k.u), einheit: "V" },
+                  { name: "Abgegebene Energie", wert: abgegeben, einheit: "J" },
+                  { name: "Kapazität", wert: k.c, einheit: "F" },
+                ],
+                rechnung: {
+                  formel: "E = ½ · C · (U₁² − U₂²)",
+                  eingesetzt: `die Spannung ist auf ${formatiere(Math.abs(k.u), "V")} gefallen`,
+                  ergebnis: `${formatiere(abgegeben, "J")} sind als Wärme und Licht im Verbraucher gelandet`,
+                },
+              });
+            st.spitze = 0;
+            st.emax = k.energie;
+          }
+          // Plattenkondensator: C = ε₀·ε_r·A/d hat sich geändert, und die Hand ist von der Platte.
+          st.still = Math.abs(k.c - st.cLetzt) / st.cLetzt > 1e-3 ? 0 : st.still + 1;
+          st.cLetzt = k.c;
+          if (teil.art === "plattenkondensator" && st.still >= 15 && Math.abs(k.c - st.cAnker) / st.cAnker > 0.1 && this.ruhig(`kondc:${teil.id}`, t)) {
+            this.zuletzt.set(`kondc:${teil.id}`, t);
+            const abgeklemmt = Math.abs(Math.abs(k.q) - Math.abs(st.qAnker)) < 0.05 * Math.abs(st.qAnker) + 1e-15;
+            const d = welt.teilWert(teil.id, "abstand") ?? 0.002, a = welt.teilWert(teil.id, "flaeche") ?? 0.01, er = welt.teilWert(teil.id, "epsr") ?? 1;
+            mach({
+              art: "ladung", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: Kapazität ${k.c > st.cAnker ? "wächst" : "sinkt"}`,
+              werte: [
+                { name: "Kapazität vorher", wert: st.cAnker, einheit: "F" },
+                { name: "Kapazität jetzt", wert: k.c, einheit: "F" },
+                { name: "Spannung", wert: Math.abs(k.u), einheit: "V" },
+                { name: "Ladung", wert: Math.abs(k.q), einheit: "C" },
+                { name: "Feldstärke", wert: Math.abs(k.feld), einheit: "V/m" },
+              ],
+              rechnung: {
+                formel: "C = ε₀ · ε_r · A / d",
+                eingesetzt: `C = 8,85·10⁻¹² F/m · ${zahl(er)} · ${zahl(a)} m² / ${formatiere(d, "m")}`,
+                ergebnis: abgeklemmt
+                  ? `C = ${formatiere(k.c, "F")}. Die Platten sind abgeklemmt: Q bleibt, also ändert sich U = Q / C (jetzt ${formatiere(Math.abs(k.u), "V")})`
+                  : `C = ${formatiere(k.c, "F")}. Die Quelle hält U fest: also ändert sich die Ladung Q = C · U (jetzt ${formatiere(Math.abs(k.q), "C")})`,
+              },
+            });
+            st.cAnker = k.c;
+            st.qAnker = k.q;
+          } else if (st.still >= 30) {
+            st.cAnker = k.c;
+            st.qAnker = k.q;
+          }
         }
       }
 

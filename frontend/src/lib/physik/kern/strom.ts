@@ -22,6 +22,9 @@
  *   teilen sich eine Matrix aus L und M; ihre Kopplung steckt damit *im* Löser
  *   und hinkt keinen Takt hinterher — so entsteht ein Transformator aus zwei
  *   Spulen, ohne dass es dafür ein Bauteil mit vier Anschlüssen braucht.
+ * - Kondensator: Q = C·U, I = dQ/dt. Wie bei der Spule rechnet das θ-Verfahren einen Leitwert
+ *   C/(θ·dt) mit einer Stromquelle für die Ladung von eben. Der Zustand ist die *Ladung*, nicht
+ *   die Spannung: zieht man beim Plattenkondensator die Platten auseinander, bleibt Q und U steigt.
  * - Motor: Ankerwiderstand und Gegenspannung k·ω in Reihe. Dieselbe Konstante
  *   steht im Moment M = k·I — deshalb *ist* ein Motor, den man dreht, ein
  *   Dynamo, ohne dass dafür ein zweites Bauteil nötig wäre.
@@ -34,6 +37,7 @@
  */
 import { Knotenzaehler, loeseLGS, loeseNetz, type Zweig } from "./netz";
 import { induktivitaet } from "./magnetik";
+import { feldstaerke, istKondensator, kapazitaet, type KondensatorBild } from "./kondensator";
 import type { Aufbau, Teil } from "./modell";
 import { istElektrisch, polAn } from "./teile";
 import {
@@ -105,6 +109,10 @@ export class Stromkreis {
   private feldEnergie = new Map<string, number>();
   /** Die Gegeninduktivitäten des letzten Rechnens, je `${a}|${b}`. */
   private gegenInd = new Map<string, number>();
+  /** Die Ladung (C) und der Strom (A) jedes Kondensators vom letzten Teilschritt. */
+  private kondQ = new Map<string, number>();
+  private kondI = new Map<string, number>();
+  private kondBild = new Map<string, KondensatorBild>();
   /** Die Spannungen von Oszilloskop und Tastkopf in den Teilschritten des letzten Takts. */
   private abtastung = new Map<string, number[]>();
 
@@ -153,7 +161,7 @@ export class Stromkreis {
     // Wo ein Strom von seiner Vergangenheit abhängt (Spule) oder die Quelle schwingt, rechnet der Takt in
     // Teilschritten: Euler rückwärts verschiebt die Phase um ω·dt/2, und das fällt mit kleinerem dt.
     const dt = bezug.dt ?? TAKT_STANDARD;
-    const n = this.teile.some(t => t.art === "spule" || t.art === "wechselquelle") ? TEILSCHRITTE : 1;
+    const n = this.teile.some(t => t.art === "spule" || t.art === "wechselquelle" || istKondensator(t.art)) ? TEILSCHRITTE : 1;
     this.spulenSumme.clear();
     this.abtastung.clear();
     for (let k = 0; k < n; k++) {
@@ -183,6 +191,8 @@ export class Stromkreis {
     const ueberQuelle: string[] = [];
     /** Spulen: Draht plus Induktivität. `a` ist der Knoten zwischen Draht und Induktivität. */
     const spulen: { teil: Teil; a: number; b: number; rechts: number; ri: number; eps: number }[] = [];
+    /** Kondensatoren: Kapazität und der Zustand von eben. */
+    const kondensatoren: { teil: Teil; werte: Record<string, number>; links: number; rechts: number; c: number; qAlt: number; iAlt: number }[] = [];
 
     for (const t of this.teile) {
       const v = { ...t.werte, ...werte(t.id) };
@@ -220,6 +230,15 @@ export class Stromkreis {
         const ri = Math.max(1e-6, v.widerstand ?? 1);
         zweige.push({ art: "leitwert", a: rechts, b: zwischen, wert: 1 / ri });
         spulen.push({ teil: t, a: zwischen, b: links, rechts, ri, eps: v.spannung ?? 0 });
+      } else if (istKondensator(t.art)) {
+        // Q_neu = Q_alt + dt·(θ·I_neu + (1−θ)·I_alt) und U = Q/C ergeben I = (C·U − Q_alt)/(θ·dt) − (1−θ)/θ · I_alt:
+        // ein Leitwert C/(θ·dt) und eine Stromquelle aus dem, was von eben übrig ist.
+        const c = kapazitaet({ art: t.art, werte: v });
+        if (!this.kondQ.has(t.id)) { this.kondQ.set(t.id, c * (v.vorspannung ?? 0)); this.kondI.set(t.id, 0); }
+        const qAlt = this.kondQ.get(t.id)!, iAlt = this.kondI.get(t.id)!;
+        zweige.push({ art: "leitwert", a: rechts, b: links, wert: c / (THETA * dt) });
+        zweige.push({ art: "strom", a: rechts, b: links, wert: -qAlt / (THETA * dt) - ((1 - THETA) / THETA) * iAlt });
+        kondensatoren.push({ teil: t, werte: v, links, rechts, c, qAlt, iAlt });
       } else if (t.art === "batterie" || t.art === "wechselquelle") {
         // Die Wechselquelle ist eine Batterie, deren Spannung mit der Zeit schwingt.
         const zwischen = this.innen.get(t.id);
@@ -315,6 +334,16 @@ export class Stromkreis {
       });
     }
 
+    for (const k of kondensatoren) {
+      const u = (loesung.potenzial[k.rechts] ?? 0) - (loesung.potenzial[k.links] ?? 0);
+      const i = (k.c * u - k.qAlt) / (THETA * dt) - ((1 - THETA) / THETA) * k.iAlt;
+      this.kondQ.set(k.teil.id, k.c * u);
+      this.kondI.set(k.teil.id, i);
+      this.messungen.set(k.teil.id, { spannung: u, strom: i, leistung: u * i });
+      const feld = feldstaerke({ art: k.teil.art, werte: k.werte }, u);
+      this.kondBild.set(k.teil.id, { c: k.c, u, q: k.c * u, i, energie: 0.5 * k.c * u * u, feld, kraft: 0.5 * k.c * Math.abs(u) * Math.abs(feld) });
+    }
+
     for (const teil of ueberQuelle) {
       const u = spannung(teil), i = loesung.strom.get(teil) ?? 0;
       this.messungen.set(teil, { spannung: u, strom: i, leistung: u * i });
@@ -323,6 +352,11 @@ export class Stromkreis {
       const u = spannung(teil);
       this.messungen.set(teil, { spannung: u, strom: u / ohm, leistung: (u * u) / ohm });
     }
+  }
+
+  /** Was ein Kondensator gerade speichert. */
+  kondensator(teil: string): KondensatorBild | undefined {
+    return this.kondBild.get(teil);
   }
 
   /** Die Spannung eines Messgeräts in jedem Teilschritt des letzten Takts. */

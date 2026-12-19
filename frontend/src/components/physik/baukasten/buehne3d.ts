@@ -332,6 +332,18 @@ export class Buehne3D {
     } else if (k && t.art === "motor") {
       hinzu(new THREE.CylinderGeometry(0.006, 0.006, 0.06, 12), stoff(0xd4d4d8, 0.3, 0.9), [k.b / 2 + 0.03, 0, 0])
         .rotation.z = Math.PI / 2;
+    } else if (k && (t.art === "kondensator" || t.art === "plattenkondensator")) {
+      // Zwei Platten (beim Plattenkondensator mit echtem Abstand und echter Größe) und, wenn eines da ist, das Dielektrikum.
+      const platte = t.art === "plattenkondensator";
+      const hs = platte ? 0.012 + (((t.werte.abstand ?? 0.002) - 0.0005) / 0.0095) * (k.b * 0.31 - 0.012) : 0.014;
+      const ph = platte ? k.h * 0.45 * (0.4 + (0.6 * (Math.sqrt(t.werte.flaeche ?? 0.01) - 0.0447)) / (0.2 - 0.0447)) : k.h * 0.375;
+      for (const x of [-hs, hs]) hinzu(new THREE.BoxGeometry(0.004, ph * 2, 0.03), stoff(0xd4d4d8, 0.3, 0.9), [x, 0, tiefe / 2 + 0.015]);
+      const er = t.werte.epsr ?? 1;
+      if (platte && er > 1) {
+        const mat = stoff(0x7dd3fc, 0.2, 0);
+        mat.transparent = true; mat.opacity = 0.15 + 0.35 * (Math.log(er) / Math.log(80));
+        hinzu(new THREE.BoxGeometry(hs * 2, ph * 2, 0.03), mat, [0, 0, tiefe / 2 + 0.015], false);
+      }
     } else if (k && t.art === "schallquelle") {
       // Ein Trichter vorne, und die Wellenberge als Linien, die in der Wandebene liegen.
       hinzu(new THREE.CylinderGeometry(k.h * 0.45, k.h * 0.12, 0.05, 20), stoff(0xfca5a5, 0.4, 0.3), [k.b / 2 + 0.025, 0, 0])

@@ -19,6 +19,8 @@ import { osziSpuren, TEILUNGEN, TEILUNGEN_HOCH, type OsziBild } from "@/lib/phys
 import type { Empfang, Ring } from "@/lib/physik/kern/echo";
 import type { CarnotBild } from "@/lib/physik/kern/carnot";
 import { zeichneCarnot } from "./carnotBild";
+import { kapazitaet, type KondensatorBild } from "@/lib/physik/kern/kondensator";
+import type { Feldlinie, Grenzen } from "@/lib/physik/kern/feldlinien";
 import { feststoff } from "@/lib/physik/material";
 import type { Blick, Punkt } from "@/lib/physik/typen";
 
@@ -71,6 +73,10 @@ export interface Bild {
   empfang?: (id: string) => Empfang | undefined;
   /** Carnot-Maschine: Zustand und Bahn im p-V-Diagramm. */
   carnot?: (id: string) => CarnotBild | undefined;
+  /** Kondensator: Ladung, Spannung, Feldstärke — das Bild zeigt Feldlinien und Vorzeichen. */
+  kondensator?: (id: string) => KondensatorBild | undefined;
+  /** Die elektrischen Feldlinien der geladenen Kugeln im sichtbaren Ausschnitt — nur gesetzt, wenn das Feldlinienbild an ist. */
+  feldlinien?: (grenzen: Grenzen) => Feldlinie[];
   /** Wellenwanne: das Feld der Auslenkung (von oben gesehen), die Intensität, die Wände und die Erreger. */
   wanne?: (id: string) => WannenBild | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
@@ -169,6 +175,7 @@ function beschriftung(t: Teil): string | null {
     return `N = ${Math.round(t.werte.windungen ?? 200)}${joch > 0 ? ` · Joch ${joch === 1 ? "A" : "B"}` : (t.werte.kern ?? 0) >= 0.5 ? " + Fe" : ""}`;
   }
   if (t.art === "glocke") return `f = ${formatiere(t.werte.frequenz ?? 880, "Hz")}`;
+  if (t.art === "kondensator" || t.art === "plattenkondensator") return `C = ${formatiere(kapazitaet(t), "F")}`;
   return null;
 }
 
@@ -252,10 +259,11 @@ export class Buehne {
     schallwellen?: (id: string) => Ring[];
     empfang?: (id: string) => Empfang | undefined;
     carnot?: (id: string) => CarnotBild | undefined;
+    kondensator?: (id: string) => KondensatorBild | undefined;
   } = {};
 
   zeichne(bild: Bild) {
-    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil, wanne: bild.wanne, oszi: bild.oszi, schallwellen: bild.schallwellen, empfang: bild.empfang, carnot: bild.carnot };
+    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil, wanne: bild.wanne, oszi: bild.oszi, schallwellen: bild.schallwellen, empfang: bild.empfang, carnot: bild.carnot, kondensator: bild.kondensator };
     const tafel: Tafel = bild.tafel ?? "werkbank";
     FARBE = PALETTEN[tafel];
     buchseite = tafel === "schulbuch";
@@ -289,6 +297,7 @@ export class Buehne {
 
     this.zeichneStrahlen(bild.strahlen?.() ?? [], blick);
     if (bild.feld) this.zeichneFeld(bild.feld, blick);
+    if (bild.feldlinien) this.zeichneFeldlinien(bild.feldlinien, blick);
 
     // Hervorhebungen obendrauf.
     for (const [a, c, breite] of [[bild.schwebt, FARBE.schweben, 1.5], [bild.auswahl, FARBE.auswahl, 2.5]] as const) {
@@ -1000,6 +1009,32 @@ export class Buehne {
   }
 
   /**
+   * Die elektrischen Feldlinien: von jeder positiven Ladung nach außen oder zur negativen hin,
+   * mit einem Pfeil in der Mitte, der die Richtung zeigt (die Kraft auf eine positive Probeladung).
+   */
+  private zeichneFeldlinien(holen: (g: Grenzen) => Feldlinie[], blick: Blick) {
+    const g = this.oben;
+    const hb = blick.breite / 2 / blick.skala, hh = blick.hoehe / 2 / blick.skala;
+    const linien = holen({ x0: blick.mitte.x - hb, x1: blick.mitte.x + hb, y0: blick.mitte.y - hh, y1: blick.mitte.y + hh });
+    const farbe = buchseite ? 0x0369a1 : 0x7dd3fc;
+    for (const l of linien) {
+      const ps = l.punkte.map(p => zumBild(p, blick));
+      if (ps.length < 2) continue;
+      g.moveTo(ps[0].x, ps[0].y);
+      for (const p of ps.slice(1)) g.lineTo(p.x, p.y);
+      g.stroke({ width: 1.6, color: farbe, alpha: 0.85, join: "round", cap: "round" });
+      // Der Pfeil sitzt auf dem halben Weg.
+      const m = Math.floor(ps.length / 2);
+      if (m < 1 || m + 1 >= ps.length) continue;
+      const a = ps[m - 1], b = ps[m + 1], p = ps[m];
+      const w = Math.atan2(b.y - a.y, b.x - a.x), r = 7;
+      g.moveTo(p.x - r * Math.cos(w - 0.45), p.y - r * Math.sin(w - 0.45)).lineTo(p.x, p.y)
+        .lineTo(p.x - r * Math.cos(w + 0.45), p.y - r * Math.sin(w + 0.45))
+        .stroke({ width: 1.6, color: farbe, alpha: 0.95, join: "round", cap: "round" });
+    }
+  }
+
+  /**
    * Die Strahlen — zwei Striche übereinander: ein breiter Schein und ein Kern.
    *
    * Die Helligkeit folgt der Leistung, aber logarithmisch: zwischen einem
@@ -1152,6 +1187,54 @@ export class Buehne {
       // Ein Joch ist ein geschlossener Eisenring um die Spule.
       if (Math.round(t.werte.joch ?? 0) > 0) {
         linie([[-b * 0.9, -h * 1.25], [b * 0.9, -h * 1.25], [b * 0.9, h * 1.25], [-b * 0.9, h * 1.25], [-b * 0.9, -h * 1.25]]);
+      }
+    } else if (t.art === "kondensator" || t.art === "plattenkondensator") {
+      // Zwei Platten und das Feld dazwischen. Plattenabstand und -größe sind beim Plattenkondensator echt (verstellbar),
+      // die Feldlinien zeigen von Plus nach Minus, und die Vorzeichen auf den Platten zählen die Ladung grob mit.
+      const k = this.statik.kondensator?.(t.id);
+      const platte = t.art === "plattenkondensator";
+      const u = k?.u ?? 0;
+      const plus = u >= 0 ? 1 : -1;
+      const hs = platte ? 0.012 + (((t.werte.abstand ?? 0.002) - 0.0005) / 0.0095) * (b * 0.62 - 0.012) : 0.014;
+      const ph = platte ? h * 0.9 * (0.4 + (0.6 * (Math.sqrt(t.werte.flaeche ?? 0.01) - 0.0447)) / (0.2 - 0.0447)) : h * 0.75;
+      const er = t.werte.epsr ?? 1;
+      if (platte && er > 1) {
+        const ps = [[-hs, -ph], [hs, -ph], [hs, ph], [-hs, ph]].map(([x, y]) => bild(x, y));
+        g.poly(ps.flatMap(p => [p.x, p.y])).fill({ color: 0x7dd3fc, alpha: 0.12 + 0.3 * (Math.log(er) / Math.log(80)) });
+      }
+      linie([[-b, 0], [-hs, 0]]);
+      linie([[hs, 0], [b, 0]]);
+      for (const x of [-hs, hs]) {
+        const ps = [bild(x, -ph), bild(x, ph)];
+        g.moveTo(ps[0].x, ps[0].y).lineTo(ps[1].x, ps[1].y).stroke({ ...strich, width: strich.width * 1.7, cap: "round" });
+      }
+      const staerke = platte ? Math.abs(k?.feld ?? 0) / 6000 : Math.abs(u) / 12;
+      if (staerke > 0.01) {
+        const feldfarbe = { width: Math.max(1, strich.width * 0.7), color: buchseite ? 0x0369a1 : 0x7dd3fc, alpha: Math.min(1, 0.25 + 0.75 * staerke) };
+        const von = plus * hs, nach = -plus * hs;
+        for (let j = 0; j < 5; j++) {
+          const y = ph * (-0.8 + (1.6 * j) / 4);
+          const a = bild(von, y), e = bild(nach, y);
+          g.moveTo(a.x, a.y).lineTo(e.x, e.y).stroke(feldfarbe);
+          const m = bild(0, y), r = Math.max(2.5, 0.0045 * s);
+          const w = Math.atan2(e.y - a.y, e.x - a.x);
+          g.moveTo(m.x - r * Math.cos(w - 0.5), m.y - r * Math.sin(w - 0.5)).lineTo(m.x + r * 0.3 * Math.cos(w), m.y + r * 0.3 * Math.sin(w))
+            .lineTo(m.x - r * Math.cos(w + 0.5), m.y - r * Math.sin(w + 0.5)).stroke(feldfarbe);
+        }
+        // Am Rand biegen sich die Linien nach außen: das Streufeld.
+        for (const sy of [-1, 1]) {
+          const a = bild(von, sy * ph), c = bild(0, sy * ph * 1.5), e = bild(nach, sy * ph);
+          g.moveTo(a.x, a.y).quadraticCurveTo(c.x, c.y, e.x, e.y).stroke({ ...feldfarbe, alpha: feldfarbe.alpha * 0.6 });
+        }
+      }
+      // Je mehr Ladung, desto mehr Vorzeichen auf den Platten.
+      const n = Math.min(6, Math.round(Math.abs(k?.q ?? 0) / (platte ? 1.2e-10 : 4e-3)));
+      for (let j = 0; j < n; j++) {
+        const y = ph * (-0.85 + (1.7 * (j + 0.5)) / n);
+        const r = Math.max(2, 0.006 * s);
+        const p = bild(plus * (hs + 0.012), y), q = bild(-plus * (hs + 0.012), y);
+        g.moveTo(p.x - r, p.y).lineTo(p.x + r, p.y).moveTo(p.x, p.y - r).lineTo(p.x, p.y + r).stroke({ width: 1.5, color: 0xef4444, cap: "round" });
+        g.moveTo(q.x - r, q.y).lineTo(q.x + r, q.y).stroke({ width: 1.5, color: 0x3b82f6, cap: "round" });
       }
     } else if (t.art === "motor") {
       const m = bild(0, 0);

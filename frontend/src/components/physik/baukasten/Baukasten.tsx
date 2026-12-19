@@ -127,6 +127,9 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
   const [sterne, setSterne] = useGemerkt<Sterne>("physik-aufgaben-sterne", {});
   // Mit Sitzung sieht die Lehrkraft, wer welche Aufgabe mit wie vielen Sternen geschafft hat.
   const { aendern: meldeStand } = useSimStand<SimStand>("physik", leererSimStand, aufgabe ? `🎯 ${aufgabe.titel}` : null);
+  const [elektrofeld, setElektrofeld] = useState(false);
+  const elektrofeldRef = useRef(false);
+  elektrofeldRef.current = elektrofeld;
   const feldbildRef = useRef(false);
   feldbildRef.current = feldbild;
   const [spulbar, setSpulbar] = useState(true);
@@ -293,6 +296,8 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
     schallwellen: id => welt.current?.schallwellen(id) ?? [],
     empfang: id => welt.current?.empfang(id),
     carnot: id => welt.current?.carnot(id),
+    kondensator: id => welt.current?.kondensator(id),
+    feldlinien: elektrofeldRef.current && welt.current ? gr => welt.current!.feldlinien(gr) : undefined,
     gas: id => { const z = welt.current?.gas(id); return z && { h: z.h, temperatur: z.temperatur, fluessig: z.dampf ? 1 - z.dampf.nDampf / z.dampf.nWasser : undefined }; },
     ladung: id => welt.current?.ladung(id),
     ausschlag: id => welt.current?.elektroskop(id)?.ausschlag,
@@ -759,6 +764,13 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
                 className={`${knopf} disabled:opacity-40 ${feldbild ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
                 title="Eisenfeilspäne: zeigt das Magnetfeld (2D)">
                 🧲 Feld
+              </button>
+            )}
+            {aufbau.teile.some(t => t.art === "ladung" || t.art === "elektroskop") && (
+              <button onClick={() => { if (!elektrofeld) lexi(ereignisName("erkundet", "feldlinien")); setElektrofeld(x => !x); }} aria-pressed={elektrofeld} disabled={schaltplan || ansicht3d}
+                className={`${knopf} disabled:opacity-40 ${elektrofeld ? "border-[var(--accent)] text-[var(--accent)] font-bold" : ""}`}
+                title="Elektrische Feldlinien: von Plus nach Minus (2D)">
+                ⚡ Feldlinien
               </button>
             )}
             <button onClick={() => setTon(x => !x)} aria-pressed={ton} className={knopf}

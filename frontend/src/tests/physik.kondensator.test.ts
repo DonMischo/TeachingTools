@@ -1,0 +1,172 @@
+import { describe, expect, it } from "vitest";
+import { bauplan } from "@/lib/physik/kern/bauplan";
+import { Welt, TAKT } from "@/lib/physik/kern/welt";
+import { Beobachter } from "@/lib/physik/kern/ereignis";
+import { EPSILON0, type Ladungspunkt } from "@/lib/physik/kern/elektrostatik";
+import { feldlinien } from "@/lib/physik/kern/feldlinien";
+
+function lauf(id: string, sekunden: number, vorher?: (w: Welt, ids: Record<string, string>) => void) {
+  const a = bauplan(id)!.aufbau;
+  const w = new Welt(a), beo = new Beobachter(a);
+  const ids: Record<string, string> = {};
+  for (const t of a.teile) ids[t.art] = t.id;
+  vorher?.(w, ids);
+  const titel: string[] = [];
+  const spur: { t: number; u: number; i: number }[] = [];
+  const schritte = Math.round(sekunden / TAKT);
+  const kid = ids.kondensator ?? ids.plattenkondensator;
+  for (let n = 0; n < schritte; n++) {
+    w.schritt();
+    for (const e of beo.beobachte(w)) titel.push(e.titel);
+    const k = w.kondensator(kid);
+    if (k) spur.push({ t: w.t, u: k.u, i: k.i });
+  }
+  return { w, titel, ids, spur, a };
+}
+const bei = (spur: { t: number; u: number }[], t: number) => spur.reduce((b, s) => (Math.abs(s.t - t) < Math.abs(b.t - t) ? s : b)).u;
+
+describe("Kondensator im Stromkreis", () => {
+  it("RC-Glied: nach einer Zeitkonstante 63 %, nach fünf voll", () => {
+    const { w, spur, ids } = lauf("rc-glied", 6);
+    const tau = (470 + 0.5) * 2.2e-3;
+    expect(bei(spur, tau)).toBeGreaterThan(9 * 0.632 * 0.96);
+    expect(bei(spur, tau)).toBeLessThan(9 * 0.632 * 1.04);
+    expect(bei(spur, 5 * tau)).toBeGreaterThan(9 * 0.99 * 0.99);
+    w.zerstoere();
+    expect(ids.kondensator).toBeTruthy();
+  });
+
+  it("Ladung und Energie: Q = C·U, im Widerstand wird genau so viel Wärme wie im Kondensator steckt", () => {
+    const { w, ids } = lauf("rc-glied", 8);
+    const k = w.kondensator(ids.kondensator)!;
+    expect(k.q).toBeCloseTo(k.c * k.u, 9);
+    expect(k.energie).toBeCloseTo(0.5 * k.c * k.u * k.u, 9);
+    w.zerstoere();
+    // Wärme im Widerstand: ∫ I²R dt, einzeln nachgerechnet.
+    const a = bauplan("rc-glied")!.aufbau;
+    const w2 = new Welt(a);
+    const r = a.teile.find(t => t.art === "widerstand")!;
+    let waerme = 0;
+    for (let n = 0; n < 8 / TAKT; n++) { w2.schritt(); waerme += w2.stromMessung(r.id).leistung * TAKT; }
+    const e = w2.kondensator(a.teile.find(t => t.art === "kondensator")!.id)!.energie;
+    expect(waerme / e).toBeGreaterThan(0.95);
+    expect(waerme / e).toBeLessThan(1.05);
+    w2.zerstoere();
+  });
+
+  it("meldet: geladen, mit Q und E", () => {
+    const { w, titel } = lauf("rc-glied", 10);
+    expect(titel.some(t => t.includes("Kondensator ist geladen"))).toBe(true);
+    w.zerstoere();
+  });
+
+  it("Blitz: die LED leuchtet, die Spannung fällt auf die Flussspannung, es wird »entladen« gemeldet", () => {
+    const { w, spur, titel, a } = lauf("blitz", 4);
+    const led = a.teile.find(t => t.art === "led")!;
+    expect(spur[0].u).toBeLessThan(9.01);
+    expect(spur[0].u).toBeGreaterThan(8.5);
+    expect(Math.abs(spur[spur.length - 1].u)).toBeLessThan(2.3);
+    expect(Math.abs(spur[spur.length - 1].u)).toBeGreaterThan(1.5);
+    expect(titel.some(t => t.includes("hat sich entladen"))).toBe(true);
+    expect(w.stromMessung(led.id)).toBeTruthy();
+    w.zerstoere();
+  });
+
+  it("Plattenkondensator: C = ε₀·ε_r·A/d, nach dem Laden stehen 9 V an", () => {
+    const { w, ids, spur } = lauf("plattenkondensator", 1);
+    const k = w.kondensator(ids.plattenkondensator)!;
+    expect(k.c).toBeCloseTo((EPSILON0 * 0.01) / 0.002, 14);
+    expect(spur[spur.length - 1].u).toBeGreaterThan(8.9);
+    expect(k.feld).toBeCloseTo(9 / 0.002, -1);
+    w.zerstoere();
+  });
+
+  it("abgeklemmt: Platten auseinander → Q bleibt, C halbiert, U verdoppelt; Glas senkt U wieder", () => {
+    const a = bauplan("plattenkondensator")!.aufbau;
+    const w = new Welt(a), beo = new Beobachter(a);
+    const s = a.teile.find(t => t.art === "schalter")!.id, p = a.teile.find(t => t.art === "plattenkondensator")!.id;
+    const titel: string[] = [];
+    const lauf2 = (sek: number) => { for (let n = 0; n < sek / TAKT; n++) { w.schritt(); for (const e of beo.beobachte(w)) titel.push(e.titel); } };
+    lauf2(1);
+    const q0 = w.kondensator(p)!.q;
+    w.setzeTeilWert(s, { geschlossen: 0 });
+    lauf2(0.5);
+    w.setzeTeilWert(p, { abstand: 0.004 });
+    lauf2(1);
+    const k1 = w.kondensator(p)!;
+    expect(k1.q / q0).toBeGreaterThan(0.93);
+    expect(k1.q / q0).toBeLessThan(1.02);
+    expect(k1.u).toBeGreaterThan(16.5);
+    expect(k1.u).toBeLessThan(18.5);
+    expect(titel.some(t => t.includes("Kapazität sinkt"))).toBe(true);
+    w.setzeTeilWert(p, { epsr: 7 });
+    lauf2(1.5);
+    const k2 = w.kondensator(p)!;
+    expect(k2.u).toBeLessThan(3.1);
+    expect(k2.u).toBeGreaterThan(2.2);
+    // Die Energie ½·Q·U wuchs beim Auseinanderziehen: Arbeit gegen die Anziehung.
+    expect(k1.energie).toBeGreaterThan(0.5 * q0 * 9 * 1.7);
+    w.zerstoere();
+  });
+
+  it("angeschlossen: Platten auseinander → U bleibt, Q fällt", () => {
+    const a = bauplan("plattenkondensator")!.aufbau;
+    const w = new Welt(a);
+    const p = a.teile.find(t => t.art === "plattenkondensator")!.id;
+    for (let n = 0; n < 1 / TAKT; n++) w.schritt();
+    const q0 = w.kondensator(p)!.q;
+    w.setzeTeilWert(p, { abstand: 0.004 });
+    for (let n = 0; n < 1 / TAKT; n++) w.schritt();
+    const k = w.kondensator(p)!;
+    expect(k.u).toBeGreaterThan(8.9);
+    expect(k.q / q0).toBeGreaterThan(0.48);
+    expect(k.q / q0).toBeLessThan(0.52);
+    w.zerstoere();
+  });
+});
+
+describe("Feldlinien", () => {
+  const kugel = (id: string, x: number, y: number, nc: number): Ladungspunkt => ({ id, pos: { x, y }, q: nc * 1e-9, radius: 0.02 });
+  const rand = { x0: -2, y0: -2, x1: 2, y1: 2 };
+
+  it("eine positive Ladung sendet 16 gerade Linien nach außen", () => {
+    const l = feldlinien([kugel("a", 0, 0, 5)], rand);
+    expect(l.length).toBe(16);
+    for (const z of l) {
+      const e = z.punkte[z.punkte.length - 1];
+      expect(Math.hypot(e.x, e.y)).toBeGreaterThan(1.9);
+      expect(z.nach).toBeNull();
+      // gerade: Anfang, Mitte und Ende liegen auf einem Strahl
+      const m = z.punkte[Math.floor(z.punkte.length / 2)], s = z.punkte[0];
+      expect(Math.abs((m.x - s.x) * (e.y - s.y) - (m.y - s.y) * (e.x - s.x))).toBeLessThan(1e-3);
+    }
+  });
+
+  it("ein Dipol: die Linien laufen von Plus nach Minus, spiegelsymmetrisch", () => {
+    const l = feldlinien([kugel("p", -0.3, 0, 5), kugel("m", 0.3, 0, -5)], rand);
+    const zu = l.filter(z => z.nach === "m");
+    expect(l.length).toBe(16);
+    expect(zu.length).toBeGreaterThanOrEqual(8);
+    // Jede Linie von + nach − hat ein Spiegelbild an der x-Achse.
+    const oben = zu.filter(z => z.punkte[Math.floor(z.punkte.length / 2)].y > 1e-6).length;
+    const unten = zu.filter(z => z.punkte[Math.floor(z.punkte.length / 2)].y < -1e-6).length;
+    expect(Math.abs(oben - unten)).toBeLessThanOrEqual(1);
+  });
+
+  it("doppelte Ladung, doppelt so viele Linien; vom Überschuss laufen sie nach außen", () => {
+    const l = feldlinien([kugel("p", -0.3, 0, 10), kugel("m", 0.3, 0, -5)], rand);
+    expect(l.filter(z => z.von === "p").length).toBe(16);
+    const zuMinus = l.filter(z => z.nach === "m").length;
+    expect(zuMinus).toBeGreaterThanOrEqual(6);
+    expect(zuMinus).toBeLessThanOrEqual(10);
+    expect(l.filter(z => z.nach === null && z.von === "p").length).toBe(16 - zuMinus);
+  });
+
+  it("nur Minus: die Linien kommen von außen und enden auf der Ladung", () => {
+    const l = feldlinien([kugel("m", 0, 0, -5)], rand);
+    expect(l.length).toBe(16);
+    expect(l.every(z => z.nach === "m" && z.von === null)).toBe(true);
+    const z = l[0];
+    expect(Math.hypot(z.punkte[0].x, z.punkte[0].y)).toBeGreaterThan(1.9);
+  });
+});
