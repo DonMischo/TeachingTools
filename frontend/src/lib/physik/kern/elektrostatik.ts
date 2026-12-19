@@ -46,13 +46,18 @@ const BLATT_LAENGE = 0.05;
 const BLATT_MASSE = 1e-4;
 const G = 9.81;
 
-export const ARTEN_LADUNG = ["ladung", "elektroskop"] as const;
-export const traegtLadung = (art: string) => art === "ladung" || art === "elektroskop";
+export const ARTEN_LADUNG = ["ladung", "elektroskop", "reibstab", "reibtuch"] as const;
+export const traegtLadung = (art: string) => art === "ladung" || art === "elektroskop" || art === "reibstab" || art === "reibtuch";
+/** Stab und Tuch sind Isolatoren: ihre Ladung sitzt dort, wo gerieben wurde, und fließt bei Berührung nicht ab. */
+export const istIsolator = (art: string) => art === "reibstab" || art === "reibtuch";
 export const istPolarisierbar = (art: string) => art === "ladung" || art === "schnipsel";
 
 export function radiusLadung(t: Teil): number {
   if (t.art === "elektroskop") return R_ELEKTROSKOP;
   if (t.art === "schnipsel") return Math.max(t.werte.breite ?? 0.03, 0.01) / 2;
+  // Stab und Tuch sind ausgedehnt; als Punktladung in der Mitte bekommen sie einen weichen Kern, damit das Feld nahe dran nicht explodiert.
+  if (t.art === "reibstab") return 0.12;
+  if (t.art === "reibtuch") return 0.06;
   return (t.werte.durchmesser ?? 0.04) / 2;
 }
 
@@ -178,6 +183,7 @@ export class Elektrostatik {
     for (let i = 0; i < this.traeger.length; i++) {
       for (let j = i + 1; j < this.traeger.length; j++) {
         const a = this.traeger[i], b = this.traeger[j];
+        if (istIsolator(a.art) || istIsolator(b.art)) continue;
         const pa = lage(a.id), pb = lage(b.id);
         if (Math.hypot(pa.x - pb.x, pa.y - pb.y) <= radiusLadung(a) + radiusLadung(b) + KONTAKT_SPIEL) paare.push([a, b]);
       }

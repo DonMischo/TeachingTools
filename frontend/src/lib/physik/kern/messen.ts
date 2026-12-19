@@ -226,7 +226,10 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     ];
   }
 
-  const statik = t.art === "ladung" ? [
+  const statik = t.art === "reibstab" || t.art === "reibtuch" ? [
+    g("ladung", "Ladung", "C", w => w.ladung(t.id) * 1e-9, "Q"),
+    g("fel", "Elektrische Kraft", "N", w => w.elektroKraft(t.id).gesamt),
+  ] : t.art === "ladung" ? [
     g("ladung", "Ladung", "C", w => w.ladung(t.id) * 1e-9, "Q"),
     g("fel", "Elektrische Kraft", "N", w => w.elektroKraft(t.id).gesamt),
   ] : t.art === "schnipsel" ? [

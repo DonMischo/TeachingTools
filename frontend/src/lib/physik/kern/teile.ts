@@ -13,6 +13,7 @@
  */
 import { bogen, formatiere } from "../einheiten";
 import { DIELEKTRIKA } from "./kondensator";
+import { STAB_STOFFE, TUCH_STOFFE } from "./reibung";
 import { FESTSTOFF_AUSWAHL, feststoff } from "../material";
 import type { ParameterDef, Punkt } from "../typen";
 import type { Teil, TeilArt } from "./modell";
@@ -576,6 +577,37 @@ export const TEILE: TeilTyp[] = [
     formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "breite", 0.03), h: 0.003 }],
     volumen: t => w(t, "breite", 0.03) * 0.003 * 0.02,
   },
+  // Reibungselektrizität: siehe `reibung.ts`. Stab und Tuch sind Isolatoren; die Ladung (nC) trägt das Teil selbst.
+  {
+    art: "reibstab",
+    name: "Reibstab",
+    icon: "🪄",
+    parameter: [
+      {
+        schluessel: "material", name: "Stoff", einheit: "", standard: 0, min: 0, max: STAB_STOFFE.length - 1, bedienung: true,
+        optionen: STAB_STOFFE.map(s => ({ wert: s.wert, name: s.name })),
+      },
+      { schluessel: "ladung", name: "Ladung", einheit: "", standard: 0, min: -1000, max: 1000, bedienung: true },
+      { ...MASSE_VORGABE, standard: 0.15 },
+    ],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.3, h: 0.02 }],
+    volumen: () => 0.3 * 0.02 * 0.02,
+  },
+  {
+    art: "reibtuch",
+    name: "Reibtuch",
+    icon: "🧣",
+    parameter: [
+      {
+        schluessel: "material", name: "Stoff", einheit: "", standard: 0, min: 0, max: TUCH_STOFFE.length - 1, bedienung: true,
+        optionen: TUCH_STOFFE.map(s => ({ wert: s.wert, name: s.name })),
+      },
+      { schluessel: "ladung", name: "Ladung", einheit: "", standard: 0, min: -1000, max: 1000, bedienung: true },
+      { ...MASSE_VORGABE, standard: 0.02 },
+    ],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.09, h: 0.014 }],
+    volumen: () => 0.09 * 0.014 * 0.06,
+  },
   {
     art: "elektroskop",
     name: "Elektroskop",
@@ -780,6 +812,8 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   if (t.art === "horcher") return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "schallwand") return { reibung: 0.6, sprung: 0.05, farbe: "#78716c" };
   if (t.art === "ladung") return { reibung: 0.3, sprung: 0.2, farbe: "#facc15" };
+  if (t.art === "reibstab") return { reibung: 0.25, sprung: 0.05, farbe: ["#bae6fd", "#fde68a", "#44403c", "#a8a29e", "#d97706"][Math.round(t.werte.material ?? 0)] ?? "#bae6fd" };
+  if (t.art === "reibtuch") return { reibung: 0.25, sprung: 0.02, farbe: ["#f9a8d4", "#a16207", "#fdba74", "#d6d3d1"][Math.round(t.werte.material ?? 0)] ?? "#f9a8d4" };
   if (t.art === "schnipsel") return { reibung: 0.6, sprung: 0.05, farbe: "#f5f5f4" };
   if (t.art === "elektroskop") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };
   if (t.art === "praeparat") return { reibung: 0.5, sprung: 0.1, farbe: "#a3e635" };

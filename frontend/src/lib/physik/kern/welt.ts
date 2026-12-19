@@ -42,6 +42,7 @@ import { Echos } from "./echo";
 import { Carnots } from "./carnot";
 import { Effektivwerte, type Effektiv } from "./wechsel";
 import { beleuchtungsstaerke, LDR_FLAECHE, photostrom } from "./halbleiter";
+import { trenne, MIN_GLEITEN, reibStoff } from "./reibung";
 import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
 
@@ -179,6 +180,8 @@ export class Welt {
   private echos: Echos;
   private carnots: Carnots;
   private elektroWirkung = new Map<string, Wirkung>();
+  /** Reiben: je Stab der letzte Reibpartner, der Reibweg und wie voll die Ladungstrennung ist. */
+  private reibZustand = new Map<string, { tuch: string; weg: number; anteil: number; qMax: number; stufen: number }>();
   private elektroskopZustand = new Map<string, { spannung: number; ausschlag: number; qBlatt: number }>();
   private magnetEmk = new Map<string, number>();
   private magnetFluss = new Map<string, number>();
@@ -792,6 +795,8 @@ export class Welt {
     const lage = (id: string) => this.magnetLage(id).pos;
     const q = (id: string) => this.teilWert(id, "ladung") ?? 0;
 
+    this.reibe(q);
+
     // Berührende Leiter teilen sich die Ladung im Verhältnis ihrer Kapazitäten (∝ Radius).
     for (const [a, b] of this.elektro.beruehrungen(lage)) {
       const qa = q(a.id), qb = q(b.id);
@@ -830,6 +835,56 @@ export class Welt {
       const koerper = this.koerper.get(id);
       if (koerper) b2.b2Body_ApplyForceToCenter(koerper, vec(w.f), true);
     }
+  }
+
+  /**
+   * Reiben: ein Tuch gleitet an einem Stab entlang (Berührung im Löser, dazu das Tempo gegen den
+   * Stab entlang seiner Achse). Je Meter Reibweg trennt sich Ladung nach der Spannungsreihe.
+   */
+  private reibe(q: (id: string) => number) {
+    const staebe = this.aufbau.teile.filter(t => t.art === "reibstab");
+    if (!staebe.length) return;
+    for (const stab of staebe) {
+      const koerper = this.koerper.get(stab.id);
+      if (!koerper) continue;
+      const n = b2.b2Body_GetContactData(koerper, this.kontaktPuffer, this.kontaktPuffer.length);
+      const achse = this.magnetLage(stab.id).winkel;
+      const ax = Math.cos(achse), ay = Math.sin(achse);
+      const vs = this.tempo.get(stab.id) ?? { vx: 0, vy: 0 };
+      const gesehen = new Set<string>();
+      for (let i = 0; i < n; i++) {
+        const a = b2.b2Body_GetUserData(b2.b2Shape_GetBody(this.kontaktPuffer[i].shapeIdA)) as string;
+        const b = b2.b2Body_GetUserData(b2.b2Shape_GetBody(this.kontaktPuffer[i].shapeIdB)) as string;
+        const anderes = a === stab.id ? b : a;
+        if (gesehen.has(anderes)) continue;
+        gesehen.add(anderes);
+        const tuch = this.aufbau.teile.find(t => t.id === anderes && t.art === "reibtuch");
+        if (!tuch) continue;
+        const vt = this.tempo.get(tuch.id) ?? { vx: 0, vy: 0 };
+        const gleiten = Math.abs((vt.vx - vs.vx) * ax + (vt.vy - vs.vy) * ay);
+        const alt = this.reibZustand.get(stab.id);
+        const weg = alt && alt.tuch === tuch.id ? alt.weg : 0;
+        if (gleiten < MIN_GLEITEN) {
+          if (!alt || alt.tuch !== tuch.id) this.reibZustand.set(stab.id, { tuch: tuch.id, weg: 0, anteil: 0, qMax: 0, stufen: 0 });
+          continue;
+        }
+        const r = trenne(stab, tuch, q(stab.id), q(tuch.id), gleiten * TAKT);
+        if (r.qA !== q(stab.id)) {
+          this.setzeTeilWert(stab.id, { ladung: r.qA });
+          this.setzeTeilWert(tuch.id, { ladung: r.qB });
+        }
+        this.reibZustand.set(stab.id, { tuch: tuch.id, weg: weg + gleiten * TAKT, anteil: r.anteil, qMax: r.qMax, stufen: r.stufen });
+      }
+    }
+  }
+
+  /** Der Stand der Reibung am Stab: Partner, Reibweg in m, Füllstand der Trennung (0–1), Grenzladung in nC, Stufen der Spannungsreihe. */
+  reibung(stab: string) {
+    const z = this.reibZustand.get(stab);
+    if (!z) return undefined;
+    const partner = this.aufbau.teile.find(t => t.id === z.tuch);
+    const s = this.aufbau.teile.find(t => t.id === stab);
+    return partner && s ? { ...z, stabStoff: reibStoff(s).name, tuchStoff: reibStoff(partner).name } : undefined;
   }
 
   /** Die Ladung eines Teils in nC (Bedienwert). */

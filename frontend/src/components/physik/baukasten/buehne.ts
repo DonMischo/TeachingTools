@@ -20,6 +20,7 @@ import type { Empfang, Ring } from "@/lib/physik/kern/echo";
 import type { CarnotBild } from "@/lib/physik/kern/carnot";
 import { zeichneCarnot } from "./carnotBild";
 import { kapazitaet, type KondensatorBild } from "@/lib/physik/kern/kondensator";
+import { STAB_STOFFE, TUCH_STOFFE } from "@/lib/physik/kern/reibung";
 import type { Feldlinie, Grenzen } from "@/lib/physik/kern/feldlinien";
 import { feststoff } from "@/lib/physik/material";
 import type { Blick, Punkt } from "@/lib/physik/typen";
@@ -167,6 +168,7 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "diode" || t.art === "led") return `U_F = ${formatiere(t.werte.fluss ?? 0.7, "V")}`;
   if (t.art === "stimmgabel" || t.art === "lautsprecher") return `f = ${formatiere(t.werte.frequenz ?? 440, "Hz")}`;
   if (t.art === "ladung") return `Q = ${formatiere((t.werte.ladung ?? 0) * 1e-9, "C")}`;
+  if (t.art === "reibstab" || t.art === "reibtuch") return (t.art === "reibstab" ? STAB_STOFFE : TUCH_STOFFE).find(s => s.wert === Math.round(t.werte.material ?? 0))?.name ?? null;
   if (t.art === "linse") return `f = ${formatiere(t.werte.brennweite ?? 0, "m")}`;
   if (t.art === "motor") return "M";
   if (t.art === "praeparat") return `T½ = ${formatiere(t.werte.halbwertszeit ?? 8, "s")} · ${["α", "β", "γ"][Math.round(t.werte.art ?? 1)] ?? "β"}`;
@@ -721,6 +723,23 @@ export class Buehne {
           const s = r * 0.55, w = Math.max(2, r * 0.18);
           g.moveTo(m.x - s, m.y).lineTo(m.x + s, m.y).stroke({ width: w, color: c, cap: "round" });
           if (q > 0) g.moveTo(m.x, m.y - s).lineTo(m.x, m.y + s).stroke({ width: w, color: c, cap: "round" });
+        }
+      }
+      // Stab und Tuch tragen ihre Ladung als Reihe kleiner Plus- oder Minuszeichen — mehr Ladung, mehr Zeichen.
+      if ((t.art === "reibstab" || t.art === "reibtuch") && f.art === "kasten") {
+        const q = this.statik.ladung?.(t.id) ?? t.werte.ladung ?? 0;
+        if (Math.abs(q) >= 1) {
+          const teil = { ...t, pos: l.pos, winkel: l.winkel };
+          const c = q > 0 ? 0xdc2626 : 0x2563eb;
+          const n = Math.max(2, Math.min(t.art === "reibstab" ? 9 : 4, Math.round(Math.abs(q) / (t.art === "reibstab" ? 12 : 30)) + 1));
+          const r = Math.max(3.5, Math.min(f.h * blick.skala * 0.5, 7));
+          for (let k = 0; k < n; k++) {
+            const m = zumBild(weltpunkt(teil, { x: -f.b / 2 + (f.b * (k + 0.5)) / n, y: 0 }), blick);
+            g.circle(m.x, m.y, r).fill({ color: c, alpha: 0.95 }).stroke({ width: 1, color: 0xffffff, alpha: 0.9 });
+            const s = r * 0.55;
+            g.moveTo(m.x - s, m.y).lineTo(m.x + s, m.y).stroke({ width: 1.5, color: 0xffffff, cap: "round" });
+            if (q > 0) g.moveTo(m.x, m.y - s).lineTo(m.x, m.y + s).stroke({ width: 1.5, color: 0xffffff, cap: "round" });
+          }
         }
       }
       // Solarzelle: ein blaues Feld mit Zellgitter; Fotowiderstand: die Mäanderbahn auf braunem Grund.

@@ -899,6 +899,52 @@ function elektroskopInfluenz(): Aufbau {
 }
 
 /**
+ * Reibungselektrizität: ein Tuch rutscht an einem schrägen Stab entlang.
+ *
+ * Der Stab liegt 30° geneigt an der Wand, das Tuch gleitet von selbst hinunter und reibt dabei
+ * 25 cm an ihm entlang. Nach der Spannungsreihe gibt der Stoff weiter oben Elektronen ab:
+ * Glas wird positiv, Seide negativ, beide gleich stark (Q_Stab + Q_Tuch = 0). Das Elektroskop
+ * daneben schlägt erst aus, wenn das Tuch weg ist — solange beide beieinander liegen, wirken sie
+ * nach außen neutral.
+ */
+function reibenRutsche(stab: number, tuch: number, mitElektroskop: boolean): Aufbau {
+  let a = neuerAufbau();
+  const theta = -Math.PI / 6;
+  const s = teil(a, "reibstab", { x: 0, y: 1.2 }, { material: stab }, theta);
+  a = festAnDieWand(s.aufbau, s.id, { x: 0, y: 1.2 });
+  const u = -0.1, ax = Math.cos(theta), ay = Math.sin(theta);
+  const abstand = 0.01 + 0.007 + 0.002;
+  const t = teil(a, "reibtuch", { x: u * ax - abstand * ay, y: 1.2 + u * ay + abstand * ax }, { material: tuch }, theta);
+  a = t.aufbau;
+  if (mitElektroskop) {
+    const e = teil(a, "elektroskop", { x: -0.38, y: 0.9 });
+    a = festAnDieWand(e.aufbau, e.id, { x: -0.38, y: 0.9 });
+  }
+  return a;
+}
+
+/**
+ * Reibungselektrizität von Hand: ein Tuch liegt auf einem waagerechten Stab.
+ *
+ * Zieh im Versuch das Tuch mit dem Zeiger mehrmals über den Stab hin und her — mit jedem Strich
+ * wächst die Ladung, bis die Spannungsreihe die Grenze setzt. Dann halte das Elektroskop daneben
+ * oder lege die Papierschnipsel unter den Stab. Wer ruhig auf dem Stab liegt, lädt sich nicht.
+ */
+function reibenHand(): Aufbau {
+  let a = neuerAufbau();
+  const s = teil(a, "reibstab", { x: 0, y: 1.2 }, { material: 0 });
+  a = festAnDieWand(s.aufbau, s.id, { x: 0, y: 1.2 });
+  const t = teil(a, "reibtuch", { x: -0.05, y: 1.2 + 0.01 + 0.007 + 0.002 }, { material: 0 });
+  a = t.aufbau;
+  const e = teil(a, "elektroskop", { x: 0.4, y: 1.0 });
+  a = festAnDieWand(e.aufbau, e.id, { x: 0.4, y: 1.0 });
+  for (const x of [-0.06, 0.04]) a = teil(a, "schnipsel", { x, y: 0.7115 }).aufbau;
+  const brett = teil(a, "brett", { x: 0, y: 0.7 }, { laenge: 0.3, dicke: 0.02, stoff: 0 });
+  a = festAnDieWand(brett.aufbau, brett.id, { x: 0, y: 0.7 });
+  return a;
+}
+
+/**
  * Zählrohr vor einem Präparat: Zerfall ist Zufall, aber nicht beliebig.
  *
  * β-Strahler mit 20 000 Kernen und 8 s Halbwertszeit, das Zählrohr 15 cm davor.
@@ -954,6 +1000,21 @@ export const BAUPLAENE: Bauplan[] = [
     id: "wanne-spiegel", name: "Wellenwanne: Reflexion", icon: "🌊",
     beschreibung: "Ebene Wellen treffen schräg auf eine Wand und werden zurückgeworfen: Einfallswinkel gleich Ausfallswinkel. Die Welle dreht dabei um das Doppelte des Winkels, um den die Wand gekippt ist.",
     aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 3, winkel: bogen(20), frequenz: 2, rand: 0 })),
+  },
+  {
+    id: "reiben-rutsche", name: "Reiben: Glas und Seide laden sich auf", icon: "🪄",
+    beschreibung: "Ein Seidentuch rutscht an einem schrägen Glasstab entlang. Glas steht in der Spannungsreihe weiter oben und wird positiv, Seide negativ — gleich viel, nur getrennt. Das Elektroskop schlägt aus, sobald das Tuch weg ist.",
+    aufbau: umDenUrsprung(reibenRutsche(0, 0, true)),
+  },
+  {
+    id: "reiben-minus", name: "Reiben: Hartgummi und Fell (Stab negativ)", icon: "🧣",
+    beschreibung: "Dieselbe Rutsche, aber mit Hartgummi und Fell. Fell steht in der Spannungsreihe weiter oben als Hartgummi: jetzt wird der Stab negativ und das Tuch positiv. Tausch im Versuch die Stoffe und sieh, wie sich die Vorzeichen drehen.",
+    aufbau: umDenUrsprung(reibenRutsche(2, 2, false)),
+  },
+  {
+    id: "reiben-hand", name: "Reiben von Hand: Tuch über den Stab ziehen", icon: "🖐️",
+    beschreibung: "Zieh im Versuch das Tuch mit dem Zeiger hin und her über den Stab. Mit jedem Strich wächst die Ladung bis zur Grenze der Spannungsreihe. Elektroskop und Papierschnipsel zeigen, dass der Stab geladen ist.",
+    aufbau: umDenUrsprung(reibenHand()),
   },
   {
     id: "schwingkreis", name: "Schwingkreis: Kondensator und Spule schwingen", icon: "🔁",

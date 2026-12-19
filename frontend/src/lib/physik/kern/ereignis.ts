@@ -16,6 +16,7 @@
 import type { Punkt } from "../typen";
 import { formatiere } from "../einheiten";
 import { istKondensator } from "./kondensator";
+import { E_LADUNG } from "./reibung";
 import type { Aufbau } from "./modell";
 import { UMGEBUNG } from "./waerme";
 import { verdampfungswaerme } from "./gas";
@@ -111,7 +112,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", carnotmaschine: "Carnot-Maschine", kondensator: "Kondensator", plattenkondensator: "Plattenkondensator", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", carnotmaschine: "Carnot-Maschine", kondensator: "Kondensator", plattenkondensator: "Plattenkondensator", reibstab: "Reibstab", reibtuch: "Reibtuch", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -1173,6 +1174,30 @@ export class Beobachter {
             rechnung: influenz
               ? { formel: "p = α·E, F = ½·α·∇|E|²", eingesetzt: "das Feld verschiebt die Ladungen im neutralen Körper; der Dipol wird zur stärkeren Stelle gezogen", ergebnis: `${zahl(fe.gesamt)} N` }
               : { formel: "F = k · Q₁ · Q₂ / r²", eingesetzt: "k = 9·10⁹ N·m²/C²; gleiche Vorzeichen stoßen sich ab, verschiedene ziehen sich an", ergebnis: `${zahl(fe.coulomb)} N` },
+          });
+        }
+      }
+      // Reibungselektrizität: das Tuch gleitet am Stab, die Ladung trennt sich nach der Spannungsreihe.
+      if (teil.art === "reibstab") {
+        const r = welt.reibung(teil.id);
+        if (r && r.qMax > 0 && this.flanke(`reibe:${teil.id}`, r.anteil, [0.5, 0.2])) {
+          const qs = welt.ladung(teil.id), qt = welt.ladung(r.tuch);
+          const stabPlus = qs > 0;
+          mach({
+            art: "ladung", ort: this.ort(welt, teil.id), von: teil.id, nach: r.tuch,
+            titel: `${this.name(teil.id)} und ${this.name(r.tuch)} laden sich durch Reiben auf: Stab ${stabPlus ? "positiv" : "negativ"}`,
+            werte: [
+              { name: `Ladung ${this.name(teil.id)} (${r.stabStoff})`, wert: qs, einheit: "nC" },
+              { name: `Ladung ${this.name(r.tuch)} (${r.tuchStoff})`, wert: qt, einheit: "nC" },
+              { name: "Summe der Ladungen", wert: qs + qt, einheit: "nC" },
+              { name: "Reibweg", wert: r.weg, einheit: "m" },
+              { name: "Überschüssige Elektronen", wert: Math.abs(qs * 1e-9) / E_LADUNG, einheit: "" },
+            ],
+            rechnung: {
+              formel: "Spannungsreihe: der Stoff weiter oben gibt Elektronen ab (+), der weiter unten nimmt sie auf (−);   Q_Stab + Q_Tuch = 0",
+              eingesetzt: `${r.stabStoff} gegen ${r.tuchStoff}: ${Math.abs(r.stufen)} Stufen auseinander, höchstens ±${zahl(r.qMax)} nC`,
+              ergebnis: `${r.stabStoff} wird ${stabPlus ? "positiv" : "negativ"}, ${r.tuchStoff} ${stabPlus ? "negativ" : "positiv"}; ${zahl(Math.abs(qs * 1e-9) / E_LADUNG)} Elektronen mehr oder weniger — die Ladung ist nur getrennt, nicht erzeugt`,
+            },
           });
         }
       }
