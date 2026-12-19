@@ -74,6 +74,17 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     g("volumen", "Gasvolumen", "m^3", w => w.gas(t.id)?.volumen, "V = A · h"),
     g("kolben", "Kolbenhöhe", "m", w => w.gas(t.id)?.h),
     g("arbeit", "Arbeit des Gases", "J", w => w.gas(t.id)?.arbeit, "W = ∫ p dV"),
+  ] : t.art === "dampfzylinder" ? [
+    g("druck", "Druck im Zylinder", "Pa", w => w.gas(t.id)?.druck, "p = p_Luft + p_Dampf"),
+    g("dampfdruck", "Dampfdruck", "Pa", w => w.gas(t.id)?.dampf?.pDampf, "p_D(T) nach Antoine"),
+    g("kolben", "Kolbenhöhe", "m", w => w.gas(t.id)?.h),
+    g("arbeit", "Arbeit des Dampfes", "J", w => w.gas(t.id)?.arbeit, "W = ∫ p dV"),
+    g("zugefuehrt", "Zugeführte Wärme", "J", w => w.gas(t.id)?.dampf?.waerme),
+    g("verdampfung", "Verdampfungsleistung", "W", w => w.gas(t.id)?.dampf?.verdampfung, "P = L · Δn / Δt"),
+    g("wirkungsgrad", "Wirkungsgrad", "", w => {
+      const z = w.gas(t.id), m = (t.werte.last ?? 0) + 0.05;
+      return z?.dampf && z.dampf.waerme > 1 ? Math.max(0, m * 9.81 * (z.h - z.start)) / z.dampf.waerme : undefined;
+    }, "η = m·g·Δh / Q", "%"),
   ] : [];
   const schall = t.art === "mikrofon" ? [
     g("pegel", "Schallpegel", "dB", w => w.hoert(t.id)?.pegel, "L = 10 · lg(I / I₀)"),

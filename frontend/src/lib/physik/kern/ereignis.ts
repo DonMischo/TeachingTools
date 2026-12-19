@@ -16,6 +16,7 @@
 import type { Punkt } from "../typen";
 import type { Aufbau } from "./modell";
 import { UMGEBUNG } from "./waerme";
+import { verdampfungswaerme } from "./gas";
 import type { Welt } from "./welt";
 
 export type EreignisArt =
@@ -69,6 +70,8 @@ export const SCHWELLE = {
   feldPause: 3,
   /** Gas: Kolben ab 1 cm von der Anfangshöhe, wieder scharf unter 3 mm. */
   gasHub: [0.01, 0.003] as const,
+  /** Sieden: der Dampfdruck erreicht 98 % des Außendrucks, wieder scharf unter 90 %. */
+  siedet: [0.98, 0.9] as const,
   /** Lautsprecher: ab 0,1 mW Schallleistung. */
   spielt: [1e-4, 2e-5] as const,
   /** Mikrofon: ab 50 dB, wieder scharf unter 40 dB. */
@@ -97,7 +100,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  gaszylinder: "Gaszylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -367,6 +370,57 @@ export class Beobachter {
               ergebnis: `≈ ${zahl(p.start * 2 ** (-t / t12))} Kerne erwartet, ${zahl(p.kerne)} gezählt`,
             },
           });
+        }
+      }
+
+      // Dampf: das Wasser siedet, und der Dampf hebt den Kolben.
+      if (teil.art === "dampfzylinder") {
+        const gz = welt.gas(teil.id);
+        const dm = gz?.dampf;
+        if (gz && dm) {
+          // Es siedet, sobald der Dampfdruck den Druck von außen erreicht: Luft plus Last auf dem Kolben.
+          const masse = (welt.teilWert(teil.id, "last") ?? teil.werte.last ?? 0) + 0.05;
+          const aussen = 101325 + masse * 9.81 / gz.flaeche;
+          const anteil = dm.pDampf / aussen;
+          const wasser = dm.nWasser - dm.nDampf > 1e-9;
+          if (this.flanke(`siedet:${teil.id}`, wasser ? anteil : 0, SCHWELLE.siedet)) {
+            mach({
+              art: "waerme", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: Das Wasser siedet`,
+              werte: [
+                { name: "Temperatur", wert: gz.temperatur, einheit: "K" },
+                { name: "Dampfdruck", wert: dm.pDampf, einheit: "Pa" },
+                { name: "Verdampfungsleistung", wert: dm.verdampfung, einheit: "W" },
+                { name: "Zugeführte Wärme", wert: dm.waerme, einheit: "J" },
+              ],
+              rechnung: {
+                formel: "Sieden, wenn p_D(T) = p_außen (Antoine); Wärme zum Verdampfen: Q = L · n",
+                eingesetzt: `p_D(${zahl(gz.temperatur)} K) = ${zahl(dm.pDampf)} Pa ≈ ${zahl(gz.druck)} Pa, L = ${zahl(verdampfungswaerme(gz.temperatur) / 1000)} kJ/mol`,
+                ergebnis: `die Temperatur bleibt bei ${zahl(gz.temperatur - 273.15)} °C, bis das Wasser verdampft ist`,
+              },
+            });
+          }
+          const hub = gz.h - gz.start;
+          for (const [vorzeichen, titel] of [[1, "Dampf hebt den Kolben"], [-1, "Dampf kondensiert, der Kolben sinkt"]] as const) {
+            if (!this.flanke(`dampf${vorzeichen}:${teil.id}`, vorzeichen * hub, SCHWELLE.gasHub)) continue;
+            const last = ((welt.teilWert(teil.id, "last") ?? teil.werte.last ?? 0) + 0.05);
+            const nutz = Math.max(0, last * 9.81 * hub);
+            mach({
+              art: "druck", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: ${titel}`,
+              werte: [
+                { name: "Druck", wert: gz.druck, einheit: "Pa" },
+                { name: "Temperatur", wert: gz.temperatur, einheit: "K" },
+                { name: "Arbeit des Dampfes", wert: gz.arbeit, einheit: "J" },
+                { name: "Zugeführte Wärme", wert: dm.waerme, einheit: "J" },
+              ],
+              rechnung: {
+                formel: "Wirkungsgrad η = m · g · Δh / Q  (Obergrenze: Carnot, 1 − T_kalt / T_heiß)",
+                eingesetzt: `η = ${zahl(last)} kg · 9,81 · ${zahl(hub * 100)} cm / ${zahl(dm.waerme)} J; Carnot ≤ ${zahl(100 * (1 - 293.15 / Math.max(293.16, gz.temperatur)))} %`,
+                ergebnis: `η = ${zahl(dm.waerme > 1 ? 100 * nutz / dm.waerme : 0)} %`,
+              },
+            });
+          }
         }
       }
 

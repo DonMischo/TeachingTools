@@ -310,6 +310,22 @@ export const TEILE: TeilTyp[] = [
     formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "durchmesser", 0.06) + 0.02, h: w(t, "laenge", 0.2) + 0.02 }],
     volumen: t => (Math.PI / 4) * w(t, "durchmesser", 0.06) ** 2 * w(t, "laenge", 0.2),
   },
+  // Dampf: wie der Gaszylinder, aber mit Wasser auf dem Boden. Siehe `gas.ts`.
+  {
+    art: "dampfzylinder",
+    name: "Dampfzylinder",
+    icon: "♨️",
+    parameter: [
+      { schluessel: "durchmesser", name: "Durchmesser", einheit: "m", standard: 0.08, min: 0.04, max: 0.15 },
+      { schluessel: "laenge", name: "Länge des Zylinders", einheit: "m", standard: 0.4, min: 0.1, max: 0.6 },
+      { schluessel: "wasser", name: "Wasser im Zylinder", einheit: "kg", standard: 0.001, min: 0.0002, max: 0.003 },
+      { schluessel: "last", name: "Last auf dem Kolben", einheit: "kg", standard: 1, min: 0, max: 20, bedienung: true },
+      { schluessel: "heizung", name: "Heizleistung", einheit: "W", standard: 0, min: 0, max: 300, bedienung: true },
+      { ...MASSE_VORGABE, standard: 0.02 },
+    ],
+    formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "durchmesser", 0.08) + 0.02, h: w(t, "laenge", 0.4) + 0.02 }],
+    volumen: t => (Math.PI / 4) * w(t, "durchmesser", 0.08) ** 2 * w(t, "laenge", 0.4),
+  },
   // Schall: siehe `schall.ts`.
   elektrisch("lautsprecher", "Lautsprecher", "🔊", 0.1, 0.1, 0.4, [
     { schluessel: "widerstand", name: "Widerstand", einheit: "Ohm", standard: 8, min: 1, max: 100 },
@@ -547,7 +563,7 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   // den man einstellt — sie haben deshalb gar keine Werkstoffwahl.
   if (istElektrisch(t.art)) return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
-  if (t.art === "gaszylinder") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };
+  if (t.art === "gaszylinder" || t.art === "dampfzylinder") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };
   if (t.art === "stimmgabel") return { reibung: 0.4, sprung: 0.1, farbe: "#cbd5e1" };
   if (t.art === "mikrofon") return { reibung: 0.5, sprung: 0.1, farbe: "#334155" };
   if (t.art === "ladung") return { reibung: 0.3, sprung: 0.2, farbe: "#facc15" };

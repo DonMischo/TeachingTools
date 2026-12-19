@@ -403,6 +403,21 @@ function gaskolben(): Aufbau {
 }
 
 /**
+ * Dampfmaschine: ein Gramm Wasser im Zylinder, 150 W darunter, ein Kilo auf dem Kolben.
+ *
+ * Luft ist keine im Zylinder, der Kolben liegt auf dem Wasser. Erst steigt die
+ * Temperatur. Sobald der Dampfdruck den Außendruck erreicht, siedet das Wasser: die Temperatur bleibt stehen, die ganze Heizleistung geht in die
+ * Verdampfungswärme, und der Dampf drückt den Kolben mit der Last nach oben. Ist das
+ * Wasser verdampft, wird der Dampf wie ein Gas heißer.
+ */
+function dampfmaschine(): Aufbau {
+  let a = neuerAufbau();
+  const z = teil(a, "dampfzylinder", { x: 0, y: 1.2 }, { heizung: 150, last: 1 });
+  a = festAnDieWand(z.aufbau, z.id, { x: 0, y: 1.2 });
+  return a;
+}
+
+/**
  * Resonanz: ein Lautsprecher spielt 440 Hz, zwei Stimmgabeln hören zu.
  *
  * Die linke Gabel hat genau 440 Hz — sie nimmt aus dem Schall Leistung auf, schwingt
@@ -482,6 +497,11 @@ function zaehlrohrAmPraeparat(): Aufbau {
 }
 
 export const BAUPLAENE: Bauplan[] = [
+  {
+    id: "dampfmaschine", name: "Dampfmaschine", icon: "♨️",
+    beschreibung: "Ein Gramm Wasser wird geheizt. Bei 100 °C siedet es, die Temperatur bleibt stehen, und der Dampf hebt Kolben und Last. Stell die Heizung oder die Last um.",
+    aufbau: umDenUrsprung(dampfmaschine()),
+  },
   {
     id: "gaskolben", name: "Gas hebt ein Gewicht", icon: "🧯",
     beschreibung: "Geheiztes Gas dehnt sich aus und hebt den belasteten Kolben: V/T bleibt gleich. Stell im Versuch die Last um — p·V bleibt gleich.",

@@ -488,7 +488,13 @@ export class Welt {
     if (!this.schall.leer) {
       this.schall.rechne(TAKT, id => this.magnetLage(id).pos, id => Math.abs(this.kreis.messung(id).leistung), (id, k) => this.teilWert(id, k));
     }
-    if (!this.gasWelt.leer) this.gasWelt.rechne(TAKT, id => this.waerme.temperatur(id), (id, k) => this.teilWert(id, k));
+    if (!this.gasWelt.leer) {
+      this.gasWelt.rechne(
+        TAKT, id => this.waerme.temperatur(id), (id, k) => this.teilWert(id, k),
+        // Der Dampfzylinder rechnet seine Wärme selbst: Heizung plus aufgenommenes Licht.
+        id => (this.teilWert(id, "heizung") ?? 0) + this.optik.aufgenommen(id),
+      );
+    }
     if (!this.radioaktiv.leer) this.radioaktiv.rechne(TAKT, Math.round(1 / TAKT));
     // Licht braucht keine Zeit: die Bahnen werden bei jedem Takt neu verfolgt,
     // und wo ein Strahl endet, steht schon die nächste Wärmequelle.
@@ -871,12 +877,13 @@ export class Welt {
 
   /** Die Temperatur eines Teils in Kelvin. */
   temperatur(teil: string): number {
-    return this.waerme.temperatur(teil);
+    return this.gasWelt.gas(teil)?.dampf ? this.gasWelt.gas(teil)!.temperatur : this.waerme.temperatur(teil);
   }
 
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
   uebertemperatur(teil: string): number {
-    return this.waerme.uebertemperatur(teil);
+    const z = this.gasWelt.gas(teil);
+    return z?.dampf ? z.temperatur - 293.15 : this.waerme.uebertemperatur(teil);
   }
 
   /** Die gespeicherte Wärme eines Teils über der Umgebung, in Joule. */

@@ -51,7 +51,7 @@ export interface Bild {
   /** Die Schallleistung, die ein Teil gerade abgibt, in Watt — daraus werden die Wellenringe. */
   schall?: (id: string) => number | undefined;
   /** Gas im Zylinder: Kolbenhöhe über dem Boden in m und Temperatur in K. */
-  gas?: (id: string) => { h: number; temperatur: number } | undefined;
+  gas?: (id: string) => { h: number; temperatur: number; fluessig?: number } | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
   uebertemperatur?: (id: string) => number;
   /** Die Strahlbahnen des Augenblicks. */
@@ -217,7 +217,7 @@ export class Buehne {
   private statik: {
     ladung?: (id: string) => number | undefined; ausschlag?: (id: string) => number | undefined;
     schall?: (id: string) => number | undefined;
-    gas?: (id: string) => { h: number; temperatur: number } | undefined;
+    gas?: (id: string) => { h: number; temperatur: number; fluessig?: number } | undefined;
     wert?: (teil: string, schluessel: string) => number | undefined;
   } = {};
 
@@ -561,7 +561,7 @@ export class Buehne {
         }
       }
       // Gaszylinder: Gasfüllung bis zum Kolben (rötlicher, wenn wärmer), Kolben mit Last darüber.
-      if (t.art === "gaszylinder" && f.art === "kasten") {
+      if ((t.art === "gaszylinder" || t.art === "dampfzylinder") && f.art === "kasten") {
         const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
         const zustand = this.statik.gas?.(t.id);
         const lang = t.werte.laenge ?? 0.2, d = t.werte.durchmesser ?? 0.06;
@@ -573,7 +573,14 @@ export class Buehne {
           g.poly(p.flatMap(q => [q.x, q.y])).fill({ color: farbe, alpha });
         };
         const boden = -lang / 2;
-        flaeche(boden, boden + h, warm > 0.05 ? 0xf97316 : 0x7dd3fc, 0.25 + 0.4 * warm);
+        if (t.art === "dampfzylinder") {
+          // Dampf: hell und dunstig über dem Wasser; das Wasser schrumpft, wenn es verdampft.
+          flaeche(boden, boden + h, 0xe2e8f0, 0.12 + 0.18 * warm);
+          const fl = zustand?.fluessig ?? 1;
+          if (fl > 0.001) flaeche(boden, boden + 0.012 + 0.04 * fl, 0x38bdf8, 0.75);
+        } else {
+          flaeche(boden, boden + h, warm > 0.05 ? 0xf97316 : 0x7dd3fc, 0.25 + 0.4 * warm);
+        }
         const kolbenOben = boden + h + 0.012;
         flaeche(boden + h, kolbenOben, 0xcbd5e1, 1);
         // Die Last als Klotz auf dem Kolben, Höhe nach Masse.
