@@ -294,6 +294,45 @@ export const TEILE: TeilTyp[] = [
     { schluessel: "nennleistung", name: "Volle Helligkeit bei", einheit: "W", standard: 0.04, min: 0.005, max: 1 },
     WIRKUNGSGRAD(0.25),
   ]),
+  // Elektrostatik: Ladungen in nC, siehe `elektrostatik.ts`.
+  {
+    art: "ladung",
+    name: "Geladene Kugel",
+    icon: "🟡",
+    parameter: [
+      { schluessel: "durchmesser", name: "Durchmesser", einheit: "m", standard: 0.04, min: 0.01, max: 0.2 },
+      { schluessel: "ladung", name: "Ladung", einheit: "", standard: 100, min: -1000, max: 1000, bedienung: true },
+      { ...MASSE_VORGABE, standard: 0.005 },
+    ],
+    formen: t => [{ art: "kreis", mitte: { x: 0, y: 0 }, r: w(t, "durchmesser", 0.04) / 2 }],
+    volumen: t => (Math.PI / 6) * w(t, "durchmesser", 0.04) ** 3,
+  },
+  {
+    art: "schnipsel",
+    name: "Papierschnipsel",
+    icon: "📄",
+    parameter: [
+      { schluessel: "breite", name: "Breite", einheit: "m", standard: 0.03, min: 0.01, max: 0.1 },
+      { ...MASSE_VORGABE, standard: 0.0002 },
+    ],
+    formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "breite", 0.03), h: 0.003 }],
+    volumen: t => w(t, "breite", 0.03) * 0.003 * 0.02,
+  },
+  {
+    art: "elektroskop",
+    name: "Elektroskop",
+    icon: "🧪",
+    parameter: [
+      { schluessel: "ladung", name: "Eigene Ladung", einheit: "", standard: 0, min: -1000, max: 1000, bedienung: true },
+      {
+        schluessel: "geerdet", name: "Erdung", einheit: "", standard: 0, min: 0, max: 1, bedienung: true,
+        optionen: [{ wert: 0, name: "frei" }, { wert: 1, name: "geerdet" }],
+      },
+      { ...MASSE_VORGABE, standard: 0.5 },
+    ],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.1, h: 0.18 }],
+    volumen: () => 0.1 * 0.18 * 0.06,
+  },
   elektrisch("strahler", "Strahler", "🔦", 0.1, 0.06, 0.15, [
     { schluessel: "widerstand", name: "Widerstand", einheit: "Ohm", standard: 5, min: 0.5, max: 500 },
     WIRKUNGSGRAD(0.6),
@@ -466,6 +505,9 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   // den man einstellt — sie haben deshalb gar keine Werkstoffwahl.
   if (istElektrisch(t.art)) return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
+  if (t.art === "ladung") return { reibung: 0.3, sprung: 0.2, farbe: "#facc15" };
+  if (t.art === "schnipsel") return { reibung: 0.6, sprung: 0.05, farbe: "#f5f5f4" };
+  if (t.art === "elektroskop") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };
   if (t.art === "praeparat") return { reibung: 0.5, sprung: 0.1, farbe: "#a3e635" };
   if (t.art === "zaehlrohr") return { reibung: 0.5, sprung: 0.1, farbe: "#64748b" };
   if (t.art === "glocke") return { reibung: 0.3, sprung: 0.3, farbe: "#fbbf24" };

@@ -67,6 +67,10 @@ export const SCHWELLE = {
   magnet: [0.05, 0.02] as const,
   /** Ein Pendel am Magneten schaltet ständig an und aus: je Teil höchstens alle so viele Sekunden. */
   feldPause: 3,
+  /** Elektrische Kraft auf ein Teil: ab 2 mN, wieder scharf unter 1 mN. */
+  elektroKraft: [0.002, 0.001] as const,
+  /** Ausschlag eines Elektroskop-Blättchens: ab 10°, wieder scharf unter 5°. */
+  ausschlag: [0.1745, 0.0873] as const,
   /** Zählrohr: ab 5 Impulsen je Sekunde, wieder scharf unter 2. */
   zaehlrate: [5, 2] as const,
 };
@@ -85,6 +89,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
+  diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
 /** Die Schallgeschwindigkeit in Luft bei 20 °C, in m/s. */
@@ -188,6 +193,22 @@ export class Beobachter {
           titel: "Verbindung reißt",
           werte: [{ name: "Kraft", wert: e.kraft, einheit: "N" }],
           rechnung: { formel: "F ≥ F_Bruch", eingesetzt: `${zahl(e.kraft)} N ≥ Bruchkraft`, ergebnis: "reißt" },
+        });
+      } else if (e.art === "ladung") {
+        const [qa, qb] = e.vorher, [na, nb] = e.nachher;
+        mach({
+          art: "ladung", ort: e.ort, von: e.a, nach: e.b,
+          titel: `Ladung gleicht sich aus: ${this.name(e.a)} und ${this.name(e.b)}`,
+          werte: [
+            { name: "Ladung vorher", wert: qa + qb, einheit: "nC" },
+            { name: `${this.name(e.a)} danach`, wert: na, einheit: "nC" },
+            { name: `${this.name(e.b)} danach`, wert: nb, einheit: "nC" },
+          ],
+          rechnung: {
+            formel: "Q = Q₁ + Q₂ bleibt; Q₁ : Q₂ = C₁ : C₂ = R₁ : R₂",
+            eingesetzt: `${zahl(qa)} nC + ${zahl(qb)} nC = ${zahl(qa + qb)} nC`,
+            ergebnis: `${zahl(na)} nC und ${zahl(nb)} nC`,
+          },
         });
       } else {
         mach({
@@ -335,6 +356,46 @@ export class Beobachter {
               formel: "N(t) = N₀ · 2^(−t/T½)",
               eingesetzt: `${zahl(p.start)} · 2^(−${zahl(t)} s / ${zahl(t12)} s)`,
               ergebnis: `≈ ${zahl(p.start * 2 ** (-t / t12))} Kerne erwartet, ${zahl(p.kerne)} gezählt`,
+            },
+          });
+        }
+      }
+
+      // Elektrostatik: eine Kraft zwischen Ladungen oder auf ein influenziertes Leichtgewicht.
+      if (teil.art === "ladung" || teil.art === "schnipsel") {
+        const fe = welt.elektroKraft(teil.id);
+        if (fe.gesamt > 0 && this.ruhig(`ladung:${teil.id}`, t) && this.flanke(`ladung:${teil.id}`, fe.gesamt, SCHWELLE.elektroKraft)) {
+          this.zuletzt.set(`ladung:${teil.id}`, t);
+          const q = welt.ladung(teil.id);
+          const influenz = fe.coulomb < fe.gesamt * 0.5;
+          mach({
+            art: "ladung", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: influenz ? `${this.name(teil.id)} wird influenziert` : `Coulomb-Kraft auf ${this.name(teil.id)}`,
+            werte: [
+              { name: "Kraft", wert: fe.gesamt, einheit: "N" },
+              ...(teil.art === "ladung" ? [{ name: "Ladung", wert: q, einheit: "nC" }] : []),
+            ],
+            rechnung: influenz
+              ? { formel: "p = α·E, F = ½·α·∇|E|²", eingesetzt: "das Feld verschiebt die Ladungen im neutralen Körper; der Dipol wird zur stärkeren Stelle gezogen", ergebnis: `${zahl(fe.gesamt)} N` }
+              : { formel: "F = k · Q₁ · Q₂ / r²", eingesetzt: "k = 9·10⁹ N·m²/C²; gleiche Vorzeichen stoßen sich ab, verschiedene ziehen sich an", ergebnis: `${zahl(fe.coulomb)} N` },
+          });
+        }
+      }
+      if (teil.art === "elektroskop") {
+        const z = welt.elektroskop(teil.id);
+        if (z && this.flanke(`ausschlag:${teil.id}`, z.ausschlag, SCHWELLE.ausschlag)) {
+          mach({
+            art: "ladung", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)} schlägt aus`,
+            werte: [
+              { name: "Spannung gegen die Umgebung", wert: z.spannung, einheit: "V" },
+              { name: "Ladung auf den Blättchen", wert: z.qBlatt / 1e-9, einheit: "nC" },
+              { name: "Ausschlag", wert: z.ausschlag * 180 / Math.PI, einheit: "°" },
+            ],
+            rechnung: {
+              formel: "V = V_außen + Q/C,  sin²θ·tanθ = k·(q/2)² / (4L²·m·g)",
+              eingesetzt: "beide Blättchen tragen gleiche Ladung und stoßen sich ab, bis die Gewichtskraft gegenhält",
+              ergebnis: `${zahl(z.ausschlag * 180 / Math.PI)} °`,
             },
           });
         }

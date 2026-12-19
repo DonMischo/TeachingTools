@@ -132,6 +132,7 @@ describe("Bauplan und Ereignisse", () => {
       const w = new Welt(p.aufbau);
       for (let i = 0; i < 30; i++) w.schritt();
       expect(Number.isFinite(w.t)).toBe(true);
+      w.zerstoere();
     }
   });
 });

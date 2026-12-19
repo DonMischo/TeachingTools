@@ -31,6 +31,7 @@ import { Optik, istLeuchte, type Strahlstueck } from "./optik";
 import { Waermenetz } from "./waerme";
 import { Magnetik, gesamtFeld, type Dipol } from "./magnetik";
 import { Radioaktiv } from "./radioaktiv";
+import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
 
 /** Aufsummierte Energieflüsse, in Joule. */
@@ -92,7 +93,8 @@ export interface TeilZustand {
 export type Ereignis =
   | { art: "stoss"; a: string; b: string; ort: Punkt; tempo: number; t: number }
   | { art: "bruch"; verbinder: string; kraft: number; ort: Punkt; t: number }
-  | { art: "geloest"; verbinder: string; ort: Punkt; t: number };
+  | { art: "geloest"; verbinder: string; ort: Punkt; t: number }
+  | { art: "ladung"; a: string; b: string; ort: Punkt; vorher: [number, number]; nachher: [number, number]; t: number };
 
 const vec = (p: Punkt) => new b2.b2Vec2(p.x, p.y);
 
@@ -152,6 +154,9 @@ export class Welt {
   private bimetalle = new Map<string, { gelenk: b2JointId; schnappt: boolean }>();
   private magnetik: Magnetik;
   private radioaktiv: Radioaktiv;
+  private elektro: Elektrostatik;
+  private elektroWirkung = new Map<string, Wirkung>();
+  private elektroskopZustand = new Map<string, { spannung: number; ausschlag: number; qBlatt: number }>();
   private magnetEmk = new Map<string, number>();
   private magnetFluss = new Map<string, number>();
   private magnetKraefte = new Map<string, { f: Punkt; moment: number }>();
@@ -187,6 +192,7 @@ export class Welt {
     this.kreis = new Stromkreis(aufbau);
     this.magnetik = new Magnetik(aufbau);
     this.radioaktiv = new Radioaktiv(aufbau, id => this.magnetLage(id).pos);
+    this.elektro = new Elektrostatik(aufbau);
     this.waerme = new Waermenetz(aufbau);
     this.optik = new Optik(aufbau);
     // Ein Motor gibt sein Moment über die Achse ab, die an ihm sitzt — das
@@ -472,6 +478,7 @@ export class Welt {
     this.induziereMagnetismus();
     this.treibeMotoren();
     this.wirkeMagnetismus();
+    this.wirkeElektrostatik();
     if (!this.radioaktiv.leer) this.radioaktiv.rechne(TAKT, Math.round(1 / TAKT));
     // Licht braucht keine Zeit: die Bahnen werden bei jedem Takt neu verfolgt,
     // und wo ein Strahl endet, steht schon die nächste Wärmequelle.
@@ -697,6 +704,66 @@ export class Welt {
       if (k.moment) b2.b2Body_ApplyTorque(koerper, k.moment, true);
     }
   }
+
+  /**
+   * Elektrostatik: erst die Ladung gleichen (Berührung, Erdung), dann die Kräfte
+   * des Feldes. Die Ladung selbst steht im Bedienwert »ladung« (in nC) — so bleibt
+   * sie erhalten, wenn man im Versuch daran dreht, und der Inspektor zeigt sie.
+   */
+  private wirkeElektrostatik() {
+    if (this.elektro.leer) return;
+    const lage = (id: string) => this.magnetLage(id).pos;
+    const q = (id: string) => this.teilWert(id, "ladung") ?? 0;
+
+    // Berührende Leiter teilen sich die Ladung im Verhältnis ihrer Kapazitäten (∝ Radius).
+    for (const [a, b] of this.elektro.beruehrungen(lage)) {
+      const qa = q(a.id), qb = q(b.id);
+      const ca = kapazitaet(radiusLadung(a)), cb = kapazitaet(radiusLadung(b));
+      const summe = qa + qb;
+      const na = (summe * ca) / (ca + cb), nb = summe - na;
+      if (Math.abs(na - qa) < 1e-9) continue;
+      this.setzeTeilWert(a.id, { ladung: na });
+      this.setzeTeilWert(b.id, { ladung: nb });
+      if (Math.abs(na - qa) > Math.max(0.5, 0.02 * Math.max(Math.abs(qa), Math.abs(qb)))) {
+        const pa = lage(a.id), pb = lage(b.id);
+        this.ereignisse.push({
+          art: "ladung", a: a.id, b: b.id, ort: { x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2 },
+          vorher: [qa, qb], nachher: [na, nb], t: this.zeit,
+        });
+      }
+    }
+
+    // Erden: das Potential des Elektroskops wird null, also bleibt q_eigen = −C·V_außen.
+    for (const e of this.elektro.alleElektroskope) {
+      if ((this.teilWert(e.id, "geerdet") ?? 0) < 0.5) continue;
+      const quellen = this.elektro.quellen(lage, q);
+      const v = this.elektro.aeusseresPotential(quellen, e, lage);
+      this.setzeTeilWert(e.id, { ladung: (-kapazitaet(R_ELEKTROSKOP) * v) / NC });
+    }
+
+    const quellen = this.elektro.quellen(lage, q);
+    for (const e of this.elektro.alleElektroskope) {
+      const spannung = this.elektro.spannung(quellen, e, lage, q(e.id));
+      const qBlatt = kapazitaet(R_ELEKTROSKOP) * spannung;
+      this.elektroskopZustand.set(e.id, { spannung, qBlatt, ausschlag: blattwinkel(qBlatt) });
+    }
+
+    this.elektroWirkung = this.elektro.kraefte(lage, q);
+    for (const [id, w] of this.elektroWirkung) {
+      const koerper = this.koerper.get(id);
+      if (koerper) b2.b2Body_ApplyForceToCenter(koerper, vec(w.f), true);
+    }
+  }
+
+  /** Die Ladung eines Teils in nC (Bedienwert). */
+  ladung(id: string): number { return this.teilWert(id, "ladung") ?? 0; }
+  /** Die elektrische Kraft auf ein Teil: Gesamt und davon Coulomb, in Newton. */
+  elektroKraft(id: string): { gesamt: number; coulomb: number } {
+    const w = this.elektroWirkung.get(id);
+    return w ? { gesamt: Math.hypot(w.f.x, w.f.y), coulomb: Math.hypot(w.coulomb.x, w.coulomb.y) } : { gesamt: 0, coulomb: 0 };
+  }
+  /** Das Elektroskop: Spannung gegen die Umgebung, Ladung auf den Blättchen, Ausschlag eines Blättchens in rad. */
+  elektroskop(id: string) { return this.elektroskopZustand.get(id); }
 
   /** Das Präparat: Kerne übrig, Kerne zu Beginn, Zerfälle bisher. */
   praeparat(id: string) { return this.radioaktiv.praeparat(id); }

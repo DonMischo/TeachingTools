@@ -388,6 +388,41 @@ function kompass(): Aufbau {
 }
 
 /**
+ * Geladene Kugel über Papierschnipseln: der Klassiker der Elektrostatik.
+ *
+ * Die Kugel trägt 60 nC, die Schnipsel sind neutral. Trotzdem springen sie hoch:
+ * das Feld verschiebt die Ladungen in ihnen (Influenz), und der entstandene Dipol
+ * wird zur stärkeren Feldstelle gezogen. Dreh die Ladung auf −60 nC — es ändert
+ * sich nichts, denn beide Vorzeichen influenzieren.
+ */
+function schnipselSpringen(): Aufbau {
+  let a = neuerAufbau();
+  const brett = teil(a, "brett", { x: 0, y: 1 }, { laenge: 0.3, dicke: 0.02, stoff: 0 });
+  a = festAnDieWand(brett.aufbau, brett.id, { x: 0, y: 1 });
+  for (const x of [-0.04, 0.03]) a = teil(a, "schnipsel", { x, y: 1.0115 }).aufbau;
+  const kugel = teil(a, "ladung", { x: 0, y: 1.115 }, { ladung: 60, durchmesser: 0.04 });
+  a = festAnDieWand(kugel.aufbau, kugel.id, { x: 0, y: 1.115 });
+  return a;
+}
+
+/**
+ * Elektroskop mit geladener Kugel in der Nähe: Influenz ohne Berührung.
+ *
+ * Die Kugel steht 25 cm entfernt, das Elektroskop ist selbst neutral — und schlägt
+ * trotzdem aus, weil sein Potential V = k·Q/r nicht null ist. Schalte im Versuch
+ * die Erdung ein: dann gleicht sich das Potential aus, die Blättchen fallen zusammen,
+ * und das Elektroskop trägt jetzt die entgegengesetzte Ladung.
+ */
+function elektroskopInfluenz(): Aufbau {
+  let a = neuerAufbau();
+  const e = teil(a, "elektroskop", { x: 0, y: 1 });
+  a = festAnDieWand(e.aufbau, e.id, { x: 0, y: 1 });
+  const kugel = teil(a, "ladung", { x: 0.25, y: 1 }, { ladung: 300, durchmesser: 0.04 });
+  a = festAnDieWand(kugel.aufbau, kugel.id, { x: 0.25, y: 1 });
+  return a;
+}
+
+/**
  * Zählrohr vor einem Präparat: Zerfall ist Zufall, aber nicht beliebig.
  *
  * β-Strahler mit 20 000 Kernen und 8 s Halbwertszeit, das Zählrohr 15 cm davor.
@@ -404,6 +439,16 @@ function zaehlrohrAmPraeparat(): Aufbau {
 }
 
 export const BAUPLAENE: Bauplan[] = [
+  {
+    id: "influenz", name: "Papierschnipsel springen", icon: "📄",
+    beschreibung: "Eine geladene Kugel hebt neutrale Schnipsel: Coulomb-Kraft auf die influenzierten Ladungen. Dreh das Vorzeichen — die Schnipsel springen trotzdem.",
+    aufbau: umDenUrsprung(schnipselSpringen()),
+  },
+  {
+    id: "elektroskop", name: "Elektroskop und Influenz", icon: "🧪",
+    beschreibung: "Das neutrale Elektroskop schlägt aus, wenn eine Ladung nah ist. Erde es im Versuch: die Blättchen fallen — und es ist danach umgekehrt geladen.",
+    aufbau: umDenUrsprung(elektroskopInfluenz()),
+  },
   {
     id: "zaehlrohr", name: "Zählrohr am Präparat", icon: "☢️",
     beschreibung: "Ein β-Strahler zerfällt, ein Zählrohr zählt mit. Zerfall ist Zufall: der Zählstand zittert, doch die Hälfte der Kerne ist nach einer Halbwertszeit weg.",

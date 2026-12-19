@@ -80,6 +80,16 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     ];
   }
 
+  const statik = t.art === "ladung" ? [
+    g("ladung", "Ladung", "C", w => w.ladung(t.id) * 1e-9, "Q"),
+    g("fel", "Elektrische Kraft", "N", w => w.elektroKraft(t.id).gesamt),
+  ] : t.art === "schnipsel" ? [
+    g("fel", "Elektrische Kraft", "N", w => w.elektroKraft(t.id).gesamt),
+  ] : t.art === "elektroskop" ? [
+    g("ladung", "Eigene Ladung", "C", w => w.ladung(t.id) * 1e-9),
+    g("spannung", "Spannung gegen die Umgebung", "V", w => w.elektroskop(t.id)?.spannung, "V = V_außen + Q / C"),
+    g("ausschlag", "Ausschlag der Blättchen", "rad", w => w.elektroskop(t.id)?.ausschlag, undefined, "grad"),
+  ] : [];
   const strahlung = t.art === "praeparat" ? [
     g("kerne", "Radioaktive Kerne", "", w => w.praeparat(t.id)?.kerne),
     g("aktivitaet", "Aktivität", "1/s", w => w.aktivitaet(t.id), "A = λ · N"),
@@ -89,6 +99,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
   ] : [];
 
   return [
+    ...statik,
     ...strahlung,
     ...waerme,
     g("y", "Höhe", "m", w => w.zustand(t.id)?.y),

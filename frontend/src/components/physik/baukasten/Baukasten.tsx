@@ -286,6 +286,8 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
     anschluesse: zeigeAnschluesse ? anschluesse(aufbau, lage).map(a => a.welt) : [],
     tafel,
     schaltplan,
+    ladung: id => welt.current?.ladung(id),
+    ausschlag: id => welt.current?.elektroskop(id)?.ausschlag,
     leuchten: id => {
       const t = aufbau.teile.find(x => x.id === id);
       if (t?.art !== "lampe" && t?.art !== "led") return 0;

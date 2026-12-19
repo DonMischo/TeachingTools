@@ -444,6 +444,7 @@ simulationen:
       - Live-Sitzung: die Sterne je Aufgabe erscheinen im Dashboard der Lehrkraft (Spalte »Sterne«, Verlauf); Kettenbörse (🔗) — Schüler·innen teilen ihre Kette mit der Klasse, die anderen sehen Name, Teilezahl und Teilearten und laden sich eine eigene Kopie; ohne Freitext (der Server lehnt alles ab, was nicht aus Kennungen und Zahlen besteht, und streicht den Titel), eine Kette je Person, die Leitung kann entfernen und leeren
       - Radioaktivität: Präparat (Kerne, Halbwertszeit, α/β/γ) und Zählrohr; jeder Zerfall wird ausgewürfelt (fester Zufallsgenerator, darum auch beim Zurückspulen gleich), N(t) = N₀·2^(−t/T½) stimmt im Mittel, die Zählrate fällt mit 1/r², Abschirmung wirkt je nach Strahlungsart; Bauplan Zählrohr am Präparat, Aufgabe »Zähle die Zerfälle«
       - Halbleiter: Diode und Leuchtdiode mit Shockley-Kennlinie (Flussspannung bei 10 mA als Parameter), im Stromlöser per Newton-Verfahren mit gedämpftem Schritt gerechnet; sperrt rückwärts, Spannung bleibt bei viel Strom fast stehen, Bauplan »LED mit Vorwiderstand«, Aufgabe »Lass die LED leuchten«
+      - Elektrostatik: geladene Kugel (±nC, im Versuch verstellbar), Papierschnipsel, Elektroskop; Coulomb-Kraft F = k·Q₁Q₂/r², Influenz (F = ½α∇|E|², Schnipsel mit Gestaltfaktor), Ladungsausgleich bei Berührung nach Kapazität, Elektroskop zeigt sein Potential (Aufladen, Influenz, Erden); Baupläne »Papierschnipsel springen« und »Elektroskop und Influenz«, Aufgabe »Schnipsel zum Springen bringen«
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

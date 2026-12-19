@@ -45,6 +45,9 @@ export interface Bild {
   teilWert?: (teil: string, schluessel: string) => number | undefined;
   /** Wie hell ein Lämpchen brennt: 0 aus, 1 bei Nennleistung. */
   leuchten?: (id: string) => number;
+  /** Elektrostatik: die Ladung eines Teils in nC und der Ausschlag eines Elektroskop-Blättchens in rad. */
+  ladung?: (id: string) => number | undefined;
+  ausschlag?: (id: string) => number | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
   uebertemperatur?: (id: string) => number;
   /** Die Strahlbahnen des Augenblicks. */
@@ -128,6 +131,7 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "batterie") return `U = ${formatiere(t.werte.spannung ?? 0, "V")}`;
   if (t.art === "widerstand" || t.art === "lampe") return `R = ${formatiere(t.werte.widerstand ?? 0, "Ohm")}`;
   if (t.art === "diode" || t.art === "led") return `U_F = ${formatiere(t.werte.fluss ?? 0.7, "V")}`;
+  if (t.art === "ladung") return `Q = ${formatiere((t.werte.ladung ?? 0) * 1e-9, "C")}`;
   if (t.art === "linse") return `f = ${formatiere(t.werte.brennweite ?? 0, "m")}`;
   if (t.art === "motor") return "M";
   if (t.art === "praeparat") return `T½ = ${formatiere(t.werte.halbwertszeit ?? 8, "s")} · ${["α", "β", "γ"][Math.round(t.werte.art ?? 1)] ?? "β"}`;
@@ -204,7 +208,11 @@ export class Buehne {
     this.app.destroy(true, { children: true });
   }
 
+  /** Die Elektrostatik-Werte des laufenden Bildes — der Zeichner reicht sie nicht von Aufruf zu Aufruf weiter. */
+  private statik: { ladung?: (id: string) => number | undefined; ausschlag?: (id: string) => number | undefined } = {};
+
   zeichne(bild: Bild) {
+    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag };
     const tafel: Tafel = bild.tafel ?? "werkbank";
     FARBE = PALETTEN[tafel];
     buchseite = tafel === "schulbuch";
@@ -525,6 +533,37 @@ export class Buehne {
           g.poly(q.flatMap(p => [p.x, p.y])).fill({ color: buchseite ? toene(c, 0.45) : c, alpha: 0.9 });
           const m = eck((x0 + x1) / 2, 0);
           this.beschrifte(buchstabe, { x: m.x, y: m.y - 5 });
+        }
+      }
+
+      // Eine geladene Kugel trägt ihr Vorzeichen — rot plus, blau minus — und glimmt mit der Ladung.
+      if (t.art === "ladung" && f.art === "kreis") {
+        const q = this.statik.ladung?.(t.id) ?? t.werte.ladung ?? 0;
+        const m = zumBild(weltpunkt({ ...t, pos: lage(t).pos, winkel: lage(t).winkel }, f.mitte), blick);
+        const r = f.r * blick.skala;
+        if (q !== 0) {
+          const c = q > 0 ? 0xdc2626 : 0x2563eb;
+          const stark = Math.min(1, Math.abs(q) / 400);
+          for (const [k, a] of [[1.9, 0.12], [1.45, 0.2]] as const) g.circle(m.x, m.y, r * k).fill({ color: c, alpha: a * (0.4 + 0.6 * stark) });
+          const s = r * 0.55, w = Math.max(2, r * 0.18);
+          g.moveTo(m.x - s, m.y).lineTo(m.x + s, m.y).stroke({ width: w, color: c, cap: "round" });
+          if (q > 0) g.moveTo(m.x, m.y - s).lineTo(m.x, m.y + s).stroke({ width: w, color: c, cap: "round" });
+        }
+      }
+      // Das Elektroskop: Kugel oben, Stab, zwei Blättchen, die sich spreizen — um den Winkel aus der Rechnung.
+      if (t.art === "elektroskop" && f.art === "kasten") {
+        const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
+        const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+        const th = this.statik.ausschlag?.(t.id) ?? 0;
+        const stab = [pt(0, f.h * 0.35), pt(0, -f.h * 0.05)];
+        g.moveTo(stab[0].x, stab[0].y).lineTo(stab[1].x, stab[1].y).stroke({ width: 3, color: 0x334155, cap: "round" });
+        const kopf = pt(0, f.h * 0.42);
+        g.circle(kopf.x, kopf.y, 0.05 * blick.skala).fill({ color: 0xcbd5e1 }).stroke({ width: 1.5, color: 0x334155 });
+        const laenge = 0.07;
+        const wurzel = pt(0, -f.h * 0.05);
+        for (const s of [-1, 1]) {
+          const spitze = pt(s * Math.sin(th) * laenge, -f.h * 0.05 - Math.cos(th) * laenge);
+          g.moveTo(wurzel.x, wurzel.y).lineTo(spitze.x, spitze.y).stroke({ width: 2.5, color: 0xd4a017, cap: "round" });
         }
       }
 

@@ -92,7 +92,7 @@ Fakten aus dem Datenbestand:
 | Kapitel | Was fehlt | Aufwand |
 |---|---|---|
 | Magnetismus/Induktion | **da:** Magnet, Spule, Eisenkern, Fluss, ΔΦ/Δt, Lenz (`kern/magnetik.ts`: Dipolmodell, Kraft F = ∇(m·B), Eisen χ = 3, Spule als Quelle mit Innenwiderstand, ein Takt Verzögerung als Selbstinduktion). **Offen:** Trafo, Dynamo-Brücke | mittel |
-| Elektrostatik | Ladung, Elektroskop, Feld (Kl. 8) | klein |
+| Elektrostatik | **da:** Ladung, Coulomb, Influenz, Ladungsausgleich, Elektroskop mit Erdung (`kern/elektrostatik.ts`). **Offen:** Feldlinienbild, Kondensator, Reibungselektrizität (Aufladen durch Reiben) | klein |
 | Wärme | Bimetall, Aggregatzustände, Wasserbad, Wärmeübertragung sichtbar | mittel |
 | Halbleiter | Diode, LED, Solarzelle, LDR als Kennlinien-Bauteile in `netz.ts` | klein |
 | Wellen | 1D-Wellenseil, Interferenz, Töne (Mikrofon, Stimmgabel) | mittel |
