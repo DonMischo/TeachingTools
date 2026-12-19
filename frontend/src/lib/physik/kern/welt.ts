@@ -894,6 +894,19 @@ export class Welt {
   /** Was ein Kondensator gerade speichert: Ladung, Spannung, Energie, Feldstärke. */
   kondensator(id: string): KondensatorBild | undefined { return this.kreis.kondensator(id); }
 
+  /**
+   * Ein Kondensator am Wechselstrom: Blindwiderstand X_C = 1/(2π·f·C), die Phase zwischen Strom und
+   * Spannung aus cos φ = P / (U_eff · I_eff) und die Effektivwerte über die letzte Periode.
+   * Ohne Wechselquelle oder ohne eingeschwungene Werte gibt es nichts.
+   */
+  kondensatorWechsel(id: string): { f: number; xc: number; phi: number; u: number; i: number } | undefined {
+    const k = this.kondensator(id), q = this.wechselquelle, e = this.effektiv(id);
+    if (!k || !q || !e || e.i < 1e-12 || e.u < 1e-9) return undefined;
+    const f = this.teilWert(q, "frequenz") ?? 1;
+    const phi = (Math.acos(Math.min(1, Math.abs(e.p) / (e.u * e.i))) * 180) / Math.PI;
+    return { f, xc: 1 / (2 * Math.PI * f * k.c), phi, u: e.u, i: e.i };
+  }
+
   /** Die Feldlinien aller geladenen Kugeln und Elektroskope, soweit sie in `grenzen` laufen. */
   feldlinien(grenzen: Grenzen): Feldlinie[] {
     if (this.elektro.leer) return [];

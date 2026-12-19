@@ -57,7 +57,7 @@ describe("KlassePanel", () => {
     expect(v.teile).toContain("magnet");
     expect(v.teile).toContain("spule");
     expect(v.teile).not.toContain("kugel");
-    expect(v.aufgaben).toEqual(["strom-ohne-batterie", "trafo-lampe", "dynamo-lampe", "oszi-messen", "oszi-phase"]);
+    expect(v.aufgaben).toEqual(["strom-ohne-batterie", "trafo-lampe", "dynamo-lampe", "oszi-messen", "oszi-phase", "kondensator-xc", "tiefpass-45"]);
   });
 
   it("gibt mit einem Klick alles wieder frei", async () => {

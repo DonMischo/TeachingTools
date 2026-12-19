@@ -196,6 +196,8 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
       g("kapazitaet", "Kapazität", "F", w => w.kondensator(t.id)?.c, "C = Q / U"),
       g("ladung", "Ladung", "C", w => w.kondensator(t.id)?.q, "Q = C · U"),
       g("energie", "Gespeicherte Energie", "J", w => w.kondensator(t.id)?.energie, "E = ½ · C · U²"),
+      g("xc", "Blindwiderstand", "Ohm", w => w.kondensatorWechsel(t.id)?.xc, "X_C = 1 / (2π · f · C)"),
+      g("phase", "Phase Strom gegen Spannung", "rad", w => { const x = w.kondensatorWechsel(t.id); return x ? (x.phi * Math.PI) / 180 : undefined; }, "cos φ = P / (U · I)", "grad"),
       ...(t.art === "plattenkondensator" ? [
         g("feld", "Feldstärke zwischen den Platten", "V/m", w => w.kondensator(t.id)?.feld, "E = U / d"),
         g("kraft", "Anziehung der Platten", "N", w => w.kondensator(t.id)?.kraft, "F = ½ · Q · E"),

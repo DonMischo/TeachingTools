@@ -495,6 +495,62 @@ function oszi2(): Aufbau {
 }
 
 /**
+ * Kondensator am Wechselstrom: Strom und Spannung laufen auseinander.
+ *
+ * Quelle (6 V, 1 Hz), Vorwiderstand (100 Ω) und Kondensator (1 mF) in Reihe. Kanal 1 liegt am
+ * Widerstand und zeigt den Strom (U = R·I), der Tastkopf am Kondensator zeigt dessen Spannung.
+ * Weil I = C·dU/dt gilt, hinkt die Spannung dem Strom um genau 90° hinterher. Der Kondensator
+ * setzt dem Wechselstrom den Blindwiderstand X_C = 1/(2π·f·C) = 159 Ω entgegen: Dreh die
+ * Frequenz hoch, und X_C und der Strom ändern sich.
+ */
+function kondensatorWechsel(): Aufbau {
+  let a = neuerAufbau();
+  const quelle = teil(a, "wechselquelle", { x: -0.6, y: 1.5 }, { spitze: 6, frequenz: 1, innenwiderstand: 0.2 });
+  a = festAnDieWand(quelle.aufbau, quelle.id, { x: -0.6, y: 1.5 });
+  const r = teil(a, "widerstand", { x: -0.1, y: 1.5 }, { widerstand: 100 });
+  a = festAnDieWand(r.aufbau, r.id, { x: -0.1, y: 1.5 });
+  const c = teil(a, "kondensator", { x: 0.35, y: 1.5 }, { kapazitaet: 1e-3 });
+  a = festAnDieWand(c.aufbau, c.id, { x: 0.35, y: 1.5 });
+  a = verbinde(a, "kabel", rechterPol(quelle.id), linkerPol(r.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(r.id), linkerPol(c.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(c.id), linkerPol(quelle.id)).aufbau;
+  const os = teil(a, "oszilloskop", { x: -0.15, y: 0.95 }, { zeitbasis: 0.2, volt: 2, volt2: 2 });
+  a = festAnDieWand(os.aufbau, os.id, { x: -0.15, y: 0.95 });
+  const sonde = teil(a, "tastkopf", { x: 0.35, y: 1.1 });
+  a = festAnDieWand(sonde.aufbau, sonde.id, { x: 0.35, y: 1.1 });
+  return parallel(parallel(a, os.id, r.id), sonde.id, c.id);
+}
+
+/**
+ * Tiefpass: Widerstand und Kondensator sieben die Frequenzen.
+ *
+ * R = 160 Ω und C = 1 mF ergeben die Grenzfrequenz f_g = 1/(2π·R·C) = 1 Hz. Genau dort ist die
+ * Ausgangsspannung am Kondensator auf 1/√2 = 71 % gefallen und um 45° verschoben. Kanal 1 liegt
+ * an der Quelle, der Tastkopf am Kondensator. Unter f_g kommt alles durch, darüber wird
+ * es immer weniger: probier 0,2 Hz und 5 Hz.
+ */
+function tiefpass(): Aufbau {
+  let a = neuerAufbau();
+  const quelle = teil(a, "wechselquelle", { x: -0.6, y: 1.5 }, { spitze: 6, frequenz: 1, innenwiderstand: 0.2 });
+  a = festAnDieWand(quelle.aufbau, quelle.id, { x: -0.6, y: 1.5 });
+  const r = teil(a, "widerstand", { x: -0.1, y: 1.5 }, { widerstand: 160 });
+  a = festAnDieWand(r.aufbau, r.id, { x: -0.1, y: 1.5 });
+  const c = teil(a, "kondensator", { x: 0.35, y: 1.5 }, { kapazitaet: 1e-3 });
+  a = festAnDieWand(c.aufbau, c.id, { x: 0.35, y: 1.5 });
+  a = verbinde(a, "kabel", rechterPol(quelle.id), linkerPol(r.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(r.id), linkerPol(c.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(c.id), linkerPol(quelle.id)).aufbau;
+  const os = teil(a, "oszilloskop", { x: -0.6, y: 0.95 }, { zeitbasis: 0.2, volt: 2, volt2: 2 });
+  a = festAnDieWand(os.aufbau, os.id, { x: -0.6, y: 0.95 });
+  const sonde = teil(a, "tastkopf", { x: 0.35, y: 1.1 });
+  a = festAnDieWand(sonde.aufbau, sonde.id, { x: 0.35, y: 1.1 });
+  // An der Quelle selbst gleichsinnig anschließen (Plus an Plus): sonst zeigte Kanal 1 −U und die Phase käme um 180° versetzt.
+  a = verbinde(a, "kabel", rechterPol(os.id), rechterPol(quelle.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(os.id), linkerPol(quelle.id)).aufbau;
+  return parallel(a, sonde.id, c.id);
+}
+
+/**
  * RC-Glied: ein Kondensator lädt sich über einen Widerstand auf.
  *
  * 9 V, 470 Ω, 2,2 mF: die Zeitkonstante τ = R·C ≈ 1 s. Nach einer Zeitkonstante hat der
@@ -847,6 +903,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "wanne-spiegel", name: "Wellenwanne: Reflexion", icon: "🌊",
     beschreibung: "Ebene Wellen treffen schräg auf eine Wand und werden zurückgeworfen: Einfallswinkel gleich Ausfallswinkel. Die Welle dreht dabei um das Doppelte des Winkels, um den die Wand gekippt ist.",
     aufbau: umDenUrsprung(wellenwanne({ quelle: 2, hindernis: 3, winkel: bogen(20), frequenz: 2, rand: 0 })),
+  },
+  {
+    id: "kondensator-wechsel", name: "Kondensator am Wechselstrom: Strom eilt voraus", icon: "📺",
+    beschreibung: "Wechselquelle (6 V, 1 Hz), Widerstand (100 Ω) und Elko (1 mF) in Reihe. Kanal 1 zeigt den Strom, der Tastkopf die Spannung am Kondensator: sie hinkt 90° hinterher. Blindwiderstand X_C = 1/(2π·f·C) = 159 Ω; stell die Frequenz höher, dann wird er kleiner und der Strom größer.",
+    aufbau: umDenUrsprung(kondensatorWechsel()),
+  },
+  {
+    id: "tiefpass", name: "Tiefpass: Grenzfrequenz 1 Hz", icon: "〰️",
+    beschreibung: "R = 160 Ω, C = 1 mF: f_g = 1/(2π·R·C) = 1 Hz. Kanal 1 ist die Eingangsspannung, der Tastkopf zeigt die am Kondensator: bei f_g auf 71 % gefallen und 45° verschoben. Probier 0,2 Hz (fast alles kommt durch) und 5 Hz (fast nichts).",
+    aufbau: umDenUrsprung(tiefpass()),
   },
   {
     id: "rc-glied", name: "RC-Glied: Kondensator laden", icon: "🥫",

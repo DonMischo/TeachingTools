@@ -170,3 +170,58 @@ describe("Feldlinien", () => {
     expect(Math.hypot(z.punkte[0].x, z.punkte[0].y)).toBeGreaterThan(1.9);
   });
 });
+
+describe("Kondensator am Wechselstrom", () => {
+  function wechsel(id: string, sek: number, werte: Record<string, number> = {}) {
+    const a = bauplan(id)!.aufbau;
+    const w = new Welt(a), beo = new Beobachter(a);
+    const q = a.teile.find(t => t.art === "wechselquelle")!.id;
+    if (Object.keys(werte).length) w.setzeTeilWert(q, werte);
+    const titel: string[] = [];
+    for (let n = 0; n < sek / TAKT; n++) { w.schritt(); for (const e of beo.beobachte(w)) titel.push(e.titel); }
+    return { w, a, titel };
+  }
+
+  it("X_C = 1/(2π·f·C), I = U/X_C, Strom eilt um 90° voraus, keine Wirkleistung", () => {
+    const { w, a, titel } = wechsel("kondensator-wechsel", 8);
+    const c = a.teile.find(t => t.art === "kondensator")!.id;
+    const x = w.kondensatorWechsel(c)!;
+    expect(x.xc).toBeCloseTo(1 / (2 * Math.PI * 1 * 1e-3), 6);
+    expect(x.u / x.i).toBeGreaterThan(x.xc * 0.97);
+    expect(x.u / x.i).toBeLessThan(x.xc * 1.03);
+    expect(x.phi).toBeGreaterThan(86);
+    expect(titel.some(t => t.includes("Blindwiderstand"))).toBe(true);
+    expect(titel.some(t => t.includes("Phasenverschiebung gemessen"))).toBe(true);
+    w.zerstoere();
+  });
+
+  it("doppelte Frequenz: halber Blindwiderstand", () => {
+    const { w, a } = wechsel("kondensator-wechsel", 6, { frequenz: 2 });
+    const x = w.kondensatorWechsel(a.teile.find(t => t.art === "kondensator")!.id)!;
+    expect(x.xc).toBeCloseTo(1 / (2 * Math.PI * 2 * 1e-3), 6);
+    w.zerstoere();
+  });
+
+  it("Tiefpass an der Grenzfrequenz: 71 % und −45°", () => {
+    const { w, a } = wechsel("tiefpass", 10);
+    const os = w.oszi(a.teile.find(t => t.art === "oszilloskop")!.id)!;
+    expect(Math.abs(os.phase!)).toBeGreaterThan(41);
+    expect(Math.abs(os.phase!)).toBeLessThan(49);
+    const c = a.teile.find(t => t.art === "kondensator")!.id, q = a.teile.find(t => t.art === "wechselquelle")!.id;
+    const verhaeltnis = w.effektiv(c)!.u / w.effektiv(q)!.u;
+    expect(verhaeltnis).toBeGreaterThan(0.68);
+    expect(verhaeltnis).toBeLessThan(0.74);
+    w.zerstoere();
+  });
+
+  it("Tiefpass: tief kommt durch, hoch wird gesperrt", () => {
+    const verh = (f: number) => {
+      const { w, a } = wechsel("tiefpass", 14, { frequenz: f });
+      const v = w.effektiv(a.teile.find(t => t.art === "kondensator")!.id)!.u / w.effektiv(a.teile.find(t => t.art === "wechselquelle")!.id)!.u;
+      w.zerstoere();
+      return v;
+    };
+    expect(verh(0.2)).toBeGreaterThan(0.9);
+    expect(verh(5)).toBeLessThan(0.25);
+  });
+});

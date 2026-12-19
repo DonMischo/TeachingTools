@@ -1045,6 +1045,25 @@ export class Beobachter {
             st.spitze = 0;
             st.emax = k.energie;
           }
+          // Wechselstrom: der Kondensator hat einen Blindwiderstand, und der Strom eilt der Spannung um 90° voraus.
+          const wk = welt.kondensatorWechsel(teil.id);
+          if (wk && t >= 1.5 / wk.f && this.flanke(`xc:${teil.id}`, wk.i, SCHWELLE.strom)) {
+            mach({
+              art: "strom", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)} im Wechselstrom: Blindwiderstand`,
+              werte: [
+                { name: "Blindwiderstand", wert: wk.xc, einheit: "Ohm" },
+                { name: "Spannung (effektiv)", wert: wk.u, einheit: "V" },
+                { name: "Stromstärke (effektiv)", wert: wk.i, einheit: "A" },
+                { name: "Phase zwischen Strom und Spannung", wert: wk.phi, einheit: "°" },
+              ],
+              rechnung: {
+                formel: "X_C = 1 / (2π · f · C),   I = U / X_C",
+                eingesetzt: `X_C = 1 / (2π · ${formatiere(wk.f, "Hz")} · ${formatiere(k.c, "F")}) = ${formatiere(wk.xc, "Ohm")}`,
+                ergebnis: `I = ${formatiere(wk.u, "V")} / ${formatiere(wk.xc, "Ohm")} = ${formatiere(wk.i, "A")}. Der Strom eilt der Spannung um ${zahl(wk.phi)}° voraus (I = C · dU/dt: am stärksten fließt er, wenn U durch null geht), die Wirkleistung ist null — der Kondensator speichert und gibt zurück`,
+              },
+            });
+          }
           // Plattenkondensator: C = ε₀·ε_r·A/d hat sich geändert, und die Hand ist von der Platte.
           st.still = Math.abs(k.c - st.cLetzt) / st.cLetzt > 1e-3 ? 0 : st.still + 1;
           st.cLetzt = k.c;
