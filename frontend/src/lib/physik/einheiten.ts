@@ -19,7 +19,7 @@
 export type Einheit =
   | "" | "m" | "kg" | "s" | "A" | "K"
   | "N" | "V" | "Ohm" | "F" | "H" | "W" | "J" | "Hz" | "C" | "lx" | "Nm" | "N/m" | "1/s" | "Pa"
-  | "rad" | "m/s" | "m/s^2" | "dB" | "W/m^2" | "m^3";
+  | "rad" | "m/s" | "m/s^2" | "dB" | "W/m^2" | "m^3" | "kg/m";
 
 /** Einheiten, die es nur zum Anzeigen gibt — nie zum Rechnen. */
 export type AnzeigeEinheit = "grad" | "°C" | "km/h" | "%";
@@ -29,11 +29,11 @@ const ZEICHEN: Record<Einheit, string> = {
   "": "", m: "m", kg: "kg", s: "s", A: "A", K: "K",
   N: "N", V: "V", Ohm: "Ω", F: "F", H: "H", W: "W", J: "J", Hz: "Hz", C: "C", lx: "lx", Nm: "N·m",
   "N/m": "N/m", "1/s": "1/s", Pa: "Pa",
-  rad: "rad", "m/s": "m/s", "m/s^2": "m/s²", dB: "dB", "W/m^2": "W/m²", "m^3": "m³",
+  rad: "rad", "m/s": "m/s", "m/s^2": "m/s²", dB: "dB", "W/m^2": "W/m²", "m^3": "m³", "kg/m": "kg/m",
 };
 
 /** Einheiten, denen man keinen Vorsatz voranstellt. */
-const OHNE_VORSATZ = new Set<Einheit>(["", "rad", "dB"]);
+const OHNE_VORSATZ = new Set<Einheit>(["", "rad", "dB", "kg/m"]);
 
 const VORSAETZE: { faktor: number; zeichen: string }[] = [
   { faktor: 1e9, zeichen: "G" },

@@ -52,6 +52,8 @@ export interface Bild {
   schall?: (id: string) => number | undefined;
   /** Gas im Zylinder: Kolbenhöhe über dem Boden in m und Temperatur in K. */
   gas?: (id: string) => { h: number; temperatur: number; fluessig?: number } | undefined;
+  /** Wellenseil: Auslenkung je Punkt, Hüllkurve und Zahl der Knoten. */
+  seil?: (id: string) => { y: Float64Array; huelle: Float64Array; knoten: number } | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
   uebertemperatur?: (id: string) => number;
   /** Die Strahlbahnen des Augenblicks. */
@@ -219,10 +221,11 @@ export class Buehne {
     schall?: (id: string) => number | undefined;
     gas?: (id: string) => { h: number; temperatur: number; fluessig?: number } | undefined;
     wert?: (teil: string, schluessel: string) => number | undefined;
+    seil?: (id: string) => { y: Float64Array; huelle: Float64Array; knoten: number } | undefined;
   } = {};
 
   zeichne(bild: Bild) {
-    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert };
+    this.statik = { ladung: bild.ladung, ausschlag: bild.ausschlag, schall: bild.schall, gas: bild.gas, wert: bild.teilWert, seil: bild.seil };
     const tafel: Tafel = bild.tafel ?? "werkbank";
     FARBE = PALETTEN[tafel];
     buchseite = tafel === "schulbuch";
@@ -558,6 +561,68 @@ export class Buehne {
           const s = r * 0.55, w = Math.max(2, r * 0.18);
           g.moveTo(m.x - s, m.y).lineTo(m.x + s, m.y).stroke({ width: w, color: c, cap: "round" });
           if (q > 0) g.moveTo(m.x, m.y - s).lineTo(m.x, m.y + s).stroke({ width: w, color: c, cap: "round" });
+        }
+      }
+      // Wellenseil: die Auslenkung als Linie, die Hülle blass, Knoten als Punkte, Enden und Erreger.
+      if (t.art === "wellenseil" && f.art === "kasten") {
+        const teil = { ...t, pos: lage(t).pos, winkel: lage(t).winkel };
+        const L = t.werte.laenge ?? 2;
+        const pt = (x: number, y: number) => zumBild(weltpunkt(teil, { x, y }), blick);
+        const seil = this.statik.seil?.(t.id);
+        const n = seil?.y.length ?? 2;
+        const ort = (i: number) => -L / 2 + (i / (n - 1)) * L;
+        const wert = (k: string, d: number) => this.statik.wert?.(t.id, k) ?? t.werte[k] ?? d;
+        const lose = wert("ende", 0) > 0.5;
+        // Grundlinie.
+        const a0 = pt(-L / 2, 0), a1 = pt(L / 2, 0);
+        g.moveTo(a0.x, a0.y).lineTo(a1.x, a1.y).stroke({ width: 1, color: 0x64748b, alpha: 0.5 });
+        if (seil) {
+          if (seil.knoten > 0) {
+            for (const vz of [1, -1]) {
+              for (let i = 0; i < n; i++) {
+                const p = pt(ort(i), vz * seil.huelle[i]);
+                if (i === 0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y);
+              }
+              g.stroke({ width: 1, color: 0x38bdf8, alpha: 0.35 });
+            }
+          }
+          for (let i = 0; i < n; i++) {
+            const p = pt(ort(i), seil.y[i]);
+            if (i === 0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y);
+          }
+          g.stroke({ width: Math.max(2, 0.012 * blick.skala), color: 0xfbbf24, cap: "round", join: "round" });
+          // Knoten: wo die Hülle klein ist, aber auf beiden Seiten ein Bauch liegt.
+          if (seil.knoten > 0) {
+            let max = 0;
+            for (const h of seil.huelle) max = Math.max(max, h);
+            let von = -1;
+            for (let i = 0; i < n; i++) {
+              const still = seil.huelle[i] < 0.25 * max;
+              if (still && von < 0) von = i;
+              if (!still && von >= 0) {
+                if (von > 0) { const m = pt(ort((von + i - 1) / 2), 0); g.circle(m.x, m.y, Math.max(3, 0.02 * blick.skala)).fill({ color: 0xf87171 }); }
+                von = -1;
+              }
+            }
+          }
+        }
+        // Enden: ein Erreger lenkt aus, sonst ist das Ende fest (Block) oder lose (Ring auf einer Stange).
+        for (const seite of [0, 1] as const) {
+          const x = seite === 0 ? -L / 2 : L / 2;
+          const erreger = wert(seite === 0 ? "amplitude" : "amplitude2", seite === 0 ? 0.03 : 0) > 0;
+          const m = pt(x, seil ? seil.y[seite === 0 ? 0 : n - 1] : 0);
+          if (erreger) {
+            const o = pt(x, 0.1), u = pt(x, -0.1);
+            g.moveTo(o.x, o.y).lineTo(u.x, u.y).stroke({ width: 2, color: 0x94a3b8, alpha: 0.7 });
+            g.circle(m.x, m.y, Math.max(4, 0.025 * blick.skala)).fill({ color: 0x22c55e });
+          } else if (lose) {
+            const o = pt(x, 0.12), u = pt(x, -0.12);
+            g.moveTo(o.x, o.y).lineTo(u.x, u.y).stroke({ width: 2, color: 0x94a3b8 });
+            g.circle(m.x, m.y, Math.max(4, 0.02 * blick.skala)).stroke({ width: 2, color: 0xe2e8f0 });
+          } else {
+            const o = pt(x, 0.08), u = pt(x, -0.08);
+            g.moveTo(o.x, o.y).lineTo(u.x, u.y).stroke({ width: Math.max(4, 0.03 * blick.skala), color: 0x94a3b8 });
+          }
         }
       }
       // Gaszylinder: Gasfüllung bis zum Kolben (rötlicher, wenn wärmer), Kolben mit Last darüber.

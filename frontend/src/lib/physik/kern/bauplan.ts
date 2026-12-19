@@ -403,6 +403,22 @@ function gaskolben(): Aufbau {
 }
 
 /**
+ * Wellenseil: ein Seil, vier Meter pro Sekunde zu schnell für die Hand, aber hier mit c = 2 m/s.
+ *
+ * Links sitzt ein Erreger mit 1 Hz, rechts ist das Ende fest. Die Welle läuft hin, wird
+ * mit Phasensprung zurückgeworfen und überlagert sich mit sich selbst: bei 1 Hz passt
+ * genau eine Wellenlänge (2 m) auf das 2 m lange Seil, also ein Knoten in der Mitte.
+ * Stimm die Frequenz um 0,5 Hz hoch oder runter — jede Vielfache von 0,5 Hz ist eine
+ * Eigenfrequenz; dazwischen zerfällt das Muster.
+ */
+function wellenseil(perioden = 0): Aufbau {
+  let a = neuerAufbau();
+  const s = teil(a, "wellenseil", { x: 0, y: 1.5 }, { frequenz: 1, amplitude: 0.03, perioden });
+  a = festAnDieWand(s.aufbau, s.id, { x: 0, y: 1.5 });
+  return a;
+}
+
+/**
  * Dampfmaschine: ein Gramm Wasser im Zylinder, 150 W darunter, ein Kilo auf dem Kolben.
  *
  * Luft ist keine im Zylinder, der Kolben liegt auf dem Wasser. Erst steigt die
@@ -497,6 +513,16 @@ function zaehlrohrAmPraeparat(): Aufbau {
 }
 
 export const BAUPLAENE: Bauplan[] = [
+  {
+    id: "wellenseil", name: "Wellenseil: stehende Welle", icon: "〰️",
+    beschreibung: "Ein Erreger schüttelt das Seil mit 1 Hz, das andere Ende ist fest. Die Welle wird zurückgeworfen und überlagert sich zu einer stehenden Welle. Verstimm die Frequenz oder schalte rechts einen zweiten Erreger zu.",
+    aufbau: umDenUrsprung(wellenseil()),
+  },
+  {
+    id: "wellenpuls", name: "Wellenseil: ein einzelner Puls", icon: "〰️",
+    beschreibung: "Der Erreger sendet nur eine Periode. Sieh zu, wie der Puls am festen Ende umgekehrt zurückläuft — und stell das Ende auf lose, dann kommt er aufrecht zurück.",
+    aufbau: umDenUrsprung(wellenseil(1)),
+  },
   {
     id: "dampfmaschine", name: "Dampfmaschine", icon: "♨️",
     beschreibung: "Ein Gramm Wasser wird geheizt. Bei 100 °C siedet es, die Temperatur bleibt stehen, und der Dampf hebt Kolben und Last. Stell die Heizung oder die Last um.",

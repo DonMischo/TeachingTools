@@ -33,6 +33,7 @@ import { Magnetik, gesamtFeld, type Dipol } from "./magnetik";
 import { Radioaktiv } from "./radioaktiv";
 import { Schall } from "./schall";
 import { Gas } from "./gas";
+import { Wellen } from "./welle";
 import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
 
@@ -159,6 +160,7 @@ export class Welt {
   private elektro: Elektrostatik;
   private schall: Schall;
   private gasWelt: Gas;
+  private seilWellen: Wellen;
   private elektroWirkung = new Map<string, Wirkung>();
   private elektroskopZustand = new Map<string, { spannung: number; ausschlag: number; qBlatt: number }>();
   private magnetEmk = new Map<string, number>();
@@ -199,6 +201,7 @@ export class Welt {
     this.elektro = new Elektrostatik(aufbau);
     this.schall = new Schall(aufbau);
     this.gasWelt = new Gas(aufbau);
+    this.seilWellen = new Wellen(aufbau);
     this.waerme = new Waermenetz(aufbau);
     this.optik = new Optik(aufbau);
     // Ein Motor gibt sein Moment über die Achse ab, die an ihm sitzt — das
@@ -495,6 +498,7 @@ export class Welt {
         id => (this.teilWert(id, "heizung") ?? 0) + this.optik.aufgenommen(id),
       );
     }
+    if (!this.seilWellen.leer) this.seilWellen.rechne(TAKT, (id, k) => this.teilWert(id, k));
     if (!this.radioaktiv.leer) this.radioaktiv.rechne(TAKT, Math.round(1 / TAKT));
     // Licht braucht keine Zeit: die Bahnen werden bei jedem Takt neu verfolgt,
     // und wo ein Strahl endet, steht schon die nächste Wärmequelle.
@@ -789,6 +793,14 @@ export class Welt {
   }
   /** Das Elektroskop: Spannung gegen die Umgebung, Ladung auf den Blättchen, Ausschlag eines Blättchens in rad. */
   elektroskop(id: string) { return this.elektroskopZustand.get(id); }
+
+  /** Das Wellenseil: Auslenkung je Punkt, Hüllkurve, Wellengeschwindigkeit, Knoten. */
+  seil(id: string) { return this.seilWellen.seil(id); }
+
+  /** Schwingungsenergie eines Wellenseils in J. */
+  seilEnergie(id: string): number {
+    return this.seilWellen.energie(id, this.teilWert(id, "spannung") ?? 0.2, this.teilWert(id, "belag") ?? 0.05, TAKT);
+  }
 
   /** Das Gas im Zylinder: Kolbenhöhe, Druck, Volumen, Temperatur, Stoffmenge, Arbeit. */
   gas(id: string) { return this.gasWelt.gas(id); }

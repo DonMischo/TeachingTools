@@ -86,6 +86,19 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
       return z?.dampf && z.dampf.waerme > 1 ? Math.max(0, m * 9.81 * (z.h - z.start)) / z.dampf.waerme : undefined;
     }, "η = m·g·Δh / Q", "%"),
   ] : [];
+  const welle = t.art === "wellenseil" ? [
+    g("c", "Wellengeschwindigkeit", "m/s", w => w.seil(t.id)?.c, "c = √(F / μ)"),
+    g("lambda", "Wellenlänge (Erreger links)", "m", w => {
+      const s = w.seil(t.id), f = w.teilWert(t.id, "frequenz") ?? 1;
+      return s ? s.c / f : undefined;
+    }, "λ = c / f"),
+    g("hub", "Größte Auslenkung", "m", w => {
+      const s = w.seil(t.id);
+      return s ? Math.max(...s.huelle) : undefined;
+    }),
+    g("knoten", "Knoten im Seil", "", w => w.seil(t.id)?.knoten),
+    g("seilenergie", "Schwingungsenergie", "J", w => w.seilEnergie(t.id), "E = ½μ∫v² + ½F∫(∂y/∂x)²"),
+  ] : [];
   const schall = t.art === "mikrofon" ? [
     g("pegel", "Schallpegel", "dB", w => w.hoert(t.id)?.pegel, "L = 10 · lg(I / I₀)"),
     g("intensitaet", "Schallintensität", "W/m^2", w => w.hoert(t.id)?.intensitaet, "I = P / (4π r²)"),
@@ -128,6 +141,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
   return [
     ...statik,
     ...gas,
+    ...welle,
     ...schall,
     ...strahlung,
     ...waerme,

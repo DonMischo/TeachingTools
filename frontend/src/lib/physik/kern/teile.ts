@@ -326,6 +326,29 @@ export const TEILE: TeilTyp[] = [
     formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "durchmesser", 0.08) + 0.02, h: w(t, "laenge", 0.4) + 0.02 }],
     volumen: t => (Math.PI / 4) * w(t, "durchmesser", 0.08) ** 2 * w(t, "laenge", 0.4),
   },
+  // Wellen: siehe `welle.ts`. Das Seil ist langsam gewählt (c = 2 m/s), damit man die Welle laufen sieht.
+  {
+    art: "wellenseil",
+    name: "Wellenseil",
+    icon: "〰️",
+    parameter: [
+      { schluessel: "laenge", name: "Länge", einheit: "m", standard: 2, min: 0.5, max: 3 },
+      { schluessel: "spannung", name: "Spannkraft", einheit: "N", standard: 0.2, min: 0.05, max: 2, bedienung: true },
+      { schluessel: "belag", name: "Masse je Länge", einheit: "kg/m", standard: 0.05, min: 0.01, max: 0.2 },
+      { schluessel: "frequenz", name: "Erreger links: Frequenz", einheit: "Hz", standard: 1, min: 0.1, max: 6, bedienung: true },
+      { schluessel: "amplitude", name: "Erreger links: Auslenkung", einheit: "m", standard: 0.03, min: 0, max: 0.1, bedienung: true },
+      { schluessel: "frequenz2", name: "Erreger rechts: Frequenz", einheit: "Hz", standard: 1, min: 0.1, max: 6, bedienung: true },
+      { schluessel: "amplitude2", name: "Erreger rechts: Auslenkung", einheit: "m", standard: 0, min: 0, max: 0.1, bedienung: true },
+      {
+        schluessel: "ende", name: "Freie Enden", einheit: "", standard: 0, min: 0, max: 1, bedienung: true,
+        optionen: [{ wert: 0, name: "fest" }, { wert: 1, name: "lose" }],
+      },
+      { schluessel: "perioden", name: "Perioden je Erreger (0 = dauernd)", einheit: "", standard: 0, min: 0, max: 6, bedienung: true },
+      { ...MASSE_VORGABE, standard: 0.1 },
+    ],
+    formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "laenge", 2), h: 0.04 }],
+    volumen: t => w(t, "laenge", 2) * 0.04 * 0.01,
+  },
   // Schall: siehe `schall.ts`.
   elektrisch("lautsprecher", "Lautsprecher", "🔊", 0.1, 0.1, 0.4, [
     { schluessel: "widerstand", name: "Widerstand", einheit: "Ohm", standard: 8, min: 1, max: 100 },
@@ -563,6 +586,7 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   // den man einstellt — sie haben deshalb gar keine Werkstoffwahl.
   if (istElektrisch(t.art)) return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
+  if (t.art === "wellenseil") return { reibung: 0.5, sprung: 0.1, farbe: "#1e293b" };
   if (t.art === "gaszylinder" || t.art === "dampfzylinder") return { reibung: 0.5, sprung: 0.1, farbe: "#94a3b8" };
   if (t.art === "stimmgabel") return { reibung: 0.4, sprung: 0.1, farbe: "#cbd5e1" };
   if (t.art === "mikrofon") return { reibung: 0.5, sprung: 0.1, farbe: "#334155" };

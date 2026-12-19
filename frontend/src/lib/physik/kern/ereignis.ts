@@ -100,12 +100,14 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  wellenseil: "Wellenseil", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
 /** Die Schallgeschwindigkeit in Luft bei 20 °C, in m/s. */
 const SCHALL = 343;
+/** Der Takt, in dem `beobachte` aufgerufen wird — dieselbe Zahl wie in `welt.ts`. */
+const TAKT_BEO = 1 / 60;
 
 export class Beobachter {
   private nr = 0;
@@ -114,6 +116,8 @@ export class Beobachter {
   private scharf = new Map<string, boolean>();
   private schalter = new Map<string, number>();
   private umgesprungen = new Map<string, boolean>();
+  /** Wellenseil: wie viele Knoten zuletzt gezählt wurden und seit wie vielen Takten das so ist. */
+  private seilKnoten = new Map<string, { k: number; n: number; gemeldet: number }>();
 
   constructor(private aufbau: Aufbau) {
     for (const t of aufbau.teile) if (t.art === "schalter") this.schalter.set(t.id, t.werte.geschlossen ?? 1);
@@ -370,6 +374,92 @@ export class Beobachter {
               ergebnis: `≈ ${zahl(p.start * 2 ** (-t / t12))} Kerne erwartet, ${zahl(p.kerne)} gezählt`,
             },
           });
+        }
+      }
+
+      // Wellenseil: die Welle erreicht das Ende, steht, oder zwei Wellen treffen sich.
+      if (teil.art === "wellenseil") {
+        const s = welt.seil(teil.id);
+        if (s) {
+          const v = (k: string, d: number) => welt.teilWert(teil.id, k) ?? teil.werte[k] ?? d;
+          const a1 = v("amplitude", 0.03), a2 = v("amplitude2", 0), f1 = v("frequenz", 1), f2 = v("frequenz2", 1);
+          const lose = v("ende", 0) > 0.5, L = s.laenge, c = s.c;
+          const n = s.y.length, rand = Math.round(n * 0.04);
+          const a = Math.max(a1, a2);
+
+          // Die Welle kommt am anderen Ende an und wird zurückgeworfen.
+          const kommt = a1 > 0 && a2 === 0 ? s.huelle[n - 1 - rand] : 0;
+          if (a > 0 && this.flanke(`seilende:${teil.id}`, kommt, [0.4 * a1, 0.1 * a1])) {
+            mach({
+              art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: Die Welle erreicht das Ende`,
+              werte: [
+                { name: "Wellengeschwindigkeit", wert: c, einheit: "m/s" },
+                { name: "Wellenlänge", wert: c / f1, einheit: "m" },
+                { name: "Frequenz", wert: f1, einheit: "Hz" },
+                { name: "Laufzeit", wert: L / c, einheit: "s" },
+              ],
+              rechnung: {
+                formel: "c = √(F / μ),  λ = c / f,  t = L / c",
+                eingesetzt: `c = √(${zahl(v("spannung", 0.2))} N / ${zahl(v("belag", 0.05))} kg/m) = ${zahl(c)} m/s; λ = ${zahl(c)} / ${zahl(f1)} Hz = ${zahl(c / f1)} m`,
+                ergebnis: lose
+                  ? "am losen Ende wird die Welle ohne Phasensprung zurückgeworfen"
+                  : "am festen Ende wird die Welle mit Phasensprung π (umgekehrt) zurückgeworfen",
+              },
+            });
+          }
+
+          // Zwei Erreger: die Wellen treffen sich in der Mitte und addieren sich.
+          if (a1 > 0 && a2 > 0 && this.flanke(`seiltreffen:${teil.id}`, welt.t >= L / (2 * c) ? 1 : 0, [1, 0.5])) {
+            mach({
+              art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: Zwei Wellen treffen sich (Interferenz)`,
+              werte: [
+                { name: "Auslenkung links", wert: a1, einheit: "m" },
+                { name: "Auslenkung rechts", wert: a2, einheit: "m" },
+                { name: "Frequenz links", wert: f1, einheit: "Hz" },
+                { name: "Frequenz rechts", wert: f2, einheit: "Hz" },
+              ],
+              rechnung: {
+                formel: "Überlagerung: y = y₁ + y₂;  größte Auslenkung a₁ + a₂, kleinste |a₁ − a₂|",
+                eingesetzt: `a₁ + a₂ = ${zahl(a1)} m + ${zahl(a2)} m, |a₁ − a₂| = ${zahl(Math.abs(a1 - a2))} m`,
+                ergebnis: Math.abs(f1 - f2) < 0.05
+                  ? `gleiche Frequenz: das Muster steht (Knoten und Bäuche)`
+                  : `verschiedene Frequenzen (${zahl(f1)} und ${zahl(f2)} Hz): das Muster wandert, Schwebung mit ${zahl(Math.abs(f1 - f2))} Hz`,
+              },
+            });
+          }
+
+          // Stehende Welle: die Knotenzahl bleibt über zwei Sekunden gleich.
+          const st = this.seilKnoten.get(teil.id) ?? { k: 0, n: 0, gemeldet: 0 };
+          if (s.knoten === st.k) st.n++; else { st.k = s.knoten; st.n = 0; }
+          if (st.n === Math.round(2 / TAKT_BEO) && st.k >= 1 && st.k !== st.gemeldet) {
+            st.gemeldet = st.k;
+            const lambda = lose ? 4 * L / (2 * st.k + 1) : 2 * L / (st.k + 1);
+            const fn = c / lambda;
+            mach({
+              art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: Stehende Welle mit ${st.k} ${st.k === 1 ? "Knoten" : "Knoten"}`,
+              werte: [
+                { name: "Knoten", wert: st.k, einheit: "" },
+                { name: "Wellenlänge", wert: lambda, einheit: "m" },
+                { name: "Eigenfrequenz", wert: fn, einheit: "Hz" },
+                { name: "Knotenabstand", wert: lambda / 2, einheit: "m" },
+              ],
+              rechnung: lose
+                ? {
+                  formel: "ein festes und ein loses Ende: L = (2n − 1) · λ/4,  f = (2n − 1) · c / (4L)",
+                  eingesetzt: `n = ${st.k + 1}: λ = 4 · ${zahl(L)} m / ${2 * st.k + 1} = ${zahl(lambda)} m, f = ${zahl(c)} / ${zahl(lambda)}`,
+                  ergebnis: `f = ${zahl(fn)} Hz — die Welle läuft hin und her und überlagert sich mit sich selbst`,
+                }
+                : {
+                  formel: "zwei feste Enden: L = n · λ/2,  f = n · c / (2L)",
+                  eingesetzt: `n = ${st.k + 1}: λ = 2 · ${zahl(L)} m / ${st.k + 1} = ${zahl(lambda)} m, f = ${zahl(c)} m/s / ${zahl(lambda)} m`,
+                  ergebnis: `f = ${zahl(fn)} Hz — Resonanz: hin- und rücklaufende Welle überlagern sich zu Knoten und Bäuchen`,
+                },
+            });
+          } else if (st.k === 0 && st.n > 120) st.gemeldet = 0;
+          this.seilKnoten.set(teil.id, st);
         }
       }
 
