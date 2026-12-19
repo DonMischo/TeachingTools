@@ -135,6 +135,7 @@ const farbe = (hex: string) => Number.parseInt(hex.replace("#", ""), 16);
 function beschriftung(t: Teil): string | null {
   if (t.art === "massestueck") return `m = ${formatiere(teilMasse(t), "kg")}`;
   if (t.art === "batterie") return `U = ${formatiere(t.werte.spannung ?? 0, "V")}`;
+  if (t.art === "wechselquelle") return `û = ${formatiere(t.werte.spitze ?? 0, "V")} · ${formatiere(t.werte.frequenz ?? 1, "Hz")}`;
   if (t.art === "widerstand" || t.art === "lampe") return `R = ${formatiere(t.werte.widerstand ?? 0, "Ohm")}`;
   if (t.art === "ldr") return `R₁₀ = ${formatiere(t.werte.r10 ?? 10000, "Ohm")}`;
   if (t.art === "solarzelle") return `${Math.round(t.werte.zellen ?? 1)} Zellen`;
@@ -144,7 +145,10 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "linse") return `f = ${formatiere(t.werte.brennweite ?? 0, "m")}`;
   if (t.art === "motor") return "M";
   if (t.art === "praeparat") return `T½ = ${formatiere(t.werte.halbwertszeit ?? 8, "s")} · ${["α", "β", "γ"][Math.round(t.werte.art ?? 1)] ?? "β"}`;
-  if (t.art === "spule") return `N = ${Math.round(t.werte.windungen ?? 200)}${(t.werte.kern ?? 0) >= 0.5 ? " + Fe" : ""}`;
+  if (t.art === "spule") {
+    const joch = Math.round(t.werte.joch ?? 0);
+    return `N = ${Math.round(t.werte.windungen ?? 200)}${joch > 0 ? ` · Joch ${joch === 1 ? "A" : "B"}` : (t.werte.kern ?? 0) >= 0.5 ? " + Fe" : ""}`;
+  }
   if (t.art === "glocke") return `f = ${formatiere(t.werte.frequenz ?? 880, "Hz")}`;
   return null;
 }
@@ -866,6 +870,15 @@ export class Buehne {
       linie([[0.02, -h * 0.8], [0.02, h * 0.8]]);
       linie([[b * 0.55, h * 0.45], [b * 0.75, h * 0.45]]);
       linie([[b * 0.65, h * 0.35], [b * 0.65, h * 0.55]]);
+    } else if (t.art === "wechselquelle") {
+      // Kreis mit Sinuswelle: das Zeichen der Wechselspannungsquelle.
+      const m = bild(0, 0);
+      g.circle(m.x, m.y, Math.max(4, h * 0.85 * s)).stroke(strich);
+      const welle: [number, number][] = [];
+      for (let i = 0; i <= 16; i++) welle.push([-h * 0.55 + (h * 1.1 * i) / 16, Math.sin((i / 16) * Math.PI * 2) * h * 0.35]);
+      linie(welle);
+      linie([[-b, 0], [-h * 0.85, 0]]);
+      linie([[h * 0.85, 0], [b, 0]]);
     } else if (t.art === "widerstand") {
       const zacken: [number, number][] = [[-b * 0.6, 0]];
       for (let i = 0; i < 6; i++) zacken.push([-b * 0.6 + (b * 1.2 * (i + 0.5)) / 6, (i % 2 ? -1 : 1) * h * 0.55]);
@@ -927,6 +940,10 @@ export class Buehne {
       if ((t.werte.kern ?? 0) >= 0.5) {
         linie([[von, -h * 0.35], [-von, -h * 0.35]]);
         linie([[von, -h * 0.2], [-von, -h * 0.2]]);
+      }
+      // Ein Joch ist ein geschlossener Eisenring um die Spule.
+      if (Math.round(t.werte.joch ?? 0) > 0) {
+        linie([[-b * 0.9, -h * 1.25], [b * 0.9, -h * 1.25], [b * 0.9, h * 1.25], [-b * 0.9, h * 1.25], [-b * 0.9, -h * 1.25]]);
       }
     } else if (t.art === "motor") {
       const m = bild(0, 0);

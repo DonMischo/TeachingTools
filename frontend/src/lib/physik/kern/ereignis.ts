@@ -63,6 +63,8 @@ export const SCHWELLE = {
   licht: [1e-3, 5e-4] as const,
   /** Wärme: ab 2 K Übertemperatur, wieder scharf unter 1 K. */
   waerme: [2, 1] as const,
+  /** Transformator: beide Seiten ab 0,1 V effektiv, wieder scharf unter 0,05 V. */
+  trafo: [0.1, 0.05] as const,
   /** Induktion: ab 50 mV Spannung, wieder scharf unter 20 mV. */
   induktion: [0.05, 0.02] as const,
   /** Magnetkraft: ab 50 mN, wieder scharf unter 20 mN. */
@@ -105,7 +107,7 @@ const NAMEN: Record<string, string> = {
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
   schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
-  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wellenseil: "Wellenseil", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
+  ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
 };
 
@@ -283,17 +285,25 @@ export class Beobachter {
       // Strom: ein Bauteil, durch das zu fließen beginnt.
       if (teil.art !== "schalter") {
         const m = welt.stromMessung(teil.id);
-        if (this.flanke(`strom:${teil.id}`, Math.abs(m.strom), SCHWELLE.strom)) {
+        // Bei Wechselstrom geht der Strom ständig durch null; da zählt der Effektivwert, sonst feuerte es bei jedem Nulldurchgang.
+        const eff = welt.effektiv(teil.id);
+        if (this.flanke(`strom:${teil.id}`, eff ? eff.i : Math.abs(m.strom), SCHWELLE.strom)) {
           const p = m.spannung * m.strom;
+          // Wechselstrom: Effektivwerte, und die Wirkleistung ist U·I·cos φ — bei Spulen deutlich weniger als U·I.
+          const u = eff ? eff.u : Math.abs(m.spannung), i = eff ? eff.i : Math.abs(m.strom), pw = eff ? Math.abs(eff.p) : Math.abs(p);
           mach({
             art: "strom", ort: this.ort(welt, teil.id), von: teil.id,
             titel: `Strom fließt durch ${this.name(teil.id)}`,
             werte: [
-              { name: "Spannung", wert: Math.abs(m.spannung), einheit: "V" },
-              { name: "Stromstärke", wert: Math.abs(m.strom), einheit: "A" },
-              { name: "Leistung", wert: Math.abs(p), einheit: "W" },
+              { name: eff ? "Spannung (effektiv)" : "Spannung", wert: u, einheit: "V" },
+              { name: eff ? "Stromstärke (effektiv)" : "Stromstärke", wert: i, einheit: "A" },
+              { name: eff ? "Wirkleistung" : "Leistung", wert: pw, einheit: "W" },
             ],
-            rechnung: {
+            rechnung: eff ? {
+              formel: "P = U_eff · I_eff · cos φ",
+              eingesetzt: `${zahl(u)} V · ${zahl(i)} A · ${zahl(u * i > 1e-12 ? Math.min(1, pw / (u * i)) : 0)}`,
+              ergebnis: `${zahl(pw)} W`,
+            } : {
               formel: "P = U·I",
               eingesetzt: `${zahl(Math.abs(m.spannung))} V · ${zahl(Math.abs(m.strom))} A`,
               ergebnis: `${zahl(Math.abs(p))} W`,
@@ -367,6 +377,39 @@ export class Beobachter {
             ergebnis: `${zahl(strahlung)} W`,
           },
         });
+      }
+
+      // Transformator: zwei gekoppelte Spulen, auf der einen liegt Wechselspannung, auf der anderen entsteht eine.
+      if (teil.art === "spule") {
+        for (const andere of this.aufbau.teile) {
+          if (andere.art !== "spule" || andere.id <= teil.id) continue;
+          const mm = welt.gegeninduktivitaet(teil.id, andere.id);
+          const ea = welt.effektiv(teil.id), eb = welt.effektiv(andere.id);
+          if (!mm || !ea || !eb) continue;
+          const la = welt.induktivitaet(teil.id), lb = welt.induktivitaet(andere.id);
+          const k = Math.abs(mm) / Math.sqrt(la * lb);
+          if (!this.flanke(`trafo:${teil.id}|${andere.id}`, k > 0.2 ? Math.min(ea.u, eb.u) : 0, SCHWELLE.trafo)) continue;
+          // Primär ist die Spule, die Leistung aufnimmt; die andere gibt sie weiter.
+          const [p, s, ep, es] = ea.p >= eb.p ? [teil, andere, ea, eb] : [andere, teil, eb, ea];
+          const n1 = Math.max(1, Math.round(p.werte.windungen ?? 200)), n2 = Math.max(1, Math.round(s.werte.windungen ?? 200));
+          mach({
+            art: "induktion", ort: this.ort(welt, s.id), von: p.id, nach: s.id,
+            titel: `Transformator: ${this.name(p.id)} speist ${this.name(s.id)}`,
+            werte: [
+              { name: "Primärspannung (effektiv)", wert: ep.u, einheit: "V" },
+              { name: "Sekundärspannung (effektiv)", wert: es.u, einheit: "V" },
+              { name: "Windungen primär / sekundär", wert: n2 / n1, einheit: "" },
+              { name: "Kopplung k", wert: k, einheit: "" },
+              { name: "Leistung primär", wert: Math.abs(ep.p), einheit: "W" },
+              { name: "Leistung sekundär", wert: Math.abs(es.p), einheit: "W" },
+            ],
+            rechnung: {
+              formel: "U₂ / U₁ = k · N₂ / N₁   (ohne Last);  I₂ / I₁ = N₁ / N₂",
+              eingesetzt: `${zahl(k)} · ${n2} / ${n1}`,
+              ergebnis: `U₂ = ${zahl(k * (n2 / n1) * ep.u)} V erwartet, ${zahl(es.u)} V gemessen`,
+            },
+          });
+        }
       }
 
       // Induktion: der Fluss durch eine Spule ändert sich so schnell, dass eine Spannung entsteht.

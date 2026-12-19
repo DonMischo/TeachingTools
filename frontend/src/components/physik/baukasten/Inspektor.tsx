@@ -191,12 +191,23 @@ export function Inspektor({ aufbau, auswahl, versuch, welt, geloest, takt, aktio
 function Stromwerte({ welt, id, art }: { welt: Welt | null; id: string; art: string }) {
   const m = welt?.stromMessung(id);
   if (!m) return null;
-  const quelle = art === "batterie";
+  const quelle = art === "batterie" || art === "wechselquelle";
   const dreh = quelle ? -1 : 1;
+  const eff = welt?.effektiv(id);
   const zeilen: [string, string, string][] = [
     ["Spannung", formatiere(m.spannung, "V"), ""],
     [quelle ? "Abgegebener Strom" : "Strom", formatiere(dreh * m.strom, "A"), ""],
     [quelle ? "Abgegebene Leistung" : "Leistung", formatiere(dreh * m.leistung, "W"), "P = U · I"],
+    // Bei Wechselspannung schwanken die Augenblickswerte; was man vergleicht, sind die Effektivwerte.
+    ...(eff ? [
+      ["Spannung (effektiv)", formatiere(eff.u, "V"), "U_eff = û / √2"],
+      ["Strom (effektiv)", formatiere(eff.i, "A"), ""],
+      ["Wirkleistung (Mittel)", formatiere(dreh * eff.p, "W"), "P = U_eff · I_eff · cos φ"],
+    ] as [string, string, string][] : []),
+    ...(art === "spule" ? [
+      ["Induktivität", formatiere(welt?.induktivitaet(id) ?? 0, "H"), "L = μ₀ μ N² A / l"],
+      ["Energie im Feld", formatiere(welt?.feldEnergie(id) ?? 0, "J"), "E = ½ · L · I²"],
+    ] as [string, string, string][] : []),
     ["Temperatur", formatiere(welt?.temperatur(id) ?? 0, "K", "°C"), ""],
   ];
   return (

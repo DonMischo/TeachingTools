@@ -130,6 +130,8 @@ export function pruefe(aufgabe: Aufgabe, aufbau: Aufbau): Pruefung {
     }
     if (erreicht === null && ziel()) erreicht = welt.t;
   }
+  // Jede Welt belegt einen von höchstens 32 Plätzen im Löser; ohne Freigeben ginge die Prüfung nach ein paar Versuchen aus.
+  welt.zerstoere();
 
   // Sparsamkeit zählt erst, wenn die Aufgabe gelöst ist: ein leerer Tisch hat
   // »höchstens drei Teile«, aber nichts geschafft.
@@ -203,7 +205,10 @@ export const AUFGABEN: Aufgabe[] = [
     hinweis: "Nicht der Magnet allein macht Spannung, sondern seine Bewegung relativ zur Spule: U = −N · ΔΦ/Δt.",
     start: leer,
     sekunden: 8,
-    regeln: [{ text: "Keine Batterie", art: "ohne", teil: "batterie" }],
+    regeln: [
+      { text: "Keine Batterie", art: "ohne", teil: "batterie" },
+      { text: "Keine Wechselspannungsquelle", art: "ohne", teil: "wechselquelle" },
+    ],
     ziele: [
       { text: "In der Spule entsteht eine Induktionsspannung", art: "ereignis", ereignis: "induktion", teil: "spule" },
       { text: "Strom fließt durch den Widerstand", art: "ereignis", ereignis: "strom", teil: "widerstand" },
@@ -256,6 +261,39 @@ export const AUFGABEN: Aufgabe[] = [
     stern2: [{ text: "Schon nach 30 Sekunden", art: "zeit", hoechstens: 30 }],
     stern3: [{ text: "Schon nach 20 Sekunden", art: "zeit", hoechstens: 20 }],
     loesung: () => plan("gaskolben"),
+  },
+  {
+    id: "trafo-lampe",
+    kapitel: "induktion",
+    titel: "Strom über den Trafo",
+    icon: "🔌",
+    auftrag: "Bring ein Lämpchen mit Wechselspannung zum Leuchten — aber nur über zwei Spulen, ohne dass sie mit der Quelle verbunden ist.",
+    hinweis: "Zwei Spulen auf demselben Eisenjoch sind ein Transformator. Das Joch wählst du an der Spule: gleiche Nummer, gleicher Ring. Gleichstrom überträgt er nicht.",
+    start: leer,
+    sekunden: 8,
+    regeln: [],
+    ziele: [{ text: "Strom fließt durch das Lämpchen", art: "ereignis", ereignis: "strom", teil: "lampe" }],
+    stern2: [{ text: "Das Labor meldet den Transformator (zwei gekoppelte Spulen)", art: "ereignis", ereignis: "induktion", teil: "spule" }],
+    stern3: [{ text: "Höchstens fünf Teile", art: "teile", hoechstens: 5 }],
+    loesung: () => plan("trafo"),
+  },
+  {
+    id: "dynamo-lampe",
+    kapitel: "induktion",
+    titel: "Strom aus Bewegung",
+    icon: "🚲",
+    auftrag: "Lass ein Lämpchen leuchten, ohne Batterie und ohne Wechselspannungsquelle — nur mit einem kreisenden Magneten und einer Spule.",
+    hinweis: "Die Spule sieht, wie der Magnet vorbeizieht, und erzeugt U = −N · ΔΦ/Δt. Der Magnet muss sich bewegen; eine Scheibe mit Antrieb lässt ihn kreisen. Aber nimm Holz: Stahl zieht der Magnet an.",
+    start: leer,
+    sekunden: 8,
+    regeln: [
+      { text: "Keine Batterie", art: "ohne", teil: "batterie" },
+      { text: "Keine Wechselspannungsquelle", art: "ohne", teil: "wechselquelle" },
+    ],
+    ziele: [{ text: "Strom fließt durch das Lämpchen", art: "ereignis", ereignis: "strom", teil: "lampe" }],
+    stern2: [{ text: "In der Spule entsteht eine Induktionsspannung", art: "ereignis", ereignis: "induktion", teil: "spule" }],
+    stern3: [{ text: "Höchstens sieben Teile", art: "teile", hoechstens: 7 }],
+    loesung: () => plan("dynamo"),
   },
   {
     id: "solar-lampe",

@@ -116,7 +116,7 @@ function elektrisch(
 }
 
 /** Die elektrischen Bauteile — sie hängen am Stromkreis statt am Werkstoff. */
-export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle"]);
+export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle", "wechselquelle"]);
 export const istElektrisch = (art: TeilArt | string) => ELEKTRISCHE_ARTEN.has(art as TeilArt);
 
 /**
@@ -274,6 +274,13 @@ export const TEILE: TeilTyp[] = [
 
   elektrisch("batterie", "Batterie", "🔋", 0.12, 0.07, 0.3, [
     { schluessel: "spannung", name: "Spannung", einheit: "V", standard: 4.5, min: 0, max: 24, bedienung: true },
+    { schluessel: "innenwiderstand", name: "Innenwiderstand", einheit: "Ohm", standard: 0.5, min: 0, max: 20 },
+  ]),
+  // Die Steckdose im Zeitlupenmaß: Netzstrom schwingt mit 50 Hz, das könnte hier kein Auge verfolgen.
+  // Mit 0,2 bis 5 Hz sieht man die Spannung steigen und fallen; die Formeln (X_L = 2πfL) sind dieselben.
+  elektrisch("wechselquelle", "Wechselspannung", "∿", 0.12, 0.07, 0.3, [
+    { schluessel: "spitze", name: "Spitzenspannung", einheit: "V", standard: 6, min: 0, max: 24, bedienung: true },
+    { schluessel: "frequenz", name: "Frequenz (Zeitlupe)", einheit: "Hz", standard: 1, min: 0.2, max: 5, bedienung: true },
     { schluessel: "innenwiderstand", name: "Innenwiderstand", einheit: "Ohm", standard: 0.5, min: 0, max: 20 },
   ]),
   elektrisch("widerstand", "Widerstand", "🧱", 0.1, 0.04, 0.02, [
@@ -544,6 +551,11 @@ export const TEILE: TeilTyp[] = [
       {
         schluessel: "kern", name: "Kern", einheit: "", standard: 0, min: 0, max: 1,
         optionen: [{ wert: 0, name: "Luft" }, { wert: 1, name: "Eisenkern" }],
+      },
+      {
+        // Zwei Spulen auf demselben Joch sind ein Transformator: der Ring führt fast den ganzen Fluss von der einen zur anderen.
+        schluessel: "joch", name: "Eisenjoch (geschlossener Ring)", einheit: "", standard: 0, min: 0, max: 2,
+        optionen: [{ wert: 0, name: "keins" }, { wert: 1, name: "Joch A" }, { wert: 2, name: "Joch B" }],
       },
       { ...MASSE_VORGABE, standard: 0.15 },
     ],

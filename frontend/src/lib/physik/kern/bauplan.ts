@@ -375,14 +375,15 @@ function kettenreaktion(): Aufbau {
  */
 function induktion(): Aufbau {
   let a = neuerAufbau();
-  const magnet = teil(a, "magnet", { x: -0.25, y: 0.891 }, { moment: 10, laenge: 0.1, masseVorgabe: 0.05 }, Math.PI / 2); a = magnet.aufbau;
+  const magnet = teil(a, "magnet", { x: -0.25, y: 0.891 }, { moment: 10, laenge: 0.1, masseVorgabe: 0.01 }, Math.PI / 2); a = magnet.aufbau;
   a = verbinde(a, "seil", wand({ x: 0, y: 1.2 }), amTeil(magnet.id, { x: 0.05, y: 0 }),
     { ...standardWerteVerbinder("seil"), laenge: 0.36 }).aufbau;
 
-  const spule = teil(a, "spule", { x: 0, y: 0.65 }, { windungen: 2000, durchmesser: 0.1, laenge: 0.08, widerstand: 20, kern: 1 }, Math.PI / 2);
+  const spule = teil(a, "spule", { x: 0, y: 0.65 }, { windungen: 1000, durchmesser: 0.1, laenge: 0.08, widerstand: 6, kern: 1 }, Math.PI / 2);
   a = festAnDieWand(spule.aufbau, spule.id, { x: 0, y: 0.65 });
-  // Der Kreis: Spule, Widerstand und ein Schalter, der ihn öffnen kann.
-  const last = teil(a, "widerstand", { x: 0.3, y: 0.76 }, { widerstand: 20 });
+  // Der Kreis: Spule, Widerstand und ein Schalter, der ihn öffnen kann. Die Spule hat Induktivität:
+  // mit zu viel Draht (und L/R länger als der Vorbeiflug) hebt ihr Strom die Bremswirkung wieder auf.
+  const last = teil(a, "widerstand", { x: 0.3, y: 0.76 }, { widerstand: 6 });
   a = festAnDieWand(last.aufbau, last.id, { x: 0.3, y: 0.76 });
   const schalter = teil(a, "schalter", { x: 0.3, y: 0.6 }, { geschlossen: 1 });
   a = festAnDieWand(schalter.aufbau, schalter.id, { x: 0.3, y: 0.6 });
@@ -412,6 +413,62 @@ function elektromagnet(): Aufbau {
   a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(schalter.id)).aufbau;
   a = verbinde(a, "kabel", rechterPol(schalter.id), linkerPol(spule.id)).aufbau;
   a = verbinde(a, "kabel", rechterPol(spule.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
+ * Transformator: zwei Spulen auf einem Eisenjoch, Wechselspannung vorn, Lämpchen hinten.
+ *
+ * 1000 Windungen links, 500 rechts: die Spannung halbiert sich (U₂/U₁ = k · N₂/N₁),
+ * der Strom verdoppelt sich ungefähr, und die Leistung bleibt bis auf Drahtverluste
+ * dieselbe. Im Versuch dreht man die Frequenz: je kleiner sie ist, desto weniger
+ * bremst der Blindwiderstand X_L = 2πfL den Strom in der Primärspule.
+ */
+function transformator(): Aufbau {
+  let a = neuerAufbau();
+  const quelle = teil(a, "wechselquelle", { x: -0.55, y: 1.2 }, { spitze: 6, frequenz: 2, innenwiderstand: 0.2 });
+  a = festAnDieWand(quelle.aufbau, quelle.id, { x: -0.55, y: 1.2 });
+  const s1 = teil(a, "spule", { x: -0.12, y: 1.2 }, { windungen: 1000, durchmesser: 0.05, laenge: 0.08, widerstand: 2, kern: 1, joch: 1 });
+  a = festAnDieWand(s1.aufbau, s1.id, { x: -0.12, y: 1.2 });
+  const s2 = teil(a, "spule", { x: 0.12, y: 1.2 }, { windungen: 500, durchmesser: 0.05, laenge: 0.08, widerstand: 1, kern: 1, joch: 1 });
+  a = festAnDieWand(s2.aufbau, s2.id, { x: 0.12, y: 1.2 });
+  const lampe = teil(a, "lampe", { x: 0.55, y: 1.2 }, { widerstand: 12, nennleistung: 1 });
+  a = festAnDieWand(lampe.aufbau, lampe.id, { x: 0.55, y: 1.2 });
+  a = verbinde(a, "kabel", rechterPol(quelle.id), linkerPol(s1.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(s1.id), linkerPol(quelle.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(s2.id), linkerPol(lampe.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(lampe.id), linkerPol(s2.id)).aufbau;
+  return a;
+}
+
+/**
+ * Fahrraddynamo: ein Magnet auf einer angetriebenen Scheibe, daneben eine Spule am Lämpchen.
+ *
+ * Der Magnet läuft am Rand um und wechselt für die Spule bei jeder Umdrehung die
+ * Richtung des Flusses — Wechselspannung mit der Drehfrequenz. Macht man den
+ * Schalter zu, bremst der Strom die Scheibe (Lenz): das Moment in der Achse steigt.
+ */
+function dynamo(): Aufbau {
+  const r = 0.1;
+  let a = neuerAufbau();
+  // Aus Holz: eine Stahlscheibe würde der starke Magnet an sich ziehen.
+  const scheibe = teil(a, "scheibe", { x: 0, y: 1.2 }, { durchmesser: r * 2, dicke: 0.03, stoff: 0 }); a = scheibe.aufbau;
+  a = verbinde(a, "achse", amTeil(scheibe.id), wand({ x: 0, y: 1.2 }),
+    { reibung: 0, motorMoment: 0.5, drehzahl: 20 }).aufbau;
+  // Der Magnet sitzt außen am Rand, nicht halb in der Scheibe: sonst schieben sich beide Körper auseinander.
+  const magnet = teil(a, "magnet", { x: r + 0.028, y: 1.2 }, { moment: 10, laenge: 0.05, dicke: 0.02, masseVorgabe: 0.02 }); a = magnet.aufbau;
+  a = verbinde(a, "schraube", amTeil(scheibe.id, { x: r, y: 0 }), amTeil(magnet.id, { x: -0.025, y: 0 }), standardWerteVerbinder("schraube")).aufbau;
+
+  // Wenige Windungen: mit vielen sperrt der Blindwiderstand 2πfL den Strom, und das Lämpchen bleibt dunkel.
+  const spule = teil(a, "spule", { x: 0.22, y: 1.2 }, { windungen: 300, durchmesser: 0.06, laenge: 0.08, widerstand: 0.5, kern: 1 });
+  a = festAnDieWand(spule.aufbau, spule.id, { x: 0.22, y: 1.2 });
+  const lampe = teil(a, "lampe", { x: 0.55, y: 1.0 }, { widerstand: 4, nennleistung: 0.03 });
+  a = festAnDieWand(lampe.aufbau, lampe.id, { x: 0.55, y: 1.0 });
+  const schalter = teil(a, "schalter", { x: 0.55, y: 1.35 }, { geschlossen: 1 });
+  a = festAnDieWand(schalter.aufbau, schalter.id, { x: 0.55, y: 1.35 });
+  a = verbinde(a, "kabel", rechterPol(spule.id), linkerPol(lampe.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(lampe.id), linkerPol(schalter.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(schalter.id), linkerPol(spule.id)).aufbau;
   return a;
 }
 
@@ -570,6 +627,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "dampfmaschine", name: "Dampfmaschine", icon: "♨️",
     beschreibung: "Ein Gramm Wasser wird geheizt. Bei 100 °C siedet es, die Temperatur bleibt stehen, und der Dampf hebt Kolben und Last. Stell die Heizung oder die Last um.",
     aufbau: umDenUrsprung(dampfmaschine()),
+  },
+  {
+    id: "trafo", name: "Transformator", icon: "🔌",
+    beschreibung: "Zwei Spulen auf einem Eisenjoch: 1000 Windungen links, 500 rechts. Die Spannung halbiert sich, der Strom verdoppelt sich. Stell im Versuch die Frequenz um — und tausch die Quelle gegen eine Batterie: Gleichstrom wird nicht übertragen.",
+    aufbau: umDenUrsprung(transformator()),
+  },
+  {
+    id: "dynamo", name: "Fahrraddynamo", icon: "🚲",
+    beschreibung: "Ein Magnet kreist am Rand einer angetriebenen Scheibe an einer Spule vorbei — Wechselspannung für das Lämpchen. Öffne den Schalter: die Scheibe läuft leichter, denn der Strom bremst sie (Lenz).",
+    aufbau: umDenUrsprung(dynamo()),
   },
   {
     id: "gaskolben", name: "Gas hebt ein Gewicht", icon: "🧯",

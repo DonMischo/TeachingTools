@@ -30,7 +30,8 @@ const LUECKE = 10;
 /** Die Knoten des Flusses, aus den gebuchten Summen. */
 export function energieKnoten(b: Bilanz): Knoten[] {
   const elektrisch = Math.max(0, b.verbraucht);
-  const waermeGeraet = Math.max(0, elektrisch - b.licht);
+  const feld = b.feld ?? 0;
+  const waermeGeraet = Math.max(0, elektrisch - b.licht - feld);
   const verloren = Math.max(0, b.licht - b.aufgenommen);
   return [
     { id: "quelle", name: "Batterie (chemisch)", wert: b.quelle, spalte: 0, klasse: "fill-info stroke-info" },
@@ -38,6 +39,7 @@ export function energieKnoten(b: Bilanz): Knoten[] {
     { id: "elektrisch", name: "elektrische Energie", wert: elektrisch, spalte: 1, von: "quelle", klasse: "fill-info stroke-info" },
     { id: "geraet", name: "Wärme im Strahler", wert: waermeGeraet, spalte: 2, von: "elektrisch", klasse: "fill-warn stroke-warn" },
     { id: "licht", name: "Licht", wert: b.licht, spalte: 2, von: "elektrisch", klasse: "fill-ok stroke-ok" },
+    { id: "feld", name: "im Magnetfeld der Spulen", wert: feld, spalte: 2, von: "elektrisch", klasse: "fill-info stroke-info" },
     { id: "aufgenommen", name: "vom Licht erwärmt", wert: b.aufgenommen, spalte: 3, von: "licht", klasse: "fill-warn stroke-warn" },
     { id: "verloren", name: "Licht geht vorbei", wert: verloren, spalte: 3, von: "licht", klasse: "fill-muted stroke-muted" },
   ];

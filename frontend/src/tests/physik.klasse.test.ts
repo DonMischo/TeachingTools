@@ -39,7 +39,7 @@ describe("Teilesätze je Klasse", () => {
     expect(induktion).toContain("magnet");
     expect(induktion).toContain("spule");
     expect(induktion.every(t => !t.startsWith("~"))).toBe(true);
-    expect(aufgabenDesKapitels("induktion")).toEqual(["strom-ohne-batterie"]);
+    expect(aufgabenDesKapitels("induktion")).toEqual(["strom-ohne-batterie", "trafo-lampe", "dynamo-lampe"]);
     expect(teileDesKapitels("gibtsnicht")).toEqual([]);
     expect(KAPITEL.some(k => teileDesKapitels(k.id).length > 0)).toBe(true);
   });

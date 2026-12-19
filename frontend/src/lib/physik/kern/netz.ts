@@ -40,7 +40,14 @@ export type Zweig =
    */
   | { art: "quelle"; a: number; b: number; wert: number; id: string }
   /** Eine Stromquelle: sie treibt `wert` von a nach b, was auch immer dagegensteht. */
-  | { art: "strom"; a: number; b: number; wert: number };
+  | { art: "strom"; a: number; b: number; wert: number }
+  /**
+   * Ein gesteuerter Leitwert: von a nach b fließt `wert · (V(c) − V(d))`.
+   *
+   * Zwei gekoppelte Spulen brauchen ihn: der Strom der einen hängt von der
+   * Spannung über der anderen ab. Mit a = c und b = d ist es ein gewöhnlicher Leitwert.
+   */
+  | { art: "kopplung"; a: number; b: number; c: number; d: number; wert: number };
 
 export interface Netz {
   /** Wie viele Knoten es gibt; 0 ist die Masse. */
@@ -105,6 +112,12 @@ export function loeseNetz(netz: Netz): Loesung {
     } else if (z.art === "strom") {
       if (ia >= 0) rechts[ia] -= z.wert;
       if (ib >= 0) rechts[ib] += z.wert;
+    } else if (z.art === "kopplung") {
+      const ic = z.c - 1, id = z.d - 1;
+      if (ia >= 0 && ic >= 0) A[ia][ic] += z.wert;
+      if (ia >= 0 && id >= 0) A[ia][id] -= z.wert;
+      if (ib >= 0 && ic >= 0) A[ib][ic] -= z.wert;
+      if (ib >= 0 && id >= 0) A[ib][id] += z.wert;
     }
   }
 

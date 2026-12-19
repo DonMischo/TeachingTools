@@ -21,6 +21,12 @@
  * F·v der elektrischen U·I entspricht. Die Lenzsche Regel muss hier nicht
  * hineingerechnet werden — sie ist die Energieerhaltung.
  *
+ * Spulen koppeln sich auch untereinander: der Strom der einen macht einen Fluss
+ * durch die andere (Gegeninduktivität M), und jede Spule durchsetzt sich selbst
+ * (Selbstinduktivität L). Beides rechnet der Stromkreis *mit* — als gekoppelte
+ * Induktivitäten im Gleichungssystem —, nicht als nachhinkende Spannung. Hier
+ * steht nur, was die Geometrie dazu liefert: L und M.
+ *
  * Eisen (Stahl) wird im Feld selbst zum Magneten: F = χV/(2μ₀) · ∇|B|².
  *
  * Der Löser ist dreidimensional gedacht und in der Ebene ausgewertet: Momente
@@ -100,6 +106,33 @@ export function spulenDaten(t: Teil): { n: number; flaeche: number; kern: number
   };
 }
 
+/**
+ * Wie viel ein geschlossener Eisenring (das Joch) die Induktivität hebt — und wie viel
+ * Fluss dabei an der anderen Spule ankommt. Ein echter Ring hat µᵣ von Tausend und mehr
+ * und kaum Streuung; so bleibt es im Schulmaß.
+ */
+export const KERN_JOCH = 100;
+export const K_JOCH = 0.95;
+
+/** Die Nummer des Jochs, auf dem eine Spule sitzt; 0 heißt: auf keinem. */
+export const joch = (t: Teil): number => Math.round(t.werte.joch ?? 0);
+
+/**
+ * Die Selbstinduktivität einer langen Spule: L = μ₀ · μ · N² · A / l.
+ *
+ * Mit Eisenstab wirkt dieselbe Zahl wie beim Magnetfeld (`KERN_FAKTOR`) — der
+ * offene Stab bleibt bei zwanzig; das Joch ist ein geschlossener Ring und hebt viel mehr.
+ */
+export function induktivitaet(t: Teil): number {
+  const { n, flaeche, kern } = spulenDaten(t);
+  const laenge = Math.max(0.01, t.werte.laenge ?? 0.08);
+  const mu = joch(t) > 0 ? KERN_JOCH : kern;
+  return Math.max(1e-6, (MU0 * mu * n * n * flaeche) / laenge);
+}
+
+/** Mehr Kopplung als das gibt es nicht: ohne Streufluss wäre die Matrix der Induktivitäten nicht umkehrbar. */
+export const K_MAX = 0.97;
+
 export interface Lage { pos: Punkt; winkel: number }
 
 export interface Wirkung {
@@ -150,6 +183,33 @@ export class Magnetik {
   }
 
   /**
+   * Die Gegeninduktivität zweier Spulen in Henry: der Fluss durch die eine je Ampere in der anderen.
+   *
+   * Aus demselben Dipolfeld wie alles andere, mit Eisenkern also vielfach größer.
+   * Nach oben gedeckelt bei K_MAX · √(L₁ L₂), denn die Dipolformel überschätzt
+   * dicht beieinander — dort liegen die Spulen praktisch auf demselben Kern.
+   */
+  gegeninduktivitaet(lage: (id: string) => Lage, a: string, b: string): number {
+    const ta = this.spulen.find(t => t.id === a), tb = this.spulen.find(t => t.id === b);
+    if (!ta || !tb || a === b) return 0;
+    // Auf demselben Eisenring koppeln die Spulen fast ganz, wo sie auch sitzen.
+    if (joch(ta) > 0 && joch(ta) === joch(tb)) return K_JOCH * Math.sqrt(induktivitaet(ta) * induktivitaet(tb)) * Math.sign(Math.cos(this.winkelUnterschied(lage, a, b)) || 1);
+    const la = lage(a), lb = lage(b);
+    const ea = einheitsrichtung(la.winkel), eb = einheitsrichtung(lb.winkel);
+    const da = spulenDaten(ta), db = spulenDaten(tb);
+    const m = da.n * da.flaeche * da.kern;
+    const feld = dipolFeld({ id: a, pos: la.pos, m: { x: ea.x * m, y: ea.y * m } }, lb.pos);
+    const roh = db.n * db.flaeche * db.kern * (feld.x * eb.x + feld.y * eb.y);
+    const grenze = K_MAX * Math.sqrt(induktivitaet(ta) * induktivitaet(tb));
+    return Math.max(-grenze, Math.min(grenze, roh));
+  }
+
+  /** Der Winkel zwischen den Achsen zweier Spulen: gegenläufig gewickelt kehrt die Spannung um. */
+  private winkelUnterschied(lage: (id: string) => Lage, a: string, b: string): number {
+    return lage(a).winkel - lage(b).winkel;
+  }
+
+  /**
    * Die Induktionsspannung jeder Spule aus der Flussänderung dieses Takts.
    *
    * Zuerst gerechnet, damit der Stromkreis danach schon den Strom dieser
@@ -158,7 +218,8 @@ export class Magnetik {
    * Takt auseinander und die Energiebilanz wäre um Zehntel falsch.
    */
   induziere(lage: (id: string) => Lage, strom: (id: string) => number, dt: number): { emk: Map<string, number>; fluss: Map<string, number> } {
-    const dipole = this.dipole(lage, strom);
+    // Nur Dauermagnete: was die Spulen untereinander tun, steckt in L und M des Stromkreises.
+    const dipole = this.dipole(lage, strom).filter(d => this.magnete.some(m => m.id === d.id));
     const emk = new Map<string, number>();
     const fluss = new Map<string, number>();
     for (const t of this.spulen) {

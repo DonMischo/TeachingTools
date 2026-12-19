@@ -126,12 +126,32 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
     g("schallleistung", "Schallleistung", "W", w => w.schallLeistung(t.id), "P_Schall = η · P_el"),
   ] : [];
   if (istElektrisch(t.art)) {
-    const dreh = t.art === "batterie" ? -1 : 1;
+    const quelle = t.art === "batterie" || t.art === "wechselquelle";
+    const dreh = quelle ? -1 : 1;
+    // Bei Wechselspannung zählen die Effektivwerte: der Augenblickswert geht ständig durch null.
+    const wechsel = [
+      g("ueff", "Spannung (effektiv)", "V", w => w.effektiv(t.id)?.u, "U_eff = √(Mittel von u²) = û / √2"),
+      g("ieff", "Strom (effektiv)", "A", w => w.effektiv(t.id)?.i),
+      g("pmittel", "Wirkleistung (Mittel)", "W", w => {
+        const p = w.effektiv(t.id)?.p;
+        return p === undefined ? undefined : dreh * p;
+      }, "P = U_eff · I_eff · cos φ"),
+    ];
+    const spule = t.art === "spule" ? [
+      g("induktivitaet", "Induktivität", "H", w => w.induktivitaet(t.id), "L = μ₀ μ N² A / l"),
+      g("feld", "Energie im Magnetfeld", "J", w => w.feldEnergie(t.id), "E = ½ · L · I²"),
+      g("blind", "Blindwiderstand", "Ohm", w => {
+        const f = w.teilWert(w.wechselquelleId() ?? "", "frequenz");
+        return f ? 2 * Math.PI * f * w.induktivitaet(t.id) : undefined;
+      }, "X_L = 2π · f · L"),
+    ] : [];
     return [
       g("u", "Spannung", "V", w => w.stromMessung(t.id).spannung),
-      g("i", t.art === "batterie" ? "Abgegebener Strom" : "Strom", "A",
+      g("i", quelle ? "Abgegebener Strom" : "Strom", "A",
         w => dreh * w.stromMessung(t.id).strom),
       g("p", "Leistung", "W", w => dreh * w.stromMessung(t.id).leistung, "P = U · I"),
+      ...wechsel,
+      ...spule,
       ...schall,
       ...waerme,
     ];
@@ -200,6 +220,10 @@ function fuerVerbinder(v: Verbinder, quelle: string): Messgroesse[] {
   const groessen = [g("kraft", kraftName, "N", w => w.kraft(v.id)?.betrag)];
   if (v.art === "achse" || v.art === "schraube") {
     groessen.push(g("moment", "Drehmoment", "Nm", w => w.kraft(v.id)?.moment));
+  }
+  if (v.art === "achse" && (v.werte.motorMoment ?? 0) > 0) {
+    // Was der Antrieb aufbringen muss — beim Dynamo steigt es, sobald Strom fließt: Lenz.
+    groessen.push(g("antrieb", "Antriebsmoment", "Nm", w => w.antriebsmoment(v.id), "P = M · ω"));
   }
   if (v.art === "seil" || v.art === "feder") {
     groessen.push(g("laenge", "Länge", "m", w => {

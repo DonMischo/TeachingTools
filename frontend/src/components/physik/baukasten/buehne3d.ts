@@ -269,7 +269,7 @@ export class Buehne3D {
       objekt.lampe = mat;
       hinzu(new THREE.CylinderGeometry(k.h * 0.38, k.h * 0.38, 0.01, 24), mat, [k.b * 0.5 + 0.004, 0, 0], false)
         .rotation.z = Math.PI / 2;
-    } else if (k && t.art === "batterie") {
+    } else if (k && (t.art === "batterie" || t.art === "wechselquelle")) {
       hinzu(new THREE.CylinderGeometry(k.h * 0.18, k.h * 0.18, 0.012, 16), stoff(0xd4d4d8, 0.3, 0.9), [k.b / 2 + 0.006, 0, 0])
         .rotation.z = Math.PI / 2;
     } else if (k && t.art === "schalter") {

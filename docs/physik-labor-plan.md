@@ -91,7 +91,7 @@ Fakten aus dem Datenbestand:
 
 | Kapitel | Was fehlt | Aufwand |
 |---|---|---|
-| Magnetismus/Induktion | **da:** Magnet, Spule, Eisenkern, Fluss, ΔΦ/Δt, Lenz (`kern/magnetik.ts`: Dipolmodell, Kraft F = ∇(m·B), Eisen χ = 3, Spule als Quelle mit Innenwiderstand, ein Takt Verzögerung als Selbstinduktion). **Offen:** Trafo, Dynamo-Brücke | mittel |
+| Magnetismus/Induktion | **da:** Magnet, Spule, Eisenkern, Fluss, ΔΦ/Δt, Lenz (`kern/magnetik.ts`: Dipolmodell, Kraft F = ∇(m·B), Eisen χ = 3, Spule als Quelle mit Innenwiderstand). **Trafo/Dynamo da:** Wechselspannung in Zeitlupe (0,2–5 Hz, `kern/strom.ts`, Effektivwerte in `kern/wechsel.ts`), echte Selbstinduktion L = μ₀μN²A/l mit gekoppelten Spulen im Netzlöser (`kopplung` in `kern/netz.ts`, θ-Verfahren, vier Teilschritte je Takt), Joch (geschlossener Eisenring, k ≈ 0,95), Transformator U₂/U₁ = k·N₂/N₁, Fahrraddynamo mit Lenz-Bremse und Antriebsmoment. **Offen:** Oszilloskop, Blindleistung/Phasenverschiebung, Drehstrom, Einschalt-Funken | mittel |
 | Elektrostatik | **da:** Ladung, Coulomb, Influenz, Ladungsausgleich, Elektroskop mit Erdung (`kern/elektrostatik.ts`). **Offen:** Feldlinienbild, Kondensator, Reibungselektrizität (Aufladen durch Reiben) | klein |
 | Wärme | Bimetall, Aggregatzustände, Wasserbad, Wärmeübertragung sichtbar | mittel |
 | Halbleiter | **da:** Diode, LED, Solarzelle (Photostrom, U_oc, MPP, η) und LDR (`kern/halbleiter.ts`, Newton-Schleife in `strom.ts`). **Offen:** Transistor als Schalter, Temperaturabhängigkeit der Kennlinie | klein |

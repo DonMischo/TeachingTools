@@ -29,11 +29,12 @@ import { Seilzug, type Seilknoten } from "./seilzug";
 import { Stromkreis, type Messung } from "./strom";
 import { Optik, istLeuchte, type Strahlstueck } from "./optik";
 import { Waermenetz } from "./waerme";
-import { Magnetik, gesamtFeld, type Dipol } from "./magnetik";
+import { Magnetik, gesamtFeld, induktivitaet, type Dipol } from "./magnetik";
 import { Radioaktiv } from "./radioaktiv";
 import { Schall } from "./schall";
 import { Gas } from "./gas";
 import { Wellen } from "./welle";
+import { Effektivwerte, type Effektiv } from "./wechsel";
 import { beleuchtungsstaerke, LDR_FLAECHE, photostrom } from "./halbleiter";
 import { Elektrostatik, R_ELEKTROSKOP, NC, blattwinkel, kapazitaet, radiusLadung, type Wirkung } from "./elektrostatik";
 import { formFlaeche, istElektrisch, oberflaeche, teilMasse, teilTyp } from "./teile";
@@ -52,6 +53,8 @@ export interface Bilanz {
   waerme: number;
   /** Was in den Batterien selbst verloren ging (I²·Rᵢ) — schon in `quelle` enthalten. */
   innen: number;
+  /** Was gerade im Magnetfeld der Spulen steckt (½·L·I²) — schon in `verbraucht` enthalten, kommt beim Abschalten zurück. */
+  feld?: number;
 }
 
 /** Wie weit ein Bimetall ohne Umspringen höchstens biegt, und wohin es springt. */
@@ -153,6 +156,9 @@ export class Welt {
   private hand: b2JointId | null = null;
   private ereignisse: Ereignis[] = [];
   private zeit = 0;
+  /** Die erste Wechselquelle: ihre Frequenz bestimmt, über wie viele Takte die Effektivwerte mitteln. */
+  private wechselquelle: string | null = null;
+  private effektivWerte = new Effektivwerte();
   private zerstoert = false;
   /** Bimetallstreifen: sein Gelenk und ob er gerade umgesprungen ist. */
   private bimetalle = new Map<string, { gelenk: b2JointId; schnappt: boolean }>();
@@ -172,7 +178,7 @@ export class Welt {
   private eingerastet = new Set<string>();
   private kontaktPuffer = Array.from({ length: 16 }, () => new b2.b2ContactData());
   /** Was bisher an Energie geflossen ist, in Joule — das Zahlenwerk fürs Energiebuch. */
-  private bilanz: Bilanz = { quelle: 0, verbraucht: 0, licht: 0, aufgenommen: 0, waerme: 0, innen: 0 };
+  private bilanz: Bilanz = { quelle: 0, verbraucht: 0, licht: 0, aufgenommen: 0, waerme: 0, innen: 0, feld: 0 };
 
   constructor(private aufbau: Aufbau) {
     b2.b2CreateWorldArray();
@@ -197,6 +203,7 @@ export class Welt {
     for (const v of aufbau.verbinder) this.baueVerbinder(v);
 
     this.kreis = new Stromkreis(aufbau);
+    this.wechselquelle = aufbau.teile.find(t => t.art === "wechselquelle")?.id ?? null;
     this.magnetik = new Magnetik(aufbau);
     this.radioaktiv = new Radioaktiv(aufbau, id => this.magnetLage(id).pos);
     this.elektro = new Elektrostatik(aufbau);
@@ -599,7 +606,15 @@ export class Welt {
       // Fotowiderstand und Solarzelle bekommen das Licht, das der Strahl auf sie bringt.
       const licht = this.optik.aufgenommen(id);
       return licht > 0 ? { ...b, licht } : b;
-    }, id => this.wellendrehzahl(id));
+    }, id => this.wellendrehzahl(id), { dt: TAKT, zeit: this.zeit, gegen: (a, b) => this.magnetik.gegeninduktivitaet(this.magnetLage, a, b) });
+    if (this.wechselquelle) {
+      this.effektivWerte.fenster(1 / ((this.teilWert(this.wechselquelle, "frequenz") ?? 1) * TAKT));
+      for (const t of this.aufbau.teile) {
+        if (!istElektrisch(t.art)) continue;
+        const m = this.kreis.messung(t.id);
+        this.effektivWerte.buche(t.id, m.spannung, m.strom, m.leistung);
+      }
+    }
 
     for (const [id, welle] of this.wellen) {
       const teil = this.aufbau.teile.find(t => t.id === id);
@@ -639,7 +654,7 @@ export class Welt {
       // Eine Leuchte behält nur, was nicht als Licht hinausgeht.
       else if (istLeuchte(t.art)) zu(t.id, Math.abs(m.leistung) - this.lichtleistung(t.id));
       else if (t.art === "motor") zu(t.id, m.strom ** 2 * Math.max(1e-6, t.werte.widerstand ?? 1));
-      else if (t.art === "batterie") zu(t.id, m.strom ** 2 * (t.werte.innenwiderstand ?? 0));
+      else if (t.art === "batterie" || t.art === "wechselquelle") zu(t.id, m.strom ** 2 * (t.werte.innenwiderstand ?? 0));
       else if (t.art === "spule") zu(t.id, m.strom ** 2 * Math.max(1e-6, t.werte.widerstand ?? 1));
     }
 
@@ -709,7 +724,7 @@ export class Welt {
     const t = this.aufbau.teile.find(x => x.id === id)!;
     return z ? { pos: { x: z.x, y: z.y }, winkel: z.winkel } : { pos: t.pos, winkel: t.winkel };
   };
-  private magnetStrom = (id: string) => this.kreis.messung(id).strom * STROM_VORZEICHEN;
+  private magnetStrom = (id: string) => this.kreis.mittelStrom(id) * STROM_VORZEICHEN;
 
   /**
    * Magnetismus, erste Hälfte: die Spannung, die der wechselnde Fluss in jeder
@@ -718,7 +733,14 @@ export class Welt {
    */
   private induziereMagnetismus() {
     if (this.magnetik.leer) return;
-    const r = this.magnetik.induziere(this.magnetLage, this.magnetStrom, TAKT);
+    // Die Spannung dieses Takts folgt der Bewegung *dieses* Takts: man schaut einen Schritt voraus. Mit der
+    // Bewegung von eben hinkte sie dem Strom hinterher, und bei einer Spule (Strom um fast 90° versetzt)
+    // machte schon ein Takt Verzug aus der Wirkleistung etwas ganz anderes.
+    const voraus = (id: string) => {
+      const l = this.magnetLage(id), z = this.zustand(id);
+      return z ? { pos: { x: l.pos.x + z.vx * TAKT, y: l.pos.y + z.vy * TAKT }, winkel: l.winkel + z.omega * TAKT } : l;
+    };
+    const r = this.magnetik.induziere(voraus, this.magnetStrom, TAKT);
     this.magnetEmk = r.emk;
     this.magnetFluss = r.fluss;
     for (const [id, u] of r.emk) this.setzeTeilWert(id, { spannung: u });
@@ -862,16 +884,25 @@ export class Welt {
       if (!istElektrisch(t.art)) continue;
       const p = Math.abs(this.kreis.messung(t.id).leistung);
       // Der Strom der Solarzelle stammt aus dem Licht, das schon unter »aufgenommen« gebucht ist.
-      if (t.art === "spule" || t.art === "solarzelle") continue;
-      if (t.art === "batterie") {
+      if (t.art === "solarzelle") continue;
+      // Eine Spule nimmt auf, was ihr Draht verheizt; was im Feld steckt, kommt beim Abschalten zurück.
+      if (t.art === "spule") { b.verbraucht += this.kreis.messung(t.id).strom ** 2 * Math.max(1e-6, t.werte.widerstand ?? 1) * TAKT; continue; }
+      if (t.art === "batterie" || t.art === "wechselquelle") {
         // Die Klemmenleistung ist, was nach außen geht; der Innenwiderstand
         // verheizt zusätzlich I²·Rᵢ — beides kommt aus der Batterie.
         const verlust = this.kreis.messung(t.id).strom ** 2 * (t.werte.innenwiderstand ?? 0);
-        b.quelle += (p + verlust) * TAKT;
+        // Mit Vorzeichen: eine Wechselquelle nimmt zeitweise auf, was die Spulen zurückgeben — das zählt negativ.
+        const geliefert = t.art === "wechselquelle" ? -this.kreis.messung(t.id).leistung : p;
+        b.quelle += (geliefert + verlust) * TAKT;
         b.innen += verlust * TAKT;
       }
       else b.verbraucht += p * TAKT;
     }
+    // Was die Spulen im Feld speichern, hat die Quelle geliefert, ohne dass es schon Wärme ist.
+    let feld = 0;
+    for (const t of this.aufbau.teile) if (t.art === "spule") feld += this.kreis.feld(t.id);
+    b.verbraucht += feld - (b.feld ?? 0);
+    b.feld = feld;
   }
 
   /** Die Energieflüsse seit Beginn des Versuchs. */
@@ -883,12 +914,46 @@ export class Welt {
   private lichtleistung(id: string): number {
     const t = this.aufbau.teile.find(x => x.id === id);
     if (!t || !istLeuchte(t.art)) return 0;
-    return Math.abs(this.kreis.messung(id).leistung) * Math.min(1, Math.max(0, t.werte.wirkungsgrad ?? 0));
+    // Bei Wechselstrom mittelt der Glühfaden den Takt: es zählt die mittlere Leistung.
+    const p = this.wechselquelle ? this.effektivWerte.lies(id)?.p : undefined;
+    const leistung = p !== undefined ? Math.abs(p) : Math.abs(this.kreis.messung(id).leistung);
+    return leistung * Math.min(1, Math.max(0, t.werte.wirkungsgrad ?? 0));
+  }
+
+  /** Die Kennung der Wechselquelle, wenn es eine gibt. */
+  wechselquelleId(): string | null {
+    return this.wechselquelle;
+  }
+
+  /** Ob im Aufbau eine Wechselspannung läuft. */
+  get hatWechselstrom(): boolean {
+    return this.wechselquelle !== null;
+  }
+
+  /** Effektivwerte eines Bauteils über die letzte Periode der Wechselquelle; ohne Wechselquelle nichts. */
+  effektiv(teil: string): Effektiv | undefined {
+    return this.wechselquelle ? this.effektivWerte.lies(teil) : undefined;
   }
 
   /** Alle Strahlstücke des Augenblicks — zum Zeichnen. */
   strahlen(): Strahlstueck[] {
     return this.optik.strahlen();
+  }
+
+  /** Die Selbstinduktivität einer Spule in H. */
+  induktivitaet(spule: string): number {
+    const t = this.aufbau.teile.find(x => x.id === spule);
+    return t ? induktivitaet(t) : 0;
+  }
+
+  /** Die Energie im Magnetfeld einer Spule in J: ½ · I · Φ. */
+  feldEnergie(spule: string): number {
+    return this.kreis.feld(spule);
+  }
+
+  /** Die Gegeninduktivität zweier Spulen in H, mit der der Stromkreis gerade rechnet. */
+  gegeninduktivitaet(a: string, b: string): number {
+    return this.kreis.gegeninduktivitaet(a, b);
   }
 
   /**
@@ -1077,6 +1142,14 @@ export class Welt {
     if (!j || !b2.b2Joint_IsValid(j)) return undefined;
     const f = b2.b2Joint_GetConstraintForce(j);
     return { betrag: Math.hypot(f.x, f.y), x: f.x, y: f.y, moment: b2.b2Joint_GetConstraintTorque(j) };
+  }
+
+  /** Das Moment, das der Antrieb einer Achse gerade aufbringt, in N·m — 0, wenn sie keinen hat. */
+  antriebsmoment(verbinderId: string): number {
+    const j = this.gelenke.get(verbinderId);
+    const v = this.verbinder.get(verbinderId);
+    if (!j || !v || v.art !== "achse" || (v.werte.motorMoment ?? 0) <= 0 || !b2.b2Joint_IsValid(j)) return 0;
+    return b2.b2RevoluteJoint_GetMotorTorque(j);
   }
 
   /** Wo ein Verbinder gerade sitzt — am Ende a. */
