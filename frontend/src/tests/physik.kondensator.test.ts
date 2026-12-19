@@ -290,3 +290,40 @@ describe("Schwingkreis", () => {
     expect(darunter.titel.some(t => t.includes("Resonanz"))).toBe(false);
   });
 });
+
+describe("Hoch- und Tiefpass", () => {
+  function filter(id: string, f: number, sek = 14) {
+    const a = bauplan(id)!.aufbau;
+    const w = new Welt(a), beo = new Beobachter(a);
+    w.setzeTeilWert(a.teile.find(t => t.art === "wechselquelle")!.id, { frequenz: f });
+    const titel: string[] = [];
+    for (let n = 0; n < sek / TAKT; n++) { w.schritt(); for (const e of beo.beobachte(w)) titel.push(e.titel); }
+    const q = a.teile.find(t => t.art === "wechselquelle")!.id;
+    const c = a.teile.find(t => t.art === "kondensator")!.id, r = a.teile.find(t => t.art === "widerstand")!.id;
+    const aus = {
+      tief: w.effektiv(c)!.u / w.effektiv(q)!.u, hoch: w.effektiv(r)!.u / w.effektiv(q)!.u,
+      fg: w.rcGlied(c)!.fg, ratio: w.rcGlied(c)!, titel,
+      phase: Math.abs(w.oszi(a.teile.find(t => t.art === "oszilloskop")!.id)!.phase ?? NaN),
+    };
+    w.zerstoere();
+    return aus;
+  }
+
+  it("Grenzfrequenz f_g = 1/(2π·R·C) und die Formeln für Tief- und Hochpass stimmen mit der Messung", () => {
+    const m = filter("hochpass", 1);
+    expect(m.fg).toBeCloseTo(1 / (2 * Math.PI * 160 * 1e-3), 6);
+    expect(m.hoch).toBeGreaterThan(0.68);
+    expect(m.hoch).toBeLessThan(0.74);
+    expect(m.hoch).toBeCloseTo(m.ratio.hoch, 1);
+    expect(m.tief).toBeCloseTo(m.ratio.tief, 1);
+    expect(m.titel.some(t => t.startsWith("RC-Glied: Grenzfrequenz"))).toBe(true);
+  });
+
+  it("Hochpass sperrt tiefe, lässt hohe durch; Phase 45° bei f_g", () => {
+    expect(filter("hochpass", 0.2).hoch).toBeLessThan(0.25);
+    expect(filter("hochpass", 5).hoch).toBeGreaterThan(0.9);
+    const p = filter("hochpass", 1).phase;
+    expect(p).toBeGreaterThan(40);
+    expect(p).toBeLessThan(50);
+  });
+});

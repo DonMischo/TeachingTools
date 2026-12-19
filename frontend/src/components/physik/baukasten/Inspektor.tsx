@@ -226,7 +226,7 @@ function Stromwerte({ welt, id, art }: { welt: Welt | null; id: string; art: str
       ["Energie im Feld", formatiere(welt?.feldEnergie(id) ?? 0, "J"), "E = ½ · L · I²"],
     ] as [string, string, string][] : []),
     ...(art === "kondensator" || art === "plattenkondensator" ? (() => {
-      const k = welt?.kondensator(id), wk = welt?.kondensatorWechsel(id), sk = welt?.schwingkreis(id);
+      const k = welt?.kondensator(id), wk = welt?.kondensatorWechsel(id), sk = welt?.schwingkreis(id), rc = welt?.rcGlied(id);
       if (!k) return [];
       return [
         ["Kapazität", formatiere(k.c, "F"), art === "plattenkondensator" ? "C = ε₀ · ε_r · A / d" : "C = Q / U"],
@@ -235,6 +235,9 @@ function Stromwerte({ welt, id, art }: { welt: Welt | null; id: string; art: str
         ...(sk ? [
           ["Eigenfrequenz mit der Spule", formatiere(sk.f0, "Hz"), "f₀ = 1 / (2π · √(L · C))"],
           ["Güte", sk.guete.toFixed(1).replace(".", ","), "Q = √(L/C) / R"],
+        ] as [string, string, string][] : []),
+        ...(rc ? [
+          ["Grenzfrequenz mit dem Widerstand", formatiere(rc.fg, "Hz"), "f_g = 1 / (2π · R · C)"],
         ] as [string, string, string][] : []),
         ...(wk ? [
           ["Blindwiderstand", formatiere(wk.xc, "Ohm"), "X_C = 1 / (2π · f · C)"],

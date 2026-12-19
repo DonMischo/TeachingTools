@@ -1007,6 +1007,22 @@ export class Welt {
     return { l, c: k.c, r, f0: 1 / (2 * Math.PI * Math.sqrt(l * k.c)), guete: Math.sqrt(l / k.c) / r, xl: f => 2 * Math.PI * f * l };
   }
 
+  /**
+   * Ein RC-Glied an der Wechselquelle: Kondensator plus genau ein Widerstand, keine Spule. Die Grenzfrequenz
+   * f_g = 1/(2π·R·C) trennt, was durchkommt: Am Kondensator (Tiefpass) bleibt U/U₀ = 1/√(1+(f/f_g)²),
+   * am Widerstand (Hochpass) f/f_g / √(1+(f/f_g)²); bei f_g sind beides 71 %, und die Phase beträgt 45°.
+   */
+  rcGlied(id: string): { r: number; c: number; fg: number; f: number; tief: number; hoch: number } | undefined {
+    const k = this.kondensator(id), q = this.wechselquelle;
+    const widerstaende = this.aufbau.teile.filter(t => t.art === "widerstand");
+    if (!k || !q || widerstaende.length !== 1 || this.aufbau.teile.some(t => t.art === "spule")) return undefined;
+    const r = this.teilWert(widerstaende[0].id, "widerstand") ?? 0;
+    const f = this.teilWert(q, "frequenz") ?? 1;
+    if (r <= 0) return undefined;
+    const fg = 1 / (2 * Math.PI * r * k.c), x = f / fg;
+    return { r, c: k.c, fg, f, tief: 1 / Math.sqrt(1 + x * x), hoch: x / Math.sqrt(1 + x * x) };
+  }
+
   /** Die Feldlinien aller geladenen Kugeln und Elektroskope, soweit sie in `grenzen` laufen. */
   feldlinien(grenzen: Grenzen): Feldlinie[] {
     if (this.elektro.leer) return [];

@@ -1141,6 +1141,25 @@ export class Beobachter {
               },
             });
           }
+          // RC-Glied: die Grenzfrequenz teilt die Frequenzen in solche, die durchkommen, und solche, die nicht.
+          const rc = welt.rcGlied(teil.id);
+          if (rc && wk && t >= 3 / rc.f && this.flanke(`rc:${teil.id}`, wk.i, SCHWELLE.strom)) {
+            mach({
+              art: "schwingung", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `RC-Glied: Grenzfrequenz ${formatiere(rc.fg, "Hz")}`,
+              werte: [
+                { name: "Grenzfrequenz", wert: rc.fg, einheit: "Hz" },
+                { name: "Antriebsfrequenz", wert: rc.f, einheit: "Hz" },
+                { name: "Durchlass am Kondensator (Tiefpass)", wert: rc.tief * 100, einheit: "%" },
+                { name: "Durchlass am Widerstand (Hochpass)", wert: rc.hoch * 100, einheit: "%" },
+              ],
+              rechnung: {
+                formel: "f_g = 1 / (2π · R · C);   Tiefpass: U_C/U₀ = 1/√(1+(f/f_g)²);   Hochpass: U_R/U₀ = (f/f_g)/√(1+(f/f_g)²)",
+                eingesetzt: `f_g = 1 / (2π · ${formatiere(rc.r, "Ohm")} · ${formatiere(rc.c, "F")}) = ${formatiere(rc.fg, "Hz")};   f/f_g = ${zahl(rc.f / rc.fg)}`,
+                ergebnis: `Am Kondensator kommen ${zahl(rc.tief * 100)} % an (Tiefpass: tiefe Frequenzen kommen durch), am Widerstand ${zahl(rc.hoch * 100)} % (Hochpass: hohe Frequenzen kommen durch). Bei f = f_g sind es je 71 % und 45° Phase`,
+              },
+            });
+          }
           // Plattenkondensator: C = ε₀·ε_r·A/d hat sich geändert, und die Hand ist von der Platte.
           st.still = Math.abs(k.c - st.cLetzt) / st.cLetzt > 1e-3 ? 0 : st.still + 1;
           st.cLetzt = k.c;

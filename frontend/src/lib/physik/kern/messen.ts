@@ -198,6 +198,7 @@ function fuerTeil(t: Teil, quelle: string): Messgroesse[] {
       g("energie", "Gespeicherte Energie", "J", w => w.kondensator(t.id)?.energie, "E = ½ · C · U²"),
       g("f0", "Eigenfrequenz mit der Spule", "Hz", w => w.schwingkreis(t.id)?.f0, "f₀ = 1 / (2π · √(L · C))"),
       g("guete", "Güte des Schwingkreises", "", w => w.schwingkreis(t.id)?.guete, "Q = √(L/C) / R"),
+      g("fg", "Grenzfrequenz mit dem Widerstand", "Hz", w => w.rcGlied(t.id)?.fg, "f_g = 1 / (2π · R · C)"),
       g("xc", "Blindwiderstand", "Ohm", w => w.kondensatorWechsel(t.id)?.xc, "X_C = 1 / (2π · f · C)"),
       g("phase", "Phase Strom gegen Spannung", "rad", w => { const x = w.kondensatorWechsel(t.id); return x ? (x.phi * Math.PI) / 180 : undefined; }, "cos φ = P / (U · I)", "grad"),
       ...(t.art === "plattenkondensator" ? [
