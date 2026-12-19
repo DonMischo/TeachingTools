@@ -11,6 +11,7 @@ import { SimKopf } from "@/components/SimKopf";
 import { Tex } from "@/components/Tex";
 import { teile } from "@/lib/karteikarten/formel";
 import { herunterladen } from "@/lib/docx";
+import { KiDirekt } from "@/components/kidirekt/KiDirekt";
 import {
   BEISPIEL, MAX_FAKT, MAX_FAKTEN, MAX_THEMA, MAX_UEBERSCHRIFT, alsText, ausText, bereinigt, dateiname, farbe,
   kiVorlage, kuerzen, neueKarte, pruefeEditor, seiten, themenFarben, type Karte, type Kartensatz,
@@ -261,6 +262,10 @@ function JsonTab({ satz, uebernehmen }: { satz: Kartensatz; uebernehmen: (s: Kar
         }} />
         <button className="btn-secondary" onClick={() => speichern(JSON.parse(alsText(satz)), dateiname(satz))}>⬇ Als JSON sichern</button>
         <button className="btn-secondary" title="Beispiel mit Anleitung, das man einer KI geben kann" onClick={() => speichern(kiVorlage(), "karteikarten_vorlage.json")}>📄 Vorlage für die KI</button>
+        <KiDirekt titel="Kartensatz mit KI erstellen" werkzeug="karteikarten"
+          anweisung={`Erstelle einen Kartensatz nach dieser Vorlage mit Anleitung:\n${JSON.stringify(kiVorlage(), null, 2)}`}
+          platzhalter="Thema, Klassenstufe und Anzahl der Karten, z. B. »Vulkane, Klasse 6, 12 Karten«. Oder Text einfügen bzw. ein Foto der Buchseite hochladen."
+          onErgebnis={j => { const t = JSON.stringify(j, null, 2); setJson(t); pruefen(t); }} />
         <button className="btn-secondary" onClick={() => { setJson(alsText(BEISPIEL)); setFehler([]); }}>Beispiel einsetzen</button>
       </div>
       <textarea className="input w-full font-mono text-xs min-h-96" spellCheck={false} aria-label="JSON" value={json} onChange={e => setJson(e.target.value)} />

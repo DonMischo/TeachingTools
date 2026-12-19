@@ -402,6 +402,19 @@ export type GuestSettingsOut = {
   student_max_minutes: number;
 };
 
+// ── KI direkt (api/routers/ki.py) ─────────────────────────────────────────────
+export type KiHinweis = { version: string; titel: string; punkte: { titel: string; text: string }[]; bestaetigung: string };
+export type KiStatus = { aktiv: boolean; bestaetigt: boolean; bilder: boolean; hinweis: KiHinweis; max_bilder: number };
+export type KiAnfrage = { anweisung: string; text: string; bilder: string[]; json_erwartet: boolean; werkzeug?: string };
+export type KiVersuch = { modell: string; ergebnis: string };
+export type KiAntwort = { text: string; json: unknown; modell: string; versuche: KiVersuch[] };
+export type KiKettenGlied = { model: string; bezahlt: boolean; bild: boolean };
+export type KiAdmin = {
+  enabled: boolean; key_gesetzt: boolean; kette: KiKettenGlied[];
+  sperren: { modell: string; grund: string; noch_sekunden: number }[];
+};
+export type KiModell = { id: string; name: string; gratis: boolean; bild: boolean; kontext: number };
+
 export type TeacherDiffRow = {
   key: string;
   action: "new" | "update" | "unchanged";
@@ -2824,6 +2837,20 @@ export const api = {
       apiFetch<GuestSettingsOut>("school/guest-settings", {
         method: "PUT", body: JSON.stringify({ guest_minutes, student_minutes }),
       }),
+  },
+
+  ki: {
+    status: () => apiFetch<KiStatus>("ki/status"),
+    bestaetigen: (version: string) =>
+      apiFetch<{ bestaetigt: boolean }>("ki/einwilligung", { method: "POST", body: JSON.stringify({ version }) }),
+    anfrage: (body: KiAnfrage) =>
+      apiFetch<KiAntwort>("ki/anfrage", { method: "POST", body: JSON.stringify(body) }),
+    admin: () => apiFetch<KiAdmin>("ki/admin"),
+    setAdmin: (body: { enabled?: boolean; api_key?: string; kette?: KiKettenGlied[] }) =>
+      apiFetch<KiAdmin>("ki/admin", { method: "PUT", body: JSON.stringify(body) }),
+    modelle: () => apiFetch<KiModell[]>("ki/admin/modelle"),
+    test: () => apiFetch<{ modell: string; versuche: KiVersuch[] }>("ki/admin/test", { method: "POST" }),
+    sperrenAufheben: () => apiFetch<{ ok: boolean }>("ki/admin/sperren", { method: "DELETE" }),
   },
 
   students: {

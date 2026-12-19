@@ -42,6 +42,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 ### 🏆 Plattform
 
 - **[Hauspokal und Punkte](https://github.com/DonMischo/TeachingTools/wiki/Hauspokal-und-Punkte)** — Live-Häuserdiagramm, Punkte an Klassen, Kurse und Gruppen, Punkte-Leitfaden und Log
+- **KI direkt (OpenRouter)** — Lehrkräfte schicken die JSON-Vorlage eines Werkzeugs mit Text, Fotos, Scans oder PDF-Seiten direkt an eine KI (Pilot: Karteikarten), statt sie zu kopieren. Admin → KI: Schalter, Schlüssel, Modellkette (kostenlose Bildmodelle zuerst, bezahlte als Reserve; gedrosselte Modelle werden eine Stunde übersprungen). Vorher bestätigt jede Lehrkraft einmal den Hinweis zu Kinderschutz, personenbezogenen Daten und EU-KI-Verordnung
 - **[Mitmachen per Code](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code)** — ein Code für alle Werkzeuge (`/play`), QR-Beitritt mit eigenem Zugang oder zeitlich begrenztem Gastzugang, Stand bleibt am Konto
 - **[Sitzungsmenü](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#sitzungsmenü)** — Live-Dashboard und Auswertung (CSV, PDF, DOCX) für jedes Werkzeug; eigene Sitzungen mit Kolleg·innen teilen (Vertretung)
 - **Unterrichtssperre** — »Klasse binden« in einer Sitzung: angemeldete Lernende sehen nur noch die Werkzeuge der Stunde (auch nicht per Adresse), die Lehrkraft holt sie zum Werkzeug, nimmt weitere dazu und schaltet den Bildschirm schwarz; endet nach 90 Minuten. Sperrt TT, nicht das Gerät

@@ -12,6 +12,9 @@ const nextConfig = {
   // Wurzel = frontend/, sonst nimmt Next das Repo (dort liegt auch ein package.json).
   ...(process.env.NEXT_STANDALONE === "1" ? { output: "standalone", outputFileTracingRoot: __dirname } : {}),
   turbopack: {},
+  // Next kappt Proxy-Anfragen (/api → FastAPI) nach 30 s ab. Eine KI-Anfrage mit Bildern
+  // kann länger dauern; der Server bricht selbst nach 170 s ab (api/ki_openrouter.py).
+  experimental: { proxyTimeout: 190_000 },
   // D2 läuft nur im Browser. Seine Node-Fassung startet einen WASM-Worker, den
   // Turbopack ab Next 16.4 nicht mehr für den Server bündeln kann.
   serverExternalPackages: ["@d2lang/d2"],

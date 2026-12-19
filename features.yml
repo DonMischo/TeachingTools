@@ -1625,7 +1625,7 @@ admin:
   - {id: generatoren, name: Aufgaben-Generatoren, kann: [Eigene Übungsthemen deklarativ anlegen]}
   - {id: darstellung, name: Darstellung, kann: [Farbschema, Icon-Stil Fantasy/Cyberpunk/Emoji, Hell/Dunkel]}
   - {id: style_pack, name: Style Pack, kann: [ZIP mit Logo, Icons und Farben, Farben einzeln einstellen samt Statusfarben (richtig/falsch/Achtung/Hinweis)]}
-  - {id: schuleinstellungen, name: Schuleinstellungen, kann: [Dauer des Gastzugangs, Bundesland für die Ferientermine]}
+  - {id: schuleinstellungen, name: Schuleinstellungen, kann: [Dauer des Gastzugangs, Bundesland für die Ferientermine, "KI direkt (OpenRouter): Schalter, Schlüssel, Modellkette mit Ausweichen bei Drosselung (eine Stunde Sperre), Hinweis zu Kinderschutz/Datenschutz/EU-KI-Verordnung je Lehrkraft einmal bestätigen, Fotos/Scans/PDF an Bildmodelle"]}
   - {id: quellen, name: Quellen und Lizenzen, kann: [Quellen nach Werkzeug, npm-Lizenzen aus node_modules, ungeklärte Rechte markiert]}
 
 datenschutz_sicherheit:
