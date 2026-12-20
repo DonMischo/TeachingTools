@@ -238,6 +238,21 @@ export const REGISTER: WerkzeugQuellen[] = [
     literatur: ["Spielarten angelehnt an: Cyberpunk 2077 (Breach-Protokoll, CD Projekt RED), Fallout (Terminal-Hacken, Bethesda), Deus Ex (Netz-Hacken, Ion Storm), BioShock (Rohr-Hacken, Irrational Games), Shadowrun (Matrix), D1ALogue (Jungle Game Lab, Segment-Hack), Uplink (Introversion Software), BioShock 2 (Nadel-Hack), Mass Effect 1 und 2 (Datenstrom, Code-Abgleich), Watch Dogs (Schaltkreis), Cyberpunk 2077 (Quickhacks), Deus Ex: Breach (Server-Lauf), Hacknet (Konsolen-Hack), TIS-100 (Assembler), Cisco Binary Game (Bit-Schalter), nandgame und Turing Complete (Logikgatter), Papers, Please (Prüfen, Phishing-Check), CTF-Übungen (Login-Lücke), Hashcat (Passwort-Knacker), Starfield (Digipick, Bethesda), Mass Effect: Andromeda (Glyphen-Rätsel, BioWare), Batman: Arkham (Sequenzer, Rocksteady), Alien: Isolation (Strom umleiten, Creative Assembly), System Shock 2 (Knoten-Wette, Irrational Games/Looking Glass), Prey (Signal-Labyrinth, Arkane). Buchstabenhäufigkeiten des Deutschen gerundet nach gängigen Tabellen (Beutelspacher, Kryptologie). Alle Firmen, Schulen, Adressen und Konten in Phishing-Check, Login-Lücke und Passwort-Knacker sind erfunden. Es sind nur die Spielideen genannt; Regeln, Texte, Grafik und Code sind selbst geschrieben, nichts übernommen."],
   },
   {
+    slug: "synthforge", name: "🎹 SynthForge",
+    eintraege: [
+      { quelle: "SynthForge (Klangrechnung: Oszillatoren, Wavetables, Filter, Karplus-Strong, Komponist)", urheber: "DonMischo", lizenz: "MIT",
+        url: "https://github.com/DonMischo/synthforge", verwendung: "lib/synthforge/core, aus dem eigenen Repository übernommen; keine Samples, keine Aufnahmen" },
+    ],
+    literatur: ["Karplus, K. & Strong, A. (1983): Digital Synthesis of Plucked-String and Drum Timbres. Computer Music Journal 7 (2), 43–55."],
+  },
+  {
+    slug: "wondervfx", name: "✨ WonderVFX",
+    eintraege: [
+      { quelle: "WonderVFX (Effekt-Kern, Formelsprache, Bühne)", urheber: "WonderVFX contributors", lizenz: "MIT",
+        url: "https://github.com/DonMischo/wondervfx", verwendung: "lib/wondervfx, aus dem eigenen Repository übernommen" },
+    ],
+  },
+  {
     slug: "dla", name: "🪸 Fraktales Wachstum",
     eintraege: [
       { quelle: "dlaf (Diffusion-limited aggregation)", urheber: "Michael Fogleman", lizenz: "MIT", url: "https://github.com/fogleman/dlaf", verwendung: "Vorbild für Parameter (Abstand, Anziehung, Mindestschritt, Haftung) und den Sprung im leeren Raum; neu in TypeScript geschrieben, kein Code übernommen" },

@@ -1,0 +1,56 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "wondervfx",
+  "titel": "WonderVFX",
+  "icon": "✨",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/wondervfx",
+  "beschreibung": "Eigene Effekte bauen: Formen stapeln, ihnen Kräfte geben, Linsen darüberlegen, in 2D, Iso und 3D.",
+  "farbe": "#27e1ff",
+  "reihenfolge": 900,
+  "faecher": [
+    "Informatik",
+    "Mathematik",
+    "Kunst"
+  ],
+  "komponente": "@/components/wondervfx/Wondervfx",
+  "ansicht": "@/lib/wondervfx/sitzung#wondervfxAnsicht",
+  "speicher": {
+    "maxKB": 1024
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "dinge|buehne",
+      "vorlage?": "Id eines Start-Zaubers aus dem Zauberbuch",
+      "ansicht?": "flach|iso|3d"
+    },
+    "objekt": "computer"
+  },
+  "hilfe": {
+    "intro": "Ein Zauber besteht aus Dingen. Jedes Ding hat eine Form, eine Verteilung und Kräfte, die es bewegen.",
+    "sections": [
+      {
+        "label": "🧩 Dinge",
+        "text": "Mit »Ding hinzufügen« eine Form wählen. Rechts änderst du Aussehen, Verteilung und Zeit, und gibst Kräfte wie Drehen, Wackeln oder Funkeln."
+      },
+      {
+        "label": "🎬 Bühne & Linsen",
+        "text": "Hintergrund, Länge der Schleife und Linsen für das ganze Bild, zum Beispiel Glühen oder Alter Fernseher."
+      },
+      {
+        "label": "∿ Bewegung",
+        "text": "Hinter jeder Zahl steht ein ∿. Damit wird sie zur Welle, zur Formel oder zu einer Kurve, die du selbst zeichnest. »Mathe zeigen« verrät die Formel dahinter."
+      },
+      {
+        "label": "📸 Speichern",
+        "text": "Als Bild (der Zauber steckt darin), als Video oder als Datei. Mit »Teilen« bekommst du einen Code für andere."
+      }
+    ]
+  }
+}

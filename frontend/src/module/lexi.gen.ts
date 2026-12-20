@@ -56,6 +56,7 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "stromkreis": () => import("./stromkreis/lexi.json"),
   "strukturformeln": () => import("./strukturformeln/lexi.json"),
   "suche": () => import("./suche/lexi.json"),
+  "synthforge": () => import("./synthforge/lexi.json"),
   "tippen": () => import("./tippen/lexi.json"),
   "trigonometrie": () => import("./trigonometrie/lexi.json"),
   "uhrzeit": () => import("./uhrzeit/lexi.json"),
@@ -64,5 +65,6 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "vulkan": () => import("./vulkan/lexi.json"),
   "wfc": () => import("./wfc/lexi.json"),
   "wilson": () => import("./wilson/lexi.json"),
+  "wondervfx": () => import("./wondervfx/lexi.json"),
   "zahlenbereiche": () => import("./zahlenbereiche/lexi.json"),
 };

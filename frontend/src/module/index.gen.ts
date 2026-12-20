@@ -68,6 +68,7 @@ export const LADEN: Record<string, Lade> = {
   "stromkreis": () => import("@/components/stromkreis/Stromkreis"),
   "strukturformeln": () => import("@/components/struktur/Strukturformeln"),
   "suche": () => import("@/components/suche/Suche"),
+  "synthforge": () => import("@/components/synthforge/Synthforge"),
   "tippen": () => import("@/components/tippen/Tippen"),
   "trigonometrie": () => import("@/components/trigonometrie/Trigonometrie"),
   "uebung": () => import("@/components/simulationen/Uebung"),
@@ -77,6 +78,7 @@ export const LADEN: Record<string, Lade> = {
   "vulkan": () => import("@/components/vulkan/Vulkan"),
   "wfc": () => import("@/components/wfc/Wellenkollaps"),
   "wilson": () => import("@/components/wilson/WilsonZyklus"),
+  "wondervfx": () => import("@/components/wondervfx/Wondervfx"),
   "zahlenbereiche": () => import("@/components/zahlenbereiche/Zahlenbereiche"),
   "zettelbombe": () => import("@/components/zettelbombe/Zettelbombe"),
 };
@@ -142,6 +144,7 @@ export const ANSICHT_LADEN: Record<string, () => Promise<SitzungAnsicht>> = {
   "stromkreis": () => import("@/lib/stromkreis/sitzung").then(m => m.stromkreisAnsicht()),
   "strukturformeln": () => import("@/lib/struktur/sitzung").then(m => m.strukturAnsicht()),
   "suche": () => import("@/lib/suche/sitzung").then(m => m.sucheAnsicht()),
+  "synthforge": () => import("@/lib/synthforge/sitzung").then(m => m.synthforgeAnsicht()),
   "tippen": () => import("@/lib/tippen/sitzung").then(m => m.tippenAnsicht()),
   "trigonometrie": () => import("@/lib/trigonometrie/sitzung").then(m => m.trigonometrieAnsicht()),
   "uhrzeit": () => import("@/lib/uhrzeit/sitzung").then(m => m.uhrzeitAnsicht()),
@@ -150,6 +153,7 @@ export const ANSICHT_LADEN: Record<string, () => Promise<SitzungAnsicht>> = {
   "vulkan": () => import("@/lib/vulkan/sitzung").then(m => m.vulkanAnsicht()),
   "wfc": () => import("@/lib/wfc/sitzung").then(m => m.wfcAnsicht()),
   "wilson": () => import("@/lib/wilson/sitzung").then(m => m.wilsonAnsicht()),
+  "wondervfx": () => import("@/lib/wondervfx/sitzung").then(m => m.wondervfxAnsicht()),
   "zahlenbereiche": () => import("@/lib/zahlenbereiche/sitzung").then(m => m.zahlenbereicheAnsicht()),
   "zettelbombe": () => import("@/lib/zettelbombe/sitzung").then(m => m.zettelbombeAnsicht()),
 };

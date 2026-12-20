@@ -1,0 +1,115 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: SynthForge",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Klänge aus dem Nichts",
+          "text": "Hier gibt es keine Aufnahmen. Jeder Ton wird vom Computer ausgerechnet, aus Schwingungen, Rauschen und Filtern.",
+          "achte": "Oben zeigt die Welle, wie der letzte Klang aussieht. Daneben siehst du sein Spektrum."
+        },
+        {
+          "id": "reiter",
+          "titel": "Drei Blätter",
+          "text": "Bei den Instrumenten spielst du einzelne Klänge. Bei den Effekten erfindest du Geräusche für Spiele. Im Komponisten entsteht ein ganzes Stück.",
+          "achte": "Probiere die Blätter der Reihe nach aus. Jedes hat einen eigenen Rundgang."
+        }
+      ]
+    },
+    {
+      "id": "instrumente",
+      "titel": "Ein Instrument spielen",
+      "ort": "instrumente",
+      "schritte": [
+        {
+          "id": "waehlen",
+          "titel": "Einen Klang wählen",
+          "text": "In der Klangbank stehen über 2000 Klänge. Mit dem Suchfeld und den Familien findest du schnell einen.",
+          "achte": "Klicke einen Klang in der Liste an. Er spielt sofort.",
+          "bei": "erkundet:instrumente"
+        },
+        {
+          "id": "taste",
+          "titel": "Selber spielen",
+          "text": "Mit der Klaviatur spielst du den Klang in jeder Tonhöhe. Auf dem Computer-Keyboard geht es mit den Tasten A, W, S, E, D und F.",
+          "achte": "Klicke eine Taste der Klaviatur an oder drücke A.",
+          "bei": "geaendert:klaviatur"
+        },
+        {
+          "id": "welle",
+          "titel": "Eine Schwingung ansehen",
+          "text": "Jeder Klang beginnt mit einer Schwingung. Die Wavetable zeigt einen Zyklus davon. Eine Sägezahnwelle klingt ganz anders als eine Sinuswelle.",
+          "achte": "Wähle bei »Wavetable« eine andere Welle und sieh dir die Form an.",
+          "bei": "erkundet:wellen"
+        },
+        {
+          "id": "schluss",
+          "titel": "Der Bauplan",
+          "text": "Rechts unten steht der Bauplan des Klangs als Text. Wenn du ihn änderst und auf »Anwenden« drückst, klingt er anders.",
+          "achte": "Ändere eine Zahl im Patch-JSON und drücke »Anwenden«."
+        }
+      ]
+    },
+    {
+      "id": "effekte",
+      "titel": "Effekte und Töne erfinden",
+      "ort": "effekte",
+      "schritte": [
+        {
+          "id": "effekt",
+          "titel": "Ein Effekt aus einer Zahl",
+          "text": "Wähle eine Art, zum Beispiel Laser oder Explosion. Der Seed ist die Zahl, aus der der Effekt entsteht. Gleicher Seed heißt gleicher Klang.",
+          "achte": "Drücke »Erzeugen und abspielen«. Dann würfle mit dem Knopf neben dem Seed einen neuen Effekt.",
+          "bei": "erkundet:effekte"
+        },
+        {
+          "id": "ton",
+          "titel": "Ein ganz genauer Ton",
+          "text": "Der Tongenerator spielt genau die Frequenz, die du eintippst. Mit 40+80 bekommst du zwei Töne zugleich.",
+          "achte": "Tippe 440 ein und drücke »Ton abspielen«. Dann probiere 40 und erhöhe die Sättigung.",
+          "bei": "erkundet:toene"
+        },
+        {
+          "id": "schluss",
+          "titel": "Tiefe Töne",
+          "text": "Kleine Lautsprecher können sehr tiefe Töne nicht abspielen. Mit mehr Sättigung entstehen Obertöne, und du hörst den Ton trotzdem."
+        }
+      ]
+    },
+    {
+      "id": "komponist",
+      "titel": "Ein Stück komponieren",
+      "ort": "komponist",
+      "schritte": [
+        {
+          "id": "komponieren",
+          "titel": "Stil und Seed",
+          "text": "Der Computer schreibt Akkorde, Bass, Schlagzeug und Melodie. Der Stil bestimmt, wie das Stück klingt. Der Seed bestimmt, welches Stück es wird.",
+          "achte": "Wähle einen Stil und drücke »Komponieren«. Das Mischen dauert einen Moment.",
+          "bei": "erkundet:stuecke"
+        },
+        {
+          "id": "rolle",
+          "titel": "Die Notenrolle",
+          "text": "Jede Spur hat eine eigene Farbe. Jeder Balken ist eine Note. Je weiter oben, desto höher.",
+          "achte": "Klicke in die Rolle, um die Abspielstelle zu verschieben, und drücke dann ▶.",
+          "bei": "geaendert:notenrolle"
+        },
+        {
+          "id": "mischpult",
+          "titel": "Das Mischpult",
+          "text": "Unter der Rolle steht jede Spur mit einem Regler. M macht sie stumm. S spielt nur diese Spur.",
+          "achte": "Schalte das Schlagzeug mit M stumm und höre, was fehlt.",
+          "bei": "geaendert:mischpult"
+        },
+        {
+          "id": "schluss",
+          "titel": "Messen statt nur hören",
+          "text": "Der Mix-Bericht misst, wie laut jede Spur ist. So siehst du, ob eine Spur die anderen übertönt."
+        }
+      ]
+    }
+  ]
+}

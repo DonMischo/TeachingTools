@@ -380,6 +380,26 @@ aktivitaeten:
       - Dorfleute erzählen Gerüchte, scheue Wesen zeigen sich erst aus der Nähe
       - Kartenduell »Drei Orte« gegen den Computer (drei Stufen), sechs Klassenfähigkeiten, Deck mit 12 Karten/24 Sternen, Dorfhüter als Kapitel-Abschluss; vor Runde 2 und 3 kommen die nachgezogenen Karten einzeln auf die Hand (aus 20 Kacheln gebaut, wackeln nach Sternen und drehen sich um, zehn goldene Punkte zeigen den Weg, Fallen mit Staub, Ausbruch je Klasse, Sternstein), überspringbar per Knopf, Klick oder Esc
 simulationen:
+  - id: wondervfx
+    name: "WonderVFX"
+    kann:
+      - 'Eigene Effekte bauen, flach, isometrisch und in 3D (three.js): Ein Zauber ist ein Dokument und eine reine Rechnung aus der Zeit, deshalb lässt er sich an jeder Stelle anhalten und ziehen'
+      - 'Reiter »Dinge« — über 25 Formen (flach, 3D-Körper, aus einer Formel), elf Verteilungen (Ring, Linie, Raster, Kugel, Spirale, Ausbruch, Strom …), 23 Kräfte (Drehen, Kreisen, Wackeln, Hüpfen, Echo, Regenbogen, eigene Formel …), Füllungen mit Mustern, Formen oder eigenem Bild, Einsatz- und Endzeit je Ding, Würfel-Zufall'
+      - 'Reiter »Bühne & Linsen« — Hintergrund, Schleifenlänge, Hilfsraster, Seed und 14 Linsen für das ganze Bild (Leuchtschein, Störung, Pixel, Alter Fernseher …)'
+      - 'Jede Zahl steigt eine Leiter hinauf: Regler → Welle → Formel → mit der Maus gezeichnete Kurve; »Mathe zeigen« verrät die Formel dahinter (Formeln werden geparst, nie ausgeführt)'
+      - '16 Start-Zauber im Zauberbuch, »Überrasch mich«, »Remix«, Rückgängig und Wiederholen (Strg+Z/Y), Farbverläufe, Zeitleiste mit Tempo'
+      - 'Teilen per Zauber-Code (SPARK1.…), Speichern als PNG mit eingebettetem Zauber (zurück ins Fenster ziehen lädt ihn), als WebM-Video oder als Datei; geladene Dateien werden vollständig geprüft (Grenzen für Ebenen, Bilder, Formeln)'
+      - 'Der Zauber wandert mit dem Konto (bis 1 MB, Bilder inklusive); TaskCrawler-Station mit fester Vorgabe von Reiter, Start-Zauber und Ansicht'
+      - 'Meldet nur, was erkundet wurde (Zähler und Verlauf), keine Punkte; Lexi-Rundgänge je Reiter'
+  - id: synthforge
+    name: "SynthForge"
+    kann:
+      - 'Klänge aus dem Nichts: alles wird aus Schwingungen, Rauschen, Filtern und physikalischen Modellen berechnet, ohne Samples und Aufnahmen; die Rechnung läuft in einem Worker'
+      - 'Reiter »Instrumente« — Klangbank mit über 2000 benannten Klängen (Suche, Familien), Klaviatur mit Computer-Tasten (A W S E …, Z/X Oktave), Länge und Anschlag, Wavetable-Ansicht (1024 Samples), Patch-JSON zum Verändern, WAV-Export'
+      - 'Reiter »Effekte & Töne« — Spieleffekte (54 Arten) aus Art und Seed mit Tonhöhe und Länge, Definition als JSON; Tongenerator für exakte Frequenzen (40, 40+80), Sättigung für Obertöne, nahtlose Schleife'
+      - 'Reiter »Komponist« — sieben Stile, Tonart, Skala, BPM, Takte, Seed; Notenrolle zum Anspringen, Mischpult je Spur (Pegel, Stumm, Solo), Stück-JSON, Auto-Balance, Mix-Bericht, WAV und JSON'
+      - 'Oben immer Welle und Spektrum des letzten Klangs, Lautstärke und Stopp; Lexi-Rundgänge je Reiter'
+      - 'Meldet nur, was erkundet wurde (Zähler und Verlauf), keine Punkte; TaskCrawler-Station mit fester Vorgabe des Reiters'
   - id: stillepost
     name: "Stille Post 3000"
     kann:
@@ -445,7 +465,7 @@ simulationen:
       - Radioaktivität: Präparat (Kerne, Halbwertszeit, α/β/γ) und Zählrohr; jeder Zerfall wird ausgewürfelt (fester Zufallsgenerator, darum auch beim Zurückspulen gleich), N(t) = N₀·2^(−t/T½) stimmt im Mittel, die Zählrate fällt mit 1/r², Abschirmung wirkt je nach Strahlungsart; Bauplan Zählrohr am Präparat, Aufgabe »Zähle die Zerfälle«
       - Halbleiter: Diode und Leuchtdiode mit Shockley-Kennlinie (Flussspannung bei 10 mA als Parameter), im Stromlöser per Newton-Verfahren mit gedämpftem Schritt gerechnet; sperrt rückwärts, Spannung bleibt bei viel Strom fast stehen, Bauplan »LED mit Vorwiderstand«, Aufgabe »Lass die LED leuchten«
       - Elektrostatik: geladene Kugel (±nC, im Versuch verstellbar), Papierschnipsel, Elektroskop; Coulomb-Kraft F = k·Q₁Q₂/r², Influenz (F = ½α∇|E|², Schnipsel mit Gestaltfaktor), Ladungsausgleich bei Berührung nach Kapazität, Elektroskop zeigt sein Potential (Aufladen, Influenz, Erden); Baupläne »Papierschnipsel springen« und »Elektroskop und Influenz«, Aufgabe »Schnipsel zum Springen bringen«
-      - Schall: Glocke, Stimmgabel, Lautsprecher (Tonhöhe im Versuch verstellbar) und Mikrofon; Punktquelle I = P/(4πr²), Pegel L = 10·lg(I/I₀), Glocke und Gabel klingen ohne Energieverlust ab (P = E/τ), Resonanz mit Aufnahmefläche λ²/4π und schmaler Resonanzkurve (Güte 40), Wellenringe an jeder Quelle, reiner Ton für Gabel und Lautsprecher; Bauplan »Resonanz: zwei Stimmgabeln«, Aufgabe »Lass die Gabel mitschwingen«
+      - 'Schall: Glocke, Stimmgabel, Lautsprecher (Tonhöhe im Versuch verstellbar) und Mikrofon; Punktquelle I = P/(4πr²), Pegel L = 10·lg(I/I₀), Glocke und Gabel klingen ohne Energieverlust ab (P = E/τ), Resonanz mit Aufnahmefläche λ²/4π und schmaler Resonanzkurve (Güte 40), Wellenringe an jeder Quelle, reiner Ton für Gabel und Lautsprecher; Bauplan »Resonanz: zwei Stimmgabeln«, Aufgabe »Lass die Gabel mitschwingen«'
       - Gas: Gaszylinder mit beweglichem Kolben und Last (ideales Gasgesetz p·V = n·R·T, Kolben als gedämpfte Masse), das Gas hat die Temperatur des Teils und wird über eine Heizleistung geheizt; Gay-Lussac (V/T = const bei fester Last), Boyle-Mariotte (p·V = const bei fester Temperatur), Arbeit W = ∫p dV; Ereignisse »Gas dehnt sich aus« / »wird zusammengedrückt« mit Formel; Bauplan »Gas hebt ein Gewicht«, Aufgabe »Wärme hebt den Kolben«
       - Dampf: Dampfzylinder mit Wasser und Kolben (ohne Luft); Sättigungsdruck nach Antoine, Verdampfungswärme L(T), Energiebilanz mit Sieden (die Temperatur bleibt bei der Siedetemperatur des Außendrucks stehen, die ganze Heizleistung geht in die Verdampfung), Kondensieren beim Abkühlen, Überhitzen nach dem Verdampfen; geheizt per Heizleistung oder durch aufgenommenes Licht; Messwerte Dampfdruck, zugeführte Wärme, Verdampfungsleistung, Wirkungsgrad (η = m·g·Δh / Q, mit Carnot-Grenze im Ereignis); Bauplan »Dampfmaschine«, Aufgabe »Dampf bringt den Kolben hoch«
       - Wellen: Wellenseil mit 1D-Wellengleichung (Leapfrog, c = √(F/μ) = 2 m/s, Dämpfung), Erreger an beiden Enden (Frequenz, Auslenkung, optional nur n Perioden als Puls), Enden fest oder lose; Reflexion mit und ohne Phasensprung, stehende Welle bei f = n·c/2L (fest) bzw. (2n−1)·c/4L (lose), Interferenz zweier Erreger mit Schwebung; Knoten werden gezählt und markiert; Ereignisse mit Formeln; Bauplan »Stehende Welle« und »Einzelner Puls«, Aufgabe »Lass die Welle stehen«

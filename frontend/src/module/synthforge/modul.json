@@ -1,0 +1,47 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "synthforge",
+  "titel": "SynthForge",
+  "icon": "🎹",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/synthforge",
+  "beschreibung": "Klänge aus dem Nichts: Instrumente, Spieleffekte und ganze Stücke aus Mathematik berechnen, ohne Samples.",
+  "farbe": "#a066ff",
+  "reihenfolge": 900,
+  "faecher": [
+    "Musik",
+    "Informatik",
+    "Physik"
+  ],
+  "komponente": "@/components/synthforge/Synthforge",
+  "ansicht": "@/lib/synthforge/sitzung#synthforgeAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "instrumente|effekte|komponist"
+    },
+    "objekt": "computer"
+  },
+  "hilfe": {
+    "intro": "Jeder Ton wird berechnet: aus Schwingungen, Rauschen und Filtern. Es gibt keine Aufnahmen.",
+    "sections": [
+      {
+        "label": "🎹 Instrumente",
+        "text": "Über 2000 Klänge suchen und mit der Klaviatur oder dem Computer-Keyboard (A, W, S, E …) spielen. Die Wavetable zeigt eine Schwingung, das JSON den Bauplan."
+      },
+      {
+        "label": "💥 Effekte & Töne",
+        "text": "Aus Art und Seed entsteht ein Spieleffekt, derselbe Seed klingt immer gleich. Der Tongenerator spielt genau die Frequenz, die du tippst."
+      },
+      {
+        "label": "🎼 Komponist",
+        "text": "Stil wählen, Komponieren drücken, dann Spuren stumm oder solo schalten und den Pegel mischen."
+      }
+    ]
+  }
+}

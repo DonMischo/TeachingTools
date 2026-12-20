@@ -1,0 +1,113 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: WonderVFX",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Willkommen im Zauberlabor",
+          "text": "Hier baust du eigene Effekte wie Funken, Wirbelstürme oder Lichtstrahlen. Du brauchst dafür keinen Code.",
+          "achte": "In der Mitte läuft schon ein Zauber. Ziehe mit der Maus an der Bühne, dann drehst oder verschiebst du die Kamera."
+        },
+        {
+          "id": "ansicht",
+          "titel": "Eine Szene, drei Welten",
+          "text": "Flach, Iso und 3D sind drei Blickwinkel auf dieselbe Szene. Beim Umschalten gleitet die Kamera.",
+          "achte": "Drücke oben nacheinander auf Flach, Iso und 3D.",
+          "bei": "geaendert:ansicht"
+        },
+        {
+          "id": "zeit",
+          "titel": "Die Zeitleiste",
+          "text": "Ein Zauber ist eine Rechnung aus der Zeit. Deshalb kannst du an jeder Stelle anhalten und vor- oder zurückziehen.",
+          "achte": "Ziehe den Zeitregler unter der Bühne hin und her."
+        },
+        {
+          "id": "schluss",
+          "titel": "Alles lässt sich zurücknehmen",
+          "text": "Probiere mutig aus. Mit dem Pfeil zurück oder mit Strg und Z machst du den letzten Schritt rückgängig."
+        }
+      ]
+    },
+    {
+      "id": "dinge",
+      "titel": "Dinge bauen",
+      "ort": "dinge",
+      "schritte": [
+        {
+          "id": "ding",
+          "titel": "Ein Ding hinzufügen",
+          "text": "Ein Ding ist eine Form, die sich vervielfacht, zum Beispiel ein Ring aus zwölf Sternen.",
+          "achte": "Drücke »Ding hinzufügen« und wähle eine Form.",
+          "bei": "erkundet:dinge"
+        },
+        {
+          "id": "kraft",
+          "titel": "Kräfte",
+          "text": "Kräfte lassen ein Ding sich bewegen oder verändern: drehen, wackeln, hüpfen, funkeln. Sie laufen von oben nach unten, die Reihenfolge zählt.",
+          "achte": "Drücke rechts bei »Kräfte« auf »Kraft beibringen« und wähle eine.",
+          "bei": "erkundet:kraefte"
+        },
+        {
+          "id": "bewegung",
+          "titel": "Zahlen in Bewegung",
+          "text": "Hinter vielen Zahlen steht ein ∿. Damit wird sie zu einer Welle, die hin und her schwingt. Das ist echte Mathematik: eine Sinuskurve.",
+          "achte": "Drücke bei einem Regler auf ∿ und ändere Schwung und Tempo.",
+          "bei": "geaendert:bewegung"
+        },
+        {
+          "id": "kurve",
+          "titel": "Selber zeichnen",
+          "text": "Du kannst eine Bewegung auch mit der Maus zeichnen. WonderVFX rechnet aus deiner Linie eine Formel aus.",
+          "achte": "Wähle bei der Zahl »Malen« und male eine Linie. Öffne dann »Mathe zeigen« unter der Zeichnung.",
+          "bei": "geaendert:kurve"
+        },
+        {
+          "id": "mathe",
+          "titel": "Mathe zeigen",
+          "text": "Mit »Mathe zeigen« siehst du bei jeder bewegten Zahl die Formel dahinter.",
+          "achte": "Schalte »Mathe zeigen« oben ein.",
+          "bei": "geaendert:mathe"
+        },
+        {
+          "id": "schluss",
+          "titel": "Zufall und Überraschung",
+          "text": "Mit »Überrasch mich« kommt etwas Neues dazu. »Remix« wandelt Farben, Größen und Tempo ab. Beides kannst du zurücknehmen."
+        }
+      ]
+    },
+    {
+      "id": "buehne",
+      "titel": "Bühne und Linsen",
+      "ort": "buehne",
+      "schritte": [
+        {
+          "id": "schleife",
+          "titel": "Die Länge der Schleife",
+          "text": "Die Schleife bestimmt, wie lange ein Durchlauf dauert, bis er von vorn beginnt. Bei 0 läuft er nie neu an.",
+          "achte": "Ändere »Schleifenlänge« und beobachte die Zeitleiste."
+        },
+        {
+          "id": "linse",
+          "titel": "Linsen",
+          "text": "Eine Linse verändert das ganze Bild, wie ein Kamerafilter. Linsen liegen übereinander, von oben nach unten.",
+          "achte": "Drücke »Linse hinzufügen« und wähle zum Beispiel Leuchtschein.",
+          "bei": "erkundet:linsen"
+        },
+        {
+          "id": "speichern",
+          "titel": "Aufbewahren und weitergeben",
+          "text": "Beim Speichern als Bild steckt dein Zauber unsichtbar im Bild. Ziehst du es später zurück ins Fenster, ist er wieder da.",
+          "achte": "Drücke oben auf »Speichern« und wähle ein Bild.",
+          "bei": "erkundet:speichern"
+        },
+        {
+          "id": "schluss",
+          "titel": "Zum Mitnehmen",
+          "text": "Mit »Teilen« bekommst du einen Code, den du einer Freundin schicken kannst. Sie fügt ihn bei sich ein, und dein Zauber erscheint."
+        }
+      ]
+    }
+  ]
+}
