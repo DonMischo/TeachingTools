@@ -1015,6 +1015,9 @@ export class Welt {
     return k ? Math.hypot(k.f.x, k.f.y) : 0;
   }
 
+  /** Ob ein Elko über seine Nennspannung hinaus geladen wurde und durchgeschlagen ist. */
+  durchschlag(id: string) { return this.kreis.durchschlag(id); }
+
   /** Was ein Kondensator gerade speichert: Ladung, Spannung, Energie, Feldstärke. */
   kondensator(id: string): KondensatorBild | undefined { return this.kreis.kondensator(id); }
 

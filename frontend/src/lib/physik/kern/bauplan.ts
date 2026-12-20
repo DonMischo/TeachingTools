@@ -546,6 +546,28 @@ function schwingkreisAntrieb(): Aufbau {
 }
 
 /**
+ * Elko über der Nennspannung: der Durchschlag.
+ *
+ * Eine Batterie (9 V), ein Lämpchen und ein Elko (4,7 mF) in Reihe. Ein Kondensator sperrt Gleichstrom:
+ * die Lampe bleibt dunkel, während sich der Elko lädt. Doch er trägt nur 6,3 V Nennspannung. Sobald
+ * U_C diese Marke überschreitet, schlägt das Dielektrikum durch, der Elko leitet — und die Lampe
+ * leuchtet, weil jetzt Dauerstrom fließt. Wechsle die Nennspannung am Elko auf 16 V: dann bleibt er heil.
+ */
+function elkoDurchschlag(): Aufbau {
+  let a = neuerAufbau();
+  const b = teil(a, "batterie", { x: -0.6, y: 1.5 }, { spannung: 9, innenwiderstand: 0.2 });
+  a = festAnDieWand(b.aufbau, b.id, { x: -0.6, y: 1.5 });
+  const l = teil(a, "lampe", { x: -0.1, y: 1.5 }, { widerstand: 10 });
+  a = festAnDieWand(l.aufbau, l.id, { x: -0.1, y: 1.5 });
+  const c = teil(a, "kondensator", { x: 0.4, y: 1.5 }, { kapazitaet: 4.7e-3, nennspannung: 6.3 });
+  a = festAnDieWand(c.aufbau, c.id, { x: 0.4, y: 1.5 });
+  a = verbinde(a, "kabel", rechterPol(b.id), linkerPol(l.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(l.id), linkerPol(c.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(c.id), linkerPol(b.id)).aufbau;
+  return a;
+}
+
+/**
  * Kondensator am Wechselstrom: Strom und Spannung laufen auseinander.
  *
  * Quelle (6 V, 1 Hz), Vorwiderstand (100 Ω) und Kondensator (1 mF) in Reihe. Kanal 1 liegt am
@@ -1108,6 +1130,11 @@ export const BAUPLAENE: Bauplan[] = [
     id: "kondensator-wechsel", name: "Kondensator am Wechselstrom: Strom eilt voraus", icon: "📺",
     beschreibung: "Wechselquelle (6 V, 1 Hz), Widerstand (100 Ω) und Elko (1 mF) in Reihe. Kanal 1 zeigt den Strom, der Tastkopf die Spannung am Kondensator: sie hinkt 90° hinterher. Blindwiderstand X_C = 1/(2π·f·C) = 159 Ω; stell die Frequenz höher, dann wird er kleiner und der Strom größer.",
     aufbau: umDenUrsprung(kondensatorWechsel()),
+  },
+  {
+    id: "elko-durchschlag", name: "Elko über der Nennspannung: Durchschlag", icon: "💥",
+    beschreibung: "Batterie (9 V), Lämpchen und ein Elko (4,7 mF, Nennspannung 6,3 V) in Reihe. Erst bleibt die Lampe dunkel, der Elko lädt sich. Bei 6,3 V schlägt er durch, leitet, und die Lampe leuchtet. Stell am Elko 16 V Nennspannung ein: dann bleibt er heil und die Lampe dunkel.",
+    aufbau: umDenUrsprung(elkoDurchschlag()),
   },
   {
     id: "hochpass", name: "Hochpass: Grenzfrequenz 1 Hz", icon: "📶",

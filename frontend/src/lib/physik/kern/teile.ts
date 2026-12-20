@@ -323,6 +323,10 @@ export const TEILE: TeilTyp[] = [
       optionen: [1e-5, 1e-4, 4.7e-4, 1e-3, 2.2e-3, 4.7e-3, 1e-2].map(wert => ({ wert, name: formatiere(wert, "F") })),
     },
     { schluessel: "vorspannung", name: "Anfangsspannung (vorgeladen)", einheit: "V", standard: 0, min: -24, max: 24 },
+    {
+      schluessel: "nennspannung", name: "Nennspannung (Durchschlag darüber)", einheit: "V", standard: 50, min: 3, max: 100,
+      optionen: [6.3, 10, 16, 25, 50, 100].map(wert => ({ wert, name: formatiere(wert, "V") })),
+    },
   ]),
   elektrisch("plattenkondensator", "Plattenkondensator", "▥", 0.14, 0.12, 0.2, [
     { schluessel: "flaeche", name: "Plattenfläche", einheit: "m^2", standard: 0.01, min: 0.002, max: 0.04 },

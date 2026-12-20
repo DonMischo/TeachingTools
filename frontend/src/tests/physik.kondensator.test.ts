@@ -327,3 +327,36 @@ describe("Hoch- und Tiefpass", () => {
     expect(p).toBeLessThan(50);
   });
 });
+
+describe("Elko-Durchschlag", () => {
+  it("über der Nennspannung schlägt er durch: erst dunkel, dann leuchtet die Lampe, Ereignis meldet es", () => {
+    const aufbau = bauplan("elko-durchschlag")!.aufbau;
+    const w = new Welt(aufbau);
+    const e = new Beobachter(aufbau);
+    const titel: string[] = [];
+    const lampe = aufbau.teile.find(t => t.art === "lampe")!.id;
+    const elko = aufbau.teile.find(t => t.art === "kondensator")!.id;
+    let t0 = -1;
+    for (let i = 0; i < 180; i++) {
+      w.schritt();
+      for (const x of e.beobachte(w)) titel.push(x.titel);
+      if (t0 < 0 && w.durchschlag(elko)) t0 = i * TAKT;
+    }
+    expect(w.durchschlag(elko)).toBeDefined();
+    expect(t0).toBeLessThan(0.3);
+    expect(Math.abs(w.stromMessung(lampe).strom)).toBeGreaterThan(0.7);
+    expect(titel.some(t => t.includes("durchgeschlagen"))).toBe(true);
+    w.zerstoere();
+  });
+
+  it("mit 16 V Nennspannung bleibt der Elko heil", () => {
+    const aufbau = bauplan("elko-durchschlag")!.aufbau;
+    const elko = aufbau.teile.find(t => t.art === "kondensator")!;
+    elko.werte.nennspannung = 16;
+    const w = new Welt(aufbau);
+    for (let i = 0; i < 120; i++) w.schritt();
+    expect(w.durchschlag(elko.id)).toBeUndefined();
+    expect(Math.abs(w.stromMessung(aufbau.teile.find(t => t.art === "lampe")!.id).strom)).toBeLessThan(0.05);
+    w.zerstoere();
+  });
+});

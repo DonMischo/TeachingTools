@@ -1016,6 +1016,27 @@ export class Beobachter {
         }
       }
 
+      // Elko über der Nennspannung: das Dielektrikum schlägt durch, der Kondensator leitet.
+      if (teil.art === "kondensator") {
+        const d = welt.durchschlag(teil.id);
+        if (this.flanke(`elkodurch:${teil.id}`, d ? 1 : 0, [1, 0.5])) {
+          mach({
+            art: "ladung", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)} ist durchgeschlagen`,
+            werte: [
+              { name: "Spannung beim Durchschlag", wert: d!.u, einheit: "V" },
+              { name: "Nennspannung", wert: d!.nenn, einheit: "V" },
+              { name: "Energie im Feld", wert: d!.energie, einheit: "J" },
+            ],
+            rechnung: {
+              formel: "U > U_Nenn  ⇒  Durchschlag;   E = ½ · C · U²",
+              eingesetzt: `${formatiere(d!.u, "V")} > ${formatiere(d!.nenn, "V")}`,
+              ergebnis: `Das Dielektrikum hält die Feldstärke nicht mehr aus: es wird leitend, und ${formatiere(d!.energie, "J")} gehen als Wärme in die Zerstörung. Der Kondensator wirkt jetzt wie ein Draht — der Strom fließt dauerhaft (deshalb steht die Nennspannung auf jedem Elko)`,
+            },
+          });
+        }
+      }
+
       // Kondensator: geladen, entladen — und beim Plattenkondensator: was die Kapazität verändert hat.
       if (istKondensator(teil.art)) {
         const k = welt.kondensator(teil.id);

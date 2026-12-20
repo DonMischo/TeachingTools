@@ -68,6 +68,8 @@ export const MESSGERAET_OHM = 1e7;
 
 /** In wie viele Teilschritte ein Takt mit Spulen oder Wechselspannung zerfällt. */
 const TEILSCHRITTE = 4;
+/** Der Widerstand eines durchgeschlagenen Elkos in Ω. */
+const ELKO_DURCH_OHM = 0.5;
 
 /** Der Takt, wenn niemand einen anderen nennt. */
 const TAKT_STANDARD = 1 / 60;
@@ -113,6 +115,8 @@ export class Stromkreis {
   private kondQ = new Map<string, number>();
   private kondI = new Map<string, number>();
   private kondBild = new Map<string, KondensatorBild>();
+  /** Elkos, die über ihre Nennspannung hinaus geladen wurden: die Spannung und die Energie im Moment des Durchschlags. */
+  private kondDurch = new Map<string, { u: number; energie: number; nenn: number }>();
   /** Die Spannungen von Oszilloskop und Tastkopf in den Teilschritten des letzten Takts. */
   private abtastung = new Map<string, number[]>();
 
@@ -230,6 +234,10 @@ export class Stromkreis {
         const ri = Math.max(1e-6, v.widerstand ?? 1);
         zweige.push({ art: "leitwert", a: rechts, b: zwischen, wert: 1 / ri });
         spulen.push({ teil: t, a: zwischen, b: links, rechts, ri, eps: v.spannung ?? 0 });
+      } else if (this.kondDurch.has(t.id)) {
+        // Durchgeschlagen: das Dielektrikum ist zerstört, der Elko leitet wie ein kleiner Widerstand.
+        zweige.push({ art: "leitwert", a: links, b: rechts, wert: 1 / ELKO_DURCH_OHM });
+        ohmsch.push({ teil: t.id, ohm: ELKO_DURCH_OHM });
       } else if (istKondensator(t.art)) {
         // Q_neu = Q_alt + dt·(θ·I_neu + (1−θ)·I_alt) und U = Q/C ergeben I = (C·U − Q_alt)/(θ·dt) − (1−θ)/θ · I_alt:
         // ein Leitwert C/(θ·dt) und eine Stromquelle aus dem, was von eben übrig ist.
@@ -337,6 +345,12 @@ export class Stromkreis {
     for (const k of kondensatoren) {
       const u = (loesung.potenzial[k.rechts] ?? 0) - (loesung.potenzial[k.links] ?? 0);
       const i = (k.c * u - k.qAlt) / (THETA * dt) - ((1 - THETA) / THETA) * k.iAlt;
+      const nenn = k.teil.art === "kondensator" ? (k.werte.nennspannung ?? 0) : 0;
+      if (nenn > 0 && Math.abs(u) > nenn) {
+        this.kondDurch.set(k.teil.id, { u: Math.abs(u), energie: 0.5 * k.c * u * u, nenn });
+        this.kondBild.delete(k.teil.id);
+        continue;
+      }
       this.kondQ.set(k.teil.id, k.c * u);
       this.kondI.set(k.teil.id, i);
       this.messungen.set(k.teil.id, { spannung: u, strom: i, leistung: u * i });
@@ -352,6 +366,11 @@ export class Stromkreis {
       const u = spannung(teil);
       this.messungen.set(teil, { spannung: u, strom: u / ohm, leistung: (u * u) / ohm });
     }
+  }
+
+  /** Ist der Elko durchgeschlagen — und bei welcher Spannung, mit wie viel Energie im Feld? */
+  durchschlag(teil: string): { u: number; energie: number; nenn: number } | undefined {
+    return this.kondDurch.get(teil);
   }
 
   /** Was ein Kondensator gerade speichert. */
