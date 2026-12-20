@@ -1,0 +1,68 @@
+/**
+ * Das Prisma: Licht wird gebrochen, und jede Farbe anders.
+ *
+ * Die Brechzahl hängt von der Wellenlänge ab (Dispersion). Gerechnet wird mit der Cauchy-Formel
+ * n(λ) = A + B/λ²: Blau und Violett (kurze Wellen) sehen die größere Brechzahl und werden stärker
+ * abgelenkt als Rot. An jeder Fläche gilt das Snelliussche Gesetz n₁·sin α = n₂·sin β; ist der
+ * Austrittswinkel im Glas zu steil, wird das Licht ganz zurückgeworfen (Totalreflexion).
+ */
+import type { Punkt } from "../typen";
+
+/** Die Gläser: Cauchy-Konstanten für λ in µm. */
+export const GLAESER = [
+  { wert: 0, name: "Kronglas", a: 1.5046, b: 0.0042 },
+  { wert: 1, name: "Flintglas", a: 1.65, b: 0.0155 },
+  { wert: 2, name: "Wasser", a: 1.3199, b: 0.0031 },
+] as const;
+
+/** Die Wellenlängen, in die weißes Licht zerlegt wird (nm), von Violett bis Rot. */
+export const SPEKTRUM = [420, 463, 507, 550, 593, 637, 680] as const;
+/** Die einfarbigen Lichtquellen des Strahlers (Werte der Einstellung »licht« ab 2). */
+export const EINFARBIG = [650, 530, 450] as const;
+/** Mit dieser Wellenlänge rechnet das Prisma für Licht ohne Farbangabe. */
+export const MITTE_NM = 550;
+
+export function brechzahl(glas: number, nm: number): number {
+  const g = GLAESER[Math.max(0, Math.min(GLAESER.length - 1, Math.round(glas)))];
+  const um = nm / 1000;
+  return g.a + g.b / (um * um);
+}
+
+/** Die Ecken des Prismas in Teilkoordinaten: Spitze oben, Grundseite unten, Schwerpunkt auf halber Höhe. */
+export function prismaEcken(werte: Record<string, number>): [Punkt, Punkt, Punkt] {
+  const alpha = werte.winkel ?? Math.PI / 3;
+  const l = werte.seite ?? 0.14;
+  const hb = l * Math.sin(alpha / 2), h = l * Math.cos(alpha / 2);
+  return [{ x: 0, y: h / 2 }, { x: -hb, y: -h / 2 }, { x: hb, y: -h / 2 }];
+}
+
+/** Breite und Höhe des umschließenden Kastens. */
+export function prismaKasten(werte: Record<string, number>): { b: number; h: number } {
+  const e = prismaEcken(werte);
+  return { b: e[2].x - e[1].x, h: e[0].y - e[1].y };
+}
+
+/**
+ * Das gebrochene Licht an einer Fläche. `d` ist die Richtung des Strahls, `n` die Normale der Fläche,
+ * die dem Strahl entgegenzeigt. `eta` = n₁/n₂. `null` heißt: Totalreflexion.
+ */
+export function bricht(d: Punkt, n: Punkt, eta: number): Punkt | null {
+  const c = -(d.x * n.x + d.y * n.y);
+  const k = 1 - eta * eta * (1 - c * c);
+  if (k < 0) return null;
+  const f = eta * c - Math.sqrt(k);
+  return { x: eta * d.x + f * n.x, y: eta * d.y + f * n.y };
+}
+
+/** Die Farbe einer Wellenlänge als 0xRRGGBB (380–750 nm). */
+export function wellenlaengeFarbe(nm: number): number {
+  let r = 0, g = 0, b = 0;
+  if (nm < 440) { r = (440 - nm) / 60; b = 1; }
+  else if (nm < 490) { g = (nm - 440) / 50; b = 1; }
+  else if (nm < 510) { g = 1; b = (510 - nm) / 20; }
+  else if (nm < 580) { r = (nm - 510) / 70; g = 1; }
+  else if (nm < 645) { r = 1; g = (645 - nm) / 65; }
+  else { r = 1; }
+  const k = (v: number) => Math.round(255 * Math.max(0, Math.min(1, v)));
+  return (k(r) << 16) | (k(g) << 8) | k(b);
+}

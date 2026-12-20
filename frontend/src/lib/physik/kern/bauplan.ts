@@ -325,6 +325,57 @@ function brennglas(): Aufbau {
 }
 
 /**
+ * Prisma: weißes Licht fächert sich in Farben auf.
+ *
+ * Ein Strahler (24 V, Batterie, Schalter) schickt einen dünnen Strahl, der in sieben Farben zerlegt
+ * ist, auf ein Flintglas-Prisma (brechender Winkel 60°). Weil die Brechzahl mit der Wellenlänge
+ * wächst (n = A + B/λ²), wird Violett stärker zur Basis hin abgelenkt als Rot. Das Prisma ist um 25°
+ * gekippt, damit der Strahl unter 55° einfällt: bei flacherem Einfall träfe das Licht im Glas die
+ * zweite Fläche zu steil und würde total reflektiert. Ein Schirm rechts
+ * fängt das Spektrum auf. Wechsle am Prisma das Glas (Kronglas streut viel weniger) oder am
+ * Strahler die Farbe: ein einfarbiger Strahl wird nur abgelenkt, nicht aufgefächert.
+ */
+function prismaSpektrum(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.9, y: 2.6 }, { spannung: 24, innenwiderstand: 0.2 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.9, y: 2.6 });
+  const schalter = teil(a, "schalter", { x: -0.4, y: 2.6 }, { geschlossen: 1 });
+  a = festAnDieWand(schalter.aufbau, schalter.id, { x: -0.4, y: 2.6 });
+  const strahler = teil(a, "strahler", { x: -0.7, y: 2 }, { widerstand: 8, wirkungsgrad: 0.9, breite: 0.002, strahlen: 1, licht: 1 });
+  a = festAnDieWand(strahler.aufbau, strahler.id, { x: -0.7, y: 2 });
+  const prisma = teil(a, "prisma", { x: -0.05, y: 2 }, { winkel: Math.PI / 3, seite: 0.14, glas: 1 }, -bogen(25));
+  a = festAnDieWand(prisma.aufbau, prisma.id, { x: -0.05, y: 2 });
+  const schirm = teil(a, "brett", { x: 0.6, y: 1.5 }, { laenge: 1.4, dicke: 0.02, stoff: 0 }, Math.PI / 2);
+  a = festAnDieWand(schirm.aufbau, schirm.id, { x: 0.6, y: 1.5 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(schalter.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(schalter.id), rechterPol(strahler.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(strahler.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
+ * Totalreflexion im Umkehrprisma: der Strahl kommt von unten, tritt senkrecht durch die Grundseite
+ * (keine Brechung) und trifft die beiden Schenkel unter 45°. Im Kronglas liegt der Grenzwinkel bei
+ * arcsin(1/1,51) = 41,5°: 45° ist mehr, das Licht kann nicht hinaus, wird zweimal ganz zurückgeworfen
+ * und läuft zurück, woher es kam — wie im Fahrradrückstrahler.
+ */
+function prismaTotal(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.9, y: 2.6 }, { spannung: 24, innenwiderstand: 0.2 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.9, y: 2.6 });
+  const schalter = teil(a, "schalter", { x: -0.4, y: 2.6 }, { geschlossen: 1 });
+  a = festAnDieWand(schalter.aufbau, schalter.id, { x: -0.4, y: 2.6 });
+  const strahler = teil(a, "strahler", { x: -0.05, y: 1.4 }, { widerstand: 8, wirkungsgrad: 0.9, breite: 0.04, strahlen: 3, licht: 3 }, Math.PI / 2);
+  a = festAnDieWand(strahler.aufbau, strahler.id, { x: -0.05, y: 1.4 });
+  const prisma = teil(a, "prisma", { x: -0.05, y: 2.1 }, { winkel: Math.PI / 2, seite: 0.2, glas: 0 });
+  a = festAnDieWand(prisma.aufbau, prisma.id, { x: -0.05, y: 2.1 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(schalter.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(schalter.id), rechterPol(strahler.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(strahler.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
  * Die erste Kette: Kugel → Hebel → Taster → Strahler → Linse → Bimetall → Glocke.
  *
  * Eine Stahlkugel fällt auf das eine Ende einer Wippe; deren anderes Ende
@@ -1282,6 +1333,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "motorwinde", name: "Motor mit Winde", icon: "⚡",
     beschreibung: "Strom hebt eine Last. Mehr Last heißt mehr Strom und weniger Drehzahl — der Schalter ist offen.",
     aufbau: umDenUrsprung(motorwinde()),
+  },
+  {
+    id: "prisma-spektrum", name: "Prisma: weißes Licht in Farben zerlegt", icon: "🌈",
+    beschreibung: "Ein dünner Strahl aus sieben Farben fällt auf ein Flintglas-Prisma (60°). Violett wird stärker abgelenkt als Rot, weil die Brechzahl mit kürzerer Wellenlänge wächst. Klick aufs Ereignis zeigt die Rechnung; probier Kronglas und einfarbiges Licht.",
+    aufbau: umDenUrsprung(prismaSpektrum()),
+  },
+  {
+    id: "prisma-total", name: "Umkehrprisma: Totalreflexion", icon: "🔻",
+    beschreibung: "Grünes Licht kommt von unten und tritt senkrecht in ein 90°-Prisma. An den Schenkeln trifft es unter 45° — mehr als der Grenzwinkel 41,5°: zweimal Totalreflexion, das Licht kehrt um.",
+    aufbau: umDenUrsprung(prismaTotal()),
   },
   {
     id: "brennglas", name: "Brennglas", icon: "🔎",

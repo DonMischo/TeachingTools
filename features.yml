@@ -463,6 +463,7 @@ simulationen:
       - Hoch- und Tiefpass: das Labor meldet die Grenzfrequenz f_g = 1/(2π·R·C) eines RC-Glieds mit dem Durchlass am Kondensator (Tiefpass) und am Widerstand (Hochpass), im Inspektor und Messschreiber; Bauplan Hochpass mit Oszilloskop (71 % und 45° bei f_g) und eine Aufgabe
       - Aufladen durch Berühren: ein geladener Reibstab gibt an Elektroskop oder Kugel einen Teil seiner Ladung ab (nur an der Berührstelle, gleichnamig, Summe bleibt); die Ladung bleibt nach dem Wegnehmen; Ereignis mit Rechnung, Bauplan und Aufgabe
       - Elko-Durchschlag: Nennspannung am Elko einstellbar; wird sie überschritten, schlägt das Dielektrikum durch und er leitet dauerhaft (Ereignis mit Energie, Bauplan mit Reihenlampe, Aufgabe)
+      - Prisma und Dispersion: Brechzahl nach Cauchy (Kron-, Flintglas, Wasser), weißes Licht in sieben Farben zerlegt, Snellius an den Flächen, Totalreflexion (Umkehrprisma); farbige Strahlen, Ereignis mit Rechnung, zwei Baupläne, zwei Aufgaben
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

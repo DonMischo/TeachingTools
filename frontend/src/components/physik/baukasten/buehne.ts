@@ -21,6 +21,7 @@ import type { CarnotBild } from "@/lib/physik/kern/carnot";
 import { zeichneCarnot } from "./carnotBild";
 import { kapazitaet, type KondensatorBild } from "@/lib/physik/kern/kondensator";
 import { STAB_STOFFE, TUCH_STOFFE } from "@/lib/physik/kern/reibung";
+import { GLAESER, prismaEcken, wellenlaengeFarbe } from "@/lib/physik/kern/prisma";
 import type { Feldlinie, Grenzen } from "@/lib/physik/kern/feldlinien";
 import { feststoff } from "@/lib/physik/material";
 import type { Blick, Punkt } from "@/lib/physik/typen";
@@ -85,7 +86,7 @@ export interface Bild {
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
   uebertemperatur?: (id: string) => number;
   /** Die Strahlbahnen des Augenblicks. */
-  strahlen?: () => { von: Punkt; nach: Punkt; leistung: number }[];
+  strahlen?: () => { von: Punkt; nach: Punkt; leistung: number; lambda?: number }[];
   /** Das Magnetfeld an einem Weltpunkt in Tesla — nur gesetzt, wenn das Feldbild an ist. */
   feld?: (p: Punkt) => Punkt;
   /** Welche Tafel: die dunkle Werkbank oder die helle Seite im Schulbuch. */
@@ -172,6 +173,7 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "ladung") return `Q = ${formatiere((t.werte.ladung ?? 0) * 1e-9, "C")}`;
   if (t.art === "reibstab" || t.art === "reibtuch") return (t.art === "reibstab" ? STAB_STOFFE : TUCH_STOFFE).find(s => s.wert === Math.round(t.werte.material ?? 0))?.name ?? null;
   if (t.art === "linse") return `f = ${formatiere(t.werte.brennweite ?? 0, "m")}`;
+  if (t.art === "prisma") return `${GLAESER[Math.round(t.werte.glas ?? 1)]?.name ?? "Glas"} · ${Math.round(((t.werte.winkel ?? Math.PI / 3) * 180) / Math.PI) + "°"}`;
   if (t.art === "motor") return "M";
   if (t.art === "praeparat") return `T½ = ${formatiere(t.werte.halbwertszeit ?? 8, "s")} · ${["α", "β", "γ"][Math.round(t.werte.art ?? 1)] ?? "β"}`;
   if (t.art === "spule") {
@@ -505,6 +507,16 @@ export class Buehne {
     g.moveTo(a1.x, a1.y).lineTo(a2.x, a2.y).stroke({ width: 1, color: FARBE.schrift, alpha: 0.45 });
   }
 
+  /** Das Prisma: ein Dreieck aus Glas mit hellem Rand — die Farben kommen von den Strahlen. */
+  private zeichnePrisma(t: Teil, l: { pos: Punkt; winkel: number }, blick: Blick) {
+    const g = this.teile;
+    const teil = { ...t, pos: l.pos, winkel: l.winkel };
+    const ps = prismaEcken(t.werte).map(e => zumBild(weltpunkt(teil, e), blick));
+    g.moveTo(ps[0].x, ps[0].y).lineTo(ps[1].x, ps[1].y).lineTo(ps[2].x, ps[2].y).closePath();
+    g.fill({ color: buchseite ? 0xcfe8fb : 0x7dd3fc, alpha: buchseite ? 0.55 : 0.3 });
+    g.stroke({ width: buchseite ? 1.8 : 1.6, color: buchseite ? 0x1e6a94 : 0xe0f2fe });
+  }
+
   /**
    * Die Beschriftung eines Teils — im Schulbuch steht die Zahl daneben.
    *
@@ -666,6 +678,10 @@ export class Buehne {
     // Treffertest, gezeichnet wird geschliffenes Glas.
     if (t.art === "linse") {
       if (was === "koerper") this.zeichneLinse(t, lage(t), blick);
+      return;
+    }
+    if (t.art === "prisma") {
+      if (was === "koerper") this.zeichnePrisma(t, lage(t), blick);
       return;
     }
 
@@ -1087,14 +1103,16 @@ export class Buehne {
    * Strahl mit 0,1 W und einem mit 100 W liegt sonst nichts Sichtbares mehr,
    * weil der erste schon unsichtbar und der zweite längst weiß ist.
    */
-  private zeichneStrahlen(strahlen: { von: Punkt; nach: Punkt; leistung: number }[], blick: Blick) {
+  private zeichneStrahlen(strahlen: { von: Punkt; nach: Punkt; leistung: number; lambda?: number }[], blick: Blick) {
     const g = this.oben;
     for (const s of strahlen) {
       const a = zumBild(s.von, blick), b = zumBild(s.nach, blick);
       const hell = Math.min(1, 0.25 + 0.16 * Math.log1p(Math.max(0, s.leistung)));
-      g.moveTo(a.x, a.y).lineTo(b.x, b.y).stroke({ width: 5, color: FARBE.glut, alpha: 0.18 * hell });
+      // Ein Strahl mit Farbe wird in seiner Farbe gezeichnet — sonst sieht man im Prisma nichts.
+      const farbig = s.lambda !== undefined ? wellenlaengeFarbe(s.lambda) : null;
+      g.moveTo(a.x, a.y).lineTo(b.x, b.y).stroke({ width: 5, color: farbig ?? FARBE.glut, alpha: 0.18 * hell });
       g.moveTo(a.x, a.y).lineTo(b.x, b.y)
-        .stroke({ width: 1.5, color: buchseite ? 0xb45309 : 0xfffbeb, alpha: hell });
+        .stroke({ width: 1.5, color: farbig ?? (buchseite ? 0xb45309 : 0xfffbeb), alpha: farbig !== null ? Math.max(0.7, hell) : hell });
     }
   }
 

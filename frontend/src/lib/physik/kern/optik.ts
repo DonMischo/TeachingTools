@@ -18,6 +18,7 @@
 import type { Punkt } from "../typen";
 import type { Aufbau, Teil } from "./modell";
 import { teilTyp, type Form } from "./teile";
+import { EINFARBIG, MITTE_NM, SPEKTRUM, bricht, brechzahl, prismaEcken } from "./prisma";
 
 /** Wie oft ein Strahl gebrochen oder geworfen werden darf, ehe er aufgibt. */
 const UMWEGE = 12;
@@ -27,7 +28,7 @@ const WEIT = 30;
 const RAUS = 1e-4;
 
 /** Die optischen Teile: sie lenken Licht um, statt es zu schlucken. */
-export const OPTISCHE_ARTEN = new Set(["linse", "spiegel"]);
+export const OPTISCHE_ARTEN = new Set(["linse", "spiegel", "prisma"]);
 /** Teile, die Licht aussenden. */
 export const LEUCHTENDE_ARTEN = new Set(["strahler", "lampe", "led"]);
 export const istOptisch = (art: string) => OPTISCHE_ARTEN.has(art);
@@ -39,6 +40,21 @@ export interface Strahlstueck {
   nach: Punkt;
   /** Leistung in Watt — daraus wird die Helligkeit. */
   leistung: number;
+  /** Wellenlänge in nm, wenn der Strahl eine Farbe hat (sonst weiß). */
+  lambda?: number;
+}
+
+/** Was ein Strahl einer Wellenlänge im Prisma erlebt hat. */
+export interface PrismaDurchgang {
+  lambda: number;
+  /** Brechzahl bei dieser Wellenlänge. */
+  n: number;
+  /** Ablenkung des Strahls gegenüber der Einfallsrichtung in rad (positiv: gegen den Uhrzeigersinn). */
+  delta: number;
+  /** Einfallswinkel an der Eintrittsfläche in rad. */
+  einfall: number;
+  /** Wie oft das Licht im Glas total reflektiert wurde. */
+  total: number;
 }
 
 export interface Lage {
@@ -117,6 +133,7 @@ function trefferAufStrecke(p: Punkt, d: Punkt, a: Punkt, b: Punkt): { t: number;
 export class Optik {
   private bahnen: Strahlstueck[] = [];
   private aufnahme = new Map<string, number>();
+  private prismen = new Map<string, Map<number, PrismaDurchgang>>();
 
   constructor(private aufbau: Aufbau) {}
 
@@ -130,19 +147,20 @@ export class Optik {
   rechne(lage: (id: string) => Lage, leistung: (id: string) => number) {
     this.bahnen = [];
     this.aufnahme.clear();
+    this.prismen.clear();
     for (const quelle of this.aufbau.teile) {
       if (!istLeuchte(quelle.art)) continue;
       const p = leistung(quelle.id);
       if (p <= 1e-6) continue;
-      for (const [start, richtung, anteil] of this.strahlenVon(quelle, lage(quelle.id), p)) {
-        this.verfolge(start, richtung, anteil, lage, quelle.id);
+      for (const [start, richtung, anteil, lambda] of this.strahlenVon(quelle, lage(quelle.id), p)) {
+        this.verfolge(start, richtung, anteil, lage, quelle.id, lambda);
       }
     }
   }
 
   /** Die Strahlen, mit denen eine Leuchte anfängt. */
-  private strahlenVon(t: Teil, l: Lage, leistung: number): [Punkt, Punkt, number][] {
-    const aus: [Punkt, Punkt, number][] = [];
+  private strahlenVon(t: Teil, l: Lage, leistung: number): [Punkt, Punkt, number, number?][] {
+    const aus: [Punkt, Punkt, number, number?][] = [];
     if (t.art === "lampe" || t.art === "led") {
       // Ein Lämpchen strahlt rundum; in der Ebene verteilt sich seine Leistung
       // auf den Umfang, nicht auf die Kugelfläche.
@@ -160,24 +178,44 @@ export class Optik {
       const anteil = n === 1 ? 0 : i / (n - 1) - 0.5;
       const start = nachWelt({ x: 0, y: anteil * breite }, l);
       const w = l.winkel + anteil * oeffnung;
-      aus.push([start, { x: Math.cos(w), y: Math.sin(w) }, leistung / n]);
+      const richtungW = { x: Math.cos(w), y: Math.sin(w) };
+      const licht = Math.round(t.werte.licht ?? 0);
+      if (licht === 1) {
+        // Weißes Licht in Farben zerlegt: jede Wellenlänge ein eigener Strahl mit gleichem Anteil.
+        for (const nm of SPEKTRUM) aus.push([start, richtungW, leistung / n / SPEKTRUM.length, nm]);
+      } else if (licht >= 2) {
+        aus.push([start, richtungW, leistung / n, EINFARBIG[licht - 2] ?? MITTE_NM]);
+      } else {
+        aus.push([start, richtungW, leistung / n]);
+      }
     }
     return aus;
   }
 
-  private verfolge(start: Punkt, richtung: Punkt, leistung: number, lage: (id: string) => Lage, quelle: string) {
-    let p = start, d = richtung, zuletzt = quelle;
+  private verfolge(start: Punkt, richtung: Punkt, leistung: number, lage: (id: string) => Lage, quelle: string, lambda?: number) {
+    let p = start, d = richtung, zuletzt = quelle, zuletztKante = -1;
+    let eintritt: { id: string; d0: Punkt; einfall: number; total: number } | null = null;
 
     for (let schritt = 0; schritt < UMWEGE; schritt++) {
-      let bestes: { t: number; teil: Teil; hoehe: number } | null = null;
+      let bestes: { t: number; teil: Teil; hoehe: number; kante?: number } | null = null;
 
       for (const t of this.aufbau.teile) {
-        if (t.id === zuletzt || istLeuchte(t.art)) continue;
+        if ((t.id === zuletzt && t.art !== "prisma") || istLeuchte(t.art)) continue;
         const l = lage(t.id);
         const lp = nachLokal(p, l);
         const c = Math.cos(-l.winkel), s = Math.sin(-l.winkel);
         const ld = dreh(d, c, s);
 
+        if (t.art === "prisma") {
+          // Drei echte Flächen; die, durch die der Strahl gerade kam, zählt nicht.
+          const ecken = prismaEcken(t.werte);
+          for (let k = 0; k < 3; k++) {
+            if (t.id === zuletzt && k === zuletztKante) continue;
+            const treffer = trefferAufStrecke(lp, ld, ecken[k], ecken[(k + 1) % 3]);
+            if (treffer && (!bestes || treffer.t < bestes.t)) bestes = { t: treffer.t, teil: t, hoehe: 0, kante: k };
+          }
+          continue;
+        }
         if (istOptisch(t.art)) {
           const [a, b] = flaeche(t);
           const treffer = trefferAufStrecke(lp, ld, a, b);
@@ -191,12 +229,12 @@ export class Optik {
       }
 
       if (!bestes) {
-        this.bahnen.push({ von: p, nach: { x: p.x + d.x * WEIT, y: p.y + d.y * WEIT }, leistung });
+        this.bahnen.push({ von: p, nach: { x: p.x + d.x * WEIT, y: p.y + d.y * WEIT }, leistung, lambda });
         return;
       }
 
       const ziel = { x: p.x + d.x * bestes.t, y: p.y + d.y * bestes.t };
-      this.bahnen.push({ von: p, nach: ziel, leistung });
+      this.bahnen.push({ von: p, nach: ziel, leistung, lambda });
 
       const l = lage(bestes.teil.id);
       if (bestes.teil.art === "linse") {
@@ -212,13 +250,56 @@ export class Optik {
         const n = dreh({ x: 1, y: 0 }, Math.cos(l.winkel), Math.sin(l.winkel));
         const skalar = 2 * (d.x * n.x + d.y * n.y);
         d = { x: d.x - skalar * n.x, y: d.y - skalar * n.y };
+      } else if (bestes.teil.art === "prisma") {
+        const ecken = prismaEcken(bestes.teil.werte);
+        const k = bestes.kante ?? 0;
+        const a = ecken[k], b = ecken[(k + 1) % 3], c = ecken[(k + 2) % 3];
+        // Normale der Fläche, nach außen: weg vom dritten Eck.
+        let nx = b.y - a.y, ny = -(b.x - a.x);
+        const laenge = Math.hypot(nx, ny) || 1;
+        nx /= laenge; ny /= laenge;
+        if (nx * ((a.x + b.x) / 2 - c.x) + ny * ((a.y + b.y) / 2 - c.y) < 0) { nx = -nx; ny = -ny; }
+        const aussen = dreh({ x: nx, y: ny }, Math.cos(l.winkel), Math.sin(l.winkel));
+        const hinein = d.x * aussen.x + d.y * aussen.y < 0;
+        // Der Normalenvektor zeigt dem Strahl entgegen.
+        const gegen = hinein ? aussen : { x: -aussen.x, y: -aussen.y };
+        const nGlas = brechzahl(bestes.teil.werte.glas ?? 1, lambda ?? MITTE_NM);
+        const gebrochen = bricht(d, gegen, hinein ? 1 / nGlas : nGlas);
+        if (hinein) {
+          eintritt = { id: bestes.teil.id, d0: d, einfall: Math.acos(Math.min(1, -(d.x * gegen.x + d.y * gegen.y))), total: 0 };
+        }
+        if (gebrochen) {
+          d = gebrochen;
+          if (!hinein && eintritt && eintritt.id === bestes.teil.id) {
+            const delta = Math.atan2(eintritt.d0.x * d.y - eintritt.d0.y * d.x, eintritt.d0.x * d.x + eintritt.d0.y * d.y);
+            const liste = this.prismen.get(bestes.teil.id) ?? new Map<number, PrismaDurchgang>();
+            liste.set(lambda ?? MITTE_NM, { lambda: lambda ?? MITTE_NM, n: nGlas, delta, einfall: eintritt.einfall, total: eintritt.total });
+            this.prismen.set(bestes.teil.id, liste);
+            eintritt = null;
+          }
+        } else {
+          // Totalreflexion: zurück ins Glas.
+          if (eintritt) eintritt.total++;
+          const skalar = 2 * (d.x * gegen.x + d.y * gegen.y);
+          d = { x: d.x - skalar * gegen.x, y: d.y - skalar * gegen.y };
+        }
+        p = ziel;
+        zuletzt = bestes.teil.id;
+        zuletztKante = k;
+        continue;
       } else {
         this.aufnahme.set(bestes.teil.id, (this.aufnahme.get(bestes.teil.id) ?? 0) + leistung);
         return;
       }
       p = ziel;
       zuletzt = bestes.teil.id;
+      zuletztKante = -1;
     }
+  }
+
+  /** Was Strahlen im Prisma erlebt haben, je Wellenlänge — nach Wellenlänge sortiert. */
+  prisma(id: string): PrismaDurchgang[] {
+    return [...(this.prismen.get(id)?.values() ?? [])].sort((a, b) => a.lambda - b.lambda);
   }
 
   /** Alle Strahlstücke — zum Zeichnen. */

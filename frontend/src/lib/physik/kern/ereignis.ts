@@ -110,7 +110,7 @@ export function zahl(x: number, stellen = 3): string {
 const NAMEN: Record<string, string> = {
   kugel: "Kugel", klotz: "Klotz", brett: "Brett", stange: "Stange", scheibe: "Scheibe", zahnrad: "Zahnrad",
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
-  schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel",
+  schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel", prisma: "Prisma",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
   ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", carnotmaschine: "Carnot-Maschine", kondensator: "Kondensator", plattenkondensator: "Plattenkondensator", reibstab: "Reibstab", reibtuch: "Reibtuch", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
@@ -404,6 +404,70 @@ export class Beobachter {
             ergebnis: `${zahl(strahlung)} W`,
           },
         });
+      }
+
+      // Prisma: Licht wird zweimal gebrochen, und jede Farbe anders.
+      if (teil.art === "prisma") {
+        const durch = welt.prisma(teil.id);
+        if (this.flanke(`prisma:${teil.id}`, durch.length ? 1 : 0, [1, 0.5])) {
+          const grad = (r: number) => (r * 180) / Math.PI;
+          const kurz = durch[0], lang = durch[durch.length - 1];
+          const alpha = grad(teil.werte.winkel ?? Math.PI / 3);
+          if (durch.length >= 2) {
+            const streu = Math.abs(grad(kurz.delta - lang.delta));
+            mach({
+              art: "licht", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)} zerlegt weißes Licht in Farben`,
+              werte: [
+                { name: `Brechzahl ${zahl(kurz.lambda)} nm (violett)`, wert: kurz.n, einheit: "" },
+                { name: `Brechzahl ${zahl(lang.lambda)} nm (rot)`, wert: lang.n, einheit: "" },
+                { name: "Ablenkung violett", wert: Math.abs(grad(kurz.delta)), einheit: "°" },
+                { name: "Ablenkung rot", wert: Math.abs(grad(lang.delta)), einheit: "°" },
+                { name: "Auffächerung", wert: streu, einheit: "°" },
+              ],
+              rechnung: {
+                formel: "n₁ · sin α = n₂ · sin β  (an jeder Fläche);   n(λ) = A + B/λ²",
+                eingesetzt: `n(${zahl(kurz.lambda)} nm) = ${zahl(kurz.n)}, n(${zahl(lang.lambda)} nm) = ${zahl(lang.n)}, brechender Winkel ${zahl(alpha)}°`,
+                ergebnis: `Kurzwelliges Licht sieht die größere Brechzahl und wird stärker abgelenkt: Violett um ${zahl(Math.abs(grad(kurz.delta)))}°, Rot um ${zahl(Math.abs(grad(lang.delta)))}° — die Farben fächern sich um ${zahl(streu)}° auf (Dispersion)`,
+              },
+            });
+          } else if (kurz && kurz.total > 0) {
+            const grenz = grad(Math.asin(1 / kurz.n));
+            mach({
+              art: "licht", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)}: Totalreflexion`,
+              werte: [
+                { name: "Brechzahl", wert: kurz.n, einheit: "" },
+                { name: "Grenzwinkel", wert: grenz, einheit: "°" },
+                { name: "Totalreflexionen im Glas", wert: kurz.total, einheit: "" },
+                { name: "Ablenkung insgesamt", wert: Math.abs(grad(kurz.delta)), einheit: "°" },
+              ],
+              rechnung: {
+                formel: "sin α_g = n₂ / n₁ = 1 / n",
+                eingesetzt: `sin α_g = 1 / ${zahl(kurz.n)}`,
+                ergebnis: `Grenzwinkel ${zahl(grenz)}°. Das Licht trifft die Fläche im Glas steiler (45°) und kommt nicht mehr heraus: es wird ${kurz.total}-mal vollständig zurückgeworfen und dreht um ${zahl(Math.abs(grad(kurz.delta)))}° (Umkehrprisma, Fahrradrückstrahler, Glasfaser)`,
+              },
+            });
+          } else if (kurz) {
+            const nMin = kurz.n;
+            const deltaMin = 2 * Math.asin(Math.min(1, nMin * Math.sin(((alpha / 2) * Math.PI) / 180))) * (180 / Math.PI) - alpha;
+            mach({
+              art: "licht", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)} lenkt Licht ab`,
+              werte: [
+                { name: "Brechzahl", wert: kurz.n, einheit: "" },
+                { name: "Einfallswinkel", wert: grad(kurz.einfall), einheit: "°" },
+                { name: "Ablenkung", wert: Math.abs(grad(kurz.delta)), einheit: "°" },
+                { name: "Kleinste mögliche Ablenkung", wert: deltaMin, einheit: "°" },
+              ],
+              rechnung: {
+                formel: "n₁ · sin α = n₂ · sin β  (zweimal);   δ_min = 2·arcsin(n · sin(γ/2)) − γ",
+                eingesetzt: `n = ${zahl(kurz.n)}, brechender Winkel γ = ${zahl(alpha)}°, Einfall ${zahl(grad(kurz.einfall))}°`,
+                ergebnis: `Das Licht wird zur dickeren Seite (Basis) hin um ${zahl(Math.abs(grad(kurz.delta)))}° abgelenkt; weniger als ${zahl(deltaMin)}° geht nie, das ist die Ablenkung bei symmetrischem Durchgang`,
+              },
+            });
+          }
+        }
       }
 
       // Transformator: zwei gekoppelte Spulen, auf der einen liegt Wechselspannung, auf der anderen entsteht eine.

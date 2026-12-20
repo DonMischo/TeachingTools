@@ -13,6 +13,7 @@
  */
 import { bogen, formatiere } from "../einheiten";
 import { DIELEKTRIKA } from "./kondensator";
+import { GLAESER, prismaKasten } from "./prisma";
 import { STAB_STOFFE, TUCH_STOFFE } from "./reibung";
 import { FESTSTOFF_AUSWAHL, feststoff } from "../material";
 import type { ParameterDef, Punkt } from "../typen";
@@ -272,6 +273,25 @@ export const TEILE: TeilTyp[] = [
     ],
     formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.01, h: w(t, "durchmesser", 0.2) }],
     volumen: t => 0.01 * w(t, "durchmesser", 0.2) * 0.03,
+  },
+
+  {
+    // Das Prisma: die Form ist ein Dreieck, der Kasten darunter nur der Rahmen für die Mechanik.
+    // Den Strahl rechnet `optik.ts` an den drei echten Flächen.
+    art: "prisma",
+    name: "Prisma",
+    icon: "🔺",
+    parameter: [
+      { schluessel: "winkel", name: "Brechender Winkel", einheit: "rad", anzeige: "grad", standard: bogen(60), min: bogen(20), max: bogen(90) },
+      { schluessel: "seite", name: "Schenkellänge", einheit: "m", standard: 0.14, min: 0.05, max: 0.4 },
+      {
+        schluessel: "glas", name: "Glas", einheit: "", standard: 1, min: 0, max: 2,
+        optionen: GLAESER.map(g => ({ wert: g.wert, name: g.name })),
+      },
+      MASSE_VORGABE,
+    ],
+    formen: t => { const k = prismaKasten(t.werte); return [{ art: "kasten", mitte: { x: 0, y: 0 }, b: k.b, h: k.h }]; },
+    volumen: t => { const k = prismaKasten(t.werte); return 0.5 * k.b * k.h * 0.05; },
   },
 
   elektrisch("batterie", "Batterie", "🔋", 0.12, 0.07, 0.3, [
@@ -633,6 +653,14 @@ export const TEILE: TeilTyp[] = [
     { schluessel: "breite", name: "Bündelbreite", einheit: "m", standard: 0.05, min: 0.001, max: 0.4 },
     { schluessel: "oeffnung", name: "Öffnungswinkel", einheit: "rad", anzeige: "grad", standard: 0, min: 0, max: bogen(120) },
     { schluessel: "strahlen", name: "Strahlen", einheit: "", standard: 5, min: 1, max: 15 },
+    {
+      // Weißes Licht ist ein Gemisch: im Prisma läuft jede Farbe ihren eigenen Weg.
+      schluessel: "licht", name: "Licht", einheit: "", standard: 0, min: 0, max: 4,
+      optionen: [
+        { wert: 0, name: "weiß (ungeteilt)" }, { wert: 1, name: "Spektrum (7 Farben)" },
+        { wert: 2, name: "rot (650 nm)" }, { wert: 3, name: "grün (530 nm)" }, { wert: 4, name: "blau (450 nm)" },
+      ],
+    },
   ]),
   elektrisch("schalter", "Schalter", "🔘", 0.1, 0.04, 0.05, [
     {
@@ -804,6 +832,7 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   // den man einstellt — sie haben deshalb gar keine Werkstoffwahl.
   if (istElektrisch(t.art)) return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
+  if (t.art === "prisma") return { reibung: 0.2, sprung: 0.2, farbe: "#bae6fd" };
   if (t.art === "ldr") return { reibung: 0.5, sprung: 0.1, farbe: "#b45309" };
   if (t.art === "solarzelle") return { reibung: 0.5, sprung: 0.1, farbe: "#1e3a8a" };
   if (t.art === "wellenseil") return { reibung: 0.5, sprung: 0.1, farbe: "#1e293b" };
