@@ -110,7 +110,7 @@ export function zahl(x: number, stellen = 3): string {
 const NAMEN: Record<string, string> = {
   kugel: "Kugel", klotz: "Klotz", brett: "Brett", stange: "Stange", scheibe: "Scheibe", zahnrad: "Zahnrad",
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
-  schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel", prisma: "Prisma", gitter: "Beugungsgitter",
+  schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel", prisma: "Prisma", glasblock: "Glasblock", gitter: "Beugungsgitter",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
   ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", carnotmaschine: "Carnot-Maschine", kondensator: "Kondensator", plattenkondensator: "Plattenkondensator", reibstab: "Reibstab", reibtuch: "Reibtuch", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
@@ -448,6 +448,34 @@ export class Beobachter {
               },
             });
           }
+        }
+      }
+
+      // Glasblock: der Strahl kommt parallel versetzt heraus.
+      if (teil.art === "glasblock") {
+        const durch = welt.prisma(teil.id);
+        if (this.flanke(`block:${teil.id}`, durch.length ? 1 : 0, [1, 0.5])) {
+          const grad = (r: number) => (r * 180) / Math.PI;
+          const m = durch[Math.floor(durch.length / 2)];
+          const alpha = m.einfall;
+          const n = m.n;
+          const sinB = Math.sin(alpha) / n;
+          const beta = Math.asin(Math.min(1, sinB));
+          mach({
+            art: "licht", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)} versetzt den Strahl parallel`,
+            werte: [
+              { name: "Brechzahl", wert: n, einheit: "" },
+              { name: "Einfallswinkel α", wert: grad(alpha), einheit: "°" },
+              { name: "Brechungswinkel β", wert: grad(beta), einheit: "°" },
+              { name: "Parallelverschiebung", wert: m.versatz * 100, einheit: "cm" },
+            ],
+            rechnung: {
+              formel: "sin α = n · sin β;   v = d · sin(α − β) / cos β",
+              eingesetzt: `sin β = sin ${zahl(grad(alpha))}° / ${zahl(n)} = ${zahl(sinB)} ⇒ β = ${zahl(grad(beta))}°`,
+              ergebnis: `Der Strahl kommt ${zahl(m.versatz * 100)} cm neben seiner alten Linie heraus, aber in derselben Richtung: beide Flächen sind parallel, die zweite Brechung macht die erste rückgängig`,
+            },
+          });
         }
       }
 

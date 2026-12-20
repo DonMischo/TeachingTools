@@ -21,7 +21,7 @@ import type { CarnotBild } from "@/lib/physik/kern/carnot";
 import { zeichneCarnot } from "./carnotBild";
 import { kapazitaet, type KondensatorBild } from "@/lib/physik/kern/kondensator";
 import { STAB_STOFFE, TUCH_STOFFE } from "@/lib/physik/kern/reibung";
-import { GLAESER, prismaEcken, wellenlaengeFarbe } from "@/lib/physik/kern/prisma";
+import { GLAESER, glasEcken, istGlas, wellenlaengeFarbe } from "@/lib/physik/kern/prisma";
 import type { Feldlinie, Grenzen } from "@/lib/physik/kern/feldlinien";
 import { feststoff } from "@/lib/physik/material";
 import type { Blick, Punkt } from "@/lib/physik/typen";
@@ -174,6 +174,7 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "reibstab" || t.art === "reibtuch") return (t.art === "reibstab" ? STAB_STOFFE : TUCH_STOFFE).find(s => s.wert === Math.round(t.werte.material ?? 0))?.name ?? null;
   if (t.art === "linse") return `f = ${formatiere(t.werte.brennweite ?? 0, "m")}`;
   if (t.art === "gitter") return `${Math.round(t.werte.striche ?? 300)} / mm`;
+  if (t.art === "glasblock") return `${GLAESER[Math.round(t.werte.glas ?? 0)]?.name ?? "Glas"}`;
   if (t.art === "prisma") return `${GLAESER[Math.round(t.werte.glas ?? 1)]?.name ?? "Glas"} · ${Math.round(((t.werte.winkel ?? Math.PI / 3) * 180) / Math.PI) + "°"}`;
   if (t.art === "motor") return "M";
   if (t.art === "praeparat") return `T½ = ${formatiere(t.werte.halbwertszeit ?? 8, "s")} · ${["α", "β", "γ"][Math.round(t.werte.art ?? 1)] ?? "β"}`;
@@ -512,8 +513,10 @@ export class Buehne {
   private zeichnePrisma(t: Teil, l: { pos: Punkt; winkel: number }, blick: Blick) {
     const g = this.teile;
     const teil = { ...t, pos: l.pos, winkel: l.winkel };
-    const ps = prismaEcken(t.werte).map(e => zumBild(weltpunkt(teil, e), blick));
-    g.moveTo(ps[0].x, ps[0].y).lineTo(ps[1].x, ps[1].y).lineTo(ps[2].x, ps[2].y).closePath();
+    const ps = glasEcken(t.art, t.werte).map(e => zumBild(weltpunkt(teil, e), blick));
+    g.moveTo(ps[0].x, ps[0].y);
+    for (let i = 1; i < ps.length; i++) g.lineTo(ps[i].x, ps[i].y);
+    g.closePath();
     g.fill({ color: buchseite ? 0xcfe8fb : 0x7dd3fc, alpha: buchseite ? 0.55 : 0.3 });
     g.stroke({ width: buchseite ? 1.8 : 1.6, color: buchseite ? 0x1e6a94 : 0xe0f2fe });
   }
@@ -681,7 +684,7 @@ export class Buehne {
       if (was === "koerper") this.zeichneLinse(t, lage(t), blick);
       return;
     }
-    if (t.art === "prisma") {
+    if (istGlas(t.art)) {
       if (was === "koerper") this.zeichnePrisma(t, lage(t), blick);
       return;
     }

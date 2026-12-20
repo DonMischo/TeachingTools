@@ -18,7 +18,7 @@
 import type { Punkt } from "../typen";
 import type { Aufbau, Teil } from "./modell";
 import { teilTyp, type Form } from "./teile";
-import { EINFARBIG, MITTE_NM, ORDNUNGEN, SPEKTRUM, bricht, brechzahl, gitterWinkel, prismaEcken } from "./prisma";
+import { EINFARBIG, MITTE_NM, ORDNUNGEN, SPEKTRUM, bricht, brechzahl, gitterWinkel, glasEcken, istGlas } from "./prisma";
 
 /** Wie oft ein Strahl gebrochen oder geworfen werden darf, ehe er aufgibt. */
 const UMWEGE = 12;
@@ -28,7 +28,7 @@ const WEIT = 30;
 const RAUS = 1e-4;
 
 /** Die optischen Teile: sie lenken Licht um, statt es zu schlucken. */
-export const OPTISCHE_ARTEN = new Set(["linse", "spiegel", "prisma", "gitter"]);
+export const OPTISCHE_ARTEN = new Set(["linse", "spiegel", "prisma", "gitter", "glasblock"]);
 /** Teile, die Licht aussenden. */
 export const LEUCHTENDE_ARTEN = new Set(["strahler", "lampe", "led"]);
 export const istOptisch = (art: string) => OPTISCHE_ARTEN.has(art);
@@ -66,6 +66,8 @@ export interface PrismaDurchgang {
   einfall: number;
   /** Wie oft das Licht im Glas total reflektiert wurde. */
   total: number;
+  /** Wie weit der austretende Strahl neben der Verlängerung des einfallenden liegt, in m (Parallelverschiebung). */
+  versatz: number;
 }
 
 export interface Lage {
@@ -207,24 +209,24 @@ export class Optik {
 
   private verfolge(start: Punkt, richtung: Punkt, leistung: number, lage: (id: string) => Lage, quelle: string, lambda?: number) {
     let p = start, d = richtung, zuletzt = quelle, zuletztKante = -1;
-    let eintritt: { id: string; d0: Punkt; einfall: number; total: number } | null = null;
+    let eintritt: { id: string; d0: Punkt; p0: Punkt; einfall: number; total: number } | null = null;
 
     for (let schritt = 0; schritt < UMWEGE; schritt++) {
       let bestes: { t: number; teil: Teil; hoehe: number; kante?: number } | null = null;
 
       for (const t of this.aufbau.teile) {
-        if ((t.id === zuletzt && t.art !== "prisma") || istLeuchte(t.art)) continue;
+        if ((t.id === zuletzt && !istGlas(t.art)) || istLeuchte(t.art)) continue;
         const l = lage(t.id);
         const lp = nachLokal(p, l);
         const c = Math.cos(-l.winkel), s = Math.sin(-l.winkel);
         const ld = dreh(d, c, s);
 
-        if (t.art === "prisma") {
-          // Drei echte Flächen; die, durch die der Strahl gerade kam, zählt nicht.
-          const ecken = prismaEcken(t.werte);
-          for (let k = 0; k < 3; k++) {
+        if (istGlas(t.art)) {
+          // Die echten Flächen; die, durch die der Strahl gerade kam, zählt nicht.
+          const ecken = glasEcken(t.art, t.werte);
+          for (let k = 0; k < ecken.length; k++) {
             if (t.id === zuletzt && k === zuletztKante) continue;
-            const treffer = trefferAufStrecke(lp, ld, ecken[k], ecken[(k + 1) % 3]);
+            const treffer = trefferAufStrecke(lp, ld, ecken[k], ecken[(k + 1) % ecken.length]);
             if (treffer && (!bestes || treffer.t < bestes.t)) bestes = { t: treffer.t, teil: t, hoehe: 0, kante: k };
           }
           continue;
@@ -284,11 +286,12 @@ export class Optik {
         liste.set(nm, { lambda: nm, einfall, erste, ordnungen: anzahl });
         this.gitter.set(bestes.teil.id, liste);
         return;
-      } else if (bestes.teil.art === "prisma") {
-        const ecken = prismaEcken(bestes.teil.werte);
+      } else if (istGlas(bestes.teil.art)) {
+        const ecken = glasEcken(bestes.teil.art, bestes.teil.werte);
         const k = bestes.kante ?? 0;
-        const a = ecken[k], b = ecken[(k + 1) % 3], c = ecken[(k + 2) % 3];
-        // Normale der Fläche, nach außen: weg vom dritten Eck.
+        const a = ecken[k], b = ecken[(k + 1) % ecken.length];
+        const c = { x: ecken.reduce((s, e) => s + e.x, 0) / ecken.length, y: ecken.reduce((s, e) => s + e.y, 0) / ecken.length };
+        // Normale der Fläche, nach außen: weg vom Schwerpunkt.
         let nx = b.y - a.y, ny = -(b.x - a.x);
         const laenge = Math.hypot(nx, ny) || 1;
         nx /= laenge; ny /= laenge;
@@ -300,14 +303,14 @@ export class Optik {
         const nGlas = brechzahl(bestes.teil.werte.glas ?? 1, lambda ?? MITTE_NM);
         const gebrochen = bricht(d, gegen, hinein ? 1 / nGlas : nGlas);
         if (hinein) {
-          eintritt = { id: bestes.teil.id, d0: d, einfall: Math.acos(Math.min(1, -(d.x * gegen.x + d.y * gegen.y))), total: 0 };
+          eintritt = { id: bestes.teil.id, d0: d, p0: ziel, einfall: Math.acos(Math.min(1, -(d.x * gegen.x + d.y * gegen.y))), total: 0 };
         }
         if (gebrochen) {
           d = gebrochen;
           if (!hinein && eintritt && eintritt.id === bestes.teil.id) {
             const delta = Math.atan2(eintritt.d0.x * d.y - eintritt.d0.y * d.x, eintritt.d0.x * d.x + eintritt.d0.y * d.y);
             const liste = this.prismen.get(bestes.teil.id) ?? new Map<number, PrismaDurchgang>();
-            liste.set(lambda ?? MITTE_NM, { lambda: lambda ?? MITTE_NM, n: nGlas, delta, einfall: eintritt.einfall, total: eintritt.total });
+            liste.set(lambda ?? MITTE_NM, { lambda: lambda ?? MITTE_NM, n: nGlas, delta, einfall: eintritt.einfall, total: eintritt.total, versatz: Math.abs((ziel.x - eintritt.p0.x) * eintritt.d0.y - (ziel.y - eintritt.p0.y) * eintritt.d0.x) / (Math.hypot(eintritt.d0.x, eintritt.d0.y) || 1) });
             this.prismen.set(bestes.teil.id, liste);
             eintritt = null;
           }

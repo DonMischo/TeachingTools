@@ -354,6 +354,32 @@ function prismaSpektrum(): Aufbau {
 }
 
 /**
+ * Glasblock: der Strahl kommt parallel versetzt heraus.
+ *
+ * Ein Lichtstrahl trifft einen um 40° gedrehten Kronglas-Block (12 cm dick). An der ersten Fläche wird
+ * er zum Lot hin gebrochen (sin α = n·sin β), an der zweiten wieder davon weg: er verlässt den Block
+ * in derselben Richtung, aber um v = d·sin(α − β)/cos β zur Seite versetzt. Dreh den Block oder tausch
+ * das Glas (Flint bricht stärker, Wasser schwächer) und beobachte den Versatz.
+ */
+function glasblock(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.9, y: 2.6 }, { spannung: 24, innenwiderstand: 0.2 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.9, y: 2.6 });
+  const schalter = teil(a, "schalter", { x: -0.4, y: 2.6 }, { geschlossen: 1 });
+  a = festAnDieWand(schalter.aufbau, schalter.id, { x: -0.4, y: 2.6 });
+  const strahler = teil(a, "strahler", { x: -0.7, y: 2 }, { widerstand: 8, wirkungsgrad: 0.9, breite: 0.002, strahlen: 1 });
+  a = festAnDieWand(strahler.aufbau, strahler.id, { x: -0.7, y: 2 });
+  const block = teil(a, "glasblock", { x: -0.1, y: 2 }, { dicke: 0.12, hoehe: 0.3, glas: 0 }, bogen(40));
+  a = festAnDieWand(block.aufbau, block.id, { x: -0.1, y: 2 });
+  const schirm = teil(a, "brett", { x: 0.7, y: 2 }, { laenge: 1.0, dicke: 0.02, stoff: 0 }, Math.PI / 2);
+  a = festAnDieWand(schirm.aufbau, schirm.id, { x: 0.7, y: 2 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(schalter.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(schalter.id), rechterPol(strahler.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(strahler.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
  * Beugungsgitter: weißes Licht läuft in Spektren auseinander — anders herum als beim Prisma.
  *
  * Das Gitter hat 300 Striche pro Millimeter, g = 3,33 µm. Hinter ihm läuft ein heller weißer Strahl
@@ -1364,6 +1390,11 @@ export const BAUPLAENE: Bauplan[] = [
     id: "prisma-spektrum", name: "Prisma: weißes Licht in Farben zerlegt", icon: "🌈",
     beschreibung: "Ein dünner Strahl aus sieben Farben fällt auf ein Flintglas-Prisma (60°). Violett wird stärker abgelenkt als Rot, weil die Brechzahl mit kürzerer Wellenlänge wächst. Klick aufs Ereignis zeigt die Rechnung; probier Kronglas und einfarbiges Licht.",
     aufbau: umDenUrsprung(prismaSpektrum()),
+  },
+  {
+    id: "glasblock", name: "Glasblock: Parallelverschiebung", icon: "🧊",
+    beschreibung: "Ein Strahl fällt unter 40° auf einen 12 cm dicken Glasblock und kommt parallel versetzt heraus. Klick aufs Ereignis zeigt Brechungswinkel und v = d·sin(α − β)/cos β. Dreh den Block oder wechsle das Glas.",
+    aufbau: umDenUrsprung(glasblock()),
   },
   {
     id: "gitter-spektrum", name: "Beugungsgitter: Spektren und Wellenlänge", icon: "▤",

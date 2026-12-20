@@ -130,3 +130,35 @@ describe("Beugungsgitter", () => {
     expect(ORDNUNGEN.reduce((s, o) => s + o.anteil, 0)).toBeCloseTo(1, 9);
   });
 });
+
+describe("Glasblock", () => {
+  it("Parallelverschiebung: v = d·sin(α − β)/cos β, und die Richtung bleibt", () => {
+    const { w, titel, aufbau } = lauf("glasblock", 0.3);
+    const b = aufbau.teile.find(t => t.art === "glasblock")!;
+    const d = w.prisma(b.id);
+    expect(d.length).toBe(1);
+    const n = brechzahl(0, 550);
+    const alpha = d[0].einfall;
+    expect((alpha * 180) / Math.PI).toBeCloseTo(40, 1);
+    const beta = Math.asin(Math.sin(alpha) / n);
+    const v = (0.12 * Math.sin(alpha - beta)) / Math.cos(beta);
+    expect(d[0].versatz).toBeGreaterThan(v * 0.97);
+    expect(d[0].versatz).toBeLessThan(v * 1.03);
+    // Austrittsrichtung = Einfallsrichtung (Ablenkung 0)
+    expect(Math.abs(d[0].delta)).toBeLessThan(1e-6);
+    expect(titel.some(t => t.includes("versetzt den Strahl parallel"))).toBe(true);
+    w.zerstoere();
+  });
+
+  it("senkrecht kein Versatz, Flintglas mehr als Kronglas", () => {
+    const senk = lauf("glasblock", 0.2, a => { a.teile.find(t => t.art === "glasblock")!.winkel = 0; });
+    const ds = senk.w.prisma(senk.aufbau.teile.find(t => t.art === "glasblock")!.id)[0];
+    expect(ds.versatz).toBeLessThan(1e-6);
+    senk.w.zerstoere();
+    const kron = lauf("glasblock", 0.2), flint = lauf("glasblock", 0.2, a => { a.teile.find(t => t.art === "glasblock")!.werte.glas = 1; });
+    const vk = kron.w.prisma(kron.aufbau.teile.find(t => t.art === "glasblock")!.id)[0].versatz;
+    const vf = flint.w.prisma(flint.aufbau.teile.find(t => t.art === "glasblock")!.id)[0].versatz;
+    expect(vf).toBeGreaterThan(vk);
+    kron.w.zerstoere(); flint.w.zerstoere();
+  });
+});

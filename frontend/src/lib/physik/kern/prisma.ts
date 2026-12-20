@@ -36,6 +36,18 @@ export function prismaEcken(werte: Record<string, number>): [Punkt, Punkt, Punkt
   return [{ x: 0, y: h / 2 }, { x: -hb, y: -h / 2 }, { x: hb, y: -h / 2 }];
 }
 
+/** Teile aus Glas, an deren Flächen das Licht gebrochen wird. */
+export const istGlas = (art: string) => art === "prisma" || art === "glasblock";
+
+/** Die Ecken eines Glasteils (gegen den Uhrzeigersinn) in Teilkoordinaten. */
+export function glasEcken(art: string, werte: Record<string, number>): Punkt[] {
+  if (art === "glasblock") {
+    const b = (werte.dicke ?? 0.12) / 2, h = (werte.hoehe ?? 0.3) / 2;
+    return [{ x: -b, y: -h }, { x: b, y: -h }, { x: b, y: h }, { x: -b, y: h }];
+  }
+  return prismaEcken(werte);
+}
+
 /** Breite und Höhe des umschließenden Kastens. */
 export function prismaKasten(werte: Record<string, number>): { b: number; h: number } {
   const e = prismaEcken(werte);

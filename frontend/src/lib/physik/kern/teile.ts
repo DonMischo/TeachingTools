@@ -276,6 +276,23 @@ export const TEILE: TeilTyp[] = [
   },
 
   {
+    // Der Glasblock: ein Quader aus Glas. Das Licht wird an zwei parallelen Flächen gebrochen und seitlich versetzt.
+    art: "glasblock",
+    name: "Glasblock",
+    icon: "🧊",
+    parameter: [
+      { schluessel: "dicke", name: "Dicke (in Strahlrichtung)", einheit: "m", standard: 0.12, min: 0.02, max: 0.4 },
+      { schluessel: "hoehe", name: "Höhe", einheit: "m", standard: 0.3, min: 0.05, max: 0.6 },
+      {
+        schluessel: "glas", name: "Glas", einheit: "", standard: 0, min: 0, max: 2,
+        optionen: GLAESER.map(g => ({ wert: g.wert, name: g.name })),
+      },
+      MASSE_VORGABE,
+    ],
+    formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "dicke", 0.12), h: w(t, "hoehe", 0.3) }],
+    volumen: t => w(t, "dicke", 0.12) * w(t, "hoehe", 0.3) * 0.05,
+  },
+  {
     // Das Gitter: viele feine Spalte. Jeder Strahl wird in Ordnungen gebeugt; wo, rechnet `optik.ts`.
     art: "gitter",
     name: "Beugungsgitter",
@@ -850,6 +867,7 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
   if (t.art === "prisma") return { reibung: 0.2, sprung: 0.2, farbe: "#bae6fd" };
   if (t.art === "gitter") return { reibung: 0.2, sprung: 0.2, farbe: "#a5b4fc" };
+  if (t.art === "glasblock") return { reibung: 0.3, sprung: 0.1, farbe: "#bae6fd" };
   if (t.art === "ldr") return { reibung: 0.5, sprung: 0.1, farbe: "#b45309" };
   if (t.art === "solarzelle") return { reibung: 0.5, sprung: 0.1, farbe: "#1e3a8a" };
   if (t.art === "wellenseil") return { reibung: 0.5, sprung: 0.1, farbe: "#1e293b" };
