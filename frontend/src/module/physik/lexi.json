@@ -67,6 +67,54 @@
           "achte": "Öffne den Schalter im Versuch. Schwingt der Magnet danach länger?"
         }
       ]
+    },
+    {
+      "id": "messen",
+      "titel": "Messen: Spannung, Strom, Temperatur",
+      "schritte": [
+        {
+          "id": "bauplan",
+          "titel": "Zwei Messgeräte am Lämpchen",
+          "text": "Das Amperemeter sitzt in der Leitung, das Voltmeter neben dem Lämpchen. Beide zeigen im Versuch direkt am Gerät, was sie messen.",
+          "achte": "Wähle den Bauplan »Messen: Amperemeter in Reihe, Voltmeter parallel«, tippe auf die Wand und starte den Versuch."
+        },
+        {
+          "id": "reihe",
+          "titel": "Reihe oder parallel?",
+          "text": "Das Amperemeter hat fast keinen Widerstand: Es muss in die Leitung, durch die der ganze Strom fließt. Das Voltmeter hat einen riesigen Widerstand: Es misst den Unterschied zwischen zwei Punkten und stört den Strom kaum.",
+          "achte": "Wie groß ist U am Lämpchen, wie groß I? Rechne R = U / I und vergleiche mit den 12 Ω im Inspektor."
+        },
+        {
+          "id": "kosten",
+          "titel": "Was kostet der Strom?",
+          "text": "Der Stromzähler rechnet P = U · I, summiert die Energie und rechnet auf einen Tag hoch. Eine Kilowattstunde ist die Energie, die ein Gerät mit 1000 W in einer Stunde braucht.",
+          "achte": "Wähle den Bauplan »Stromzähler: was kostet ein 60-Watt-Gerät?« und tippe das Ereignis an. Wie viel kostet das Lämpchen im Jahr?"
+        }
+      ]
+    },
+    {
+      "id": "licht",
+      "titel": "Licht: Schatten, Farben, Gitter",
+      "schritte": [
+        {
+          "id": "schatten",
+          "titel": "Licht läuft geradeaus",
+          "text": "Ein Klotz im Strahlenfächer wirft einen Schatten auf den Schirm. Rückt der Klotz näher an die Lampe, wächst der Schatten: Das ist der Strahlensatz.",
+          "achte": "Wähle den Bauplan »Schatten: Licht läuft geradeaus«, starte den Versuch und verschieb den Klotz im Bauen-Modus."
+        },
+        {
+          "id": "prisma",
+          "titel": "Das Prisma zerlegt Weiß",
+          "text": "Glas bricht kurzes Licht stärker als langes: Violett wird stärker abgelenkt als Rot. Daher fächert ein Prisma weißes Licht in einen Regenbogen auf.",
+          "achte": "Wähle den Bauplan »Prisma: weißes Licht in Farben zerlegt« und tippe auf das Ereignis. Welche Zahl steht für die Brechzahl?"
+        },
+        {
+          "id": "gitter",
+          "titel": "Das Gitter macht es umgekehrt",
+          "text": "Beim Beugungsgitter gilt sin θ = k · λ / g. Lange Wellen werden stärker gebeugt: Rot liegt außen, Violett innen, anders als beim Prisma.",
+          "achte": "Stell den Strahler auf eine Farbe und rechne aus dem Winkel der ersten Ordnung die Wellenlänge zurück."
+        }
+      ]
     }
   ]
 }
