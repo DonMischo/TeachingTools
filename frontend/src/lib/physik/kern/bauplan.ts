@@ -225,6 +225,27 @@ function stromkreisMessen(): Aufbau {
 }
 
 /**
+ * Stromzähler: was kostet ein 60-Watt-Gerät?
+ *
+ * Batterie (24 V), Stromzähler in der Zuleitung und ein Lämpchen mit rund 58 W. Der Zähler misst den Strom, kennt die
+ * Spannung und rechnet P = U · I; Energie ist Leistung mal Zeit, und rund um die Uhr laufen 58 W für 24 h
+ * zu etwa 1,4 kWh am Tag. Mit dem Strompreis (0,35 €/kWh) sind das rund 0,48 € am Tag.
+ */
+function zaehlerAlltag(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.5, y: 2 }, { spannung: 24, innenwiderstand: 0.2 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.5, y: 2 });
+  const z = teil(a, "zaehler", { x: -0.05, y: 2.2 }, { preis: 0.35 });
+  a = festAnDieWand(z.aufbau, z.id, { x: -0.05, y: 2.2 });
+  const lampe = teil(a, "lampe", { x: 0.4, y: 2 }, { widerstand: 9.6, nennleistung: 60 });
+  a = festAnDieWand(lampe.aufbau, lampe.id, { x: 0.4, y: 2 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(z.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(z.id), linkerPol(lampe.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(lampe.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
  * Thermometer: ein Heizwiderstand wird warm, und das Thermometer an ihm zeigt es.
  *
  * Batterie (12 V) und ein Widerstand von 8 Ω: P = U²/R = 18 W heizen den Widerstand. Das Thermometer ist an ihm
@@ -1468,6 +1489,11 @@ export const BAUPLAENE: Bauplan[] = [
     id: "stromkreis-messen", name: "Messen: Amperemeter in Reihe, Voltmeter parallel", icon: "Ⓥ",
     beschreibung: "Lämpchen mit Batterie, Schalter, Amperemeter in der Leitung und Voltmeter am Lämpchen. Im Versuch lesen die Geräte I und U ab; U = R · I lässt sich nachrechnen.",
     aufbau: umDenUrsprung(stromkreisMessen()),
+  },
+  {
+    id: "zaehler-alltag", name: "Stromzähler: was kostet ein 60-Watt-Gerät?", icon: "🔢",
+    beschreibung: "Batterie, Stromzähler und ein Lämpchen mit etwa 58 W. Der Zähler zeigt die Leistung und die gezählte Energie; das Ereignis rechnet auf Tag und Jahr hoch: E = P·t, Kosten = E·Preis.",
+    aufbau: umDenUrsprung(zaehlerAlltag()),
   },
   {
     id: "thermometer-heizen", name: "Thermometer: ein Heizwiderstand wird warm", icon: "🌡️",

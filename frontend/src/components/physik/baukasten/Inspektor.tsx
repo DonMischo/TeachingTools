@@ -203,6 +203,11 @@ function Stromwerte({ welt, id, art }: { welt: Welt | null; id: string; art: str
   // Ein Messgerät zeigt, was es misst — sein eigener Strom (µA) ist nichts, was man ablesen will.
   const zeilen: [string, string, string][] = art === "amperemeter" ? [
     ["Strom", formatiere(-m.strom || 0, "A"), "I fließt von links nach rechts durch das Gerät"],
+  ] : art === "zaehler" ? [
+    ["Leistung", formatiere(welt?.zaehler(id)?.p ?? 0, "W"), "P = U · I (Strom durch den Zähler, Spannung der Batterie)"],
+    ["Gezählte Energie", `${((welt?.zaehler(id)?.energie ?? 0) / 3600).toFixed(3).replace(".", ",")} Wh`, "E = P · t"],
+    ["Pro Tag", `${(welt?.zaehler(id)?.kwhTag ?? 0).toFixed(2).replace(".", ",")} kWh`, "E = P · 24 h"],
+    ["Kosten pro Tag", `${(welt?.zaehler(id)?.kostenTag ?? 0).toFixed(2).replace(".", ",")} €`, "Kosten = E · Preis"],
   ] : art === "voltmeter" ? [
     ["Spannung", formatiere(m.spannung, "V"), "U = V(rechts) − V(links)"],
   ] : art === "oszilloskop" || art === "tastkopf" ? [

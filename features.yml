@@ -468,6 +468,7 @@ simulationen:
       - Glasblock: Brechung an zwei parallelen Flächen, Parallelverschiebung des Strahls gemessen und nach v = d·sin(α − β)/cos β vorgerechnet; Bauplan, Aufgabe
       - Blindleistung und Kompensation: Leistungsdreieck (Schein-, Wirk-, Blindleistung, cos φ) an der Wechselquelle; Kondensator parallel zur Spule hebt cos φ und senkt den Quellstrom; zwei Baupläne, Aufgabe
       - Messgeräte: Voltmeter, Amperemeter und Thermometer mit Anzeige direkt am Gerät im Versuch; Bauplan Strom messen, Bauplan Thermometer, zwei Aufgaben
+      - Stromzähler: P = U·I, gezählte Energie, Hochrechnung auf kWh/Tag und Kosten pro Tag und Jahr (Strompreis wählbar); Bauplan und Aufgabe »Was kostet der Strom?«
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

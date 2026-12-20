@@ -418,3 +418,23 @@ describe("Thermometer", () => {
     w.zerstoere();
   });
 });
+
+describe("Stromzähler", () => {
+  it("zählt P = U·I, summiert die Energie und rechnet auf Tag und Kosten hoch; das Ereignis nennt die Rechnung", () => {
+    const a = fuegeBauplanEin(neuerAufbau(), bauplan("zaehler-alltag")!, { x: 0, y: 2 }).aufbau;
+    const w = new Welt(a);
+    const b = new Beobachter(a);
+    const z = a.teile.find(t => t.art === "zaehler")!.id;
+    let ereignisse: { titel: string }[] = [];
+    for (let i = 0; i < 120; i++) { w.schritt(); ereignisse = ereignisse.concat(b.beobachte(w)); }
+    const info = w.zaehler(z)!;
+    expect(info.p).toBeGreaterThan(50);
+    expect(info.p).toBeLessThan(65);
+    expect(info.energie).toBeGreaterThan(info.p * 1.5);
+    expect(info.energie).toBeLessThan(info.p * 2.1);
+    expect(info.kwhTag).toBeCloseTo((info.p * 24) / 1000, 6);
+    expect(info.kostenTag).toBeCloseTo(info.kwhTag * 0.35, 6);
+    expect(ereignisse.some(e => e.titel.includes("kWh am Tag"))).toBe(true);
+    w.zerstoere();
+  });
+});

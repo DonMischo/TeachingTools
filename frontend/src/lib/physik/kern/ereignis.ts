@@ -110,7 +110,7 @@ export function zahl(x: number, stellen = 3): string {
 const NAMEN: Record<string, string> = {
   kugel: "Kugel", klotz: "Klotz", brett: "Brett", stange: "Stange", scheibe: "Scheibe", zahnrad: "Zahnrad",
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
-  schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel", thermometer: "Thermometer", voltmeter: "Voltmeter", amperemeter: "Amperemeter", prisma: "Prisma", glasblock: "Glasblock", gitter: "Beugungsgitter",
+  schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel", thermometer: "Thermometer", zaehler: "Stromzähler", voltmeter: "Voltmeter", amperemeter: "Amperemeter", prisma: "Prisma", glasblock: "Glasblock", gitter: "Beugungsgitter",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
   ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", carnotmaschine: "Carnot-Maschine", kondensator: "Kondensator", plattenkondensator: "Plattenkondensator", reibstab: "Reibstab", reibtuch: "Reibtuch", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
@@ -310,7 +310,7 @@ export class Beobachter {
 
     for (const teil of this.aufbau.teile) {
       // Strom: ein Bauteil, durch das zu fließen beginnt.
-      if (teil.art !== "schalter" && teil.art !== "oszilloskop" && teil.art !== "tastkopf" && teil.art !== "voltmeter" && teil.art !== "amperemeter") {
+      if (teil.art !== "schalter" && teil.art !== "oszilloskop" && teil.art !== "tastkopf" && teil.art !== "voltmeter" && teil.art !== "amperemeter" && teil.art !== "zaehler") {
         const m = welt.stromMessung(teil.id);
         // Bei Wechselstrom geht der Strom ständig durch null; da zählt der Effektivwert, sonst feuerte es bei jedem Nulldurchgang.
         const eff = welt.effektiv(teil.id);
@@ -448,6 +448,29 @@ export class Beobachter {
               },
             });
           }
+        }
+      }
+
+      // Stromzähler: die Leistung, hochgerechnet auf Tag und Jahr, und was das kostet.
+      if (teil.art === "zaehler") {
+        const z = welt.zaehler(teil.id);
+        if (z && t >= 1 && this.flanke(`zaehler:${teil.id}`, z.p, [1, 0.5])) {
+          const euro = (x: number) => `${zahl(x)} €`;
+          mach({
+            art: "strom", ort: this.ort(welt, teil.id), von: teil.id,
+            titel: `${this.name(teil.id)}: ${formatiere(z.p, "W")} — ${zahl(z.kwhTag)} kWh am Tag`,
+            werte: [
+              { name: "Leistung", wert: z.p, einheit: "W" },
+              { name: "Energie pro Tag", wert: z.kwhTag, einheit: "kWh" },
+              { name: "Kosten pro Tag", wert: z.kostenTag, einheit: "€" },
+              { name: "Kosten pro Jahr", wert: z.kostenJahr, einheit: "€" },
+            ],
+            rechnung: {
+              formel: "P = U · I,   E = P · t,   1 kWh = 3,6 MJ,   Kosten = E · Preis",
+              eingesetzt: `E = ${formatiere(z.p, "W")} · 24 h = ${zahl(z.kwhTag)} kWh;  Kosten = ${zahl(z.kwhTag)} kWh · ${zahl(z.preis)} €/kWh`,
+              ergebnis: `Läuft das Gerät den ganzen Tag, kostet es ${euro(z.kostenTag)}, im Jahr ${euro(z.kostenJahr)}. Eine Kilowattstunde ist die Energie, die ein 1000-W-Gerät in einer Stunde braucht`,
+            },
+          });
         }
       }
 

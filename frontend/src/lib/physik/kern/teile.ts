@@ -119,7 +119,7 @@ function elektrisch(
 }
 
 /** Die elektrischen Bauteile — sie hängen am Stromkreis statt am Werkstoff. */
-export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle", "wechselquelle", "oszilloskop", "tastkopf", "kondensator", "plattenkondensator", "voltmeter", "amperemeter"]);
+export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle", "wechselquelle", "oszilloskop", "tastkopf", "kondensator", "plattenkondensator", "voltmeter", "amperemeter", "zaehler"]);
 export const istElektrisch = (art: TeilArt | string) => ELEKTRISCHE_ARTEN.has(art as TeilArt);
 
 /**
@@ -534,6 +534,13 @@ export const TEILE: TeilTyp[] = [
   // Die Messgeräte der Mittelstufe: das Voltmeter liegt parallel (sehr hoher Widerstand), das Amperemeter in Reihe (fast keiner).
   elektrisch("voltmeter", "Voltmeter", "Ⓥ", 0.1, 0.07, 0.1, []),
   elektrisch("amperemeter", "Amperemeter", "Ⓐ", 0.1, 0.07, 0.1, []),
+  // Der Stromzähler sitzt in der Zuleitung: er misst den Strom und kennt die Spannung der Batterie; Strom mal Spannung mal Zeit ist die Energie.
+  elektrisch("zaehler", "Stromzähler", "🔢", 0.12, 0.08, 0.3, [
+    {
+      schluessel: "preis", name: "Strompreis in €/kWh", einheit: "", standard: 0.35, min: 0.1, max: 1,
+      optionen: [0.25, 0.3, 0.35, 0.4, 0.5].map(wert => ({ wert, name: `${String(wert).replace(".", ",")} €/kWh` })),
+    },
+  ]),
   // Schall: siehe `schall.ts`.
   elektrisch("lautsprecher", "Lautsprecher", "🔊", 0.1, 0.1, 0.4, [
     { schluessel: "widerstand", name: "Widerstand", einheit: "Ohm", standard: 8, min: 1, max: 100 },

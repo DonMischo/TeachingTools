@@ -222,9 +222,9 @@ export class Stromkreis {
           n: solar ? Math.max(1, Math.round(v.zellen ?? 1)) : 1,
           photo: solar ? photostrom(v.licht ?? 0, v.flaeche ?? 0.01, v.zusatz ?? 0, Math.max(1, Math.round(v.zellen ?? 1))) : 0,
         });
-      } else if (t.art === "schalter" || t.art === "amperemeter") {
+      } else if (t.art === "schalter" || t.art === "amperemeter" || t.art === "zaehler") {
         // Das Amperemeter ist ein Schalter, der immer geschlossen ist: kein Spannungsabfall, der Strom ist sein Messwert.
-        if (t.art === "amperemeter" || (v.geschlossen ?? 1) >= 0.5) {
+        if (t.art === "amperemeter" || t.art === "zaehler" || (v.geschlossen ?? 1) >= 0.5) {
           zweige.push({ art: "quelle", a: rechts, b: links, wert: 0, id: t.id });
           ueberQuelle.push(t.id);
         }

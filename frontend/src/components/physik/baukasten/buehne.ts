@@ -1186,6 +1186,12 @@ export class Buehne {
       linie(kurve);
       linie([[-b, 0], [-b * 0.7, 0]]);
       linie([[b * 0.7, 0], [b, 0]]);
+    } else if (t.art === "zaehler") {
+      // Ein Kasten mit Zählwerk: drei Ziffernfelder.
+      for (const dx of [-0.6, 0, 0.6]) {
+        const a1 = bild(b * (dx - 0.25), -h * 0.45), a2 = bild(b * (dx + 0.25), h * 0.45);
+        g.rect(Math.min(a1.x, a2.x), Math.min(a1.y, a2.y), Math.abs(a2.x - a1.x), Math.abs(a2.y - a1.y)).stroke(strich);
+      }
     } else if (t.art === "voltmeter" || t.art === "amperemeter") {
       // Ein Kreis mit V oder A: die Zeichen der Messgeräte.
       const m = bild(0, 0);

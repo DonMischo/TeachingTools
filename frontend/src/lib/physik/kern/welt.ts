@@ -1091,9 +1091,30 @@ export class Welt {
     return this.bimetalle.get(id)?.schnappt ?? false;
   }
 
+  /** Die Energie, die jeder Stromzähler bis jetzt gezählt hat, in J. */
+  private zaehlerEnergie = new Map<string, number>();
+
+  /**
+   * Der Stromzähler: Strom durch ihn mal Klemmenspannung der Batterie. Dazu die Hochrechnung, die man im Alltag braucht:
+   * Wie viel kWh und wie viel Geld wären es, liefe das Gerät einen Tag oder ein Jahr lang?
+   */
+  zaehler(id: string): { p: number; energie: number; kwhTag: number; kostenTag: number; kostenJahr: number; preis: number } | undefined {
+    const t = this.aufbau.teile.find(x => x.id === id);
+    if (t?.art !== "zaehler") return undefined;
+    const quelle = this.aufbau.teile.find(x => x.art === "batterie");
+    const u = quelle ? Math.abs(this.kreis.messung(quelle.id).spannung) : 0;
+    const p = Math.abs(this.kreis.messung(id).strom) * u;
+    const preis = this.teilWert(id, "preis") ?? 0.35;
+    const kwhTag = (p * 24) / 1000;
+    return { p, energie: this.zaehlerEnergie.get(id) ?? 0, kwhTag, kostenTag: kwhTag * preis, kostenJahr: kwhTag * 365 * preis, preis };
+  }
+
   /** Bucht die Leistungen dieses Takts: wohin die Energie geht, ist das Energiebuch. */
   private buchEnergie() {
     const b = this.bilanz;
+    for (const t of this.aufbau.teile) {
+      if (t.art === "zaehler") this.zaehlerEnergie.set(t.id, (this.zaehlerEnergie.get(t.id) ?? 0) + (this.zaehler(t.id)?.p ?? 0) * TAKT);
+    }
     for (const t of this.aufbau.teile) {
       b.aufgenommen += this.optik.aufgenommen(t.id) * TAKT;
       b.licht += this.lichtleistung(t.id) * TAKT;
