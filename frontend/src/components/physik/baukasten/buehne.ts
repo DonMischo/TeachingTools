@@ -85,6 +85,8 @@ export interface Bild {
   wanne?: (id: string) => WannenBild | undefined;
   /** Wie weit ein Teil über der Umgebung liegt, in Kelvin. */
   uebertemperatur?: (id: string) => number;
+  /** Was ein Messgerät gerade anzeigt, als Text (nur im Versuch). */
+  ablesung?: (id: string) => string | undefined;
   /** Die Strahlbahnen des Augenblicks. */
   strahlen?: () => { von: Punkt; nach: Punkt; leistung: number; lambda?: number }[];
   /** Das Magnetfeld an einem Weltpunkt in Tesla — nur gesetzt, wenn das Feldbild an ist. */
@@ -300,7 +302,7 @@ export class Buehne {
       this.zeichneVerbinder(v, aufbau, lage, blick, bild.seillaenge?.(v.id), bild.seilAblauf?.(v.id), bild.seilBahn?.(v.id));
     }
 
-    if (buchseite) for (const t of aufbau.teile) this.beschrifteTeil(t, lage, blick);
+    for (const t of aufbau.teile) this.beschrifteTeil(t, lage, blick, bild.ablesung);
     for (let i = this.schriftzug; i < this.schriften.length; i++) this.schriften[i].visible = false;
 
     this.zeichneStrahlen(bild.strahlen?.() ?? [], blick);
@@ -528,8 +530,9 @@ export class Buehne {
    * Masse, beim Widerstand sein Wert, bei der Linse die Brennweite. Alles
    * andere steht im Inspektor und würde die Abbildung zumüllen.
    */
-  private beschrifteTeil(t: Teil, lage: Lage, blick: Blick) {
-    const text = beschriftung(t);
+  private beschrifteTeil(t: Teil, lage: Lage, blick: Blick, ablesung?: (id: string) => string | undefined) {
+    // Ein Messgerät zeigt immer, was es misst; die übrigen Zahlen stehen nur auf der Schulbuchseite.
+    const text = ablesung?.(t.id) ?? (buchseite ? beschriftung(t) : null);
     if (!text) return;
     const l = lage(t);
     const formen = teilTyp(t.art)?.formen(t) ?? [];
@@ -1183,6 +1186,14 @@ export class Buehne {
       linie(kurve);
       linie([[-b, 0], [-b * 0.7, 0]]);
       linie([[b * 0.7, 0], [b, 0]]);
+    } else if (t.art === "voltmeter" || t.art === "amperemeter") {
+      // Ein Kreis mit V oder A: die Zeichen der Messgeräte.
+      const m = bild(0, 0);
+      g.circle(m.x, m.y, Math.max(4, h * 0.9 * s)).stroke(strich);
+      if (t.art === "voltmeter") linie([[-h * 0.4, -h * 0.45], [0, h * 0.45], [h * 0.4, -h * 0.45]]);
+      else linie([[-h * 0.4, h * 0.45], [0, -h * 0.45], [h * 0.4, h * 0.45], [h * 0.2, 0], [-h * 0.2, 0]]);
+      linie([[-b, 0], [-h * 0.9, 0]]);
+      linie([[h * 0.9, 0], [b, 0]]);
     } else if (t.art === "tastkopf") {
       // Ein Kreis mit V: das Zeichen des Spannungsmessers.
       const m = bild(0, 0);

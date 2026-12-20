@@ -203,9 +203,9 @@ export class Stromkreis {
       const links = this.nr(t.id, 0), rechts = this.nr(t.id, 1);
       if (links < 0 || rechts < 0) continue;
 
-      if (t.art === "widerstand" || t.art === "lampe" || t.art === "strahler" || t.art === "lautsprecher" || t.art === "oszilloskop" || t.art === "tastkopf") {
+      if (t.art === "widerstand" || t.art === "lampe" || t.art === "strahler" || t.art === "lautsprecher" || t.art === "oszilloskop" || t.art === "tastkopf" || t.art === "voltmeter") {
         // Messgeräte hängen mit 10 MΩ am Kreis: sie sehen die Spannung, ohne sie zu stören.
-        const ohm = t.art === "oszilloskop" || t.art === "tastkopf" ? MESSGERAET_OHM : Math.max(1e-6, v.widerstand ?? 1);
+        const ohm = t.art === "oszilloskop" || t.art === "tastkopf" || t.art === "voltmeter" ? MESSGERAET_OHM : Math.max(1e-6, v.widerstand ?? 1);
         zweige.push({ art: "leitwert", a: links, b: rechts, wert: 1 / ohm });
         ohmsch.push({ teil: t.id, ohm });
       } else if (t.art === "ldr") {
@@ -222,8 +222,9 @@ export class Stromkreis {
           n: solar ? Math.max(1, Math.round(v.zellen ?? 1)) : 1,
           photo: solar ? photostrom(v.licht ?? 0, v.flaeche ?? 0.01, v.zusatz ?? 0, Math.max(1, Math.round(v.zellen ?? 1))) : 0,
         });
-      } else if (t.art === "schalter") {
-        if ((v.geschlossen ?? 1) >= 0.5) {
+      } else if (t.art === "schalter" || t.art === "amperemeter") {
+        // Das Amperemeter ist ein Schalter, der immer geschlossen ist: kein Spannungsabfall, der Strom ist sein Messwert.
+        if (t.art === "amperemeter" || (v.geschlossen ?? 1) >= 0.5) {
           zweige.push({ art: "quelle", a: rechts, b: links, wert: 0, id: t.id });
           ueberQuelle.push(t.id);
         }

@@ -198,6 +198,54 @@ function stromkreis(): Aufbau {
 }
 
 /**
+ * Strom und Spannung messen: das Amperemeter in Reihe, das Voltmeter parallel.
+ *
+ * Dieselbe Schaltung wie der einfache Stromkreis (4,5 V, 12-Ω-Lämpchen), dazu ein Amperemeter in der
+ * Leitung und ein Voltmeter am Lämpchen. Im Versuch zeigen die Geräte an: I = U / (R + R_i) ≈ 0,36 A,
+ * am Lämpchen liegen U = I · R ≈ 4,3 V, der Rest fällt am Innenwiderstand der Batterie ab.
+ */
+function stromkreisMessen(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.35, y: 2 }, { spannung: 4.5, innenwiderstand: 0.5 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.35, y: 2 });
+  const schalter = teil(a, "schalter", { x: 0, y: 2.25 });
+  a = festAnDieWand(schalter.aufbau, schalter.id, { x: 0, y: 2.25 });
+  const ampere = teil(a, "amperemeter", { x: 0.4, y: 2.25 });
+  a = festAnDieWand(ampere.aufbau, ampere.id, { x: 0.4, y: 2.25 });
+  const lampe = teil(a, "lampe", { x: 0.8, y: 2 }, { widerstand: 12, nennleistung: 1.5 });
+  a = festAnDieWand(lampe.aufbau, lampe.id, { x: 0.8, y: 2 });
+  const volt = teil(a, "voltmeter", { x: 0.8, y: 1.6 });
+  a = festAnDieWand(volt.aufbau, volt.id, { x: 0.8, y: 1.6 });
+
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(schalter.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(schalter.id), linkerPol(ampere.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(ampere.id), linkerPol(lampe.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(lampe.id), linkerPol(bat.id)).aufbau;
+  return parallel(a, volt.id, lampe.id);
+}
+
+/**
+ * Thermometer: ein Heizwiderstand wird warm, und das Thermometer an ihm zeigt es.
+ *
+ * Batterie (12 V) und ein Widerstand von 8 Ω: P = U²/R = 18 W heizen den Widerstand. Das Thermometer ist an ihm
+ * festgeschraubt, die Schraube leitet Wärme; es nimmt dessen Temperatur an und zeigt sie in °C. Ein Thermometer
+ * zeigt immer nur seine eigene Temperatur — deshalb muss es lange genug dran bleiben.
+ */
+function thermometerHeizen(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.5, y: 2 }, { spannung: 12, innenwiderstand: 0.2 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.5, y: 2 });
+  const r = teil(a, "widerstand", { x: 0, y: 2 }, { widerstand: 8 });
+  a = festAnDieWand(r.aufbau, r.id, { x: 0, y: 2 });
+  const th = teil(a, "thermometer", { x: 0, y: 2.1 });
+  a = th.aufbau;
+  a = verbinde(a, "schraube", amTeil(r.id, { x: 0, y: 0.03 }), amTeil(th.id, { x: 0, y: -0.07 }), standardWerteVerbinder("schraube")).aufbau;
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(r.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(r.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
  * Leuchtdiode mit Vorwiderstand.
  *
  * 4,5 V an einer LED, die bei 2 V Flussspannung 10 mA zieht: der Widerstand muss
@@ -1415,6 +1463,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "prisma-spektrum", name: "Prisma: weißes Licht in Farben zerlegt", icon: "🌈",
     beschreibung: "Ein dünner Strahl aus sieben Farben fällt auf ein Flintglas-Prisma (60°). Violett wird stärker abgelenkt als Rot, weil die Brechzahl mit kürzerer Wellenlänge wächst. Klick aufs Ereignis zeigt die Rechnung; probier Kronglas und einfarbiges Licht.",
     aufbau: umDenUrsprung(prismaSpektrum()),
+  },
+  {
+    id: "stromkreis-messen", name: "Messen: Amperemeter in Reihe, Voltmeter parallel", icon: "Ⓥ",
+    beschreibung: "Lämpchen mit Batterie, Schalter, Amperemeter in der Leitung und Voltmeter am Lämpchen. Im Versuch lesen die Geräte I und U ab; U = R · I lässt sich nachrechnen.",
+    aufbau: umDenUrsprung(stromkreisMessen()),
+  },
+  {
+    id: "thermometer-heizen", name: "Thermometer: ein Heizwiderstand wird warm", icon: "🌡️",
+    beschreibung: "12 V an 8 Ω heizen mit 18 W. Das Thermometer ist am Widerstand festgeschraubt und zeigt im Versuch dessen Temperatur an. Im Messschreiber kannst du den Verlauf aufzeichnen.",
+    aufbau: umDenUrsprung(thermometerHeizen()),
   },
   {
     id: "leistungsfaktor", name: "Spule am Wechselstrom: Blindleistung", icon: "🧲",

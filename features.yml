@@ -467,6 +467,7 @@ simulationen:
       - Beugungsgitter: Strahlen laufen in Ordnungen auseinander (sin θ = k·λ/g), Spektren mit Rot außen, Wellenlänge aus dem Winkel; zwei Baupläne, Aufgabe
       - Glasblock: Brechung an zwei parallelen Flächen, Parallelverschiebung des Strahls gemessen und nach v = d·sin(α − β)/cos β vorgerechnet; Bauplan, Aufgabe
       - Blindleistung und Kompensation: Leistungsdreieck (Schein-, Wirk-, Blindleistung, cos φ) an der Wechselquelle; Kondensator parallel zur Spule hebt cos φ und senkt den Quellstrom; zwei Baupläne, Aufgabe
+      - Messgeräte: Voltmeter, Amperemeter und Thermometer mit Anzeige direkt am Gerät im Versuch; Bauplan Strom messen, Bauplan Thermometer, zwei Aufgaben
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bauplan } from "@/lib/physik/kern/bauplan";
+import { bauplan, fuegeBauplanEin } from "@/lib/physik/kern/bauplan";
+import { neuerAufbau } from "@/lib/physik/kern/modell";
 import { Welt, TAKT } from "@/lib/physik/kern/welt";
 import { Beobachter } from "@/lib/physik/kern/ereignis";
 import { EPSILON0, type Ladungspunkt } from "@/lib/physik/kern/elektrostatik";
@@ -382,5 +383,38 @@ describe("Blindleistung und Kompensation", () => {
     expect(Math.abs(em.p)).toBeGreaterThan(Math.abs(eo.p) * 0.9);
     expect(mit.titel.some(t => t.includes("Blindleistung kompensiert"))).toBe(true);
     ohne.w.zerstoere(); mit.w.zerstoere();
+  });
+});
+
+describe("Messgeräte: Voltmeter und Amperemeter", () => {
+  it("Amperemeter in Reihe zeigt den Strom, Voltmeter parallel die Lampenspannung; die Schaltung bleibt unverändert", () => {
+    const { w, a } = lauf("stromkreis-messen", 1);
+    const lampe = a.teile.find(t => t.art === "lampe")!.id;
+    const am = a.teile.find(t => t.art === "amperemeter")!.id;
+    const vm = a.teile.find(t => t.art === "voltmeter")!.id;
+    const i = 4.5 / 12.5;
+    expect(Math.abs(w.stromMessung(am).strom)).toBeGreaterThan(i * 0.99);
+    expect(Math.abs(w.stromMessung(am).strom)).toBeLessThan(i * 1.01);
+    expect(Math.abs(w.stromMessung(am).spannung)).toBeLessThan(1e-6);
+    expect(w.stromMessung(vm).spannung).toBeGreaterThan(i * 12 * 0.99);
+    expect(w.stromMessung(vm).spannung).toBeLessThan(i * 12 * 1.01);
+    // das Voltmeter stört nicht: der Lampenstrom ist derselbe
+    expect(Math.abs(w.stromMessung(lampe).strom)).toBeGreaterThan(i * 0.99);
+    w.zerstoere();
+  });
+});
+
+describe("Thermometer", () => {
+  it("das Thermometer am Heizwiderstand erwärmt sich mit, bleibt aber hinter ihm zurück", () => {
+    const bp = bauplan("thermometer-heizen")!;
+    const a = fuegeBauplanEin(neuerAufbau(), bp, { x: 0, y: 2 }).aufbau;
+    const w = new Welt(a);
+    const th = a.teile.find(t => t.art === "thermometer")!.id, r = a.teile.find(t => t.art === "widerstand")!.id;
+    const t0 = w.temperatur(th);
+    for (let i = 0; i < 60 * 30; i++) w.schritt();
+    expect(w.temperatur(r)).toBeGreaterThan(t0 + 3);
+    expect(w.temperatur(th)).toBeGreaterThan(t0 + 1);
+    expect(w.temperatur(th)).toBeLessThanOrEqual(w.temperatur(r) + 1e-6);
+    w.zerstoere();
   });
 });

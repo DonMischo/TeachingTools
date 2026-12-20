@@ -201,7 +201,11 @@ function Stromwerte({ welt, id, art }: { welt: Welt | null; id: string; art: str
   const eff = welt?.effektiv(id);
   const o = art === "oszilloskop" ? welt?.oszi(id) : undefined;
   // Ein Messgerät zeigt, was es misst — sein eigener Strom (µA) ist nichts, was man ablesen will.
-  const zeilen: [string, string, string][] = art === "oszilloskop" || art === "tastkopf" ? [
+  const zeilen: [string, string, string][] = art === "amperemeter" ? [
+    ["Strom", formatiere(-m.strom || 0, "A"), "I fließt von links nach rechts durch das Gerät"],
+  ] : art === "voltmeter" ? [
+    ["Spannung", formatiere(m.spannung, "V"), "U = V(rechts) − V(links)"],
+  ] : art === "oszilloskop" || art === "tastkopf" ? [
     ["Spannung", formatiere(m.spannung, "V"), "U = V(rechts) − V(links)"],
     ...(o?.f ? [
       ["Frequenz", formatiere(o.f, "Hz"), "f = 1 / T"],

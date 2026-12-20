@@ -36,6 +36,8 @@ export type Bedingung = { text: string } & (
   | { art: "zeit"; hoechstens: number }
   /** Ein Teil dieser Art darf nicht vorkommen. */
   | { art: "ohne"; teil: TeilArt }
+  /** Ein Teil dieser Art muss vorkommen. */
+  | { art: "mit"; teil: TeilArt }
 );
 
 export interface Aufgabe {
@@ -104,6 +106,8 @@ function lies(b: Bedingung, l: Lauf, erreicht: number | null): boolean {
       return erreicht !== null && erreicht <= b.hoechstens;
     case "ohne":
       return !l.aufbau.teile.some(t => t.art === b.teil);
+    case "mit":
+      return l.aufbau.teile.some(t => t.art === b.teil);
   }
 }
 
@@ -417,6 +421,43 @@ export const AUFGABEN: Aufgabe[] = [
     stern2: [{ text: "Schon nach 10 Sekunden", art: "zeit", hoechstens: 10 }],
     stern3: [{ text: "Höchstens fünf Teile", art: "teile", hoechstens: 5 }],
     loesung: () => plan("oszi-phase"),
+  },
+  {
+    id: "temperatur-messen",
+    kapitel: "waerme",
+    titel: "Temperatur messen",
+    icon: "🌡️",
+    auftrag: "Heize einen Widerstand mit Strom und lies seine Temperatur an einem Thermometer ab, das an ihm hängt.",
+    hinweis: "Ein Thermometer zeigt seine eigene Temperatur: schraub es an den Widerstand, damit die Wärme hinüberläuft. Eine Batterie mit 12 V und ein Widerstand von 8 Ω heizen mit 18 W.",
+    start: leer,
+    sekunden: 40,
+    regeln: [],
+    ziele: [
+      { text: "Der Widerstand wird warm", art: "ereignis", ereignis: "waerme", teil: "widerstand" },
+      { text: "Ein Thermometer ist im Aufbau", art: "mit", teil: "thermometer" },
+    ],
+    stern2: [{ text: "Schon nach 30 Sekunden", art: "zeit", hoechstens: 30 }],
+    stern3: [{ text: "Mit höchstens vier Teilen", art: "teile", hoechstens: 4 }],
+    loesung: () => hochgehaengt("thermometer-heizen"),
+  },
+  {
+    id: "messen-uli",
+    kapitel: "strom",
+    titel: "Spannung und Strom messen",
+    icon: "Ⓥ",
+    auftrag: "Bring ein Lämpchen zum Leuchten und miss Strom und Spannung daran: das Amperemeter in Reihe, das Voltmeter parallel zum Lämpchen.",
+    hinweis: "Das Amperemeter hat keinen Widerstand und gehört in die Leitung hinein; das Voltmeter hat einen riesigen und gehört neben das Teil, dessen Spannung du wissen willst.",
+    start: leer,
+    sekunden: 5,
+    regeln: [],
+    ziele: [
+      { text: "Strom fließt durch das Lämpchen", art: "ereignis", ereignis: "strom", teil: "lampe" },
+      { text: "Ein Amperemeter ist im Kreis", art: "mit", teil: "amperemeter" },
+      { text: "Ein Voltmeter ist im Kreis", art: "mit", teil: "voltmeter" },
+    ],
+    stern2: [{ text: "Schon nach 2 Sekunden", art: "zeit", hoechstens: 2 }],
+    stern3: [{ text: "Mit höchstens sechs Teilen", art: "teile", hoechstens: 6 }],
+    loesung: () => hochgehaengt("stromkreis-messen"),
   },
   {
     id: "prisma-farben",

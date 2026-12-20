@@ -110,7 +110,7 @@ export function zahl(x: number, stellen = 3): string {
 const NAMEN: Record<string, string> = {
   kugel: "Kugel", klotz: "Klotz", brett: "Brett", stange: "Stange", scheibe: "Scheibe", zahnrad: "Zahnrad",
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
-  schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel", prisma: "Prisma", glasblock: "Glasblock", gitter: "Beugungsgitter",
+  schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel", thermometer: "Thermometer", voltmeter: "Voltmeter", amperemeter: "Amperemeter", prisma: "Prisma", glasblock: "Glasblock", gitter: "Beugungsgitter",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
   ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", carnotmaschine: "Carnot-Maschine", kondensator: "Kondensator", plattenkondensator: "Plattenkondensator", reibstab: "Reibstab", reibtuch: "Reibtuch", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
@@ -310,7 +310,7 @@ export class Beobachter {
 
     for (const teil of this.aufbau.teile) {
       // Strom: ein Bauteil, durch das zu fließen beginnt.
-      if (teil.art !== "schalter" && teil.art !== "oszilloskop" && teil.art !== "tastkopf") {
+      if (teil.art !== "schalter" && teil.art !== "oszilloskop" && teil.art !== "tastkopf" && teil.art !== "voltmeter" && teil.art !== "amperemeter") {
         const m = welt.stromMessung(teil.id);
         // Bei Wechselstrom geht der Strom ständig durch null; da zählt der Effektivwert, sonst feuerte es bei jedem Nulldurchgang.
         const eff = welt.effektiv(teil.id);

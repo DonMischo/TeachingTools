@@ -22,7 +22,7 @@ export type TeilArt =
   /** Elektrische Bauteile: zwei Anschlüsse, links und rechts. */
   | "batterie" | "widerstand" | "lampe" | "schalter" | "motor" | "strahler"
   /** Optik: sie lenken Licht um, statt es zu schlucken. */
-  | "linse" | "spiegel" | "prisma" | "gitter" | "glasblock"
+  | "linse" | "spiegel" | "prisma" | "gitter" | "glasblock" | "voltmeter" | "amperemeter" | "thermometer"
   /** Wärme und Schall: ein Streifen, der sich beim Erwärmen krümmt, und etwas, das klingt, wenn man es trifft. */
   | "bimetall" | "glocke" | "praeparat" | "zaehlrohr" | "diode" | "led" | "ladung" | "schnipsel" | "elektroskop" | "stimmgabel" | "mikrofon" | "lautsprecher" | "gaszylinder" | "dampfzylinder" | "wellenseil" | "wellenwanne" | "ldr" | "solarzelle" | "wechselquelle" | "oszilloskop" | "tastkopf" | "schallquelle" | "schallwand" | "horcher" | "carnotmaschine" | "kondensator" | "plattenkondensator" | "reibstab" | "reibtuch"
   /** Magnetismus: ein Dauermagnet und eine Spule, mit oder ohne Eisenkern. */

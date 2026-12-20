@@ -119,7 +119,7 @@ function elektrisch(
 }
 
 /** Die elektrischen Bauteile — sie hängen am Stromkreis statt am Werkstoff. */
-export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle", "wechselquelle", "oszilloskop", "tastkopf", "kondensator", "plattenkondensator"]);
+export const ELEKTRISCHE_ARTEN = new Set<TeilArt>(["batterie", "widerstand", "lampe", "schalter", "motor", "strahler", "spule", "diode", "led", "lautsprecher", "ldr", "solarzelle", "wechselquelle", "oszilloskop", "tastkopf", "kondensator", "plattenkondensator", "voltmeter", "amperemeter"]);
 export const istElektrisch = (art: TeilArt | string) => ELEKTRISCHE_ARTEN.has(art as TeilArt);
 
 /**
@@ -191,6 +191,15 @@ export const TEILE: TeilTyp[] = [
     ],
     formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: w(t, "breite", 0.1), h: w(t, "hoehe", 0.1) }],
     volumen: t => w(t, "breite", 0.1) * w(t, "hoehe", 0.1) * w(t, "tiefe", 0.1),
+  },
+  {
+    // Das Thermometer ist ein kleines Glasröhrchen: es hat die Temperatur dessen, woran es hängt (Schraube leitet Wärme).
+    art: "thermometer",
+    name: "Thermometer",
+    icon: "🌡️",
+    parameter: [STOFF(2), MASSE_VORGABE],
+    formen: () => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.03, h: 0.14 }],
+    volumen: () => 3e-6,
   },
   {
     art: "kugel",
@@ -522,6 +531,9 @@ export const TEILE: TeilTyp[] = [
     },
   ]),
   elektrisch("tastkopf", "Tastkopf (Kanal 2)", "🔬", 0.16, 0.06, 0.05, []),
+  // Die Messgeräte der Mittelstufe: das Voltmeter liegt parallel (sehr hoher Widerstand), das Amperemeter in Reihe (fast keiner).
+  elektrisch("voltmeter", "Voltmeter", "Ⓥ", 0.1, 0.07, 0.1, []),
+  elektrisch("amperemeter", "Amperemeter", "Ⓐ", 0.1, 0.07, 0.1, []),
   // Schall: siehe `schall.ts`.
   elektrisch("lautsprecher", "Lautsprecher", "🔊", 0.1, 0.1, 0.4, [
     { schluessel: "widerstand", name: "Widerstand", einheit: "Ohm", standard: 8, min: 1, max: 100 },

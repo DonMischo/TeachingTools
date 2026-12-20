@@ -33,6 +33,7 @@ import { istElektrisch, standardWerteTeil, TEILE } from "@/lib/physik/kern/teile
 import { Aufzeichnung, messgroessen } from "@/lib/physik/kern/messen";
 import { VERBINDER, verbinderTyp } from "@/lib/physik/kern/verbinder";
 import { TAKT, Welt } from "@/lib/physik/kern/welt";
+import { formatiere } from "@/lib/physik/einheiten";
 import type { Blick, Punkt } from "@/lib/physik/typen";
 import { Buehne, type Auswahl, type Bild, type Tafel } from "./buehne";
 import { Buehne3D } from "./buehne3d";
@@ -302,6 +303,13 @@ export default function Baukasten({ action, speicherSchluessel = "geraet", vorga
     gas: id => { const z = welt.current?.gas(id); return z && { h: z.h, temperatur: z.temperatur, fluessig: z.dampf ? 1 - z.dampf.nDampf / z.dampf.nWasser : undefined }; },
     ladung: id => welt.current?.ladung(id),
     ausschlag: id => welt.current?.elektroskop(id)?.ausschlag,
+    ablesung: id => {
+      const t = aufbau.teile.find(x => x.id === id);
+      if (!versuch || !welt.current || (t?.art !== "voltmeter" && t?.art !== "amperemeter" && t?.art !== "thermometer")) return undefined;
+      if (t.art === "thermometer") return `${(welt.current.temperatur(id) - 273.15).toFixed(1).replace(".", ",").replace("-", "−")} °C`;
+      const m = welt.current.stromMessung(id);
+      return t.art === "voltmeter" ? formatiere(m.spannung, "V") : formatiere(-m.strom || 0, "A");
+    },
     leuchten: id => {
       const t = aufbau.teile.find(x => x.id === id);
       if (t?.art !== "lampe" && t?.art !== "led") return 0;
