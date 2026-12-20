@@ -360,3 +360,27 @@ describe("Elko-Durchschlag", () => {
     w.zerstoere();
   });
 });
+
+describe("Blindleistung und Kompensation", () => {
+  it("Spule allein: cos φ ≈ 0,72, Leistungsdreieck S² = P² + Q²", () => {
+    const { w, titel, a } = lauf("leistungsfaktor", 4);
+    const q = a.teile.find(t => t.art === "wechselquelle")!.id;
+    const e = w.effektiv(q)!;
+    const S = e.u * e.i, P = Math.abs(e.p);
+    expect(P / S).toBeGreaterThan(0.68);
+    expect(P / S).toBeLessThan(0.76);
+    expect(titel.some(t => t.includes("Leistungsdreieck: cos φ = 0,7"))).toBe(true);
+    w.zerstoere();
+  });
+
+  it("Mit Kondensator parallel: cos φ über 0,9 und weniger Quellstrom bei gleicher Wirkleistung", () => {
+    const ohne = lauf("leistungsfaktor", 4), mit = lauf("kompensation", 4);
+    const qo = ohne.a.teile.find(t => t.art === "wechselquelle")!.id, qm = mit.a.teile.find(t => t.art === "wechselquelle")!.id;
+    const eo = ohne.w.effektiv(qo)!, em = mit.w.effektiv(qm)!;
+    expect(Math.abs(em.p) / (em.u * em.i)).toBeGreaterThan(0.9);
+    expect(em.i).toBeLessThan(eo.i * 0.85);
+    expect(Math.abs(em.p)).toBeGreaterThan(Math.abs(eo.p) * 0.9);
+    expect(mit.titel.some(t => t.includes("Blindleistung kompensiert"))).toBe(true);
+    ohne.w.zerstoere(); mit.w.zerstoere();
+  });
+});

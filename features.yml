@@ -466,6 +466,7 @@ simulationen:
       - Prisma und Dispersion: Brechzahl nach Cauchy (Kron-, Flintglas, Wasser), weißes Licht in sieben Farben zerlegt, Snellius an den Flächen, Totalreflexion (Umkehrprisma); farbige Strahlen, Ereignis mit Rechnung, zwei Baupläne, zwei Aufgaben
       - Beugungsgitter: Strahlen laufen in Ordnungen auseinander (sin θ = k·λ/g), Spektren mit Rot außen, Wellenlänge aus dem Winkel; zwei Baupläne, Aufgabe
       - Glasblock: Brechung an zwei parallelen Flächen, Parallelverschiebung des Strahls gemessen und nach v = d·sin(α − β)/cos β vorgerechnet; Bauplan, Aufgabe
+      - Blindleistung und Kompensation: Leistungsdreieck (Schein-, Wirk-, Blindleistung, cos φ) an der Wechselquelle; Kondensator parallel zur Spule hebt cos φ und senkt den Quellstrom; zwei Baupläne, Aufgabe
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

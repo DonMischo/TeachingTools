@@ -354,6 +354,31 @@ function prismaSpektrum(): Aufbau {
 }
 
 /**
+ * Spule am Wechselstrom, ohne und mit Kondensator.
+ *
+ * Eine Wechselquelle (8,5 V effektiv, 2 Hz) treibt eine Spule mit 0,62 H und 8 Ω Draht: X_L = 2π·f·L
+ * = 7,8 Ω, der Strom hinkt der Spannung nach (cos φ ≈ 0,72). Mit dem Kondensator (4,7 mF, parallel zur
+ * Spule) liefert dieser die Blindleistung, die die Spule braucht, vor Ort: die Quelle gibt weniger
+ * Strom ab, und cos φ steigt Richtung 1 — Blindleistungskompensation.
+ */
+function spuleWechsel(mitKondensator: boolean): Aufbau {
+  let a = neuerAufbau();
+  const quelle = teil(a, "wechselquelle", { x: -0.6, y: 1.5 }, { spitze: 12, frequenz: 2, innenwiderstand: 0.2 });
+  a = festAnDieWand(quelle.aufbau, quelle.id, { x: -0.6, y: 1.5 });
+  const s = teil(a, "spule", { x: 0, y: 1.5 }, { windungen: 1000, durchmesser: 0.05, laenge: 0.08, widerstand: 8, kern: 1 });
+  a = festAnDieWand(s.aufbau, s.id, { x: 0, y: 1.5 });
+  a = verbinde(a, "kabel", rechterPol(quelle.id), linkerPol(s.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(s.id), linkerPol(quelle.id)).aufbau;
+  if (mitKondensator) {
+    const c = teil(a, "kondensator", { x: 0.5, y: 1.5 }, { kapazitaet: 4.7e-3 });
+    a = festAnDieWand(c.aufbau, c.id, { x: 0.5, y: 1.5 });
+    a = verbinde(a, "kabel", linkerPol(c.id), linkerPol(s.id)).aufbau;
+    a = verbinde(a, "kabel", rechterPol(c.id), rechterPol(s.id)).aufbau;
+  }
+  return a;
+}
+
+/**
  * Glasblock: der Strahl kommt parallel versetzt heraus.
  *
  * Ein Lichtstrahl trifft einen um 40° gedrehten Kronglas-Block (12 cm dick). An der ersten Fläche wird
@@ -1390,6 +1415,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "prisma-spektrum", name: "Prisma: weißes Licht in Farben zerlegt", icon: "🌈",
     beschreibung: "Ein dünner Strahl aus sieben Farben fällt auf ein Flintglas-Prisma (60°). Violett wird stärker abgelenkt als Rot, weil die Brechzahl mit kürzerer Wellenlänge wächst. Klick aufs Ereignis zeigt die Rechnung; probier Kronglas und einfarbiges Licht.",
     aufbau: umDenUrsprung(prismaSpektrum()),
+  },
+  {
+    id: "leistungsfaktor", name: "Spule am Wechselstrom: Blindleistung", icon: "🧲",
+    beschreibung: "Wechselquelle (2 Hz) und eine Spule (0,62 H, 8 Ω): der Strom hinkt nach, cos φ ≈ 0,72. Klick aufs Ereignis zeigt das Leistungsdreieck mit Schein-, Wirk- und Blindleistung.",
+    aufbau: umDenUrsprung(spuleWechsel(false)),
+  },
+  {
+    id: "kompensation", name: "Blindleistung kompensieren: Kondensator parallel", icon: "🔋",
+    beschreibung: "Dieselbe Spule, aber mit einem Elko (4,7 mF) parallel. Er liefert die Blindleistung vor Ort: cos φ steigt über 0,9, die Quelle muss weniger Strom liefern.",
+    aufbau: umDenUrsprung(spuleWechsel(true)),
   },
   {
     id: "glasblock", name: "Glasblock: Parallelverschiebung", icon: "🧊",

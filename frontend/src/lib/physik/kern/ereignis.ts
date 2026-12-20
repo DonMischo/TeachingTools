@@ -451,6 +451,42 @@ export class Beobachter {
         }
       }
 
+      // Wechselstrom-Leistung: Wirk-, Blind- und Scheinleistung der Quelle und der Leistungsfaktor.
+      if (teil.art === "wechselquelle") {
+        const e = welt.effektiv(teil.id);
+        const f = teil.werte.frequenz ?? 1;
+        const hatSpule = this.aufbau.teile.some(x => x.art === "spule");
+        const hatKond = this.aufbau.teile.some(x => x.art === "kondensator");
+        if (e && (hatSpule || hatKond) && t >= 3 / f && e.i > 1e-3) {
+          const S = e.u * e.i, P = Math.min(S, Math.abs(e.p));
+          const cos = S > 0 ? P / S : 1;
+          const Q = Math.sqrt(Math.max(0, S * S - P * P));
+          const kompensiert = hatSpule && hatKond && cos >= 0.9;
+          if (this.flanke(`leistung:${teil.id}:${kompensiert ? "k" : "l"}`, e.i, SCHWELLE.strom)) {
+            mach({
+              art: "strom", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: kompensiert
+                ? `Blindleistung kompensiert: cos φ = ${zahl(cos)}`
+                : `Leistungsdreieck: cos φ = ${zahl(cos)}`,
+              werte: [
+                { name: "Scheinleistung S", wert: S, einheit: "VA" },
+                { name: "Wirkleistung P", wert: P, einheit: "W" },
+                { name: "Blindleistung Q", wert: Q, einheit: "var" },
+                { name: "Leistungsfaktor cos φ", wert: cos, einheit: "" },
+                { name: "Strom aus der Quelle", wert: e.i, einheit: "A" },
+              ],
+              rechnung: {
+                formel: "S = U · I,   P = U · I · cos φ,   Q = √(S² − P²)",
+                eingesetzt: `S = ${formatiere(e.u, "V")} · ${formatiere(e.i, "A")} = ${zahl(S)} VA;  cos φ = ${zahl(P)} W / ${zahl(S)} VA`,
+                ergebnis: kompensiert
+                  ? `cos φ = ${zahl(cos)}: der Kondensator liefert die Blindleistung, die die Spule braucht, direkt vor Ort. Die Quelle muss nur noch ${formatiere(e.i, "A")} liefern, für dieselbe Wirkleistung — dünnere Leitungen, weniger Verlust (so kompensieren Betriebe ihre Motoren)`
+                  : `Nur P = ${zahl(P)} W leisten Arbeit; Q = ${zahl(Q)} var pendeln zwischen Quelle und Spule hin und her und belasten trotzdem die Leitung (Strom ${formatiere(e.i, "A")} statt ${formatiere(P / Math.max(e.u, 1e-9), "A")} bei cos φ = 1)`,
+              },
+            });
+          }
+        }
+      }
+
       // Glasblock: der Strahl kommt parallel versetzt heraus.
       if (teil.art === "glasblock") {
         const durch = welt.prisma(teil.id);
