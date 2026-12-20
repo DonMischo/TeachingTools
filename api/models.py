@@ -1440,12 +1440,6 @@ class SchoolSettings(Base):
     werkstatt_api_key_enc: Mapped[str] = mapped_column(
         Text, nullable=False, default="", server_default=""
     )
-
-
-# ---------------------------------------------------------------------------
-# TaskCrawler — self-paced, session-based exit game (see api/routers/exitgame.py)
-# ---------------------------------------------------------------------------
-
     # KI direkt aus den Werkzeugen (api/ki_openrouter.py, routers/ki.py): Schalter,
     # OpenRouter-Schlüssel (verschlüsselt) und die Modellkette in der Reihenfolge,
     # in der probiert wird: [{"model": "...", "bezahlt": bool, "bild": bool}].
@@ -1471,6 +1465,12 @@ class KiEinwilligung(Base):
     teacher_id: Mapped[int] = mapped_column(Integer, ForeignKey("teachers.id", ondelete="CASCADE"), primary_key=True)
     version: Mapped[str] = mapped_column(String(20), nullable=False)
     accepted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+# ---------------------------------------------------------------------------
+# TaskCrawler — self-paced, session-based exit game (see api/routers/exitgame.py)
+# ---------------------------------------------------------------------------
+
 class ExitGame(Base):
     """Authored content: a self-contained JSON document of ordered slides
     (explanation/example/task/door), stored as one blob in `data` — no
