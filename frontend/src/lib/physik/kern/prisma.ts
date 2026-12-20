@@ -54,6 +54,21 @@ export function bricht(d: Punkt, n: Punkt, eta: number): Punkt | null {
   return { x: eta * d.x + f * n.x, y: eta * d.y + f * n.y };
 }
 
+/** Wie sich die Leistung auf die Beugungsordnungen verteilt: 0., ±1., ±2. Ordnung (Summe 1). */
+export const ORDNUNGEN: readonly { k: number; anteil: number }[] = [
+  { k: 0, anteil: 0.5 }, { k: 1, anteil: 0.2 }, { k: -1, anteil: 0.2 }, { k: 2, anteil: 0.05 }, { k: -2, anteil: 0.05 },
+];
+
+/**
+ * Das Beugungsgitter: Gangunterschied benachbarter Spalte k·λ gleich g·(sin θ_k − sin θ_ein), also
+ * sin θ_k = sin θ_ein + k·λ/g. `null`, wenn es die Ordnung nicht gibt (sin über 1).
+ */
+export function gitterWinkel(einfall: number, k: number, nm: number, strichePromm: number): number | null {
+  const g = 1e-3 / strichePromm;
+  const s = Math.sin(einfall) + (k * nm * 1e-9) / g;
+  return Math.abs(s) > 1 ? null : Math.asin(s);
+}
+
 /** Die Farbe einer Wellenlänge als 0xRRGGBB (380–750 nm). */
 export function wellenlaengeFarbe(nm: number): number {
   let r = 0, g = 0, b = 0;

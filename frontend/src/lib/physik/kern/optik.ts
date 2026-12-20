@@ -18,7 +18,7 @@
 import type { Punkt } from "../typen";
 import type { Aufbau, Teil } from "./modell";
 import { teilTyp, type Form } from "./teile";
-import { EINFARBIG, MITTE_NM, SPEKTRUM, bricht, brechzahl, prismaEcken } from "./prisma";
+import { EINFARBIG, MITTE_NM, ORDNUNGEN, SPEKTRUM, bricht, brechzahl, gitterWinkel, prismaEcken } from "./prisma";
 
 /** Wie oft ein Strahl gebrochen oder geworfen werden darf, ehe er aufgibt. */
 const UMWEGE = 12;
@@ -28,7 +28,7 @@ const WEIT = 30;
 const RAUS = 1e-4;
 
 /** Die optischen Teile: sie lenken Licht um, statt es zu schlucken. */
-export const OPTISCHE_ARTEN = new Set(["linse", "spiegel", "prisma"]);
+export const OPTISCHE_ARTEN = new Set(["linse", "spiegel", "prisma", "gitter"]);
 /** Teile, die Licht aussenden. */
 export const LEUCHTENDE_ARTEN = new Set(["strahler", "lampe", "led"]);
 export const istOptisch = (art: string) => OPTISCHE_ARTEN.has(art);
@@ -42,6 +42,17 @@ export interface Strahlstueck {
   leistung: number;
   /** Wellenlänge in nm, wenn der Strahl eine Farbe hat (sonst weiß). */
   lambda?: number;
+}
+
+/** Was ein Strahl einer Wellenlänge am Gitter erlebt: der Winkel der 1. Ordnung. */
+export interface GitterDurchgang {
+  lambda: number;
+  /** Einfallswinkel in rad. */
+  einfall: number;
+  /** Winkel der ersten Ordnung gegen die Gitternormale in rad (nur wenn es sie gibt). */
+  erste: number | null;
+  /** Wie viele Ordnungen es für diese Wellenlänge gibt. */
+  ordnungen: number;
 }
 
 /** Was ein Strahl einer Wellenlänge im Prisma erlebt hat. */
@@ -134,6 +145,7 @@ export class Optik {
   private bahnen: Strahlstueck[] = [];
   private aufnahme = new Map<string, number>();
   private prismen = new Map<string, Map<number, PrismaDurchgang>>();
+  private gitter = new Map<string, Map<number, GitterDurchgang>>();
 
   constructor(private aufbau: Aufbau) {}
 
@@ -148,6 +160,7 @@ export class Optik {
     this.bahnen = [];
     this.aufnahme.clear();
     this.prismen.clear();
+    this.gitter.clear();
     for (const quelle of this.aufbau.teile) {
       if (!istLeuchte(quelle.art)) continue;
       const p = leistung(quelle.id);
@@ -250,6 +263,27 @@ export class Optik {
         const n = dreh({ x: 1, y: 0 }, Math.cos(l.winkel), Math.sin(l.winkel));
         const skalar = 2 * (d.x * n.x + d.y * n.y);
         d = { x: d.x - skalar * n.x, y: d.y - skalar * n.y };
+      } else if (bestes.teil.art === "gitter") {
+        // Jede Ordnung ist ein eigener Strahl; der Einfallswinkel zählt gegen die Gitternormale (x des Teils).
+        const ld = dreh(d, Math.cos(-l.winkel), Math.sin(-l.winkel));
+        const vor = Math.sign(ld.x) || 1;
+        const einfall = Math.atan2(ld.y * vor, Math.abs(ld.x));
+        const nm = lambda ?? MITTE_NM;
+        const striche = bestes.teil.werte.striche ?? 300;
+        let erste: number | null = null, anzahl = 0;
+        for (const { k, anteil } of ORDNUNGEN) {
+          const th = gitterWinkel(einfall, k, nm, striche);
+          if (th === null) continue;
+          anzahl++;
+          if (k === 1) erste = th;
+          const lokal = { x: Math.cos(th) * vor, y: Math.sin(th) };
+          const neu = dreh(lokal, Math.cos(l.winkel), Math.sin(l.winkel));
+          this.verfolge(ziel, neu, leistung * anteil, lage, bestes.teil.id, lambda);
+        }
+        const liste = this.gitter.get(bestes.teil.id) ?? new Map<number, GitterDurchgang>();
+        liste.set(nm, { lambda: nm, einfall, erste, ordnungen: anzahl });
+        this.gitter.set(bestes.teil.id, liste);
+        return;
       } else if (bestes.teil.art === "prisma") {
         const ecken = prismaEcken(bestes.teil.werte);
         const k = bestes.kante ?? 0;
@@ -295,6 +329,11 @@ export class Optik {
       zuletzt = bestes.teil.id;
       zuletztKante = -1;
     }
+  }
+
+  /** Was Strahlen am Gitter erlebt haben, je Wellenlänge — nach Wellenlänge sortiert. */
+  gitterDaten(id: string): GitterDurchgang[] {
+    return [...(this.gitter.get(id)?.values() ?? [])].sort((a, b) => a.lambda - b.lambda);
   }
 
   /** Was Strahlen im Prisma erlebt haben, je Wellenlänge — nach Wellenlänge sortiert. */

@@ -110,7 +110,7 @@ export function zahl(x: number, stellen = 3): string {
 const NAMEN: Record<string, string> = {
   kugel: "Kugel", klotz: "Klotz", brett: "Brett", stange: "Stange", scheibe: "Scheibe", zahnrad: "Zahnrad",
   massestueck: "Massestück", batterie: "Batterie", widerstand: "Widerstand", lampe: "Lampe",
-  schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel", prisma: "Prisma",
+  schalter: "Schalter", motor: "Motor", strahler: "Strahler", linse: "Linse", spiegel: "Spiegel", prisma: "Prisma", gitter: "Beugungsgitter",
   bimetall: "Bimetall", glocke: "Glocke", magnet: "Magnet", spule: "Spule", praeparat: "Präparat", zaehlrohr: "Zählrohr",
   ldr: "Fotowiderstand", solarzelle: "Solarzelle", wechselquelle: "Wechselspannung", wellenseil: "Wellenseil", wellenwanne: "Wellenwanne", oszilloskop: "Oszilloskop", tastkopf: "Tastkopf", schallquelle: "Sirene", carnotmaschine: "Carnot-Maschine", kondensator: "Kondensator", plattenkondensator: "Plattenkondensator", reibstab: "Reibstab", reibtuch: "Reibtuch", schallwand: "Echowand", horcher: "Ohr", gaszylinder: "Gaszylinder", dampfzylinder: "Dampfzylinder", stimmgabel: "Stimmgabel", mikrofon: "Mikrofon", lautsprecher: "Lautsprecher",
   diode: "Diode", led: "Leuchtdiode", ladung: "Geladene Kugel", schnipsel: "Papierschnipsel", elektroskop: "Elektroskop",
@@ -404,6 +404,51 @@ export class Beobachter {
             ergebnis: `${zahl(strahlung)} W`,
           },
         });
+      }
+
+      // Beugungsgitter: Licht läuft in Ordnungen auseinander, und lange Wellen werden stärker gebeugt.
+      if (teil.art === "gitter") {
+        const durch = welt.gitter(teil.id).filter(g => g.erste !== null);
+        if (this.flanke(`gitter:${teil.id}`, durch.length ? 1 : 0, [1, 0.5])) {
+          const grad = (r: number) => (r * 180) / Math.PI;
+          const striche = teil.werte.striche ?? 300;
+          const g = 1000 / striche;
+          const kurz = durch[0], lang = durch[durch.length - 1];
+          if (durch.length >= 2) {
+            mach({
+              art: "licht", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)} fächert das Licht in Spektren auf`,
+              werte: [
+                { name: "Gitterkonstante g", wert: g, einheit: "µm" },
+                { name: `1. Ordnung ${zahl(kurz.lambda)} nm (violett)`, wert: grad(kurz.erste!), einheit: "°" },
+                { name: `1. Ordnung ${zahl(lang.lambda)} nm (rot)`, wert: grad(lang.erste!), einheit: "°" },
+                { name: "Ordnungen", wert: lang.ordnungen, einheit: "" },
+              ],
+              rechnung: {
+                formel: "sin θ_k = sin θ_ein + k · λ / g",
+                eingesetzt: `g = ${zahl(g)} µm; sin θ₁ = ${zahl(lang.lambda)} nm / ${zahl(g * 1000)} nm = ${zahl(Math.sin(lang.erste!))}`,
+                ergebnis: `Rot (${zahl(grad(lang.erste!))}°) wird stärker gebeugt als Violett (${zahl(grad(kurz.erste!))}°) — beim Prisma ist es umgekehrt. In der 0. Ordnung bleibt das Licht weiß`,
+              },
+            });
+          } else if (kurz) {
+            const lam = (Math.sin(kurz.erste!) - Math.sin(kurz.einfall)) * g * 1000;
+            mach({
+              art: "licht", ort: this.ort(welt, teil.id), von: teil.id,
+              titel: `${this.name(teil.id)} beugt das Licht`,
+              werte: [
+                { name: "Gitterkonstante g", wert: g, einheit: "µm" },
+                { name: "Wellenlänge", wert: kurz.lambda, einheit: "nm" },
+                { name: "Winkel der 1. Ordnung", wert: grad(kurz.erste!), einheit: "°" },
+                { name: "Ordnungen", wert: kurz.ordnungen, einheit: "" },
+              ],
+              rechnung: {
+                formel: "sin θ_k = sin θ_ein + k · λ / g   ⇒   λ = g · sin θ₁ / 1",
+                eingesetzt: `λ = ${zahl(g)} µm · sin ${zahl(grad(kurz.erste!))}°`,
+                ergebnis: `λ = ${zahl(lam)} nm: so misst man die Wellenlänge, wenn man den Winkel der 1. Ordnung kennt`,
+              },
+            });
+          }
+        }
       }
 
       // Prisma: Licht wird zweimal gebrochen, und jede Farbe anders.

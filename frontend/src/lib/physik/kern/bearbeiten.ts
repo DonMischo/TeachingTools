@@ -231,7 +231,7 @@ function anschlussstellen(t: Teil): Punkt[] {
   const mitte = { x: 0, y: 0 };
   if (istElektrisch(t.art)) return pole(t);
   const form = teilTyp(t.art)?.formen(t)[0];
-  if (t.art === "brett" || t.art === "linse" || t.art === "spiegel") {
+  if (t.art === "brett" || t.art === "linse" || t.art === "spiegel" || t.art === "gitter") {
     if (form?.art !== "kasten") return [mitte];
     const halb = t.art === "brett" ? form.b / 2 : form.h / 2;
     return t.art === "brett"

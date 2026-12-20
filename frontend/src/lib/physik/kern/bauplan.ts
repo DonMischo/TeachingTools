@@ -354,6 +354,32 @@ function prismaSpektrum(): Aufbau {
 }
 
 /**
+ * Beugungsgitter: weißes Licht läuft in Spektren auseinander — anders herum als beim Prisma.
+ *
+ * Das Gitter hat 300 Striche pro Millimeter, g = 3,33 µm. Hinter ihm läuft ein heller weißer Strahl
+ * geradeaus (0. Ordnung), und beiderseits liegen Spektren: sin θ = k·λ/g. Rot (680 nm) liegt mit 12°
+ * weiter außen als Violett (420 nm) mit 7°, im Gegensatz zum Prisma. Ändere die Strichzahl oder stell
+ * den Strahler auf eine Farbe: aus dem Winkel der 1. Ordnung lässt sich die Wellenlänge ausrechnen.
+ */
+function gitterSpektrum(licht: number): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.9, y: 2.6 }, { spannung: 24, innenwiderstand: 0.2 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.9, y: 2.6 });
+  const schalter = teil(a, "schalter", { x: -0.4, y: 2.6 }, { geschlossen: 1 });
+  a = festAnDieWand(schalter.aufbau, schalter.id, { x: -0.4, y: 2.6 });
+  const strahler = teil(a, "strahler", { x: -0.7, y: 2 }, { widerstand: 8, wirkungsgrad: 0.9, breite: 0.002, strahlen: 1, licht });
+  a = festAnDieWand(strahler.aufbau, strahler.id, { x: -0.7, y: 2 });
+  const gitter = teil(a, "gitter", { x: -0.1, y: 2 }, { durchmesser: 0.1, striche: 300 });
+  a = festAnDieWand(gitter.aufbau, gitter.id, { x: -0.1, y: 2 });
+  const schirm = teil(a, "brett", { x: 0.7, y: 2 }, { laenge: 1.4, dicke: 0.02, stoff: 0 }, Math.PI / 2);
+  a = festAnDieWand(schirm.aufbau, schirm.id, { x: 0.7, y: 2 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(schalter.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(schalter.id), rechterPol(strahler.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(strahler.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
  * Totalreflexion im Umkehrprisma: der Strahl kommt von unten, tritt senkrecht durch die Grundseite
  * (keine Brechung) und trifft die beiden Schenkel unter 45°. Im Kronglas liegt der Grenzwinkel bei
  * arcsin(1/1,51) = 41,5°: 45° ist mehr, das Licht kann nicht hinaus, wird zweimal ganz zurückgeworfen
@@ -1338,6 +1364,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "prisma-spektrum", name: "Prisma: weißes Licht in Farben zerlegt", icon: "🌈",
     beschreibung: "Ein dünner Strahl aus sieben Farben fällt auf ein Flintglas-Prisma (60°). Violett wird stärker abgelenkt als Rot, weil die Brechzahl mit kürzerer Wellenlänge wächst. Klick aufs Ereignis zeigt die Rechnung; probier Kronglas und einfarbiges Licht.",
     aufbau: umDenUrsprung(prismaSpektrum()),
+  },
+  {
+    id: "gitter-spektrum", name: "Beugungsgitter: Spektren und Wellenlänge", icon: "▤",
+    beschreibung: "Weißer Strahl durch ein Gitter mit 300 Strichen/mm: geradeaus bleibt er weiß (0. Ordnung), daneben fächert sich das Licht auf, Rot weiter außen als Violett — beim Prisma ist es umgekehrt. Klick aufs Ereignis zeigt sin θ = k·λ/g.",
+    aufbau: umDenUrsprung(gitterSpektrum(1)),
+  },
+  {
+    id: "gitter-gruen", name: "Beugungsgitter: Wellenlänge aus dem Winkel", icon: "🟢",
+    beschreibung: "Grünes Licht (530 nm) auf ein Gitter mit 300 Strichen/mm. Die 1. Ordnung liegt bei 9,1°. Aus dem Winkel rechnet man die Wellenlänge: λ = g · sin θ₁.",
+    aufbau: umDenUrsprung(gitterSpektrum(3)),
   },
   {
     id: "prisma-total", name: "Umkehrprisma: Totalreflexion", icon: "🔻",

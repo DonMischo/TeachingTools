@@ -173,6 +173,7 @@ function beschriftung(t: Teil): string | null {
   if (t.art === "ladung") return `Q = ${formatiere((t.werte.ladung ?? 0) * 1e-9, "C")}`;
   if (t.art === "reibstab" || t.art === "reibtuch") return (t.art === "reibstab" ? STAB_STOFFE : TUCH_STOFFE).find(s => s.wert === Math.round(t.werte.material ?? 0))?.name ?? null;
   if (t.art === "linse") return `f = ${formatiere(t.werte.brennweite ?? 0, "m")}`;
+  if (t.art === "gitter") return `${Math.round(t.werte.striche ?? 300)} / mm`;
   if (t.art === "prisma") return `${GLAESER[Math.round(t.werte.glas ?? 1)]?.name ?? "Glas"} · ${Math.round(((t.werte.winkel ?? Math.PI / 3) * 180) / Math.PI) + "°"}`;
   if (t.art === "motor") return "M";
   if (t.art === "praeparat") return `T½ = ${formatiere(t.werte.halbwertszeit ?? 8, "s")} · ${["α", "β", "γ"][Math.round(t.werte.art ?? 1)] ?? "β"}`;

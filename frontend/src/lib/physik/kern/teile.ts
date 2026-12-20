@@ -276,6 +276,22 @@ export const TEILE: TeilTyp[] = [
   },
 
   {
+    // Das Gitter: viele feine Spalte. Jeder Strahl wird in Ordnungen gebeugt; wo, rechnet `optik.ts`.
+    art: "gitter",
+    name: "Beugungsgitter",
+    icon: "▤",
+    parameter: [
+      { schluessel: "durchmesser", name: "Breite", einheit: "m", standard: 0.1, min: 0.02, max: 0.4 },
+      {
+        schluessel: "striche", name: "Striche pro Millimeter", einheit: "", standard: 300, min: 50, max: 1000,
+        optionen: [80, 100, 300, 600, 1000].map(wert => ({ wert, name: `${wert} / mm` })),
+      },
+      MASSE_VORGABE,
+    ],
+    formen: t => [{ art: "kasten", mitte: { x: 0, y: 0 }, b: 0.008, h: w(t, "durchmesser", 0.1) }],
+    volumen: t => 0.008 * w(t, "durchmesser", 0.1) * 0.03,
+  },
+  {
     // Das Prisma: die Form ist ein Dreieck, der Kasten darunter nur der Rahmen für die Mechanik.
     // Den Strahl rechnet `optik.ts` an den drei echten Flächen.
     art: "prisma",
@@ -833,6 +849,7 @@ export function oberflaeche(t: Teil): { reibung: number; sprung: number; farbe: 
   if (istElektrisch(t.art)) return { reibung: 0.5, sprung: 0.1, farbe: "#475569" };
   if (t.art === "linse") return { reibung: 0.2, sprung: 0.2, farbe: "#7dd3fc" };
   if (t.art === "prisma") return { reibung: 0.2, sprung: 0.2, farbe: "#bae6fd" };
+  if (t.art === "gitter") return { reibung: 0.2, sprung: 0.2, farbe: "#a5b4fc" };
   if (t.art === "ldr") return { reibung: 0.5, sprung: 0.1, farbe: "#b45309" };
   if (t.art === "solarzelle") return { reibung: 0.5, sprung: 0.1, farbe: "#1e3a8a" };
   if (t.art === "wellenseil") return { reibung: 0.5, sprung: 0.1, farbe: "#1e293b" };

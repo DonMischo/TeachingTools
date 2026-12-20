@@ -29,7 +29,7 @@ import { Seilzug, type Seilknoten } from "./seilzug";
 import { Stromkreis, type Messung } from "./strom";
 import { istKondensator, type KondensatorBild } from "./kondensator";
 import { feldlinien, type Feldlinie, type Grenzen } from "./feldlinien";
-import { Optik, istLeuchte, type PrismaDurchgang, type Strahlstueck } from "./optik";
+import { Optik, istLeuchte, type GitterDurchgang, type PrismaDurchgang, type Strahlstueck } from "./optik";
 import { Waermenetz } from "./waerme";
 import { Magnetik, gesamtFeld, induktivitaet, type Dipol } from "./magnetik";
 import { Radioaktiv } from "./radioaktiv";
@@ -1156,6 +1156,9 @@ export class Welt {
   effektiv(teil: string): Effektiv | undefined {
     return this.wechselquelle ? this.effektivWerte.lies(teil) : undefined;
   }
+
+  /** Was Licht am Beugungsgitter erlebt: je Wellenlänge der Winkel der ersten Ordnung. */
+  gitter(id: string): GitterDurchgang[] { return this.optik.gitterDaten(id); }
 
   /** Was Licht im Prisma erlebt: je Wellenlänge Brechzahl, Einfallswinkel und Ablenkung. */
   prisma(id: string): PrismaDurchgang[] { return this.optik.prisma(id); }

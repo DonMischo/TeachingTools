@@ -464,6 +464,7 @@ simulationen:
       - Aufladen durch Berühren: ein geladener Reibstab gibt an Elektroskop oder Kugel einen Teil seiner Ladung ab (nur an der Berührstelle, gleichnamig, Summe bleibt); die Ladung bleibt nach dem Wegnehmen; Ereignis mit Rechnung, Bauplan und Aufgabe
       - Elko-Durchschlag: Nennspannung am Elko einstellbar; wird sie überschritten, schlägt das Dielektrikum durch und er leitet dauerhaft (Ereignis mit Energie, Bauplan mit Reihenlampe, Aufgabe)
       - Prisma und Dispersion: Brechzahl nach Cauchy (Kron-, Flintglas, Wasser), weißes Licht in sieben Farben zerlegt, Snellius an den Flächen, Totalreflexion (Umkehrprisma); farbige Strahlen, Ereignis mit Rechnung, zwei Baupläne, zwei Aufgaben
+      - Beugungsgitter: Strahlen laufen in Ordnungen auseinander (sin θ = k·λ/g), Spektren mit Rot außen, Wellenlänge aus dem Winkel; zwei Baupläne, Aufgabe
   - id: nachbarzahlen
     name: "Nachbarzahlen"
     kann:

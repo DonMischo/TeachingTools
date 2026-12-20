@@ -88,3 +88,45 @@ describe("Prisma: Brechung und Dispersion", () => {
     w.zerstoere();
   });
 });
+
+describe("Beugungsgitter", () => {
+  it("Gittergleichung: sin θ = k·λ/g, Rot stärker gebeugt als Violett", async () => {
+    const { gitterWinkel } = await import("@/lib/physik/kern/prisma");
+    // 300 Striche/mm, 530 nm: sin θ₁ = 0,53 µm / 3,333 µm = 0,159
+    expect(Math.sin(gitterWinkel(0, 1, 530, 300)!)).toBeCloseTo(0.159, 3);
+    expect(gitterWinkel(0, 1, 680, 300)!).toBeGreaterThan(gitterWinkel(0, 1, 420, 300)!);
+    expect(gitterWinkel(0, 2, 680, 1000)).toBeNull();
+    // 0. Ordnung geht geradeaus
+    expect(gitterWinkel(0.3, 0, 600, 300)).toBeCloseTo(0.3, 9);
+  });
+
+  it("Bauplan: Spektren, Rot weiter außen als Violett, Ereignis mit Rechnung", () => {
+    const { w, titel, aufbau } = lauf("gitter-spektrum", 0.3);
+    const g = aufbau.teile.find(t => t.art === "gitter")!;
+    const d = w.gitter(g.id).filter(x => x.erste !== null);
+    expect(d.length).toBe(7);
+    expect(d[6].erste!).toBeGreaterThan(d[0].erste!);
+    expect((d[6].erste! * 180) / Math.PI).toBeGreaterThan(11);
+    expect((d[0].erste! * 180) / Math.PI).toBeLessThan(8);
+    expect(titel.some(t => t.includes("Spektren auf"))).toBe(true);
+    // Weg der 1. Ordnung ist da: es gibt Strahlen, die nicht waagerecht laufen.
+    expect(w.strahlen().some(s => Math.abs(s.nach.y - s.von.y) > 0.02 && Math.abs(s.nach.x - s.von.x) > 0.05)).toBe(true);
+    w.zerstoere();
+  });
+
+  it("Grünes Licht: die Wellenlänge lässt sich aus dem Winkel zurückrechnen", () => {
+    const { w, titel, aufbau } = lauf("gitter-gruen", 0.3);
+    const g = aufbau.teile.find(t => t.art === "gitter")!;
+    const d = w.gitter(g.id)[0];
+    const lam = (Math.sin(d.erste!) - Math.sin(d.einfall)) * (1e-3 / 300) * 1e9;
+    expect(lam).toBeGreaterThan(525);
+    expect(lam).toBeLessThan(535);
+    expect(titel.some(t => t.includes("beugt das Licht"))).toBe(true);
+    w.zerstoere();
+  });
+
+  it("Leistung bleibt erhalten: die Ordnungen zusammen geben, was hineinkam", async () => {
+    const { ORDNUNGEN } = await import("@/lib/physik/kern/prisma");
+    expect(ORDNUNGEN.reduce((s, o) => s + o.anteil, 0)).toBeCloseTo(1, 9);
+  });
+});
