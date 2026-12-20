@@ -225,6 +225,52 @@ function stromkreisMessen(): Aufbau {
 }
 
 /**
+ * Schatten: Licht breitet sich geradlinig aus.
+ *
+ * Eine fast punktförmige Lampe sendet einen Fächer von Strahlen auf einen Schirm. Ein Klotz im Weg fängt die
+ * mittleren Strahlen ab: auf dem Schirm bleibt ein dunkler Streifen, der Schatten. Weil die Strahlen vom
+ * selben Punkt ausgehen, wächst er mit dem Abstand: Schattenbreite / Klotzbreite = Schirmabstand / Klotzabstand
+ * (Strahlensatz). Rück den Klotz näher an die Lampe, und der Schatten wird größer.
+ */
+function schatten(): Aufbau {
+  let a = neuerAufbau();
+  const bat = teil(a, "batterie", { x: -0.9, y: 2.6 }, { spannung: 24, innenwiderstand: 0.2 });
+  a = festAnDieWand(bat.aufbau, bat.id, { x: -0.9, y: 2.6 });
+  const schalter = teil(a, "schalter", { x: -0.4, y: 2.6 }, { geschlossen: 1 });
+  a = festAnDieWand(schalter.aufbau, schalter.id, { x: -0.4, y: 2.6 });
+  const strahler = teil(a, "strahler", { x: -0.8, y: 2 }, { widerstand: 8, wirkungsgrad: 0.9, breite: 0.002, oeffnung: bogen(40), strahlen: 15 });
+  a = festAnDieWand(strahler.aufbau, strahler.id, { x: -0.8, y: 2 });
+  const klotz = teil(a, "klotz", { x: -0.2, y: 2 }, { breite: 0.02, hoehe: 0.12, tiefe: 0.1, stoff: 1 });
+  a = festAnDieWand(klotz.aufbau, klotz.id, { x: -0.2, y: 2 });
+  const schirm = teil(a, "brett", { x: 0.7, y: 2 }, { laenge: 1.4, dicke: 0.02, stoff: 0 }, Math.PI / 2);
+  a = festAnDieWand(schirm.aufbau, schirm.id, { x: 0.7, y: 2 });
+  a = verbinde(a, "kabel", rechterPol(bat.id), linkerPol(schalter.id)).aufbau;
+  a = verbinde(a, "kabel", rechterPol(schalter.id), rechterPol(strahler.id)).aufbau;
+  a = verbinde(a, "kabel", linkerPol(strahler.id), linkerPol(bat.id)).aufbau;
+  return a;
+}
+
+/**
+ * Rampe: eine Kugel rollt eine schiefe Ebene hinab und stößt einen Klotz an.
+ *
+ * Das Brett steht 20° geneigt, die Kugel liegt oben; unten schließt ein waagerechter Tisch an, auf dem der Klotz wartet. Die Hangabtriebskraft F = m·g·sin α treibt sie an;
+ * unten hat sie die Lageenergie m·g·h in Bewegungsenergie verwandelt (v = √(2·g·h), wenn sie gleitet,
+ * etwas weniger beim Rollen) und gibt beim Aufprall einen Teil davon an den Klotz ab.
+ */
+function rampe(): Aufbau {
+  let a = neuerAufbau();
+  const brett = teil(a, "brett", { x: 0, y: 0.8 }, { laenge: 0.8, dicke: 0.02, stoff: 0 }, -bogen(20));
+  a = festAnDieWand(brett.aufbau, brett.id, { x: 0, y: 0.8 });
+  const tisch = teil(a, "brett", { x: 0.9, y: 0.62 }, { laenge: 1, dicke: 0.02, stoff: 0 });
+  a = festAnDieWand(tisch.aufbau, tisch.id, { x: 0.9, y: 0.62 });
+  const kugel = teil(a, "kugel", { x: -0.3, y: 0.96 }, { durchmesser: 0.06, stoff: 1 });
+  a = kugel.aufbau;
+  const klotz = teil(a, "klotz", { x: 1.0, y: 0.68 }, { breite: 0.1, hoehe: 0.1, tiefe: 0.1, stoff: 5 });
+  a = klotz.aufbau;
+  return a;
+}
+
+/**
  * Stromzähler: was kostet ein 60-Watt-Gerät?
  *
  * Batterie (24 V), Stromzähler in der Zuleitung und ein Lämpchen mit rund 58 W. Der Zähler misst den Strom, kennt die
@@ -1489,6 +1535,16 @@ export const BAUPLAENE: Bauplan[] = [
     id: "stromkreis-messen", name: "Messen: Amperemeter in Reihe, Voltmeter parallel", icon: "Ⓥ",
     beschreibung: "Lämpchen mit Batterie, Schalter, Amperemeter in der Leitung und Voltmeter am Lämpchen. Im Versuch lesen die Geräte I und U ab; U = R · I lässt sich nachrechnen.",
     aufbau: umDenUrsprung(stromkreisMessen()),
+  },
+  {
+    id: "schatten", name: "Schatten: Licht läuft geradeaus", icon: "🔦",
+    beschreibung: "Eine punktförmige Lampe, ein Klotz im Weg und ein Schirm. Der Schatten wächst mit dem Abstand zum Schirm (Strahlensatz). Verschieb den Klotz und beobachte die Breite.",
+    aufbau: umDenUrsprung(schatten()),
+  },
+  {
+    id: "rampe", name: "Rampe: Kugel stößt Klotz an", icon: "📐",
+    beschreibung: "Eine Kugel rollt eine 20°-Rampe hinab und trifft einen Klotz. Lageenergie wird zu Bewegungsenergie: v = √(2·g·h).",
+    aufbau: umDenUrsprung(rampe()),
   },
   {
     id: "zaehler-alltag", name: "Stromzähler: was kostet ein 60-Watt-Gerät?", icon: "🔢",
