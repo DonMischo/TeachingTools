@@ -127,7 +127,7 @@ Baukasten bedienbar (wie in v2, Test in jsdom). Schwere Modelle:
 6. **Modi**: Aufgaben mit Sternen (**da**: `lib/physik/aufgaben.ts`, Ziele als Daten,
    `pruefe` lässt den Aufbau laufen, Musterlösung je Aufgabe als Test), Teilesätze je Klasse (**da**: `lib/physik/klasse.ts`, `KlassePanel`, `ToolSession.settings`; Seite `simulationen/physik/page.tsx` gibt der Lehrkraft ihren Code),
    Live-Sitzung (**da**: Sterne im Dashboard über `useSimStand`; Kettenbörse `api/routers/physik_live.py` + `lib/physik/live.ts`, ohne Freitext, Test `physik.boerse.test.tsx` prüft, dass alle Baupläne die Serverregeln bestehen). Offen: gleichzeitiges Bauen an einer Kette.
-7. **Lexi-Rundgänge** je Kapitel (`lexi.json`), README, Wiki.
+7. **Lexi-Rundgänge** je Kapitel (`lexi.json`): Überblick, Induktion, Messen und Licht sind da; weitere Kapitel folgen nach Bedarf. README und Wiki stehen noch aus (erst nach dem Merge).
 
 ## 7. Offen
 
