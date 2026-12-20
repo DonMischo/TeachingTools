@@ -11,6 +11,7 @@ from ..schemas import LoginRequest, PasswordChange, TokenOut, TeacherOut, Studen
 from ..auth import (
     verify_password, hash_password, create_access_token, get_current_user,
     revoke_token_from_request, create_device_token, device_is_trusted, DEVICE_TRUST_DAYS,
+    student_token_minutes,
 )
 from ..audit import audit
 from ..config import settings
@@ -91,16 +92,14 @@ def reset_login_drossel() -> None:
     with _fehlversuche_lock:
         _fehlversuche.clear()
 
-_COOKIE_MAX_AGE = settings.access_token_expire_minutes * 60
-
-
-def _set_auth_cookie(response: Response, token: str) -> None:
+def _set_auth_cookie(response: Response, token: str, session_only: bool = False) -> None:
+    # session_only: kein Max-Age, der Browser wirft das Cookie beim Schliessen weg.
     response.set_cookie(
         key=_COOKIE_NAME,
         value=token,
         httponly=True,
         samesite="lax",
-        max_age=_COOKIE_MAX_AGE,
+        max_age=None if session_only else settings.access_token_expire_minutes * 60,
         # secure=True  # enable behind HTTPS in production
     )
 
@@ -138,8 +137,9 @@ def login(body: LoginRequest, request: Request, response: Response, db: Session 
             student = treffer[0]
     if student and student.password_hash and verify_password(body.password, student.password_hash):
         _vergiss_fehler(body.username)
-        token = create_access_token({"sub": str(student.id), "type": "student"})
-        _set_auth_cookie(response, token)
+        token = create_access_token({"sub": str(student.id), "type": "student"},
+                                    minutes=student_token_minutes(db))
+        _set_auth_cookie(response, token, session_only=True)
         # Return a TokenOut with a synthetic TeacherOut so legacy clients keep working
         fake_teacher = TeacherOut(
             id=student.id,

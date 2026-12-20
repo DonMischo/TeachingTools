@@ -35,9 +35,11 @@ def verify_password(plain: str, hashed: str) -> bool:
     return _bcrypt.checkpw(plain.encode(), hashed.encode())
 
 
-def create_access_token(data: dict) -> str:
+def create_access_token(data: dict, minutes: int | None = None) -> str:
     jti = str(uuid.uuid4())
-    expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)
+    if minutes is None:
+        minutes = settings.access_token_expire_minutes
+    expire = datetime.now(timezone.utc) + timedelta(minutes=minutes)
     payload = {**data, "exp": expire, "jti": jti}
     # Enforce HS256 — never accept algorithm substitution
     return jwt.encode(payload, settings.secret_key, algorithm="HS256")
@@ -92,6 +94,22 @@ def guest_token_minutes(db: Session | None = None) -> int:
     row = db.get(SchoolSettings, 1)
     minutes = getattr(row, "guest_token_minutes", None)
     return minutes or settings.guest_token_expire_minutes
+
+
+# Grenzen fuer die Schueler-Anmeldung: wer sich nicht abmeldet, muss nach dieser
+# Zeit neu rein. Unter einer Viertelstunde waere es mitten im Unterricht.
+STUDENT_MINUTES_MIN = 15
+STUDENT_MINUTES_MAX = 1440
+
+
+def student_token_minutes(db: Session | None = None) -> int:
+    """Eingestellte Laenge einer Schueler-Anmeldung in Minuten (Admin › Gastzugang);
+    ohne DB-Sitzung oder Zeile gilt der Wert aus der Konfiguration."""
+    if db is None:
+        return settings.student_token_expire_minutes
+    row = db.get(SchoolSettings, 1)
+    minutes = getattr(row, "student_token_minutes", None)
+    return minutes or settings.student_token_expire_minutes
 
 
 def guest_minutes_left(session, minutes: int) -> int:

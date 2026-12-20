@@ -30,6 +30,7 @@ const GRUPPEN: { titel: string; bereiche: AdminBereich[] }[] = [
       { href: "/admin/module", icon: "🔌", label: "Module" },
       { href: "/admin/availability", icon: "🧩", label: "Verfügbarkeit" },
       { href: "/admin/generators", icon: "🧮", label: "Aufgaben-Generatoren", rechte: ["generators"] },
+      { href: "/admin/ki", icon: "✨", label: "KI direkt (OpenRouter)" },
     ],
   },
   {

@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     secret_key_alt: str = ""
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 60 * 8  # 8 hours
+    # Fallback-Laenge der Schueler-Anmeldung. Der tatsaechliche Wert steht in
+    # school_settings.student_token_minutes und ist im Admin einstellbar.
+    student_token_expire_minutes: int = 60 * 8
     # Fallback-Laenge des Gastfensters. Der tatsaechliche Wert steht in
     # school_settings.guest_token_minutes und ist im Admin einstellbar; diese
     # Zahl gilt nur, solange es die Zeile noch nicht gibt.

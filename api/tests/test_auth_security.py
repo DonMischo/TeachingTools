@@ -117,3 +117,55 @@ def test_class_name_clear(client, db, teacher, teacher_token, klass):
     )
     assert r.status_code == 200
     assert r.json()["class_name"] is None
+
+
+def _lebensdauer_min(token: str) -> float:
+    from datetime import datetime, timezone
+    exp = jwt.decode(token, settings.secret_key, algorithms=["HS256"])["exp"]
+    return (exp - datetime.now(timezone.utc).timestamp()) / 60
+
+
+def test_student_login_uses_default_lifetime(client, db):
+    from api.models import Student
+    db.add(Student(vorname="Ada", nachname="Lovelace", klasse="9b", active=True,
+                   username="ada.l", password_hash=hash_password("x")))
+    db.flush()
+    r = client.post("/api/auth/login", json={"username": "ada.l", "password": "x"})
+    assert r.status_code == 200
+    assert 479 < _lebensdauer_min(r.json()["access_token"]) <= 480
+    # Sitzungs-Cookie: ohne Max-Age/Expires faellt es beim Schliessen des Browsers weg.
+    cookie = r.headers["set-cookie"].lower()
+    assert "max-age" not in cookie and "expires" not in cookie
+
+
+def test_teacher_login_keeps_long_lifetime(client, teacher):
+    r = client.post("/api/auth/login", json={"username": "Anna Müller", "password": "secret"})
+    assert _lebensdauer_min(r.json()["access_token"]) > 400
+
+
+def test_expired_student_token_rejected(client, db):
+    from api.models import Student
+    s = Student(vorname="Ada", nachname="Lovelace", klasse="9b", active=True,
+                username="ada.l", password_hash=hash_password("x"))
+    db.add(s)
+    db.flush()
+    alt = create_access_token({"sub": str(s.id), "type": "student"}, minutes=-1)
+    assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {alt}"}).status_code == 401
+
+
+def test_student_login_follows_admin_setting(client, db, admin_token):
+    from api.models import Student
+    db.add(Student(vorname="Ada", nachname="Lovelace", klasse="9b", active=True,
+                   username="ada.l", password_hash=hash_password("x")))
+    db.flush()
+    h = {"Authorization": f"Bearer {admin_token}"}
+    r = client.put("/api/school/guest-settings", json={"guest_minutes": 90, "student_minutes": 80}, headers=h)
+    assert r.status_code == 200 and r.json()["student_minutes"] == 80
+    # Ohne student_minutes bleibt der Wert stehen.
+    assert client.put("/api/school/guest-settings", json={"guest_minutes": 90}, headers=h).json()["student_minutes"] == 80
+    # Ausserhalb der Grenzen abgelehnt.
+    for m in (0, 14, 1441):
+        assert client.put("/api/school/guest-settings",
+                          json={"guest_minutes": 90, "student_minutes": m}, headers=h).status_code == 422
+    r = client.post("/api/auth/login", json={"username": "ada.l", "password": "x"})
+    assert 79 < _lebensdauer_min(r.json()["access_token"]) <= 80
