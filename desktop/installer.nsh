@@ -1,7 +1,8 @@
 ﻿; Zusatzseite im Installer (electron-builder, nsis.include): Port, unter dem TT
-; im Netz erreichbar ist. Der Wert geht über $INSTDIR\port.txt an die App
-; (desktop/main.js übernimmt ihn in config.json) und in die Registry, damit eine
-; Neuinstallation ihn wieder vorschlägt.
+; im Netz erreichbar ist, und der Beamer-Modus (nur dieser Rechner, ohne
+; Anmeldung). Die Werte gehen über $INSTDIR\port.txt und beamer.txt an die App
+; (desktop/main.js übernimmt sie in config.json) und in die Registry, damit eine
+; Neuinstallation sie wieder vorschlägt.
 
 !include nsDialogs.nsh
 !include LogicLib.nsh
@@ -12,6 +13,8 @@
 !ifndef BUILD_UNINSTALLER
 Var TTPortField
 Var TTPort
+Var TTBeamerBox
+Var TTBeamer
 
 !macro customPageAfterChangeDir
   Page custom TTPortPageCreate TTPortPageLeave
@@ -29,6 +32,14 @@ Function TTPortPageCreate
   ${EndIf}
   ${NSD_CreateNumber} 0 56u 60u 13u "$TTPort"
   Pop $TTPortField
+  ${NSD_CreateCheckbox} 0 84u 100% 12u "Nur dieser Rechner (Beamer/Smartboard): ohne Anmeldung"
+  Pop $TTBeamerBox
+  ${NSD_CreateLabel} 12u 98u 88% 30u "TT meldet dich automatisch an und ist im Netz nicht erreichbar. Schülerinnen und Schüler können dann nicht über Code oder QR beitreten."
+  Pop $0
+  ReadRegStr $TTBeamer HKCU "Software\TT - Teaching Tools" "Beamer"
+  ${If} $TTBeamer == "1"
+    ${NSD_Check} $TTBeamerBox
+  ${EndIf}
   nsDialogs::Show
 FunctionEnd
 
@@ -40,17 +51,27 @@ Function TTPortPageLeave
     MessageBox MB_ICONEXCLAMATION "Bitte einen Port zwischen 1 und 65535 eingeben."
     Abort
   ${EndIf}
+  ${NSD_GetState} $TTBeamerBox $0
+  ${If} $0 == ${BST_CHECKED}
+    StrCpy $TTBeamer "1"
+  ${Else}
+    StrCpy $TTBeamer "0"
+  ${EndIf}
 FunctionEnd
 !endif
 
 !macro customInstall
 !ifndef BUILD_UNINSTALLER
-  ; Bei stillen Updates (ohne Seite) bleibt $TTPort leer: dann gilt der bisherige Port.
+  ; Bei stillen Updates (ohne Seite) bleibt $TTPort leer: dann gelten Port und Beamer-Modus wie bisher.
   ${If} $TTPort != ""
     FileOpen $0 "$INSTDIR\port.txt" w
     FileWrite $0 "$TTPort"
     FileClose $0
     WriteRegStr HKCU "Software\TT - Teaching Tools" "Port" "$TTPort"
+    FileOpen $0 "$INSTDIR\beamer.txt" w
+    FileWrite $0 "$TTBeamer"
+    FileClose $0
+    WriteRegStr HKCU "Software\TT - Teaching Tools" "Beamer" "$TTBeamer"
   ${EndIf}
 !endif
 !macroend

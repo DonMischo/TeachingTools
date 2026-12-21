@@ -1,12 +1,13 @@
 #!/bin/sh
 # TT - Teaching Tools installer for macOS. Double-click in Finder (opens Terminal)
-# or run `sh install-macos.command [--docker|--no-docker]`.
+# or run `sh install-macos.command [--docker|--no-docker|--beamer]`.
 #
 # Installs what the chosen mode needs via Homebrew (installing Homebrew itself if
 # missing), then hands over to install.sh, which writes .env with random keys
 # and builds & starts TT:
 #   Docker mode:    Docker Desktop (brew cask), waits until its engine is up.
 #   Without Docker: Node.js 20+ and Python 3.11+ (brew), LibreOffice on request.
+#   Beamer only:    like without Docker, but only on this Mac and without login.
 set -eu
 
 log()  { printf '\n\033[1;36m==>\033[0m %s\n' "$*"; }
@@ -26,13 +27,25 @@ if [ "$(id -u)" -eq 0 ]; then
 fi
 
 MODE=""
+BEAMER=""
 for arg in "$@"; do
   case "$arg" in
     --docker) MODE=docker ;;
     --no-docker) MODE=native ;;
-    *) err "Unknown option: $arg (--docker or --no-docker)"; exit 1 ;;
+    --beamer) MODE=native; BEAMER=1 ;;
+    *) err "Unknown option: $arg (--docker, --no-docker or --beamer)"; exit 1 ;;
   esac
 done
+
+# Personal install for the projector/smartboard: no login, not reachable from
+# other devices. Implies the install without Docker.
+if [ -z "$MODE" ]; then
+  echo
+  echo "Use TT only on this Mac, for the projector or smartboard?"
+  echo "  No login, students cannot join from their own devices."
+  ask "Beamer only? [y/N]"
+  case "$REPLY" in [yYjJ]*) MODE=native; BEAMER=1 ;; esac
+fi
 
 # Homebrew lives in /opt/homebrew (Apple Silicon) or /usr/local (Intel). A
 # double-clicked .command gets a login shell, but brew may not be on its PATH yet.
@@ -122,4 +135,5 @@ if [ ! -d /Applications/LibreOffice.app ] && ! command -v soffice >/dev/null 2>&
     *) warn "Without LibreOffice, PDF/ODT exports are missing. Later: brew install --cask libreoffice" ;;
   esac
 fi
+if [ -n "$BEAMER" ]; then exec sh ./install.sh --beamer; fi
 exec sh ./install.sh --no-docker

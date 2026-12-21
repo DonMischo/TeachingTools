@@ -9,7 +9,7 @@
  * %APPDATA%/TT - Teaching Tools/
  *              server/   api/ (bei jedem neuen Build ersetzt), data/ (Uploads, bleibt), features.yml
  *              pgdata/   Datenbank
- *              config.json  Port und Schlüssel
+ *              config.json  Port, Schlüssel, beamer (nur dieser Rechner, ohne Anmeldung)
  *              tt.log
  */
 
@@ -54,6 +54,13 @@ function loadConfig() {
     if (p >= 1 && p <= 65535) { cfg.port = p; changed = true; log(`[setup] Port ${p} aus dem Installer`); }
     fs.rmSync(portFile, { force: true });
   }
+  // Beamer-Modus von derselben Installer-Seite: »1« oder »0«.
+  const beamerFile = path.join(path.dirname(process.execPath), "beamer.txt");
+  if (fs.existsSync(beamerFile)) {
+    cfg.beamer = fs.readFileSync(beamerFile, "utf8").trim() === "1"; changed = true;
+    log(`[setup] Beamer-Modus ${cfg.beamer ? "an" : "aus"} aus dem Installer`);
+    fs.rmSync(beamerFile, { force: true });
+  }
   if (!cfg.secretKey) { cfg.secretKey = crypto.randomBytes(48).toString("hex"); changed = true; }
   if (!cfg.pgPassword) { cfg.pgPassword = crypto.randomBytes(24).toString("hex"); changed = true; }
   if (!cfg.pgPort) { cfg.pgPort = 18341; changed = true; }
@@ -79,7 +86,8 @@ function prepareServerDir() {
   fs.writeFileSync(stamp, build);
 }
 
-function startProxy(port, nextPort) {
+/** beamer: nur 127.0.0.1, keine LAN-Adresse für QR-Codes. */
+function startProxy(port, nextPort, beamer) {
   const p = httpProxy.createProxyServer({ proxyTimeout: 300000, timeout: 300000 });
   p.on("error", (_e, _req, res) => {
     if (res && res.writeHead && !res.headersSent) res.writeHead(502).end("Bad gateway");
@@ -90,7 +98,7 @@ function startProxy(port, nextPort) {
     if (req.url === "/server-ip") {
       const host = (req.headers.host || "").replace(/:\d+$/, "");
       res.writeHead(200, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ ip: /[a-z]/i.test(host) && host !== "localhost" ? null : lanIp() }));
+      res.end(JSON.stringify({ ip: beamer || (/[a-z]/i.test(host) && host !== "localhost") ? null : lanIp() }));
       return;
     }
     p.web(req, res, { target: `http://127.0.0.1:${nextPort}` });
@@ -98,7 +106,7 @@ function startProxy(port, nextPort) {
   server.on("upgrade", (req, socket, head) => p.ws(req, socket, head, { target: `http://127.0.0.1:${API_PORT}` }));
   return new Promise((resolve, reject) => {
     server.once("error", reject);
-    server.listen(port, "0.0.0.0", () => resolve(server));
+    server.listen(port, beamer ? "127.0.0.1" : "0.0.0.0", () => resolve(server));
   });
 }
 
@@ -114,7 +122,7 @@ async function startAll() {
     root: SERVER,
     cwd: SERVER,
     port: API_PORT,
-    env: { DATABASE_URL: pg.url, SECRET_KEY: cfg.secretKey },
+    env: { DATABASE_URL: pg.url, SECRET_KEY: cfg.secretKey, TT_BEAMER: cfg.beamer ? "1" : "0" },
     log,
   });
   children.push(api);
@@ -139,19 +147,21 @@ async function startAll() {
   await Promise.all([waitForPort(API_PORT), waitForPort(nextPort)]);
   const port = await freePort(cfg.port);
   if (port !== cfg.port) log(`[app] Port ${cfg.port} ist belegt, nehme ${port}`);
-  proxy = await startProxy(port, nextPort);
-  log(`[app] bereit auf Port ${port}`);
-  return port;
+  proxy = await startProxy(port, nextPort, !!cfg.beamer);
+  log(`[app] bereit auf Port ${port}${cfg.beamer ? " (Beamer-Modus: nur dieser Rechner)" : ""}`);
+  return { port, beamer: !!cfg.beamer };
 }
 
-function buildMenu(port) {
+function buildMenu(port, beamer) {
   const ip = lanIp();
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     {
       label: "TT",
       submenu: [
         { label: "Im Browser öffnen", click: () => shell.openExternal(`http://localhost:${port}`) },
-        { label: `Adresse für Schüler·innen: http://${ip || "localhost"}:${port}`, enabled: false },
+        beamer
+          ? { label: "Beamer-Modus: nur dieser Rechner, ohne Anmeldung", enabled: false }
+          : { label: `Adresse für Schüler·innen: http://${ip || "localhost"}:${port}`, enabled: false },
         libreOfficeDir()
           ? { label: "PDF-Export: LibreOffice gefunden", enabled: false }
           : { label: "PDF-Export: LibreOffice installieren …", click: () => shell.openExternal("https://de.libreoffice.org/download/download/") },
@@ -172,8 +182,8 @@ app.whenReady().then(async () => {
     `<body style="font-family:Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">
      <div style="text-align:center"><h2>TT - Teaching Tools startet …</h2><p>Der erste Start legt die Datenbank an und dauert etwas länger.</p></div></body>`));
   try {
-    const port = await startAll();
-    buildMenu(port);
+    const { port, beamer } = await startAll();
+    buildMenu(port, beamer);
     const local = `http://localhost:${port}`;
     // Fremde Seiten im Standardbrowser, eigene Fenster (Beamer, Host) in der App
     win.webContents.setWindowOpenHandler(({ url }) => {
@@ -182,7 +192,9 @@ app.whenReady().then(async () => {
       return { action: "deny" };
     });
     await win.loadURL(local);
-    win.setTitle(`TT - Teaching Tools — Schüler·innen: http://${lanIp() || "localhost"}:${port}`);
+    win.setTitle(beamer
+      ? "TT - Teaching Tools — Beamer-Modus (nur dieser Rechner)"
+      : `TT - Teaching Tools — Schüler·innen: http://${lanIp() || "localhost"}:${port}`);
     win.on("page-title-updated", (e) => e.preventDefault());
   } catch (e) {
     log(`[app] Start fehlgeschlagen: ${e.stack || e}`);
