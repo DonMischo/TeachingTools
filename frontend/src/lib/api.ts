@@ -1134,6 +1134,18 @@ export type LessonMaterialOut = {
 
 export type ClassShareOut = { class_id: number; code: string; display_name: string };
 
+/** Stundenfeedback: ein »Bogen zur Unterrichtsbeobachtung« (api/routers/stundenfeedback.py). */
+export type FeedbackSchwerpunkt = { text: string; notiz: string };
+export type FeedbackBogenBody = {
+  lehrperson: string; beobachter: string; klasse: string; datum: string | null; fach: string; thema: string;
+  ziele_liegen_vor: boolean; bereich: string; kompetenz: number | null;
+  schwerpunkte: FeedbackSchwerpunkt[]; weitere: string; schlussfolgerungen: string;
+};
+export type FeedbackBogen = FeedbackBogenBody & {
+  id: number; plan_id: number; art: "selbst" | "fremd";
+  author_id: number; author_name: string; is_mine: boolean; updated_at: string | null;
+};
+
 export type BingoOut = {
   id: number; code: string; title: string;
   subject: string | null; tags: string[]; description: string | null; max_points: number;
@@ -3528,6 +3540,22 @@ export const api = {
         }),
       remove: (planId: number, class_id: number) =>
         apiFetch<void>(`stundenplaner/${planId}/class-shares/${class_id}`, { method: "DELETE" }),
+    },
+    feedback: {
+      list: (planId: number) => apiFetch<FeedbackBogen[]>(`stundenplaner/${planId}/feedback`),
+      create: (planId: number) => apiFetch<FeedbackBogen>(`stundenplaner/${planId}/feedback`, { method: "POST" }),
+      update: (planId: number, id: number, body: FeedbackBogenBody) =>
+        apiFetch<FeedbackBogen>(`stundenplaner/${planId}/feedback/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+      remove: (planId: number, id: number) =>
+        apiFetch<void>(`stundenplaner/${planId}/feedback/${id}`, { method: "DELETE" }),
+      /** Bogen als PDF/DOCX; Name aus Content-Disposition */
+      export: async (planId: number, id: number, format: "pdf" | "docx"): Promise<{ datei: Blob; name: string }> => {
+        const r = await fetch(`/api/stundenplaner/${planId}/feedback/${id}/export/${format}`, { credentials: "include" });
+        if (!r.ok) throw new Error((await r.text()) || r.statusText);
+        const kopf = r.headers.get("content-disposition") ?? "";
+        const name = decodeURIComponent(/filename\*=UTF-8''([^;]+)/.exec(kopf)?.[1] ?? `stundenfeedback.${format}`);
+        return { datei: await r.blob(), name };
+      },
     },
   },
   // Startseiten-Slideshow (siehe api/routers/slideshow.py)

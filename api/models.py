@@ -1246,6 +1246,38 @@ class LessonPlanClassShare(Base):
     class_: Mapped["Class"] = relationship()
 
 
+class LessonObservation(Base):
+    """Stundenfeedback: »Bogen zur Unterrichtsbeobachtung« nach der Handreichung
+    der Studienseminare Thüringen. Ein Bogen je Person und Planung: die
+    Planungsbesitzerin schreibt die Selbst-, geteilte Lehrkräfte die
+    Fremdeinschätzung. Kopfdaten sind eine Momentaufnahme der Planung beim
+    Anlegen (der Bogen kommt ins Portfolio und darf nicht mitwandern)."""
+    __tablename__ = "lesson_observations"
+    __table_args__ = (UniqueConstraint("plan_id", "author_id", name="uq_lesson_observation_author"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    plan_id: Mapped[int] = mapped_column(ForeignKey("lesson_plans.id", ondelete="CASCADE"), nullable=False, index=True)
+    author_id: Mapped[int] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=False)
+    art: Mapped[str] = mapped_column(String(10), nullable=False)  # "selbst" | "fremd"
+    lehrperson: Mapped[str] = mapped_column(String(200), nullable=False, server_default="")
+    beobachter: Mapped[str] = mapped_column(String(200), nullable=False, server_default="")
+    klasse: Mapped[str] = mapped_column(String(50), nullable=False, server_default="")
+    datum: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    fach: Mapped[str] = mapped_column(String(100), nullable=False, server_default="")
+    thema: Mapped[str] = mapped_column(String(200), nullable=False, server_default="")
+    ziele_liegen_vor: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    bereich: Mapped[str] = mapped_column(String(20), nullable=False, server_default="")
+    kompetenz: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    schwerpunkte: Mapped[list] = mapped_column(JSON, nullable=False, server_default="[]")  # [{text, notiz}]
+    weitere: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    schlussfolgerungen: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+    plan: Mapped["LessonPlan"] = relationship()
+    author: Mapped["Teacher"] = relationship()
+
+
 # ---------------------------------------------------------------------------
 # Student groups (Kurse, Wahlpflicht, A/B-Gruppen — cross-class or intra-class)
 # ---------------------------------------------------------------------------

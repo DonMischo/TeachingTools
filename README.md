@@ -168,7 +168,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **[Auktion](https://github.com/DonMischo/TeachingTools/wiki/Tools#auktion)** — Haussprecher bieten mit Hauspunkten
 - **[Tafelorganizer](https://github.com/DonMischo/TeachingTools/wiki/Tools#tafelorganizer)** — Beamer-Ansicht mit Uhr, Timer und Markdown-Notizen, Widgets skalierbar, Ruhe-Safari als Hintergrund
 - **[Ruhe-Safari](https://github.com/DonMischo/TeachingTools/wiki/Tools#ruhe-safari)** — Lautstärke-Begleiter für den Beamer: in der Stille zeigen sich scheue Tiere, in sieben Sagenwelten und im Zauberland auch 108 animierte Fabelwesen, nach Größe gestaffelt und in ihrem Lebensraum
-- **[Stundenplaner](https://github.com/DonMischo/TeachingTools/wiki/Tools#stundenplaner)** — Verlaufsplanungen mit Material und Export
+- **[Stundenplaner](https://github.com/DonMischo/TeachingTools/wiki/Tools#stundenplaner)** — Verlaufsplanungen mit Material und Export, Stundenfeedback (Thüringer Bogen zur Unterrichtsbeobachtung)
 - **[Methoden-Kompendium](https://github.com/DonMischo/TeachingTools/wiki/Tools#methoden-kompendium)** — über 400 Methoden mit Quellen
 - **[Was kann TT?](https://github.com/DonMischo/TeachingTools/wiki/Tools#was-kann-tt)** — diese Feature-Liste als durchsuchbare Seite
 - **[Curriculinator](https://github.com/DonMischo/TeachingTools/wiki/Tools#curriculinator)** — Schulcurriculum gegen alten und neuen Lehrplan

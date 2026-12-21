@@ -670,6 +670,10 @@ export default function StundenplanerEditor() {
         >
           {lessonIsThisPlan ? "▶ Stunde läuft…" : "▶ Stunde starten"}
         </button>
+        <button onClick={() => router.push(`/stundenplaner/${plan.id}/feedback`)} className="btn-secondary text-sm py-1.5 px-4"
+          title="Bogen zur Unterrichtsbeobachtung (Hospitation)">
+          📝 Stundenfeedback
+        </button>
         {plan.is_owner && (
           <button onClick={() => setShowShare(v => !v)} className="btn-secondary text-sm py-1.5 px-4">
             👥 Teilen {plan.shared_with.length > 0 ? `(${plan.shared_with.length})` : ""}

@@ -1561,6 +1561,7 @@ tools:
       - Werkzeug je Phase einbinden: Spiele, Simulationen, Fragmente (auch einzelne Karte oder Clipping), Links
       - Export als PDF, Word, LaTeX mit Inhaltsverzeichnis und Quellen
       - Spielinhalte im Export mit Aufgaben, Lösungen und DDA-Differenzierung
+      - Stundenfeedback: Bogen zur Unterrichtsbeobachtung nach der Thüringer Handreichung (Studienseminare + Uni Erfurt), Selbst- und Fremdeinschätzung, Kopfdaten und Schwerpunkte aus dem Entwurf vorausgefüllt, Export als PDF/Word
   - id: kompendium
     name: Methoden-Kompendium
     faehigkeiten: {use: [true, false]}
