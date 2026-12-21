@@ -194,7 +194,7 @@ export function TeacherImportSection() {
     <section className="card p-5 flex flex-col gap-4">
       <div className="flex items-center gap-2">
         <h2 className="font-semibold text-sm">Lehrer-CSV-Import</h2>
-        <Hint text={"Spalten: # (Nummer), Nachname, Vorname, E-Mail, Klasse, Rolle. Pflichtfelder: Nachname, Vorname. Nummer wird als stabiler Abgleichschlüssel genutzt, sonst der Name. Klasse leer oder eine bestehende Klasse (dann Klassenleitung). Rolle 'Lehrer' oder 'SPF'. Trennzeichen: Komma, Semikolon oder Tab. Bestehende Lehrkräfte werden nicht gelöscht."} />
+        <Hint text={"Spalten: # (Nummer), Nachname, Vorname, E-Mail, Klasse, Rolle. Pflichtfelder: Nachname, Vorname. Nummer wird als stabiler Abgleichschlüssel genutzt, sonst der Name. Klasse leer oder eine bestehende Klasse (dann Klassenleitung). Rolle 'Lehrer', 'SPF' oder 'Referendare'. Trennzeichen: Komma, Semikolon oder Tab. Bestehende Lehrkräfte werden nicht gelöscht."} />
       </div>
       <div className="flex gap-3 items-center flex-wrap">
         <label className="btn-primary text-sm py-2 px-4 cursor-pointer">

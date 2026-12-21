@@ -51,6 +51,7 @@ def ensure_sportfest_disciplines():
 _TEACHER_ROLES = [
     ("Lehrer", True),
     ("SPF", False),
+    ("Referendare", True),
 ]
 
 

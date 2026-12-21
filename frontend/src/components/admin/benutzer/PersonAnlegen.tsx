@@ -89,6 +89,7 @@ export function PersonAnlegen({ classes, onFertig }: {
                 <option value="">— keine —</option>
                 <option value="Lehrer">Lehrer</option>
                 <option value="SPF">SPF</option>
+                <option value="Referendare">Referendare</option>
               </select>
             </label>
           </>
