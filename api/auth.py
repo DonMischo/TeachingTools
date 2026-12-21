@@ -9,6 +9,7 @@ import jwt
 from jwt import PyJWTError as JWTError
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from .database import get_db
 from .models import Teacher, Student, RevokedToken, SchoolSettings
@@ -228,6 +229,48 @@ def decode_guest_token(token: str, code: str, db: Session | None = None) -> Gues
     if db is not None and guest_access_restarted(db, code, payload.get("gen")):
         return None
     return Guest(id=sub, name=payload.get("name") or "Gast", scope=code)
+
+
+# ── Beamer-Modus ────────────────────────────────────────────────────────────
+# Persönliche Installation (TT_BEAMER=1): wer diesen Rechner bedient, ist die
+# Lehrkraft. Das Konto hat kein Passwort; angemeldet wird es nur über
+# /api/auth/me (routers/auth.py), und nur für Anfragen an localhost.
+
+BEAMER_USERNAME = "beamer"
+BEAMER_TOKEN_MINUTES = 60 * 24 * 365
+
+_LOOPBACK = {"localhost", "127.0.0.1", "[::1]"}
+
+
+def _hostname(value: str) -> str:
+    host = value.split(",")[0].strip().lower()
+    if host.startswith("["):
+        return host.split("]")[0] + "]"
+    return host.split(":")[0]
+
+
+def request_is_local(request: Request) -> bool:
+    """True, wenn die Anfrage an localhost ging. Auch der weitergereichte Host
+    zählt: zeigt der Name einer fremden Seite per DNS-Rebinding auf 127.0.0.1,
+    steht er im Host-Kopf, und die Seite bekäme sonst das Konto."""
+    hosts = [h for h in (request.headers.get("host"), request.headers.get("x-forwarded-host")) if h]
+    return bool(hosts) and all(_hostname(h) in _LOOPBACK for h in hosts)
+
+
+def beamer_teacher(db: Session) -> Teacher:
+    """Die lokale Lehrkraft des Beamer-Modus; beim ersten Aufruf angelegt."""
+    t = db.query(Teacher).filter(Teacher.username == BEAMER_USERNAME).first()
+    if t is None:
+        t = Teacher(first_name="", last_name="Beamer", username=BEAMER_USERNAME,
+                    active=True, role="admin")
+        db.add(t)
+        try:
+            db.commit()
+        except IntegrityError:  # zwei Tabs gleichzeitig beim ersten Start
+            db.rollback()
+            return db.query(Teacher).filter(Teacher.username == BEAMER_USERNAME).one()
+        db.refresh(t)
+    return t
 
 
 def _resolve_token(

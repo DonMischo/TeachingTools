@@ -55,6 +55,8 @@ async function start() {
   const appPort = Number(env.APP_PORT || 1339);
   const apiPort = Number(env.API_PORT || 8000);
   const dbPort = Number(env.DB_PORT || 5435);
+  // Beamer-Modus (install.sh --beamer): ohne Anmeldung, nur auf 127.0.0.1.
+  const beamer = env.TT_BEAMER === "1";
   const children = [];
   let pg = null;
   let stopping = false;
@@ -88,7 +90,7 @@ async function start() {
       root: ROOT,
       cwd: STATE,
       port: apiPort,
-      env: { DATABASE_URL: pg.url, SECRET_KEY: env.SECRET_KEY || "", SECRET_KEY_ALT: env.SECRET_KEY_ALT || "" },
+      env: { DATABASE_URL: pg.url, SECRET_KEY: env.SECRET_KEY || "", SECRET_KEY_ALT: env.SECRET_KEY_ALT || "", TT_BEAMER: beamer ? "1" : "0" },
       log,
     });
     children.push(api);
@@ -111,6 +113,7 @@ async function start() {
         API_PORT: String(apiPort),
         NEXT_SKIP_TYPECHECK: env.NEXT_SKIP_TYPECHECK || "1",
         HOST_IP: env.HOST_IP || lanIp() || "",
+        ...(beamer ? { LISTEN_HOST: "127.0.0.1" } : {}),
       },
     });
     pipe(web, "web", log);
@@ -125,7 +128,7 @@ async function start() {
     await waitForPort(appPort, 30 * 60 * 1000);
     log("");
     log("TT - Teaching Tools läuft:");
-    log(`  Frontend  >  http://${lanIp() || "localhost"}:${appPort}`);
+    log(`  Frontend  >  http://${beamer ? "localhost" : lanIp() || "localhost"}:${appPort}${beamer ? "  (nur dieser Rechner, ohne Anmeldung)" : ""}`);
     log(`  API docs  >  http://localhost:${apiPort}/docs`);
     log("Beenden mit Strg+C oder stop.bat / ./stop.sh");
   } catch (e) {

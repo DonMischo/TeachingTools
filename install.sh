@@ -23,10 +23,13 @@ OS="$(uname -s)"
 SUDO=""
 NEEDS_RELOGIN=0
 NATIVE=0
+BEAMER=0
 for arg in "$@"; do
   case "$arg" in
     --no-docker) NATIVE=1 ;;
-    *) err "Unknown option: $arg (only --no-docker)"; exit 1 ;;
+    # Beamer only: this machine, no login, not reachable from the network (implies --no-docker)
+    --beamer) NATIVE=1; BEAMER=1 ;;
+    *) err "Unknown option: $arg (--no-docker or --beamer)"; exit 1 ;;
   esac
 done
 
@@ -285,6 +288,7 @@ fi
 # 6a. Without Docker: Python venv + launcher packages, then start in the background
 if [ "$NATIVE" -eq 1 ]; then
   set_env_var TT_MODE native
+  set_env_var TT_BEAMER "$BEAMER"
   if [ ! -x .venv/bin/python ]; then
     log "Creating Python environment (.venv)..."
     python3 -m venv .venv

@@ -23,6 +23,8 @@ const PORT = parseInt(process.env.PORT || "1339");
 const NEXT_PORT = parseInt(process.env.NEXT_PORT || "3000");
 const API_HOST = process.env.API_HOST || "127.0.0.1";
 const API_PORT = parseInt(process.env.API_PORT || "8000");
+// Beamer-Modus (desktop/native.js): nur 127.0.0.1, im Netz nicht erreichbar.
+const LISTEN_HOST = process.env.LISTEN_HOST || "";
 
 // Walk a directory and return the newest mtime found
 function newestMtime(dir, extensions = [".ts", ".tsx", ".js", ".json", ".css"]) {
@@ -99,7 +101,7 @@ if (needsBuild()) {
 }
 
 // Start Next.js production server
-const nextProc = spawn("npx", ["next", "start", "-p", String(NEXT_PORT)], {
+const nextProc = spawn("npx", ["next", "start", "-p", String(NEXT_PORT), ...(LISTEN_HOST ? ["-H", LISTEN_HOST] : [])], {
   stdio: "inherit",
   shell: process.platform === "win32",
 });
@@ -143,6 +145,8 @@ const server = http.createServer((req, res) => {
     // Namen tragen, nicht die LAN-IP. null lässt die Seiten window.location nehmen.
     const host = (req.headers.host || "").replace(/:\d+$/, "");
     if (/[a-z]/i.test(host) && host !== "localhost") { respond(null); return; }
+    // Nur dieser Rechner: keine LAN-Adresse anbieten, die niemand erreicht.
+    if (LISTEN_HOST) { respond(null); return; }
     // Prefer HOST_IP injected by start.bat via docker-compose environment
     if (process.env.HOST_IP) { respond(process.env.HOST_IP); return; }
     const local = getLanIp();
@@ -173,7 +177,7 @@ function waitForNext(onReady) {
 }
 
 waitForNext(() => {
-  server.listen(PORT, () => {
+  server.listen(PORT, ...(LISTEN_HOST ? [LISTEN_HOST] : []), () => {
     console.log(`TT - Teaching Tools listening on http://localhost:${PORT}`);
     console.log(`  → HTTP proxied to Next.js :${NEXT_PORT}`);
     console.log(`  → WS /api/** proxied to FastAPI ${API_HOST}:${API_PORT}`);

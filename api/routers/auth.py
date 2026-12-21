@@ -10,6 +10,7 @@ from ..models import Teacher, Student
 from ..schemas import LoginRequest, PasswordChange, TokenOut, TeacherOut, StudentOut, MeOut
 from ..auth import (
     verify_password, hash_password, create_access_token, get_current_user,
+    get_current_user_optional, beamer_teacher, request_is_local, BEAMER_TOKEN_MINUTES,
     revoke_token_from_request, create_device_token, device_is_trusted, DEVICE_TRUST_DAYS,
     student_token_minutes,
 )
@@ -208,7 +209,10 @@ def logout(request: Request, response: Response, db: Session = Depends(get_db)):
 
 
 @router.get("/me", response_model=MeOut)
-def me(user=Depends(get_current_user), db: Session = Depends(get_db)):
+def me(request: Request, response: Response, user=Depends(get_current_user_optional),
+       db: Session = Depends(get_db)):
+    if user is None:
+        user = _beamer_login(request, response, db)
     if isinstance(user, Teacher):
         return MeOut(user_type="teacher", teacher=_teacher_out(user))
     # Sich selbst sieht man ausgeschrieben — den eigenen Namen kennt man. Was
@@ -220,6 +224,19 @@ def me(user=Depends(get_current_user), db: Session = Depends(get_db)):
 # ---------------------------------------------------------------------------
 # Internal helpers
 # ---------------------------------------------------------------------------
+
+def _beamer_login(request: Request, response: Response, db: Session) -> Teacher:
+    """Beamer-Modus: ohne (gültige) Anmeldung die lokale Lehrkraft anmelden.
+    Ein echtes Cookie statt einer Ausnahme in get_current_user: so gilt die
+    Anmeldung nur für diesen Browser, nicht für jede Seite, die localhost anfragt."""
+    if not settings.tt_beamer or not request_is_local(request):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
+    teacher = beamer_teacher(db)
+    token = create_access_token({"sub": str(teacher.id), "type": "teacher"}, minutes=BEAMER_TOKEN_MINUTES)
+    response.set_cookie(key=_COOKIE_NAME, value=token, httponly=True, samesite="lax",
+                        max_age=BEAMER_TOKEN_MINUTES * 60)
+    return teacher
+
 
 def _student_self(db: Session, student: Student) -> StudentOut:
     """Der eigene Datensatz: voller Name, kein Geburtsdatum."""

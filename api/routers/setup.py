@@ -6,6 +6,7 @@ from ..database import get_db
 from ..models import Teacher
 from ..schemas import TeacherOut, TokenOut
 from ..auth import hash_password, create_access_token
+from ..config import settings
 
 router = APIRouter(prefix="/api/setup", tags=["setup"])
 
@@ -16,7 +17,14 @@ class CreateAdminRequest(BaseModel):
 
 
 def _admin_exists(db: Session) -> bool:
-    return db.query(Teacher).filter(Teacher.role == "admin").first() is not None
+    # Im Beamer-Modus gibt es die lokale Lehrkraft, ein erster Admin entfällt.
+    # Sonst zählen nur Admins mit Passwort: das Konto »beamer« (ohne Passwort)
+    # kann sich nach dem Abschalten des Modus nicht mehr anmelden.
+    if settings.tt_beamer:
+        return True
+    return db.query(Teacher).filter(
+        Teacher.role == "admin", Teacher.password_hash.isnot(None),
+    ).first() is not None
 
 
 @router.get("/status")

@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     # school_settings.guest_token_minutes und ist im Admin einstellbar; diese
     # Zahl gilt nur, solange es die Zeile noch nicht gibt.
     guest_token_expire_minutes: int = 90  # QR/join-link guests: one session
+    # Beamer-Modus (TT_BEAMER=1): persönliche Installation nur für diesen Rechner.
+    # /api/auth/me meldet ohne Anmeldung die lokale Lehrkraft »beamer« an. Nur
+    # zusammen mit Servern, die allein auf 127.0.0.1 lauschen (Installer, native.js).
+    tt_beamer: bool = False
 
     class Config:
         env_file = ".env"
