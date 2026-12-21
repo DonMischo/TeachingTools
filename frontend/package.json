@@ -41,7 +41,7 @@
     "jspdf": "^4.2.1",
     "jsqr": "^1.4.0",
     "jszip": "^3.10.1",
-    "katex": "^0.17.0",
+    "katex": "^0.19.1",
     "lucide-react": "^0.460.0",
     "maplibre-gl": "^6.11.2",
     "markdown-it": "^14.3.3",
