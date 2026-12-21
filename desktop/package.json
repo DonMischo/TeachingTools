@@ -19,7 +19,7 @@
     "pg": "^8.13.0"
   },
   "devDependencies": {
-    "electron": "^42.3.3",
+    "electron": "^45.8.2",
     "electron-builder": "^26.8.1"
   }
 }
