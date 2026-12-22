@@ -71,7 +71,7 @@ export function Rechenpapier({ ablauf, onErgebnis, onLoesung }: { ablauf: Ablauf
             return (
               <button key={`u${k}`} type="button" className="absolute flex items-center justify-center" aria-label={`Übertrag Spalte ${c}: ${n ? `${vz}${n}` : "leer"}`}
                 style={{ left: `${c * ZELLE}rem`, top: `${r * ZELLE}rem`, width: `${ZELLE}rem`, height: `${ZELLE}rem` }}
-                onClick={() => setKreise(x => ({ ...x, [k]: (n + 1) % 4 }))}>
+                onClick={() => setKreise(x => ({ ...x, [k]: (n + 1) % 10 }))}>
                 <span className={`flex items-center justify-center rounded-full border-2 size-7 text-sm font-black ${n ? "border-bad text-bad bg-bad/10" : "border-dashed border-line text-transparent hover:border-bad/50"}`}>{vz}{n || 1}</span>
               </button>
             );
