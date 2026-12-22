@@ -615,6 +615,25 @@ export type WettkampfMatch = {
 
 export type ParticipantStats = { w: number; d: number; l: number; gf: number; ga: number; gd: number; pts: number };
 
+export interface WettkampfPlatzierung {
+  participant_id: number;
+  name: string;
+  class_name: string | null;
+  /** Wertung im Klartext, z. B. »Gesamt« oder »Klassenstufe 7 Mädchen« */
+  wertung: string;
+  platz: number | null;
+  teilnehmende: number;
+}
+
+export interface WettkampfUrkunden {
+  id: number;
+  title: string;
+  description: string | null;
+  type: string;
+  created_at: string;
+  platzierungen: WettkampfPlatzierung[];
+}
+
 export type WettkampfOut = {
   id: number;
   title: string;
@@ -3430,6 +3449,8 @@ export const api = {
       apiFetch<{ awarded: { participant: WettkampfParticipant; stage: WettkampfStageIn | null; points: number }[]; class_awarded: { name: string; rank: number; stats: { w: number; d: number; l: number; gf: number; ga: number; gd: number; pts: number }; points: number }[] }>(
         "wettkampf/" + id + "/results", { method: "GET" }
       ),
+    /** Platz jeder Person in jeder Wertung, für die Urkunden (nur abgeschlossene, nur Lehrkräfte). */
+    urkunden: (id: number) => apiFetch<WettkampfUrkunden>(`wettkampf/${id}/urkunden`),
     finishWithPoints: (id: number, manualPoints: { participant_id: number; points: number }[]) =>
       apiFetch<{ awarded: { participant: WettkampfParticipant; stage: WettkampfStageIn | null; points: number }[]; class_awarded?: { name: string; rank: number; stats: { w: number; d: number; l: number; gf: number; ga: number; gd: number; pts: number }; points: number }[] }>(
         "wettkampf/" + id + "/finish", { method: "POST", body: JSON.stringify({ manual_points: manualPoints }) }

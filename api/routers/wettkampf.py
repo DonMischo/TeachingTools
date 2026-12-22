@@ -1327,6 +1327,52 @@ def get_wettkampf_results(wid: int, db: Session = Depends(get_db), _=Depends(get
     return w.result or _compute_awards(w)[0]
 
 
+def _klartext(label: str) -> str:
+    """Pool label for print (the PDF font has no ♂/♀): 'Stufe 7 ♀' → 'Klassenstufe 7 Mädchen'."""
+    t = label.replace("♂", "Jungen").replace("♀", "Mädchen")
+    t = t.replace("(Männlich)", "Jungen").replace("(Weiblich)", "Mädchen")
+    return re.sub(r"^Stufe ", "Klassenstufe ", t)
+
+
+@router.get("/api/wettkampf/{wid}/urkunden")
+def get_wettkampf_urkunden(wid: int, db: Session = Depends(get_db), _=Depends(get_current_teacher)):
+    """Every participant's place in every ranking pool, for the certificates.
+    Computed on read with the same ranking as the points, so it also works for
+    Wettkämpfe finished before this existed."""
+    w = db.get(Wettkampf, wid)
+    if not w:
+        raise HTTPException(404, "Wettkampf nicht gefunden")
+    if w.status != "finished":
+        raise HTTPException(409, "Wettkampf ist noch nicht abgeschlossen")
+    if w.wertungen:
+        pools = [pool for wert in w.wertungen for pool in _wertung_pools(w, wert["art"])]
+    else:
+        pools = [(c["label"], c["participants"]) for c in _get_ranking_contexts(w)]
+    platzierungen, seen = [], set()
+    for label, members in pools:
+        if not members or label in seen:
+            continue
+        seen.add(label)
+        ranks = _compute_ranks_for_pool(w, members)
+        for p in members:
+            platzierungen.append({
+                "participant_id": p.id,
+                "name": p.name,
+                "class_name": p.class_.display_name if p.class_ else None,
+                "wertung": _klartext(label),
+                "platz": ranks.get(p.id),
+                "teilnehmende": len(members),
+            })
+    return {
+        "id": w.id,
+        "title": w.title,
+        "description": w.description,
+        "type": w.type,
+        "created_at": w.created_at.isoformat(),
+        "platzierungen": platzierungen,
+    }
+
+
 @router.post("/api/wettkampf/{wid}/finish")
 def finish_wettkampf(
     wid: int,

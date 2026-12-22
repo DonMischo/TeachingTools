@@ -527,3 +527,51 @@ class TestWertungen:
                        headers=auth(teacher_token))
         assert r.status_code == 200 and r.json()["wertungen"][0]["punkte"] == [9]
         _generate(client, teacher_token, wid)
+
+
+class TestUrkunden:
+    """Platzierungen je Wertung für die Urkunden, beim Lesen berechnet."""
+
+    def _rr(self, client, token, wertungen, teilnehmer):
+        return TestWertungen._rr(self, client, token, wertungen, teilnehmer)[0]
+
+    def _get(self, client, token, wid):
+        r = client.get(f"/api/wettkampf/{wid}/urkunden", headers=auth(token))
+        assert r.status_code == 200, r.text
+        return {(e["name"], e["wertung"]): (e["platz"], e["teilnehmende"]) for e in r.json()["platzierungen"]}
+
+    def test_not_finished_is_409(self, client, teacher_token):
+        w = _create_wettkampf(client, teacher_token)
+        r = client.get(f"/api/wettkampf/{w['id']}/urkunden", headers=auth(teacher_token))
+        assert r.status_code == 409
+
+    def test_places_per_wertung(self, client, teacher_token):
+        wid = self._rr(client, teacher_token, [
+            {"art": "gesamt", "punkte": [100, 60], "trost": 5},
+            {"art": "gruppe", "punkte": [30], "trost": 2},
+        ], [("A", "X", None), ("B", "Y", None), ("C", "X", None), ("D", "Y", None)])
+        r = client.get(f"/api/wettkampf/{wid}/urkunden", headers=auth(teacher_token)).json()
+        assert r["title"] == "Test WK"
+        got = self._get(client, teacher_token, wid)
+        assert got[("A", "Gesamt")] == (1, 4)
+        assert got[("D", "Gesamt")] == (4, 4)
+        assert got[("C", "Gruppe X")] == (2, 2)
+        assert got[("B", "Gruppe Y")] == (1, 2)
+        assert len(got) == 8
+
+    def test_gender_labels_are_words(self, client, teacher_token):
+        wid = self._rr(client, teacher_token, [
+            {"art": "gesamt_mf", "punkte": [50], "trost": 1},
+        ], [("A", None, "m"), ("B", None, "m"), ("C", None, "f"), ("D", None, "f")])
+        got = self._get(client, teacher_token, wid)
+        assert got == {("A", "Gesamt Jungen"): (1, 2), ("B", "Gesamt Jungen"): (2, 2),
+                       ("C", "Gesamt Mädchen"): (1, 2), ("D", "Gesamt Mädchen"): (2, 2)}
+
+    def test_knockout_winner_and_finalist(self, client, teacher_token):
+        wid, ps, data = _simple_ko_setup(client, teacher_token, ["A", "B"])
+        m = data["matches"][0]
+        _set_result(client, teacher_token, wid, m["id"], m["p1"]["id"])
+        client.post(f"/api/wettkampf/{wid}/finish", headers=auth(teacher_token))
+        got = self._get(client, teacher_token, wid)
+        assert got[(m["p1"]["name"], "Gesamt")] == (1, 2)
+        assert got[(m["p2"]["name"], "Gesamt")] == (2, 2)
