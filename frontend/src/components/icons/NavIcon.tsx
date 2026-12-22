@@ -6,7 +6,7 @@ export type NavKey =
   | "home" | "caputh" | "sportundspiele" | "haeuser" | "klassen"
   | "schreibraum" | "barometer" | "auction" | "bingo" | "exit-ticket" | "classroom"
   | "tools" | "aktivitaeten" | "simulationen" | "kalender" | "fragmente" | "erfolge"
-  | "admin" | "punkte" | "user" | "login" | "tickets" | "wiki";
+  | "admin" | "punkte" | "user" | "login" | "tickets" | "wiki" | "sitzungen";
 
 const ERFOLGE_GLYPH = (
   <svg viewBox="0 0 20 20" fill="none" width="18" height="18">
@@ -32,6 +32,15 @@ const TICKETS_GLYPH = (
       fill="currentColor" fillOpacity=".15" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
     <path d="M12.5 4.5v11" stroke="currentColor" strokeWidth="1.1" strokeDasharray="1.4 1.4"/>
     <path d="M6 8h4M6 11h3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
+  </svg>
+);
+
+/* Meine Sitzungen: Liste mit Häkchen */
+const SITZUNGEN_GLYPH = (
+  <svg viewBox="0 0 20 20" fill="none" width="18" height="18">
+    <rect x="2.5" y="3" width="15" height="14" rx="1.8" fill="currentColor" fillOpacity=".15" stroke="currentColor" strokeWidth="1.3"/>
+    <path d="M5 7l1 1 1.8-2M5 11.5l1 1 1.8-2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M10 7h5M10 11.5h5M5.5 15h9.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
   </svg>
 );
 
@@ -355,6 +364,7 @@ const FANTASY: Record<NavKey, React.ReactElement> = {
   erfolge: ERFOLGE_GLYPH,
   tickets: TICKETS_GLYPH,
   wiki: WIKI_GLYPH,
+  sitzungen: SITZUNGEN_GLYPH,
 };
 
 /* ── Cyberpunk SVG icons (angular, circuit feel) ────────────────────────── */
@@ -490,6 +500,7 @@ const CYBER: Record<NavKey, React.ReactElement> = {
   erfolge: ERFOLGE_GLYPH,
   tickets: TICKETS_GLYPH,
   wiki: WIKI_GLYPH,
+  sitzungen: SITZUNGEN_GLYPH,
 };
 
 /* ── Emoji fallback set ─────────────────────────────────────────────────── */
@@ -513,6 +524,7 @@ const EMOJI: Record<NavKey, string> = {
   erfolge:        "🏅",
   tickets:        "🎫",
   wiki:           "📖",
+  sitzungen:      "📋",
   admin:          "🧙",
   punkte:         "⭐",
   user:           "👤",

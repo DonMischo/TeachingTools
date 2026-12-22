@@ -81,6 +81,13 @@ describe("Sidebar — navigation", () => {
     expect(screen.getByTitle("Erfolge").closest("a")).toHaveAttribute("href", "/erfolge");
   });
 
+  it("führt Lehrkräfte zu »Meine Sitzungen«", async () => {
+    alsLehrkraft();
+    await act(async () => { renderSidebar(); });
+    await waitFor(() => expect(screen.getByTitle("Meine Sitzungen")).toBeInTheDocument());
+    expect(screen.getByTitle("Meine Sitzungen").closest("a")).toHaveAttribute("href", "/sitzungen");
+  });
+
   it("hides admin link when not logged in as admin", async () => {
     alsLehrkraft();
     await act(async () => { renderSidebar(); });

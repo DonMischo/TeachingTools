@@ -64,6 +64,13 @@ kern:
       - "Endet von selbst nach 90 Minuten oder wenn die Sitzung schließt; ohne Server bleibt der Stand bis zum Ende, das Schwarzbild zwei Minuten"
       - Zweite Lehrkraft wird vor dem Übernehmen gefragt; Admins können jede Stunde beenden
       - "Grenzen: sperrt TT, nicht das Gerät (andere Tabs und Programme bleiben, Tab schließen beendet das Schwarzbild); Gäste ohne Konto und Abgemeldete sind nicht gebunden"
+  - id: meine-sitzungen
+    name: Meine Sitzungen
+    kann:
+      - Alle eigenen und mit mir geteilten Sitzungen aller Werkzeuge auf einer Seite (/sitzungen, 📋 in der Seitenleiste, nur Lehrkräfte)
+      - Filter offen/beendet/alle und nach Werkzeug; Öffnen führt zur Host-Seite bzw. zum Werkzeug
+      - Mehrfachauswahl zum Schließen (nur Sitzungen ohne Nebenwirkung, also nicht Caputh oder Bingo) und zum Löschen (nur eigene)
+      - Löschen erst nach Eintippen von »löschen«; nimmt Teilnehmende, Antworten und Freigaben mit
   - id: erfolge
     name: Erfolge (Übersicht)
     kann:

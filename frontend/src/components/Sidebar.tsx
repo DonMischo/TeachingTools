@@ -25,6 +25,7 @@ const NAV_MAIN: { tab: string; label: string; href: string }[] = [
   { tab: "aktivitaeten",   label: "Aktivitäten",       href: "/aktivitaeten" },
   { tab: "simulationen",   label: "Simulationen",      href: "/simulationen" },
   { tab: "tools",          label: "Tools",             href: "/tools" },
+  { tab: "sitzungen",      label: "Meine Sitzungen",   href: "/sitzungen" },
   { tab: "klassen",        label: "Klassenverwaltung", href: "/klassen" },
   { tab: "kalender",       label: "Kalender",          href: "/kalender" },
   { tab: "fragmente",      label: "Fragmente",         href: "/fragmente" },
@@ -270,6 +271,7 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
             // Tools stays teacher/admin-only; Klassenverwaltung also shows for a
             // granted Klassensprecher (canSeeKlassen).
             if (tab === "tools" && auth?.role === "student") return false;
+            if (tab === "sitzungen" && auth?.role !== "teacher" && auth?.role !== "admin") return false;
             if (tab === "klassen" && !canSeeKlassen) return false;
             // Fragmente respects tool availability; shown optimistically until resolved.
             if (tab === "fragmente" && availReady && !canUse("fragmente", "use")) return false;

@@ -1754,6 +1754,13 @@ export type PlaySessionRow = {
   geteilt?: boolean;
   /** Mit wie vielen Kolleg·innen die Besitzerin die Sitzung teilt */
   freigaben?: number;
+  /** Vorbei: geschlossen oder Spiel beendet */
+  beendet?: boolean;
+  /** Einfach zu schließen, ohne Nebenwirkungen (Bingo verteilt beim Schließen Punkte: nein) */
+  schliessbar?: boolean;
+  /** Werkzeug einer Werkzeugsitzung, z. B. »🧮 Abakus«, und sein Bereich (simulationen, tools …) */
+  werkzeug?: string | null;
+  bereich?: string | null;
 };
 
 /** Eine Kollegin, mit der eine Sitzung geteilt ist (api/routers/play.py). */
@@ -1865,6 +1872,11 @@ export const api = {
         `play/sessions/${encodeURIComponent(code)}/reopen?tool=${encodeURIComponent(tool)}`, { method: "POST" }),
     /** Alle mit mir geteilten Sitzungen über alle Werkzeuge (Vertretung). */
     geteilt: () => apiFetch<PlaySessionRow[]>("play/geteilt"),
+    /** Meine Sitzungen: eigene und mit mir geteilte, über alle Werkzeuge, neueste zuerst. */
+    meine: () => apiFetch<PlaySessionRow[]>("play/meine"),
+    /** Löschen samt Teilnehmenden und Antworten — nur die Besitzerin. */
+    loeschen: (tool: string, code: string) =>
+      apiFetch<void>(`play/sessions/${encodeURIComponent(code)}?tool=${encodeURIComponent(tool)}`, { method: "DELETE" }),
     /** Mit wem die eigene Sitzung geteilt ist — nur für die Besitzerin. */
     freigaben: (tool: string, code: string) =>
       apiFetch<SitzungFreigabe[]>(

@@ -7,6 +7,9 @@
  *
  * Die Komponente kennt die Werkzeuge nicht: Aufrufer liefern Einträge und bauen
  * die Aktionen mit `SitzungAktion`.
+ *
+ * Mit `auswahl` bekommt jede Zeile ein Kästchen und der Kopf »alle«; was mit
+ * der Auswahl geschieht (Schließen, Löschen …), legt der Aufrufer in `kopf` ab.
  */
 import { useState, type ReactNode } from "react";
 import { ScopeSelect, type Scope } from "@/components/ScopeSelect";
@@ -16,6 +19,8 @@ export type SitzungTon = "live" | "wartet" | "aus";
 export type SitzungEintrag = {
   /** Beitritts-Code, zugleich der React-Key */
   code: string;
+  /** Eigener Schlüssel, wo Codes mehrerer Werkzeuge in einer Liste stehen (Codes sind nur je Werkzeug eindeutig) */
+  key?: string;
   status?: { label: string; ton: SitzungTon } | null;
   /** Klasse bzw. Kurs, als Pille */
   klasse?: string | null;
@@ -72,7 +77,10 @@ export function SitzungNeu({ onStart, laeuft, mitKlasse = true, ohneKlasse, labe
   );
 }
 
-export function SitzungListe({ eintraege, titel = "Sitzungen", leer = "Noch keine Sitzungen.", laedt, neu, kopf, text }: {
+/** Mehrfachauswahl: Schlüssel (`key` bzw. `code`) der angehakten Zeilen */
+export type SitzungAuswahl = { keys: Set<string>; setzen: (keys: Set<string>) => void };
+
+export function SitzungListe({ eintraege, titel = "Sitzungen", leer = "Noch keine Sitzungen.", laedt, neu, kopf, text, auswahl }: {
   eintraege: SitzungEintrag[];
   titel?: ReactNode;
   leer?: ReactNode;
@@ -83,11 +91,25 @@ export function SitzungListe({ eintraege, titel = "Sitzungen", leer = "Noch kein
   kopf?: ReactNode;
   /** Erklärung unter dem Titel */
   text?: ReactNode;
+  auswahl?: SitzungAuswahl;
 }) {
+  const schluessel = (s: SitzungEintrag) => s.key ?? s.code;
+  const alleKeys = eintraege.map(schluessel);
+  const alleAn = alleKeys.length > 0 && alleKeys.every(k => auswahl?.keys.has(k));
+  const umschalten = (k: string) => {
+    if (!auswahl) return;
+    const neu = new Set(auswahl.keys);
+    if (neu.has(k)) neu.delete(k); else neu.add(k);
+    auswahl.setzen(neu);
+  };
   return (
     <section className="card p-4 flex flex-col gap-3" aria-label="Sitzungen">
       {neu && <><SitzungNeu {...neu} /><div className="border-t border-line" /></>}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-wrap">
+        {auswahl && eintraege.length > 0 && (
+          <input type="checkbox" checked={alleAn} aria-label="Alle auswählen" className="accent-accent"
+            onChange={() => auswahl.setzen(alleAn ? new Set() : new Set(alleKeys))} />
+        )}
         <h2 className="font-semibold text-sm flex-1">{titel}</h2>
         {kopf}
       </div>
@@ -99,8 +121,12 @@ export function SitzungListe({ eintraege, titel = "Sitzungen", leer = "Noch kein
       ) : (
         <ul className="divide-y divide-line">
           {eintraege.map(s => (
-            <li key={s.code} aria-current={s.gewaehlt || undefined}
+            <li key={schluessel(s)} aria-current={s.gewaehlt || undefined}
               className={`py-2 flex items-center gap-3 flex-wrap ${s.gewaehlt ? "bg-accent/5 -mx-2 px-2 rounded-lg" : ""}`}>
+              {auswahl && (
+                <input type="checkbox" checked={auswahl.keys.has(schluessel(s))} onChange={() => umschalten(schluessel(s))}
+                  aria-label={`Sitzung ${s.code} auswählen`} className="accent-accent" />
+              )}
               {s.status && (
                 <span className={`text-xs px-2 py-0.5 rounded-full border ${TON[s.status.ton]}`}>{s.status.label}</span>
               )}

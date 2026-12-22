@@ -154,12 +154,27 @@ class SessionRow(BaseModel):
     geteilt: bool = False
     # Mit wie vielen Kolleg·innen die Besitzerin die Sitzung teilt
     freigaben: int = 0
+    # Für »Meine Sitzungen«: vorbei (geschlossen oder Spiel beendet), einfach
+    # zu schließen (ohne Nebenwirkungen), und welches Werkzeug genau
+    beendet: bool = False
+    schliessbar: bool = False
+    werkzeug: str | None = None
+    bereich: str | None = None
 
 
 def _row(tool: JoinCodeTool, session, teacher: Teacher, geteilt: bool = False) -> SessionRow:
+    from ..tool_catalog import BY_SLUG
+    from ..unterricht import ENDSTATUS
+
     status = getattr(session, "status", None)
     created = getattr(session, "created_at", None)
+    ende = tool.closed_status or ENDSTATUS.get(tool.key)
+    katalog = BY_SLUG.get(getattr(session, "tool_slug", None) or "")
     return SessionRow(
+        beendet=ende is not None and status == ende,
+        schliessbar=tool.closable,
+        werkzeug=katalog.label if katalog else None,
+        bereich=katalog.surface if katalog else None,
         tool=tool.key,
         label=tool.label,
         code=getattr(session, tool.column),
@@ -265,6 +280,47 @@ def mit_mir_geteilt(db: Session = Depends(get_db), current: Teacher = Depends(ge
         out += [_row(entry, r, current, geteilt=True) for r in _geteilte(db, entry, current)]
     out.sort(key=lambda r: r.created_at or "", reverse=True)
     return out
+
+
+# ── Meine Sitzungen: alle Werkzeuge auf einer Seite ─────────────────────────
+#
+# Persönlich, auch für Admins: nur die eigenen und die mit mir geteilten —
+# sonst träfe »alle auswählen, löschen« die Sitzungen der Kolleg·innen.
+# Pinnwände, Curriculum-Pläne und Schreibräume sind keine Stundensitzungen.
+MEINE_TOOLS = ("caputh", "bingo", "exit-ticket", "barometer", "auction", "exitgame",
+               "lueckentext", "wettschreiben", "simulation")
+
+
+@router.get("/meine", response_model=list[SessionRow])
+def meine_sitzungen(db: Session = Depends(get_db), current: Teacher = Depends(get_current_teacher)):
+    out = []
+    for key in MEINE_TOOLS:
+        entry = BY_KEY[key]
+        eigene = db.query(entry.model).filter(getattr(entry.model, entry.owner_column) == current.id).all()
+        out += [_row(entry, r, current) for r in eigene]
+        out += [_row(entry, r, current, geteilt=True) for r in _geteilte(db, entry, current)]
+    out.sort(key=lambda r: r.created_at or "", reverse=True)
+    return out
+
+
+@router.delete("/sessions/{code}", status_code=204)
+def delete_session(code: str, tool: str, db: Session = Depends(get_db),
+                   current: Teacher = Depends(get_current_teacher)):
+    """Sitzung samt Teilnehmenden und Antworten löschen — nur die Besitzerin
+    (oder ein Admin); eine geteilte Sitzung gehört der Kollegin nicht."""
+    if tool not in MEINE_TOOLS:
+        raise HTTPException(400, "Hier lassen sich nur Sitzungen löschen.")
+    entry, session = _sitzung_oder_404(tool, code, db)
+    if current.role != "admin" and not ist_besitzer(tool, session, current):
+        raise HTTPException(403, "Löschen kann nur, wem die Sitzung gehört.")
+    echt = getattr(session, entry.column)
+    # Wie retention.py: als DELETE statt über die ORM, das ON DELETE CASCADE
+    # der Kindtabellen nimmt Teilnehmer, Antworten und Stände mit.
+    db.query(entry.model).filter(entry.model.id == session.id).delete(synchronize_session=False)
+    # Freigaben hängen am Code, nicht an der Zeile: ein später neu vergebener
+    # Code darf der Kollegin keine fremde Sitzung öffnen.
+    db.query(SitzungFreigabe).filter_by(tool=entry.key, code=echt).delete(synchronize_session=False)
+    db.commit()
 
 
 def _own_session(tool: str, code: str, db: Session, current: Teacher):
