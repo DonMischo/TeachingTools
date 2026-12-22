@@ -43,6 +43,8 @@ vi.mock("@/components/karten/KartenAnsicht", () => ({
 }));
 vi.mock("@/components/karten/UebenListe", () => ({ default: () => <div>Üben-Liste</div> }));
 
+vi.mock("@/components/karten/Gradnetz", () => ({ default: () => <div>Globus</div> }));
+
 import Karten from "@/components/karten/Karten";
 
 async function zeige(zugang?: { code: string; token?: string | null }) {
@@ -91,5 +93,16 @@ describe("Karten erkunden per Code", () => {
     const legende = screen.getByTestId("karten-legende");
     expect(within(legende).getByText("sehr dicht")).toBeTruthy();
     expect(screen.getAllByText("sehr dicht")).toHaveLength(1);
+  });
+
+  it("der Reiter »Gradnetz« zeigt den Globus auch per Code; der Atlas bleibt dabei bestehen", async () => {
+    await zeige({ code: "KX12", token: "gast" });
+    expect(screen.queryByText("Globus")).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: /Gradnetz/ }));
+    expect(await screen.findByText("Globus")).toBeTruthy();
+    expect(screen.getByText("Karte").closest(".hidden")).toBeTruthy();
+    fireEvent.click(screen.getByRole("tab", { name: /Atlas/ }));
+    expect(screen.queryByText("Globus")).toBeNull();
+    expect(screen.getByText("Karte").closest(".hidden")).toBeNull();
   });
 });

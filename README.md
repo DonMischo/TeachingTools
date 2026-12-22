@@ -66,7 +66,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 - **[Challenge](https://github.com/DonMischo/TeachingTools/wiki/Challenge)** — Leistungsüberprüfung als Minispiel in zehn Spielarten auf denselben Daten
 - **[Lückentext](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#lückentext)** — Wortbank, Freitext oder Multiple Choice, live oder als Übung, PDF-Export
 - **[Zeitstrahl](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#zeitstrahl)** — Zeitleisten anzeigen, Ereignisse einsortieren, Fehler finden
-- **[Karten](https://github.com/DonMischo/TeachingTools/wiki/Karten)** — selbst gehostete Atlaskarten, Kartensätze, Arbeitsblätter und Kartenquiz
+- **[Karten](https://github.com/DonMischo/TeachingTools/wiki/Karten)** — selbst gehostete Atlaskarten, Kartensätze, Arbeitsblätter und Kartenquiz; dazu ein Globus zum Gradnetz mit Wende- und Polarkreisen, Klimazonen und Tag/Nacht
 - **[Übung](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#übung)** — generierte Matheaufgaben Kl. 1–7 mit mitwachsender Schwierigkeit
 - **Minen-Quiz** — Minesweeper, bei dem jede Mine mit einer richtigen Antwort entschärft wird; Fragenwahl per Fuzzy-DDA, Bibliothek der Fragensätze (Formular, Text oder JSON, teilbar), Feldgröße und Startform je Sitzung, auch als schlichtes Textquiz
 - **[Elemon](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#elemon)** — Monster-Sammelspiel mit QR-Karten, Arenen und Duellen
