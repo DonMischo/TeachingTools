@@ -41,6 +41,10 @@
         "text": "Region und Kartenart wählen (politisch, topographisch, geologisch, stumm), Ebenen einzeln zuschalten: Flüsse, Gebirge, Städte, Bodennutzung, Kraftwerke, Bevölkerungsdichte … »Namen zeigen« aus = stumme Karte."
       },
       {
+        "label": "🌐 Gradnetz",
+        "text": "Eigener Reiter mit einem Globus: Äquator, Nullmeridian, Wende- und Polarkreise, Breiten- und Längenkreise alle 10°, 15° oder 30°, eigene Linien. Die Erde lässt sich nach Halbkugeln, Klimazonen oder Tag und Nacht einfärben (Datum und Uhrzeit wählen, Tag ablaufen lassen). »Schritt für Schritt« erklärt alles in sechs Schritten; Tippen auf die Erde setzt einen Punkt mit Koordinaten."
+      },
+      {
         "label": "🎯 Auswählen",
         "text": "Ebene wählen, Objekte auf der Karte anklicken oder suchen. Je Ebene: alle zeigen oder nur die Auswahl, Nummern 1/a/A/I. Darunter die Tabelle zum Ausfüllen."
       },

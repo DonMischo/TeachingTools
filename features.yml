@@ -291,6 +291,7 @@ aktivitaeten:
     kann:
       - Selbst gehostete Karten (MapLibre, keine Anfragen nach außen)
       - Kartennetz Equal Earth (Standard), Robinson, Winkel-Tripel (beide über PROJ), Mercator oder Globus im ☰-Menü, je Kartensatz gespeichert; schwarz-weiße Maßstabsleiste, Quellen unter der Karte
+      - Reiter »Gradnetz« - Globus mit Äquator, Nullmeridian, Wende- und Polarkreisen, Breiten- und Längenkreisen (10°, 15°, 30°) und eigenen Linien; Halbkugeln, Klimazonen oder Tag und Nacht eingefärbt (vier Stichtage, Tag ablaufen lassen); sechs Lernschritte, Punkte mit Koordinaten
       - Kinderatlas »Robinson Crusoe« - bunte Länder, wenig Einzelheiten, Tiere und Pflanzen nach Wahl als Illustration (Openclipart) oder Avatar-Kachel (Robinson-Netz)
       - Regionen Deutschland, Thüringen, Europa, Welt, Kontinente; Kartenarten politisch, topographisch, stumm, Wirtschaft, Physisch
       - Ebenen aus offenen Daten (BKG, BGR, Natural Earth, OPSD, CORINE, Bird PB2002, Köppen-Geiger) mit Quellenangabe auf der Karte

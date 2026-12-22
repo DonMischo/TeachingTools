@@ -11,8 +11,10 @@
  * `zugang`: per Code beigetreten (Sitzung ohne Kartensatz) — alles zum
  * Erkunden, auch für Gäste; Ebenen und Suche laufen über die Sitzung, ohne
  * Kartensätze, Auswählen, Vorlagen, Upload und Export.
+ *
+ * Zweiter Reiter »Gradnetz«: Globus mit Linien, Zonen und Tag/Nacht (Gradnetz.tsx).
  */
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import type { FeatureCollection } from "geojson";
 import { api } from "@/lib/api";
@@ -37,6 +39,10 @@ import KartenMenue from "./KartenMenue";
 import UebenListe from "./UebenListe";
 import { SimKopf } from "@/components/SimKopf";
 
+/** three.js erst laden, wenn jemand den Reiter öffnet */
+const Gradnetz = lazy(() => import("./Gradnetz"));
+const REITER = [{ id: "atlas", name: "🗺️ Atlas" }, { id: "gradnetz", name: "🌐 Gradnetz" }] as const;
+
 const START_ART: Kartenart = "topographisch";
 const neuerInhalt = (art: Kartenart): SatzInhalt => ({ art, region: "deutschland", ...auswahlFuer(art, "de"), ausschnitt: null, auswahl: {},
   projektion: "equalearth" });
@@ -59,6 +65,7 @@ export default function Karten({ action, zugang }: { action?: ReactNode; zugang?
     staleTime: Infinity,
   });
   const [inhalt, setInhalt] = useState<SatzInhalt>(() => neuerInhalt(START_ART));
+  const [reiter, setReiter] = useState<(typeof REITER)[number]["id"]>("atlas");
   const [satz, setSatz] = useState<Pick<KartenSatz, "id" | "titel" | "geteilt" | "eigen"> | null>(null);
   const [bearbeiten, setBearbeiten] = useState(false);
   const [aktiveEbene, setAktiveEbene] = useState("de-staedte");
@@ -167,6 +174,23 @@ export default function Karten({ action, zugang }: { action?: ReactNode; zugang?
         : "Deutschland politisch und topographisch — Objekte auswählen, nummerieren und als Kartensatz speichern."}
       </SimKopf>
 
+      <div role="tablist" aria-label="Ansicht" className="self-start inline-flex rounded-xl border border-line p-1 bg-surface">
+        {REITER.map((r) => (
+          <button key={r.id} role="tab" aria-selected={reiter === r.id} onClick={() => setReiter(r.id)}
+            className={`px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${
+              reiter === r.id ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>
+            {r.name}
+          </button>
+        ))}
+      </div>
+
+      {reiter === "gradnetz" && (
+        <Suspense fallback={<p className="text-sm text-muted">Globus wird geladen …</p>}><Gradnetz /></Suspense>
+      )}
+
+      {/* Nur ausgeblendet: Ausschnitt, Auswahl und angefangene Eingaben im Atlas bleiben erhalten */}
+      <div className={reiter === "atlas" ? "flex flex-col gap-5" : "hidden"}>
+
       {lehrkraft && <SatzLeiste satz={satz} inhalt={inhalt} ausschnitt={() => ausschnitt.current} onLaden={lade} vorschlag={vorschlagTitel}
         onGespeichert={(s) => setSatz({ id: s.id, titel: s.titel, geteilt: s.geteilt, eigen: s.eigen })} />}
       {lehrkraft && katalog && (
@@ -217,7 +241,7 @@ export default function Karten({ action, zugang }: { action?: ReactNode; zugang?
                 kinderstil={inhalt.kinderstil} setKinderstil={(kinderstil) => setInhalt((v) => ({ ...v, kinderstil }))} />}
               legende={legende.length > 0 && legende}
               ziel={ziel} onAusschnitt={(a) => { ausschnitt.current = a; }} bildRef={bildRef} fundort={fundort}
-              partikel={partikelAn ? { ebenen: inhalt.ebenen, monat: monatVon(inhalt.filter, inhalt.ebenen.find((e) => katalog.ebenen.find((k) => k.id === e)?.monate) ?? "") } : null} />
+              partikel={partikelAn && reiter === "atlas" ? { ebenen: inhalt.ebenen, monat: monatVon(inhalt.filter, inhalt.ebenen.find((e) => katalog.ebenen.find((k) => k.id === e)?.monate) ?? "") } : null} />
             <Arbeitsblatt katalog={katalog} inhalt={inhalt} nummern={nummern} daten={daten} titel={satz?.titel ?? "Karte"}
               holeBild={lehrkraft ? holeBild : undefined} />
             {/* Quiz gibt es für gespeicherte Sätze: der Code zeigt auf den Satz auf dem Server */}
@@ -257,6 +281,7 @@ export default function Karten({ action, zugang }: { action?: ReactNode; zugang?
           </aside>
         </div>
       )}
+      </div>
     </div>
   );
 }
