@@ -4,6 +4,8 @@
  * Achsen wie bei three.js' SphereGeometry (Textur beginnt bei 180° W): y zeigt zum
  * Nordpol, x zum Schnittpunkt von Äquator und Nullmeridian, −z nach 90° Ost.
  */
+import type { KlimaStufe } from "./koeppen";
+
 export type Vec = [number, number, number];
 export type Ort = { breite: number; laenge: number };
 
@@ -73,6 +75,7 @@ export const FAERBUNGEN = [
   { id: "westost", name: "West / Ost" },
   { id: "klima", name: "Klimazonen" },
   { id: "tagnacht", name: "Tag / Nacht" },
+  { id: "koeppen", name: "Köppen-Geiger" },
 ] as const;
 export type Faerbung = (typeof FAERBUNGEN)[number]["id"];
 
@@ -127,13 +130,13 @@ export type GradnetzStand = {
   linien: LinienId[];
   breitenkreise: boolean; laengenkreise: boolean; abstand: Abstand;
   eigeneBreite: number; eigeneBreiteAn: boolean; eigeneLaenge: number; eigeneLaengeAn: boolean;
-  faerbung: Faerbung; tag: TagId; uhrzeit: number;
+  faerbung: Faerbung; klimaStufe: KlimaStufe; tag: TagId; uhrzeit: number;
   beschriftung: boolean; pole: boolean; staedte: boolean; erdteile: boolean;
 };
 export const START: GradnetzStand = {
   linien: ["aequator"], breitenkreise: false, laengenkreise: false, abstand: 15,
   eigeneBreite: 51, eigeneBreiteAn: false, eigeneLaenge: 11, eigeneLaengeAn: false,
-  faerbung: "nordsued", tag: "dezember", uhrzeit: 12,
+  faerbung: "nordsued", klimaStufe: "haupt", tag: "dezember", uhrzeit: 12,
   beschriftung: true, pole: true, staedte: false, erdteile: false,
 };
 export const START_BLICK: Ort = { breite: 20, laenge: 15 };
@@ -159,7 +162,7 @@ export const SCHRITTE: Schritt[] = [
     stand: { ...NETZ_AUS, linien: ["polar-n", "polar-s"], faerbung: "tagnacht", tag: "dezember", uhrzeit: 12 } },
   { id: "klimazonen", name: "Klimazonen", titel: "Die Klimazonen", blick: { breite: 25, laenge: 15 },
     absaetze: ["Wendekreise und Polarkreise teilen die Erde in Zonen: Tropen, gemäßigte Zonen und Polarzonen. Je steiler die Sonne steht, desto wärmer ist es.",
-      "Das ist eine vereinfachte Einteilung nach der Sonne. Das wirkliche Klima hängt auch von Höhe, Meer und Wind ab. Du findest es im Atlas als Weltebene."],
+      "Das ist eine vereinfachte Einteilung nach der Sonne. Das wirkliche Klima hängt auch von Höhe, Meer und Wind ab. Vergleiche unter »Erde einfärben« mit »Köppen-Geiger«."],
     stand: { ...NETZ_AUS, linien: ["aequator", "wende-n", "wende-s", "polar-n", "polar-s"], faerbung: "klima" } },
   { id: "gradnetz", name: "Gradnetz", titel: "Das Gradnetz", blick: { breite: 35, laenge: 15 },
     absaetze: ["Breitenkreise laufen parallel zum Äquator und werden zu den Polen hin kleiner. Längenkreise (Meridiane) treffen sich an beiden Polen.",

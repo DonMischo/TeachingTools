@@ -16,6 +16,7 @@ import {
   breiteText, ERDTEILE, FAERBUNGEN, FARBEN, FLAECHEN_SCHILDER, laengeText, LINIEN, normLaenge, ortText, POLARKREIS, sonnenOrt, STAEDTE,
   START_BLICK, verdeckt, WENDEKREIS, zuOrt, zuVektor, type GradnetzStand, type Ort, type Vec,
 } from "@/lib/karten/gradnetz";
+import { KLIMA_BILD, klimaVon, pixelBei, type Klima, type KlimaStufe } from "@/lib/karten/koeppen";
 
 const ABSTAND = 4;
 const LINIE_R = 1.003;
@@ -40,7 +41,7 @@ const erdMaterial = (tag: THREE.Texture, nacht: THREE.Texture) => {
   const farbe = (f: string) => ({ value: new THREE.Color(f) });
   return new THREE.ShaderMaterial({
     uniforms: {
-      tag: { value: tag }, nacht: { value: nacht }, modus: { value: 0 }, sonne: { value: new THREE.Vector3(1, 0, 0) },
+      tag: { value: tag }, nacht: { value: nacht }, klima: { value: null as THREE.Texture | null }, modus: { value: 0 }, sonne: { value: new THREE.Vector3(1, 0, 0) },
       wende: { value: Math.sin((WENDEKREIS * Math.PI) / 180) }, polar: { value: Math.sin((POLARKREIS * Math.PI) / 180) },
       nord: farbe(FARBEN.nord), sued: farbe(FARBEN.sued), west: farbe(FARBEN.west), ost: farbe(FARBEN.ost),
       tropen: farbe(FARBEN.tropen), gemaessigt: farbe(FARBEN.gemaessigt), polarF: farbe(FARBEN.polar),
@@ -49,7 +50,7 @@ const erdMaterial = (tag: THREE.Texture, nacht: THREE.Texture) => {
       varying vec2 vUv; varying vec3 vOrt;
       void main() { vUv = uv; vOrt = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: /* glsl */ `
-      uniform sampler2D tag; uniform sampler2D nacht; uniform int modus; uniform vec3 sonne;
+      uniform sampler2D tag; uniform sampler2D nacht; uniform sampler2D klima; uniform int modus; uniform vec3 sonne;
       uniform float wende; uniform float polar;
       uniform vec3 nord; uniform vec3 sued; uniform vec3 west; uniform vec3 ost;
       uniform vec3 tropen; uniform vec3 gemaessigt; uniform vec3 polarF;
@@ -60,6 +61,10 @@ const erdMaterial = (tag: THREE.Texture, nacht: THREE.Texture) => {
         if (modus == 4) {
           vec3 dunkel = c * vec3(0.05, 0.07, 0.14) + texture2D(nacht, vUv).rgb * 0.8;
           c = mix(dunkel, c, smoothstep(-0.025, 0.025, dot(n, sonne)));
+        } else if (modus == 5) {
+          // Meer hat Deckkraft 0 und Farbe 0, die Farbe ist also schon mit der Deckkraft malgenommen
+          vec4 k = texture2D(klima, vUv);
+          c = c * (1.0 - 0.85 * k.a) + k.rgb * 0.85 * (0.75 + 0.6 * dot(c, vec3(0.3, 0.59, 0.11)));
         } else if (modus > 0) {
           float b = abs(n.y);
           vec3 f = modus == 1 ? (n.y > 0.0 ? nord : sued)
@@ -108,6 +113,8 @@ export class GradnetzSzene {
   private marken: Marke[] = [];
   private stand: GradnetzStand | null = null;
   private punkte: Ort[] = [];
+  private klima: { nummern: Uint8Array; b: number; h: number; stufe: KlimaStufe | null } | null = null;
+  private klimaLaedt = false;
   private laeuft = false;
   private uhrzeit = 12;
   private flug: { von: THREE.Spherical; nach: THREE.Spherical; t: number } | null = null;
@@ -166,10 +173,17 @@ export class GradnetzSzene {
     if (!this.laeuft) this.uhrzeit = stand.uhrzeit;
     this.erde.material.uniforms.modus.value = FAERBUNGEN.findIndex((f) => f.id === stand.faerbung);
     this.achse.visible = stand.pole;
+    if (stand.faerbung === "koeppen") this.zeigeKlima();
     this.setzeSonne();
     this.baueLinien();
     this.baueSchilder();
     this.neu = true;
+  }
+
+  /** Klima nach Köppen-Geiger an diesem Ort; null auf Wasser oder solange das Bild lädt */
+  klimaBei(o: Ort, stufe: KlimaStufe): Klima | null {
+    const k = this.klima;
+    return k && klimaVon(k.nummern[pixelBei(o.breite, o.laenge, k.b, k.h)], stufe);
   }
 
   drehen(an: boolean) { this.steuerung.autoRotate = an; }
@@ -200,11 +214,56 @@ export class GradnetzSzene {
     });
     this.erde.material.uniforms.tag.value.dispose();
     this.erde.material.uniforms.nacht.value.dispose();
+    this.erde.material.uniforms.klima.value?.dispose();
     this.schilder.replaceChildren();
     this.renderer.dispose();
   }
 
   // ---------- innen ----------
+  /** Klimabild erst laden, wenn es gebraucht wird, und für die gewählte Stufe einfärben */
+  private zeigeKlima() {
+    const stufe = this.stand!.klimaStufe;
+    if (!this.klima) {
+      if (this.klimaLaedt) return;
+      this.klimaLaedt = true;
+      const bild = new Image();
+      bild.onload = () => {
+        if (this.ab.signal.aborted) return;
+        const c = document.createElement("canvas");
+        const b = (c.width = bild.naturalWidth), h = (c.height = bild.naturalHeight);
+        const g = c.getContext("2d", { willReadFrequently: true })!;
+        g.drawImage(bild, 0, 0);
+        const roh = g.getImageData(0, 0, b, h).data, nummern = new Uint8Array(b * h);
+        for (let i = 0; i < nummern.length; i++) nummern[i] = roh[i * 4];
+        this.klima = { nummern, b, h, stufe: null };
+        this.zeigeKlima();
+        this.neu = true;
+      };
+      bild.onerror = () => { this.klimaLaedt = false; console.error("Gradnetz: Klimabild fehlt", KLIMA_BILD); };
+      bild.src = KLIMA_BILD;
+      return;
+    }
+    const k = this.klima;
+    if (k.stufe === stufe) return;
+    k.stufe = stufe;
+    const farben = Array.from({ length: 31 }, (_, n) => (klimaVon(n, stufe)?.farbe.match(/\d+/g) ?? [0, 0, 0]).map(Number));
+    // Texturen beginnen unten: Zeile 0 ist der Südpol
+    const pixel = new Uint8Array(k.b * k.h * 4);
+    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.b; x++) {
+      const n = k.nummern[(k.h - 1 - y) * k.b + x];
+      if (n) { const o = (y * k.b + x) * 4, f = farben[n]; pixel[o] = f[0]; pixel[o + 1] = f[1]; pixel[o + 2] = f[2]; pixel[o + 3] = 255; }
+    }
+    const t = new THREE.DataTexture(pixel, k.b, k.h);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    t.generateMipmaps = true;
+    t.anisotropy = 8;
+    t.needsUpdate = true;
+    this.erde.material.uniforms.klima.value?.dispose();
+    this.erde.material.uniforms.klima.value = t;
+  }
+
   private groesse() {
     const { clientWidth: b, clientHeight: h } = this.flaeche.parentElement!;
     if (!b || !h) return;

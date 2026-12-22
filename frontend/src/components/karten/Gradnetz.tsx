@@ -9,6 +9,7 @@ import {
   breiteText, FAERBUNGEN, istTag, laengeText, LEGENDE, LINIEN, ortText, SCHRITTE, sonnenOrt, START, START_BLICK, TAGE, uhrText, zone,
   type Abstand, type GradnetzStand, type LinienId, type Ort,
 } from "@/lib/karten/gradnetz";
+import { KLIMA_HAUPT, KLIMA_QUELLE, KLIMA_TYPEN } from "@/lib/karten/koeppen";
 import { GradnetzSzene } from "./gradnetzSzene";
 
 const ABSTAENDE: Abstand[] = [10, 15, 30];
@@ -77,7 +78,9 @@ export default function Gradnetz() {
     setze({ linien: stand.linien.includes(id) ? stand.linien.filter((l) => l !== id) : [...stand.linien, id] });
 
   const aktiv = SCHRITTE.find((s) => s.id === schritt);
-  const legende = LEGENDE[stand.faerbung];
+  const koeppen = stand.faerbung === "koeppen";
+  const legende = koeppen ? (stand.klimaStufe === "haupt" ? KLIMA_HAUPT : KLIMA_TYPEN) : LEGENDE[stand.faerbung];
+  const klima = koeppen && zeiger ? szene.current?.klimaBei(zeiger, stand.klimaStufe) : null;
   const sonne = sonnenOrt(stand.tag, uhrzeit);
 
   return (
@@ -92,7 +95,7 @@ export default function Gradnetz() {
             <span className="block text-[10px] font-black uppercase tracking-wide text-muted">Zeiger auf der Erde</span>
             <b>{zeiger ? ortText(zeiger, 1) : "–"}</b>
             {zeiger && <span className="block text-xs text-muted">
-              {zone(zeiger.breite)}{stand.faerbung === "tagnacht" && (istTag(zeiger, sonne) ? " · Tag" : " · Nacht")}</span>}
+              {klima ? klima.name : zone(zeiger.breite)}{stand.faerbung === "tagnacht" && (istTag(zeiger, sonne) ? " · Tag" : " · Nacht")}</span>}
           </div>
           <div className="absolute left-3 bottom-3 right-3 flex flex-wrap gap-2 pointer-events-none *:pointer-events-auto">
             <Knopf onClick={() => { setTagLaeuft(false); setDreht(!dreht); }}>{dreht ? "⏸ Anhalten" : "▶ Drehen"}</Knopf>
@@ -103,6 +106,7 @@ export default function Gradnetz() {
         </div>
         <p className="text-[11px] leading-snug text-muted px-1" aria-label="Quellen">
           Erdbild: <a href="https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_8k_earth_daymap.jpg" target="_blank" rel="noreferrer" className="hover:underline">Solar System Scope</a> (CC BY 4.0), verkleinert
+          {koeppen && <> · Klima: <a href={KLIMA_QUELLE.url} target="_blank" rel="noreferrer" className="hover:underline">{KLIMA_QUELLE.name}</a> ({KLIMA_QUELLE.lizenz})</>}
         </p>
       </div>
 
@@ -156,12 +160,19 @@ export default function Gradnetz() {
               <Chip key={f.id} an={stand.faerbung === f.id} onClick={() => { setTagLaeuft(false); setze({ faerbung: f.id }); }}>{f.name}</Chip>
             ))}
           </div>
+          {koeppen && (
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Genauigkeit der Klimazonen">
+              <Chip an={stand.klimaStufe === "haupt"} onClick={() => setze({ klimaStufe: "haupt" })}>5 Hauptzonen</Chip>
+              <Chip an={stand.klimaStufe === "typen"} onClick={() => setze({ klimaStufe: "typen" })}>30 Klimatypen</Chip>
+            </div>
+          )}
           {legende?.map((l) => (
             <div key={l.name} className="flex items-center gap-2 text-xs">
               <span className="w-6 h-3.5 rounded-xs border border-line shrink-0" style={{ background: l.farbe }} />{l.name}
             </div>
           ))}
-          {stand.faerbung === "klima" && <p className="text-xs text-muted">Vereinfacht nach dem Sonnenstand. Das gemessene Klima (Köppen-Geiger) steht im Atlas unter Region »Welt«.</p>}
+          {stand.faerbung === "klima" && <p className="text-xs text-muted">Vereinfacht nach dem Sonnenstand. Das wirkliche Klima zeigt »Köppen-Geiger«.</p>}
+          {koeppen && <p className="text-xs text-muted">Eingeteilt nach Temperatur und Niederschlag der Jahre 1991 bis 2020. Fahre über die Erde, um das Klima eines Ortes zu lesen.</p>}
           {stand.faerbung === "tagnacht" && (
             <div className="flex flex-col gap-2">
               <label className="flex items-center gap-2">

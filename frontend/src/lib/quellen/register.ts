@@ -39,6 +39,8 @@ export const REGISTER: WerkzeugQuellen[] = [
       { quelle: "Solar System Scope: Earth Daymap und Nightmap", urheber: "Solar System Scope", lizenz: "CC BY 4.0",
         url: "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_8k_earth_daymap.jpg",
         verwendung: "Erdbild und Nachtlichter im Reiter »Gradnetz«, verkleinert (public/sonnensystem/texturen)" },
+      { quelle: "Köppen-Geiger 1991–2020", urheber: "Beck et al. (2023)", lizenz: "CC BY 4.0", url: "https://doi.org/10.6084/m9.figshare.21789074",
+        verwendung: "Klimazonen auf dem Globus im Reiter »Gradnetz«, umgerechnet (public/karten/welt-klima-globus.png, scripts/gradnetz-klima.mjs)" },
       { quelle: "proj4js", urheber: "proj4js-Beiträger (Portierung von PROJ)", lizenz: "MIT", url: "https://github.com/proj4js/proj4js",
         verwendung: "Robinson im Browser und in den Rasterkacheln (src/lib/karten/projektion.ts)" },
       { quelle: "Equal Earth", urheber: "Bojan Šavrič, Tom Patterson, Bernhard Jenny (2018)", lizenz: "Formel frei verwendbar",
