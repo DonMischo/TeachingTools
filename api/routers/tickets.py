@@ -14,12 +14,20 @@
   ``GET /api/tickets/features`` (für jedes Konto, anders als /api/ueberblick).
 - ``bereich``: freie Kategorie; ``GET /api/tickets/bereiche`` liefert die
   schon benutzten zum Wiederverwenden.
+- ``bilder``: Screenshots. ``POST /api/tickets/bilder`` legt eins in
+  data/tickets ab (das Formular lädt beim Einfügen sofort hoch), das Ticket
+  merkt sich die Dateinamen. Ausgeliefert wird nur an angemeldete Konten,
+  weil Screenshots Namen von Lernenden zeigen können. Export/Import trägt
+  die Bilder nicht mit.
 """
 import re
+import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Literal, Union
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -35,6 +43,20 @@ router = APIRouter(prefix="/api/tickets", tags=["tickets"])
 Art = Literal["fehler", "wunsch", "verbesserung", "frage"]
 Prio = Literal["dringend", "hoch", "normal", "nice"]
 Status = Literal["offen", "in_arbeit", "erledigt", "abgelehnt"]
+
+ORDNER = Path(__file__).parent.parent.parent / "data" / "tickets"
+MAX_BILD_BYTES = 8 * 1024 * 1024
+MAX_BILDER = 10
+# Die Endung kommt aus dem Inhalt, nicht aus dem Dateinamen (eingefügte
+# Screenshots heißen ohnehin alle »image.png«).
+_SIGNATUREN = ((b"\x89PNG", ".png"), (b"\xff\xd8\xff", ".jpg"), (b"GIF8", ".gif"))
+BILD_NAME = r"^[0-9a-f]{32}\.(png|jpg|gif|webp)$"
+
+
+def _endung(daten: bytes) -> str | None:
+    if daten[:4] == b"RIFF" and daten[8:12] == b"WEBP":
+        return ".webp"
+    return next((e for sig, e in _SIGNATUREN if daten.startswith(sig)), None)
 
 
 def _key(user: Union[Teacher, Student]) -> str:
@@ -58,6 +80,14 @@ class TicketIn(BaseModel):
     text: str = Field(default="", max_length=20000)
     bereich: str = Field(default="", max_length=80)
     feature: str = Field(default="", max_length=60)
+    bilder: list[str] = Field(default_factory=list, max_length=MAX_BILDER)
+
+    @field_validator("bilder")
+    @classmethod
+    def _bilder(cls, v: list[str]) -> list[str]:
+        if any(not re.match(BILD_NAME, b) for b in v):
+            raise ValueError("Unbekanntes Bild")
+        return list(dict.fromkeys(v))
 
     @field_validator("titel")
     @classmethod
@@ -102,6 +132,7 @@ class TicketOut(BaseModel):
     text: str
     bereich: str
     feature: str
+    bilder: list[str]
     autor: str
     antwort: str
     notizen: list[Notiz]
@@ -123,7 +154,7 @@ def _out(db: Session, t: Ticket, user: Union[Teacher, Student]) -> TicketOut:
     laeuft = next((z for z in zeiten if z.get("minuten") is None), None)
     return TicketOut(
         id=t.id, art=t.art, prio=t.prio, status=t.status, titel=t.titel, text=t.text, bereich=t.bereich,
-        feature=t.feature or "", autor=t.autor, antwort=t.antwort, notizen=t.notizen or [], zeiten=zeiten,
+        feature=t.feature or "", bilder=t.bilder or [], autor=t.autor, antwort=t.antwort, notizen=t.notizen or [], zeiten=zeiten,
         zeit_minuten=sum(z.get("minuten") or 0 for z in zeiten), uhr_seit=laeuft["start"] if laeuft else None,
         stimmen=anzahl, gestimmt=gestimmt, eigen=t.autor_key == key,
         erstellt_am=t.erstellt_am, geaendert_am=t.geaendert_am,
@@ -145,6 +176,42 @@ def _ticket(db: Session, ticket_id: int) -> Ticket:
 def _darf_aendern(t: Ticket, user: Union[Teacher, Student]) -> None:
     if t.autor_key != _key(user) and not _ist_admin(user):
         raise HTTPException(403, "Nur wer das Ticket angelegt hat, darf es ändern.")
+
+
+def _bilder_da(bilder: list[str]) -> None:
+    if any(not (ORDNER / b).is_file() for b in bilder):
+        raise HTTPException(422, "Ein Bild fehlt, bitte neu einfügen.")
+
+
+def _aufraeumen(db: Session, namen: set[str]) -> None:
+    """Bilder löschen, die kein Ticket mehr benutzt."""
+    if not namen:
+        return
+    benutzt = {b for bilder in db.scalars(select(Ticket.bilder)).all() for b in (bilder or [])}
+    for b in namen - benutzt:
+        (ORDNER / b).unlink(missing_ok=True)
+
+
+@router.post("/bilder", status_code=201)
+async def bild_hochladen(file: UploadFile = File(...), _: Union[Teacher, Student] = Depends(get_current_user)):
+    """Ein Bild (PNG, JPEG, GIF, WebP) ablegen; den Namen trägt das Formular ins Ticket ein."""
+    daten = await file.read(MAX_BILD_BYTES + 1)
+    if len(daten) > MAX_BILD_BYTES:
+        raise HTTPException(413, "Bild zu groß (höchstens 8 MB).")
+    endung = _endung(daten)
+    if endung is None:
+        raise HTTPException(400, "Das ist kein Bild (PNG, JPEG, GIF oder WebP).")
+    ORDNER.mkdir(parents=True, exist_ok=True)
+    name = f"{uuid.uuid4().hex}{endung}"
+    (ORDNER / name).write_bytes(daten)
+    return {"datei": name}
+
+
+@router.get("/bilder/{datei}")
+def bild(datei: str, _: Union[Teacher, Student] = Depends(get_current_user)):
+    if not re.match(BILD_NAME, datei) or not (ORDNER / datei).is_file():
+        raise HTTPException(404, "Bild nicht gefunden")
+    return FileResponse(ORDNER / datei, headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=86400"})
 
 
 @router.get("", response_model=list[TicketOut])
@@ -287,6 +354,7 @@ def _zeit_key(start: str) -> str:
 
 @router.post("", response_model=TicketOut, status_code=201)
 def anlegen(body: TicketIn, db: Session = Depends(get_db), user: Union[Teacher, Student] = Depends(get_current_user)):
+    _bilder_da(body.bilder)
     t = Ticket(**body.model_dump(), autor_key=_key(user), autor=_name(user))
     db.add(t)
     db.commit()
@@ -299,9 +367,12 @@ def aendern(ticket_id: int, body: TicketIn, db: Session = Depends(get_db),
             user: Union[Teacher, Student] = Depends(get_current_user)):
     t = _ticket(db, ticket_id)
     _darf_aendern(t, user)
+    _bilder_da(body.bilder)
+    weg = set(t.bilder or []) - set(body.bilder)
     for k, v in body.model_dump().items():
         setattr(t, k, v)
     db.commit()
+    _aufraeumen(db, weg)
     db.refresh(t)
     return _out(db, t, user)
 
@@ -373,5 +444,7 @@ def loeschen(ticket_id: int, db: Session = Depends(get_db), user: Union[Teacher,
     t = _ticket(db, ticket_id)
     _darf_aendern(t, user)
     db.query(TicketStimme).filter(TicketStimme.ticket_id == t.id).delete()
+    weg = set(t.bilder or [])
     db.delete(t)
     db.commit()
+    _aufraeumen(db, weg)

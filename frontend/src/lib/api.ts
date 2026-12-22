@@ -1810,7 +1810,9 @@ export type SnapProjectDetail = SnapProjectOut & { xml: string };
 export type TicketArt = "fehler" | "wunsch" | "verbesserung" | "frage";
 export type TicketPrio = "dringend" | "hoch" | "normal" | "nice";
 export type TicketStatus = "offen" | "in_arbeit" | "erledigt" | "abgelehnt";
-export interface TicketIn { art: TicketArt; prio: TicketPrio; titel: string; text: string; bereich: string; feature: string }
+export interface TicketIn { art: TicketArt; prio: TicketPrio; titel: string; text: string; bereich: string; feature: string;
+  /** Screenshots: Dateinamen, Bild über tickets.bildUrl */
+  bilder: string[] }
 export interface TicketFeature { id: string; name: string; gruppe: string }
 export interface TicketNotiz { t: string; done: boolean }
 /** minuten null = Uhr läuft */
@@ -3672,6 +3674,16 @@ export const api = {
     verwalten: (id: number, body: Partial<TicketIn> & { status?: TicketStatus; antwort?: string; notizen?: TicketNotiz[]; zeiten?: TicketZeit[] }) =>
       apiFetch<TicketOut>(`tickets/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
     stimme: (id: number) => apiFetch<TicketOut>(`tickets/${id}/stimme`, { method: "POST" }),
+    /** Screenshot ablegen; der Dateiname kommt in TicketIn.bilder */
+    bildHochladen: (file: File): Promise<{ datei: string }> => {
+      const fd = new FormData();
+      fd.append("file", file);
+      return fetch("/api/tickets/bilder", { method: "POST", credentials: "include", body: fd }).then(async r => {
+        if (!r.ok) throw new Error(await r.text());
+        return r.json();
+      });
+    },
+    bildUrl: (datei: string) => `/api/tickets/bilder/${datei}`,
     uhr: (id: number, aktion: "start" | "stopp") => apiFetch<TicketOut>(`tickets/${id}/uhr/${aktion}`, { method: "POST" }),
     /** Admin: alle Tickets als JSON (Format tt-tickets) */
     exportieren: () => apiFetch<unknown>("tickets/export"),

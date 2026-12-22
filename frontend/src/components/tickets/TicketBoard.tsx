@@ -9,6 +9,7 @@
  */
 import { useMemo, useState, type DragEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { TicketBilder } from "./TicketBilder";
 import { api, type TicketArt, type TicketNotiz, type TicketOut, type TicketPrio, type TicketStatus } from "@/lib/api";
 import { Schublade } from "@/components/sitzung/Schublade";
 import { MarkdownFeld } from "@/components/MarkdownFeld";
@@ -54,6 +55,7 @@ function Karte({ t, onOeffnen, onZiehen }: { t: TicketOut; onOeffnen: () => void
       <h4 className="font-semibold leading-snug break-words">{t.titel}</h4>
       {t.feature && t.bereich && <span className="self-start text-[11px] px-2 py-0.5 rounded-full bg-surface-hover text-muted">{feature(t.feature)}</span>}
       {vorschau && <p className="text-sm text-muted line-clamp-3 break-words">{vorschau}</p>}
+      {t.bilder.length > 0 && <span className="text-xs text-muted">📷 {t.bilder.length} Screenshot{t.bilder.length === 1 ? "" : "s"}</span>}
       {offen.length > 0 && (
         <ul className="list-disc pl-5 text-xs text-muted">{offen.map((n, i) => <li key={i} className="break-words">{n.t}</li>)}</ul>
       )}
@@ -131,6 +133,7 @@ function TicketPflege({ t, onClose }: { t: TicketOut; onClose: () => void }) {
       </div>
       <div className="label">Beschreibung</div>
       <MarkdownFeld label="Beschreibung" wert={e.text} onChange={text => setE(v => ({ ...v, text }))} />
+      <TicketBilder bilder={t.bilder} />
 
       <div className="flex flex-col gap-1">
         <div className="label">Notizen{e.notizen.length > 0 && ` · ${e.notizen.filter(n => n.done).length}/${e.notizen.length}`}</div>

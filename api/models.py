@@ -3546,6 +3546,8 @@ class Ticket(Base):
     # Zeiterfassung (nur Admin): [{"start": ISO, "minuten": int | None, "notiz": str}],
     # minuten None = Uhr läuft
     zeiten: Mapped[list] = mapped_column(JSON, nullable=False, default=list, server_default="[]")
+    # Angehängte Screenshots: Dateinamen in data/tickets (siehe routers/tickets.py)
+    bilder: Mapped[list] = mapped_column(JSON, nullable=False, default=list, server_default="[]")
     # Stabile Kennung für Export/Import zwischen Instanzen (Schule ↔ zu Hause)
     uid: Mapped[str] = mapped_column(String(36), nullable=False, default=_uuid, index=True)
     erstellt_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

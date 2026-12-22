@@ -27,7 +27,7 @@ export function TicketMelden({ feature, onFertig }: { feature: string; onFertig:
   return (
     <>
       {anlegen.isError && <p className="text-sm text-bad">Speichern fehlgeschlagen.</p>}
-      <TicketFormular start={{ art: "fehler", prio: "normal", titel: "", text: "", bereich: "", feature }}
+      <TicketFormular start={{ art: "fehler", prio: "normal", titel: "", text: "", bereich: "", feature, bilder: [] }}
         onSpeichern={b => anlegen.mutate(b)} onAbbrechen={onFertig} laeuft={anlegen.isPending} />
     </>
   );

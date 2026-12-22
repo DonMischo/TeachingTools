@@ -16,10 +16,11 @@ import { TicketBoard } from "@/components/tickets/TicketBoard";
 import { TicketAbgleich } from "@/components/tickets/TicketAbgleich";
 import { useFeatures } from "@/components/tickets/FeatureWahl";
 import { TicketFormular } from "@/components/tickets/TicketFormular";
+import { TicketBilder } from "@/components/tickets/TicketBilder";
 
 type Sortierung = "stimmen" | "prio" | "neu";
 
-const LEER: TicketIn = { art: "fehler", prio: "normal", titel: "", text: "", bereich: "", feature: "" };
+const LEER: TicketIn = { art: "fehler", prio: "normal", titel: "", text: "", bereich: "", feature: "", bilder: [] };
 
 function TicketZeile({ t, admin }: { t: TicketOut; admin: boolean }) {
   const qc = useQueryClient();
@@ -37,7 +38,7 @@ function TicketZeile({ t, admin }: { t: TicketOut; admin: boolean }) {
   const art = ARTEN.find(a => a.id === t.art)!;
 
   if (bearbeiten) {
-    return <TicketFormular start={{ art: t.art as TicketArt, prio: t.prio as TicketPrio, titel: t.titel, text: t.text, bereich: t.bereich, feature: t.feature }}
+    return <TicketFormular start={{ art: t.art as TicketArt, prio: t.prio as TicketPrio, titel: t.titel, text: t.text, bereich: t.bereich, feature: t.feature, bilder: t.bilder }}
       onSpeichern={b => aendern.mutate(b)} onAbbrechen={() => setBearbeiten(false)} laeuft={aendern.isPending} />;
   }
 
@@ -61,11 +62,13 @@ function TicketZeile({ t, admin }: { t: TicketOut; admin: boolean }) {
           {t.feature && <span>· {feature(t.feature)}</span>}
           {t.bereich && <span>· {t.bereich}</span>}
           <span>· {t.autor} · {new Date(t.erstellt_am).toLocaleDateString("de-DE")}</span>
+          {t.bilder.length > 0 && !offen && <span>· 📷 {t.bilder.length}</span>}
           {t.antwort && !offen && <span>· 💬 Antwort</span>}
         </div>
         {offen && (
           <div className="flex flex-col gap-2 mt-1">
             {t.text ? <Markdown text={t.text} className="text-sm" /> : <p className="text-sm text-muted">Keine Beschreibung.</p>}
+            <TicketBilder bilder={t.bilder} />
             {t.antwort && !admin && (
               <div className="border-l-2 border-accent pl-3 text-sm">
                 <div className="text-xs text-muted mb-1">Antwort</div>

@@ -220,3 +220,46 @@ def test_wiki_startinhalt_nur_bei_leerem_wiki(client, db, teacher_token, tmp_pat
     assert wiki_startinhalt(db, datei) == 0  # schon gefüllt: nichts überschreiben
     assert wiki_startinhalt(db, tmp_path / "fehlt.json") == 0
     assert WIKI_JSON.exists()  # die echte Datei liegt im Repo
+
+
+PNG = b"\x89PNG\r\n\x1a\n" + b"\0" * 20
+
+
+def test_screenshots_anhaengen_zeigen_aufraeumen(client, db, teacher_token, tmp_path, monkeypatch):
+    from api.routers import tickets
+    monkeypatch.setattr(tickets, "ORDNER", tmp_path)
+    h = auth(teacher_token)
+    hoch = lambda daten, name="image.png": client.post("/api/tickets/bilder", files={"file": (name, daten)}, headers=h)
+    assert hoch(b"<html>").status_code == 400
+    a, b = hoch(PNG).json()["datei"], hoch(PNG, "x.txt").json()["datei"]
+    assert a.endswith(".png") and b.endswith(".png") and a != b
+
+    assert client.post("/api/tickets", json=_ticket(bilder=["../geheim.png"]), headers=h).status_code == 422
+    assert client.post("/api/tickets", json=_ticket(bilder=["0" * 32 + ".png"]), headers=h).status_code == 422
+    t = client.post("/api/tickets", json=_ticket(bilder=[a, b]), headers=h).json()
+    assert t["bilder"] == [a, b]
+
+    r = client.get(f"/api/tickets/bilder/{a}", headers=h)
+    assert r.status_code == 200 and r.content == PNG and r.headers["content-type"] == "image/png"
+    client.cookies.clear()
+    assert client.get(f"/api/tickets/bilder/{a}").status_code == 401
+
+    # Entfernt → Datei weg; Löschen des Tickets räumt den Rest auf
+    r = client.put(f"/api/tickets/{t['id']}", json=_ticket(bilder=[b]), headers=h)
+    assert r.json()["bilder"] == [b] and not (tmp_path / a).exists()
+    client.cookies.clear()
+    assert client.delete(f"/api/tickets/{t['id']}", headers=h).status_code == 204
+    assert not (tmp_path / b).exists()
+
+
+def test_screenshot_eines_anderen_tickets_bleibt(client, db, teacher_token, tmp_path, monkeypatch):
+    """Wer einen fremden Bildnamen in sein Ticket schreibt und es löscht, löscht das Bild nicht mit."""
+    from api.routers import tickets
+    monkeypatch.setattr(tickets, "ORDNER", tmp_path)
+    h = auth(teacher_token)
+    a = client.post("/api/tickets/bilder", files={"file": ("a.png", PNG)}, headers=h).json()["datei"]
+    client.post("/api/tickets", json=_ticket(bilder=[a]), headers=h)
+    zwei = client.post("/api/tickets", json=_ticket(titel="Kopie", bilder=[a]), headers=h).json()
+    client.cookies.clear()
+    client.delete(f"/api/tickets/{zwei['id']}", headers=h)
+    assert (tmp_path / a).exists()
