@@ -32,7 +32,7 @@ from ..display_names import short_name
 from ..challenge_lauf import AntwortIn, DeckIn, SKINS, STANDARD_STARTSTUFE, StartIn
 from .. import scoping
 from ..models import ChallengeKalibrierung, ChallengeSet, ChallengeStand, Class, Student, StudentGroupMember, Teacher, ToolSession, Transaction
-from ..upload_utils import ALLOWED_EXTENSIONS, save_image
+from ..upload_utils import ALLOWED_EXTENSIONS, save_image, zip_dateien, zip_oeffnen
 from ..freigabe import darf_vertreten
 from .karten_quiz import _anzeigename, _wer
 
@@ -79,7 +79,7 @@ def _lies_upload(file: UploadFile) -> tuple[dict, list[tuple[str, bytes]] | None
     assets = None
     if (file.filename or "").endswith(".zip"):
         try:
-            zf = zipfile.ZipFile(io.BytesIO(inhalt))
+            zf = zip_oeffnen(io.BytesIO(inhalt))
         except zipfile.BadZipFile:
             raise HTTPException(400, "Ungültige ZIP-Datei")
         namen = zf.namelist()
@@ -87,8 +87,7 @@ def _lies_upload(file: UploadFile) -> tuple[dict, list[tuple[str, bytes]] | None
         if not json_namen:
             raise HTTPException(400, "ZIP muss challenge.json enthalten")
         inhalt = zf.read(json_namen[0])
-        assets = [(Path(n).name, zf.read(n)) for n in namen
-                  if "assets/" in n and not n.endswith("/") and Path(n).suffix.lower() in ALLOWED_EXTENSIONS]
+        assets = zip_dateien(zf, "assets/", ALLOWED_EXTENSIONS)
     try:
         raw = json.loads(inhalt)
     except (json.JSONDecodeError, UnicodeDecodeError) as e:

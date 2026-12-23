@@ -4,12 +4,13 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 from datetime import date
 from pathlib import Path
-import shutil, uuid
+import uuid
 
 from ..database import get_db
 from ..models import Class, Teacher, Transaction, Student, StudentRole
 from ..schemas import ClassOut, ClassSymbolUpdate, ClassNameUpdate
 from ..auth import get_current_teacher, get_current_user, require_class_manager
+from ..upload_utils import read_image
 from ..display_names import NameScope, kurz_nachname
 
 router = APIRouter(prefix="/api/classes", tags=["classes"])
@@ -191,12 +192,10 @@ def upload_symbol_image(
     cls = db.get(Class, class_id)
     if not cls:
         raise HTTPException(status_code=404, detail="Class not found")
+    ext, data = read_image(file)
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-    ext = Path(file.filename).suffix or ".png"
     filename = f"custom_{uuid.uuid4().hex}{ext}"
-    dest = UPLOAD_DIR / filename
-    with dest.open("wb") as f:
-        shutil.copyfileobj(file.file, f)
+    (UPLOAD_DIR / filename).write_bytes(data)
     cls.symbol_image = f"/uploads/gfx/{filename}"
     cls.symbol_emoji = None
     db.commit()

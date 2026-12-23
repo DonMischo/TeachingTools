@@ -7,8 +7,10 @@ import { useToast } from "@/contexts/ToastContext";
 import type { Zugang } from "@/lib/benutzer/zugaenge";
 import { apiErr, TYPE_LABEL, ZugangsListe, type UserType } from "./gemeinsam";
 
-export function PersonAnlegen({ classes, onFertig }: {
+export function PersonAnlegen({ classes, isAdmin, onFertig }: {
   classes: ClassOut[];
+  /** Admin-Konten legt nur ein Admin an (auch der Server lehnt es sonst ab). */
+  isAdmin: boolean;
   onFertig?: (z: Zugang) => void;
 }) {
   const qc = useQueryClient();
@@ -51,7 +53,7 @@ export function PersonAnlegen({ classes, onFertig }: {
   return (
     <div className="flex flex-col gap-4">
       <div className="inline-flex rounded-xl border border-line p-1 bg-surface self-start" role="tablist" aria-label="Rolle">
-        {(["student", "teacher", "admin"] as UserType[]).map(t => (
+        {(["student", "teacher", ...(isAdmin ? ["admin"] : [])] as UserType[]).map(t => (
           <button key={t} type="button" role="tab" aria-selected={type === t} onClick={() => setType(t)}
             className={`text-sm px-3 py-1.5 rounded-lg transition-colors ${type === t ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>
             {TYPE_LABEL[t]}

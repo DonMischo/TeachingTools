@@ -55,6 +55,14 @@ def _make_username(first_name: str, last_name: str, existing: set[str]) -> str:
     raise RuntimeError(f"Cannot generate unique username for {first_name} {last_name}")
 
 
+def _admin_konto_nur_fuer_admin(actor: Teacher, rolle: str) -> None:
+    """Das Recht »teachers« laesst sich an Lehrkraefte vergeben, Admin-Konten
+    gehoeren nicht dazu: wer eins anlegen, zuruecksetzen oder loeschen darf,
+    waere selbst Admin."""
+    if rolle == "admin" and actor.role != "admin":
+        raise HTTPException(403, "Admin-Konten kann nur ein Admin verwalten.")
+
+
 def _mint_teacher_credentials(t: Teacher, existing: set[str]) -> str | None:
     """Give the teacher a username and password if missing. Returns the plaintext
     password when known (freshly generated, or re-derivable from the stored seed),
@@ -73,8 +81,7 @@ def _mint_teacher_credentials(t: Teacher, existing: set[str]) -> str | None:
         t.password_hash = hash_password(plain)
         t.password_enc = _pw_encrypt(plain)
         return plain
-    # Displayable if generated (seed or encrypted); None for a manually-set password.
-    return _display_password(t) or None
+    return None
 
 
 def _reset_teacher_password(t: Teacher, existing: set[str]) -> str:
@@ -135,7 +142,7 @@ def list_teachers(db: Session = Depends(get_db), viewer=Depends(get_current_user
 def import_teachers(
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
-    _: object = Depends(require_admin_feature("teachers")),
+    actor: Teacher = Depends(require_admin_feature("teachers")),
 ):
     content = file.file.read().decode("utf-8-sig")  # strip BOM if present
     reader = csv.DictReader(io.StringIO(content))
@@ -154,7 +161,8 @@ def import_teachers(
         active = row.get("active", "1").strip().lower() in _TRUTHY
         existing = db.query(Teacher).filter(Teacher.first_name == first, Teacher.last_name == last).first()
         if existing:
-            existing.active = active
+            if existing.role != "admin" or actor.role == "admin":
+                existing.active = active
         else:
             db.add(Teacher(first_name=first, last_name=last, active=active))
     db.commit()
@@ -187,16 +195,22 @@ def set_password(
 
 
 @router.post("/generate-credentials", response_model=list[TeacherCredentialRow])
-def generate_credentials(db: Session = Depends(get_db), _: object = Depends(require_admin_feature("teachers"))):
-    """Mint a username + password for every active teacher that lacks one.
-    Existing credentials are kept; only teachers without a password get a new one."""
+def generate_credentials(db: Session = Depends(get_db), actor: Teacher = Depends(require_admin_feature("teachers"))):
+    """Mint a username + password for every active teacher that lacks one, and
+    return only those. Existing credentials are kept and not shown — a single
+    stored password is available via /{teacher_id}/password (2FA, audited)."""
     teachers = db.query(Teacher).filter(Teacher.active == True).order_by(
         Teacher.last_name, Teacher.first_name
     ).all()
     existing = {t.username for t in teachers if t.username}
     result: list[TeacherCredentialRow] = []
     for t in teachers:
+        if t.role == "admin" and actor.role != "admin":
+            continue
+        vorher = t.username
         plain = _mint_teacher_credentials(t, existing)  # sets t.username in place
+        if plain is None and t.username == vorher:
+            continue
         result.append(TeacherCredentialRow(
             id=t.id, last_name=t.last_name, first_name=t.first_name,
             role=t.role, username=t.username, password=plain,
@@ -262,7 +276,7 @@ class TeacherCreate(BaseModel):
 
 
 @router.post("", response_model=TeacherCredentialRow, status_code=201)
-def create_teacher(body: TeacherCreate, db: Session = Depends(get_db), _: object = Depends(require_admin_feature("teachers"))):
+def create_teacher(body: TeacherCreate, db: Session = Depends(get_db), actor: Teacher = Depends(require_admin_feature("teachers"))):
     """Manually create a single teacher/admin account and mint its credentials."""
     first = body.first_name.strip()
     last = body.last_name.strip()
@@ -270,6 +284,7 @@ def create_teacher(body: TeacherCreate, db: Session = Depends(get_db), _: object
         raise HTTPException(422, "Vor- und Nachname erforderlich")
     if body.role not in ("teacher", "admin"):
         raise HTTPException(422, "Rolle muss 'teacher' oder 'admin' sein")
+    _admin_konto_nur_fuer_admin(actor, body.role)
 
     role_id = None
     if body.teacher_role:
@@ -296,11 +311,12 @@ def create_teacher(body: TeacherCreate, db: Session = Depends(get_db), _: object
 
 
 @router.post("/{teacher_id}/reset-password", response_model=TeacherCredentialRow)
-def reset_password(teacher_id: int, db: Session = Depends(get_db), _: object = Depends(require_admin_feature("teachers"))):
+def reset_password(teacher_id: int, db: Session = Depends(get_db), actor: Teacher = Depends(require_admin_feature("teachers"))):
     """Admin: issue a fresh random password (and username if missing) for one teacher."""
     teacher = db.get(Teacher, teacher_id)
     if not teacher:
         raise HTTPException(404, "Teacher not found")
+    _admin_konto_nur_fuer_admin(actor, teacher.role)
     existing = {u for (u,) in db.query(Teacher.username).filter(
         Teacher.username.isnot(None), Teacher.id != teacher_id
     ).all()}
@@ -344,6 +360,7 @@ def delete_teacher(teacher_id: int, db: Session = Depends(get_db), actor: Teache
     teacher = db.get(Teacher, teacher_id)
     if not teacher:
         raise HTTPException(404, "Teacher not found")
+    _admin_konto_nur_fuer_admin(actor, teacher.role)
     db.delete(teacher)
     try:
         db.commit()
@@ -353,11 +370,12 @@ def delete_teacher(teacher_id: int, db: Session = Depends(get_db), actor: Teache
 
 
 @router.patch("/{teacher_id}/username", response_model=TeacherOut)
-def set_teacher_username(teacher_id: int, body: UsernameUpdate, db: Session = Depends(get_db), _: object = Depends(require_admin_feature("teachers"))):
+def set_teacher_username(teacher_id: int, body: UsernameUpdate, db: Session = Depends(get_db), actor: Teacher = Depends(require_admin_feature("teachers"))):
     """Admin: change a teacher's login username (must stay unique)."""
     teacher = db.get(Teacher, teacher_id)
     if not teacher:
         raise HTTPException(404, "Teacher not found")
+    _admin_konto_nur_fuer_admin(actor, teacher.role)
     username = body.username.strip()
     if not username:
         raise HTTPException(422, "Benutzername darf nicht leer sein")

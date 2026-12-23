@@ -1,4 +1,3 @@
-import shutil
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
@@ -9,6 +8,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import Haus, HausMember, Class, Transaction
 from ..auth import get_current_teacher, get_current_user
+from ..upload_utils import read_image
 
 router = APIRouter(prefix="/api/haeuser", tags=["haeuser"])
 
@@ -135,12 +135,10 @@ def upload_logo(
     h = db.get(Haus, haus_id)
     if not h:
         raise HTTPException(404, "Haus not found")
+    ext, data = read_image(file)
     logo_dir = LOGO_ROOT / str(haus_id)
     logo_dir.mkdir(parents=True, exist_ok=True)
-    ext = Path(file.filename or "logo.png").suffix or ".png"
-    dest = logo_dir / f"logo{ext}"
-    with dest.open("wb") as f:
-        shutil.copyfileobj(file.file, f)
+    (logo_dir / f"logo{ext}").write_bytes(data)
     h.logo_path = f"/uploads/haeuser/{haus_id}/logo{ext}"
     db.commit()
     db.refresh(h)

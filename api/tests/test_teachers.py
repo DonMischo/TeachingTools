@@ -209,3 +209,61 @@ def test_schueler_bekommen_keine_internen_kennungen(client, db, teacher, klass):
     assert (zeile["first_name"], zeile["last_name"]) == ("Anna", "Müller")
     assert zeile["email"] == "anna.mueller@schule.de"
     assert zeile["klasse"] == klass.code
+
+
+# ── Das delegierte Recht »Lehrkräfte« reicht nicht an Admin-Konten ───────────
+
+@pytest.fixture()
+def beauftragt(db, teacher) -> dict:
+    """Eine Lehrkraft, die nur das Recht »teachers« bekommen hat."""
+    from api.auth import create_access_token
+    from api.models import AdminFeatureGrant
+    db.add(AdminFeatureGrant(feature_slug="teachers", teacher_id=teacher.id))
+    db.flush()
+    return auth(create_access_token({"sub": str(teacher.id), "type": "teacher"}))
+
+
+def test_delegate_cannot_touch_admin_accounts(client, db, admin, beauftragt):
+    vorher = (admin.username, admin.password_hash)
+    neu = {"first_name": "Neu", "last_name": "Admin", "role": "admin"}
+    assert client.post("/api/teachers", json=neu, headers=beauftragt).status_code == 403
+    assert client.post(f"/api/teachers/{admin.id}/reset-password", headers=beauftragt).status_code == 403
+    assert client.patch(f"/api/teachers/{admin.id}/username", json={"username": "weg"},
+                        headers=beauftragt).status_code == 403
+    assert client.delete(f"/api/teachers/{admin.id}", headers=beauftragt).status_code == 403
+    # Auch nicht ueber den CSV-Import stilllegen.
+    csv = f"first_name,last_name,active\n{admin.first_name},{admin.last_name},0\n".encode()
+    client.post("/api/teachers/import", files={"file": ("t.csv", csv, "text/csv")}, headers=beauftragt)
+    db.refresh(admin)
+    assert admin.active is True and (admin.username, admin.password_hash) == vorher
+    assert client.get("/api/setup/status").json() == {"needs_setup": False}
+
+
+def test_delegate_still_manages_ordinary_teachers(client, beauftragt):
+    r = client.post("/api/teachers", json={"first_name": "Nele", "last_name": "Neu"}, headers=beauftragt)
+    assert r.status_code == 201 and r.json()["password"]
+    tid = r.json()["id"]
+    assert client.post(f"/api/teachers/{tid}/reset-password", headers=beauftragt).status_code == 200
+    assert client.patch(f"/api/teachers/{tid}/username", json={"username": "n.neu"},
+                        headers=beauftragt).status_code == 200
+    assert client.delete(f"/api/teachers/{tid}", headers=beauftragt).status_code == 204
+
+
+def test_generate_returns_only_new_credentials(client, db, admin, admin_token, beauftragt):
+    """Vorhandene Passwoerter gibt es nur einzeln und mit zweitem Faktor
+    (/{id}/password) — nicht nebenbei beim Erzeugen fehlender Zugaenge."""
+    from api.pw_crypto import encrypt
+    alt = Teacher(first_name="Alma", last_name="Alt", active=True, username="a.alt",
+                  password_hash=hash_password("BestandsWort1"), password_enc=encrypt("BestandsWort1"))
+    neu = Teacher(first_name="Nora", last_name="Neu", active=True)
+    ohne_zugang = Teacher(first_name="Ada", last_name="Leer", active=True, role="admin")
+    db.add_all([alt, neu, ohne_zugang])
+    db.flush()
+    client.cookies.clear()  # das Cookie der Admin-Anmeldung schluege den Header
+    r = client.post("/api/teachers/generate-credentials", headers=beauftragt)
+    assert r.status_code == 200 and "BestandsWort1" not in r.text
+    zeilen = {z["id"]: z for z in r.json()}
+    assert zeilen[neu.id]["password"] and alt.id not in zeilen
+    assert ohne_zugang.id not in zeilen and admin.id not in zeilen
+    r = client.post("/api/teachers/generate-credentials", headers=auth(admin_token))
+    assert ohne_zugang.id in {z["id"] for z in r.json()} and "BestandsWort1" not in r.text

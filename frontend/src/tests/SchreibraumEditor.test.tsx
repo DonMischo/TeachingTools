@@ -1,16 +1,22 @@
+import { useImperativeHandle, type Ref } from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as apiModule from "@/lib/api";
 import { makeTeacher } from "./helpers";
 
+const mockSave = vi.hoisted(() => vi.fn());
+
 // Mock heavy client-only editor with a placeholder
 vi.mock("@/components/schreibraum/Editor", () => ({
-  default: ({ roomCode, participant, mode }: { roomCode: string; participant: { name: string }; mode: string }) => (
-    <div data-testid="mock-editor" data-room={roomCode} data-participant={participant.name} data-mode={mode}>
-      Mock Editor
-    </div>
-  ),
+  default: ({ roomCode, participant, mode, ref }: { roomCode: string; participant: { name: string }; mode: string; ref?: Ref<unknown> }) => {
+    useImperativeHandle(ref, () => ({ save: mockSave }));
+    return (
+      <div data-testid="mock-editor" data-room={roomCode} data-participant={participant.name} data-mode={mode}>
+        Mock Editor
+      </div>
+    );
+  },
 }));
 
 // next/dynamic just returns the component directly in tests
@@ -118,6 +124,29 @@ describe("SchreibraumEditor — auth gate", () => {
     await waitFor(() =>
       expect(guestJoin).toHaveBeenCalledWith("ABC123", "schreibraum", "Anna"),
     );
+  });
+});
+
+describe("SchreibraumEditor — Speichern", () => {
+  beforeEach(() => {
+    mockAuth = { user_type: "teacher", teacher: mockTeacher };
+    vi.spyOn(apiModule.api.schreibraum, "getByCode").mockResolvedValue(makeRoom());
+    vi.spyOn(apiModule.api.schreibraum, "join").mockResolvedValue(makeParticipant());
+  });
+
+  it("meldet »Gespeichert« nur, wenn der Server gespeichert hat", async () => {
+    await act(async () => { renderPage(); });
+    await screen.findByTestId("mock-editor");
+    const knopf = screen.getByRole("button", { name: /Speichern/ });
+
+    mockSave.mockRejectedValueOnce(new Error("422"));
+    await userEvent.click(knopf);
+    expect(await screen.findByText("Nicht gespeichert!")).toBeInTheDocument();
+    expect(screen.queryByText("Gespeichert ✓")).not.toBeInTheDocument();
+
+    mockSave.mockResolvedValueOnce(undefined);
+    await userEvent.click(knopf);
+    expect(await screen.findByText("Gespeichert ✓")).toBeInTheDocument();
   });
 });
 

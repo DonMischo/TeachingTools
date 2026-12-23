@@ -210,16 +210,10 @@ export default function SchreibraumEditorPage() {
     if (!room || !editorRef.current) return;
     setSaveMsg("Speichern…");
     try {
-      const state = editorRef.current.getYdocState();
-      await fetch(`/api/schreibraum/rooms/${room.id}/document/save`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/octet-stream" },
-        body: Uint8Array.from(atob(state), (c) => c.charCodeAt(0)),
-      });
+      await editorRef.current.save();
       setSaveMsg("Gespeichert ✓");
     } catch {
-      setSaveMsg("Fehler");
+      setSaveMsg("Nicht gespeichert!");
     }
     setTimeout(() => setSaveMsg(""), 3000);
   }

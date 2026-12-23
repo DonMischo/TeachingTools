@@ -147,9 +147,10 @@ async def collab_ws(ws: WebSocket, room_code: str, token: str = Query(...)):
     try:
         async with AsyncSessionLocal() as db:
             participant = (await db.execute(
-                select(SchreibraumParticipant).where(
+                select(SchreibraumParticipant).join(SchreibraumRoom).where(
                     SchreibraumParticipant.session_token == token,
                     SchreibraumParticipant.is_kicked == False,
+                    SchreibraumRoom.code == room_code,  # das Token gilt nur fuer seinen Raum
                 )
             )).scalar_one_or_none()
     except Exception as e:
@@ -299,9 +300,10 @@ async def turns_ws(ws: WebSocket, room_code: str, token: str = Query(...)):
     try:
         async with AsyncSessionLocal() as db:
             participant = (await db.execute(
-                select(SchreibraumParticipant).where(
+                select(SchreibraumParticipant).join(SchreibraumRoom).where(
                     SchreibraumParticipant.session_token == token,
                     SchreibraumParticipant.is_kicked == False,
+                    SchreibraumRoom.code == room_code,  # das Token gilt nur fuer seinen Raum
                 )
             )).scalar_one_or_none()
     except Exception:

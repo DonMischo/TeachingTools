@@ -421,7 +421,8 @@ export interface EditorHandle {
   getHTML(): string;
   getMarkdown(): string;
   exportDocxTex(fmt: "docx" | "tex"): Promise<void>;
-  getYdocState(): string;
+  /** Speichert den Stand auf dem Server; wirft, wenn das nicht geklappt hat. */
+  save(): Promise<void>;
 }
 
 // ── Main component ───────────────────────────────────────────────────────────
@@ -708,25 +709,29 @@ const Editor = forwardRef<EditorHandle, Props>(function Editor(
     if (editor) editor.setEditable(readOnly !== true);
   }, [editor, readOnly]);
 
+  async function save() {
+    const res = await fetch(`/api/schreibraum/rooms/${roomId}/document/save`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/octet-stream" },
+      body: new Uint8Array(Y.encodeStateAsUpdate(ydoc)),
+    });
+    if (!res.ok) throw new Error(`Speichern fehlgeschlagen (${res.status})`);
+  }
+
   useImperativeHandle(ref, () => ({
     getHTML: () => editor?.getHTML() ?? "",
     getMarkdown: () => (editor?.storage as any)?.markdown?.getMarkdown?.() ?? editor?.getHTML() ?? "",
-    getYdocState: () => btoa(String.fromCharCode(...Y.encodeStateAsUpdate(ydoc))),
+    save,
     exportDocxTex: handleExport,
   }), [editor, ydoc]);
 
   async function handleSave() {
-    if (!editor) return;
-    const state = btoa(String.fromCharCode(...Y.encodeStateAsUpdate(ydoc)));
     try {
-      await fetch(`/api/schreibraum/rooms/${roomId}/document/save`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/octet-stream" },
-        body: Uint8Array.from(atob(state), (c) => c.charCodeAt(0)),
-      });
-    } catch (e) {
-      console.error("Save failed", e);
+      await save();
+      toast("Gespeichert", "success");
+    } catch (e: any) {
+      toast(e.message ?? "Speichern fehlgeschlagen", "error");
     }
   }
 

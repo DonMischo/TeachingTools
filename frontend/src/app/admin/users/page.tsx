@@ -106,7 +106,7 @@ export default function AdminUsersPage() {
       )}
       {schub === "person" && (
         <Schublade titel="＋ Person anlegen" onClose={() => setSchub(null)}>
-          <PersonAnlegen classes={classes} onFertig={z => neueZugaenge([z])} />
+          <PersonAnlegen classes={classes} isAdmin={isAdmin} onFertig={z => neueZugaenge([z])} />
         </Schublade>
       )}
       {schub === "import" && (

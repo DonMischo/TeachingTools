@@ -4,7 +4,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+from .upload_utils import UploadFiles
 from pathlib import Path
 
 from .challenge_lauf import LaufFehler
@@ -173,45 +173,45 @@ app.include_router(stundenfeedback_router.router)
 
 HAUS_LOGO_DIR = Path(__file__).parent.parent / "data" / "haeuser"
 HAUS_LOGO_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads/haeuser", StaticFiles(directory=str(HAUS_LOGO_DIR)), name="haus_logos")
+app.mount("/uploads/haeuser", UploadFiles(directory=str(HAUS_LOGO_DIR)), name="haus_logos")
 
 GFX_DIR = Path(__file__).parent.parent / "data" / "gfx"
 if GFX_DIR.exists():
-    app.mount("/uploads/gfx", StaticFiles(directory=str(GFX_DIR)), name="gfx")
+    app.mount("/uploads/gfx", UploadFiles(directory=str(GFX_DIR)), name="gfx")
 
 QUIZ_GFX_DIR = Path(__file__).parent.parent / "data" / "quizzes"
 QUIZ_GFX_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads/quizzes", StaticFiles(directory=str(QUIZ_GFX_DIR)), name="quiz_assets")
+app.mount("/uploads/quizzes", UploadFiles(directory=str(QUIZ_GFX_DIR)), name="quiz_assets")
 
 SCHREIBRAUM_FILES_DIR = Path(__file__).parent.parent / "data" / "schreibraum"
 SCHREIBRAUM_FILES_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads/schreibraum", StaticFiles(directory=str(SCHREIBRAUM_FILES_DIR)), name="schreibraum_files")
+app.mount("/uploads/schreibraum", UploadFiles(directory=str(SCHREIBRAUM_FILES_DIR)), name="schreibraum_files")
 
 FRAGMENTS_FILES_DIR = Path(__file__).parent.parent / "data" / "fragments"
 FRAGMENTS_FILES_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads/fragments", StaticFiles(directory=str(FRAGMENTS_FILES_DIR)), name="fragment_media")
+app.mount("/uploads/fragments", UploadFiles(directory=str(FRAGMENTS_FILES_DIR)), name="fragment_media")
 
 STUNDENPLANER_FILES_DIR = Path(__file__).parent.parent / "data" / "stundenplaner"
 STUNDENPLANER_FILES_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads/stundenplaner", StaticFiles(directory=str(STUNDENPLANER_FILES_DIR)), name="stundenplaner_files")
+app.mount("/uploads/stundenplaner", UploadFiles(directory=str(STUNDENPLANER_FILES_DIR)), name="stundenplaner_files")
 
 STYLE_PACK_DIR = Path(__file__).parent.parent / "data" / "style-pack"
 STYLE_PACK_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads/style-pack", StaticFiles(directory=str(STYLE_PACK_DIR)), name="style_pack")
+app.mount("/uploads/style-pack", UploadFiles(directory=str(STYLE_PACK_DIR)), name="style_pack")
 
 EXITGAME_ASSETS_DIR = Path(__file__).parent.parent / "data" / "exitgames"
 EXITGAME_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads/exitgames", StaticFiles(directory=str(EXITGAME_ASSETS_DIR)), name="exitgame_assets")
+app.mount("/uploads/exitgames", UploadFiles(directory=str(EXITGAME_ASSETS_DIR)), name="exitgame_assets")
 
 CHALLENGE_ASSETS_DIR = Path(__file__).parent.parent / "data" / "challenges"
 CHALLENGE_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads/challenges", StaticFiles(directory=str(CHALLENGE_ASSETS_DIR)), name="challenge_assets")
+app.mount("/uploads/challenges", UploadFiles(directory=str(CHALLENGE_ASSETS_DIR)), name="challenge_assets")
 
-app.mount("/uploads/slideshow", StaticFiles(directory=str(slideshow_router.SLIDESHOW_DIR)), name="slideshow_assets")
+app.mount("/uploads/slideshow", UploadFiles(directory=str(slideshow_router.SLIDESHOW_DIR)), name="slideshow_assets")
 
 BILDPAARE_DIR = Path(__file__).parent.parent / "data" / "bildpaare"
 BILDPAARE_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads/bildpaare", StaticFiles(directory=str(BILDPAARE_DIR)), name="bildpaare")
+app.mount("/uploads/bildpaare", UploadFiles(directory=str(BILDPAARE_DIR)), name="bildpaare")
 
 
 # Alte Stand-Tabellen je Werkzeug → sitzung_staende (docs/plan-sitzung-dashboard-auswertung.md).

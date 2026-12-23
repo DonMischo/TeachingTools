@@ -41,7 +41,7 @@ from ..schemas import QuizOut, QuizDetailOut, QuizQuestionOut, QuizAnswerOut, Se
 from ..auth import get_current_teacher, get_current_user, get_player, Guest, is_session_owner, require_session_owner
 from ..availability import require_capability
 from ..authorship import scope_to_student_pool, is_student
-from ..upload_utils import save_image
+from ..upload_utils import IMAGE_EXTENSIONS, save_image, zip_dateien, zip_oeffnen
 from .. import scoping
 from ..utils import gen_code, parse_grades
 from ..ws_auth import ws_teacher, ws_identity, ws_guest
@@ -906,7 +906,7 @@ def upload_caputh(
 
     if file.filename and file.filename.endswith(".zip"):
         try:
-            zf = zipfile.ZipFile(io.BytesIO(content))
+            zf = zip_oeffnen(io.BytesIO(content))
         except zipfile.BadZipFile:
             raise HTTPException(400, "Invalid ZIP file")
 
@@ -924,13 +924,12 @@ def upload_caputh(
 
         quiz = _create_caputh_from_parsed(db, quiz_fields, questions, author_kwargs)
 
-        gfx_files = [n for n in names if "gfx/" in n and not n.endswith("/")]
+        gfx_files = zip_dateien(zf, "gfx/", IMAGE_EXTENSIONS)
         if gfx_files:
             asset_dir = QUIZ_DATA_ROOT / str(quiz.id) / "gfx"
             asset_dir.mkdir(parents=True, exist_ok=True)
-            for name in gfx_files:
-                fname = Path(name).name
-                (asset_dir / fname).write_bytes(zf.read(name))
+            for fname, blob in gfx_files:
+                (asset_dir / fname).write_bytes(blob)
             quiz.asset_path = str(QUIZ_DATA_ROOT / str(quiz.id))
             # Rewrite image_path to include quiz id so static files resolve correctly
             for q in quiz.questions:

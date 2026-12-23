@@ -137,6 +137,20 @@ def test_get_room_access_rules(client, db, teacher, teacher2, room, student, kla
     assert client.get(f"{PREFIX}/rooms/{room['id']}", headers=student_auth(student)).status_code == 200
 
 
+def test_student_without_class_does_not_match_personal_grants(client, db, teacher, room, student):
+    """class_id None darf nicht auf Freigaben passen, die gar keine Klasse nennen."""
+    ohne = Student(nachname="Ohne", vorname="Olli", klasse="", class_id=None, active=True)
+    db.add_all([ohne, SchreibraumAccess(room_id=room["id"], student_id=student.id)])
+    db.flush()
+    client.cookies.clear()
+    assert client.get(f"{PREFIX}/rooms", headers=student_auth(ohne)).json() == []
+    assert client.get(f"{PREFIX}/rooms/{room['id']}", headers=student_auth(ohne)).status_code == 403
+    # Eine eigene Freigabe gilt weiterhin, auch ohne Klasse.
+    db.add(SchreibraumAccess(room_id=room["id"], student_id=ohne.id))
+    db.flush()
+    assert client.get(f"{PREFIX}/rooms/{room['id']}", headers=student_auth(ohne)).status_code == 200
+
+
 def test_get_room_unknown_id(client, teacher):
     client.cookies.clear()
     assert client.get(f"{PREFIX}/rooms/nope", headers=teacher_auth(teacher)).status_code == 404
@@ -378,22 +392,25 @@ def test_document_round_trip_and_student_may_not_save(client, db, teacher, room,
     assert client.get(f"{PREFIX}/rooms/{room['id']}/document",
                       headers=teacher_auth(teacher)).json() == {"ydoc_state": None}
 
-    payload = base64.b64encode(b"\x01\x02yjs").decode()
-    assert client.post(f"{PREFIX}/rooms/{room['id']}/document/save?ydoc_state={payload}",
-                       headers=student_auth(student)).status_code == 403
-    assert client.post(f"{PREFIX}/rooms/{room['id']}/document/save?ydoc_state={payload}",
-                       headers=teacher_auth(teacher)).status_code == 204
+    # Wie der Editor: der Yjs-Stand als roher Body, auch mit Nicht-Text-Bytes.
+    payload = b"\x01\x02yjs\xff\x00" * 40_000
+    roh = {"Content-Type": "application/octet-stream"}
+    assert client.post(f"{PREFIX}/rooms/{room['id']}/document/save", content=payload,
+                       headers={**student_auth(student), **roh}).status_code == 403
+    assert client.post(f"{PREFIX}/rooms/{room['id']}/document/save", content=payload,
+                       headers={**teacher_auth(teacher), **roh}).status_code == 204
 
     got = client.get(f"{PREFIX}/rooms/{room['id']}/document", headers=student_auth(student))
     assert got.status_code == 200
-    assert base64.b64decode(got.json()["ydoc_state"]) == payload.encode()
+    assert base64.b64decode(got.json()["ydoc_state"]) == payload
 
 
 def test_document_endpoints_404_on_unknown_room(client, teacher):
     client.cookies.clear()
     h = teacher_auth(teacher)
     assert client.get(f"{PREFIX}/rooms/nope/document", headers=h).status_code == 404
-    assert client.post(f"{PREFIX}/rooms/nope/document/save?ydoc_state=x", headers=h).status_code == 404
+    assert client.post(f"{PREFIX}/rooms/nope/document/save", content=b"x",
+                       headers={**h, "Content-Type": "application/octet-stream"}).status_code == 404
 
 
 # ── upload / export guards ───────────────────────────────────────────────────
@@ -492,6 +509,73 @@ def test_export_streams_a_converted_download(client, teacher, room, fmt, ext, ma
         "application/vnd.openxmlformats" if fmt == "docx" else "application/x-tex")
     # Unsafe characters in the title never reach the Content-Disposition filename.
     assert r.headers["content-disposition"] == f'attachment; filename="Mein_Aufsatz_{ext}"'
+
+
+_PNG = ("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk"
+        "+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
+
+
+def _docx_medien(antwort) -> list[bytes]:
+    import io, zipfile
+    z = zipfile.ZipFile(io.BytesIO(antwort.content))
+    return [z.read(n) for n in z.namelist() if n.startswith("word/media/")]
+
+
+def test_export_never_reads_server_files_or_urls(client, teacher, room, tmp_path):
+    """Das HTML kommt vom Browser: ein <img src="/pfad"> darf keine Datei des
+    Servers ins Dokument holen, eine URL keinen Abruf durch den Server ausloesen."""
+    import http.server, threading
+    (tmp_path / "geheim.txt").write_text("MARKER-LOKAL")
+    abrufe = []
+
+    class Innen(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            abrufe.append(self.path)
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"MARKER-INTERN")
+
+        def log_message(self, *a):
+            pass
+
+    server = http.server.HTTPServer(("127.0.0.1", 0), Innen)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}"
+    pfad = f"{tmp_path}/geheim.txt"
+    html = (f'<base href="file://{tmp_path}/"><p>Text <img src="{pfad}" alt="Beschreibung">'
+            f'<img src="geheim.txt"><img src="file://{pfad}"><img src="{url}/bild">'
+            f'<img src="data:%zz/../{pfad}"><img src="data:image/png;base64,%zz/../../{pfad}"></p>'
+            f'<iframe src="{url}/rahmen"></iframe><iframe src="{pfad}"></iframe>'
+            f'<p><img src="/uploads/schreibraum/{room["id"]}/../../../geheim.txt"></p>')
+    client.cookies.clear()
+    for fmt in ("docx", "tex"):
+        r = client.post(f"{PREFIX}/rooms/{room['id']}/export/{fmt}", headers=teacher_auth(teacher),
+                        json={"html": html, "title": "T"})
+        assert r.status_code == 200, r.text
+        assert b"MARKER" not in r.content
+        if fmt == "docx":
+            assert _docx_medien(r) == []
+    server.shutdown()
+    assert abrufe == []
+
+
+def test_export_keeps_embedded_and_own_uploaded_images(client, teacher, room, tmp_path, monkeypatch):
+    import base64
+    from api.routers.schreibraum import rooms as rooms_router
+    monkeypatch.setattr(rooms_router, "FILES_BASE", tmp_path)
+    png = base64.b64decode(_PNG)
+    client.cookies.clear()
+    h = teacher_auth(teacher)
+    eigene = client.post(f"{PREFIX}/rooms/{room['id']}/files", headers=h,
+                         files={"file": ("b.png", png + b"eigene", "image/png")}).json()["url"]
+    # Ein Bild aus einem anderen Raum gehoert nicht in diesen Export.
+    fremd = client.post(f"{PREFIX}/rooms", headers=h, json={"title": "Anderer"}).json()["id"]
+    fremde = client.post(f"{PREFIX}/rooms/{fremd}/files", headers=h,
+                         files={"file": ("b.png", png + b"fremde", "image/png")}).json()["url"]
+    r = client.post(f"{PREFIX}/rooms/{room['id']}/export/docx", headers=h, json={"html":
+        f'<p><img src="data:image/png;base64,{_PNG}"> <img src="{eigene}"> <img src="{fremde}"></p>'})
+    assert r.status_code == 200, r.text
+    assert sorted(_docx_medien(r)) == sorted([png, png + b"eigene"])
 
 
 def test_export_falls_back_to_a_default_filename(client, teacher, room):

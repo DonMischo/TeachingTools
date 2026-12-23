@@ -28,7 +28,12 @@ export function ZugangsdatenPanel({ darfSchueler, darfLehrkraefte }: { darfSchue
   });
   const teacherGenMut = useMutation({
     mutationFn: api.teachers.generateCredentials,
-    onSuccess: (rows) => { setTeacherCreds(rows); qc.invalidateQueries({ queryKey: ["teachers"] }); },
+    onSuccess: (rows) => {
+      // Nur neu erzeugte Zugänge kommen zurück, bestehende Passwörter nie.
+      setTeacherCreds(rows.length ? rows : null);
+      if (!rows.length) toast("Alle Lehrkräfte haben schon einen Zugang.", "info");
+      qc.invalidateQueries({ queryKey: ["teachers"] });
+    },
     onError: (e) => toast(apiErr(e), "error"),
   });
 

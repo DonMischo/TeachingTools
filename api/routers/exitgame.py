@@ -69,7 +69,7 @@ from ..auth import (
 )
 from ..availability import require_capability
 from ..authorship import author_fields, scope_to_student_pool, can_modify, is_student
-from ..upload_utils import save_image
+from ..upload_utils import ALLOWED_EXTENSIONS, save_image, zip_dateien, zip_oeffnen
 from ..utils import gen_code
 from ..ws_auth import ws_teacher
 from ..ws_manager import RoomManager, reject, release_db
@@ -930,7 +930,7 @@ def upload_exitgame(
 
     if file.filename and file.filename.endswith(".zip"):
         try:
-            zf = zipfile.ZipFile(io.BytesIO(content))
+            zf = zip_oeffnen(io.BytesIO(content))
         except zipfile.BadZipFile:
             raise HTTPException(400, "Invalid ZIP file")
         names = zf.namelist()
@@ -939,9 +939,7 @@ def upload_exitgame(
         if not json_candidates:
             raise HTTPException(400, "ZIP muss taskcrawler.json enthalten")
         raw = json.loads(zf.read(json_candidates[0]))
-        for name in names:
-            if "assets/" in name and not name.endswith("/"):
-                asset_files.append((Path(name).name, zf.read(name)))
+        asset_files = zip_dateien(zf, "assets/", ALLOWED_EXTENSIONS)
     else:
         try:
             raw = json.loads(content)

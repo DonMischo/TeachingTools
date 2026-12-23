@@ -1,9 +1,11 @@
 import io
+import json
 import logging
+import re
 import uuid
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, UploadFile, File
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -129,14 +131,7 @@ def list_rooms(
         rooms = q.order_by(SchreibraumRoom.created_at.desc()).all()
     else:
         # Students only see rooms they have explicit access to
-        student: Student = user
-        class_id = student.class_id
-        grants = db.query(SchreibraumAccess).filter(
-            or_(
-                SchreibraumAccess.student_id == student.id,
-                SchreibraumAccess.class_id == class_id,
-            )
-        ).all()
+        grants = db.query(SchreibraumAccess).filter(_freigabe_fuer(user)).all()
         room_ids = {g.room_id for g in grants}
         rooms = db.query(SchreibraumRoom).filter(
             SchreibraumRoom.id.in_(room_ids)
@@ -441,7 +436,8 @@ def get_log(
 @router.post("/rooms/{room_id}/document/save", status_code=204)
 def save_document(
     room_id: str,
-    ydoc_state: bytes,
+    # Der rohe Yjs-Stand als Body; ohne Body() laese FastAPI ihn aus der Adresse.
+    ydoc_state: bytes = Body(..., media_type="application/octet-stream"),
     db: Session = Depends(get_db),
     user=Depends(get_current_user),
 ):
@@ -532,6 +528,28 @@ _EXPORT_FORMATS = {
 }
 
 
+def _bilder_begrenzen(knoten, room_id: str):
+    """Im pandoc-Dokument nur Bilder behalten, die eingebettet sind (data:) oder
+    in diesem Raum hochgeladen wurden. Das HTML kommt vom Browser: jede andere
+    Quelle hiesse, dass der Server eigene Dateien oder interne Adressen einbettet.
+    Uebrig bleibt dann die Bildbeschreibung."""
+    if isinstance(knoten, list):
+        return [_bilder_begrenzen(k, room_id) for k in knoten]
+    if not isinstance(knoten, dict):
+        return knoten
+    if knoten.get("t") == "Image":
+        attr, text, (quelle, titel) = knoten["c"]
+        eigenes = re.fullmatch(rf"/uploads/schreibraum/{re.escape(room_id)}/([0-9a-f]{{32}}\.[a-z]+)", quelle)
+        if eigenes:
+            quelle = str(FILES_BASE / room_id / eigenes[1])
+        elif not re.fullmatch(r"data:image/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+", quelle):
+            # Nur »data:« am Anfang reicht nicht: eine kaputte data-Adresse
+            # behandelt pandoc wieder als Dateipfad.
+            return {"t": "Span", "c": [["", [], []], text]}
+        return {"t": "Image", "c": [attr, text, [quelle, titel]]}
+    return {k: _bilder_begrenzen(v, room_id) for k, v in knoten.items()}
+
+
 @router.post("/rooms/{room_id}/export/{fmt}")
 async def export_document(
     room_id: str,
@@ -556,14 +574,20 @@ async def export_document(
         import pypandoc
         if is_latex:
             data = pypandoc.convert_text(body.html, "latex", format="html",
-                                         extra_args=extra_args).encode("utf-8")
+                                         extra_args=[*extra_args, "--sandbox"]).encode("utf-8")
         else:
+            # Lesen in der Sandbox (kein Datei- oder Netzzugriff). Beim Schreiben
+            # von DOCX geht --sandbox mit dem Debian-pandoc nicht (es braucht seine
+            # Vorlagendateien), darum vorher die Bildquellen begrenzen.
+            gelesen = json.loads(pypandoc.convert_text(body.html, "json", format="html",
+                                                       extra_args=["--sandbox"]))
+            dokument = json.dumps({**gelesen, "meta": {}, "blocks": _bilder_begrenzen(gelesen["blocks"], room_id)})
             # pypandoc refuses binary targets without an outputfile, so docx has
             # to go through a temp file and be read back.
             import tempfile
             with tempfile.TemporaryDirectory() as tmp:
                 out = Path(tmp) / f"export{ext}"
-                pypandoc.convert_text(body.html, "docx", format="html",
+                pypandoc.convert_text(dokument, "docx", format="json",
                                       outputfile=str(out), extra_args=extra_args)
                 data = out.read_bytes()
     except Exception as exc:
@@ -584,6 +608,16 @@ async def export_document(
 # Helpers
 # ---------------------------------------------------------------------------
 
+def _freigabe_fuer(student: Student):
+    """Bedingung: Freigaben fuer dieses Kind selbst oder fuer seine Klasse.
+    Ohne Klasse nur die eigenen — »class_id == None« traefe sonst jede Freigabe,
+    die an ein einzelnes anderes Kind ging."""
+    eigene = SchreibraumAccess.student_id == student.id
+    if student.class_id is None:
+        return eigene
+    return or_(eigene, SchreibraumAccess.class_id == student.class_id)
+
+
 def _assert_access(room: SchreibraumRoom, user, db: Session) -> None:
     """Raise 403 if user is not allowed in this room."""
     if isinstance(user, Teacher):
@@ -592,14 +626,8 @@ def _assert_access(room: SchreibraumRoom, user, db: Session) -> None:
         if room.allow_guests:
             return
         raise HTTPException(403, "Gäste sind für diesen Raum nicht freigeschaltet")
-    student: Student = user
-    class_id = student.class_id
     grant = db.query(SchreibraumAccess).filter(
-        SchreibraumAccess.room_id == room.id,
-        or_(
-            SchreibraumAccess.student_id == student.id,
-            SchreibraumAccess.class_id == class_id,
-        )
+        SchreibraumAccess.room_id == room.id, _freigabe_fuer(user),
     ).first()
     if not grant:
         raise HTTPException(403, "Kein Zugang zu diesem Raum")
