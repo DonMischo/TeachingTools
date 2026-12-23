@@ -45,8 +45,6 @@ export function Jagd({ rinde, pop, titel, onEnde, seed }: {
     const plan = jagdplan(groessen, SPIEL.blicke, buehne, rng(seed));
     const licht = lichtFuer(breite, hoehe);
     const ruhig = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    // Prüfhilfe (?probe=Tempo): schnellere Spielzeit und lesbare Falterplätze für den Test im Browser
-    const probe = Number(new URLSearchParams(window.location.search).get("probe")) || 0;
 
     let j = neueJagd(plan, pop.length);
     let t = 0;
@@ -137,10 +135,6 @@ export function Jagd({ rinde, pop, titel, onEnde, seed }: {
         gemeldet = text;
         setKopf(neu);
       }
-      if (probe) {
-        canvas.dataset.falter = JSON.stringify(fliegt ? [] : plan[j.nr].plaetze
-          .filter(q => !j.erwischt.includes(q.falter)).map(({ falter: f, x, y }) => ({ falter: f, x, y })));
-      }
     };
 
     const schritt = (dt: number) => {
@@ -189,27 +183,18 @@ export function Jagd({ rinde, pop, titel, onEnde, seed }: {
     };
 
     let zuletzt = performance.now();
-    const takt = (hoechstens: number) => {
+    let bildNr = 0;
+    const lauf = () => {
       const jetzt = performance.now();
       // gedeckelt: ein verdeckter Tab pausiert die Jagd einfach
-      const dt = Math.min(hoechstens, Math.max(0, jetzt - zuletzt));
+      const dt = Math.min(60, Math.max(0, jetzt - zuletzt));
       zuletzt = jetzt;
-      schritt(dt * (probe || 1));
-    };
-    let bildNr = 0;
-    let letztesBild = performance.now();
-    const lauf = () => {
-      letztesBild = performance.now();
-      takt(60);
+      schritt(dt);
       if (!fertig) bildNr = requestAnimationFrame(lauf);
     };
     zeichne();
     bildNr = requestAnimationFrame(lauf);
-    const uhr = probe ? window.setInterval(() => { if (performance.now() - letztesBild > 150) takt(100); }, 25) : 0;
-    return () => {
-      cancelAnimationFrame(bildNr);
-      window.clearInterval(uhr);
-    };
+    return () => cancelAnimationFrame(bildNr);
   }, [rinde, pop, seed]);
 
   const antippen = (e: PointerEvent) => tippen.current(e.clientX, e.clientY);
