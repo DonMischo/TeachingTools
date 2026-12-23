@@ -55,6 +55,9 @@ if (leftovers.length) {
   process.exit(1);
 }
 
+// Beim Verkleinern fallen die Lizenzhinweise der Bibliotheken weg — hier kommen sie wieder dazu.
+html += `\n<!--\n${assetOf("lizenzen.md").replaceAll("-->", "-- >")}\n-->\n`;
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(outFile, html, "utf8");
 rmSync(buildDir, { recursive: true, force: true });

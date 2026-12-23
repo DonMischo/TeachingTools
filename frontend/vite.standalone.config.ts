@@ -19,6 +19,8 @@ export default defineConfig({
     // Schriften und Bilder als data:-URI statt als Nachbardatei
     assetsInlineLimit: Number.MAX_SAFE_INTEGER,
     cssCodeSplit: false,
+    // Lizenztexte der Bibliotheken; build-standalone.mjs hängt sie an die HTML an
+    license: { fileName: "lizenzen.md" },
     rollupOptions: { output: { inlineDynamicImports: true } },
   },
 });
