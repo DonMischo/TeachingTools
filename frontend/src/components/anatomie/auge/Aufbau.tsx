@@ -1,8 +1,7 @@
 "use client";
 /** Blatt »Aufbau« der Sim »Anatomie«: das Auge außen und im Schnitt, mit Linse, Beschriftung, Liste und Karte. */
 import { useEffect, useMemo, useState } from "react";
-import { zeichneAussen } from "@/lib/anatomie/auge/aussen";
-import { zeichneSchnitt } from "@/lib/anatomie/auge/schnitt";
+import { augeSchichten } from "@/lib/anatomie/auge/schichten";
 import { TEILE } from "@/lib/anatomie/teile";
 import type { TeilImBild } from "@/lib/anatomie/typen";
 import { useAngesehen, useEinstellungen } from "../Einstellungen";
@@ -21,10 +20,7 @@ export default function Aufbau() {
   const [gewaehlt, setGewaehlt] = useState<TeilImBild | null>(null);
 
   // Gezeichnet wird erst im Browser.
-  useEffect(() => setEbenen([
-    { id: "aussen", name: "Außen: Augapfel und Muskeln", bild: zeichneAussen() },
-    { id: "schnitt", name: "Schnitt: Blick hinein", bild: zeichneSchnitt() },
-  ]), []);
+  useEffect(() => setEbenen(augeSchichten()), []);
   const teile = useMemo(() => {
     const da = new Set(ebenen?.flatMap(s => s.bild.teile.map(t => t.teil)));
     return TEILE.filter(t => da.has(t.id));

@@ -1,7 +1,7 @@
 "use client";
 /**
- * Sim »Anatomie« (docs/plan-anatomie.md): Reiter »Auge« (Aufbau und Versuche) und »Knochen«
- * (alle 206 als Liste). Im Kopf wählt man Namen und Klasse der Beschriftung.
+ * Sim »Anatomie« (docs/plan-anatomie.md): Reiter »Auge«, »Linse und Bild« und »Ohr« mit je mehreren
+ * Blättern, dazu »Knochen« (alle 206 als Liste). Im Kopf wählt man Namen und Klasse der Beschriftung.
  */
 import { useState, type ReactNode } from "react";
 import { SimKopf } from "@/components/SimKopf";
@@ -9,13 +9,18 @@ import { useModulSpeicher } from "@/hooks/useModulSpeicher";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 import { KNOCHEN } from "@/lib/anatomie/knochen";
 import type { TeilImBild } from "@/lib/anatomie/typen";
-import Auge from "./auge/Auge";
+import { AUGE } from "./auge/blaetter";
+import { Blaetter, type BlattEintrag } from "./Blaetter";
 import { Einstellungen, STANDARD, useAngesehen } from "./Einstellungen";
+import { LINSE } from "./linse/blaetter";
 import { TeileListe } from "./TeileListe";
 import { TeilKarte } from "./TeilKarte";
 
-const REITER = [["auge", "👁️ Auge"], ["knochen", "🦴 Knochen"]] as const;
-type Reiter = (typeof REITER)[number][0];
+const REITER: { id: string; name: string; blaetter?: BlattEintrag[] }[] = [
+  { id: "auge", name: "👁️ Auge", blaetter: AUGE },
+  { id: "linse", name: "🔍 Linse und Bild", blaetter: LINSE },
+  { id: "knochen", name: "🦴 Knochen" },
+];
 const NAMEN = [["alltag", "Alltag"], ["fach", "Fachsprache"]] as const;
 const KLASSEN = [6, 8, 10] as const;
 
@@ -37,13 +42,13 @@ function Knochen() {
 }
 
 export default function Anatomie({ action, vorgabe }: { action?: ReactNode; vorgabe?: { reiter?: string; blatt?: string } }) {
-  // Ein vorgegebenes Blatt gehört zum Auge.
-  const fest = REITER.find(([id]) => id === (vorgabe?.reiter ?? (vorgabe?.blatt ? "auge" : "")))?.[0];
-  const [gewaehlt, setGewaehlt] = useState<Reiter>("auge");
+  // Ein Blatt ohne Reiter gehört zum Auge.
+  const fest = REITER.find(r => r.id === (vorgabe?.reiter ?? (vorgabe?.blatt ? "auge" : "")));
+  const [gewaehlt, setGewaehlt] = useState(REITER[0]);
   const reiter = fest ?? gewaehlt;
   const [blatt, setBlatt] = useState("");
   const [einstellung, setEinstellung] = useModulSpeicher("anatomie", STANDARD);
-  const { melden } = useStandMelden("anatomie", reiter === "auge" ? `👁️ Auge: ${blatt}` : "🦴 Knochen");
+  const { melden } = useStandMelden("anatomie", reiter.blaetter ? `${reiter.name}: ${blatt}` : reiter.name);
 
   const schalter = <T extends string | number>(titel: string, werte: readonly (readonly [T, string])[], wert: T, setze: (w: T) => void) => (
     <div role="group" aria-label={titel} className="flex items-center gap-1">
@@ -72,17 +77,19 @@ export default function Anatomie({ action, vorgabe }: { action?: ReactNode; vorg
           </SimKopf>
 
           {!fest && (
-            <div className="inline-flex self-start rounded-xl border border-line p-1 bg-surface">
-              {REITER.map(([id, name]) => (
-                <button key={id} type="button" onClick={() => setGewaehlt(id)} aria-pressed={reiter === id}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-bold ${reiter === id ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>
-                  {name}
+            <div className="inline-flex flex-wrap self-start rounded-xl border border-line p-1 bg-surface">
+              {REITER.map(r => (
+                <button key={r.id} type="button" onClick={() => setGewaehlt(r)} aria-pressed={reiter === r}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-bold ${reiter === r ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>
+                  {r.name}
                 </button>
               ))}
             </div>
           )}
 
-          {reiter === "auge" ? <Auge blatt={vorgabe?.blatt} onBlatt={setBlatt} /> : <Knochen />}
+          {reiter.blaetter
+            ? <Blaetter key={reiter.id} blaetter={reiter.blaetter} blatt={vorgabe?.blatt} onBlatt={setBlatt} />
+            : <Knochen />}
         </div>
       </Einstellungen.Provider>
     </SimMelden.Provider>

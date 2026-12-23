@@ -16,7 +16,8 @@ export function TeilKarte({ gewaehlt }: { gewaehlt: TeilImBild | null }) {
       {andere.length > 0 && <p className="text-sm">Auch: {andere.join(", ")}</p>}
       {t.la !== kopf && <p className="text-sm text-muted">Latein: <i lang="la">{t.la}</i></p>}
       <p className="text-xs font-bold uppercase text-muted">{SYSTEM_NAME[t.system]}</p>
-      {t.anzahl === 2 && <p className="text-sm font-bold">2 × im Körper (links und rechts)</p>}
+      {/* Gezählt wird nur bei Knochen: Haarzellen oder Wimpern gibt es je Seite viele. */}
+      {t.anzahl === 2 && <p className="text-sm font-bold">{t.system === "skelett" ? "2 × im Körper (links und rechts)" : "Auf beiden Seiten"}</p>}
       <p className="text-sm">{t.text}</p>
     </section>
   );

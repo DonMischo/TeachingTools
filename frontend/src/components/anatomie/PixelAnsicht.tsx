@@ -43,7 +43,7 @@ function auseinander(punkte: { x: number; y: number }[], abstand: number, breite
   return p;
 }
 
-export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, linsenRadius = 36, ebene, onEbene, beschriftet, hinweis }: {
+export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, linsenRadius = 36, ebene, onEbene, beschriftet: mitSchrift, hinweis, stumm }: {
   /** Von außen nach innen, alle gleich groß. */
   ebenen: Schicht[];
   namen: Namen;
@@ -56,7 +56,10 @@ export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, l
   onEbene?: (i: number) => void;
   beschriftet: boolean;
   hinweis?: ReactNode;
+  /** Verrät nichts (Spiel »Finde es!«): kein Namensschild, keine Ansage, keine Beschriftung. */
+  stumm?: boolean;
 }) {
+  const beschriftet = mitSchrift && !stumm;
   const { bild } = ebenen[ebene];
   const { breite, hoehe } = bild;
   // Breit: Spalten links und rechts vom Bild, sonst Marken und Legende darunter.
@@ -215,7 +218,7 @@ export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, l
               onPointerDown={runter} onPointerMove={bewegt} onPointerUp={hoch} onPointerCancel={hoch}
               onPointerLeave={() => setSchwebt(null)} onClick={klick}
               style={{ width: cssBreite, height: cssHoehe, imageRendering: "pixelated", touchAction: linse ? "none" : "manipulation" }} />
-            {schwebt && (
+            {schwebt && !stumm && (
               <span aria-hidden data-testid="schild" className="absolute pointer-events-none whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-bold"
                 style={{ background: "#f8fafc", color: "#0f172a", ...schildOrt(schwebt) }}>
                 {schwebt.text}
@@ -274,10 +277,12 @@ export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, l
       </div>
 
       {/* Schmal steht die Karte weit unter dem Bild, darum kommt die Erklärung gleich hier. */}
-      <p aria-live="polite" className="text-sm">
-        {ansage}{gewaehlt && <span className="lg:hidden"> {teil(gewaehlt.teil).text}</span>}
-      </p>
-      {woanders >= 0 && onEbene && (
+      {!stumm && (
+        <p aria-live="polite" className="text-sm">
+          {ansage}{gewaehlt && <span className="lg:hidden"> {teil(gewaehlt.teil).text}</span>}
+        </p>
+      )}
+      {!stumm && woanders >= 0 && onEbene && (
         <button type="button" className="btn-secondary self-start" onClick={() => onEbene(woanders)}>
           Zur Schicht »{ebenen[woanders].name}«
         </button>

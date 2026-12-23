@@ -5,11 +5,12 @@
   "icon": "🦴",
   "bereich": "simulationen",
   "pfad": "/simulationen/anatomie",
-  "beschreibung": "Das Auge in Pixel-Art zum Antippen, mit Röntgenlinse und Versuchen zu Sehen, Brille und Farben. Dazu alle 206 Knochen mit deutschem und lateinischem Namen.",
+  "beschreibung": "Das Auge in Pixel-Art zum Antippen, mit Röntgenlinse und Versuchen zu Sehen, Brille und Farben. Eine optische Bank zeigt, wie Linsen Bilder machen. Dazu alle 206 Knochen mit deutschem und lateinischem Namen.",
   "farbe": "#b45309",
   "reihenfolge": 265,
   "faecher": [
-    "Biologie"
+    "Biologie",
+    "Physik"
   ],
   "komponente": "@/components/anatomie/Anatomie",
   "ansicht": "@/lib/anatomie/sitzung#anatomieAnsicht",
@@ -24,8 +25,8 @@
   },
   "station": {
     "config": {
-      "reiter?": "auge|knochen",
-      "blatt?": "aufbau|nah|brille|licht|fleck|farben"
+      "reiter?": "auge|linse|knochen",
+      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete"
     },
     "objekt": "computer"
   },
@@ -56,6 +57,14 @@
       {
         "label": "🎨 Farben sehen",
         "text": "Mit der Lupe durch eine Farbsehschwäche schauen, eine Punktetafel ausprobieren und die drei Zapfenarten ansehen."
+      },
+      {
+        "label": "🎯 Finde es!",
+        "text": "Ein Name erscheint, du tippst das Teil im Bild an. Was du verfehlst, kommt später noch einmal."
+      },
+      {
+        "label": "🔍 Linse und Bild",
+        "text": "Eine optische Bank mit Kerze, Linse und Schirm: Brennweite messen, das Bild aus drei Strahlen selbst zeichnen, scharf stellen. »Kamera und Auge« vergleicht, wie beide scharf stellen."
       },
       {
         "label": "🦴 Knochen",

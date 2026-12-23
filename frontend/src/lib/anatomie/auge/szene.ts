@@ -77,10 +77,10 @@ const PALETTE: Record<string, RGB> = {
 
 // ---------- Zeichenhelfer ----------
 
-type Blatt = { breite: number; hoehe: number; farben: Uint8ClampedArray };
-const blatt = (breite: number, hoehe: number): Blatt => ({ breite, hoehe, farben: new Uint8ClampedArray(breite * hoehe * 4) });
+export type Blatt = { breite: number; hoehe: number; farben: Uint8ClampedArray };
+export const blatt = (breite: number, hoehe: number): Blatt => ({ breite, hoehe, farben: new Uint8ClampedArray(breite * hoehe * 4) });
 
-function punkt(b: Blatt, x: number, y: number, [r, g, bl]: RGB, a = 1) {
+export function punkt(b: Blatt, x: number, y: number, [r, g, bl]: RGB, a = 1) {
   if (x < 0 || y < 0 || x >= b.breite || y >= b.hoehe) return;
   const i = (y * b.breite + x) * 4, f = b.farben, unten = f[i + 3] / 255, aus = a + unten * (1 - a);
   if (aus <= 0) return;
@@ -91,7 +91,7 @@ function punkt(b: Blatt, x: number, y: number, [r, g, bl]: RGB, a = 1) {
 export type Punkt = [number, number];
 
 /** Bresenham; `strich` = Länge von Strich und Lücke (0 = durchgezogen). */
-function linie(b: Blatt, von: Punkt, bis: Punkt, farbe: RGB, a = 1, strich = 0) {
+export function linie(b: Blatt, von: Punkt, bis: Punkt, farbe: RGB, a = 1, strich = 0) {
   let x = Math.round(von[0]), y = Math.round(von[1]);
   const x1 = Math.round(bis[0]), y1 = Math.round(bis[1]);
   const dx = Math.abs(x1 - x), dy = -Math.abs(y1 - y), sx = x < x1 ? 1 : -1, sy = y < y1 ? 1 : -1;
@@ -181,7 +181,7 @@ const BODEN = 150;
 const STRAHL_FARBE = { spitze: rgb("#ffd454"), fuss: rgb("#7fd4ff") };
 
 /** Brillenglas im Schnitt: Sammellinse gewölbt (Mitte dick), Zerstreuungslinse hohl (Rand dick). Dicke übertrieben. */
-function brillenglas(b: Blatt, x: number, dpt: number) {
+export function brillenglas(b: Blatt, x: number, dpt: number) {
   const halb = 23, glas = rampen.hornhaut.map(rgb), d = Math.abs(dpt);
   const [innen, rand] = dpt > 0 ? [2 + d * 1.1, 0] : [1, 2.5 + d];
   const w = (dy: number) => Math.round(innen + (rand - innen) * (dy / halb) ** 2);
@@ -292,7 +292,7 @@ function bildPunkte(abstandM: number) {
 }
 
 /** Weichzeichnen mit einer Scheibe (Zerstreuungskreis), Farben mit Deckkraft gewichtet. */
-function weich(b: Blatt, radius: number): Blatt {
+export function weich(b: Blatt, radius: number): Blatt {
   if (radius < 1) return b;
   const aus = blatt(b.breite, b.hoehe), kreis: Punkt[] = [];
   for (let y = -radius; y <= radius; y++) for (let x = -radius; x <= radius; x++)
@@ -326,7 +326,7 @@ function auflegen(grund: Blatt, o: BildOpt, gedreht: boolean): PixelBild {
 
 const MUSTER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 /** Farbstufe mit Raster-Übergang (4 × 4). */
-const stufe = (farben: RGB[], wert: number, x: number, y: number) =>
+export const stufe = (farben: RGB[], wert: number, x: number, y: number) =>
   farben[Math.max(0, Math.min(farben.length - 1, Math.floor(wert + MUSTER[(y % 4) * 4 + (x % 4)] / 16)))];
 
 export function netzhautbild(o: BildOpt): PixelBild {
