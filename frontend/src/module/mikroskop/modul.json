@@ -1,0 +1,44 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "mikroskop",
+  "titel": "Mikroskop",
+  "icon": "🔬",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/mikroskop",
+  "beschreibung": "Zahlen ausprobieren und üben: Welche Zahl kommt davor, welche danach?",
+  "farbe": "#3f8f4f",
+  "reihenfolge": 900,
+  "faecher": [
+    "Biologie"
+  ],
+  "komponente": "@/components/mikroskop/Mikroskop",
+  "ansicht": "@/lib/mikroskop/sitzung#mikroskopAnsicht",
+  "speicher": {
+    "maxKB": 16
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "ausprobieren|ueben"
+    },
+    "objekt": "computer"
+  },
+  "hilfe": {
+    "intro": "Jede Zahl hat einen Vorgänger und einen Nachfolger.",
+    "sections": [
+      {
+        "label": "🔍 Ausprobieren",
+        "text": "Mit dem Regler eine Zahl wählen und ihre Nachbarn ansehen."
+      },
+      {
+        "label": "✏️ Üben",
+        "text": "Den Nachfolger eintippen und »Prüfen«. Wie viele du gelöst hast, merkt sich dein Konto — auch auf einem anderen Gerät."
+      }
+    ]
+  }
+}

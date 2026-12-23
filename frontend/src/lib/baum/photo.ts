@@ -2,6 +2,8 @@
 /* eslint-disable */
 // Baumleben: aus der eigenständigen Fassung übernommen, ungeprüftes JavaScript.
 import { BL } from "./bl";
+import { rate } from "@/lib/mikroskop/modell";
+import { TEILE } from "@/lib/mikroskop/teile";
 /* Fotosynthese auf Oberstufen-Niveau. */
 BL.Photo = (function () {
   const CSS = `
@@ -34,22 +36,7 @@ BL.Photo = (function () {
   function render() { cancelAnimationFrame(raf); body.innerHTML = ""; [overview, pigments, lightReaction, calvin, factors, quiz][sub](); }
 
   // ============ Überblick ============
-  const PARTS = {
-    kut: ["Kutikula", "Wachsschicht auf der Oberseite. Schützt vor Wasserverlust, ist für Gase fast undurchlässig."],
-    oep: ["Obere Epidermis", "Einschichtiges, durchsichtiges Abschlussgewebe ohne Chloroplasten. Licht fällt hindurch."],
-    pal: ["Palisadengewebe", "Lang gestreckte, dicht gepackte Zellen mit den meisten Chloroplasten. Hauptort der Fotosynthese. Sonnenblätter haben oft zwei Lagen davon."],
-    sch: ["Schwammgewebe", "Locker gebaute Zellen mit großen Interzellularen. Hier verteilen sich CO₂ und Wasserdampf im Blatt."],
-    lb: ["Leitbündel", "Blattader mit Xylem (oben, Wasser hinein) und Phloem (unten, Zucker hinaus)."],
-    uep: ["Untere Epidermis", "Enthält die meisten Spaltöffnungen."],
-    sz: ["Schließzellen", "Die einzigen Epidermiszellen mit Chloroplasten. Regulieren die Öffnung des Spalts."],
-    ic: ["Interzellulare und Atemhöhle", "Luftgefüllte Hohlräume zwischen den Zellen, vor allem im Schwammgewebe. Durch die Spaltöffnung gelangt CO₂ in die Atemhöhle direkt darüber und diffundiert durch die Interzellularen bis zu den Palisadenzellen. Dort löst es sich im Wasserfilm der Zellwand und wandert in die Zelle. O₂ aus der Fotosynthese und Wasserdampf nehmen den umgekehrten Weg nach draußen."],
-    am: ["Äußere und innere Hüllmembran", "Doppelmembran um den Chloroplasten. Nach der Endosymbiontentheorie stammen Chloroplasten von Cyanobakterien ab, die eine Urzelle aufgenommen hat."],
-    st: ["Stroma", "Flüssiger Innenraum. Hier läuft der Calvin-Zyklus ab, hier liegen Enzyme wie RuBisCO, ringförmige DNA und 70S-Ribosomen."],
-    gr: ["Granum", "Stapel aus Thylakoiden, wie Geldmünzen. In der Thylakoidmembran sitzen die Fotosysteme: Hier laufen die lichtabhängigen Reaktionen."],
-    lu: ["Thylakoidlumen", "Innenraum der Thylakoide. Hier sammeln sich Protonen, der pH sinkt auf etwa 5 (Stroma etwa 8)."],
-    sk: ["Stärkekorn", "Zwischenspeicher für Zucker, der tagsüber gebildet wird."],
-    dna: ["Plastiden-DNA und Ribosomen", "Chloroplasten haben eigenes Erbgut und eigene Ribosomen, ein weiterer Hinweis auf die Endosymbiose."]
-  };
+  const PARTS = Object.fromEntries(TEILE.map(t => [t.id, [t.name, t.text]]));
   function overview() {
     const leaf = `<svg class="ph-svg" viewBox="0 0 520 300" role="img" aria-label="Blattquerschnitt">
       <rect data-part="kut" x="10" y="14" width="500" height="8" fill="#e8e0a8" stroke="#bfb36a"/>
@@ -314,13 +301,6 @@ BL.Photo = (function () {
 
   // ============ Einflussfaktoren ============
   const fx = { co2: 420, temp: 22, light: 600, dist: 30 };
-  function rate(I, co2, T, shade) {
-    const Pm0 = shade ? 5 : 13, alpha = shade ? .06 : .05, R0 = shade ? .4 : 1.3;
-    const fC = (co2 / (co2 + 300)) / (420 / 720);
-    const fT = T <= 25 ? Math.exp(-Math.pow((T - 25) / 13, 2)) : Math.exp(-Math.pow((T - 25) / 9, 2));
-    const Pm = Pm0 * fC * fT, Rd = R0 * Math.pow(2, (T - 20) / 10);
-    return Pm * (1 - Math.exp(-alpha * I / Math.max(.01, Pm))) - Rd;
-  }
   function factors() {
     body.append(BL.html(`<div class="stack"><div class="bench"><div class="stack">
       <svg class="ph-svg" viewBox="0 0 520 320" id="fx-svg" role="img" aria-label="Lichtkurve"></svg>
