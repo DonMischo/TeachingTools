@@ -140,6 +140,13 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "auslese", name: "🦋 Tarnung – ihr seid die Auslese",
+    eintraege: [],
+    literatur: [
+      "Bond, A. B. & Kamil, A. C. (2002): Visual predators select for crypticity and polymorphism in virtual prey. Nature 415, 609–613 (Vorbild: Blauhäher jagen Falter am Bildschirm).",
+    ],
+  },
+  {
     slug: "baum", name: "🌳 Baumleben",
     eintraege: [
       { quelle: "Wikimedia Commons", urheber: "verschiedene (Nachweis an jedem Bild)", lizenz: "gemeinfrei, CC0, CC BY, CC BY-SA", url: "https://commons.wikimedia.org/", verwendung: "30 Baumfotos (Wikidata-Hauptbild je Art), verkleinert; Urheber und Lizenz in src/lib/baum/credits.ts und unter jedem Bild" },

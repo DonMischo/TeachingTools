@@ -1,0 +1,48 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "auslese",
+  "titel": "Tarnung – ihr seid die Auslese",
+  "icon": "🦋",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/auslese",
+  "beschreibung": "Jage Falter auf einer Baumrinde, acht Generationen lang. Was wird aus ihnen? Lege dich vorher fest, jage selbst und sieh am Ende, wer hier wen verändert hat.",
+  "farbe": "#8a7350",
+  "reihenfolge": 255,
+  "faecher": [
+    "Biologie"
+  ],
+  "komponente": "@/components/auslese/Auslese",
+  "ansicht": "@/lib/auslese/sitzung#ausleseAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Du jagst als Meise Falter auf einer Baumrinde. Erst sagst du voraus, was mit den Faltern geschieht, dann probierst du es aus. Eine Runde dauert etwa sechs Minuten.",
+    "sections": [
+      {
+        "label": "🔮 Vorhersage",
+        "text": "Lege dich fest: Wie sehen die Falter nach acht Generationen aus, und warum? Ändern kannst du das später nicht mehr. Am Ende vergleichst du."
+      },
+      {
+        "label": "👆 Jagd",
+        "text": "In jedem Ausschnitt sitzen vier Falter. Tippe an, was du siehst, bevor du weiterfliegst. Nach drei schnellen Fehlgriffen bist du kurz gesperrt; wildes Tippen lohnt sich also nicht."
+      },
+      {
+        "label": "🔎 Auflösung",
+        "text": "Nach acht Jagden stehen die ersten und die letzten Falter nebeneinander auf derselben Rinde. Du erfährst, welche Falter Nachwuchs bekommen haben, und kannst sie dir auch im Schaukasten ansehen."
+      },
+      {
+        "label": "🎲 Kontrollgruppe",
+        "text": "Neben deinen Faltern läuft unsichtbar eine zweite Gruppe mit denselben zwölf Faltern am Start. Sie wird nie gejagt. Der Vergleich zeigt, was von dir kommt und was vom Zufall."
+      },
+      {
+        "label": "👯 Alle gleich",
+        "text": "In der zweiten Runde haben alle Falter dieselben Gene, und Mutationen sind abgeschaltet. Was richtet die Auslese dann noch aus?"
+      }
+    ]
+  }
+}
