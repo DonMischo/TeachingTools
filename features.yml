@@ -389,6 +389,16 @@ aktivitaeten:
       - Dorfleute erzählen Gerüchte, scheue Wesen zeigen sich erst aus der Nähe
       - Kartenduell »Drei Orte« gegen den Computer (drei Stufen), sechs Klassenfähigkeiten, Deck mit 12 Karten/24 Sternen, Dorfhüter als Kapitel-Abschluss; vor Runde 2 und 3 kommen die nachgezogenen Karten einzeln auf die Hand (aus 20 Kacheln gebaut, wackeln nach Sternen und drehen sich um, zehn goldene Punkte zeigen den Weg, Fallen mit Staub, Ausbruch je Klasse, Sternstein), überspringbar per Knopf, Klick oder Esc
 simulationen:
+  - id: tabelle
+    name: "Lebende Tabelle"
+    kann:
+      - 'Tabellenkalkulation für eine Person mit deutschen Formeln (SUMME, MITTELWERT, MIN, MAX, ANZAHL, WENN, Dezimalkomma, Strichpunkt); Formeln entstehen aus Chips, Zellen fügt man durch Antippen oder Ziehen ein, freien Text gibt es nicht'
+      - 'Pfeile zeigen, aus welchen Zellen eine Formel liest; nach einer Änderung läuft die Neuberechnung als Welle durchs Blatt, die Nummern nennen den Schritt'
+      - 'Ausfüllkästchen: beim Ziehen wandern die Bezüge sichtbar mit, ein $ hält sie als Anker fest (Taste $ oder F4); Zirkelbezüge erscheinen als roter Kreis'
+      - 'Blatt »Tabellenblatt« mit den Vorlagen Handyzeit, Einkauf und leeres Blatt, dazu Rückgängig und »Welle nochmal«'
+      - 'Blatt »Fälle«: Taschengeld, Klassenkasse, Notenschnitt; »Prüfen« ändert die Eingaben und vergleicht die Ergebnisse, ein eingetipptes Ergebnis fällt durch, und die Rückmeldung nennt die geänderte Zelle'
+      - 'Vollständig mit Tastatur und mit dem Finger bedienbar; der Stand wandert mit dem Konto; Lexi-Rundgänge; Sitzungsstand fürs Dashboard: Fälle, gebaute Formeln, Anker, Kopien, Kreise'
+      - 'Läuft offline in der Datei zum Mitnehmen; der Rechenkern (lib/tabelle) ist frei von React, damit später ein Beamer für die ganze Klasse rechnen kann'
   - id: wondervfx
     name: "WonderVFX"
     kann:

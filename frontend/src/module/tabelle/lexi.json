@@ -1,0 +1,101 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Was steckt hinter einer Tabelle?",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "In einer Tabelle sieht man Zahlen. Manche sind eingetippt, andere sind ausgerechnet. Hier siehst du, welche Zelle aus welcher liest.",
+          "achte": "Oben stehen zwei Blätter. Jedes hat einen eigenen Rundgang, du findest ihn, wenn du mich anklickst."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang mit dem »Tabellenblatt« an und probier Formeln aus. Danach löst du die drei Fälle.",
+          "achte": "Bei den Fällen ändere ich deine Zahlen. Nur ein Blatt mit echten Formeln rechnet dann noch richtig."
+        }
+      ]
+    },
+    {
+      "id": "formeln",
+      "titel": "Formeln, Pfeile und Anker",
+      "ort": "blatt",
+      "schritte": [
+        {
+          "id": "welle",
+          "titel": "Eine Zahl ändern",
+          "text": "Nimm die Vorlage »Handyzeit«. Wähle eine Zahl in Spalte B und tippe eine andere ein.",
+          "achte": "Schau auf die Nummern an den Zellen: Welche rechnet zuerst neu, welche zuletzt?",
+          "bei": "geaendert:zahl"
+        },
+        {
+          "id": "pfeile",
+          "titel": "Woraus liest die Zelle?",
+          "text": "Wähle B9. Der Pfeil zeigt, welche Zellen die Formel liest. Oben steht die Formel selbst.",
+          "achte": "Wähle auch B11 und B12. Lesen sie direkt aus den Minuten?"
+        },
+        {
+          "id": "bauen",
+          "titel": "Eine eigene Formel",
+          "text": "Wähle eine leere Zelle und beginne mit =. Zellen fügst du ein, indem du sie antippst. Mehrere auf einmal nimmst du, wenn du darüber ziehst.",
+          "achte": "Bau mit MAX den Tag mit den meisten Minuten. Was passiert, wenn du einen Wert änderst?",
+          "bei": "erkundet:formel"
+        },
+        {
+          "id": "kopieren",
+          "titel": "Ziehen statt tippen",
+          "text": "Wechsle zur Vorlage »Einkauf« und wähle D3. Zieh am kleinen Kästchen nach unten.",
+          "achte": "Welche Pfeile wandern mit, welcher bleibt stehen?",
+          "bei": "erkundet:kopieren"
+        },
+        {
+          "id": "anker",
+          "titel": "Der Anker",
+          "text": "Ein $ hält einen Bezug fest. Nimm in D3 das $ einmal weg und zieh noch einmal.",
+          "achte": "Aus welcher Zelle lesen die kopierten Formeln jetzt den Rabatt? Warum stimmt das Ergebnis nicht mehr?"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und im Kreis?",
+          "text": "Auf dem leeren Blatt kannst du noch etwas ausprobieren: Lass A1 aus B1 lesen und B1 aus A1.",
+          "achte": "Warum kann keine der beiden Zellen anfangen zu rechnen?"
+        }
+      ]
+    },
+    {
+      "id": "faelle",
+      "titel": "Einen Fall lösen",
+      "ort": "faelle",
+      "schritte": [
+        {
+          "id": "lesen",
+          "titel": "Erst schauen",
+          "text": "Jeder Fall hat Zahlen und leere Zellen mit einem Fragezeichen. In diese Zellen gehört eine Formel.",
+          "achte": "Lies die Aufträge über dem Blatt. Welche Zahlen brauchst du für die erste Zelle?"
+        },
+        {
+          "id": "bauen",
+          "titel": "Formel statt Ergebnis",
+          "text": "Du könntest das Ergebnis im Kopf rechnen und eintippen. Beim Prüfen ändere ich aber die Zahlen, und dann stimmt es nicht mehr.",
+          "achte": "Bau die Formel so, dass sie jede Zelle liest, die mitzählt.",
+          "bei": "erkundet:formel"
+        },
+        {
+          "id": "pruefen",
+          "titel": "Prüfen lassen",
+          "text": "Klicke auf »Prüfen«. Stimmt etwas nicht, sage ich dir, welche Zahl ich geändert habe.",
+          "achte": "Mit »Zeig’s mir« siehst du, wo die Welle stehen bleibt.",
+          "bei": "geloest:taschengeld"
+        },
+        {
+          "id": "schluss",
+          "titel": "Weiter geht’s",
+          "text": "In der Klassenkasse brauchst du den Anker, beim Notenschnitt eine Funktion, die leere Zellen überspringt.",
+          "achte": "Welche Funktion passt, wenn noch eine Note fehlt?"
+        }
+      ]
+    }
+  ]
+}
