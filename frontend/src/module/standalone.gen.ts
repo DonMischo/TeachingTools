@@ -42,12 +42,13 @@ import k38 from "@/components/strahlensaetze/Strahlensaetze";
 import k39 from "@/components/stroemung/Stroemung";
 import k40 from "@/components/stromkreis/Stromkreis";
 import k41 from "@/components/struktur/Strukturformeln";
-import k42 from "@/components/trigonometrie/Trigonometrie";
-import k43 from "@/components/simulationen/Vierecke";
-import k44 from "@/components/vulkan/Vulkan";
-import k45 from "@/components/wfc/Wellenkollaps";
-import k46 from "@/components/wilson/WilsonZyklus";
-import k47 from "@/components/zahlenbereiche/Zahlenbereiche";
+import k42 from "@/components/tabelle/Tabelle";
+import k43 from "@/components/trigonometrie/Trigonometrie";
+import k44 from "@/components/simulationen/Vierecke";
+import k45 from "@/components/vulkan/Vulkan";
+import k46 from "@/components/wfc/Wellenkollaps";
+import k47 from "@/components/wilson/WilsonZyklus";
+import k48 from "@/components/zahlenbereiche/Zahlenbereiche";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
@@ -93,10 +94,11 @@ export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
   "stroemung": k39,
   "stromkreis": k40,
   "strukturformeln": k41,
-  "trigonometrie": k42,
-  "vierecke": k43,
-  "vulkan": k44,
-  "wfc": k45,
-  "wilson": k46,
-  "zahlenbereiche": k47,
+  "tabelle": k42,
+  "trigonometrie": k43,
+  "vierecke": k44,
+  "vulkan": k45,
+  "wfc": k46,
+  "wilson": k47,
+  "zahlenbereiche": k48,
 };

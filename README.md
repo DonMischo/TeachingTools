@@ -135,6 +135,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Schreibwerkstatt** — allein schreiben mit Menüleiste, Dateiverwaltung »Meine Dokumente«, Kapiteln, Tabellen, Bildern und Formatvorlagen; als Markdown-Datei speichern und öffnen, Word und PDF; Übungen zu Textelementen und Rechtschreibung (MBI Kl. 5/6)
 - **PC-Werkstatt** — PC, 386er und Raspberry Pi zusammenbauen, Handy zerlegen, EVAS-Prinzip am laufenden PC erleben
 - **Suchwerkstatt** — wie eine Suchmaschine arbeitet (Crawler als 3D-Käfer, Register, Ranking mit Siegertreppchen, Weg der Anfrage und der Daten samt Werbegeld), gut suchen mit Operatoren und Filtern, Treffer prüfen, Suchmaschinen vergleichen und eine KI-Antwort gegen die Suche prüfen; läuft auf einem erfundenen Netz
+- **Lebende Tabelle** — Tabellenkalkulation zum Zusehen: Formeln aus Chips, Pfeile zu den gelesenen Zellen, die Neuberechnung als Welle, Kopieren mit relativen Bezügen und `$` als Anker; drei Fälle (Taschengeld, Klassenkasse, Notenschnitt), bei denen ein eingetipptes Ergebnis nicht besteht (MBI Kl. 7/8)
 - **Digitale Bilder** — Pixel, Bits und Farben, Auflösung und Speicher, Codieren (Geheimbild per Geheimpost an die Klasse), BMP/PNG/GIF/JPG mit echten Größen, Kompression zum Zusehen, IrfanView-Trainer, »Echt oder bearbeitet?«, das Spiel Bildfunk und 18 Erfolge
 - **Schichtenmodell** — OSI/TCP-IP mit echten Bytes, ein Katzenfoto reist nach Tokio
 - **Algorithmen-Werkstatt** — Automaten, Flussdiagramme und Code-Abenteuer mit Blöcken
