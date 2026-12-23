@@ -317,8 +317,13 @@ def _simulation_refs(db: Session, teacher: Teacher) -> list[dict]:
     return [{"ref_id": t.slug, "label": t.label} for t in sims]
 
 
+# Umgezogene Sims: Curriculum-Pläne und Stundenpläne haben den alten Slug noch gespeichert.
+_SIM_UMGEZOGEN = {"binaerrechner": "stellenwert"}
+
+
 def _simulation_launch(db: Session, teacher: Teacher, ref_id: str | None, klasse: str | None) -> LaunchResult:
     from .tool_catalog import CATALOG
+    ref_id = _SIM_UMGEZOGEN.get(ref_id, ref_id)
     if not any(t.slug == ref_id and t.surface == "simulationen" for t in CATALOG):
         raise HTTPException(404, "Unbekannte Simulation")
     url = f"/simulationen/{ref_id}"

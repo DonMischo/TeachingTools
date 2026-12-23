@@ -589,6 +589,9 @@ class TestToolRefs:
         assert r.json()["host_url"] == "/simulationen/vierecke"
         r = client.post("/api/stundenplaner/tools/simulation/launch", json={"ref_id": "prozent"}, headers=_auth(teacher_token))
         assert r.json()["host_url"] == "/simulationen/prozent"
+        # umgezogene Sim: gespeicherte Pläne kennen noch den alten Slug
+        r = client.post("/api/stundenplaner/tools/simulation/launch", json={"ref_id": "binaerrechner"}, headers=_auth(teacher_token))
+        assert r.json()["host_url"] == "/simulationen/stellenwert"
         r = client.post("/api/stundenplaner/tools/simulation/launch", json={"ref_id": "gibtsnicht"}, headers=_auth(teacher_token))
         assert r.status_code == 404
 

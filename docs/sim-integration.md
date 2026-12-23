@@ -283,5 +283,6 @@ findet Lexi weder Hilfe noch Rundgänge.
 - [ ] `speicher` genutzt oder entfernt
 - [ ] Lexi: `hilfe` im Manifest, `<Tipp>` statt eigener Hinweiszeilen, ggf. Rundgang (`lexi.json`, Abschnitt 10)
 - [ ] `README.md`, `features.yml`, Wiki-JSON neu erzeugen
+- [ ] Lehrplan-Links: Zeile in `frontend/scripts/lehrplan-links.mjs`, dann `node scripts/lehrplan-links.mjs` (nur Ziele, die die Sim wirklich abdeckt)
 - [ ] Quellen/Lizenzen, ggf. Offline-Datei und Erfolge
 - [ ] Tests grün: `module.konform`, `module.index`, eigene; im Container `test_module.py`
