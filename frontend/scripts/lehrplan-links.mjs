@@ -21,6 +21,7 @@ const ZIELE = {
     pixel: ["mbi2026-56-gest-10"],
     stellenwert: ["mbi2026-56-gest-09"],
     klikk: ["mbi2026-910-ges-10"],
+    tabelle: ["mbi2026-78-daten-02", "mbi2026-78-daten-06"],
   },
   physik: {
     sonnensystem: ["rs2026-78-astro-17", "rs2026-78-astro-18", "rs2026-910-astro-02", "gy2026-78-astro-17", "gy2026-78-astro-18", "gy2026-910-astro-02"],
