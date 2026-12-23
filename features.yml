@@ -399,6 +399,16 @@ simulationen:
       - 'Blatt »Fälle«: Taschengeld, Klassenkasse, Notenschnitt; »Prüfen« ändert die Eingaben und vergleicht die Ergebnisse, ein eingetipptes Ergebnis fällt durch, und die Rückmeldung nennt die geänderte Zelle'
       - 'Vollständig mit Tastatur und mit dem Finger bedienbar; der Stand wandert mit dem Konto; Lexi-Rundgänge; Sitzungsstand fürs Dashboard: Fälle, gebaute Formeln, Anker, Kopien, Kreise'
       - 'Läuft offline in der Datei zum Mitnehmen; der Rechenkern (lib/tabelle) ist frei von React, damit später ein Beamer für die ganze Klasse rechnen kann'
+  - id: auslese
+    name: "Tarnung – ihr seid die Auslese"
+    kann:
+      - 'Jagdspiel zur Evolution (Bio Kl. 9/10), allein spielbar mit Maus oder Finger: acht Generationen lang Falter auf einer Baumrinde antippen, bevor man weiterfliegt; nach drei schnellen Fehlgriffen ist der Bildschirm kurz gesperrt'
+      - 'Vor dem Start legt man sich auf eine Vorhersage mit Begründung fest; die Fangkurve wächst nach jeder Jagd, erst am Ende kommt die Auflösung'
+      - 'Echte Zucht dahinter: diploide Falter mit fünf additiven Genen (Helligkeit, Farbton, Zeichnung, Größe) und einem dominant-rezessiven Mustergen, Rekombination und seltene Mutationen; die am seltensten gefundene Hälfte bekommt Nachwuchs'
+      - 'Auflösung: Falter der Generation 0 und 8 nebeneinander auf derselben Rinde, daneben eine Kontrollgruppe, bei der das Los über den Nachwuchs entscheidet'
+      - 'Zweite Runde »Alle gleich«: identische Falter ohne Mutation, vier Generationen lang; die Auslese ändert nichts, weil ihr die Unterschiede fehlen'
+      - 'Rinde, Flechten und Falter sind berechnet, keine Bilder; der Kontrast kommt aus Helligkeit und Muster und nur zum kleinen Teil aus dem Farbton (Achse Blau–Gelb), damit das Spiel auch bei Rot-Grün-Schwäche fair bleibt'
+      - 'Das Dashboard zeigt nur, welche Runde gespielt ist, keine Fangquoten; läuft offline in der Datei zum Mitnehmen'
   - id: wondervfx
     name: "WonderVFX"
     kann:

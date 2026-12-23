@@ -115,6 +115,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Atommodelle** — fünf Atommodelle, Bindungs- und Lewis-Labor, Teilchenmodell
 - **Strukturformeln** — IUPAC-Namen eintippen, Strukturformel und 3D-Modell entstehen
 - **Baumleben** — ein Baum vom Samen bis zum Humus, Fotosynthese, Bestimmen, Spiel
+- **Tarnung – ihr seid die Auslese** — Evolution zum Selberspielen: acht Generationen Falter auf einer Baumrinde jagen, vorher eine Vorhersage abgeben, am Ende mit einer ausgelosten Kontrollgruppe vergleichen; zweite Runde mit lauter gleichen Faltern (Bio Kl. 9/10)
 - **Cyberspace – Hacking-Spiele** — achtundzwanzig Minispiele nach Vorbildern aus Computerspielen auf einem Mainboard von oben: ein Daten-Käfer fährt über Leiterbahnen und Busse zu dreizehn Bauteilen (CPU, RAM, Netzwerk …) und betritt sie als Räume; dabei Kryptografie, Binärzahlen, Logikgatter, Phishing, SQL-Injection und Passwortsicherheit; Einsteiger-Erklärungen, Fortschritt im Browser und 44 Erfolge
 - **Fraktales Wachstum** — diffusionsbegrenzte Aggregation in 2D und 3D
 
