@@ -9,6 +9,7 @@ export const LADEN: Record<string, Lade> = {
   "abacus": () => import("@/components/simulationen/Abakus"),
   "aehnlichkeit": () => import("@/components/aehnlichkeit/Aehnlichkeit"),
   "algo": () => import("@/components/algo/Algorithmen"),
+  "anatomie": () => import("@/components/anatomie/Anatomie"),
   "atommodelle": () => import("@/components/atome/Atomwerkstatt"),
   "baum": () => import("@/components/baum/Baumleben"),
   "bestiarium": () => import("@/components/bestiarium/Bestiarium"),
@@ -93,6 +94,7 @@ export const STATION_LADEN: Record<string, Lade> = {
 export const ANSICHT_LADEN: Record<string, () => Promise<SitzungAnsicht>> = {
   "abacus": () => import("@/lib/abacus/sitzung").then(m => m.abakusAnsicht()),
   "aehnlichkeit": () => import("@/lib/aehnlichkeit/sitzung").then(m => m.aehnlichkeitAnsicht()),
+  "anatomie": () => import("@/lib/anatomie/sitzung").then(m => m.anatomieAnsicht()),
   "atommodelle": () => import("@/lib/atome/sitzung").then(m => m.atomAnsicht()),
   "baum": () => import("@/lib/baum/sitzung").then(m => m.baumAnsicht()),
   "bestiarium": () => import("@/lib/bestiarium/sitzung").then(m => m.bestiariumAnsicht()),

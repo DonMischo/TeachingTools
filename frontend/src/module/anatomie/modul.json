@@ -1,0 +1,66 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "anatomie",
+  "titel": "Anatomie",
+  "icon": "🦴",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/anatomie",
+  "beschreibung": "Das Auge in Pixel-Art zum Antippen, mit Röntgenlinse und Versuchen zu Sehen, Brille und Farben. Dazu alle 206 Knochen mit deutschem und lateinischem Namen.",
+  "farbe": "#b45309",
+  "reihenfolge": 265,
+  "faecher": [
+    "Biologie"
+  ],
+  "komponente": "@/components/anatomie/Anatomie",
+  "ansicht": "@/lib/anatomie/sitzung#anatomieAnsicht",
+  "speicher": {
+    "maxKB": 16
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "auge|knochen",
+      "blatt?": "aufbau|nah|brille|licht|fleck|farben"
+    },
+    "objekt": "computer"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Das Auge ansehen und damit experimentieren, dazu die 206 Knochen nachschlagen. Oben wählst du Alltag oder Fachsprache und für welche Klasse das Bild beschriftet ist.",
+    "sections": [
+      {
+        "label": "🧩 Aufbau",
+        "text": "Das Auge von außen und im Schnitt. Tippe ein Teil an oder wähle es in der Liste; mit »🔍 Röntgenlinse« schaust du von außen ins Innere."
+      },
+      {
+        "label": "🔭 Nah und fern",
+        "text": "Die Kerze verschieben und sehen, wie sich die Linse verformt. In der Aufgabe stellst du selbst scharf."
+      },
+      {
+        "label": "👓 Brille",
+        "text": "Zu lange und zu kurze Augäpfel: Welches Brillenglas macht das Bild scharf, in der Ferne und in der Nähe?"
+      },
+      {
+        "label": "💡 Hell und dunkel",
+        "text": "Helligkeit verstellen oder eine Lampe anschalten und zusehen, wie die Pupille enger oder weiter wird."
+      },
+      {
+        "label": "⚫ Blinder Fleck",
+        "text": "Schau mit einem Auge auf das Kreuz, bis der Punkt daneben verschwindet."
+      },
+      {
+        "label": "🎨 Farben sehen",
+        "text": "Mit der Lupe durch eine Farbsehschwäche schauen, eine Punktetafel ausprobieren und die drei Zapfenarten ansehen."
+      },
+      {
+        "label": "🦴 Knochen",
+        "text": "Alle 206 Knochen als Liste mit Suche und Karte. Das Skelett zum Antippen kommt als Nächstes."
+      }
+    ]
+  }
+}

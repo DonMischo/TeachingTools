@@ -1,0 +1,41 @@
+/** Alle Teile der Sim »Anatomie« zusammen, mit Namen und Suche. */
+import { AUGE_TEILE } from "./auge/teile";
+import { KNOCHEN } from "./knochen";
+import type { Region, System, Teil } from "./typen";
+
+export const TEILE: Teil[] = [...KNOCHEN, ...AUGE_TEILE];
+
+const NACH_ID = new Map(TEILE.map(t => [t.id, t]));
+export const teil = (id: string): Teil => NACH_ID.get(id)!;
+
+export type Namen = "alltag" | "fach";
+export const name = (t: Teil, namen: Namen): string => (namen === "fach" ? t.la : t.alltag ?? t.de);
+
+/** Ohne Groß/klein, Akzente und Umlautschreibweise: »schluessel« = »Schlüssel«. */
+const schlicht = (s: string) =>
+  s.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/\p{M}/gu, "").replace(/([aou])e/g, "$1");
+
+/** Sucht in deutschem, lateinischem und Alltagsnamen; Treffer am Wortanfang stehen vorn. */
+export function suche(teile: Teil[], text: string): Teil[] {
+  const s = schlicht(text.trim());
+  if (!s) return teile;
+  const rang = (t: Teil) => Math.min(...[t.de, t.la, t.alltag ?? ""].map(n => {
+    const x = schlicht(n);
+    if (x.startsWith(s)) return 0;
+    if (x.split(/[\s-]+/).some(wort => wort.startsWith(s))) return 1;
+    return x.includes(s) ? 2 : 3;
+  }));
+  return teile.map(t => ({ t, r: rang(t) })).filter(e => e.r < 3).sort((a, b) => a.r - b.r).map(e => e.t);
+}
+
+export const SYSTEM_NAME: Record<System, string> = {
+  skelett: "Skelett", muskeln: "Muskeln", sinne: "Sinnesorgane", nerven: "Nervensystem", gefaesse: "Blutgefäße",
+  atmung: "Atmung", verdauung: "Verdauung", harnwege: "Harnwege", hormone: "Hormone", lymphe: "Lymphsystem",
+  fortpflanzung: "Fortpflanzung", haut: "Haut",
+};
+
+export const REGION_NAME: Record<Region, string> = {
+  schaedel: "Schädel", gehoerknoechelchen: "Gehörknöchelchen", hals: "Hals", wirbelsaeule: "Wirbelsäule",
+  brustkorb: "Brustkorb", "schulter-arm": "Schulter und Arm", hand: "Hand", "becken-bein": "Becken und Bein",
+  fuss: "Fuß", auge: "Auge", ohr: "Ohr", gehirn: "Gehirn",
+};

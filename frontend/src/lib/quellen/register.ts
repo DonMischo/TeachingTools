@@ -309,6 +309,17 @@ export const REGISTER: WerkzeugQuellen[] = [
         verwendung: "Effekt Smoke Poof (Wesen zieht sich zurück), public/bestiarium/effekte" },
     ],
   },
+  {
+    slug: "anatomie", name: "🦴 Anatomie",
+    eintraege: [
+      { quelle: "Bilder des Auges", lizenz: "eigene Zeichnung per Code", verwendung: "Schnitt, Außenansicht, Blick von vorn und Strahlengang (src/lib/anatomie/auge); keine fremden Bilder" },
+    ],
+    literatur: [
+      "Machado, G. M., Oliveira, M. M. & Fernandes, L. A. F. (2009): A Physiologically-based Model for Simulation of Color Vision Deficiency. IEEE Trans. Vis. Comput. Graph. 15(6), 1291–1298, DOI 10.1109/TVCG.2009.113 — Farbmatrizen für den Farbsinn-Filter.",
+      "Moon, P. & Spencer, D. E. (1944): On the Stiles-Crawford effect. J. Opt. Soc. Am. 34, 319–329 — Formel für den Durchmesser der Pupille.",
+      "Federative International Programme for Anatomical Terminology: Terminologia Anatomica — lateinische Namen.",
+    ],
+  },
 ];
 
 /** Lizenzen, die eine Namensnennung verlangen — Hinweis auf der Seite. */
