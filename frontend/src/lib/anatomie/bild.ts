@@ -2,7 +2,8 @@
  * Ebenen-Werkzeug der Sim »Anatomie«: reine Funktionen auf dem ID-Bild (kein DOM).
  * Packen, Antippen, Flecken mit Anker, Hervorheben, Linse und Beschriftungsspalten.
  */
-import type { IdBild, Seite, TeilImBild } from "./typen";
+import { tupfe, type Rampenname } from "./stil";
+import type { IdBild, PixelBild, Seite, TeilImBild } from "./typen";
 
 /**
  * Gepacktes ID-Bild. `laeufe` ist base64 über eine Folge von Läufen; je Lauf zwei LEB128-Zahlen
@@ -14,6 +15,9 @@ import type { IdBild, Seite, TeilImBild } from "./typen";
  * Nummern dürfen deshalb nie aus einem Bild kommen.
  */
 export type GepacktesBild = { breite: number; hoehe: number; teile: TeilImBild[]; laeufe: string };
+
+/** Punkte eines gerenderten Bildes (scripts/anatomie/pixeln.py): dazu je Teil die Farbrampe und je Pixel die Tonstufe. */
+export type GerendertesBild = GepacktesBild & { gewebe: string[]; toene: string };
 
 export function packe(bild: IdBild): GepacktesBild {
   const bytes: number[] = [];
@@ -44,6 +48,18 @@ export function entpacke(g: GepacktesBild): IdBild {
     ids.fill(id, i, i += laenge);
   }
   return { breite: g.breite, hoehe: g.hoehe, teile: g.teile, ids };
+}
+
+/** Gerendertes Bild mit Farben: `toene` hat zwei Pixel je Byte (der erste im oberen Halbbyte), 0 = Umriss, 5 = hellster Ton. */
+export function entpackeFarbig(g: GerendertesBild): PixelBild {
+  const bild = entpacke(g), roh = atob(g.toene);
+  const farben = new Uint8ClampedArray(bild.ids.length * 4);
+  bild.ids.forEach((id, i) => {
+    if (!id) return;
+    const ton = (roh.charCodeAt(i >> 1) >> (i % 2 ? 0 : 4)) & 15;
+    tupfe(farben, i, g.gewebe[id - 1] as Rampenname, ton);
+  });
+  return { ...bild, farben };
 }
 
 export function idBei(bild: IdBild, x: number, y: number): number {

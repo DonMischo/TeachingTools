@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  beschrifte, entpacke, flecken, idBei, inLinse, maske, nummern, packe, sichtbar, treffer, umriss,
+  beschrifte, entpacke, entpackeFarbig, flecken, idBei, inLinse, maske, nummern, packe, sichtbar, treffer, umriss,
 } from "@/lib/anatomie/bild";
+import rampen from "@/lib/anatomie/rampen.json";
 import type { IdBild, TeilImBild } from "@/lib/anatomie/typen";
 
 /** Bild aus Zeilen: ».« = nichts, »1« … »9« = Nummer. */
@@ -130,5 +131,17 @@ describe("beschrifte", () => {
   it("rückt zusammen, wenn es nicht anders passt", () => {
     const eng = beschrifte(eintraege, 60, 30, 320);
     expect(eng.every(a => a.y >= 0 && a.y <= 60)).toBe(true);
+  });
+});
+
+describe("anatomie: gerendertes Bild (scripts/anatomie)", () => {
+  it("färbt jeden Pixel nach Gewebe und Tonstufe, zwei Pixel je Byte", () => {
+    const b = bild(["12.", "211"], [{ teil: "femur" }, { teil: "patella" }]);
+    // Tonstufen 0, 5, – / 3, 1, 4: das obere Halbbyte ist der erste Pixel
+    const farbig = entpackeFarbig({ ...packe(b), gewebe: ["knochen", "sehne"], toene: btoa(String.fromCharCode(0x05, 0x03, 0x14)) });
+    const hex = [...Array(6)].map((_, i) => farbig.farben[i * 4 + 3]
+      && `#${[0, 1, 2].map(k => farbig.farben[i * 4 + k].toString(16).padStart(2, "0")).join("")}`);
+    expect(hex).toEqual([rampen.knochen[0], rampen.sehne[5], 0, rampen.sehne[3], rampen.knochen[1], rampen.knochen[4]]);
+    expect([...farbig.ids]).toEqual([...b.ids]);
   });
 });
