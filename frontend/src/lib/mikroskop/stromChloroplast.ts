@@ -48,7 +48,7 @@ export class ChloroplastStufe implements Stufe {
         this.sauerstoff(ziel.p);
         for (let k = 0; k < 2; k++) {
           const hoch = s.zw(-0.5, -0.2);
-          const mitte = { x: (ziel.p.x + BAU.x) / 2 + s.zw(-0.2, 0.2), y: (ziel.p.y + BAU.y) / 2 + hoch, phase: ZELLE_PHASE };
+          const mitte: Punkt = { x: (ziel.p.x + BAU.x) / 2 + s.zw(-0.2, 0.2), y: (ziel.p.y + BAU.y) / 2 + hoch, phase: ZELLE_PHASE };
           s.neu("energie", [ziel.p, mitte, BAU], V * 1.6, { warte: k * 0.18, fertig: () => { this.bauBlitz = this.uhr + 0.25; } });
         }
       },

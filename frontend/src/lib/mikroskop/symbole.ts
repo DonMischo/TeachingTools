@@ -86,7 +86,7 @@ class Blatt {
 
 function zeichneArt(art: Art, g: Groesse, dreh: number): Zeichen {
   const blatt = new Blatt();
-  const kugel = KUGEL[g], k = kugel[0].length;
+  const kugel = KUGEL[g];
   const winkel = (dreh * Math.PI) / 4;
   const reihe = (stellen: readonly number[], farben: readonly Record<string, string>[], abstand: number) => {
     stellen.forEach((s, i) => {

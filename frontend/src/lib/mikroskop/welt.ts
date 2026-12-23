@@ -1,7 +1,7 @@
 /** Die bewegte Pixelwelt: ruhendes Bild im Speicher, darüber alles, was lebt. */
 import { GRANA, zeichneChloroplast } from "./chloroplast";
 import { erzeugeGewebe, zeichneGewebe, zeichneSpalt, type Chloroplast, type Gewebe } from "./gewebe";
-import { brutto, oeffnung, STAERKE_MAX, type EreignisArt, type Haushalt, type Umwelt } from "./modell";
+import { oeffnung, STAERKE_MAX, type EreignisArt, type Haushalt, type Umwelt } from "./modell";
 import { DUNKLER, F, HELLER } from "./palette";
 import { BREIT, HOCH, neuesBild, hash2, schwelle, Stift, type PixelBild, type SichtUm } from "./raster";
 import { ChloroplastStufe, BAU } from "./stromChloroplast";

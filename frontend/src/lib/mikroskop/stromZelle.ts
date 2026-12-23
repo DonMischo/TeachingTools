@@ -64,7 +64,7 @@ export class ZellStufe implements Stufe {
   private wasser(): void {
     const s = this.schwarm, c = s.aus(this.chl);
     const weg = this.unten(s.zw(5, 11)).reverse().map((p): Punkt => ({ ...p, phase: ZELLE_PHASE }));
-    const mitte = { x: this.z.cx + s.zw(-2.5, 2.5), y: s.zw(-30, -14), phase: ZELLE_PHASE };
+    const mitte: Punkt = { x: this.z.cx + s.zw(-2.5, 2.5), y: s.zw(-30, -14), phase: ZELLE_PHASE };
     s.neu("wasser", s.rnd() < 0.4 ? [...weg, { ...mitte, halt: 0.8 }] : [...weg, mitte, { x: c.x, y: c.y, phase: ZELLE_PHASE }], V);
   }
 
