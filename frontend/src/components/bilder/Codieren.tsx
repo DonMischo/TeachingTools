@@ -6,6 +6,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { useGemerkt } from "@/hooks/useGemerkt";
+import { useStreichen } from "@/hooks/useStreichen";
 import { kopiereText } from "@/lib/zwischenablage";
 import { SendenLeiste, type Geheimpost } from "@/components/stellenwert/spiele/Geheimpost";
 import { AUFGABEN, VORSCHRIFT_1, VORSCHRIFT_2, ausBits, ausHex, gleich, zuBits, zuHex, type Aufgabe, type Vorschrift } from "@/lib/bilder/codieren";
@@ -44,14 +45,15 @@ export default function Codieren({ post, empfangen }: { post?: Geheimpost; empfa
 export function Gitter({ pixel, v, breite = v.breite, zelle = 34, malen, falsch, label }: {
   pixel: number[]; v: Vorschrift; breite?: number; zelle?: number; malen?: (i: number) => void; falsch?: Set<number>; label?: string;
 }) {
-  const [maus, setMaus] = useState(false);
+  const streichen = useStreichen(i => malen?.(i));
   return (
-    <div className="inline-grid border border-line rounded-lg overflow-hidden select-none" aria-label={label}
-      style={{ gridTemplateColumns: `repeat(${breite}, ${zelle}px)` }}
-      onMouseLeave={() => setMaus(false)} onMouseUp={() => setMaus(false)}>
+    <div className={`inline-grid border border-line rounded-lg overflow-hidden select-none ${malen ? "touch-none" : ""}`} aria-label={label}
+      style={{ gridTemplateColumns: `repeat(${breite}, ${zelle}px)` }}>
       {pixel.map((p, i) => (
         <button key={i} type="button" disabled={!malen} aria-label={`Pixel ${i + 1}: ${v.namen[p] ?? "?"}`}
-          onMouseDown={() => { setMaus(true); malen?.(i); }} onMouseEnter={() => maus && malen?.(i)}
+          onPointerDown={streichen.onPointerDown(i)} onPointerEnter={streichen.onPointerEnter(i)}
+          // Tastatur (Enter/Leertaste) = Klick mit detail 0; Maus und Finger haben schon beim Drücken gemalt.
+          onClick={e => { if (e.detail === 0) malen?.(i); }}
           className={`border-[0.5px] border-black/10 ${falsch?.has(i) ? "outline-2 outline-bad -outline-offset-2" : ""}`}
           style={{ width: zelle, height: zelle, background: v.farben[p] ?? "#f0f0f0" }} />
       ))}

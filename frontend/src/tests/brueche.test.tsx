@@ -10,7 +10,7 @@ import { ziffernJeStelle } from "@/components/brueche/Dezimal";
 import { legeKarten } from "@/components/brueche/Wichtige";
 import { kuchenStuecke, raster } from "@/components/brueche/bild";
 import {
-  ausDezimal, bruchteilAufgabe, kreuzWeg, dezimal, dezimalText, gemischtText, kuerze, leseBruch, OPS, rechenAufgabe, rechne, wert, wort, zehnerbruch, type Op,
+  ausDezimal, bruchteilAufgabe, kreuzWeg, dezimal, dezimalText, gemischtText, kuerze, leseBruch, OPS, rechenAufgabe, rechne, wert, WICHTIGE, wort, zehnerbruch, type Op,
 } from "@/lib/brueche";
 
 function zufall(seed: number) {
@@ -19,6 +19,10 @@ function zufall(seed: number) {
 const F: Record<Op, (a: number, b: number) => number> = { "+": (a, b) => a + b, "−": (a, b) => a - b, "·": (a, b) => a * b, ":": (a, b) => a / b };
 
 describe("Rechnung", () => {
+  it("wichtige Brüche: Prozent auf eine Stelle gerundet, nicht abgeschnitten", () => {
+    for (const w of WICHTIGE)
+      expect(w.prozent, `${w.b.z}/${w.b.n}`).toBe(`${(Math.round((w.b.z / w.b.n) * 1000) / 10).toLocaleString("de-DE")} %`);
+  });
   it("kürzt, schreibt gemischt und benennt", () => {
     expect(kuerze({ z: 12, n: 18 })).toEqual({ z: 2, n: 3 });
     expect(gemischtText({ z: 11, n: 4 })).toBe("2 3/4");

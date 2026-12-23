@@ -24,11 +24,16 @@ const SAETZE = [
   { name: "SsW", text: "… wenn zwei Seitenverhältnisse und der Winkel gegenüber der längeren Seite übereinstimmen." },
 ];
 
+const SEITEN = ["a", "b", "c"] as const;
+
 export default function Aehnlich() {
   const fest = dreieckAusSeiten(3, 4, 5, { x: -8, y: 5 })!;
   const [s, setS] = useState({ a: 4.5, b: 6, c: 7.5 });
   const neu = dreieckAusSeiten(s.a, s.b, s.c, { x: 0, y: 5 });
   const k = neu ? aehnlichkeitsFaktor(fest, neu) : null;
+  // Es zählt die Größe, nicht der Name: die kürzeste Seite gehört zur kürzesten (blau: a < b < c).
+  const passend = [...SEITEN].sort((x, y) => s[x] - s[y]);
+  const vertauscht = passend.join("") !== "abc";
   return (
     <div className="flex flex-col gap-4">
       <section className="card p-4 flex flex-col gap-2">
@@ -47,14 +52,15 @@ export default function Aehnlich() {
         </div>
         <div className="card p-4 flex flex-col gap-3">
           <p className="text-sm">Blau: Seiten 3, 4, 5. Baue das zweite Dreieck so, dass es <b>ähnlich</b> ist.</p>
-          {(["a", "b", "c"] as const).map(n => (
+          {SEITEN.map(n => (
             <label key={n} className="flex flex-col text-xs text-muted">Seite {n}&apos; = <b className="text-fg text-sm">{de(s[n])}</b>
               <input type="range" min={1} max={10} step={0.5} value={s[n]} onChange={e => setS({ ...s, [n]: Number(e.target.value) })} aria-label={`Seite ${n}'`} />
             </label>
           ))}
           {!neu ? <p className="text-sm text-bad">Kein Dreieck: zwei Seiten zusammen müssen länger sein als die dritte.</p> : <>
-            <p className="text-sm">Verhältnisse: {(["a", "b", "c"] as const).map((n, i) => `${n}'/${n} = ${de(s[n] / [3, 4, 5][i])}`).join(", ")}</p>
-            <p className="text-sm">Winkel: {winkel(fest).map(w => de(w, 0) + "°").join(", ")} ↔ {winkel(neu).map(w => de(w, 0) + "°").join(", ")}</p>
+            <p className="text-sm">Verhältnisse: {passend.map((n, i) => `${n}'/${SEITEN[i]} = ${de(s[n] / [3, 4, 5][i])}`).join(", ")}</p>
+            {vertauscht && <p className="text-xs text-muted">Hier heißen die Seiten anders als im blauen Dreieck. Verglichen wird der Größe nach: kürzeste mit kürzester, längste mit längster Seite.</p>}
+            <p className="text-sm">Winkel: {winkel(fest).map(w => de(w, 0) + "°").join(", ")} ↔ {passend.map(n => winkel(neu)[SEITEN.indexOf(n)]).map(w => de(w, 0) + "°").join(", ")}</p>
             <p className={`font-bold ${k ? "text-ok" : "text-bad"}`}>{k ? `Ähnlich mit k = ${de(k)}` : "Nicht ähnlich — die Verhältnisse sind verschieden."}</p>
             <p className="text-xs text-muted">Seiten des grünen Dreiecks: {seiten(neu).map(x => de(x)).join(", ")}</p>
           </>}

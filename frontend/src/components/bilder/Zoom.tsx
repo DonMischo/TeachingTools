@@ -2,7 +2,7 @@
 /**
  * Zoom bis zum Pixel (Ticket »Bildzoomer für Pixel«): Mausrad oder Regler vergrößern bis 64-fach,
  * ab 12-fach erscheint das Pixelgitter, ab 40-fach stehen in jedem Pixel seine Werte (R, G, B).
- * Ziehen verschiebt den Ausschnitt; unter der Maus steht das Pixel mit Hex- und Bitwerten.
+ * Ziehen verschiebt den Ausschnitt; zum Pixel unter Maus oder Finger stehen Hex- und Bitwerte.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { hell, rgbHex } from "@/lib/bilder/raster";
@@ -84,7 +84,8 @@ export default function Zoom() {
     cv.addEventListener("wheel", h, { passive: false });
     return () => cv.removeEventListener("wheel", h);
   }, []);
-  const pos = (e: React.MouseEvent) => { const b = e.currentTarget.getBoundingClientRect(); return { x: ((e.clientX - b.left) / b.width) * GROESSE, y: ((e.clientY - b.top) / b.height) * GROESSE }; };
+  const pos = (e: React.PointerEvent | React.MouseEvent) => { const b = e.currentTarget.getBoundingClientRect(); return { x: ((e.clientX - b.left) / b.width) * GROESSE, y: ((e.clientY - b.top) / b.height) * GROESSE }; };
+  const pixelBei = (q: { x: number; y: number }) => ({ x: Math.max(0, Math.min(511, Math.floor(sx + q.x / z))), y: Math.max(0, Math.min(511, Math.floor(sy + q.y / z))) });
   const p = unter && r ? (() => { const i = (unter.y * 512 + unter.x) * 4; return [r.d[i], r.d[i + 1], r.d[i + 2]]; })() : null;
 
   return (
@@ -93,13 +94,22 @@ export default function Zoom() {
         <BildWahl wert={bildId} setze={setBildId} />
         <canvas ref={ref} className="rounded-lg border border-line cursor-grab active:cursor-grabbing touch-none"
           style={{ width: GROESSE, height: GROESSE, maxWidth: "100%" }} aria-label={`Bild ${z}-fach vergrößert`}
-          onMouseDown={e => { const q = pos(e); ziehen.current = { x: mitte.x, y: mitte.y, mx: q.x, my: q.y }; }}
-          onMouseUp={() => { ziehen.current = null; }}
-          onMouseLeave={() => { ziehen.current = null; setUnter(null); }}
-          onMouseMove={e => {
+          onPointerDown={e => {
+            if (e.isPrimary === false) return;
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+            const q = pos(e);
+            ziehen.current = { x: mitte.x, y: mitte.y, mx: q.x, my: q.y };
+            setUnter(pixelBei(q));
+          }}
+          onPointerUp={() => { ziehen.current = null; }}
+          onPointerCancel={() => { ziehen.current = null; }}
+          // Ein Finger »verlässt« das Bild schon beim Abheben, die Pixelwerte sollen dann lesbar bleiben.
+          onPointerLeave={e => { ziehen.current = null; if (e.pointerType === "mouse") setUnter(null); }}
+          onPointerMove={e => {
+            if (e.isPrimary === false) return;
             const q = pos(e), d = ziehen.current;
             if (d) setMitte({ x: d.x - (q.x - d.mx) / z, y: d.y - (q.y - d.my) / z });
-            setUnter({ x: Math.min(511, Math.floor(sx + q.x / z)), y: Math.min(511, Math.floor(sy + q.y / z)) });
+            setUnter(pixelBei(q));
           }} />
         <Nachweis id={bildId} />
       </div>
@@ -118,7 +128,7 @@ export default function Zoom() {
           </p>
         </div>
         <div className="card p-4 flex flex-col gap-2 min-h-40">
-          <div className="text-xs uppercase tracking-widest text-muted">🔎 Pixel unter der Maus</div>
+          <div className="text-xs uppercase tracking-widest text-muted">🔎 Pixel unter Maus oder Finger</div>
           {unter && p ? (
             <div className="flex gap-4 items-start">
               <span className="w-16 h-16 rounded-lg border border-line shrink-0" style={{ background: rgbHex(p) }} />
@@ -129,7 +139,7 @@ export default function Zoom() {
                 <span className="text-muted">3 × 8 Bit = 24 Bit für dieses eine Pixel</span>
               </div>
             </div>
-          ) : <p className="text-sm text-muted">Fahr mit der Maus über das Bild.</p>}
+          ) : <p className="text-sm text-muted">Fahr mit der Maus über das Bild oder tippe hinein.</p>}
         </div>
         <div className="rounded-xl border border-accent/40 bg-accent/10 p-3 text-sm">
           💡 Ein digitales Bild ist ein Gitter aus Pixeln (»picture elements«). Jedes Pixel hat genau <b>eine</b> Farbe,

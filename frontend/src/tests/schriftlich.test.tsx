@@ -8,7 +8,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import Schriftlich, { neuerFall } from "@/components/schriftlich/Schriftlich";
 import { Rechenpapier } from "@/components/schriftlich/Rechenpapier";
 import { tickPlan } from "@/components/schriftlich/Rechenblatt";
-import { addiere, aufgabe, dividiere, loesung, mitFehler, multipliziere, rechne, subtrahiere, type Ablauf, type Op } from "@/lib/schriftlich";
+import { addiere, aufgabe, dividiere, falscheStellen, loesung, mitFehler, multipliziere, rechne, subtrahiere, type Ablauf, type Op } from "@/lib/schriftlich";
 
 function zufall(seed: number) {
   return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
@@ -185,6 +185,27 @@ describe("Abläufe", () => {
 });
 
 describe("Oberfläche", () => {
+  it("Fehlerdetektiv: jede falsche Ziffer zählt als Treffer, nicht nur die rechte", () => {
+    // 52 − 28 = 24; ohne Entbündeln 36: Einer und Zehner sind beide falsch
+    expect(mitFehler("−", 52, 28)).toMatchObject({ falsch: 36 });
+    expect(falscheStellen(24, 36)).toEqual([0, 1]);
+    expect(falscheStellen(843, 743)).toEqual([2]);
+
+    render(<Schriftlich vorgabe={{ reiter: "spiel" }} />);
+    fireEvent.click(screen.getByRole("button", { name: "▶ Los" }));
+    for (let i = 0; i < 8; i++) {
+      // Aufgabe aus dem Blatt lesen und die am weitesten links stehende falsche Ziffer antippen
+      const zeilen = [...document.querySelectorAll(".font-mono")].map(z => z.textContent!);
+      const [a, b] = zeilen.map(z => Number(z.replace(/\D/g, "")));
+      const falsch = Number(screen.getAllByRole("button", { name: /^Ziffer / }).map(k => k.textContent).join(""));
+      const stelle = falscheStellen(zeilen[1].includes("+") ? a + b : a - b, falsch).at(-1)!;
+      fireEvent.click(screen.getAllByRole("button", { name: /^Ziffer / }).at(-1 - stelle)!);
+      expect(screen.getByText(/Gefunden!/)).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: /Nächster Fall|Auswertung/ }));
+    }
+    expect(screen.getByText(/80 von 80 Punkten/)).toBeTruthy();
+  });
+
   it("Zeitlupe nur beim Sprung über die Zehnergrenze", () => {
     const plan = tickPlan(7, 12);
     expect(plan).toHaveLength(5);

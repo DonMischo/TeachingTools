@@ -45,7 +45,7 @@ describe("Geheimbild teilen", () => {
     const senden = vi.spyOn(api.toolSessions, "geheimpostSenden").mockResolvedValue(
       { id: 1, von_name: "Ich", an_name: "Mia", basis: 16, status: "offen", inhalt: "x" });
     await zumGeheimbild();
-    fireEvent.mouseDown(screen.getAllByRole("button", { name: /^Pixel 1:/ })[0]);
+    fireEvent.pointerDown(screen.getAllByRole("button", { name: /^Pixel 1:/ })[0]);
     fireEvent.change(screen.getByLabelText("Empfänger"), { target: { value: "g:mia" } });
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: /Schicken/ })); });
     expect(senden).toHaveBeenCalledWith("BILD1", { an: "g:mia", inhalt: expect.stringMatching(/^[4-9A-F]000 /), basis: 16 }, null);

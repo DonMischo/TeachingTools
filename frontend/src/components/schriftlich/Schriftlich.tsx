@@ -9,7 +9,7 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { Chips } from "@/components/bausteine/ui";
-import { aufgabe, mitFehler, rechne, stellenName, type Methode, type Op } from "@/lib/schriftlich";
+import { aufgabe, falscheStellen, mitFehler, rechne, stellenName, type Methode, type Op } from "@/lib/schriftlich";
 import { Abspieler } from "./Rechenblatt";
 import { Rechenpapier } from "./Rechenpapier";
 import { SimKopf } from "@/components/SimKopf";
@@ -125,12 +125,16 @@ function Fehlerdetektiv() {
   const [best, setBest] = useState(() => { try { return Number(localStorage.getItem(BEST)) || 0; } catch { return 0; } });
   const RUNDEN = 8;
   const melden = useSimMelden();
+  // Beim vergessenen Entbündeln stimmen fast immer zwei Ziffern nicht — jede davon ist ein Treffer.
+  const richtig = fall.op === "+" ? fall.a + fall.b : fall.a - fall.b;
+  const falsch = falscheStellen(richtig, fall.falsch);
+  const wo = falsch.map(e => `${stellenName(e)}n`).join(" und ");
   const tippe = (exp: number) => {
     if (rueck) return;
-    const ok = exp === fall.exp;
-    melden.geloest("fehler", ok, `Fehlerdetektiv: ${fall.a} ${fall.op} ${fall.b} = ${fall.falsch}, getippt ${stellenName(exp)} ${ok ? "✓" : `✗ (Fehler bei ${stellenName(fall.exp)})`}`);
+    const ok = falsch.includes(exp);
+    melden.geloest("fehler", ok, `Fehlerdetektiv: ${fall.a} ${fall.op} ${fall.b} = ${fall.falsch}, getippt ${stellenName(exp)} ${ok ? "✓" : `✗ (Fehler bei ${wo})`}`);
     setPunkte(p => p + (ok ? 10 : 0));
-    setRueck({ ok, text: (ok ? "Gefunden! " : `Nein — der Fehler steckt bei den ${stellenName(fall.exp)}n. `) + fall.grund + ` Richtig wäre ${fall.op === "+" ? fall.a + fall.b : fall.a - fall.b}.` });
+    setRueck({ ok, text: (ok ? "Gefunden! " : `Nein — falsch ${falsch.length > 1 ? "sind die Ziffern" : "ist die Ziffer"} bei den ${wo}. `) + fall.grund + ` Richtig wäre ${richtig}.` });
   };
   const weiter = () => {
     if (runde + 1 >= RUNDEN) {
@@ -144,14 +148,14 @@ function Fehlerdetektiv() {
   if (!laeuft) return (
     <div className="card p-4 flex flex-col gap-3 items-start">
       <h3 className="font-black text-lg">🕵️ Fehlerdetektiv</h3>
-      <p className="text-sm text-muted max-w-xl">Jemand hat schriftlich gerechnet — und einen typischen Fehler gemacht: Übertrag vergessen oder nicht entbündelt. Tippe auf die Ziffer im Ergebnis, die falsch ist. {RUNDEN} Aufgaben, 10 Punkte je Treffer.</p>
+      <p className="text-sm text-muted max-w-xl">Jemand hat schriftlich gerechnet — und einen typischen Fehler gemacht: Übertrag vergessen oder nicht entbündelt. Tippe auf eine Ziffer im Ergebnis, die falsch ist. {RUNDEN} Aufgaben, 10 Punkte je Treffer.</p>
       {runde > 0 && <p className="font-bold">{punkte} von {RUNDEN * 10} Punkten{punkte >= best && punkte > 0 ? " — neuer Rekord!" : ""}</p>}
       {best > 0 && <p className="text-xs text-muted">Rekord: {best}</p>}
       <button className="btn-primary" onClick={() => { setLaeuft(true); setPunkte(0); setRunde(0); setFall(neuerFall()); setRueck(null); }}>▶ Los</button>
     </div>
   );
   // so viele Spalten wie die längste Zahl (auch das richtige Ergebnis, z. B. Zehntausender) plus Rechenzeichen
-  const w = String(Math.max(fall.a, fall.b, fall.falsch, fall.op === "+" ? fall.a + fall.b : fall.a - fall.b)).length + 1;
+  const w = String(Math.max(fall.a, fall.b, fall.falsch, richtig)).length + 1;
   const zeile = (n: number | string, zeichen = "") => (
     <div className="flex font-mono text-3xl font-black">
       <span className="w-10 text-center">{zeichen}</span>
@@ -172,7 +176,7 @@ function Fehlerdetektiv() {
             const exp = s.length - 1 - i;
             return c === " " ? <span key={i} className="w-10" /> : (
               <button key={i} type="button" onClick={() => tippe(exp)} aria-label={`Ziffer ${c} bei den ${stellenName(exp)}n`}
-                className={`w-10 rounded-lg hover:bg-accent/20 ${rueck && exp === fall.exp ? "bg-bad/25 text-bad" : ""}`}>{c}</button>
+                className={`w-10 rounded-lg hover:bg-accent/20 ${rueck && falsch.includes(exp) ? "bg-bad/25 text-bad" : ""}`}>{c}</button>
             );
           })}
         </div>

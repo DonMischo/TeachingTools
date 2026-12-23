@@ -488,6 +488,10 @@ export function abweichung(x: number, y: number): number {
   return -1;
 }
 
+/** Alle Stellen, an denen sich zwei Zahlen unterscheiden (von rechts, 0 = Einer) */
+export const falscheStellen = (x: number, y: number): number[] =>
+  Array.from({ length: String(Math.max(x, y)).length }, (_, e) => e).filter(e => Math.floor(x / 10 ** e) % 10 !== Math.floor(y / 10 ** e) % 10);
+
 export function mitFehler(op: "+" | "−", a: number, b: number): { falsch: number; exp: number; grund: string } | null {
   if (op === "+") {
     // nur Überträge in eine Spalte, in der schon eine Zahl steht — sonst fehlte im falschen Ergebnis eine ganze Stelle

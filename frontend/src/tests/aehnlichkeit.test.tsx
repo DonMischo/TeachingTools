@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import katex from "katex";
 import Aehnlichkeit from "@/components/aehnlichkeit/Aehnlichkeit";
-import { dreieckAusSeiten } from "@/components/aehnlichkeit/Aehnlich";
+import Aehnlich, { dreieckAusSeiten } from "@/components/aehnlichkeit/Aehnlich";
 import { BEISPIELE, beispielFuer } from "@/components/aehnlichkeit/Beispiele";
 import {
   aehnlichkeitsFaktor, aufgabe, AUFGABEN_ARTEN, MASSSTAEBE, flaeche, inWirklichkeit, imBild, laengeText, passung, streckeFigur, umfang, winkel, zoomZiel, FIGUREN,
@@ -27,6 +27,15 @@ describe("Rechnung", () => {
     expect(aehnlichkeitsFaktor(a, dreieckAusSeiten(6, 8, 10)!)).toBeCloseTo(2, 9);
     expect(aehnlichkeitsFaktor(a, dreieckAusSeiten(4, 5, 6)!)).toBeNull();
     expect(dreieckAusSeiten(1, 2, 5)).toBeNull();
+  });
+  it("vertauschte Seitennamen: die gezeigten Verhältnisse passen zum Urteil", () => {
+    render(<Aehnlich />);
+    const setze = (n: string, v: number) => fireEvent.change(screen.getByLabelText(`Seite ${n}'`), { target: { value: String(v) } });
+    expect(screen.getByText(/^Verhältnisse:/).textContent).toBe("Verhältnisse: a'/a = 1,5, b'/b = 1,5, c'/c = 1,5");
+    setze("a", 4); setze("b", 3); setze("c", 5);
+    expect(screen.getByText("Ähnlich mit k = 1")).toBeTruthy();
+    expect(screen.getByText(/^Verhältnisse:/).textContent).toBe("Verhältnisse: b'/a = 1, a'/b = 1, c'/c = 1");
+    expect(screen.getByText(/^Winkel:/).textContent).toBe("Winkel: 37°, 53°, 90° ↔ 37°, 53°, 90°");
   });
   it("Maßstab", () => {
     expect(laengeText(inWirklichkeit(4, { bild: 1, echt: 50000 }))).toBe("2 km");

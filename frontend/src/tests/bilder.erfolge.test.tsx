@@ -60,7 +60,7 @@ describe("in der Sim", () => {
   it("Meldungen der Blätter gehen in die Erfolge: Bits → Bild richtig gemalt", async () => {
     render(<DigitaleBilder start="codieren" />);
     const { AUFGABEN } = await import("@/lib/bilder/codieren");
-    AUFGABEN[0].pixel.forEach((p, i) => { if (p) fireEvent.mouseDown(screen.getByRole("button", { name: `Pixel ${i + 1}: weiß` })); });
+    AUFGABEN[0].pixel.forEach((p, i) => { if (p) fireEvent.pointerDown(screen.getByRole("button", { name: `Pixel ${i + 1}: weiß` })); });
     fireEvent.click(screen.getByRole("button", { name: "Prüfen" }));
     expect(lade().verschieden.decodieren).toHaveLength(1);
   });

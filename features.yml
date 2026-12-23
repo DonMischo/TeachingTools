@@ -519,6 +519,7 @@ simulationen:
     name: Abakus
     kann:
       - Rechenrahmen, Modus »Alle gleich« oder »Stellenwert«
+      - Kugeln mit Finger oder Maus schieben (Nachbarkugeln gehen mit), antippen oder mit den Pfeiltasten bewegen
       - "Sitzungsstand fürs Dashboard: gelegte Zahlen im Verlauf je Person (nur Erkunden, keine Punkte)"
   - id: bildformate
     name: Digitale Bilder

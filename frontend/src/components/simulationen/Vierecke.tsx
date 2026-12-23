@@ -22,7 +22,8 @@
  * Gelegt wird durch Antippen; mit gedrückter Maus/Finger auch im Streichen.
  * Auf dem Smartboard ist das zuverlässiger als Ziehen und Ablegen.
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useStreichen } from "@/hooks/useStreichen";
 import { wahl, zahlen, type Vorgabe } from "@/lib/vorgabe";
 import {
   SHAPES, SHAPE_ORDER, bounds, defaults, fmt,
@@ -113,24 +114,6 @@ function Figur({ shapeKey, vals }: { shapeKey: ShapeKey; vals: Vals }) {
 
 /* ─────────────────────────────────────────────── Legen (Zaun & Fläche) ── */
 
-/** Gemeinsame Streich-Geste: gedrückt halten und über die Felder fahren. */
-function usePaint(place: (i: number) => void) {
-  const down = useRef(false);
-  useEffect(() => {
-    const up = () => { down.current = false; };
-    window.addEventListener("pointerup", up);
-    window.addEventListener("pointercancel", up);
-    return () => {
-      window.removeEventListener("pointerup", up);
-      window.removeEventListener("pointercancel", up);
-    };
-  }, []);
-  return {
-    onPointerDown: (i: number) => () => { down.current = true; place(i); },
-    onPointerEnter: (i: number) => () => { if (down.current) place(i); },
-  };
-}
-
 const CELL = 46;
 const FENCE = 26; // Tiefe eines Zaunfelds am Rand
 
@@ -183,7 +166,7 @@ function Weide({ a, b, done, onPlace }: {
   a: number; b: number; done: boolean[]; onPlace: (i: number) => void;
 }) {
   const segs = fenceSegments(a, b);
-  const paint = usePaint(onPlace);
+  const paint = useStreichen(onPlace);
   const w = a * CELL + 2 * FENCE;
   const h = b * CELL + 2 * FENCE;
   const complete = done.every(Boolean);
@@ -234,7 +217,7 @@ function Weide({ a, b, done, onPlace }: {
 function Flaechenfeld({ a, b, done, onPlace }: {
   a: number; b: number; done: boolean[]; onPlace: (i: number) => void;
 }) {
-  const paint = usePaint(onPlace);
+  const paint = useStreichen(onPlace);
   const w = a * CELL, h = b * CELL;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto max-h-[60vh]" style={{ touchAction: "none" }}

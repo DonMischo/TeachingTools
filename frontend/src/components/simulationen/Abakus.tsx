@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { SimKopf } from "@/components/SimKopf";
 import { useStandMelden } from "@/hooks/useSimStand";
@@ -25,6 +25,20 @@ type Mode = "single" | "place";
 
 function fmt(n: number) {
   return n.toLocaleString("de-DE");
+}
+
+/**
+ * Linke Kanten der 10 Kugeln einer Reihe: `aktiv` Kugeln liegen links, der Rest rechts.
+ * Beim Ziehen folgt Kugel `zug.i` dem Finger und schiebt ihre Nachbarn vor sich her.
+ */
+export function lageInReihe(aktiv: number, zug: { i: number; x: number } | null): number[] {
+  const lage = Array.from({ length: COLS }, (_, i) => (i < aktiv ? i * BEAD : TRACK_W - (COLS - i) * BEAD));
+  if (!zug) return lage;
+  const x = Math.max(zug.i * BEAD, Math.min(zug.i * BEAD + SLACK, zug.x));
+  return lage.map((eigen, j) => {
+    const mit = x + (j - zug.i) * BEAD;
+    return j < zug.i ? Math.min(eigen, mit) : j > zug.i ? Math.max(eigen, mit) : x;
+  });
 }
 
 /**
@@ -65,6 +79,54 @@ export default function Abakus({ action, vorgabe }: { action?: ReactNode; vorgab
       next[row] = index < prev[row] ? index : index + 1;
       return next;
     });
+  }
+
+  // Schieben: erst ab 8 Bildschirm-Pixeln ist es ein Ziehen, darunter bleibt es ein Klick (zittrige Finger).
+  const [zug, setZug] = useState<{ r: number; i: number; x: number } | null>(null);
+  const griff = useRef<{ r: number; i: number; id: number; start: number; ab: number; weg: number } | null>(null);
+  const gezogen = useRef(false);
+
+  function greifen(e: React.PointerEvent<SVGGElement>, r: number, i: number) {
+    if (e.button || e.isPrimary === false) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    gezogen.current = false;
+    griff.current = { r, i, id: e.pointerId, start: e.clientX, ab: lageInReihe(active[r], null)[i], weg: 0 };
+  }
+
+  function schieben(e: React.PointerEvent<SVGGElement>) {
+    const g = griff.current;
+    if (!g || g.id !== e.pointerId) return;
+    const breite = e.currentTarget.ownerSVGElement?.getBoundingClientRect().width || VBW;
+    const dx = (e.clientX - g.start) * (VBW / breite);
+    if (!gezogen.current && Math.abs(e.clientX - g.start) < 8) return;
+    gezogen.current = true;
+    const x = lageInReihe(active[g.r], { i: g.i, x: g.ab + dx })[g.i];
+    g.weg = x - g.ab;
+    setZug({ r: g.r, i: g.i, x });
+  }
+
+  function loslassen(e: React.PointerEvent<SVGGElement>, abgebrochen = false) {
+    const g = griff.current;
+    if (!g || g.id !== e.pointerId) return;
+    griff.current = null;
+    setZug(null);
+    if (abgebrochen || Math.abs(g.weg) <= SLACK / 4) return;
+    setzen(g.r, g.weg < 0 ? g.i + 1 : g.i);
+  }
+
+  function setzen(row: number, anzahl: number) {
+    setActive(prev => prev.map((a, r) => (r === row ? Math.max(0, Math.min(COLS, anzahl)) : a)));
+  }
+
+  function taste(e: React.KeyboardEvent, r: number) {
+    const ziel: Record<string, number> = {
+      ArrowLeft: active[r] + 1, ArrowUp: active[r] + 1,
+      ArrowRight: active[r] - 1, ArrowDown: active[r] - 1,
+      Home: 0, End: COLS,
+    };
+    if (!(e.key in ziel)) return;
+    e.preventDefault();
+    setzen(r, ziel[e.key]);
   }
 
   const reset = () => setActive(Array(ROWS).fill(0));
@@ -119,7 +181,7 @@ export default function Abakus({ action, vorgabe }: { action?: ReactNode; vorgab
         <svg
           viewBox={`0 0 ${VBW} ${VBH}`}
           className="w-full h-auto mx-auto"
-          style={{ maxWidth: `calc(60vh * ${VBW} / ${VBH})` }}
+          style={{ maxWidth: `calc(60vh * ${VBW} / ${VBH})`, touchAction: "pan-y" }}
           role="group"
           aria-label="Abakus"
         >
@@ -139,8 +201,27 @@ export default function Abakus({ action, vorgabe }: { action?: ReactNode; vorgab
           {active.map((a, r) => {
             const cy = r * ROW_H + ROW_H / 2;
             const contrib = contributions[r];
+            const lage = lageInReihe(a, zug?.r === r ? zug : null);
             return (
-              <g key={r}>
+              <g
+                key={r}
+                role="slider"
+                tabIndex={0}
+                aria-label={`Reihe ${r + 1}`}
+                aria-valuemin={0}
+                aria-valuemax={COLS}
+                aria-valuenow={a}
+                aria-valuetext={`${a} ${a === 1 ? "Kugel" : "Kugeln"} links, Wert ${fmt(contrib)}`}
+                onKeyDown={e => taste(e, r)}
+                className="group outline-none"
+              >
+                {/* Fokusring */}
+                <rect
+                  x={TX - 4} y={cy - ROW_H / 2 + 2} width={TRACK_W + 8} height={ROW_H - 4} rx={8}
+                  fill="none" stroke="var(--accent)" strokeWidth={3}
+                  className="opacity-0 group-focus-visible:opacity-100"
+                />
+
                 {/* per-bead value */}
                 <text
                   x={LABEL_L} y={cy} textAnchor="end" dominantBaseline="central"
@@ -159,15 +240,18 @@ export default function Abakus({ action, vorgabe }: { action?: ReactNode; vorgab
                 {/* beads */}
                 {Array.from({ length: COLS }, (_, i) => {
                   const isActive = i < a;
-                  const slotLeft = isActive ? i * BEAD : TRACK_W - (COLS - i) * BEAD;
-                  const cx = TX + slotLeft + BEAD / 2;
+                  const cx = TX + lage[i] + BEAD / 2;
                   return (
                     <g
                       key={i}
-                      onClick={() => clickBead(r, i)}
+                      onClick={() => { if (!gezogen.current) clickBead(r, i); }}
+                      onPointerDown={e => greifen(e, r, i)}
+                      onPointerMove={schieben}
+                      onPointerUp={e => loslassen(e)}
+                      onPointerCancel={e => loslassen(e, true)}
                       style={{
                         transform: `translateX(${cx}px)`,
-                        transition: "transform 0.22s ease-out",
+                        transition: zug?.r === r ? "none" : "transform 0.22s ease-out",
                         cursor: "pointer",
                       }}
                     >

@@ -30,7 +30,7 @@ describe("Digitale Bilder in der Sitzung", () => {
     render(<DigitaleBilder />);
     fireEvent.click(screen.getByRole("button", { name: /Codieren/ }));
     const herz = AUFGABEN[0].pixel;
-    herz.forEach((p, i) => { if (p) fireEvent.mouseDown(screen.getByRole("button", { name: `Pixel ${i + 1}: weiß` })); });
+    herz.forEach((p, i) => { if (p) fireEvent.pointerDown(screen.getByRole("button", { name: `Pixel ${i + 1}: weiß` })); });
     fireEvent.click(screen.getByRole("button", { name: "Prüfen" }));
     expect(screen.getByText(/das Bild heißt/)).toBeTruthy();
     const [, daten, aktuell] = letzte();

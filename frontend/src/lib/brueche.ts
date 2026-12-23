@@ -214,8 +214,8 @@ export const WICHTIGE: { b: Bruch; dez: string; prozent: string }[] = [
   { b: { z: 1, n: 10 }, dez: "0,1", prozent: "10 %" },
   { b: { z: 1, n: 20 }, dez: "0,05", prozent: "5 %" },
   { b: { z: 1, n: 3 }, dez: "0,3 periodisch", prozent: "33,3 %" },
-  { b: { z: 2, n: 3 }, dez: "0,6 periodisch", prozent: "66,6 %" },
-  { b: { z: 1, n: 6 }, dez: "0,16 periodisch (6 periodisch)", prozent: "16,6 %" },
+  { b: { z: 2, n: 3 }, dez: "0,6 periodisch", prozent: "66,7 %" },
+  { b: { z: 1, n: 6 }, dez: "0,1666…", prozent: "16,7 %" },
   { b: { z: 1, n: 100 }, dez: "0,01", prozent: "1 %" },
   { b: { z: 3, n: 2 }, dez: "1,5", prozent: "150 %" },
 ];
