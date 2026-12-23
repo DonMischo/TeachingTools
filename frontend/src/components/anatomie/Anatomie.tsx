@@ -13,12 +13,14 @@ import { AUGE } from "./auge/blaetter";
 import { Blaetter, type BlattEintrag } from "./Blaetter";
 import { Einstellungen, STANDARD, useAngesehen } from "./Einstellungen";
 import { LINSE } from "./linse/blaetter";
+import { OHR } from "./ohr/blaetter";
 import { TeileListe } from "./TeileListe";
 import { TeilKarte } from "./TeilKarte";
 
 const REITER: { id: string; name: string; blaetter?: BlattEintrag[] }[] = [
   { id: "auge", name: "👁️ Auge", blaetter: AUGE },
   { id: "linse", name: "🔍 Linse und Bild", blaetter: LINSE },
+  { id: "ohr", name: "👂 Ohr", blaetter: OHR },
   { id: "knochen", name: "🦴 Knochen" },
 ];
 const NAMEN = [["alltag", "Alltag"], ["fach", "Fachsprache"]] as const;

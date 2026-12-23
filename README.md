@@ -114,7 +114,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Periodensystem** — alle 118 Elemente mit Steckbrief und PSE-Rallye
 - **Atommodelle** — fünf Atommodelle, Bindungs- und Lewis-Labor, Teilchenmodell
 - **Strukturformeln** — IUPAC-Namen eintippen, Strukturformel und 3D-Modell entstehen
-- **Anatomie** — das Auge in Pixel-Art zum Antippen mit Röntgenlinse, Versuche zu Nah- und Fernsicht, Brille, Pupille, blindem Fleck und Farbsehen; optische Bank, auf der man Bilder aus Strahlen selbst baut, Kamera und Auge im Vergleich; alle 206 Knochen mit deutschem und lateinischem Namen
+- **Anatomie** — das Auge in Pixel-Art zum Antippen mit Röntgenlinse, Versuche zu Nah- und Fernsicht, Brille, Pupille, blindem Fleck und Farbsehen; optische Bank, auf der man Bilder aus Strahlen selbst baut, Kamera und Auge im Vergleich; das Ohr mit einer Reise des Schalls von der Luft bis ins Gehirn, Stimme, Lärm und Richtungshören; alle 206 Knochen mit deutschem und lateinischem Namen
 - **Baumleben** — ein Baum vom Samen bis zum Humus, Fotosynthese, Bestimmen, Spiel
 - **Cyberspace – Hacking-Spiele** — achtundzwanzig Minispiele nach Vorbildern aus Computerspielen auf einem Mainboard von oben: ein Daten-Käfer fährt über Leiterbahnen und Busse zu dreizehn Bauteilen (CPU, RAM, Netzwerk …) und betritt sie als Räume; dabei Kryptografie, Binärzahlen, Logikgatter, Phishing, SQL-Injection und Passwortsicherheit; Einsteiger-Erklärungen, Fortschritt im Browser und 44 Erfolge
 - **Fraktales Wachstum** — diffusionsbegrenzte Aggregation in 2D und 3D

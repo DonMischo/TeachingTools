@@ -5,7 +5,7 @@
   "icon": "🦴",
   "bereich": "simulationen",
   "pfad": "/simulationen/anatomie",
-  "beschreibung": "Das Auge in Pixel-Art zum Antippen, mit Röntgenlinse und Versuchen zu Sehen, Brille und Farben. Eine optische Bank zeigt, wie Linsen Bilder machen. Dazu alle 206 Knochen mit deutschem und lateinischem Namen.",
+  "beschreibung": "Das Auge in Pixel-Art zum Antippen, mit Röntgenlinse und Versuchen zu Sehen, Brille und Farben. Eine optische Bank zeigt, wie Linsen Bilder machen, eine Reise durchs Ohr, wie aus Schall Hören wird. Dazu alle 206 Knochen mit deutschem und lateinischem Namen.",
   "farbe": "#b45309",
   "reihenfolge": 265,
   "faecher": [
@@ -25,14 +25,14 @@
   },
   "station": {
     "config": {
-      "reiter?": "auge|linse|knochen",
-      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete"
+      "reiter?": "auge|linse|ohr|knochen",
+      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete; Ohr: aufbau|reise|stimme|laerm|richtung|finden"
     },
     "objekt": "computer"
   },
   "standalone": true,
   "hilfe": {
-    "intro": "Das Auge ansehen und damit experimentieren, dazu die 206 Knochen nachschlagen. Oben wählst du Alltag oder Fachsprache und für welche Klasse das Bild beschriftet ist.",
+    "intro": "Auge und Ohr ansehen und damit experimentieren, dazu die 206 Knochen nachschlagen. Oben wählst du Alltag oder Fachsprache und für welche Klasse das Bild beschriftet ist.",
     "sections": [
       {
         "label": "🧩 Aufbau",
@@ -65,6 +65,14 @@
       {
         "label": "🔍 Linse und Bild",
         "text": "Eine optische Bank mit Kerze, Linse und Schirm: Brennweite messen, das Bild aus drei Strahlen selbst zeichnen, scharf stellen. »Kamera und Auge« vergleicht, wie beide scharf stellen."
+      },
+      {
+        "label": "👂 Ohr",
+        "text": "Das Ohr zum Antippen und der »Weg des Schalls« als Reise in sieben Stationen, von der Luft bis ins Gehirn, mit eigenem Ton. Dazu die eigene Stimme auf der Schnecke, Lärm und Gehörschutz und warum du die Richtung hörst."
+      },
+      {
+        "label": "🎤 Ton und Mikrofon",
+        "text": "Es klingt nur, was du startest, und immer leise. Das Mikrofon geht erst nach dem Antippen an; der Ton wird nur auf diesem Gerät gezeigt, weder aufgenommen noch gesendet."
       },
       {
         "label": "🦴 Knochen",

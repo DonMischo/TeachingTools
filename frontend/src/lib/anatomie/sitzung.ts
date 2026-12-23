@@ -9,6 +9,8 @@ export const anatomieAnsicht = () => simAnsicht({
     { id: "strahlen", titel: "Bild bauen", icon: "📐" },
     { id: "scharf", titel: "Schirm scharf stellen", icon: "🕯️" },
     { id: "kamera-auge", titel: "Kamera und Auge", icon: "📷" },
+    { id: "hoerweg", titel: "Weg des Schalls", icon: "👂" },
+    { id: "richtung", titel: "Richtung hören", icon: "🧭" },
     { id: "finden", titel: "Finde es!", icon: "🎯" },
   ],
 });
