@@ -85,7 +85,7 @@ describe("Haushalt", () => {
       const r = zufall(lauf + 1);
       const regler = (): Umwelt => ({ licht: r() < .3 ? 0 : r() * 2000, co2: 100 + r() * 1100, temp: r() * 45 });
       let h = neuerHaushalt(), u = regler(), fix = 0, zerlegt = 0, veratmet = 0, fertig = 0;
-      const soll = atome(h);
+      const soll = JSON.stringify(atome(h));
       for (let i = 0; i < 400; i++) {
         if (r() < .05) u = regler();
         const s = schritt(h, u, r() * .4);
@@ -96,13 +96,12 @@ describe("Haushalt", () => {
           if (e === "veratmet") veratmet++;
           if (e === "zuckerFertig") fertig++;
         }
-        expect(atome(h)).toEqual(soll);
-        for (const x of [h.co2, h.wasser, h.o2, h.baustein, h.zucker, h.staerke]) {
-          expect(Number.isInteger(x) && x >= 0).toBe(true);
-        }
-        expect(h.staerke).toBeLessThanOrEqual(STAERKE_MAX);
         // Jeder Zucker besteht aus sechs Bausteinen, die fixiert wurden oder aus zerlegtem Zucker stammen.
-        expect(h.baustein).toBe(fix + 6 * zerlegt - veratmet - 6 * fertig);
+        const stimmt = JSON.stringify(atome(h)) === soll && h.staerke <= STAERKE_MAX
+          && [h.co2, h.wasser, h.o2, h.baustein, h.zucker, h.staerke].every(x => Number.isInteger(x) && x >= 0)
+          && h.baustein === fix + 6 * zerlegt - veratmet - 6 * fertig;
+        // 80 000 Schritte: expect() nur im Fehlerfall, sonst dauert der Test unter Last zu lange
+        if (!stimmt) expect({ lauf, i, h, atome: atome(h) }).toBe(soll);
       }
     }
   });

@@ -26,28 +26,29 @@ import k22 from "@/components/leviathan/Leviathan";
 import k23 from "@/components/lgs/Lgs";
 import k24 from "@/components/markieren/Markieren";
 import k25 from "@/components/medien/Medien";
-import k26 from "@/components/pcbau/PcWerkstatt";
-import k27 from "@/components/prozent/Prozent";
-import k28 from "@/components/pse/Periodensystem";
-import k29 from "@/components/quadratisch/Quadratisch";
-import k30 from "@/components/simulationen/Rechenregeln";
-import k31 from "@/components/rechenzeichen/Rechenzeichen";
-import k32 from "@/components/regeln/RegelLabor";
-import k33 from "@/components/schichten/Schichtenmodell";
-import k34 from "@/components/schriftlich/Schriftlich";
-import k35 from "@/components/spielalgo/Spielalgorithmen";
-import k36 from "@/components/stadt/Stadtentwicklung";
-import k37 from "@/components/stellenwert/Stellenwert";
-import k38 from "@/components/strahlensaetze/Strahlensaetze";
-import k39 from "@/components/stroemung/Stroemung";
-import k40 from "@/components/stromkreis/Stromkreis";
-import k41 from "@/components/struktur/Strukturformeln";
-import k42 from "@/components/trigonometrie/Trigonometrie";
-import k43 from "@/components/simulationen/Vierecke";
-import k44 from "@/components/vulkan/Vulkan";
-import k45 from "@/components/wfc/Wellenkollaps";
-import k46 from "@/components/wilson/WilsonZyklus";
-import k47 from "@/components/zahlenbereiche/Zahlenbereiche";
+import k26 from "@/components/mikroskop/Mikroskop";
+import k27 from "@/components/pcbau/PcWerkstatt";
+import k28 from "@/components/prozent/Prozent";
+import k29 from "@/components/pse/Periodensystem";
+import k30 from "@/components/quadratisch/Quadratisch";
+import k31 from "@/components/simulationen/Rechenregeln";
+import k32 from "@/components/rechenzeichen/Rechenzeichen";
+import k33 from "@/components/regeln/RegelLabor";
+import k34 from "@/components/schichten/Schichtenmodell";
+import k35 from "@/components/schriftlich/Schriftlich";
+import k36 from "@/components/spielalgo/Spielalgorithmen";
+import k37 from "@/components/stadt/Stadtentwicklung";
+import k38 from "@/components/stellenwert/Stellenwert";
+import k39 from "@/components/strahlensaetze/Strahlensaetze";
+import k40 from "@/components/stroemung/Stroemung";
+import k41 from "@/components/stromkreis/Stromkreis";
+import k42 from "@/components/struktur/Strukturformeln";
+import k43 from "@/components/trigonometrie/Trigonometrie";
+import k44 from "@/components/simulationen/Vierecke";
+import k45 from "@/components/vulkan/Vulkan";
+import k46 from "@/components/wfc/Wellenkollaps";
+import k47 from "@/components/wilson/WilsonZyklus";
+import k48 from "@/components/zahlenbereiche/Zahlenbereiche";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
@@ -77,26 +78,27 @@ export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
   "lgs": k23,
   "markieren": k24,
   "medien": k25,
-  "pcbau": k26,
-  "prozent": k27,
-  "pse": k28,
-  "quadratisch": k29,
-  "rechenregeln": k30,
-  "rechenzeichen": k31,
-  "regeln": k32,
-  "schichten": k33,
-  "schriftlich": k34,
-  "spielalgo": k35,
-  "stadt": k36,
-  "stellenwert": k37,
-  "strahlensaetze": k38,
-  "stroemung": k39,
-  "stromkreis": k40,
-  "strukturformeln": k41,
-  "trigonometrie": k42,
-  "vierecke": k43,
-  "vulkan": k44,
-  "wfc": k45,
-  "wilson": k46,
-  "zahlenbereiche": k47,
+  "mikroskop": k26,
+  "pcbau": k27,
+  "prozent": k28,
+  "pse": k29,
+  "quadratisch": k30,
+  "rechenregeln": k31,
+  "rechenzeichen": k32,
+  "regeln": k33,
+  "schichten": k34,
+  "schriftlich": k35,
+  "spielalgo": k36,
+  "stadt": k37,
+  "stellenwert": k38,
+  "strahlensaetze": k39,
+  "stroemung": k40,
+  "stromkreis": k41,
+  "strukturformeln": k42,
+  "trigonometrie": k43,
+  "vierecke": k44,
+  "vulkan": k45,
+  "wfc": k46,
+  "wilson": k47,
+  "zahlenbereiche": k48,
 };

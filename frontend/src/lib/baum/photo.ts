@@ -4,6 +4,7 @@
 import { BL } from "./bl";
 import { rate } from "@/lib/mikroskop/modell";
 import { TEILE } from "@/lib/mikroskop/teile";
+import { baueMikroskop } from "@/lib/mikroskop/oberflaeche";
 /* Fotosynthese auf Oberstufen-Niveau. */
 BL.Photo = (function () {
   const CSS = `
@@ -25,15 +26,22 @@ BL.Photo = (function () {
   .elodea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px }
   @media (max-width: 700px) { .elodea { grid-template-columns: minmax(0, 1fr) } }
   `;
-  let root, body, sub = 0, raf;
+  let root, body, sub = 0, raf, bar, mkAus = null;
+  const mkWeg = () => { mkAus?.(); mkAus = null; };
   function init(el) {
     root = el;
     BL.addStyle(CSS);
     root.append(BL.html(`<div class="stack"><h2>Fotosynthese</h2><p class="lead">Wie ein Baum aus Licht, Wasser und Kohlenstoffdioxid Zucker baut, vom Blatt bis in die Thylakoidmembran. Für die Oberstufe, mit Reaktionsgleichungen und virtuellen Versuchen.</p></div>`));
-    BL.subtabs(root, ["Überblick", "Pigmente und Licht", "Lichtreaktion", "Calvin-Zyklus", "Einflussfaktoren", "Quiz"], i => { sub = i; render(); });
+    bar = BL.subtabs(root, ["🔬 Ins Blatt", "Überblick", "Pigmente und Licht", "Lichtreaktion", "Calvin-Zyklus", "Einflussfaktoren", "Quiz"], i => { sub = i; render(); });
     body = BL.html(`<div></div>`); root.append(body); render();
   }
-  function render() { cancelAnimationFrame(raf); body.innerHTML = ""; [overview, pigments, lightReaction, calvin, factors, quiz][sub](); }
+  function render() { cancelAnimationFrame(raf); mkWeg(); body.innerHTML = ""; [microscope, overview, pigments, lightReaction, calvin, factors, quiz][sub](); }
+
+  // ============ Ins Blatt ============
+  function microscope() {
+    const el = BL.html(`<div></div>`); body.append(el);
+    mkAus = baueMikroskop(el, { blatt: name => [...bar.querySelectorAll("button")].find(b => b.textContent === name)?.click() });
+  }
 
   // ============ Überblick ============
   const PARTS = Object.fromEntries(TEILE.map(t => [t.id, [t.name, t.text]]));
@@ -414,5 +422,6 @@ BL.Photo = (function () {
     });
     body.append(node);
   }
-  return { init, onShow() { if (root && (sub === 4)) render(); } };
+  // init() zeichnet schon; neu gebaut wird nur nach dem Wegblättern
+  return { init, onShow() { if (root && (sub === 5 || (sub === 0 && !mkAus))) render(); }, onHide() { cancelAnimationFrame(raf); mkWeg(); } };
 })();

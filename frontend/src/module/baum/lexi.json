@@ -92,10 +92,16 @@
       "ort": "foto",
       "schritte": [
         {
+          "id": "insblatt",
+          "titel": "Ins Blatt hinein",
+          "text": "Im Reiter »Ins Blatt« zoomst du vom Baum bis in den Chloroplasten. Unterwegs schneidest du das Blatt mit der Rasierklinge auf.",
+          "achte": "Stell den Regler »Licht« ganz nach links. Was passiert in der Bilanz mit CO₂ und Sauerstoff?"
+        },
+        {
           "id": "blatt",
           "titel": "Im Blatt",
           "text": "Die Fotosynthese läuft in den Chloroplasten ab. Der Blattquerschnitt zeigt die Gewebe, und du kannst jedes einzeln anklicken.",
-          "achte": "Klicke im Blattquerschnitt das Gewebe an, das am dichtesten mit grünen Zellen gefüllt ist. Wie sehen seine Zellen aus?"
+          "achte": "Wähle den Reiter »Überblick«. Klicke im Blattquerschnitt das Gewebe an, das am dichtesten mit grünen Zellen gefüllt ist. Wie sehen seine Zellen aus?"
         },
         {
           "id": "licht",

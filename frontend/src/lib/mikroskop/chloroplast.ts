@@ -221,7 +221,7 @@ function gross(
   const ay = Math.max(0, stift.sy(y - ry)), by = Math.min(HOCH - 1, stift.sy(y + ry));
   const { farbe, teil: teile } = stift.bild;
 
-  const lage: Lage = { stift, x, y, hell, opt, px, cos, sin, fu, fv, p, L, ziel, saat, spiegel, koerner, kornR, lu, lv, nrChl, am, st, gr, lumen, sk, dna, ax, bx, farbe, teile };
+  const lage: Lage = { stift, x, y, hell, opt, cos, sin, fu, fv, p, L, ziel, saat, spiegel, koerner, kornR, lu, lv, nrChl, am, st, gr, lumen, sk, dna, ax, bx, farbe, teile };
   for (let sy = ay; sy <= by; sy++) zeile(lage, sy);
   // Glanzlicht auf der Hülle oben links
   if (L < 96) {
@@ -233,7 +233,7 @@ function gross(
 
 interface Lage {
   stift: Stift; x: number; y: number; hell: number; opt: ChloroplastOpt | undefined;
-  px: number; cos: number; sin: number; fu: number; fv: number; p: number; L: number;
+  cos: number; sin: number; fu: number; fv: number; p: number; L: number;
   ziel: boolean; saat: number; spiegel: number; koerner: number; kornR: number; lu: number; lv: number;
   nrChl: number; am: number; st: number; gr: number; lumen: number; sk: number; dna: number;
   ax: number; bx: number; farbe: Uint8Array; teile: Uint8Array;
@@ -242,7 +242,7 @@ interface Lage {
 // Eine Bildzeile als eigene Funktion: so übersetzt V8 die heiße Schleife einmal richtig.
 function zeile(lage: Lage, sy: number): void {
   const {
-    stift, x, y, hell, opt, px, cos, sin, fu, fv, p, L, ziel, saat, spiegel, koerner, kornR, lu, lv, nrChl, am, st, gr, lumen, sk, dna, ax, bx, farbe, teile,
+    stift, x, y, hell, opt, cos, sin, fu, fv, p, L, ziel, saat, spiegel, koerner, kornR, lu, lv, nrChl, am, st, gr, lumen, sk, dna, ax, bx, farbe, teile,
   } = lage;
   const dy = stift.yUm(sy) - y;
   for (let sx = ax; sx <= bx; sx++) {
