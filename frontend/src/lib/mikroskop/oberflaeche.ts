@@ -59,7 +59,7 @@ const CSS = `
 .mk.mk :focus-visible { outline:2px solid var(--border-selected); outline-offset:2px }
 .mk.mk input[type=range] { width:100%; accent-color:var(--accent); min-height:24px; padding:0 }
 .mk.mk .mk-links { display:grid; gap:8px; min-width:0; align-content:start }
-.mk.mk .mk-wrap { position:relative; min-width:0 }
+.mk.mk .mk-wrap { display:grid; grid-template-columns:minmax(0,1fr) 144px; gap:8px; min-width:0 }
 .mk.mk .mk-buehne { position:relative; aspect-ratio:16/9; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--bg) }
 .mk.mk canvas { position:absolute; inset:0; width:100%; height:100%; max-width:none; display:block; cursor:crosshair }
 .mk.mk .mk-platte { position:absolute; left:8px; top:8px; padding:4px 10px; font-size:13px; pointer-events:none; ${PLATTE} }
@@ -73,15 +73,15 @@ const CSS = `
 .mk.mk .mk-ruettel { animation:mk-ruettel .4s }
 @keyframes mk-ruettel { 20%,60% { margin-left:-10px } 40%,80% { margin-left:10px } }
 .mk.mk .mk-schild { position:absolute; transform:translate(-50%,-130%); padding:3px 8px; font-size:13px; font-weight:700; white-space:nowrap; pointer-events:none; ${PLATTE} }
-.mk.mk .mk-leiter { position:absolute; right:8px; top:8px; bottom:60px; width:136px; padding:8px 4px; ${PLATTE} }
-.mk.mk .mk-skala { position:absolute; top:8px; bottom:8px; left:4px; width:136px }
+.mk.mk .mk-leiter { position:relative; min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:12px }
+.mk.mk .mk-skala { position:absolute; top:12px; bottom:12px; left:4px; width:136px }
 .mk.mk .mk-skala input { position:absolute; left:34px; top:0; width:22px; height:100%; min-height:0; writing-mode:vertical-lr; direction:ltr; margin:0 }
 .mk.mk .mk-marke { position:absolute; left:0; top:calc(var(--p) * 100%); transform:translateY(-50%); font-size:10px; width:32px; text-align:right; white-space:nowrap }
-.mk.mk .mk-grenze { position:absolute; left:36px; width:18px; bottom:0; height:calc((1 - var(--p)) * 100%); background:repeating-linear-gradient(45deg,#fff8d0 0 2px,transparent 2px 5px); opacity:.6; pointer-events:none }
+.mk.mk .mk-grenze { position:absolute; left:36px; width:18px; bottom:0; height:calc((1 - var(--p)) * 100%); background:repeating-linear-gradient(45deg,var(--text) 0 2px,transparent 2px 5px); opacity:.6; pointer-events:none }
 .mk.mk .mk-leiter small { display:none }
-.mk.mk .mk-stationen button { position:absolute; left:60px; width:74px; min-height:24px; height:24px; padding:0 2px; font-size:11px; transform:translateY(-50%); background:transparent; color:#fff8d0; border-color:rgba(255,248,208,.45); white-space:nowrap }
+.mk.mk .mk-stationen button { position:absolute; left:60px; width:74px; min-height:24px; height:24px; padding:0 2px; font-size:11px; transform:translateY(-50%); white-space:nowrap }
 .mk.mk .mk-stationen button[aria-current="true"] { background:var(--accent); color:var(--accent-text) }
-.mk.mk .mk-blaetter, .mk.mk .mk-chips { display:flex; flex-wrap:wrap; gap:6px }
+.mk.mk .mk-blaetter, .mk.mk .mk-chips { display:flex; flex-wrap:wrap; gap:6px; align-items:center }
 .mk.mk .mk-seite { display:grid; gap:10px; align-content:start; min-width:0 }
 .mk.mk .mk-karte { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; display:grid; gap:8px; min-width:0 }
 .mk.mk h3 { font-size:15px; font-weight:800 }
@@ -99,7 +99,7 @@ const CSS = `
 .mk.mk summary { cursor:pointer; font-weight:700; min-height:28px }
 .mk.mk li { display:flex; gap:8px; align-items:center; list-style:none }
 .mk.mk ul { padding:0 }
-@media (min-width:1100px) { .mk.mk { grid-template-columns:minmax(0,2fr) minmax(0,1fr); align-items:start } }
+@media (min-width:1100px) { .mk.mk { grid-template-columns:minmax(0,5fr) minmax(0,2fr); align-items:start } }
 @media (pointer:coarse) {
   .mk.mk button { min-height:44px }
   .mk.mk input[type=range], .mk.mk summary { min-height:44px }
@@ -108,7 +108,8 @@ const CSS = `
 @media (max-width:639px) {
   .mk.mk .mk-buehne { aspect-ratio:4/3 }
   .mk.mk .mk-hinweis { bottom:60px; max-width:92%; font-size:13px }
-  .mk.mk .mk-leiter { position:static; width:auto; margin-top:8px; padding:8px }
+  .mk.mk .mk-wrap { grid-template-columns:minmax(0,1fr) }
+  .mk.mk .mk-leiter { padding:8px }
   .mk.mk .mk-skala { position:relative; inset:auto; width:auto; height:60px }
   .mk.mk .mk-skala input { left:0; top:14px; width:100%; height:44px; writing-mode:horizontal-tb }
   .mk.mk .mk-marke { top:0; left:calc(var(--p) * 100%); transform:translateX(-50%); width:auto }
@@ -142,6 +143,11 @@ const HTML = `
       <div class="mk-stationen">${KNOEPFE.map(s => `<button type="button" data-station="${s.id}">${s.name}</button>`).join("")}</div>
     </div>
   </div>
+  <div class="mk-karte">
+    <h3>Was ist zu sehen?</h3>
+    <div class="mk-chips"></div>
+    <div class="mk-text" aria-live="polite"></div>
+  </div>
   <div class="mk-blaetter" hidden><span class="mk-leise">Weiter im Blatt:</span>${BLAETTER.map(([z, i]) => `<button type="button" data-blatt="${z}">${i} ${z}</button>`).join("")}</div>
 </div>
 <div class="mk-seite">
@@ -151,11 +157,6 @@ const HTML = `
     <div class="mk-paar mk-leise"><span>◂ Atmung</span><span>Fotosynthese ▸</span></div>
     <div class="mk-waage"><i></i></div>
     <p>Es fehlt vor allem: <b class="mk-fehlt"></b></p>
-  </div>
-  <div class="mk-karte">
-    <h3>Was ist zu sehen?</h3>
-    <div class="mk-chips"></div>
-    <div class="mk-text" aria-live="polite"></div>
   </div>
   <div class="mk-karte">
     <h3>Bilanz</h3>
@@ -253,7 +254,8 @@ export function baueMikroskop(wurzel: HTMLElement, o: Anschluss = {}): () => voi
     schieber.value = String(Math.round(lage(b) * 1000));
     schieber.setAttribute("aria-valuetext", `Bildbreite ${laenge(b)}`);
     $$(".mk-stationen button").forEach(k => k.setAttribute("aria-current", String(k.dataset.station === naechste.id)));
-    $(".mk-elektronen").hidden = b >= 77e-6;
+    // ab hier sind Grana zu sehen, die ein Lichtmikroskop nicht mehr trennt
+    $(".mk-elektronen").hidden = b >= 25e-6;
     zeigeHinweis();
     if (id !== station) {
       station = id;

@@ -53,7 +53,9 @@ export const DUNKLER = stufen(-1, {
 });
 
 /** Teilchen- und Lichtfarben bleiben nachts etwas heller. */
-const NACHTS_HELL = new Set<number>([20, 21, 22, 24, 25, 26, 27, 29, 30]);
+const NACHTS_HELL = new Set<number>([20, 21, 22, 24, 25, 26, 27]);
+/** Die Farben der Gase dunkeln kaum ab: Nachts kommt es auf ihre Richtung an. */
+const GASE = new Set<number>([F.kohle1, F.sauer]);
 
 /** Palette als RGBA (little-endian) für ImageData. tag: 0 = Nacht, 1 = Tag. */
 export function lut(tag: number): Uint32Array {
@@ -64,7 +66,7 @@ export function lut(tag: number): Uint32Array {
     const grau = 0.3 * rgb[0] + 0.55 * rgb[1] + 0.15 * rgb[2];
     const hell = NACHTS_HELL.has(i) ? 1.35 : 1;
     const nacht = [0.4, 0.52, 0.8].map((f, k) =>
-      Math.min(255, (rgb[k] * 0.65 + grau * 0.35) * f * hell + [2, 5, 14][k]));
+      GASE.has(i) ? rgb[k] * [0.86, 0.86, 1.1][k] : Math.min(255, (rgb[k] * 0.65 + grau * 0.35) * f * hell + [2, 5, 14][k]));
     const [r, g, b] = rgb.map((c, k) => Math.round(nacht[k] + (c - nacht[k]) * t));
     return ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
   });
