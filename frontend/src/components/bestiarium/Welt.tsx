@@ -14,6 +14,7 @@ import { useLauf, type WeltProps } from "./lauf";
 import type { Detail } from "./drei/leicht";
 import { kachelSchluessel, kacheln } from "./umlandBild";
 import { STREIF_MS } from "@/lib/bestiarium/weltbau";
+import { gangSpur, setzeGang } from "./WesenBewegt";
 import { figurBogen, REIHEN } from "./FigurWahl";
 import { Ausstattung } from "./Ausstattung";
 import { FACKEL_REICHWEITE, istFinster, LEUCHTEND } from "@/lib/bestiarium/licht";
@@ -37,6 +38,28 @@ export default function Welt(props: WeltProps & { detail?: Detail }) {
   const ebene = useRef<HTMLDivElement>(null);
   const gefaehrte = useRef<HTMLDivElement>(null);
   const figur = useRef<HTMLDivElement>(null);
+  // Wesen, die gerade ein Feld weiterrücken, gehen dabei (Dauer wie der Übergang unten); wer steht, schaut wie bisher zur Spielfigur
+  const wesenLagen = useRef(new Map<string, [number, number]>());
+  const wesenUhren = useRef(new Map<string, number>());
+  useEffect(() => {
+    const lagen = wesenLagen.current, uhren = wesenUhren.current;
+    const neu = new Map<string, [number, number]>();
+    for (const o of objekte) {
+      if (!o.id.startsWith("w:")) continue;
+      const alt = lagen.get(o.id);
+      neu.set(o.id, [o.p[0], o.p[1]]);
+      if (!alt || (alt[0] === o.p[0] && alt[1] === o.p[1])) continue;
+      const el = ebene.current?.querySelector<HTMLElement>(`[data-wesenmarke="${o.id}"]`);
+      if (!el) continue;
+      const dx = o.p[0] - alt[0];
+      setzeGang(el, true, dx ? dx < 0 : undefined);
+      window.clearTimeout(uhren.get(o.id));
+      uhren.set(o.id, window.setTimeout(() => { setzeGang(el, false); delete el.dataset.seite; }, STREIF_MS));
+    }
+    wesenLagen.current = neu;
+  }, [objekte]);
+  useEffect(() => { const uhren = wesenUhren.current; return () => uhren.forEach(u => window.clearTimeout(u)); }, []);
+  const begleiterGang = useRef(gangSpur());
   const sh = sp.frameH * 2;
   // Karten mit Umland malt der Browser selbst (die Landschaft hängt an der Saat); sonst liegen fertige Bilder bereit
   const untenRef = useRef<HTMLCanvasElement>(null), obenRef = useRef<HTMLCanvasElement>(null);
@@ -147,6 +170,7 @@ export default function Welt(props: WeltProps & { detail?: Detail }) {
         const B = begleiterLage.current;
         gefaehrte.current.style.transform = `translate(${B.x * T - 20}px, ${B.y * T - 34}px)`;
         gefaehrte.current.style.zIndex = String(Math.floor(B.y));
+        begleiterGang.current(gefaehrte.current, B.x, B.y, dx => dx);
       }
     };
     bild();
@@ -170,7 +194,7 @@ export default function Welt(props: WeltProps & { detail?: Detail }) {
     const istNah = nah?.id === o.id;
     return (
       <button key={o.id} type="button" aria-label={o.label} title={o.label} onClick={() => zuObjekt(o)}
-        data-nah={istNah || undefined}
+        data-nah={istNah || undefined} data-wesenmarke={o.id.startsWith("w:") ? o.id : undefined}
         className="absolute flex items-end justify-center focus-visible:outline-2 focus-visible:outline-accent"
         style={{ left: o.p[0] * T - T / 2, top: o.p[1] * T - T, width: 2 * T, height: 2 * T, zIndex: o.ueber ? karte.hoehe + 3 : o.p[1], transition: `left ${STREIF_MS}ms linear, top ${STREIF_MS}ms linear` }}>
         {o.render(istNah)}
@@ -196,7 +220,7 @@ export default function Welt(props: WeltProps & { detail?: Detail }) {
               <Sprite src={eigene ?? sp.src} frame={lauf[0]} scale={2} animation={geht ? { frames: lauf, fps: schleicht ? 4 : 8 } : undefined} />
               <Ausstattung ids={props.traegt} />
             </div>
-            {props.begleiter && <div ref={gefaehrte} className="absolute left-0 top-0 pointer-events-none" aria-label="Begleiter" role="img">{props.begleiter.bild}</div>}
+            {props.begleiter && <div ref={gefaehrte} data-wesenmarke="" className="absolute left-0 top-0 pointer-events-none" aria-label="Begleiter" role="img">{props.begleiter.bild}</div>}
             {/* Kronen, Dächer und Nebel liegen über Figur und Wesen: wer dahinter steht, ist verdeckt */}
             <div className="absolute left-0 top-0 pointer-events-none" aria-hidden
               style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 1, backgroundImage: umland ? undefined : `url(${karte.bild.replace(/\.png$/, "_oben.png")})`, backgroundSize: "100% 100%", imageRendering: "pixelated" }}>

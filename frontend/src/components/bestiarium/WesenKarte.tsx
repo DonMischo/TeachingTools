@@ -43,6 +43,7 @@ export const KARTEN_CSS = `
   background-size:240% 240%;background-position:var(--be-bx,50%) var(--be-by,50%)}
 .be-neigt .be-folie{opacity:var(--be-fo,.32)}
 .be-schweben{animation:be-schweben 3s ease-in-out infinite}
+.be-schweben:has(canvas[data-bewegt]){animation:none}   /* steht auf eigenen Füßen */
 .be-atmen{animation:be-atmen 2.6s ease-in-out infinite}
 /* Pixelfiguren (public/bestiarium/pixel): scharfe Pixel, zwei Bilder Wippen wie eine Ruhefigur */
 @keyframes be-wippen{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-3%)}}

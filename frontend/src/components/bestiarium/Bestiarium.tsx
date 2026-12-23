@@ -688,7 +688,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         render: () => scheu
           ? <span className="be-funkeln text-2xl" aria-hidden>✨</span>
           : <span className="be-schweben" style={leuchtet(k.id) && dunkel > 0.2 ? { filter: `drop-shadow(0 0 ${Math.round(6 + 8 * dunkel)}px rgba(${leuchtet(k.id)!.farbe.join(",")},.9))` } : undefined}>   {/* leuchtende Wesen glimmen nachts */}
-              <WesenBild karte={k} groesse={k.sprite ? 64 : 44} spiegeln={p[0] > (pos?.[0] ?? 0)} /></span>,
+              <WesenBild karte={k} groesse={k.sprite ? 64 : 44} spiegeln={p[0] > (pos?.[0] ?? 0)} bewegt /></span>,
       });
     }
     for (const d of dinge.filter(x => (x.ort ?? region) === ortId)) {
@@ -1210,7 +1210,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   };
 
   const gefaehrte = stand.begleiter ? karteMit(stand.begleiter) : undefined;
-  const begleiter = useMemo(() => gefaehrte && { radius: begleiterRadius(gefaehrte), bild: <span className="be-schweben flex items-end"><WesenBild karte={gefaehrte} groesse={40} /></span> }, [gefaehrte]);
+  const begleiter = useMemo(() => gefaehrte && { radius: begleiterRadius(gefaehrte), bild: <span className="be-schweben flex items-end"><WesenBild karte={gefaehrte} groesse={40} bewegt /></span> }, [gefaehrte]);
   // Spürsinn: Manche Begleiter wittern das nächste Wesen und zeigen die Richtung
   const nase = gefaehrte ? spuersinn(gefaehrte) : 0;
   const spur = nase && pos ? wittert(pos, hier, nase) : null;
@@ -1696,7 +1696,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             {stelle.text && <p className="text-sm font-semibold" role="status">{stelle.text}</p>}
             {stelle.wesen && (
               <div className="flex items-center gap-3 rounded-xl border border-line p-2">
-                <WesenBild karte={stelle.wesen} groesse={64} />
+                <WesenBild karte={stelle.wesen} groesse={64} bewegt />
                 <div className="text-sm"><b>{t(stelle.wesen.name, sprache)}</b> <span style={{ color: "#f59e0b" }}>{"★".repeat(stelle.wesen.sterne)}</span>
                   <div className="text-muted">{de ? "Es bleibt hier, bis du seine Karte hast." : "It stays here until you have its card."}</div></div>
               </div>
