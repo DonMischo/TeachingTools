@@ -15,6 +15,7 @@ worksheet can't be interactive — the options ARE the gap type on paper.
 import html as html_lib
 import random
 import re
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -152,4 +153,7 @@ def export_pdf(lset, filled: bool, given_answers: dict[str, str] | None = None) 
     tmp_dir = Path(tempfile.mkdtemp(prefix="lueckentext_export_"))
     html_path = tmp_dir / "export.html"
     html_path.write_text(html_doc, encoding="utf-8")
-    return convert_to_pdf(html_path, tmp_dir)
+    pdf = convert_to_pdf(html_path, tmp_dir)
+    if pdf is None:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+    return pdf

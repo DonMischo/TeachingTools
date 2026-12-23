@@ -57,7 +57,7 @@ import LueckentextPlayPage from "@/app/aktivitaeten/lueckentext/play/[code]/page
 
 /** Skips the join screen: a saved participant id makes the page rejoin itself. */
 async function mountBoard() {
-  localStorage.setItem(`lueckentext_${CODE}`, JSON.stringify({ name: "Lena", avatar: "cat", participantId: 7 }));
+  localStorage.setItem(`lueckentext_${CODE}`, JSON.stringify({ name: "Lena", avatar: "cat", participantId: 7, token: "t7" }));
   render(<LueckentextPlayPage />);
   await waitFor(() => expect(screen.getAllByRole("button", { name: /Lücke/ }).length).toBe(3));
 }
@@ -99,7 +99,7 @@ describe("Wortbank auf dem Handy", () => {
 
     await pickWord("Verdunstung");
 
-    expect(submitAttempt).toHaveBeenCalledWith(CODE, "a", 7, "Verdunstung");
+    expect(submitAttempt).toHaveBeenCalledWith(CODE, "a", 7, "t7", "Verdunstung");
     // Sheet closes, and the word is visible in the gap it went into.
     await waitFor(() => expect(sheetOpen()).toBe(false));
     expect(gapButtons()[0]).toHaveTextContent("Verdunstung");

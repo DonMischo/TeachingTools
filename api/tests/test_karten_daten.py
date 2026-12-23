@@ -90,6 +90,9 @@ def _an_land():
     for f in _lade("welt-staaten")["features"]:
         g = f["geometry"]
         polys += [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+    # Umrandung zuerst: fast jeder Punkt liegt weit weg von fast jedem Land
+    kaesten = [(min(p[0] for p in ring), max(p[0] for p in ring), min(p[1] for p in ring), max(p[1] for p in ring))
+               for ring in (poly[0] for poly in polys)]
 
     def im_ring(x, y, ring):
         drin, j = False, len(ring) - 1
@@ -100,7 +103,9 @@ def _an_land():
             j = i
         return drin
 
-    return lambda x, y: any(im_ring(x, y, p[0]) and not any(im_ring(x, y, h) for h in p[1:]) for p in polys)
+    return lambda x, y: any(
+        x0 <= x <= x1 and y0 <= y <= y1 and im_ring(x, y, p[0]) and not any(im_ring(x, y, h) for h in p[1:])
+        for p, (x0, x1, y0, y1) in zip(polys, kaesten))
 
 
 # Rücken dürfen auftauchen: der Mittelatlantische Rücken liegt in Island an Land

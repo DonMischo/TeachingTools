@@ -3,6 +3,7 @@ Yjs CRDT WebSocket handler for Schreibraum.
 Adapted from EtherStud4Kids — uses Hauspokal's AsyncSessionLocal.
 """
 import logging
+import time
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Query
@@ -23,6 +24,9 @@ _clients: dict[str, set[WebSocket]] = defaultdict(set)
 _participant_ws: dict[str, WebSocket] = {}
 # track whether startup purge has run
 _purge_done = False
+
+# Hoechstens so oft (Sekunden) schreibt das Tippen einer Person ins Protokoll.
+EDIT_LOG_TAKT = 30
 
 MSG_SYNC = 0
 MSG_AWARENESS = 1
@@ -179,8 +183,13 @@ async def collab_ws(ws: WebSocket, room_code: str, token: str = Query(...)):
                     doc.apply_update(bytes(saved.ydoc_state))
                     log.info("Seeded doc from DB for room=%s", room_code)
         except Exception as e:
-            log.warning("Could not seed doc for room=%s: %s", room_code, e)
-        _docs[room_code] = doc
+            # Nicht mit einem leeren Dokument weitermachen: es wuerde spaeter
+            # ueber den gespeicherten Text geschrieben. Der Browser versucht es neu.
+            log.error("Could not seed doc for room=%s: %s", room_code, e)
+            await ws.close(code=1011)
+            return
+        # Waehrend des Ladens kann jemand anderes schneller gewesen sein.
+        doc = _docs.setdefault(room_code, doc)
     else:
         doc = _docs[room_code]
 
@@ -206,6 +215,7 @@ async def collab_ws(ws: WebSocket, room_code: str, token: str = Query(...)):
         _participant_ws.pop(participant_id, None)
         return
 
+    getippt, letzter_eintrag = 0, float("-inf")
     try:
         while True:
             data = await ws.receive_bytes()
@@ -227,7 +237,10 @@ async def collab_ws(ws: WebSocket, room_code: str, token: str = Query(...)):
                             doc.apply_update(payload)
                             # Log student edits; payload size gives rough edit magnitude
                             if not participant.is_teacher and sync_type == SYNC_UPDATE:
-                                await _write_log(room_id, name, "edit", f"{len(payload)}B")
+                                getippt += len(payload)
+                                if time.monotonic() - letzter_eintrag >= EDIT_LOG_TAKT:
+                                    await _write_log(room_id, name, "edit", f"{getippt}B")
+                                    getippt, letzter_eintrag = 0, time.monotonic()
                         await _broadcast(room_code, _update_msg(payload), exclude=ws)
 
                 elif msg_type == MSG_AWARENESS:
@@ -242,10 +255,14 @@ async def collab_ws(ws: WebSocket, room_code: str, token: str = Query(...)):
         log.error("Unexpected WS error for %s: %s", name, e, exc_info=True)
     finally:
         _clients[room_code].discard(ws)
-        _participant_ws.pop(participant_id, None)
+        if _participant_ws.get(participant_id) is ws:  # nicht die neue Verbindung nach einem Neuladen
+            del _participant_ws[participant_id]
+        if getippt:
+            await _write_log(room_id, name, "edit", f"{getippt}B")
         await _write_log(room_id, name, "disconnect")
 
-        # Auto-cleanup temporary rooms when the last user leaves
+        # When the last user leaves: delete temporary rooms, save permanent ones
+        # and drop their document from memory
         if not _clients.get(room_code):
             try:
                 async with AsyncSessionLocal() as db:
@@ -257,6 +274,17 @@ async def collab_ws(ws: WebSocket, room_code: str, token: str = Query(...)):
                         await db.commit()
                         _docs.pop(room_code, None)
                         log.info("Cleaned up temp room %s", room_code)
+                    elif room:
+                        saved = (await db.execute(
+                            select(SchreibraumDocument).where(SchreibraumDocument.room_id == room_id)
+                        )).scalar_one_or_none()
+                        if saved:
+                            if saved.ydoc_state:  # was per Knopf gespeichert wurde, bleibt drin
+                                doc.apply_update(bytes(saved.ydoc_state))
+                            saved.ydoc_state = bytes(doc.get_update())
+                            await db.commit()
+                            if not _clients.get(room_code):
+                                _docs.pop(room_code, None)
             except Exception as e:
                 log.warning("Could not clean up room %s: %s", room_code, e)
 
@@ -376,8 +404,8 @@ async def turns_ws(ws: WebSocket, room_code: str, token: str = Query(...)):
         if is_teacher:
             if _turn_teacher.get(room_code) is ws:
                 _turn_teacher[room_code] = None
-        else:
-            _turn_clients.get(room_code, {}).pop(pid, None)
+        elif _turn_clients.get(room_code, {}).get(pid) is ws:  # nicht nach einem Neuladen
+            _turn_clients[room_code].pop(pid)
             order = _turn_order.get(room_code, [])
             if pid in order:
                 order.remove(pid)

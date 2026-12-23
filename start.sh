@@ -5,7 +5,18 @@ set -eu
 if [ ! -f .env ]; then
     echo "Creating .env from .env.example ..."
     cp .env.example .env
-    echo "Done. For a random SECRET_KEY and database password run ./install.sh instead."
+    echo "Done. For a random database password run ./install.sh instead."
+    echo
+fi
+
+# The default SECRET_KEY is public, anyone could forge logins with it: replace it
+# (same as install.sh). The old one stays as SECRET_KEY_ALT, so the API can
+# re-encrypt stored passwords on its next start.
+if grep -q '^SECRET_KEY=change-me-in-production' .env; then
+    KEY=$(od -An -tx1 -N48 /dev/urandom | tr -d ' \n')
+    sed -i.bak "s|^SECRET_KEY=change-me-in-production.*|SECRET_KEY=$KEY|" .env && rm -f .env.bak
+    grep -q '^SECRET_KEY_ALT=' .env || printf '\nSECRET_KEY_ALT=change-me-in-production\n' >> .env
+    echo "New random SECRET_KEY written to .env. Everyone logs in once more."
     echo
 fi
 

@@ -3,7 +3,9 @@ from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, Asyn
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from .config import settings
 
-engine = create_engine(settings.database_url)
+# pre_ping: nach einem Neustart von Postgres wird eine tote Verbindung ersetzt,
+# statt die naechste Anfrage scheitern zu lassen.
+engine = create_engine(settings.database_url, pool_pre_ping=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 # Async engine for the Schreibraum WebSocket (Yjs collab handler must be async).

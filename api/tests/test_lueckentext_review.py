@@ -3,7 +3,7 @@ import pytest
 
 from api.tests.conftest import auth
 from api.auth import create_guest_token
-from api.tests.test_lueckentexte import token_for
+from api.tests.test_lueckentexte import SCHLUESSEL, beigetreten, token_for
 from api.models import Teacher
 from api.auth import hash_password
 
@@ -57,7 +57,7 @@ def session_code(client, teacher_token, set_id):
 def participant_id(client, session_code):
     r = client.post(f"/api/lueckentexte/sessions/{session_code}/join", json={"name": "Max", "avatar": "cat"}, headers={"Authorization": f"Bearer {create_guest_token(session_code, 'Max')}"})
     assert r.status_code == 201, r.text
-    return r.json()["id"]
+    return beigetreten(r)
 
 
 class TestReview:
@@ -67,11 +67,11 @@ class TestReview:
         # gap "a": one wrong attempt, then correct
         client.post(
             f"/api/lueckentexte/sessions/{session_code}/gaps/a/attempt",
-            json={"participant_id": participant_id, "text": "falsch"},
+            json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "falsch"},
         )
         r = client.post(
             f"/api/lueckentexte/sessions/{session_code}/gaps/a/attempt",
-            json={"participant_id": participant_id, "text": "Verdunstung"},
+            json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "Verdunstung"},
         )
         assert r.status_code == 200, r.text
 
@@ -129,7 +129,7 @@ class TestSessionDelete:
 
         client.post(f"/api/lueckentexte/sessions/{session_code}/start", headers=auth(teacher_token))
         client.post(f"/api/lueckentexte/sessions/{session_code}/gaps/a/attempt",
-                    json={"participant_id": participant_id, "text": "Verdunstung"})
+                    json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "Verdunstung"})
         assert db.query(LueckentextResponse).filter_by(participant_id=participant_id).count() == 1
 
         r = client.delete(f"/api/lueckentexte/sessions/{session_code}", headers=auth(teacher_token))
@@ -156,7 +156,7 @@ class TestReport:
         client.post(f"/api/lueckentexte/sessions/{session_code}/start", headers=auth(teacher_token))
         for text in ("falsch", "Verdunstung"):
             client.post(f"/api/lueckentexte/sessions/{session_code}/gaps/a/attempt",
-                        json={"participant_id": participant_id, "text": text})
+                        json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": text})
 
     def test_report_summarizes_per_student(self, client, teacher_token, session_code, participant_id):
         self._play(client, teacher_token, session_code, participant_id)
@@ -201,13 +201,13 @@ class TestQueryBatching:
         for name in ("Ada", "Ben", "Cem"):
             r = client.post(f"/api/lueckentexte/sessions/{session_code}/join", json={"name": name, "avatar": "cat"},
                             headers={"Authorization": f"Bearer {create_guest_token(session_code, name)}"})
-            pids.append(r.json()["id"])
+            pids.append(beigetreten(r))
         # Ada loest beide Luecken, Ben eine, Cem keine.
         for pid, gaps in zip(pids, (("a", "b"), ("a",), ())):
             for gap, text in (("a", "Verdunstung"), ("b", "Wolke")):
                 if gap in gaps:
                     client.post(f"/api/lueckentexte/sessions/{session_code}/gaps/{gap}/attempt",
-                                json={"participant_id": pid, "text": text})
+                                json={"participant_id": pid, "token": SCHLUESSEL[pid], "text": text})
         return pids
 
     def test_review_uses_one_response_query(self, client, teacher_token, session_code, count_selects):

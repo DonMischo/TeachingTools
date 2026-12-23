@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import Teacher
 from ..schemas import TeacherOut, TokenOut
-from ..auth import hash_password, create_access_token
+from ..auth import hash_password, anmelde_token
 from ..config import settings
 
 router = APIRouter(prefix="/api/setup", tags=["setup"])
@@ -50,5 +50,5 @@ def create_admin(body: CreateAdminRequest, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(admin)
 
-    token = create_access_token({"sub": str(admin.id)})
+    token = anmelde_token(admin)
     return TokenOut(access_token=token, teacher=TeacherOut.model_validate(admin))

@@ -197,8 +197,11 @@ def disable(
     Wer das Telefon verloren hat, kommt sonst nicht mehr heran; das Passwort
     hat er noch. Die Wiederherstellungscodes decken den umgekehrten Fall ab.
     """
+    _bremse(current.id)
     if not current.password_hash or not verify_password(body.password, current.password_hash):
+        _FEHLVERSUCHE.setdefault(current.id, []).append(time.time())
         raise HTTPException(403, "Passwort stimmt nicht.")
+    _FEHLVERSUCHE.pop(current.id, None)
     switch_off(current)
     db.commit()
     audit("2fa.disable", current, target=current.username or str(current.id),
@@ -218,9 +221,12 @@ def use_recovery(
     faengt von vorn an. Das ist Absicht: ein verlorenes Telefon soll den Zugang
     zurueckgeben, nicht die zweite Huerde still weiterlaufen lassen.
     """
+    _bremse(current.id)
     rest = totp_lib.consume_recovery_code(current.recovery_codes, body.code)
     if rest is None:
+        _FEHLVERSUCHE.setdefault(current.id, []).append(time.time())
         raise HTTPException(403, "Dieser Wiederherstellungscode gilt nicht.")
+    _FEHLVERSUCHE.pop(current.id, None)
     current.recovery_codes = rest
     current.totp_secret = None
     current.totp_confirmed = False

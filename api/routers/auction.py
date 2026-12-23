@@ -11,7 +11,7 @@ from ..models import AuctionBid, AuctionSession, AuctionSet, Haus, HausMember, S
 from .haeuser import haus_total_points
 from ..utils import gen_code
 from ..ws_auth import ws_identity, ws_teacher, ws_guest
-from ..ws_manager import RoomManager, receive_json
+from ..ws_manager import RoomManager, receive_json, reject
 from ..display_names import short_name
 
 router = APIRouter(prefix="/api/auction", tags=["auction"])
@@ -208,10 +208,11 @@ async def auction_ws(
     await ws.accept()
     session = db.query(AuctionSession).filter_by(code=code).first()
     if not session:
-        await ws.close(code=4004)
+        await reject(ws, 4004)
         return
 
     house_id: int | None = None
+    zuschauer = f"zuschauer-{id(ws)}"  # Schluessel im Raum, nur fuer Zuschauer benutzt
     is_haussp = False
     is_teacher_ctrl = False  # true only for authenticated teachers who can control the auction
 
@@ -245,9 +246,12 @@ async def auction_ws(
             state["players"] = _spectator_names(code)
             await ws.send_json(state)
         else:
-            # Spectator: receives broadcasts but cannot control
-            _mgr.add_teacher(code, ws)
+            # Spectator: receives broadcasts but cannot control. Not registered
+            # as a teacher — bids stay sealed until bidding closes.
+            _mgr.add_student(code, zuschauer, ws)
             state = _state_teacher(session, db)
+            if session.status in ("waiting", "bidding"):
+                state["bids"] = []
             state["is_haussprecher"] = False
             state["players"] = _spectator_names(code)
             await ws.send_json(state)
@@ -367,4 +371,5 @@ async def auction_ws(
         if is_haussp and house_id is not None:
             _mgr.remove_student(code, house_id, ws)
         else:
+            _mgr.remove_student(code, zuschauer, ws)
             _mgr.remove_teacher(code, ws)

@@ -1,6 +1,6 @@
 import asyncio
 import logging
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,6 +8,7 @@ from .upload_utils import UploadFiles
 from pathlib import Path
 
 from .challenge_lauf import LaufFehler
+from .code_bremse import code_bremse
 from .database import engine
 from .models import Base
 from .database import get_db
@@ -17,7 +18,7 @@ from .routers.schreibraum import rooms as schreibraum_rooms, collab as schreibra
 from .routers.capuths import _inactivity_watchdog
 from .seed import ensure_classes, ensure_sportfest_disciplines, ensure_teacher_roles, ensure_wochenstunden, ensure_calendar_tags, ensure_school_settings, ensure_wiki
 
-app = FastAPI(title="TT - Teaching Tools API")
+app = FastAPI(title="TT - Teaching Tools API", dependencies=[Depends(code_bremse)])
 
 
 @app.exception_handler(LaufFehler)
@@ -597,6 +598,18 @@ def _run_migrations(db_engine):
         "(group_type, COALESCE(class_id, -1), COALESCE(grade, -1), name)",
         # Ein Kurs/WPF verdient an einem Quiz genauso nur einmal Punkte wie eine Klasse.
         add_unique("quiz_sessions", "uq_quiz_group", "quiz_id, group_id"),
+    ] + [
+        # Fremdschluessel, nach denen Sitzungen und Auswertungen staendig suchen
+        # (Postgres legt dafuer von sich aus keinen Index an).
+        f"CREATE INDEX IF NOT EXISTS ix_{tabelle}_{spalten.replace(', ', '_')} ON {tabelle} ({spalten})"
+        for tabelle, spalten in (
+            ("quiz_responses", "session_id, question_id"), ("quiz_responses", "participant_id"),
+            ("quiz_participants", "session_id"), ("quiz_questions", "quiz_id"), ("quiz_answers", "question_id"),
+            ("lueckentext_participants", "session_id"), ("lueckentext_responses", "session_id"),
+            ("transactions", "class_id"), ("students", "class_id"),
+            ("wettkampf_stage", "wettkampf_id"), ("wettkampf_teilnehmer", "wettkampf_id"),
+            ("wettkampf_match", "wettkampf_id"),
+        )
     ] + _staende_uebernehmen() + _bestenlisten_uebernehmen()
     # Each statement runs in its OWN transaction (commit on success, rollback on
     # failure). These migrations are best-effort and idempotent: any one may fail

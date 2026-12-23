@@ -6,6 +6,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, AuswertungStudent, KlassePunkteEntry } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
+import { apiErr } from "@/components/admin/benutzer/gemeinsam";
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 
@@ -28,7 +29,7 @@ function KlassenTab({ isTeacher }: { isTeacher: boolean }) {
       qc.invalidateQueries({ queryKey: ["classes"] });
       toast("Sportfest-Punkte vergeben!", "success");
     },
-    onError: (e: any) => toast(e.message ?? "Fehler", "error"),
+    onError: e => toast(apiErr(e), "error"),
   });
 
   // Group by jahrgang, sort jahrgang by best class total awarded desc

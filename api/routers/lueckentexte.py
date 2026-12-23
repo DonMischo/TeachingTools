@@ -6,11 +6,11 @@ a text template with gaps. The library is open to every teacher; students may
 READ a set. Validation and scoring helpers live in api/lueckentext_engine.py.
 """
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse
 from pydantic import BaseModel
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from ..database import get_db
@@ -20,11 +20,13 @@ from ..auth import get_current_teacher, get_current_user, get_player, Guest
 from ..availability import require_capability
 from ..authorship import author_fields, scope_to_student_pool, can_modify
 from ..lueckentext_engine import validate_set_payload, sanitized_board, fuzzy_match, reveal_state, normalize_name
+from ..doc_convert import pdf_antwort
 from ..lueckentext_export import export_pdf
 from ..utils import gen_code
 from ..ws_manager import RoomManager, receive_json, reject
 from ..ws_auth import ws_teacher
 from ..display_names import abbreviate_stored, short_name
+from ..upload_utils import lies_upload
 
 router = APIRouter(prefix="/api/lueckentexte", tags=["lueckentexte"])
 
@@ -106,7 +108,7 @@ def upload_set(
     current=Depends(get_current_user),
 ):
     try:
-        raw = json.loads(file.file.read())
+        raw = json.loads(lies_upload(file))
     except json.JSONDecodeError as e:
         raise HTTPException(400, f"Ungültiges JSON: {e}")
     s = _build_set(raw, current)
@@ -161,13 +163,32 @@ def download_template(_: Teacher = Depends(get_current_teacher)):
 # Single set
 # ---------------------------------------------------------------------------
 
+# So lange gilt eine Runde als laufend. Eine vergessene, nie beendete Runde soll
+# das Ueben nicht auf Dauer sperren.
+RUNDE_LAEUFT = timedelta(hours=3)
+
+
+def _loesung_frei(s: LueckentextSet, user, db: Session) -> None:
+    """403 fuer Schueler, solange zu diesem Text eine Runde wartet oder laeuft:
+    Ansicht und Blatt enthalten die Loesungen."""
+    if isinstance(user, Teacher) or can_modify(s, user):
+        return
+    seit = datetime.now(timezone.utc) - RUNDE_LAEUFT
+    if db.query(LueckentextSession.id).filter(
+        LueckentextSession.lueckentext_id == s.id, LueckentextSession.status != "finished",
+        func.coalesce(LueckentextSession.started_at, LueckentextSession.created_at) >= seit,
+    ).first():
+        raise HTTPException(403, "Dieser Lückentext läuft gerade als Runde. Danach kannst du ihn hier wieder öffnen.")
+
+
 @router.get("/{set_id}", response_model=LueckentextSetDetail)
-def get_set(set_id: int, db: Session = Depends(get_db), _=Depends(get_current_user)):
+def get_set(set_id: int, db: Session = Depends(get_db), current=Depends(get_current_user)):
     """Read access for every logged-in user — students open the viewer when a
     teacher shares/launches a set."""
     s = db.get(LueckentextSet, set_id)
     if not s:
         raise HTTPException(404, "Lückentext nicht gefunden")
+    _loesung_frei(s, current, db)
     return _to_detail(s)
 
 
@@ -258,8 +279,8 @@ class ParticipantOut(BaseModel):
     id: int
     name: str
     avatar: str
-    # Schluessel fuer den eigenen PDF-Download — nur der Teilnehmer selbst
-    # bekommt ihn, beim Beitritt. Siehe export_participant_pdf.
+    # Schluessel fuer die eigenen Antworten und den eigenen PDF-Download — nur
+    # der Teilnehmer selbst bekommt ihn, beim Beitritt.
     export_token: str
 
     model_config = {"from_attributes": True}
@@ -272,6 +293,7 @@ class JoinIn(BaseModel):
 
 class AttemptIn(BaseModel):
     participant_id: int
+    token: str  # der export_token vom Beitritt; die Nummer allein ist zu erraten
     text: str
 
 
@@ -480,7 +502,7 @@ async def submit_attempt(code: str, gap_id: str, data: AttemptIn, db: Session = 
     p = db.get(LueckentextParticipant, data.participant_id)
     if not p:
         raise HTTPException(404, "Teilnehmer nicht gefunden")
-    if p.session_id != s.id:
+    if p.session_id != s.id or p.export_token != data.token:
         raise HTTPException(403)
     gap = next((g for g in s.lueckentext.gaps if g["id"] == gap_id), None)
     if not gap:
@@ -491,6 +513,12 @@ async def submit_attempt(code: str, gap_id: str, data: AttemptIn, db: Session = 
         response = LueckentextResponse(session_id=s.id, participant_id=p.id, gap_id=gap_id)
         db.add(response)
         db.flush()
+    elif response.solved_at is not None:
+        # Geloest bleibt geloest: gespeichert wird nichts mehr. Nach einem Neuladen
+        # sind die Felder wieder leer, die Antwort sagt darum trotzdem, ob es stimmt.
+        match = fuzzy_match(data.text, gap["answer"])
+        return AttemptResult(match=match, revealed=response.revealed, hint=None,
+                             attempts=response.attempts, solved=match in ("exact", "near"))
 
     now = datetime.now(timezone.utc)
     last_progress = response.last_attempt_at or response.first_attempt_at or s.started_at
@@ -640,14 +668,16 @@ def finish_session(code: str, db: Session = Depends(get_db), current: Teacher = 
 # ---------------------------------------------------------------------------
 
 @router.get("/{set_id}/export.pdf")
-def export_set_pdf(set_id: int, filled: int = 0, db: Session = Depends(get_db), _=Depends(get_current_user)):
+def export_set_pdf(set_id: int, filled: int = 0, db: Session = Depends(get_db), current=Depends(get_current_user)):
     s = db.get(LueckentextSet, set_id)
     if not s:
         raise HTTPException(404, "Lückentext nicht gefunden")
+    if filled:
+        _loesung_frei(s, current, db)
     pdf_path = export_pdf(s, filled=bool(filled))
     if pdf_path is None:
         raise HTTPException(503, "PDF-Export momentan nicht verfügbar")
-    return FileResponse(pdf_path, media_type="application/pdf", filename=f"{s.title}.pdf")
+    return pdf_antwort(pdf_path, f"{s.title}.pdf")
 
 
 @router.get("/sessions/{code}/participants/{token}/export.pdf")
@@ -673,4 +703,4 @@ def export_participant_pdf(code: str, token: str, db: Session = Depends(get_db))
     pdf_path = export_pdf(s.lueckentext, filled=True, given_answers=given_answers)
     if pdf_path is None:
         raise HTTPException(503, "PDF-Export momentan nicht verfügbar")
-    return FileResponse(pdf_path, media_type="application/pdf", filename=f"{s.lueckentext.title}_{p.name}.pdf")
+    return pdf_antwort(pdf_path, f"{s.lueckentext.title}_{p.name}.pdf")

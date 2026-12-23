@@ -26,6 +26,7 @@ ALLOWED_EXTENSIONS = {
     ".txt", ".csv", ".md",
 }
 MAX_FILE_BYTES = 20 * 1024 * 1024  # 20 MB
+MAX_ZIP_BYTES = 100 * 1024 * 1024  # 100 MB, ein Vorlagen-ZIP mit Bildern
 MAX_ZIP_ENTPACKT = 200 * 1024 * 1024  # 200 MB, alle Dateien eines ZIPs zusammen
 
 # Office formats worth attempting a PDF conversion for (see api/doc_convert.py)
@@ -48,6 +49,16 @@ class UploadFiles(StaticFiles):
             antwort.headers["Content-Security-Policy"] = (
                 "default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox")
         return antwort
+
+
+def lies_upload(file, grenze: int | None = None) -> bytes:
+    """Inhalt einer hochgeladenen Datei; 413, wenn sie groesser ist als die
+    Grenze (ohne Angabe MAX_FILE_BYTES). Gelesen wird nie mehr als das."""
+    grenze = grenze or MAX_FILE_BYTES
+    daten = file.file.read(grenze + 1)
+    if len(daten) > grenze:
+        raise HTTPException(413, f"Die Datei ist größer als {grenze // 1024 // 1024} MB.")
+    return daten
 
 
 def zip_oeffnen(quelle) -> zipfile.ZipFile:

@@ -3,7 +3,7 @@ import pytest
 
 from api.tests.conftest import auth
 from api.auth import create_guest_token
-from api.tests.test_lueckentexte import sample_payload, token_for
+from api.tests.test_lueckentexte import SCHLUESSEL, beigetreten, sample_payload, token_for
 from api.models import Teacher
 
 
@@ -42,7 +42,7 @@ def session_code(client, teacher_token, set_id):
 def participant_id(client, session_code):
     r = client.post(f"/api/lueckentexte/sessions/{session_code}/join", json={"name": "Max", "avatar": "cat"}, headers={"Authorization": f"Bearer {create_guest_token(session_code, 'Max')}"})
     assert r.status_code == 201, r.text
-    return r.json()["id"]
+    return beigetreten(r)
 
 
 class TestSessionLifecycle:
@@ -69,7 +69,7 @@ class TestSessionLifecycle:
         client.post(f"/api/lueckentexte/sessions/{session_code}/start", headers=auth(teacher_token))
         r = client.post(
             f"/api/lueckentexte/sessions/{session_code}/gaps/nope/attempt",
-            json={"participant_id": participant_id, "text": "x"},
+            json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "x"},
         )
         assert r.status_code == 404
 
@@ -79,7 +79,7 @@ class TestAttempts:
         client.post(f"/api/lueckentexte/sessions/{session_code}/start", headers=auth(teacher_token))
         r = client.post(
             f"/api/lueckentexte/sessions/{session_code}/gaps/easy1/attempt",
-            json={"participant_id": participant_id, "text": "Verdunstung"},
+            json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "Verdunstung"},
         )
         assert r.status_code == 200, r.text
         body = r.json()
@@ -90,7 +90,7 @@ class TestAttempts:
         client.post(f"/api/lueckentexte/sessions/{session_code}/start", headers=auth(teacher_token))
         r = client.post(
             f"/api/lueckentexte/sessions/{session_code}/gaps/easy1/attempt",
-            json={"participant_id": participant_id, "text": "Verdunstunk"},
+            json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "Verdunstunk"},
         )
         assert r.json()["match"] == "near"
 
@@ -98,7 +98,7 @@ class TestAttempts:
         client.post(f"/api/lueckentexte/sessions/{session_code}/start", headers=auth(teacher_token))
         r = client.post(
             f"/api/lueckentexte/sessions/{session_code}/gaps/easy1/attempt",
-            json={"participant_id": participant_id, "text": "Bananenschale"},
+            json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "Bananenschale"},
         )
         assert r.json()["match"] == "wrong"
         assert r.json()["solved"] is False
@@ -107,7 +107,7 @@ class TestAttempts:
         client.post(f"/api/lueckentexte/sessions/{session_code}/start", headers=auth(teacher_token))
         r = client.post(
             f"/api/lueckentexte/sessions/{session_code}/gaps/hard1/attempt",
-            json={"participant_id": participant_id, "text": "Gruen"},
+            json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "Gruen"},
         )
         assert r.json()["match"] == "exact"
 
@@ -116,7 +116,7 @@ class TestAttempts:
         for _ in range(3):
             r = client.post(
                 f"/api/lueckentexte/sessions/{session_code}/gaps/hard1/attempt",
-                json={"participant_id": participant_id, "text": "falsch"},
+                json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "falsch"},
             )
             assert r.json()["revealed"] is False
 
@@ -126,7 +126,7 @@ class TestAttempts:
         for _ in range(3):
             r = client.post(
                 f"/api/lueckentexte/sessions/{session_code}/gaps/easy1/attempt",
-                json={"participant_id": participant_id, "text": "falsch"},
+                json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "falsch"},
             )
             revealed = revealed or r.json()["revealed"]
         assert revealed is True
@@ -137,6 +137,6 @@ class TestAttempts:
         client.post(f"/api/lueckentexte/sessions/{other_code}/start", headers=auth(teacher_token))
         r = client.post(
             f"/api/lueckentexte/sessions/{other_code}/gaps/easy1/attempt",
-            json={"participant_id": participant_id, "text": "Verdunstung"},
+            json={"participant_id": participant_id, "token": SCHLUESSEL[participant_id], "text": "Verdunstung"},
         )
         assert r.status_code == 403

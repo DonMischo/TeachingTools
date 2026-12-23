@@ -7,7 +7,7 @@ import pytest
 from api.tests.conftest import auth
 from api.auth import create_guest_token
 from api.tests.ws_test_helper import bearer_headers, connect_ws
-from api.tests.test_lueckentexte import token_for
+from api.tests.test_lueckentexte import SCHLUESSEL, beigetreten, token_for
 from api.main import app
 from api.models import LueckentextSet, LueckentextSession, LueckentextParticipant, LueckentextResponse
 import api.routers.lueckentexte as lueckentexte_router
@@ -163,7 +163,7 @@ class TestWebSocketPush:
 
         r = client.post(f"/api/lueckentexte/sessions/{code}/join", json={"name": "Max", "avatar": "cat"}, headers={"Authorization": f"Bearer {create_guest_token(code, 'Max')}"})
         assert r.status_code == 201, r.text
-        pid = r.json()["id"]
+        pid = beigetreten(r)
 
         r = client.post(f"/api/lueckentexte/sessions/{code}/start", headers=auth(token))
         assert r.status_code == 200, r.text
@@ -178,7 +178,7 @@ class TestWebSocketPush:
 
                 r = client.post(
                     f"/api/lueckentexte/sessions/{code}/gaps/a/attempt",
-                    json={"participant_id": pid, "text": "Verdunstung"},
+                    json={"participant_id": pid, "token": SCHLUESSEL[pid], "text": "Verdunstung"},
                 )
                 assert r.status_code == 200, r.text
 

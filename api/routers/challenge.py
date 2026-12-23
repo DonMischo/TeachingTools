@@ -32,7 +32,7 @@ from ..display_names import short_name
 from ..challenge_lauf import AntwortIn, DeckIn, SKINS, STANDARD_STARTSTUFE, StartIn
 from .. import scoping
 from ..models import ChallengeKalibrierung, ChallengeSet, ChallengeStand, Class, Student, StudentGroupMember, Teacher, ToolSession, Transaction
-from ..upload_utils import ALLOWED_EXTENSIONS, save_image, zip_dateien, zip_oeffnen
+from ..upload_utils import ALLOWED_EXTENSIONS, MAX_ZIP_BYTES, lies_upload, save_image, zip_dateien, zip_oeffnen
 from ..freigabe import darf_vertreten
 from .karten_quiz import _anzeigename, _wer
 
@@ -75,7 +75,7 @@ def _assets_im_ordner(set_id: int) -> set[str]:
 
 def _lies_upload(file: UploadFile) -> tuple[dict, list[tuple[str, bytes]] | None]:
     """(Satz, Assets) — Assets nur aus einem ZIP, sonst None (Asset-Liste unbekannt)."""
-    inhalt = file.file.read()
+    inhalt = lies_upload(file, MAX_ZIP_BYTES)
     assets = None
     if (file.filename or "").endswith(".zip"):
         try:

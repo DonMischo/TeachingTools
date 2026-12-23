@@ -5,7 +5,7 @@ import pytest
 
 from api.tests.conftest import auth
 from api.auth import create_guest_token
-from api.tests.test_lueckentexte import token_for
+from api.tests.test_lueckentexte import SCHLUESSEL, beigetreten, token_for
 from api.lueckentext_engine import reveal_state, normalize_name, _ESCALATE
 from api.models import LueckentextResponse
 
@@ -45,7 +45,7 @@ def _start_session(client, teacher_token, set_id):
 def _join(client, code, name):
     r = client.post(f"/api/lueckentexte/sessions/{code}/join", json={"name": name, "avatar": "cat"}, headers={"Authorization": f"Bearer {create_guest_token(code, name)}"})
     assert r.status_code == 201, r.text
-    return r.json()["id"]
+    return beigetreten(r)
 
 
 # ---------------------------------------------------------------------------
@@ -88,7 +88,7 @@ class TestCrossSessionAdaptiveScaffolding:
         for _ in range(2):
             r = client.post(
                 f"/api/lueckentexte/sessions/{code1}/gaps/hard1/attempt",
-                json={"participant_id": max_pid_1, "text": "falsch"},
+                json={"participant_id": max_pid_1, "token": SCHLUESSEL[max_pid_1], "text": "falsch"},
             )
             assert r.status_code == 200, r.text
             assert r.json()["match"] == "wrong"
@@ -107,7 +107,7 @@ class TestCrossSessionAdaptiveScaffolding:
         for _ in range(6):
             r = client.post(
                 f"/api/lueckentexte/sessions/{code2}/gaps/hard1/attempt",
-                json={"participant_id": fresh_pid, "text": "falsch"},
+                json={"participant_id": fresh_pid, "token": SCHLUESSEL[fresh_pid], "text": "falsch"},
             )
             assert r.status_code == 200, r.text
             fresh_revealed = fresh_revealed or r.json()["revealed"]
@@ -121,7 +121,7 @@ class TestCrossSessionAdaptiveScaffolding:
         for i in range(6):
             r = client.post(
                 f"/api/lueckentexte/sessions/{code2}/gaps/hard1/attempt",
-                json={"participant_id": max_pid_2, "text": "falsch"},
+                json={"participant_id": max_pid_2, "token": SCHLUESSEL[max_pid_2], "text": "falsch"},
             )
             assert r.status_code == 200, r.text
             max_revealed = max_revealed or r.json()["revealed"]

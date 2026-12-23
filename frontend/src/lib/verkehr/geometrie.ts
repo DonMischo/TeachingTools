@@ -2,6 +2,10 @@
 
 export type P = [number, number];
 
+export function winkelVon(st: { a: P; b: P }) {
+  return Math.atan2(st.b[1] - st.a[1], st.b[0] - st.a[0]);
+}
+
 export function abstandZuStrecke(px: number, py: number, a: P, b: P): { d: number; t: number } {
   const dx = b[0] - a[0], dy = b[1] - a[1];
   const l2 = dx * dx + dy * dy;

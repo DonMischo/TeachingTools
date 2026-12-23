@@ -7,6 +7,7 @@ from ...database import get_db
 from ...models import Teacher, Student, SportfestResult, SportfestDiscipline, Transaction
 from ...schemas import AuswertungStudent, AuswertungDisciplineEntry
 from ...auth import get_current_user_optional, get_current_teacher
+from ...buchungen import buche_einmal
 from ...display_names import NameScope
 from .klassen import class_index
 
@@ -242,15 +243,8 @@ def klassen_punkte_commit(
     entries = _klassen_aggregate(db)
     normalized = _bayesian_normalize(entries, body.prior_strength)
 
-    for e in normalized:
-        if e.class_id is None or e.awarded <= 0:
-            continue
-        tx = Transaction(
-            teacher_id=teacher_id,
-            class_id=e.class_id,
-            points=e.awarded,
-            reason=body.reason,
-        )
-        db.add(tx)
-    db.commit()
+    buche_einmal(db, [
+        Transaction(teacher_id=teacher_id, class_id=e.class_id, points=e.awarded, reason=body.reason)
+        for e in normalized if e.class_id is not None and e.awarded > 0
+    ])
     return normalized

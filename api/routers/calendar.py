@@ -13,8 +13,8 @@ Wandertag, …), managed via CalendarTag; teachers/admin can create new ones.
 ICS import/export is hand-rolled (RFC 5545 subset: SUMMARY/DTSTART/DTEND/
 DESCRIPTION/CATEGORIES, all-day VALUE=DATE events, timed events with
 TZID=Europe/Berlin + an embedded VTIMEZONE, one VEVENT per line-block) rather
-than pulling in a dependency — recurring events are not supported, and import
-reads only the date part (timed events come in as all-day).
+than pulling in a dependency — recurring events are not supported. Import reads
+times too and converts UTC (…Z) and other TZIDs to Europe/Berlin.
 
 Feriendaten (school holidays) are pulled from the free OpenHolidaysAPI
 (https://openholidaysapi.org, no key required) for the school's configured
@@ -24,6 +24,7 @@ entries tagged 'Ferien'.
 import re
 import uuid
 from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File
@@ -39,6 +40,7 @@ from ..schemas import (
 from ..auth import get_current_teacher, get_current_user
 from ..admin_access import require_admin_feature
 from ..schoolyear import get_school_year_start
+from ..upload_utils import lies_upload
 from .students import _extract_jahrgang
 
 router = APIRouter(prefix="/api/calendar", tags=["calendar"])
@@ -450,9 +452,32 @@ def _ics_list(value: str) -> list[str]:
     return [t for t in (_ics_unescape(x).strip() for x in items) if t]
 
 
-def _parse_ics_date(value: str) -> date:
-    value = value.split("T")[0]  # drop time component if present (treat as all-day)
-    return datetime.strptime(value, "%Y%m%d").date()
+def _parse_ics_zeit(value: str, tzid: str | None) -> tuple[date, str | None]:
+    """(Tag, "HH:MM") eines DTSTART/DTEND, in Schulzeit; ohne Uhrzeit (Tag, None)."""
+    if "T" not in value:
+        return datetime.strptime(value, "%Y%m%d").date(), None
+    zeit = datetime.strptime(value.removesuffix("Z"), "%Y%m%dT%H%M%S")
+    zone = "UTC" if value.endswith("Z") else tzid
+    if zone and zone != ICS_TZID:
+        try:
+            zeit = zeit.replace(tzinfo=ZoneInfo(zone)).astimezone(ZoneInfo(ICS_TZID))
+        except (KeyError, ValueError):
+            pass  # unbekannter Zonenname (z. B. aus Outlook): die Uhrzeit gilt, wie sie dasteht
+    return zeit.date(), zeit.strftime("%H:%M")
+
+
+def _ics_zeitraum(event: dict) -> dict:
+    """Die Zeitfelder eines Kalendereintrags aus einem VEVENT."""
+    if "DTSTART" not in event:
+        raise ValueError("Kein DTSTART")
+    start, von = _parse_ics_zeit(event["DTSTART"], event.get("DTSTART;TZID"))
+    end, bis = (_parse_ics_zeit(event["DTEND"], event.get("DTEND;TZID"))
+                if "DTEND" in event else (start, None))
+    if von and bis and (end, bis) > (start, von):
+        return {"start_date": start, "end_date": end, "all_day": False, "start_time": von, "end_time": bis}
+    if not bis and end > start:
+        end = date.fromordinal(end.toordinal() - 1)  # DTEND is exclusive
+    return {"start_date": start, "end_date": max(start, end), "all_day": True}
 
 
 @router.post("/import.ics")
@@ -464,7 +489,7 @@ def import_ics(
     """Imported events default to category='Kollegium' (the most restrictive
     tier) since the source calendar's intended audience is unknown — editable
     afterward from the Kalender UI."""
-    raw = file.file.read().decode("utf-8", errors="replace")
+    raw = lies_upload(file).decode("utf-8", errors="replace")
     lines = _unfold(raw)
 
     created = 0
@@ -478,17 +503,11 @@ def import_ics(
         if line == "END:VEVENT":
             if current_event is not None:
                 try:
-                    if "DTSTART" not in current_event:
-                        raise ValueError("Kein DTSTART")
-                    start = _parse_ics_date(current_event["DTSTART"])
-                    end = _parse_ics_date(current_event["DTEND"]) if "DTEND" in current_event else start
-                    if end > start:
-                        end = date.fromordinal(end.toordinal() - 1)  # DTEND is exclusive
                     db.add(CalendarEntry(
                         title=_ics_unescape(current_event.get("SUMMARY", "Ohne Titel")),
                         description=_ics_unescape(current_event["DESCRIPTION"]) if "DESCRIPTION" in current_event else None,
                         category="Kollegium",
-                        start_date=start, end_date=end, all_day=True,
+                        **_ics_zeitraum(current_event),
                         tags=_ics_list(current_event.get("CATEGORIES", "")),
                         created_by=current.id,
                     ))
@@ -502,8 +521,11 @@ def import_ics(
         if ":" not in line:
             continue
         key, _, value = line.partition(":")
-        key = key.split(";")[0]  # drop parameters like ;VALUE=DATE
+        key, *parameter = key.split(";")  # drop parameters like ;VALUE=DATE, except the zone
         current_event[key] = value
+        for p in parameter:
+            if p.upper().startswith("TZID="):
+                current_event[f"{key};TZID"] = p[5:].strip('"')
 
     db.commit()
     return {"created": created, "errors": errors}
@@ -525,6 +547,8 @@ def update_entry(
     e = db.get(CalendarEntry, entry_id)
     if not e:
         raise HTTPException(404, "Eintrag nicht gefunden")
+    if e.created_by != current.id and current.role != "admin":
+        raise HTTPException(403, "Diesen Termin kann nur ändern, wer ihn angelegt hat, oder ein Admin.")
     _validate(body)
     e.title = body.title.strip()
     e.description = body.description

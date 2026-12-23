@@ -9,7 +9,7 @@ from ..database import get_db
 from ..models import Teacher, Student
 from ..schemas import LoginRequest, PasswordChange, TokenOut, TeacherOut, StudentOut, MeOut
 from ..auth import (
-    verify_password, hash_password, create_access_token, get_current_user,
+    verify_password, hash_password, anmelde_token, get_current_user,
     get_current_user_optional, beamer_teacher, request_is_local, BEAMER_TOKEN_MINUTES,
     revoke_token_from_request, create_device_token, device_is_trusted, DEVICE_TRUST_DAYS,
     student_token_minutes,
@@ -33,8 +33,8 @@ _DEVICE_COOKIE = "hp_device"
 # Drossel gegen Passwort-Raten
 # ---------------------------------------------------------------------------
 # Klassenkonten heissen vorhersagbar (»5b« + zwei Buchstaben) und ihre
-# Passwoerter sind kindgerecht kurz (Farbe + Tier + Zahl, ~900 000 Moeglich-
-# keiten). Ohne Grenze liesse sich ein Konto per Skript in Stunden erraten.
+# Passwoerter sind kindgerecht kurz (Eigenschaft + Tier + Zahl; vor 12/2026 nur
+# ~900 000 Moeglichkeiten). Ohne Grenze liesse sich so ein Konto per Skript erraten.
 # Deshalb: hoechstens LOGIN_MAX_FEHLER falsche Versuche je Benutzername in
 # LOGIN_FENSTER Sekunden, danach 429 bis das Fenster abgelaufen ist.
 #
@@ -116,7 +116,7 @@ def login(body: LoginRequest, request: Request, response: Response, db: Session 
         _vergiss_fehler(body.username)
         if has_totp(teacher):
             _zweiter_faktor(db, teacher, body, request, response)
-        token = create_access_token({"sub": str(teacher.id), "type": "teacher"})
+        token = anmelde_token(teacher)
         _set_auth_cookie(response, token)
         return TokenOut(access_token=token, teacher=_teacher_out(teacher))
 
@@ -138,8 +138,7 @@ def login(body: LoginRequest, request: Request, response: Response, db: Session 
             student = treffer[0]
     if student and student.password_hash and verify_password(body.password, student.password_hash):
         _vergiss_fehler(body.username)
-        token = create_access_token({"sub": str(student.id), "type": "student"},
-                                    minutes=student_token_minutes(db))
+        token = anmelde_token(student, minutes=student_token_minutes(db))
         _set_auth_cookie(response, token, session_only=True)
         # Return a TokenOut with a synthetic TeacherOut so legacy clients keep working
         fake_teacher = TeacherOut(
@@ -177,12 +176,13 @@ MIN_PASSWORT = 6
 
 
 @router.post("/password", status_code=204)
-def change_password(body: PasswordChange, request: Request, db: Session = Depends(get_db),
+def change_password(body: PasswordChange, request: Request, response: Response, db: Session = Depends(get_db),
                     user=Depends(get_current_user)):
     """Das eigene Passwort aendern — fuer Lehrkraefte wie fuer Schueler.
 
     Ein selbst gewaehltes Passwort wird nur als Hash gespeichert: es steht
-    danach weder auf Kaertchen noch im Export."""
+    danach weder auf Kaertchen noch im Export. Alle anderen Anmeldungen des
+    Kontos enden damit; dieser Browser bekommt gleich eine neue."""
     schluessel = f"pw:{type(user).__name__}:{user.id}"
     _pruefe_drossel(schluessel)
     # 403 statt 401: die Sitzung ist gueltig, nur das alte Passwort nicht.
@@ -200,6 +200,9 @@ def change_password(body: PasswordChange, request: Request, db: Session = Depend
     db.commit()
     ziel = user.username or str(user.id)
     audit("auth.password.change", user, target=ziel, request=request, db=db)
+    schueler = isinstance(user, Student)
+    _set_auth_cookie(response, anmelde_token(user, minutes=student_token_minutes(db) if schueler else None),
+                     session_only=schueler)
 
 
 @router.post("/logout", status_code=204)
@@ -232,7 +235,7 @@ def _beamer_login(request: Request, response: Response, db: Session) -> Teacher:
     if not settings.tt_beamer or not request_is_local(request):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
     teacher = beamer_teacher(db)
-    token = create_access_token({"sub": str(teacher.id), "type": "teacher"}, minutes=BEAMER_TOKEN_MINUTES)
+    token = anmelde_token(teacher, minutes=BEAMER_TOKEN_MINUTES)
     response.set_cookie(key=_COOKIE_NAME, value=token, httponly=True, samesite="lax",
                         max_age=BEAMER_TOKEN_MINUTES * 60)
     return teacher

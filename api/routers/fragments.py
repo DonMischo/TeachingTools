@@ -10,6 +10,7 @@ from typing import Union
 
 from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile
 from pydantic import BaseModel, Field
+from sqlalchemy import func
 from sqlalchemy.orm import Session, selectinload
 
 from ..database import get_db
@@ -136,10 +137,21 @@ def _group_label(g: StudentGroup) -> str:
 
 
 def _collection_out(coll: FragmentCollection, user, db: Session) -> CollectionOut:
+    return _collections_out([coll], user, db)[0]
+
+
+def _collections_out(colls: list[FragmentCollection], user, db: Session) -> list[CollectionOut]:
+    def anzahl(modell) -> dict[int, int]:
+        spalte = modell.collection_id
+        return dict(db.query(spalte, func.count()).filter(spalte.in_([c.id for c in colls])).group_by(spalte).all())
+
+    karten, recherche = anzahl(Fragment), anzahl(ResearchItem)
+    return [_collection_mit(c, user, karten.get(c.id, 0), recherche.get(c.id, 0)) for c in colls]
+
+
+def _collection_mit(coll: FragmentCollection, user, frag_n: int, res_n: int) -> CollectionOut:
     perm = resolve_permission(user, coll)
     owner = coll.owner
-    frag_n = db.query(Fragment).filter(Fragment.collection_id == coll.id).count()
-    res_n = db.query(ResearchItem).filter(ResearchItem.collection_id == coll.id).count()
     return CollectionOut(
         id=coll.id,
         name=coll.name,
@@ -203,12 +215,13 @@ def list_collections(
         db.query(FragmentCollection)
         .options(selectinload(FragmentCollection.grants).selectinload(FragmentCollectionGrant.class_),
                  selectinload(FragmentCollection.grants).selectinload(FragmentCollectionGrant.teacher),
-                 selectinload(FragmentCollection.grants).selectinload(FragmentCollectionGrant.group),
+                 selectinload(FragmentCollection.grants).selectinload(FragmentCollectionGrant.group)
+                 .selectinload(StudentGroup.class_),
                  selectinload(FragmentCollection.owner))
     )
     colls = q.order_by(FragmentCollection.updated_at.desc()).all()
     visible = [c for c in colls if at_least(resolve_permission(user, c), "read")]
-    return [_collection_out(c, user, db) for c in visible]
+    return _collections_out(visible, user, db)
 
 
 @router.post("/collections", response_model=CollectionOut, status_code=201,

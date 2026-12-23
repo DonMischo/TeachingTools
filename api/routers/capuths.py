@@ -41,7 +41,8 @@ from ..schemas import QuizOut, QuizDetailOut, QuizQuestionOut, QuizAnswerOut, Se
 from ..auth import get_current_teacher, get_current_user, get_player, Guest, is_session_owner, require_session_owner
 from ..availability import require_capability
 from ..authorship import scope_to_student_pool, is_student
-from ..upload_utils import IMAGE_EXTENSIONS, save_image, zip_dateien, zip_oeffnen
+from ..buchungen import buche_einmal
+from ..upload_utils import IMAGE_EXTENSIONS, MAX_ZIP_BYTES, lies_upload, save_image, zip_dateien, zip_oeffnen
 from .. import scoping
 from ..utils import gen_code, parse_grades
 from ..ws_auth import ws_teacher, ws_identity, ws_guest
@@ -899,7 +900,7 @@ def upload_caputh(
     db: Session = Depends(get_db),
     current=Depends(get_current_user),
 ):
-    content = file.file.read()
+    content = lies_upload(file, MAX_ZIP_BYTES)
     # Quizzes have no teacher owner (shared teacher library); only student
     # authorship is tracked, for the shared student pool.
     author_kwargs = {"created_by_student": current.id} if is_student(current) else {}
@@ -1277,6 +1278,7 @@ def gruppenauswertung_commit(
 
     n_cls = len(entries)
     awarded = []
+    buchungen = []
     for e in entries:
         rank = e["rank"]
         if n_cls == 1:
@@ -1286,7 +1288,7 @@ def gruppenauswertung_commit(
             pts = round(body.max_points + t * (body.trostpreis_points - body.max_points), 1)
 
         type_label = QUIZ_TYPE_LABELS.get(body.quiz_type, body.quiz_type)
-        db.add(Transaction(
+        buchungen.append(Transaction(
             teacher_id=teacher.id,
             class_id=e["class_id"],
             points=int(round(pts)),
@@ -1294,7 +1296,7 @@ def gruppenauswertung_commit(
         ))
         awarded.append({**e, "points_awarded": int(round(pts))})
 
-    db.commit()
+    buche_einmal(db, buchungen)
     return {"awarded": awarded}
 
 
@@ -1646,8 +1648,8 @@ def join_session(code: str, body: ParticipantJoin, db: Session = Depends(get_db)
     elif teacher_id is not None:
         existing = db.query(QuizParticipant).filter_by(session_id=s.id, teacher_id=teacher_id).first()
     else:
-        existing = db.query(QuizParticipant).filter_by(session_id=s.id, guest_id=None, teacher_id=None,
-                                                       name=name).first()
+        # Am Konto, nicht am Namen: »Anna B.« kann es in einer Klasse zweimal geben.
+        existing = db.query(QuizParticipant).filter_by(session_id=s.id, student_id=student_id).first()
 
     if s.closed and not existing and not (teacher_id is not None and is_session_owner(s, player)):
         raise HTTPException(409, "Die Sitzung ist geschlossen — es kann niemand mehr beitreten.")
@@ -2469,7 +2471,9 @@ async def _handle_student_action(action: str, data: dict, s: QuizSession, db: Se
             is_correct = False
         chosen_ids = [correct_ans.id] if is_correct and correct_ans else []
     else:
-        chosen_ids = data.get("answer_ids", [])
+        # Kommt vom Browser: alles, was keine Liste von Nummern ist, zaehlt als leer.
+        roh = data.get("answer_ids")
+        chosen_ids = [i for i in roh if isinstance(i, int)] if isinstance(roh, list) else []
         if cur_q.type == "sort":
             correct_order = [a.id for a in sorted(cur_q.answers, key=lambda a: a.order)]
             is_correct = chosen_ids == correct_order

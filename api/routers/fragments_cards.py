@@ -33,6 +33,7 @@ from ..fragment_access import (
     require_permission, resolve_permission, at_least, can_edit_card,
     author_of, author_name_of, collection_principal,
 )
+from ..upload_utils import lies_upload
 
 router = APIRouter(prefix="/api/fragments", tags=["fragments"])
 
@@ -329,7 +330,7 @@ async def import_fragments(
         if not upload.filename:
             skipped += 1
             continue
-        raw = (await upload.read()).decode("utf-8", errors="replace")
+        raw = lies_upload(upload).decode("utf-8", errors="replace")
         parsed = _parse_snippet_file(raw)
         if not parsed["title"]:
             stem = upload.filename.rsplit(".", 1)[0]
@@ -378,7 +379,14 @@ async def _fetch_url_meta(url: str) -> dict:
         return {}
     try:
         import httpx
-        async with httpx.AsyncClient(timeout=5, follow_redirects=True) as client:
+
+        async def pruefen(anfrage: httpx.Request) -> None:
+            # Laeuft auch vor jeder Weiterleitung: die darf nicht nach innen zeigen.
+            if not _is_safe_public_url(str(anfrage.url)):
+                raise httpx.RequestError("Adresse nicht erlaubt", request=anfrage)
+
+        async with httpx.AsyncClient(timeout=5, follow_redirects=True,
+                                     event_hooks={"request": [pruefen]}) as client:
             resp = await client.get(url, headers={"User-Agent": "TT-TeachingTools/1.0 (fragments-clipping)"})
             html = resp.text
     except Exception:

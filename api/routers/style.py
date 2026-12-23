@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from fastapi.responses import FileResponse
 
 from ..admin_access import require_admin_feature
+from ..upload_utils import MAX_ZIP_BYTES, lies_upload
 
 router = APIRouter(prefix="/api/admin/style", tags=["style"])
 
@@ -105,7 +106,7 @@ async def upload_style_pack(
 ):
     """Upload a ZIP containing any combination of theme.json, logo.*, icons/*.svg."""
     _ensure_dirs()
-    raw = await file.read()
+    raw = lies_upload(file, MAX_ZIP_BYTES)
 
     try:
         zf = zipfile.ZipFile(io.BytesIO(raw))

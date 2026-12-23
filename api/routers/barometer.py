@@ -25,6 +25,7 @@ from ..availability import require_capability
 from ..utils import gen_code
 from ..ws_auth import ws_identity, ws_guest
 from ..ws_manager import RoomManager, receive_json, reject
+from ..upload_utils import lies_upload
 
 router = APIRouter(prefix="/api/barometer", tags=["barometer"])
 
@@ -891,7 +892,7 @@ def upload_session(
     current: Teacher = Depends(get_current_teacher),
 ):
     try:
-        raw = json.loads(file.file.read())
+        raw = json.loads(lies_upload(file))
     except json.JSONDecodeError as e:
         raise HTTPException(400, f"Ungültiges JSON: {e}")
 
@@ -1300,7 +1301,7 @@ def upload_analysis(
         raise HTTPException(403)
 
     try:
-        raw = json.loads(file.file.read())
+        raw = json.loads(lies_upload(file))
     except json.JSONDecodeError as e:
         raise HTTPException(400, f"Ungültiges JSON: {e}")
 

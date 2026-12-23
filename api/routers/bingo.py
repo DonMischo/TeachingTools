@@ -464,6 +464,8 @@ async def _close_and_award(session: BingoSession, db: Session):
     joining, otherwise the session's bound class (class_id), if any. Each class
     is booked separately, so a klassenuebergreifende Runde lands as one
     Transaction per Klasse and can be listed per Klasse afterwards."""
+    if session.status == "closed":
+        return  # zweiter Klick: die Punkte sind schon vergeben
     session.status = "closed"
     called_set = set(session.called_indices)
     db.commit()

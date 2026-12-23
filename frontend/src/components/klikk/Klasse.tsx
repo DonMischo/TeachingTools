@@ -20,12 +20,19 @@ type Setze = (f: (s: Stand) => Stand) => void;
 export function useKlasse(online: Online | undefined, setze: Setze) {
   const [liste, setListe] = useState<KlikkBeitrag[]>([]);
   const bekannt = useRef<Map<number, number> | null>(null);
+  // Eigene Bilder der Lehrkraft (bis 400 kB) kommen nur einmal, nicht alle 6 s.
+  const bilder = useRef({ bis: 0, daten: new Map<number, string>() });
   const zugang = online?.zugang;
 
   const laden = () => {
     if (!zugang) return;
-    api.klikk.beitraege(zugang).then(neu => {
-      setListe(neu);
+    const merk = bilder.current;
+    api.klikk.beitraege(zugang, merk.bis).then(neu => {
+      for (const b of neu) {
+        if (b.inhalt.bild_daten) merk.daten.set(b.id, b.inhalt.bild_daten);
+        merk.bis = Math.max(merk.bis, b.id);
+      }
+      setListe(neu.map(b => (merk.daten.has(b.id) ? { ...b, inhalt: { ...b.inhalt, bild_daten: merk.daten.get(b.id) } } : b)));
       const vorher = bekannt.current;
       const jetzt = new Map(neu.filter(b => b.eigener).map(b => [b.id, b.likes + b.kommentare.length]));
       if (vorher) {
@@ -44,6 +51,7 @@ export function useKlasse(online: Online | undefined, setze: Setze) {
   };
   useEffect(() => {
     if (!zugang) return;
+    bilder.current = { bis: 0, daten: new Map() };
     laden();
     const t = setInterval(laden, 6000);
     return () => clearInterval(t);

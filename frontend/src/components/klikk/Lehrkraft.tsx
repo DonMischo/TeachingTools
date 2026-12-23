@@ -209,7 +209,7 @@ function MeldungPosten({ code }: { code: string }) {
 
 function FeedModeration({ code }: { code: string }) {
   const qc = useQueryClient();
-  const { data } = useQuery({ queryKey: ["klikk-feed", code], queryFn: () => api.klikk.beitraege({ code, token: null }), refetchInterval: 8000 });
+  const { data } = useQuery({ queryKey: ["klikk-feed", code], queryFn: () => api.klikk.beitraege({ code, token: null }, Number.MAX_SAFE_INTEGER /* hier ohne Bilder */), refetchInterval: 8000 });
   const weg = useMutation({ mutationFn: (id: number) => api.klikk.loeschen({ code, token: null }, id), onSuccess: () => qc.invalidateQueries({ queryKey: ["klikk-feed", code] }) });
   return (
     <div className="card p-4 flex flex-col gap-2 text-sm">

@@ -46,6 +46,22 @@ def create_access_token(data: dict, minutes: int | None = None) -> str:
     return jwt.encode(payload, settings.secret_key, algorithm="HS256")
 
 
+def _passwort_stand(user: Union[Teacher, Student]) -> str:
+    return hashlib.sha256(f"{settings.secret_key}|{user.password_hash}".encode()).hexdigest()[:16]
+
+
+def anmelde_token(user: Union[Teacher, Student], minutes: int | None = None) -> str:
+    """Das Token einer Anmeldung. Es haengt am Passwort: ein neues beendet alle
+    frueheren Anmeldungen dieses Kontos (siehe :func:`anmeldung_gilt`)."""
+    typ = "student" if isinstance(user, Student) else "teacher"
+    return create_access_token({"sub": str(user.id), "type": typ, "pw": _passwort_stand(user)}, minutes)
+
+
+def anmeldung_gilt(payload: dict, user: Union[Teacher, Student]) -> bool:
+    """Token ohne `pw` stammen aus der Zeit vor diesem Feld und laufen von selbst ab."""
+    return "pw" not in payload or payload["pw"] == _passwort_stand(user)
+
+
 # ── Gemerkter Rechner (Zwei-Faktor) ─────────────────────────────────────────
 # Eigener Schluessel: so kann dieses Token nie als Anmeldung durchgehen
 # (get_current_user haelt jeden unbekannten "type" fuer eine Lehrkraft).
@@ -139,7 +155,8 @@ def guest_minutes_left(session, minutes: int) -> int:
     return max(ceil(left), 0)
 
 
-def create_guest_token(code: str, name: str, epoch: int = 0, minutes: int | None = None, sub: str | None = None) -> str:
+def create_guest_token(code: str, name: str, epoch: int = 0, minutes: int | None = None, sub: str | None = None,
+                       tool: str | None = None) -> str:
     """Signed, session-scoped, short-lived token for a QR/join-link guest. `sub`
     is a throwaway guest id (no DB row); `scope` binds the token to one session
     code.
@@ -153,7 +170,8 @@ def create_guest_token(code: str, name: str, epoch: int = 0, minutes: int | None
     :func:`guest_access_restarted`).
 
     `sub` setzt eine fruehere Gast-Id fort (Spielstand nach Namen, siehe
-    :func:`guest_id_to_resume`)."""
+    :func:`guest_id_to_resume`). `tool` erspart die Suche nach dem Code in den
+    Tabellen aller Werkzeuge bei jeder Anfrage."""
     expire = datetime.now(timezone.utc) + timedelta(
         minutes=minutes or settings.guest_token_expire_minutes
     )
@@ -163,12 +181,13 @@ def create_guest_token(code: str, name: str, epoch: int = 0, minutes: int | None
         "name": name,
         "scope": code,
         "gen": epoch,
+        "tool": tool,
         "exp": expire,
     }
     return jwt.encode(payload, settings.secret_key, algorithm="HS256")
 
 
-def guest_access_restarted(db: Session, code: str, token_epoch: int | None) -> bool:
+def guest_access_restarted(db: Session, code: str, token_epoch: int | None, tool: str | None = None) -> bool:
     """True, wenn der Gastzugang dieser Sitzung seit Ausgabe des Tokens neu
     gestartet wurde — dann ist das Token verbraucht.
 
@@ -183,7 +202,7 @@ def guest_access_restarted(db: Session, code: str, token_epoch: int | None) -> b
     """
     from .join_codes import find_sessions  # lokal: vermeidet einen Import-Zyklus
 
-    for _tool, session in find_sessions(db, code):
+    for _tool, session in find_sessions(db, code, tool):
         current = getattr(session, "guest_epoch", 0) or 0
         # Token ohne `gen` stammen aus der Zeit vor diesem Feld — ein Neustart
         # soll gerade sie abraeumen, also zaehlen sie als Stand 0.
@@ -226,7 +245,7 @@ def decode_guest_token(token: str, code: str, db: Session | None = None) -> Gues
     sub = payload.get("sub")
     if not sub:
         return None
-    if db is not None and guest_access_restarted(db, code, payload.get("gen")):
+    if db is not None and guest_access_restarted(db, code, payload.get("gen"), payload.get("tool")):
         return None
     return Guest(id=sub, name=payload.get("name") or "Gast", scope=code)
 
@@ -321,12 +340,12 @@ def get_current_user(
 
     if user_type == "student":
         user = db.get(Student, sub)
-        if not user or not user.active:
+        if not user or not user.active or not anmeldung_gilt(payload, user):
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Student not found")
         return user
     else:
         user = db.get(Teacher, sub)
-        if not user or not user.active:
+        if not user or not user.active or not anmeldung_gilt(payload, user):
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Teacher not found")
         return user
 

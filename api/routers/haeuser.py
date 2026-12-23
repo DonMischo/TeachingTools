@@ -3,7 +3,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from pydantic import BaseModel
 from sqlalchemy import func
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from ..database import get_db
 from ..models import Haus, HausMember, Class, Transaction
@@ -55,21 +55,23 @@ def haus_total_points(db: Session, haus_id: int) -> int:
 
 
 def _haus_out(h: Haus, db: Session) -> HausOut:
-    class_ids = [m.class_id for m in h.members]
-    total_points = 0
-    if class_ids:
-        row = db.query(func.coalesce(func.sum(Transaction.points), 0)).filter(
-            Transaction.class_id.in_(class_ids)
-        ).scalar()
-        total_points = int(row)
-    return HausOut(
+    return _haeuser_out([h], db)[0]
+
+
+def _haeuser_out(haeuser: list[Haus], db: Session) -> list[HausOut]:
+    punkte = dict(
+        db.query(Transaction.class_id, func.sum(Transaction.points))
+        .filter(Transaction.class_id.in_({m.class_id for h in haeuser for m in h.members}))
+        .group_by(Transaction.class_id).all()
+    )
+    return [HausOut(
         id=h.id,
         name=h.name,
         color=h.color,
         logo_path=h.logo_path,
-        class_ids=class_ids,
-        total_points=total_points,
-    )
+        class_ids=[m.class_id for m in h.members],
+        total_points=int(sum(punkte.get(m.class_id, 0) for m in h.members)),
+    ) for h in haeuser]
 
 
 # ---------------------------------------------------------------------------
@@ -78,8 +80,7 @@ def _haus_out(h: Haus, db: Session) -> HausOut:
 
 @router.get("", response_model=list[HausOut])
 def list_haeuser(db: Session = Depends(get_db), _=Depends(get_current_user)):
-    haeuser = db.query(Haus).order_by(Haus.id).all()
-    return [_haus_out(h, db) for h in haeuser]
+    return _haeuser_out(db.query(Haus).options(selectinload(Haus.members)).order_by(Haus.id).all(), db)
 
 
 @router.post("", response_model=HausOut, status_code=201)

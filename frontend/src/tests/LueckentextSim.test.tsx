@@ -58,7 +58,7 @@ vi.mock("@/lib/api", () => ({
 import LueckentextPlayPage from "@/app/aktivitaeten/lueckentext/play/[code]/page";
 
 async function mountBoard() {
-  localStorage.setItem(`lueckentext_${CODE}`, JSON.stringify({ name: "Lena", avatar: "cat", participantId: 7 }));
+  localStorage.setItem(`lueckentext_${CODE}`, JSON.stringify({ name: "Lena", avatar: "cat", participantId: 7, token: "t7" }));
   render(<LueckentextPlayPage />);
   await screen.findByRole("textbox", { name: "Freitext-Lücke" });
 }

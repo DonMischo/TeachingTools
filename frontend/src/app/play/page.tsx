@@ -82,8 +82,10 @@ export default function JoinPage() {
       } else {
         setChoices(matches);
       }
-    } catch {
-      setError("Kein Spiel mit diesem Code gefunden.");
+    } catch (e) {
+      setError(/Zu viele falsche Codes/.test(String(e))
+        ? "Gerade wurden zu viele falsche Codes eingegeben. Melde dich an oder versuch es in einer Minute noch einmal."
+        : "Kein Spiel mit diesem Code gefunden.");
     }
     setBusy(false);
   }

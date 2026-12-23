@@ -12,7 +12,6 @@ Workshop-Instanz also in workshop/instanz/data/, nicht im Repo).
 """
 import argparse
 import json
-import secrets
 import time
 import urllib.error
 import urllib.request
@@ -22,7 +21,8 @@ from pathlib import Path
 from .auth import hash_password
 from .database import SessionLocal
 from .models import Student, Teacher
-from .password_gen import generate_password
+from .password_gen import neues_passwort
+from .pw_crypto import encrypt
 
 DATA = Path(__file__).parent.parent / "data"
 ZUGAENGE = DATA / "zugaenge.txt"
@@ -44,10 +44,9 @@ def _zugang(db, username: str, role: str, vorname: str, nachname: str) -> str | 
     """Legt den Zugang an und gibt das Passwort zurück; None, wenn es ihn schon gab."""
     if db.query(Teacher).filter(Teacher.username == username).first():
         return None
-    seed = secrets.randbelow(10**9)
-    pw = generate_password(seed)
+    pw = neues_passwort()
     db.add(Teacher(first_name=vorname, last_name=nachname, username=username, role=role,
-                   active=True, password_hash=hash_password(pw), password_seed=seed))
+                   active=True, password_hash=hash_password(pw), password_enc=encrypt(pw)))
     return pw
 
 

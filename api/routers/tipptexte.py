@@ -20,6 +20,7 @@ from ..auth import get_current_user, get_current_teacher
 from ..availability import require_capability
 from ..models import Teacher, TippSammlung
 from ..tipp_text import pruefe_tippbar
+from ..upload_utils import lies_upload
 
 router = APIRouter(prefix="/api/tipptexte", tags=["tipptexte"])
 
@@ -181,7 +182,7 @@ def hochladen(
     teacher: Teacher = Depends(get_current_teacher),
 ):
     try:
-        roh = json.loads(file.file.read())
+        roh = json.loads(lies_upload(file))
     except json.JSONDecodeError as e:
         raise HTTPException(400, f"Ungültiges JSON: {e}")
     s = _baue(roh, teacher)

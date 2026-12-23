@@ -22,9 +22,10 @@ from ..audit import audit
 from .twofa import has_totp
 from ..admin_access import require_admin_feature
 from .classes import assert_class_editor
-from ..password_gen import generate_password
+from ..password_gen import generate_password, neues_passwort
 from ..schoolyear import klasse_to_ak_code
 from ..pw_crypto import encrypt as _pw_encrypt, display_password as _display_password
+from ..upload_utils import lies_upload
 
 router = APIRouter(prefix="/api/students", tags=["students"])
 
@@ -190,7 +191,7 @@ def preview_import(
     (»Anna«, »M.«), dazu die Kinder der in der Datei genannten Klassen, die
     *nicht* in der Liste stehen (Loeschkandidaten).
     """
-    raw = file.file.read()
+    raw = lies_upload(file)
     try:
         rows = _parse_csv(raw)
     except Exception as exc:
@@ -355,7 +356,7 @@ def import_students(
     db: Session = Depends(get_db),
     _: object = Depends(require_admin_feature("students")),
 ):
-    raw = file.file.read()
+    raw = lies_upload(file)
     try:
         rows = _parse_csv(raw)
     except Exception as exc:
@@ -433,9 +434,8 @@ def list_students(
 
 def _new_student_password(student: Student) -> str:
     """Assign a fresh random password to the student; returns the plaintext."""
-    seed = random.randint(1, 999_999)
-    plain = generate_password(seed)
-    student.password_seed = seed
+    plain = neues_passwort()
+    student.password_seed = None
     student.password_hash = hash_password(plain)
     student.password_enc = _pw_encrypt(plain)
     return plain
@@ -517,7 +517,7 @@ def create_class_accounts(
 
     Jedes Konto heisst wie die Abschlussklasse plus zwei Buchstaben (»5b« ->
     »AK2032bgt«) und
-    bekommt ein Zufallspasswort (Farbe + Tier + Zahl). Namen gibt es keine: das
+    bekommt ein Zufallspasswort (Eigenschaft + Tier + Zahl). Namen gibt es keine: das
     Kuerzel ist zugleich Anzeigename, die Klassenleitung kann spaeter einen
     Rufnamen (alias) setzen. Damit kommen Kinder ueber den QR einer Sitzung mit
     eigenem Zugang hinein, und ihr Stand haengt am Konto statt an einem Gastnamen.
@@ -698,7 +698,9 @@ def generate_credentials(
     db: Session = Depends(get_db),
     user: Teacher = Depends(require_admin_feature("students")),
 ):
-    """Issue login credentials for all active students that lack them.
+    """Issue login credentials for all active students that lack them, and
+    return only those. The right »students« can be delegated and does not cover
+    existing plaintext passwords (see _assert_credential_scope).
 
     Login passwords are stored bcrypt-hashed (for verification) and
     Fernet-encrypted (for re-display); see api/pw_crypto.py."""
@@ -710,7 +712,8 @@ def generate_credentials(
     result: list[StudentCredentialRow] = []
 
     for student in students:
-        if not student.username:
+        neuer_name = not student.username
+        if neuer_name:
             student.username = _konto_kuerzel(_konto_praefix(student.klasse, student.ak_code), taken)
             taken.add(student.username.lower())
 
@@ -731,6 +734,8 @@ def generate_credentials(
             plain_pw = _display_password(student)
             if not student.password_enc and plain_pw:
                 student.password_enc = _pw_encrypt(plain_pw)  # backfill legacy rows
+            if not neuer_name:
+                continue
 
         result.append(StudentCredentialRow(
             id=student.id,

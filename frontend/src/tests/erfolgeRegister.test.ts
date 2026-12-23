@@ -3,8 +3,12 @@
  * ohne Stand nichts behauptet, mehrere Profile zusammenfasst und sich nicht
  * an fremden Schlüsseln verschluckt.
  */
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { lieseAlle, WERKZEUGE } from "@/lib/erfolge/register";
+
+// Die Übersicht braucht nur die Listen. Der Stadtplan der Verkehrs-Sim (2,4 MB)
+// darf nicht mitkommen: wird er geladen, scheitert hier jeder Test.
+vi.mock("@/lib/verkehr/karte.json", () => { throw new Error("Stadtplan geladen"); });
 
 const werkzeug = (slug: string, person?: string) => lieseAlle(person).find(w => w.slug === slug)!;
 

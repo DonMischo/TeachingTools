@@ -147,16 +147,24 @@ class TicketOut(BaseModel):
 
 
 def _out(db: Session, t: Ticket, user: Union[Teacher, Student]) -> TicketOut:
-    key = _key(user)
-    anzahl = db.scalar(select(func.count()).select_from(TicketStimme).where(TicketStimme.ticket_id == t.id)) or 0
-    gestimmt = db.scalar(select(TicketStimme.id).where(TicketStimme.ticket_id == t.id, TicketStimme.waehler == key)) is not None
+    return _alle_out(db, [t], user)[0]
+
+
+def _alle_out(db: Session, tickets: list[Ticket], user: Union[Teacher, Student]) -> list[TicketOut]:
+    hier = TicketStimme.ticket_id.in_([t.id for t in tickets])
+    anzahl = dict(db.execute(select(TicketStimme.ticket_id, func.count()).where(hier).group_by(TicketStimme.ticket_id)).all())
+    eigene = set(db.scalars(select(TicketStimme.ticket_id).where(hier, TicketStimme.waehler == _key(user))))
+    return [_ticket_out(t, user, anzahl.get(t.id, 0), t.id in eigene) for t in tickets]
+
+
+def _ticket_out(t: Ticket, user: Union[Teacher, Student], anzahl: int, gestimmt: bool) -> TicketOut:
     zeiten = (t.zeiten or []) if _ist_admin(user) else []
     laeuft = next((z for z in zeiten if z.get("minuten") is None), None)
     return TicketOut(
         id=t.id, art=t.art, prio=t.prio, status=t.status, titel=t.titel, text=t.text, bereich=t.bereich,
         feature=t.feature or "", bilder=t.bilder or [], autor=t.autor, antwort=t.antwort, notizen=t.notizen or [], zeiten=zeiten,
         zeit_minuten=sum(z.get("minuten") or 0 for z in zeiten), uhr_seit=laeuft["start"] if laeuft else None,
-        stimmen=anzahl, gestimmt=gestimmt, eigen=t.autor_key == key,
+        stimmen=anzahl, gestimmt=gestimmt, eigen=t.autor_key == _key(user),
         erstellt_am=t.erstellt_am, geaendert_am=t.geaendert_am,
     )
 
@@ -217,7 +225,7 @@ def bild(datei: str, _: Union[Teacher, Student] = Depends(get_current_user)):
 @router.get("", response_model=list[TicketOut])
 def liste(db: Session = Depends(get_db), user: Union[Teacher, Student] = Depends(get_current_user)):
     tickets = db.scalars(select(Ticket).order_by(Ticket.erstellt_am.desc())).all()
-    return [_out(db, t, user) for t in tickets]
+    return _alle_out(db, tickets, user)
 
 
 FORMAT = "tt-tickets"

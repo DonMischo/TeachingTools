@@ -412,6 +412,7 @@ export default function SchreibraumEditorPage() {
             )
           )}
           <Editor
+            key={participant.session_token}
             ref={editorRef}
             roomId={room.id}
             roomCode={room.code}
@@ -533,7 +534,7 @@ function WortstaffelPanel({
   onNext(): void;
   onClear(): void;
 }) {
-  const [participants, setParticipants] = useState<SchreibraumParticipant[]>([]);
+  const [participants, setParticipants] = useState<Omit<SchreibraumParticipant, "session_token">[]>([]);
 
   useEffect(() => {
     let alive = true;
@@ -597,7 +598,7 @@ function WortstaffelPanel({
 // ── Participant panel (auto-refreshing) ───────────────────────────────────────
 
 function ParticipantPanel({ roomId }: { roomId: string }) {
-  const [participants, setParticipants] = useState<SchreibraumParticipant[]>([]);
+  const [participants, setParticipants] = useState<Omit<SchreibraumParticipant, "session_token">[]>([]);
 
   async function load() {
     try { setParticipants(await api.schreibraum.participants(roomId)); } catch {}

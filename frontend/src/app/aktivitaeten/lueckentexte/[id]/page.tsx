@@ -9,6 +9,7 @@ import { SIM_STATIONEN } from "@/components/exitgame/SimStation";
 import { parseUploadError } from "@/lib/uploadError";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
+import { apiErr } from "@/components/admin/benutzer/gemeinsam";
 
 type Draft = {
   title: string;
@@ -59,7 +60,7 @@ export default function LueckentextDetailPage() {
   const { toast } = useToast();
   const qc = useQueryClient();
 
-  const { data: set, isLoading, isError } = useQuery<LueckentextSetDetail>({
+  const { data: set, isLoading, isError, error } = useQuery<LueckentextSetDetail>({
     queryKey: ["lueckentext", setId],
     queryFn: () => api.lueckentexte.get(setId),
     enabled: Number.isFinite(setId) && !!auth,
@@ -164,7 +165,7 @@ export default function LueckentextDetailPage() {
   }
 
   if (isLoading) return <div className="p-8 text-sm text-muted">Lade…</div>;
-  if (isError || !set) return <div className="p-8 text-sm text-muted">Lückentext nicht gefunden.</div>;
+  if (isError || !set) return <div className="p-8 text-sm text-muted">{isError ? apiErr(error) : "Lückentext nicht gefunden."}</div>;
 
   if (!canEdit) {
     return (

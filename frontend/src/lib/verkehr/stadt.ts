@@ -6,7 +6,9 @@
  */
 import roh from "./karte.json";
 import ergaenzung from "./ergaenzungen.json";
-import { abstandZuStrecke, boxVon, imVieleck, naechsterRandpunkt, Raster, type P } from "./geometrie";
+import { abstandZuStrecke, boxVon, imVieleck, naechsterRandpunkt, Raster, winkelVon, type P } from "./geometrie";
+
+export { winkelVon };
 
 export type StrassenArt = "secondary" | "tertiary" | "residential" | "unclassified" | "living_street" | "service" | "primary";
 /**
@@ -377,10 +379,6 @@ export class Stadt {
     }
     return [px, py];
   }
-}
-
-export function winkelVon(st: { a: P; b: P }) {
-  return Math.atan2(st.b[1] - st.a[1], st.b[0] - st.a[0]);
 }
 
 /** Abstand der Bahnsteigkante von der Gleismitte. */

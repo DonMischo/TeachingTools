@@ -82,10 +82,11 @@ JOIN_CODE_TOOLS: tuple[JoinCodeTool, ...] = (
 BY_KEY: dict[str, JoinCodeTool] = {t.key: t for t in JOIN_CODE_TOOLS}
 
 
-def find_sessions(db: Session, code: str) -> list[tuple[JoinCodeTool, Any]]:
-    """Every (tool, session) whose code column equals ``code``."""
+def find_sessions(db: Session, code: str, key: str | None = None) -> list[tuple[JoinCodeTool, Any]]:
+    """Every (tool, session) whose code column equals ``code``; with ``key``,
+    only that tool is searched."""
     hits = []
-    for tool in JOIN_CODE_TOOLS:
+    for tool in [BY_KEY[key]] if key in BY_KEY else JOIN_CODE_TOOLS:
         session = db.query(tool.model).filter(getattr(tool.model, tool.column) == code).first()
         if session:
             hits.append((tool, session))

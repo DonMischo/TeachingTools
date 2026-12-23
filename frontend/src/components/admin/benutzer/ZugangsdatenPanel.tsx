@@ -19,9 +19,11 @@ export function ZugangsdatenPanel({ darfSchueler, darfLehrkraefte }: { darfSchue
   const studentGenMut = useMutation({
     mutationFn: api.students.generateCredentials,
     onSuccess: (res) => {
-      setStudentCreds(res.rows); setStudentCredErrors(res.errors);
+      // Wie bei den Lehrkräften: nur neu erzeugte Zugänge.
+      setStudentCreds(res.rows.length ? res.rows : null); setStudentCredErrors(res.errors);
       qc.invalidateQueries({ queryKey: ["students"] });
       if (res.errors.length) toast(`${res.errors.length} Benutzername(n) übersprungen (Konflikt)`, "error");
+      else if (!res.rows.length) toast("Alle Schüler:innen haben schon einen Zugang.", "info");
       else toast(`Zugangsdaten für ${res.rows.length} Schüler:innen`, "success");
     },
     onError: (e) => toast(apiErr(e), "error"),

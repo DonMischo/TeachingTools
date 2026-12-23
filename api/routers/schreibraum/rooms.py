@@ -27,7 +27,7 @@ from ...availability import require_capability
 from ...utils import gen_code
 from .colors import pick_color
 from .schemas import (
-    RoomCreate, RoomOut, RoomPatch, ParticipantOut,
+    RoomCreate, RoomOut, RoomPatch, ParticipantListOut, ParticipantOut,
     AccessGrantIn, AccessGrantOut, ActionLogOut,
 )
 
@@ -35,34 +35,42 @@ router = APIRouter(prefix="/api/schreibraum", tags=["schreibraum"])
 
 
 def _room_out(room: SchreibraumRoom, db: Session, viewer=None) -> RoomOut:
-    """Ein Raum, wie ihn dieser Aufrufer sehen darf.
+    return _rooms_out([room], db, viewer)[0]
+
+
+def _rooms_out(rooms: list[SchreibraumRoom], db: Session, viewer=None) -> list[RoomOut]:
+    """Raeume, wie sie dieser Aufrufer sehen darf.
 
     Die Freigabeliste (`access`) ist Verwaltungswissen und geht nur an
     Lehrkraefte: wer eingeladen ist, geht die Eingeladenen nichts an. Zum
     Betreten braucht ein Schueler sie nicht — der Zugang wird serverseitig in
     `_assert_access` geprueft. `viewer=None` heisst »keine Liste«.
     """
-    creator = db.get(Teacher, room.created_by)
-    if not isinstance(viewer, Teacher):
-        return _room_out_base(room, creator, [])
-    grants = db.query(SchreibraumAccess).filter_by(room_id=room.id).all()
-    access = []
+    def nach_id(modell, ids: set) -> dict:
+        return {o.id: o for o in db.query(modell).filter(modell.id.in_(ids))} if ids else {}
+
+    grants = (db.query(SchreibraumAccess).filter(SchreibraumAccess.room_id.in_([r.id for r in rooms])).all()
+              if isinstance(viewer, Teacher) else [])
+    kinder = nach_id(Student, {g.student_id for g in grants if g.student_id})
+    klassen = nach_id(Class, {g.class_id for g in grants if g.class_id})
+    access: dict[str, list[AccessGrantOut]] = {r.id: [] for r in rooms}
     for g in grants:
         if g.student_id:
-            s = db.get(Student, g.student_id)
-            access.append(AccessGrantOut(
-                id=g.id, room_id=room.id,
+            s = kinder.get(g.student_id)
+            access[g.room_id].append(AccessGrantOut(
+                id=g.id, room_id=g.room_id,
                 student_id=g.student_id,
                 label=short_name(s) if s else str(g.student_id),
             ))
         elif g.class_id:
-            c = db.get(Class, g.class_id)
-            access.append(AccessGrantOut(
-                id=g.id, room_id=room.id,
+            c = klassen.get(g.class_id)
+            access[g.room_id].append(AccessGrantOut(
+                id=g.id, room_id=g.room_id,
                 class_id=g.class_id,
                 label=c.code if c else str(g.class_id),
             ))
-    return _room_out_base(room, creator, access)
+    ersteller = nach_id(Teacher, {r.created_by for r in rooms})
+    return [_room_out_base(r, ersteller.get(r.created_by), access[r.id]) for r in rooms]
 
 
 def _room_out_base(room: SchreibraumRoom, creator, access: list) -> RoomOut:
@@ -137,7 +145,7 @@ def list_rooms(
             SchreibraumRoom.id.in_(room_ids)
         ).order_by(SchreibraumRoom.created_at.desc()).all()
 
-    return [_room_out(r, db, user) for r in rooms]
+    return _rooms_out(rooms, db, user)
 
 
 @router.get("/rooms/by-code/{code}", response_model=RoomOut)
@@ -357,7 +365,7 @@ def join_room(
 # Participants list + kick + rejoin-toggle
 # ---------------------------------------------------------------------------
 
-@router.get("/rooms/{room_id}/participants", response_model=list[ParticipantOut])
+@router.get("/rooms/{room_id}/participants", response_model=list[ParticipantListOut])
 def list_participants(
     room_id: str,
     db: Session = Depends(get_db),
@@ -367,7 +375,7 @@ def list_participants(
     if not room:
         raise HTTPException(404)
     participants = db.query(SchreibraumParticipant).filter_by(room_id=room_id).all()
-    return [ParticipantOut.model_validate(p) for p in participants]
+    return [ParticipantListOut.model_validate(p) for p in participants]
 
 
 @router.post("/rooms/{room_id}/participants/{participant_id}/kick", status_code=204)
@@ -551,7 +559,7 @@ def _bilder_begrenzen(knoten, room_id: str):
 
 
 @router.post("/rooms/{room_id}/export/{fmt}")
-async def export_document(
+def export_document(  # nicht async: pandoc soll in einem Thread laufen
     room_id: str,
     fmt: str,
     body: ExportBody,

@@ -25,7 +25,7 @@ def assert_class_editor(teacher: Teacher, class_id: int) -> None:
         return
     raise HTTPException(status_code=403, detail="Nur Klassenlehrer dieser Klasse oder Admins")
 
-UPLOAD_DIR = Path(__file__).parent.parent / "data" / "gfx"
+UPLOAD_DIR = Path(__file__).parent.parent.parent / "data" / "gfx"
 
 
 def _with_totals(db: Session) -> list[ClassOut]:

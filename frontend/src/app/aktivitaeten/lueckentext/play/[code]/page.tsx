@@ -43,8 +43,8 @@ export default function LueckentextPlayPage() {
   const [joinError, setJoinError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [participantId, setParticipantId] = useState<number | null>(null);
-  // Schluessel fuer den eigenen PDF-Download. Kommt beim Beitritt zurueck und
-  // wird mitgespeichert, damit er ein Neuladen ueberlebt.
+  // Schluessel fuer die eigenen Antworten und den eigenen PDF-Download. Kommt
+  // beim Beitritt zurueck und wird mitgespeichert, damit er ein Neuladen ueberlebt.
   const [exportToken, setExportToken] = useState<string | null>(null);
   const [board, setBoard] = useState<LueckentextBoard | null>(null);
   const [attempts, setAttempts] = useState<Record<string, AttemptState>>({});
@@ -73,9 +73,9 @@ export default function LueckentextPlayPage() {
   // Auto-rejoin if we have a saved session for this code.
   useEffect(() => {
     if (!savedLoaded) return;
-    if (saved?.participantId != null) {
+    if (saved?.participantId != null && saved.token) {
       setParticipantId(saved.participantId);
-      setExportToken(saved.token ?? null);
+      setExportToken(saved.token);
       setPhase("waiting");
     }
   }, [savedLoaded, saved]);
@@ -134,9 +134,9 @@ export default function LueckentextPlayPage() {
 
 
   async function submitGap(gapId: string, text: string) {
-    if (participantId == null) return;
+    if (participantId == null || !exportToken) return;
     try {
-      const res = await api.lueckentexte.submitAttempt(code, gapId, participantId, text);
+      const res = await api.lueckentexte.submitAttempt(code, gapId, participantId, exportToken, text);
       if (res.match === "wrong") krabbeln();
       setAttempts((prev) => {
         const next = {

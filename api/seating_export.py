@@ -10,6 +10,7 @@ Item coordinates are in millimetre canvas units matching A4 (landscape 297x210 /
 portrait 210x297), so the SVG is a 1:1 render of the on-screen canvas.
 """
 import html as html_lib
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -211,6 +212,7 @@ def export_pdf(plan, student_names: dict[int, str], student_short: dict[int, str
     svg_path = tmp_dir / "sitzplan.svg"
     svg_path.write_text(svg, encoding="utf-8")
     odg_path = _svg_to_odg(svg_path, tmp_dir)
-    if odg_path is None:
-        return None
-    return convert_to_pdf(odg_path, tmp_dir)
+    pdf = convert_to_pdf(odg_path, tmp_dir) if odg_path else None
+    if pdf is None:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+    return pdf

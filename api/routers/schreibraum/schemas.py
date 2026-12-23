@@ -44,18 +44,23 @@ class RoomOut(BaseModel):
     model_config = {"from_attributes": True}
 
 
-class ParticipantOut(BaseModel):
+class ParticipantListOut(BaseModel):
     id: str
     room_id: str
     name: str
     color: str
-    session_token: str
     is_teacher: bool
     is_kicked: bool
     rejoin_allowed: bool
     joined_at: datetime
 
     model_config = {"from_attributes": True}
+
+
+class ParticipantOut(ParticipantListOut):
+    """Antwort auf den eigenen Beitritt. Mit dem Token kommt man als diese
+    Person in den Raum, darum steht es nicht in der Teilnehmerliste."""
+    session_token: str
 
 
 class ActionLogOut(BaseModel):

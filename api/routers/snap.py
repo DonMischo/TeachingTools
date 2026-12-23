@@ -159,7 +159,9 @@ def get_project(project_id: int, db: Session = Depends(get_db), current=Depends(
 def get_project_xml(project_id: int, db: Session = Depends(get_db), current=Depends(get_current_user)):
     """Rohes XML — das ist die URL, die Snap! selbst per `#open:` laden kann."""
     p = _get(db, project_id, current)
-    return Response(content=p.xml, media_type="application/xml")
+    # Direkt geoeffnet darf das Programm keine Skripte starten (XML kann HTML enthalten).
+    return Response(content=p.xml, media_type="application/xml", headers={
+        "Content-Security-Policy": "default-src 'none'; sandbox", "X-Content-Type-Options": "nosniff"})
 
 
 @router.put("/{project_id}", response_model=SnapProjectDetail,

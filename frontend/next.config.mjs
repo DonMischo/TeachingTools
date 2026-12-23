@@ -46,6 +46,9 @@ const nextConfig = {
       { source: "/simulationen/farbmodelle", destination: "/simulationen/bilder?blatt=farben", permanent: false },
     ];
   },
+  async headers() {
+    return [{ source: "/:path*", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }] }];
+  },
   async rewrites() {
     return {
       beforeFiles: [

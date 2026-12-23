@@ -69,7 +69,7 @@ from ..auth import (
 )
 from ..availability import require_capability
 from ..authorship import author_fields, scope_to_student_pool, can_modify, is_student
-from ..upload_utils import ALLOWED_EXTENSIONS, save_image, zip_dateien, zip_oeffnen
+from ..upload_utils import ALLOWED_EXTENSIONS, MAX_ZIP_BYTES, lies_upload, save_image, zip_dateien, zip_oeffnen
 from ..utils import gen_code
 from ..ws_auth import ws_teacher
 from ..ws_manager import RoomManager, reject, release_db
@@ -925,7 +925,7 @@ def upload_exitgame(
     db: Session = Depends(get_db),
     current=Depends(get_current_user),
 ):
-    content = file.file.read()
+    content = lies_upload(file, MAX_ZIP_BYTES)
     asset_files: list[tuple[str, bytes]] = []
 
     if file.filename and file.filename.endswith(".zip"):

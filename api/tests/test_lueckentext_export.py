@@ -6,7 +6,7 @@ import pytest
 
 from api.tests.conftest import auth
 from api.auth import create_guest_token
-from api.tests.test_lueckentexte import sample_payload, token_for
+from api.tests.test_lueckentexte import SCHLUESSEL, beigetreten, sample_payload, token_for
 from api.lueckentext_export import build_html
 
 
@@ -131,12 +131,12 @@ class TestPdfHttp:
 
         r = client.post(f"/api/lueckentexte/sessions/{code}/join", json={"name": "Max", "avatar": "cat"}, headers={"Authorization": f"Bearer {create_guest_token(code, 'Max')}"})
         assert r.status_code == 201, r.text
-        pid = r.json()["id"]
+        pid = beigetreten(r)
         token = r.json()["export_token"]
 
         client.post(f"/api/lueckentexte/sessions/{code}/start", headers=auth(teacher_token))
-        client.post(f"/api/lueckentexte/sessions/{code}/gaps/a/attempt", json={"participant_id": pid, "text": "Verdunstung"})
-        client.post(f"/api/lueckentexte/sessions/{code}/gaps/b/attempt", json={"participant_id": pid, "text": "Wolke"})
+        client.post(f"/api/lueckentexte/sessions/{code}/gaps/a/attempt", json={"participant_id": pid, "token": SCHLUESSEL[pid], "text": "Verdunstung"})
+        client.post(f"/api/lueckentexte/sessions/{code}/gaps/b/attempt", json={"participant_id": pid, "token": SCHLUESSEL[pid], "text": "Wolke"})
 
         r = client.get(f"/api/lueckentexte/sessions/{code}/participants/{token}/export.pdf")
         assert r.status_code == 200

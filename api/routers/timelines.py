@@ -24,6 +24,7 @@ from ..auth import get_current_teacher, get_current_user
 from ..availability import require_capability
 from ..authorship import author_fields, scope_to_student_pool, can_modify
 from ..timeline_engine import validate_set_payload
+from ..upload_utils import lies_upload
 
 router = APIRouter(prefix="/api/timelines", tags=["timelines"])
 
@@ -107,7 +108,7 @@ def upload_set(
     current=Depends(get_current_user),
 ):
     try:
-        raw = json.loads(file.file.read())
+        raw = json.loads(lies_upload(file))
     except json.JSONDecodeError as e:
         raise HTTPException(400, f"Ungültiges JSON: {e}")
     s = _build_set(raw, current)

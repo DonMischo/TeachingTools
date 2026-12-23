@@ -28,9 +28,9 @@ def test_receive_json_beendet_die_transaktion_vor_dem_warten():
             reihenfolge.append("commit")
 
     class Socket:
-        async def receive_json(self):
+        async def receive_text(self):
             reihenfolge.append("warten")
-            return {"action": "start"}
+            return '{"action": "start"}'
 
     assert asyncio.run(receive_json(Socket(), Db())) == {"action": "start"}
     assert reihenfolge == ["commit", "warten"]

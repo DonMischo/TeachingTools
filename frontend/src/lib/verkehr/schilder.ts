@@ -2,8 +2,9 @@
  * Verkehrszeichen in der Stadt: wo sie stehen (aus der Karte abgeleitet) und
  * was man darüber wissen soll. Jedes Schild ist ein kleines Quiz.
  */
-import type { P } from "./geometrie";
-import { winkelVon, type Stadt } from "./stadt";
+// Nur Typen aus ./stadt: sonst lädt die Seite »Erfolge« den ganzen Stadtplan (2,4 MB) mit.
+import { winkelVon, type P } from "./geometrie";
+import type { Stadt } from "./stadt";
 import type { Kreuzung } from "./vorfahrt";
 
 export type SchildArt = "stopp" | "vorfahrtAchten" | "vorfahrtstrasse" | "zebra" | "haltestelle" | "radweg" | "gehRad" | "gehRadGetrennt" | "radfrei" | "spielstrasse";

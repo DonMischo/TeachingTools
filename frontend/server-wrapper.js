@@ -138,7 +138,7 @@ function getLanIp() {
 const server = http.createServer((req, res) => {
   if (req.url === "/server-ip") {
     const respond = (ip) => {
-      res.writeHead(200, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" });
+      res.writeHead(200, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ ip }));
     };
     // Aufruf über einen Namen (z. B. Cloudflare-Tunnel): Links sollen genau diesen

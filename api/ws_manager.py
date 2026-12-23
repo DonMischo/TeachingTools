@@ -14,9 +14,20 @@ The module-level helpers at the bottom are the other half every tool handler
 shares: `reject` to refuse a connection, `receive_json` / `release_db` to wait
 on the socket without pinning a database connection.
 """
+import asyncio
+import json
+import math
+
 from fastapi import WebSocket
 from sqlalchemy.orm import Session
 from starlette.websockets import WebSocketState
+
+from .code_bremse import merke_falschen_code
+
+
+# So lange (Sekunden) wartet eine Nachricht an den Raum hoechstens auf Browser,
+# die nichts mehr annehmen (zugeklapptes Tablet).
+SENDE_FRIST = 3
 
 
 class RoomManager:
@@ -24,6 +35,7 @@ class RoomManager:
         self._teachers: dict[str, list[WebSocket]] = {}
         self._students: dict[str, dict] = {}   # code → {key: ws}
         self._info: dict[str, dict] = {}       # code → {key: info dict}
+        self._schliesst: set[asyncio.Task] = set()
 
     # ── membership ──────────────────────────────────────────────────────
     def add_teacher(self, code: str, ws: WebSocket):
@@ -75,14 +87,37 @@ class RoomManager:
 
     # ── sending ─────────────────────────────────────────────────────────
     async def _send(self, ws: WebSocket, msg: dict):
+        await self._send_all([ws], msg)
+
+    async def _send_all(self, sockets, msg: dict):
+        """Der Reihe nach, mit einer gemeinsamen Frist. Wer bis dahin nichts
+        annimmt, wird getrennt (der Browser verbindet sich selbst neu) und haelt
+        die Klasse so hoechstens einmal auf.
+
+        Mit Absicht kein gather(): an gesunde Verbindungen geht alles ohne
+        Unterbrechung hinaus. Mit Tasks koennte mitten im Versand die naechste
+        Nachricht eines Spielers bearbeitet werden, und damit rechnen die
+        Werkzeuge nicht."""
+        ende = asyncio.get_running_loop().time() + SENDE_FRIST
+        for ws in list(sockets):
+            try:
+                async with asyncio.timeout_at(ende):
+                    await ws.send_json(msg)
+            except TimeoutError:
+                task = asyncio.create_task(self._trenne(ws))
+                self._schliesst.add(task)  # sonst raeumt Python die Task weg
+                task.add_done_callback(self._schliesst.discard)
+            except Exception:
+                pass
+
+    async def _trenne(self, ws: WebSocket):
         try:
-            await ws.send_json(msg)
+            await ws.close(code=1013)
         except Exception:
             pass
 
     async def send_teachers(self, code: str, msg: dict):
-        for ws in list(self._teachers.get(code, [])):
-            await self._send(ws, msg)
+        await self._send_all(self._teachers.get(code, []), msg)
 
     async def send_student(self, code: str, key, msg: dict):
         ws = self._students.get(code, {}).get(key)
@@ -90,13 +125,11 @@ class RoomManager:
             await self._send(ws, msg)
 
     async def broadcast_students(self, code: str, msg: dict):
-        for ws in list(self._students.get(code, {}).values()):
-            await self._send(ws, msg)
+        await self._send_all(self._students.get(code, {}).values(), msg)
 
     async def broadcast(self, code: str, msg: dict):
         """Send to all teachers and all students in the room."""
-        await self.send_teachers(code, msg)
-        await self.broadcast_students(code, msg)
+        await self._send_all([*self._teachers.get(code, []), *self._students.get(code, {}).values()], msg)
 
     async def close_student(self, code: str, key, close_code: int = 4000):
         """Close a student's socket and remove them from the room."""
@@ -118,6 +151,8 @@ async def reject(ws: WebSocket, code: int) -> None:
     then reports 1006 and cannot tell "not found" (4004), "not allowed" (4003)
     or "guest token expired" (4001) from a dropped network — the page would
     keep reconnecting instead of saying why."""
+    if code == 4004:
+        merke_falschen_code(ws)
     if ws.client_state == WebSocketState.CONNECTING:
         await ws.accept()
     await ws.close(code=code)
@@ -134,7 +169,15 @@ def release_db(db: Session) -> None:
     db.commit()
 
 
+def _endliche_zahl(text: str) -> float | None:
+    zahl = float(text)
+    return zahl if math.isfinite(zahl) else None
+
+
 async def receive_json(ws: WebSocket, db: Session):
-    """`ws.receive_json()` without holding a database connection meanwhile."""
+    """`ws.receive_json()` without holding a database connection meanwhile.
+
+    NaN and Infinity arrive as None: Python reads and writes them, browsers do
+    not — passed on to the room, one such number would break it for everyone."""
     release_db(db)
-    return await ws.receive_json()
+    return json.loads(await ws.receive_text(), parse_float=_endliche_zahl, parse_constant=lambda _: None)

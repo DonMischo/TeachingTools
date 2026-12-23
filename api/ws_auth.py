@@ -12,7 +12,7 @@ grant teacher/host control without a verified Teacher identity.
 from fastapi import HTTPException, WebSocket
 from sqlalchemy.orm import Session
 
-from .auth import Guest, _check_revocation, _decode_token, decode_guest_token
+from .auth import Guest, _check_revocation, _decode_token, anmeldung_gilt, decode_guest_token
 from .models import Student, Teacher
 
 
@@ -40,9 +40,9 @@ def ws_identity(websocket: WebSocket, db: Session) -> tuple[str, int] | None:
     sub = int(payload["sub"])
     if payload.get("type", "teacher") == "student":
         student = db.get(Student, sub)
-        return ("student", student.id) if student and student.active else None
+        return ("student", student.id) if student and student.active and anmeldung_gilt(payload, student) else None
     teacher = db.get(Teacher, sub)
-    return ("teacher", teacher.id) if teacher and teacher.active else None
+    return ("teacher", teacher.id) if teacher and teacher.active and anmeldung_gilt(payload, teacher) else None
 
 
 def ws_teacher(websocket: WebSocket, db: Session) -> Teacher | None:

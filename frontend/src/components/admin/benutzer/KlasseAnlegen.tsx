@@ -106,7 +106,7 @@ export function KlasseAnlegen({ classes, schuelerJeKlasse, onFertig }: {
             {kuerzel ? "Nur Buchstaben und Ziffern, höchstens 8 Zeichen." : "Gib ein Klassenkürzel ein, z. B. 5b."}
           </p>
         )}
-        <p className="text-muted">Passwörter aus Eigenschaft + Tier + Zahl (z. B. KlugeOtter042) — leicht abzutippen.</p>
+        <p className="text-muted">Passwörter aus Eigenschaft + Tier + Zahl (z. B. KlugeOtter0421) — leicht abzutippen.</p>
         {kuerzelOk && vorhanden && (
           <p className="text-accent">
             Klasse {vorhanden.code} gibt es schon ({schuelerJeKlasse[vorhanden.code] ?? 0} Schüler:innen). Die neuen Zugänge kommen dazu.

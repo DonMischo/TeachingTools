@@ -3,7 +3,6 @@
 Sitzungen werden direkt über die db-Fixture angelegt — /api/play/resolve ist
 bewusst öffentlich, ein Login soll für den Beitritt nicht nötig sein.
 """
-import random
 
 from api.join_codes import JOIN_CODE_TOOLS, code_taken
 from api.models import ExitTicketSession, SchreibraumRoom, ToolSession, WettschreibenSession
@@ -120,7 +119,7 @@ def test_code_taken_sees_other_tools(db, teacher):
 def test_gen_code_skips_a_code_another_tool_uses(db, teacher, monkeypatch):
     _exit_ticket(db, teacher, code="ABC123")
     codes = iter(["ABC123", "XYZ789"])
-    monkeypatch.setattr(random, "choices", lambda chars, k: list(next(codes)))
+    monkeypatch.setattr("api.utils._zufall.choices", lambda chars, k: list(next(codes)))
     # Fragt nach einem Wettschreiben-Code; ABC123 ist dort frei, aber vergeben.
     assert gen_code(db, WettschreibenSession) == "XYZ789"
 

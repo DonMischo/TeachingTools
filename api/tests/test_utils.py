@@ -88,7 +88,7 @@ def test_gen_code_skips_codes_already_taken(db, teacher, monkeypatch):
 
     # First draw collides with the existing row, second one is free.
     draws = iter([list(taken), list("BBBBBB")])
-    monkeypatch.setattr(utils.random, "choices", lambda *a, **kw: next(draws))
+    monkeypatch.setattr(utils._zufall, "choices", lambda *a, **kw: next(draws))
     assert gen_code(db, ExitTicketSession) == "BBBBBB"
 
 
@@ -96,7 +96,7 @@ def test_gen_code_gives_up_rather_than_looping_forever(db, teacher, monkeypatch)
     import api.utils as utils
     db.add(ExitTicketSession(code="AAAAAA", title="T", question="Q?", created_by=teacher.id))
     db.flush()
-    monkeypatch.setattr(utils.random, "choices", lambda *a, **kw: list("AAAAAA"))
+    monkeypatch.setattr(utils._zufall, "choices", lambda *a, **kw: list("AAAAAA"))
 
     with pytest.raises(RuntimeError, match="Could not generate unique code"):
         gen_code(db, ExitTicketSession)

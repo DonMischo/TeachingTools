@@ -7,7 +7,15 @@ The SQLAlchemy models are compatible with SQLite for all features we use.
 import os
 os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")
 
+import bcrypt
+
+# Passwoerter zu hashen ist absichtlich langsam (0,25 s). Fast jeder Test legt
+# Konten an, hier genuegt die kleinste Stufe.
+_gensalt = bcrypt.gensalt
+bcrypt.gensalt = lambda rounds=4, prefix=b"2b": _gensalt(4, prefix)
+
 import pytest
+from anyio.from_thread import start_blocking_portal
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -50,9 +58,16 @@ def db(engine):
 
 @pytest.fixture()
 def client(db):
-    """TestClient with the real DB dependency overridden."""
+    """TestClient with the real DB dependency overridden.
+
+    Alle Anfragen und Sockets eines Tests laufen in einer Ereignisschleife, wie im
+    echten Betrieb. Ohne das gemeinsame Portal bekaeme jeder Socket einen eigenen
+    Thread, und zwei davon stolpern ueber die eine DB-Sitzung des Tests."""
     app.dependency_overrides[get_db] = lambda: db
-    yield TestClient(app)
+    with start_blocking_portal() as portal:
+        c = TestClient(app)
+        c.portal = portal
+        yield c
     app.dependency_overrides.clear()
 
 
@@ -122,7 +137,11 @@ def count_selects(engine):
 def _login_drossel_leeren():
     """Fehlversuche zählen im Prozess; jeder Test beginnt ohne Sperre."""
     from api.routers.auth import reset_login_drossel
+    from api.routers.twofa import _FEHLVERSUCHE
+    from api import code_bremse
     reset_login_drossel()
+    _FEHLVERSUCHE.clear()
+    code_bremse._falsch.clear()
     yield
     reset_login_drossel()
 

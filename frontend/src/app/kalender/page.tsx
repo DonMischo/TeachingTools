@@ -35,6 +35,7 @@ function entryColor(e: { category: string; tags: string[] }, tagColors: Map<stri
 
 type Draft = {
   id?: number;
+  created_by?: number;
   title: string;
   description: string;
   category: string;
@@ -56,7 +57,7 @@ function blankDraft(date?: string): Draft {
 }
 function draftFromEntry(e: CalendarEntryOut): Draft {
   return {
-    id: e.id, title: e.title, description: e.description ?? "", category: e.category,
+    id: e.id, created_by: e.created_by, title: e.title, description: e.description ?? "", category: e.category,
     start_date: e.start_date, end_date: e.end_date,
     all_day: e.all_day, start_time: e.start_time ?? "08:00", end_time: e.end_time ?? "09:00",
     tags: e.tags,
@@ -65,7 +66,7 @@ function draftFromEntry(e: CalendarEntryOut): Draft {
 
 // ── Entry edit/create modal ─────────────────────────────────────────────────
 
-function EntryModal({ draft, categories, tags, onClose, onSaved, onCreateTag, onDelete, canDelete }: {
+function EntryModal({ draft, categories, tags, onClose, onSaved, onCreateTag, onDelete, canEdit }: {
   draft: Draft;
   categories: string[];
   tags: CalendarTagOut[];
@@ -73,7 +74,8 @@ function EntryModal({ draft, categories, tags, onClose, onSaved, onCreateTag, on
   onSaved: (d: Draft) => void;
   onCreateTag: (name: string, color: string) => void;
   onDelete?: () => void;
-  canDelete: boolean;
+  /** Neue Termine alle Lehrkräfte, bestehende nur die eigenen (oder Admin) — wie auf dem Server. */
+  canEdit: boolean;
 }) {
   const [d, setD] = useState<Draft>(draft);
   const [newTagName, setNewTagName] = useState("");
@@ -178,16 +180,19 @@ function EntryModal({ draft, categories, tags, onClose, onSaved, onCreateTag, on
           )}
         </div>
 
-        <div className="flex gap-2 mt-1">
+        {!canEdit && (
+          <p className="text-xs text-muted">Ändern kann diesen Termin nur, wer ihn angelegt hat, oder ein Admin.</p>
+        )}
+        {canEdit && <div className="flex gap-2 mt-1">
           <button onClick={() => onSaved(d)} disabled={!d.title.trim()} className="btn-primary text-sm py-1.5 px-4 flex-1">
             {d.id ? "Speichern" : "Erstellen"}
           </button>
-          {d.id && canDelete && onDelete && (
+          {d.id && onDelete && (
             <button onClick={onDelete} className="text-sm border border-bad/50 text-bad hover:bg-bad/10 rounded-lg px-3 py-1.5">
               Löschen
             </button>
           )}
-        </div>
+        </div>}
       </div>
     </>
   );
@@ -684,7 +689,7 @@ export default function KalenderPage() {
           onSaved={(d) => d.id ? updateMut.mutate(d) : createMut.mutate(d)}
           onCreateTag={(name, color) => createTagMut.mutate({ name, color })}
           onDelete={modalDraft.id ? () => deleteMut.mutate(modalDraft.id!) : undefined}
-          canDelete={isAdmin || !!isTeacher}
+          canEdit={!modalDraft.id || isAdmin || (isTeacher && modalDraft.created_by === auth?.teacher?.id)}
         />
       )}
     </div>

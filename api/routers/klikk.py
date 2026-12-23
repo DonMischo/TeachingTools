@@ -340,10 +340,11 @@ def _wer_gleich(zeile, wer: dict) -> bool:
     return all(getattr(zeile, k) == v for k, v in wer.items())
 
 
-def _beitrag_out(b: KlikkBeitrag, reaktionen: list[KlikkReaktion], wer: dict) -> BeitragOut:
+def _beitrag_out(b: KlikkBeitrag, reaktionen: list[KlikkReaktion], wer: dict, mit_bild: bool = True) -> BeitragOut:
     meine = next((r for r in reaktionen if _wer_gleich(r, wer)), None)
     return BeitragOut(
-        id=b.id, name=b.name, art=b.art, inhalt=b.inhalt, tag=b.tag,
+        id=b.id, name=b.name, art=b.art, tag=b.tag,
+        inhalt=b.inhalt if mit_bild else {k: v for k, v in b.inhalt.items() if k != "bild_daten"},
         likes=sum(1 for r in reaktionen if r.like),
         kommentare=[KommentarOut(name=r.name, kommentar=r.kommentar) for r in reaktionen if r.kommentar],
         eigener=_wer_gleich(b, wer), gelikt=bool(meine and meine.like),
@@ -398,6 +399,7 @@ def beitrag_posten(
 @router.get("/{code}/beitraege", response_model=list[BeitragOut])
 def beitraege(
     code: str,
+    bilder_nach: int = 0,  # eigene Bilder nur fuer Beitraege mit groesserer Nummer: die anderen hat der Browser schon
     db: Session = Depends(get_db),
     spieler: Union[Teacher, Student, Guest] = Depends(get_player),
 ):
@@ -406,7 +408,7 @@ def beitraege(
     ids = [b.id for b in liste]
     reaktionen = db.query(KlikkReaktion).filter(KlikkReaktion.beitrag_id.in_(ids)).all() if ids else []
     wer = teilnehmer(spieler)
-    return [_beitrag_out(b, [r for r in reaktionen if r.beitrag_id == b.id], wer) for b in liste]
+    return [_beitrag_out(b, [r for r in reaktionen if r.beitrag_id == b.id], wer, b.id > bilder_nach) for b in liste]
 
 
 @router.post("/{code}/beitraege/{beitrag_id}/reaktion", response_model=BeitragOut)

@@ -2037,8 +2037,9 @@ export const api = {
         method: "POST", body: JSON.stringify({ aktion }),
       }),
     // Geteilter Klassen-Feed
-    beitraege: (z: MausZugang) =>
-      apiFetch<KlikkBeitrag[]>(`klikk/sitzung/${encodeURIComponent(z.code)}/beitraege`, { headers: z.token ? { Authorization: `Bearer ${z.token}` } : undefined }),
+    /** `bilderNach`: eigene Bilder der Lehrkraft nur für Beiträge mit größerer Nummer schicken. */
+    beitraege: (z: MausZugang, bilderNach = 0) =>
+      apiFetch<KlikkBeitrag[]>(`klikk/sitzung/${encodeURIComponent(z.code)}/beitraege?bilder_nach=${bilderNach}`, { headers: z.token ? { Authorization: `Bearer ${z.token}` } : undefined }),
     posten: (z: MausZugang, body: KlikkBeitragIn) =>
       apiFetch<KlikkBeitrag>(`klikk/sitzung/${encodeURIComponent(z.code)}/beitraege`, {
         method: "POST", body: JSON.stringify(body), headers: z.token ? { Authorization: `Bearer ${z.token}` } : undefined,
@@ -3196,10 +3197,10 @@ export const api = {
     finishSession: (code: string) =>
       apiFetch<{ id: number; join_code: string; status: string; lueckentext_id: number; lueckentext_title: string }>(
         `lueckentexte/sessions/${code}/finish`, { method: "POST" }),
-    submitAttempt: (code: string, gapId: string, participantId: number, text: string) =>
+    submitAttempt: (code: string, gapId: string, participantId: number, token: string, text: string) =>
       apiFetch<{ match: string; revealed: boolean; hint: string | null; attempts: number; solved: boolean }>(
         `lueckentexte/sessions/${code}/gaps/${gapId}/attempt`,
-        { method: "POST", body: JSON.stringify({ participant_id: participantId, text }) }),
+        { method: "POST", body: JSON.stringify({ participant_id: participantId, token, text }) }),
     review: (code: string) =>
       apiFetch<LueckentextReviewEntry[]>(`lueckentexte/sessions/${code}/review`),
     sessions: (setId: number) =>
@@ -3394,7 +3395,7 @@ export const api = {
         method: "POST",
         headers: guestToken ? { Authorization: `Bearer ${guestToken}` } : undefined,
       }),
-    participants: (id: string) => apiFetch<SchreibraumParticipant[]>(`schreibraum/rooms/${id}/participants`),
+    participants: (id: string) => apiFetch<Omit<SchreibraumParticipant, "session_token">[]>(`schreibraum/rooms/${id}/participants`),
     kick: (id: string, pid: string) =>
       apiFetch<void>(`schreibraum/rooms/${id}/participants/${pid}/kick`, { method: "POST" }),
     rejoinToggle: (id: string, pid: string) =>

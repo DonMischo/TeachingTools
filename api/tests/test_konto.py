@@ -102,8 +102,7 @@ def test_teacher_changes_own_password(client, teacher, teacher_token):
     r = client.post("/api/auth/password", json={"current": "falsch", "new": "neuesPasswort1"},
                     headers=auth(teacher_token))
     assert r.status_code == 403
-    teacher.password_hash = hash_password("altesPasswort")
-    r = client.post("/api/auth/password", json={"current": "altesPasswort", "new": "neuesPasswort1"},
+    r = client.post("/api/auth/password", json={"current": "secret", "new": "neuesPasswort1"},
                     headers=auth(teacher_token))
     assert r.status_code == 204
     client.cookies.clear()

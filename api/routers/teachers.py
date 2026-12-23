@@ -16,8 +16,9 @@ from ..auth import get_current_teacher, get_current_user, hash_password, require
 from ..admin_access import require_admin_feature
 from ..audit import audit
 from .twofa import has_totp, require_totp, switch_off
-from ..password_gen import generate_password
+from ..password_gen import generate_password, neues_passwort
 from ..pw_crypto import encrypt as _pw_encrypt, display_password as _display_password
+from ..upload_utils import lies_upload
 
 router = APIRouter(prefix="/api/teachers", tags=["teachers"])
 
@@ -75,9 +76,8 @@ def _mint_teacher_credentials(t: Teacher, existing: set[str]) -> str | None:
         t.username = _make_username(t.first_name, t.last_name, existing)
         existing.add(t.username)
     if needs_pw:
-        seed = random.randint(1, 999_999)
-        plain = generate_password(seed)
-        t.password_seed = seed
+        plain = neues_passwort()
+        t.password_seed = None
         t.password_hash = hash_password(plain)
         t.password_enc = _pw_encrypt(plain)
         return plain
@@ -89,9 +89,8 @@ def _reset_teacher_password(t: Teacher, existing: set[str]) -> str:
     if not t.username:
         t.username = _make_username(t.first_name, t.last_name, existing)
         existing.add(t.username)
-    seed = random.randint(1, 999_999)
-    plain = generate_password(seed)
-    t.password_seed = seed
+    plain = neues_passwort()
+    t.password_seed = None
     t.password_hash = hash_password(plain)
     t.password_enc = _pw_encrypt(plain)
     return plain
@@ -144,7 +143,7 @@ def import_teachers(
     db: Session = Depends(get_db),
     actor: Teacher = Depends(require_admin_feature("teachers")),
 ):
-    content = file.file.read().decode("utf-8-sig")  # strip BOM if present
+    content = lies_upload(file).decode("utf-8-sig")  # strip BOM if present
     reader = csv.DictReader(io.StringIO(content))
     # Normalize column names
     reader.fieldnames = [f.strip().lower() for f in (reader.fieldnames or [])]
@@ -472,7 +471,7 @@ def preview_import(
     _: object = Depends(require_admin_feature("teachers")),
 ):
     """Parse CSV and return a diff against the current DB — no writes."""
-    raw = file.file.read()
+    raw = lies_upload(file)
     try:
         rows = _parse_csv(raw)
     except Exception as exc:
@@ -557,19 +556,16 @@ def apply_import(
             if not klasse:
                 errors.append(f"{nachname}, {vorname}: Klasse '{klasse_code}' nicht gefunden")
 
-        if role_name:
-            role = roles_by_name.get(role_name.lower())
-            if not role:
-                errors.append(f"{nachname}, {vorname}: Rolle '{role_name}' unbekannt, 'Lehrer' verwendet")
-                role = default_role
-        else:
-            role = default_role
+        role = roles_by_name.get(role_name.lower()) if role_name else None
+        if role_name and not role:
+            errors.append(f"{nachname}, {vorname}: Rolle '{role_name}' unbekannt")
 
         teacher = existing_by_nummer.get(nummer) if nummer is not None else None
         if teacher is None:
             teacher = existing_by_name.get((nachname.lower(), vorname.lower()))
         if teacher is None:
-            teacher = Teacher(first_name=vorname, last_name=nachname, active=True)
+            teacher = Teacher(first_name=vorname, last_name=nachname, active=True,
+                              teacher_role_id=default_role.id if default_role else None)
             db.add(teacher)
             db.flush()
             existing_by_name[(nachname.lower(), vorname.lower())] = teacher
@@ -582,8 +578,11 @@ def apply_import(
             teacher.nummer = nummer
         if email:
             teacher.email = email
-        teacher.teacher_role_id = role.id if role else None
-        teacher.klasse_id = klasse.id if klasse else None
+        # Fehlt eine Spalte oder ist sie leer, bleibt der Wert — so zeigt es auch die Vorschau.
+        if role:
+            teacher.teacher_role_id = role.id
+        if klasse:
+            teacher.klasse_id = klasse.id
         applied += 1
 
     db.commit()

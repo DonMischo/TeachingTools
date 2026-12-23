@@ -1,9 +1,13 @@
 """Small shared helpers used across routers."""
-import random
+import secrets
 import re
 import string
 
 from sqlalchemy.orm import Session
+
+
+# Nicht vorhersagbar: aus frueheren Codes laesst sich der naechste nicht errechnen.
+_zufall = secrets.SystemRandom()
 
 
 def gen_code(db: Session, model, field: str = "code", length: int = 6) -> str:
@@ -18,7 +22,7 @@ def gen_code(db: Session, model, field: str = "code", length: int = 6) -> str:
 
     chars = string.ascii_uppercase + string.digits
     for _ in range(20):
-        code = "".join(random.choices(chars, k=length))
+        code = "".join(_zufall.choices(chars, k=length))
         if not db.query(model).filter_by(**{field: code}).first() and not code_taken(db, code):
             return code
     raise RuntimeError("Could not generate unique code")

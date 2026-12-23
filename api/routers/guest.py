@@ -151,7 +151,7 @@ def guest_join(body: GuestJoinIn, db: Session = Depends(get_db)):
     return GuestJoinOut(
         token=create_guest_token(
             body.code, name, getattr(session, "guest_epoch", 0) or 0, minutes,
-            sub=guest_id_to_resume(body.previous_token, body.code, name),
+            sub=guest_id_to_resume(body.previous_token, body.code, name), tool=body.tool,
         ),
         name=name,
         expires_in_minutes=minutes,
@@ -174,6 +174,8 @@ def set_guest_allowed(
 ):
     """Teacher opt-in toggle for guest access on one session."""
     session = _resolve_session(body.tool, body.code, db)
+    if not darf_leiten(db, teacher, body.tool, session):
+        raise HTTPException(403, "Das ist nicht deine Sitzung")
     session.allow_guests = body.allow
     # Einschalten startet das Fenster neu — auch wenn es schon an war und
     # abgelaufen ist, denn genau dann legt die Lehrkraft den Schalter wieder um.

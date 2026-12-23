@@ -444,6 +444,10 @@ const Editor = forwardRef<EditorHandle, Props>(function Editor(
   const provider = useMemo(
     () =>
       new WebsocketProvider(WS_BASE, roomCode, ydoc, {
+        // Verbunden wird erst im Effekt unten: React darf diesen Aufruf beim
+        // Laden wiederholen, sonst bliebe eine zweite Verbindung offen und die
+        // Anzeige verpasste das »verbunden« der ersten.
+        connect: false,
         params: { token: participant.session_token },
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -477,13 +481,14 @@ const Editor = forwardRef<EditorHandle, Props>(function Editor(
       });
     };
     provider.awareness.on("change", onAwareness);
+    provider.connect();
 
     return () => {
       provider.awareness.off("change", onAwareness);
       provider.destroy();
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [provider, participant]);
+  }, [provider]);  // andere Person ⇒ die Seite baut den Editor neu auf (key)
 
   // Broadcast mode change to peers via awareness
   useEffect(() => {

@@ -685,7 +685,7 @@ def list_materials(
 
 
 @router.post("/{plan_id}/materials", status_code=201)
-async def upload_material(
+def upload_material(  # nicht async: LibreOffice soll in einem Thread laufen
     plan_id: int,
     phase_id: str = Form(...),
     file: UploadFile = File(...),
@@ -701,7 +701,7 @@ async def upload_material(
     if file.content_type and file.content_type not in ALLOWED_MIMES:
         raise HTTPException(400, f"MIME-Typ nicht erlaubt: {file.content_type}")
 
-    data = await file.read(MAX_FILE_BYTES + 1)
+    data = file.file.read(MAX_FILE_BYTES + 1)
     if len(data) > MAX_FILE_BYTES:
         raise HTTPException(413, "Datei zu groß (max 20 MB)")
 

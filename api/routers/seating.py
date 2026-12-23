@@ -9,7 +9,6 @@ Klassenlehrer (assert_class_editor, shared with the classes router).
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.responses import FileResponse
 from pydantic import BaseModel, field_validator
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -18,6 +17,7 @@ from ..database import get_db
 from ..models import SeatingPlan, Class, Student, StudentGroup, Teacher
 from ..auth import get_current_user, require_class_teacher, is_granted_klassensprecher
 from ..display_names import seat_labels
+from ..doc_convert import pdf_antwort
 from ..seating_export import export_pdf, ITEM_SIZES
 
 router = APIRouter(prefix="/api", tags=["seating"])
@@ -296,4 +296,4 @@ def export_plan_pdf(plan_id: int, db: Session = Depends(get_db), current=Depends
         cls = db.get(Class, plan.class_id)
         scope = cls.code if cls else str(plan.class_id)
     stamp = datetime.now().strftime("%Y%m%d")
-    return FileResponse(pdf_path, media_type="application/pdf", filename=f"{scope}_{stamp}.pdf")
+    return pdf_antwort(pdf_path, f"{scope}_{stamp}.pdf")

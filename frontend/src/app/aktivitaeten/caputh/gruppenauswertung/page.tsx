@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { api, GruppenauswertungPreview, GruppenauswertungEntry } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
+import { apiErr } from "@/components/admin/benutzer/gemeinsam";
 
 const QUIZ_TYPES = [
   { key: "tue",         label: "Tägliche Übung",  desc: "Bayesianische Normalisierung · Ø×10", color: "text-green-300 border-green-700" },
@@ -85,7 +86,7 @@ export default function GruppenauswertungPage() {
       setCommitted(res.awarded);
       setPreview(null);
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Fehler beim Vergeben");
+      setError(apiErr(e));
     } finally {
       setCommitting(false);
     }

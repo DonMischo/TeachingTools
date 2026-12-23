@@ -19,6 +19,12 @@ from api.tests.test_exitgame import SIMPLE_GAME
 HTML = b"<script>1</script>"
 
 
+def test_class_symbol_is_stored_where_it_is_served():
+    from api import main
+    from api.routers import classes
+    assert classes.UPLOAD_DIR.resolve() == main.GFX_DIR.resolve()
+
+
 def _zip(**dateien) -> bytes:
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:

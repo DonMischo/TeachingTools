@@ -13,6 +13,7 @@ import { api, type FragmentOrt, type ResearchItemOut } from "@/lib/api";
 import { useToast } from "@/contexts/ToastContext";
 import { MarkdownFeld } from "@/components/MarkdownFeld";
 import { Markdown } from "@/lib/markdown";
+import { hashText } from "@/lib/challenge/zufall";
 import { kopiereText } from "@/lib/zwischenablage";
 import { DIAGRAMM_IMPORT, KI_ARTEN, kiPrompt, type KiArt } from "@/lib/diagramm/vorlagen";
 import { codeAusAntwort } from "@/lib/diagramm/hervorheben";
@@ -28,6 +29,23 @@ schritt: Erster Schritt
 ende: Fertig { shape: oval }
 start -> schritt -> ende
 `;
+
+/**
+ * Beim Speichern kommt das fertige Diagramm als PNG zu den Medien des Workflows.
+ * Wer den Workflow nur ansieht, muss dann nicht den D2-Übersetzer laden (8,5 MB).
+ * Der Name hängt am Code: passt er nicht mehr, zeichnet der Browser selbst.
+ */
+const D2_BILD = /^d2-[0-9a-z]+\.png$/;
+const d2BildName = (code: string) => `d2-${hashText(code).toString(36)}.png`;
+
+async function alsPng(code: string, svg: string): Promise<File> {
+  const [, b, h] = /viewBox="\S+ \S+ ([\d.]+) ([\d.]+)"/.exec(svg)!.map(Number);
+  const f = Math.min(1, 2000 / Math.max(b, h));
+  const { svgZuPng } = await import("@/lib/docx");
+  // Ohne feste Maße zeichnet Firefox das SVG nicht
+  const png = await svgZuPng(svg.replace("<svg ", `<svg width="${b}" height="${h}" `), Math.round(b * f), Math.round(h * f));
+  return new File([png as BlobPart], d2BildName(code), { type: "image/png" });
+}
 
 /** Großansicht für Diagramm oder Bild; Esc oder Klick daneben schließt. */
 function Gross({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
@@ -46,12 +64,16 @@ function Gross({ children, onClose }: { children: React.ReactNode; onClose: () =
 }
 
 /** Zeichnet D2-Code (lädt den D2-Übersetzer erst beim ersten Diagramm). */
-export function D2Bild({ code, gross = false, onFehler }: { code: string; gross?: boolean; onFehler?: (f: string[]) => void }) {
+export function D2Bild({ code, gross = false, onFehler, onSvg }: {
+  code: string; gross?: boolean; onFehler?: (f: string[]) => void; onSvg?: (code: string, svg: string) => void;
+}) {
   const [svg, setSvg] = useState<string | null>(null);
   const [fehler, setFehler] = useState<string[]>([]);
   const [zoom, setZoom] = useState(false);
   const meldeFehler = useRef(onFehler);
   meldeFehler.current = onFehler;
+  const meldeSvg = useRef(onSvg);
+  meldeSvg.current = onSvg;
 
   useEffect(() => {
     if (!code.trim()) { setSvg(null); setFehler([]); meldeFehler.current?.([]); return; }
@@ -61,7 +83,7 @@ export function D2Bild({ code, gross = false, onFehler }: { code: string; gross?
         const { zeichne } = await import("@/lib/diagramm/d2laufzeit");
         const r = await zeichne(code);
         if (!aktuell) return;
-        setSvg(r.svg); setFehler([]); meldeFehler.current?.([]);
+        setSvg(r.svg); setFehler([]); meldeFehler.current?.([]); meldeSvg.current?.(code, r.svg);
       } catch (e) {
         if (!aktuell) return;
         const { fehlerLesen } = await import("@/lib/diagramm/d2laufzeit");
@@ -142,10 +164,11 @@ export function WorkflowModal({ collectionId, initial, tab, guestToken, onClose 
   const [text, setText] = useState(initial?.text_content ?? "");
   const [kat, setKat] = useState(initial?.tab ?? tab);
   const [ort, setOrt] = useState<FragmentOrt>(initial ? { klasse: initial.klasse, einheit: initial.einheit } : kat === ALLGEMEIN ? OHNE_ORT : vorgabe);
-  const hatBilder = (initial?.media ?? []).some(m => m.kind === "image");
+  const hatBilder = (initial?.media ?? []).some(m => m.kind === "image" && !D2_BILD.test(m.name ?? ""));
   const [bild, setBild] = useState<"d2" | "bild">(initial && !initial.d2 && hatBilder ? "bild" : "d2");
   // Neue Workflows starten mit dem Beispiel-Ablauf, bestehende mit ihrem Code
   const [d2, setD2] = useState(initial ? initial.d2 ?? "" : BEISPIEL);
+  const gezeichnet = useRef({ code: "", svg: "" });
   const [fehler, setFehler] = useState<string[]>([]);
   const [files, setFiles] = useState<File[]>([]);
   // Material und Anhänge — unabhängig vom Bild
@@ -168,6 +191,13 @@ export function WorkflowModal({ collectionId, initial, tab, guestToken, onClose 
       const item = initial
         ? await api.fragments.updateResearch(initial.id, payload)
         : await api.fragments.createResearch(collectionId, { ...payload, art: "workflow" }, guestToken);
+      const d2Bilder = (initial?.media ?? []).filter(m => D2_BILD.test(m.name ?? ""));
+      const passt = payload.d2 && d2BildName(payload.d2);
+      for (const m of d2Bilder) if (m.name !== passt) await api.fragments.deleteMedia(m.id);
+      if (payload.d2 && gezeichnet.current.code === payload.d2 && !d2Bilder.some(m => m.name === passt)) {
+        // Scheitert das Bild, ist nichts verloren: dann zeichnet jeder Browser selbst.
+        try { await api.fragments.uploadMedia(item.id, await alsPng(payload.d2, gezeichnet.current.svg), guestToken); } catch { /* s. o. */ }
+      }
       if (bild === "bild") for (const f of files) await api.fragments.uploadMedia(item.id, f, guestToken);
       for (const f of dokumente) await api.fragments.uploadMedia(item.id, f, guestToken);
       return item;
@@ -215,7 +245,7 @@ export function WorkflowModal({ collectionId, initial, tab, guestToken, onClose 
                     setze={c => setD2(c.includes("```") ? codeAusAntwort(c) : c)} />
                   <div className="min-w-0">
                     {d2.trim()
-                      ? <D2Bild code={d2} gross onFehler={setFehler} />
+                      ? <D2Bild code={d2} gross onFehler={setFehler} onSvg={(code, svg) => { gezeichnet.current = { code, svg }; }} />
                       : <button type="button" className="text-xs text-muted hover:text-fg underline" onClick={() => setD2(BEISPIEL)}>Mit einem Beispiel anfangen</button>}
                   </div>
                 </div>
@@ -279,7 +309,8 @@ export function WorkflowCard({ item, onEdit }: { item: ResearchItemOut; onEdit: 
   const del = useMutation({ mutationFn: () => api.fragments.deleteResearch(item.id), onSuccess: invalidate,
     onError: (e: any) => toast(e.message ?? "Fehler", "error") });
   const delMedia = useMutation({ mutationFn: (mid: number) => api.fragments.deleteMedia(mid), onSuccess: invalidate });
-  const bilder = item.media.filter(m => m.kind === "image");
+  const bilder = item.media.filter(m => m.kind === "image" && !D2_BILD.test(m.name ?? ""));
+  const d2Bild = item.d2 ? item.media.find(m => m.name === d2BildName(item.d2!)) : undefined;
   const klapp = useKlappmodus(`r${item.id}`);
   const rahmenKlick = useRahmenKlick(`r${item.id}`);
   const lang = (item.text_content ?? "").split("\n").length > 8;
@@ -304,7 +335,11 @@ export function WorkflowCard({ item, onEdit }: { item: ResearchItemOut; onEdit: 
         </div>
       )}
       {klapp !== "zu" && <>
-      {item.d2 && <D2Bild code={item.d2} />}
+      {item.d2 && (d2Bild
+        ? <div className="rounded-lg bg-white p-1 flex justify-center">
+            <img src={d2Bild.path} alt="Diagramm" title="Groß anzeigen" className="max-w-full max-h-72 cursor-zoom-in" onClick={() => setBildGross(d2Bild.path)} />
+          </div>
+        : <D2Bild code={item.d2} />)}
       {!item.d2 && bilder.map(m => (
         <div key={m.id} className="relative rounded-lg overflow-hidden bg-surface-hover">
           <img src={m.path} alt="" className="w-full h-auto cursor-zoom-in" onClick={() => setBildGross(m.path)} />

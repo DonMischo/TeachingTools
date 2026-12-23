@@ -11,9 +11,13 @@ import { Einordnung, EinordnenWahl, tabName } from "@/components/fragmente/Einor
 vi.mock("@/contexts/ToastContext", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 // Der echte D2-Übersetzer ist WASM — hier reicht ein Bild mit dem Code als Text.
 vi.mock("@/lib/diagramm/d2laufzeit", () => ({
-  zeichne: async (code: string) => ({ svg: `<svg><text>${code}</text></svg>`, formen: [], verbindungen: [] }),
+  zeichne: async (code: string) => ({ svg: `<svg viewBox="0 0 300 120"><text>${code}</text></svg>`, formen: [], verbindungen: [] }),
   fehlerLesen: () => [],
 }));
+
+// jsdom hat keine Leinwand
+const png = vi.hoisted(() => vi.fn(async (_svg: string, _b: number, _h: number) => new Uint8Array([1])));
+vi.mock("@/lib/docx", () => ({ svgZuPng: png }));
 
 const mitQuery = (ui: React.ReactNode) =>
   render(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>);
@@ -54,6 +58,7 @@ describe("KI-Prompt aus Text", () => {
 describe("Workflow", () => {
   it("legt einen Workflow mit Ablauf und D2-Code an", async () => {
     const anlegen = vi.spyOn(api.fragments, "createResearch").mockResolvedValue(workflow());
+    const hochladen = vi.spyOn(api.fragments, "uploadMedia").mockResolvedValue(workflow());
     const zu = vi.fn();
     mitQuery(<WorkflowModal collectionId={1} initial={null} tab="snippets" onClose={zu} />);
     fireEvent.change(screen.getByLabelText("Titel"), { target: { value: "Versuch" } });
@@ -65,6 +70,43 @@ describe("Workflow", () => {
     const [, body] = anlegen.mock.calls[0];
     expect(body).toMatchObject({ art: "workflow", title: "Versuch", text_content: "1. Hypothese", tab: "snippets" });
     expect(body.d2).toContain("start -> schritt -> ende");
+    // das fertige Diagramm kommt als Bild dazu
+    expect(png.mock.calls[0].slice(1)).toEqual([300, 120]);
+    expect(hochladen.mock.calls[0][1].name).toMatch(/^d2-\w+\.png$/);
+  });
+
+  it("zeigt das gespeicherte Bild, ohne D2 zu laden — aber nur, solange es zum Code passt", async () => {
+    vi.spyOn(api.fragments, "updateResearch").mockResolvedValue(workflow());
+    const hochladen = vi.spyOn(api.fragments, "uploadMedia").mockResolvedValue(workflow());
+    hochladen.mockClear();
+    const { unmount } = mitQuery(<WorkflowModal collectionId={1} initial={workflow()} tab="snippets" onClose={() => {}} />);
+    await screen.findByTestId("d2-bild");
+    fireEvent.click(screen.getByText("Speichern"));
+    await waitFor(() => expect(hochladen).toHaveBeenCalled());
+    unmount();
+    const media = [{ id: 3, kind: "image", path: "/bild.png", name: hochladen.mock.calls[0][1].name, order_index: 0 }] as ResearchItemOut["media"];
+
+    const karte = mitQuery(<WorkflowCard item={workflow({ media })} onEdit={() => {}} />);
+    expect(screen.getByAltText("Diagramm").getAttribute("src")).toBe("/bild.png");
+    expect(screen.queryByText("Diagramm wird gezeichnet …")).toBeNull();
+    karte.unmount();
+
+    mitQuery(<WorkflowCard item={workflow({ media, d2: "a -> c" })} onEdit={() => {}} />);
+    expect((await screen.findByTestId("d2-bild")).textContent).toBe("a -> c");
+    expect(screen.queryByAltText("Diagramm")).toBeNull();
+  });
+
+  it("räumt das alte Diagrammbild weg, wenn der Code sich ändert", async () => {
+    vi.spyOn(api.fragments, "updateResearch").mockResolvedValue(workflow());
+    vi.spyOn(api.fragments, "uploadMedia").mockResolvedValue(workflow());
+    const weg = vi.spyOn(api.fragments, "deleteMedia").mockResolvedValue(undefined);
+    const zu = vi.fn();
+    const media = [{ id: 3, kind: "image", path: "/alt.png", name: "d2-alt.png", order_index: 0 }, { id: 4, kind: "image", path: "/foto.png", name: "foto.png", order_index: 1 }] as ResearchItemOut["media"];
+    mitQuery(<WorkflowModal collectionId={1} initial={workflow({ media })} tab="snippets" onClose={zu} />);
+    await screen.findByTestId("d2-bild");
+    fireEvent.click(screen.getByText("Speichern"));
+    await waitFor(() => expect(zu).toHaveBeenCalled());
+    expect(weg.mock.calls).toEqual([[3]]);
   });
 
   it("übernimmt aus einer eingefügten KI-Antwort nur den Code", () => {

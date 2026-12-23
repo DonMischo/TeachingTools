@@ -1,5 +1,7 @@
 """Tests for student import, credential generation, and auth."""
 import io
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -22,6 +24,16 @@ def test_password_deterministic():
     assert generate_password(25) == generate_password(25)
     assert generate_password(1) == generate_password(1)
     assert generate_password(1) != generate_password(2)
+
+
+def test_new_passwords_are_easy_to_type_and_hard_to_guess():
+    from api import password_gen as pg
+    for woerter in (pg._EIGENSCHAFTEN, pg._TIERE):
+        assert len(woerter) == len(set(woerter))
+        assert all(w.isascii() and w.istitle() and len(w) <= 9 for w in woerter)
+    assert len(pg._EIGENSCHAFTEN) * len(pg._TIERE) * 10_000 > 100_000_000
+    assert re.fullmatch(r"[A-Z][a-z]+[A-Z][a-z]+\d{4}", pg.neues_passwort())
+    assert len({pg.neues_passwort() for _ in range(50)}) == 50
 
 
 # ---------------------------------------------------------------------------
@@ -187,7 +199,7 @@ def test_generate_credentials_heals_drifted_password(client, admin_token, db):
     (credentials from an older generator implementation), the endpoint must
     re-issue the password — otherwise it displays a password that can't log in."""
     from api.auth import hash_password, verify_password
-    from api.password_gen import generate_password
+    from api.pw_crypto import decrypt
 
     s = _seed_student(db, "Alt", "Anna", "6a", "weiblich")
     s.username = "a.alt"
@@ -202,26 +214,32 @@ def test_generate_credentials_heals_drifted_password(client, admin_token, db):
     # The displayed password must actually verify against the stored hash now.
     db.refresh(s)
     assert verify_password(row["password"], s.password_hash)
-    assert row["password"] == generate_password(s.password_seed)
+    assert row["password"] == decrypt(s.password_enc)
+    assert s.password_seed is None  # aus dem Seed liesse sich das Passwort errechnen
 
 
-def test_generate_credentials_idempotent(client, admin_token, db):
-    _seed_student(db, "Test", "Person", "7b")
+def test_generate_credentials_returns_only_new_ones(client, admin_token, db):
+    """Das Recht »students« ist delegierbar und reicht ausdruecklich nicht fuer
+    die Klarpasswoerter der Schule (_assert_credential_scope) — auch nicht
+    nebenbei beim Erzeugen fehlender Zugaenge."""
+    kind = _seed_student(db, "Test", "Person", "7b")
     r1 = client.post(
         "/api/students/generate-credentials",
         headers={"Authorization": f"Bearer {admin_token}"},
     )
     first = r1.json()["rows"][0]
 
-    # Second call should return same credentials (deterministic)
+    neu = _seed_student(db, "Neu", "Nele", "7b", "weiblich")
     r2 = client.post(
         "/api/students/generate-credentials",
         headers={"Authorization": f"Bearer {admin_token}"},
     )
-    second = r2.json()["rows"][0]
+    assert [z["id"] for z in r2.json()["rows"]] == [neu.id]
 
-    assert first["username"] == second["username"]
-    assert first["password"] == second["password"]
+    # Das bestehende Konto bleibt, wie es war.
+    login = client.post("/api/auth/login",
+                        json={"username": first["username"], "password": first["password"]})
+    assert login.status_code == 200 and kind.username == first["username"]
 
 
 # ---------------------------------------------------------------------------

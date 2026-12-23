@@ -12,6 +12,15 @@ from api.models import LueckentextSession, Teacher
 from api.auth import create_access_token
 
 
+SCHLUESSEL: dict[int, str] = {}  # Teilnehmer-Id -> export_token vom Beitritt
+
+
+def beigetreten(r) -> int:
+    """Teilnehmer-Id aus der Beitrittsantwort; merkt sich den Schluessel dazu."""
+    SCHLUESSEL[r.json()["id"]] = r.json()["export_token"]
+    return r.json()["id"]
+
+
 def token_for(t: Teacher) -> str:
     return create_access_token({"sub": str(t.id), "type": "teacher"})
 

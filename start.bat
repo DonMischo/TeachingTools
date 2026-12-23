@@ -5,7 +5,17 @@ setlocal EnableDelayedExpansion
 if not exist .env (
     echo Creating .env from .env.example ...
     copy .env.example .env >nul
-    echo Done. For a random SECRET_KEY and database password run install.bat instead.
+    echo Done. For a random database password run install.bat instead.
+    echo.
+)
+
+:: The default SECRET_KEY is public, anyone could forge logins with it: replace it
+:: (same as install.ps1). The old one stays as SECRET_KEY_ALT, so the API can
+:: re-encrypt stored passwords on its next start.
+findstr /b /c:"SECRET_KEY=change-me-in-production" .env >nul 2>&1
+if %ERRORLEVEL% equ 0 (
+    powershell -NoProfile -Command "$p=(Resolve-Path .env).Path; $b=New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); $k=-join($b | ForEach-Object { $_.ToString('x2') }); $t=[IO.File]::ReadAllText($p) -replace '(?m)^SECRET_KEY=change-me-in-production', ('SECRET_KEY=' + $k); if ($t -notmatch '(?m)^SECRET_KEY_ALT=') { $t=$t.TrimEnd() + [char]10 + 'SECRET_KEY_ALT=change-me-in-production' + [char]10 }; [IO.File]::WriteAllText($p, $t)"
+    echo New random SECRET_KEY written to .env. Everyone logs in once more.
     echo.
 )
 
