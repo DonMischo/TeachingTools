@@ -140,6 +140,13 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "mikroskop", name: "🔬 Mikroskop",
+    eintraege: [
+      { quelle: "Aufnahmen von Wiese, Baum, Zweig, Blatt und Rasierklinge", urheber: "eigene Bilder, mit Blender berechnet", lizenz: "eigenes Werk, ohne fremde Modelle oder Texturen",
+        verwendung: "public/mikroskop; Skripte in scripts/mikroskop. Die Pixelbilder ab der Schnittfläche zeichnet eigener Code (lib/mikroskop)" },
+    ],
+  },
+  {
     slug: "baum", name: "🌳 Baumleben",
     eintraege: [
       { quelle: "Wikimedia Commons", urheber: "verschiedene (Nachweis an jedem Bild)", lizenz: "gemeinfrei, CC0, CC BY, CC BY-SA", url: "https://commons.wikimedia.org/", verwendung: "30 Baumfotos (Wikidata-Hauptbild je Art), verkleinert; Urheber und Lizenz in src/lib/baum/credits.ts und unter jedem Bild" },
