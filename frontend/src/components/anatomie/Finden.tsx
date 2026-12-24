@@ -56,7 +56,7 @@ function Spiel({ schichten, bereich, passend }: Props) {
     setGezeigt(null);
     setLeer(false);
     if (neu.nr >= neu.fragen.length) {
-      melden.geloest("finden", neu.punkte >= 0.7 * neu.fragen.length, `${bereich}: ${punktZahl(neu.punkte)} von ${neu.fragen.length} gefunden`);
+      melden.geloest("finden", neu.punkte >= 0.7 * neu.fragen.length, `${bereich}: ${punktZahl(neu.punkte)} von ${neu.fragen.length} gefunden${neu.verfehlt.length ? `, verfehlt: ${neu.verfehlt.map(wort).join(", ")}` : ""}`);
     } else {
       flaeche.current?.querySelector<HTMLElement>('[role="application"]')?.focus({ preventScroll: true });
     }

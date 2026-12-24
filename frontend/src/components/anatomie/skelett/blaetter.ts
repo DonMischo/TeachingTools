@@ -1,13 +1,17 @@
-/** Reiter »Skelett« der Sim »Anatomie«: alle Knochen zum Antippen, Gelenke in Bewegung und das Spiel dazu. */
+/** Reiter »Skelett« der Sim »Anatomie«: alle Knochen zum Antippen, Gelenke in Bewegung, Puzzle und Spiele. */
 import type { BlattEintrag } from "../Blaetter";
 import Aufbau from "./Aufbau";
 import Finden from "./Finden";
 import Gelenk from "./Gelenk";
 import Gelenkarten from "./Gelenkarten";
+import Puzzle from "./Puzzle";
+import Roentgen from "./Roentgen";
 
 export const SKELETT: BlattEintrag[] = [
   { id: "aufbau", titel: "🦴 Knochen", Blatt: Aufbau },
   { id: "gelenk", titel: "🦵 Ellenbogen und Knie", Blatt: Gelenk },
   { id: "gelenkarten", titel: "⚙️ Gelenkarten", Blatt: Gelenkarten },
+  { id: "puzzle", titel: "🧩 Skelett zusammensetzen", Blatt: Puzzle },
+  { id: "roentgen", titel: "🩻 Röntgen-Detektiv", Blatt: Roentgen },
   { id: "finden", titel: "🎯 Finde es!", Blatt: Finden },
 ];

@@ -89,7 +89,7 @@ describe("Finde es!", () => {
     weiter();
     expect(screen.getByRole("heading", { name: "1 von 2 Punkten" })).toBeInTheDocument();
     expect(melden.geloest).toHaveBeenCalledTimes(1);
-    expect(melden.geloest).toHaveBeenCalledWith("finden", false, "Probe: 1 von 2 gefunden");
+    expect(melden.geloest).toHaveBeenCalledWith("finden", false, `Probe: 1 von 2 gefunden, verfehlt: ${wort(id)}`);
     fireEvent.click(screen.getByRole("button", { name: wort(id) }));
     expect(screen.getByText(teil(id).text)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Neue Runde" }));

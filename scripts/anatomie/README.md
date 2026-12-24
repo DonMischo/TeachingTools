@@ -95,6 +95,31 @@ python -I scripts\anatomie\gelenke.py --ein D:\bodyparts3d\roh-gelenke --obj D:\
 python -I scripts\anatomie\wege.py --bilder frontend\src\lib\anatomie\adern\bilder --aus frontend\src\lib\anatomie\reise\wege.json
 ```
 
+### Skelett zusammensetzen
+
+`puzzle.py ansichten` rechnet aus `ansichten.json` für jedes der 77 Stücke einen Ausschnitt mit genau derselben Kamera wie im fertigen Bild. Nach `rendern.py` und `pixeln.py` schneidet `puzzle.py packen` sie zu und schreibt je Bausatz eine Datei, von hinten nach vorn. Die Ausgabe nennt, wie viele Punkte des fertigen Bildes von keinem Stück bedeckt sind: nur im Schädel, die kleinen Knochen der Augenhöhle.
+
+```powershell
+python -I scripts\anatomie\puzzle.py ansichten --obj D:\bodyparts3d\obj --obj D:\bodyparts3d\zaehne --aus D:\bodyparts3d\puzzle
+& $blender --background --factory-startup --python-exit-code 1 --python scripts\anatomie\rendern.py -- `
+  --obj D:\bodyparts3d\obj --obj D:\bodyparts3d\zaehne --teile scripts\anatomie\teile.json --teile D:\bodyparts3d\puzzle\teile-puzzle.json `
+  --ansichten D:\bodyparts3d\puzzle\ansichten-puzzle.json --aus D:\bodyparts3d\puzzle\roh --ueber 4 --proben 16
+python scripts\anatomie\pixeln.py --ein D:\bodyparts3d\puzzle\roh --rampen frontend\src\lib\anatomie\rampen.json `
+  --korrekturen scripts\anatomie\korrekturen.json --aus D:\bodyparts3d\puzzle\bilder --vorschau D:\bodyparts3d\puzzle\vorschau
+Copy-Item D:\bodyparts3d\puzzle\ansichten-puzzle.json D:\bodyparts3d\puzzle\bilder
+python -I scripts\anatomie\puzzle.py packen --ein D:\bodyparts3d\puzzle\bilder `
+  --brett frontend\src\lib\anatomie\skelett\bilder --aus frontend\src\lib\anatomie\puzzle\bilder
+```
+
+### Röntgen-Detektiv
+
+`roentgen.py` rechnet ohne Blender (nur numpy, unter einer Minute) für jeden Bildpunkt aus, wie viel Gewebe der Strahl durchquert. Bei Knochen ist die äußere Rinde dicht und das Innere schwammig, deshalb leuchten die Ränder. Knorpel und Bandscheiben fehlen, weil Röntgenstrahlen fast ungehindert hindurchgehen. Die Fälle stehen oben im Skript. Ausgabe: je Fall und Blickrichtung `{ breite, hoehe, mm, daten }`, `daten` ist base64 über zlib mit einem Byte je Punkt (0 bis 15).
+
+```powershell
+python -I scripts\anatomie\roentgen.py --obj D:\bodyparts3d\obj --obj D:\bodyparts3d\zaehne --obj D:\bodyparts3d\organe --obj D:\bodyparts3d\nachbau-organe `
+  --aus frontend\src\lib\anatomie\roentgen\bilder.json --vorschau D:\bodyparts3d\roentgen
+```
+
 ### Schalter
 
 `--nur <Ansicht>` (mehrfach möglich; auch ein einzelnes Bild `<Ansicht>-<Schicht>`) rendert nur einzelne Ansichten, `--ueber 4` rendert viermal so schnell wie die Vorgabe 8. Die Bilder im Repo sind mit 4 gerendert, ein Unterschied ist kaum zu sehen. `--proben 16` halbiert die Zeit für das Licht. `--teile` und `--obj` dürfen mehrfach stehen: Spätere Tabellen überschreiben frühere, `null` nimmt eine Datei heraus. `pixeln.py` verarbeitet alles, was im Ordner `--ein` liegt.
