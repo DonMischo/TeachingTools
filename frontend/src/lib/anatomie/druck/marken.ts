@@ -6,13 +6,25 @@ import type { Klasse, PixelBild } from "../typen";
 /** Teil mit Anker (in Bildpunkten) und Größe seines größten Flecks; `nr` zählt von oben nach unten. */
 export type Marke = { id: string; x: number; y: number; punkte: number; nr: number };
 
+/** So viel Muskelfleisch muss zu sehen sein, damit das Schild dort sitzt. */
+export const FLEISCH = 60;
+
+/** Anker im Muskelfleisch statt auf der hellen Sehne: Die äußere Bauchsehne hielte man sonst für den Muskel darunter. */
+function fleischAnker(bild: PixelBild) {
+  const { sehne } = bild;
+  if (!sehne?.includes(1)) return new Map<number, ReturnType<typeof flecken>[number]>();
+  return new Map(flecken({ ...bild, ids: bild.ids.map((id, i) => sehne[i] ? 0 : id) }).filter(f => f.punkte >= FLEISCH).map(f => [f.nr, f]));
+}
+
 export function marken(bild: PixelBild, klasse: Klasse, ab = 0, ohne?: string[]): Marke[] {
   const jeTeil = new Map<string, ReturnType<typeof flecken>[number]>();
   for (const f of flecken(bild)) {
     const id = bild.teile[f.nr - 1].teil;
     if (teil(id).klasse <= klasse && !ohne?.includes(id) && f.punkte >= ab && f.punkte > (jeTeil.get(id)?.punkte ?? 0)) jeTeil.set(id, f);
   }
-  return [...jeTeil].map(([id, f]) => ({ id, x: f.ankerX + 0.5, y: f.ankerY + 0.5, punkte: f.punkte }))
+  const fleisch = fleischAnker(bild);
+  return [...jeTeil].map(([id, f]) => ({ id, anker: fleisch.get(f.nr) ?? f, punkte: f.punkte }))
+    .map(({ id, anker, punkte }) => ({ id, x: anker.ankerX + 0.5, y: anker.ankerY + 0.5, punkte }))
     .sort((a, b) => a.y - b.y || a.x - b.x)
     .map((m, i) => ({ ...m, nr: i + 1 }));
 }

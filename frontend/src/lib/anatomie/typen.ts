@@ -55,7 +55,11 @@ export type IdBild = {
 };
 
 /** Fertiges Pixelbild: Farben (RGBA) und Nummern liegen Punkt auf Punkt. */
-export type PixelBild = IdBild & { farben: Uint8ClampedArray };
+export type PixelBild = IdBild & {
+  farben: Uint8ClampedArray;
+  /** 1, wo ein Muskel als Sehne zu sehen ist (nur gerenderte Bilder) */
+  sehne?: Uint8Array;
+};
 
 /** Frage zum Antippen (components/anatomie/Fragen.tsx) */
 export type Frage = {

@@ -48,12 +48,14 @@ export async function entpacke({ breite, hoehe, teile, gewebe, daten }: Gerender
   const { ids, werte } = await entpackeNummern(daten, breite * hoehe);
   let p = 0;
   const farben = new Uint8ClampedArray(ids.length * 4);
+  const sehne = new Uint8Array(ids.length);
   ids.forEach((id, i) => {
     if (!id) return;
     const ton = werte[p++];
+    if (ton >= SEHNE) sehne[i] = 1;
     tupfe(farben, i, ton >= SEHNE ? "sehne" : gewebe[id - 1] as Rampenname, ton % SEHNE);
   });
-  return { breite, hoehe, teile, ids, farben };
+  return { breite, hoehe, teile, ids, farben, sehne };
 }
 
 export function idBei(bild: IdBild, x: number, y: number): number {

@@ -1,7 +1,8 @@
 /** Gerenderte Bilder der Muskeln: jeder sichtbare Punkt hat einen Namen, jeder Muskel ist irgendwo zu sehen. */
 import { statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { nummern } from "@/lib/anatomie/bild";
+import { idBei, nummern } from "@/lib/anatomie/bild";
+import { FLEISCH, marken } from "@/lib/anatomie/druck/marken";
 import { ansichtVon, GRUPPEN, gruppeVon, ladeAnsicht, spielbar, TEILE_MUSKELN, wo, zielVon, type SchichtBild } from "@/lib/anatomie/muskeln/ansichten";
 import { teil } from "@/lib/anatomie/teile";
 import type { PixelBild } from "@/lib/anatomie/typen";
@@ -117,5 +118,27 @@ describe("Gruppen der Muskeln", () => {
       const mit = s.bild.teile.map(t => t.teil).filter(id => !s.ohne.includes(id));
       expect(mit.every(id => (s.name === "Knochen" ? teil(id).system === "skelett" : TEILE_MUSKELN.includes(teil(id)))), s.id).toBe(true);
     }
+  });
+});
+
+describe("Schilder an den Muskeln", () => {
+  it("sitzen im eigenen Teil und im Fleisch statt auf der Sehne, sobald genug Fleisch zu sehen ist", () => {
+    const falsch: string[] = [];
+    let geprueft = 0;
+    for (const { bild, id } of [...bilder.values()].flat()) {
+      const { sehne, ids, breite, teile } = bild;
+      const fleisch = new Uint32Array(teile.length + 1);
+      ids.forEach((nr, i) => { if (!sehne![i]) fleisch[nr]++; });
+      for (const m of marken(bild, 10)) {
+        const x = Math.floor(m.x), y = Math.floor(m.y), nr = idBei(bild, x, y);
+        if (teile[nr - 1]?.teil !== m.id) falsch.push(`${id}: ${m.id} daneben`);
+        else if (fleisch[nr] >= FLEISCH) {
+          geprueft++;
+          if (sehne![y * breite + x]) falsch.push(`${id}: ${m.id} auf der Sehne`);
+        }
+      }
+    }
+    expect(falsch).toEqual([]);
+    expect(geprueft).toBeGreaterThan(500);
   });
 });
