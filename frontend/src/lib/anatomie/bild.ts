@@ -1,65 +1,52 @@
 /**
  * Ebenen-Werkzeug der Sim »Anatomie«: reine Funktionen auf dem ID-Bild (kein DOM).
- * Packen, Antippen, Flecken mit Anker, Hervorheben, Linse und Beschriftungsspalten.
+ * Entpacken, Antippen, Flecken mit Anker, Hervorheben, Linse und Beschriftungsspalten.
  */
 import { tupfe, type Rampenname } from "./stil";
 import type { IdBild, PixelBild, Seite, TeilImBild } from "./typen";
 
 /**
- * Gepacktes ID-Bild. `laeufe` ist base64 über eine Folge von Läufen; je Lauf zwei LEB128-Zahlen
- * (7 Bit je Byte, niederwertige zuerst, oberstes Bit = es folgt noch eins): Nummer, dann Länge.
- * Die Läufe gehen zeilenweise von oben links und über Zeilenenden hinweg; ihre Längen ergeben
- * zusammen breite × hoehe. Ein Python-Skript (scripts/anatomie/) schreibt später dasselbe Format.
+ * Gerendertes Bild, wie es `scripts/anatomie/pixeln.py` schreibt. `daten` ist base64 über zlib-gepackte Bytes:
+ * erst Läufe, je Lauf zwei LEB128-Zahlen (7 Bit je Byte, niederwertige zuerst, oberstes Bit = es folgt noch
+ * eins): Nummer, dann Länge. Sie gehen zeilenweise von oben links über Zeilenenden hinweg und ergeben zusammen
+ * breite × hoehe. Danach ein Byte je belegtem Bildpunkt: die Tonstufe (0 = Umriss, 5 = hellster Ton), plus 6,
+ * wenn dort Sehne statt des Gewebes aus `gewebe` liegt.
  *
  * Kein PNG: Manche Browser (Brave) verfälschen aus einem Canvas zurückgelesene Pixel leicht,
  * Nummern dürfen deshalb nie aus einem Bild kommen.
  */
-export type GepacktesBild = { breite: number; hoehe: number; teile: TeilImBild[]; laeufe: string };
+export type GerendertesBild = {
+  breite: number; hoehe: number; teile: TeilImBild[];
+  /** Farbrampe je Teil */
+  gewebe: string[];
+  daten: string;
+};
 
-/** Punkte eines gerenderten Bildes (scripts/anatomie/pixeln.py): dazu je Teil die Farbrampe und je Pixel die Tonstufe. */
-export type GerendertesBild = GepacktesBild & { gewebe: string[]; toene: string };
+const SEHNE = 6;
 
-export function packe(bild: IdBild): GepacktesBild {
-  const bytes: number[] = [];
-  const zahl = (n: number) => {
-    for (; n > 127; n >>>= 7) bytes.push((n & 127) | 128);
-    bytes.push(n);
-  };
-  const { ids, breite, hoehe, teile } = bild;
-  for (let i = 0, j = 0; i < ids.length; i = j) {
-    for (j = i + 1; j < ids.length && ids[j] === ids[i]; j++);
-    zahl(ids[i]);
-    zahl(j - i);
-  }
-  return { breite, hoehe, teile, laeufe: btoa(bytes.map(b => String.fromCharCode(b)).join("")) };
-}
-
-export function entpacke(g: GepacktesBild): IdBild {
-  const roh = atob(g.laeufe);
+export async function entpacke({ breite, hoehe, teile, gewebe, daten }: GerendertesBild): Promise<PixelBild> {
+  const strom = new DecompressionStream("deflate");
+  const w = strom.writable.getWriter();
+  void w.write(Uint8Array.from(atob(daten), c => c.charCodeAt(0))).then(() => w.close(), () => {});
+  const roh = new Uint8Array(await new Response(strom.readable).arrayBuffer());
   let p = 0;
   const zahl = () => {
     let n = 0, b: number, stelle = 0;
-    do { b = roh.charCodeAt(p++); n |= (b & 127) << stelle; stelle += 7; } while (b & 128);
+    do { b = roh[p++]; n |= (b & 127) << stelle; stelle += 7; } while (b & 128);
     return n;
   };
-  const ids = new Uint16Array(g.breite * g.hoehe);
-  for (let i = 0; p < roh.length;) {
+  const ids = new Uint16Array(breite * hoehe);
+  for (let i = 0; i < ids.length;) {
     const id = zahl(), laenge = zahl();
     ids.fill(id, i, i += laenge);
   }
-  return { breite: g.breite, hoehe: g.hoehe, teile: g.teile, ids };
-}
-
-/** Gerendertes Bild mit Farben: `toene` hat zwei Pixel je Byte (der erste im oberen Halbbyte), 0 = Umriss, 5 = hellster Ton. */
-export function entpackeFarbig(g: GerendertesBild): PixelBild {
-  const bild = entpacke(g), roh = atob(g.toene);
-  const farben = new Uint8ClampedArray(bild.ids.length * 4);
-  bild.ids.forEach((id, i) => {
+  const farben = new Uint8ClampedArray(ids.length * 4);
+  ids.forEach((id, i) => {
     if (!id) return;
-    const ton = (roh.charCodeAt(i >> 1) >> (i % 2 ? 0 : 4)) & 15;
-    tupfe(farben, i, g.gewebe[id - 1] as Rampenname, ton);
+    const ton = roh[p++];
+    tupfe(farben, i, ton >= SEHNE ? "sehne" : gewebe[id - 1] as Rampenname, ton % SEHNE);
   });
-  return { ...bild, farben };
+  return { breite, hoehe, teile, ids, farben };
 }
 
 export function idBei(bild: IdBild, x: number, y: number): number {

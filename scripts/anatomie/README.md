@@ -7,7 +7,7 @@ Zwei Stufen (Plan: `docs/plan-anatomie.md`, Abschnitt 4):
 
 ## Modell
 
-BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (diese Nennung verlangt die [Lizenzseite](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)). Gebraucht werden `partof_BP3D_4.0_obj_99.zip` (62 MB) und für die 28 Zähne `isa_BP3D_4.0_obj_99.zip` (136 MB), beide von https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/. Aus dem zweiten Archiv nur `FJ1254.obj` bis `FJ1281.obj` in einen eigenen Ordner entpacken: Viele Dateien stehen in beiden Archiven. Die Archive liegen **außerhalb des Repos**. Vor dem Herunterladen nachfragen. In einen eigenen, leeren Ordner entpacken und als nicht vertrauenswürdig behandeln: Die OBJ-Dateien werden nur mit Blenders OBJ-Importer gelesen, Materialien werden verworfen.
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (diese Nennung verlangt die [Lizenzseite](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)). Gebraucht werden `partof_BP3D_4.0_obj_99.zip` (62 MB) und für die 28 Zähne `isa_BP3D_4.0_obj_99.zip` (136 MB), beide von https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/. Aus dem zweiten Archiv nur `FJ1254.obj` bis `FJ1281.obj` in einen eigenen Ordner entpacken und die Dateien aus `muskeln.json` in einen weiteren: Viele Dateien stehen in beiden Archiven. Steht ein Dateiname in mehreren Ordnern, zählt der erste. Die Archive liegen **außerhalb des Repos**. Vor dem Herunterladen nachfragen. In einen eigenen, leeren Ordner entpacken und als nicht vertrauenswürdig behandeln: Die OBJ-Dateien werden nur mit Blenders OBJ-Importer gelesen, Materialien werden verworfen.
 
 Einheit Millimeter; x = links am Körper, y = hinten (vorn ist negativ), z = oben.
 
@@ -22,7 +22,28 @@ python scripts\anatomie\pixeln.py --ein D:\bodyparts3d\roh --rampen frontend\src
   --wo frontend\src\lib\anatomie\skelett\wo.json --vorschau D:\bodyparts3d\vorschau
 ```
 
-`--nur <Ansicht>` (mehrfach möglich) rendert nur einzelne Ansichten, `--ueber 4` rendert viermal so schnell wie die Vorgabe 8. Die Bilder im Repo sind mit 4 gerendert, ein Unterschied ist kaum zu sehen. `pixeln.py` verarbeitet alles, was im Ordner `--ein` liegt.
+### Muskeln
+
+28 Muskeln fehlen in BodyParts3D (Gesicht, Kaumuskeln, breiter Rückenmuskel, Bauchwand und einige kleine). `nachbau.py` baut sie aus Faserbündeln von Ursprung zu Ansatz auf den Knochen des Modells, vereinfacht, und schreibt sie als `NB-*.obj` samt Tabelle `muskeln-nachbau.json`. Dieselben Muskeln stehen in `NACHGEBAUT` in `frontend/src/lib/anatomie/muskeln.ts`, damit die Seite es dazusagt.
+
+```powershell
+& $blender --background --factory-startup --python-exit-code 1 --python scripts\anatomie\nachbau.py -- `
+  --knochen D:\bodyparts3d\obj --zaehne D:\bodyparts3d\zaehne --muskeln D:\bodyparts3d\muskeln `
+  --aus D:\bodyparts3d\nachbau --tabelle scripts\anatomie\muskeln-nachbau.json
+& $blender --background --factory-startup --python-exit-code 1 --python scripts\anatomie\rendern.py -- `
+  --obj D:\bodyparts3d\obj --obj D:\bodyparts3d\zaehne --obj D:\bodyparts3d\muskeln --obj D:\bodyparts3d\nachbau `
+  --teile scripts\anatomie\teile.json --teile scripts\anatomie\muskeln.json --teile scripts\anatomie\muskeln-nachbau.json `
+  --ansichten scripts\anatomie\ansichten-muskeln.json --aus D:\bodyparts3d\roh-muskeln --ueber 4 --proben 16
+python scripts\anatomie\pixeln.py --ein D:\bodyparts3d\roh-muskeln --rampen frontend\src\lib\anatomie\rampen.json `
+  --korrekturen scripts\anatomie\korrekturen.json --aus D:\bodyparts3d\bilder-muskeln --buendel `
+  --wo frontend\src\lib\anatomie\muskeln\wo.json --vorschau D:\bodyparts3d\vorschau
+```
+
+Danach die 23 Dateien aus `bilder-muskeln` nach `frontend\src\lib\anatomie\muskeln\bilder` kopieren. Alle 110 Bilder brauchen auf einem Rechner mit 12 Kernen etwa 25 Minuten. Nur ein Blender auf einmal laufen lassen.
+
+### Schalter
+
+`--nur <Ansicht>` (mehrfach möglich; auch ein einzelnes Bild `<Ansicht>-<Schicht>`) rendert nur einzelne Ansichten, `--ueber 4` rendert viermal so schnell wie die Vorgabe 8. Die Bilder im Repo sind mit 4 gerendert, ein Unterschied ist kaum zu sehen. `--proben 16` halbiert die Zeit für das Licht. `--teile` und `--obj` dürfen mehrfach stehen: Spätere Tabellen überschreiben frühere, `null` nimmt eine Datei heraus. `pixeln.py` verarbeitet alles, was im Ordner `--ein` liegt.
 
 ## Dateien
 
@@ -31,6 +52,8 @@ python scripts\anatomie\pixeln.py --ein D:\bodyparts3d\roh --rampen frontend\src
 ```json
 { "FJ3200": { "teil": "femur", "seite": "links", "gewebe": "knochen" } }
 ```
+
+Muskeln haben dazu `schicht` (1 = außen … 5 = am tiefsten, auch 2.5 und 3.5; 4 auch Kehlkopf und Luftröhre, 6 = Augen, Ohren, Nasenknorpel; ohne Angabe Knochen) und `sehne` (Anteil: die dünnsten Stellen dieses Netzes gelten als Sehne). Eigene Dateien für Sehnen haben `"gewebe": "sehne"` und dasselbe `teil` wie der Muskel.
 
 `teil` ist die lateinische Kennung in kebab-case, `seite` ist `links`, `rechts` oder `null` (Mitte), `gewebe` ein Schlüssel aus `rampen.json`.
 
@@ -45,13 +68,17 @@ python scripts\anatomie\pixeln.py --ein D:\bodyparts3d\roh --rampen frontend\src
 | `breite`, `hoehe`, `rand` | Pixelraster und freier Rand |
 | `drehung` | optional `[rx, ry, rz]` in Grad, dreht die gewählten Teile um ihre Mitte |
 | `mmProPixel` | optional fester Maßstab, sonst eingepasst |
+| `mitte` | optional `[x, y, z]`: Punkt des Modells in der Bildmitte, mit `mmProPixel` ein fester Ausschnitt |
+| `tiefe` | optional `[von, bis]`: zeigt nur, was in Blickrichtung so weit (mm) vor oder hinter `mitte` liegt |
+| `schichten` | optional: je Zahl ein Bild `<id>-<Zahl>` mit allem ab dieser `schicht`, dazu die Knochen; 0 = nur Knochen |
+| `weg` | optional `{ "3": ["mandibula"] }`: in dieser Schicht weggelassene Teile |
 | `kante` | optional: ab welchem Tiefensprung (mm) innerhalb eines Teils eine Innenlinie entsteht (Vorgabe 6, mindestens 2 Pixelbreiten) |
 
 Bildrichtungen: Bei `vorn` liegt die linke Körperseite **rechts** im Bild. `schaedel-seite` nimmt `links`: Die Kamera steht an der linken Körperseite, das Gesicht schaut im Bild nach **links**. Bei `oben` und `unten` zeigt die Körpervorderseite im Bild nach oben.
 
 Das Modell steht aufrecht, die Handflächen zeigen nach vorn. `drehung` stellt die Finger nach oben und dreht den Fuß gerade.
 
-`wo.json` schreibt `pixeln.py` mit `--wo`: Teil → Ansichten, in denen es mindestens 12 Pixel groß ist, die größte zuerst. Nur mit allen Ansichten im Ordner `--ein` aufrufen.
+`wo.json` schreibt `pixeln.py` mit `--wo`: Teil → Ansichten, in denen es mindestens 12 Pixel groß ist, die größte zuerst. Nur mit allen Ansichten im Ordner `--ein` aufrufen. Mit `--buendel` stehen dort Bilder `<Ansicht>-<Schicht>`, je Ansicht nur die Schicht, in der das Teil am größten ist.
 
 **`korrekturen.json`**: je Ansicht eine Liste, zuletzt und in dieser Reihenfolge angewendet. Nie im Ergebnis malen.
 
@@ -65,12 +92,12 @@ Das Modell steht aufrecht, die Handflächen zeigen nach vorn. `drehung` stellt d
 
 `seite` weglassen bei Teilen der Mitte, `teil: null` löscht, `ton` 0 ist der Umriss und 5 der hellste Ton. Ein neues Teil bekommt das Gewebe aus `gewebe` (Vorgabe `knochen`).
 
-**Ergebnis `<ansicht>.json`**: `{ breite, hoehe, teile, gewebe, laeufe, toene }`. Nummer 1 ist `teile[0]`, 0 ist leer. `laeufe` (base64): Läufe zeilenweise über das ganze Bild, je zwei LEB128-Zahlen (Nummer, Länge). `toene` (base64): zwei Pixel je Byte, der erste im oberen Halbbyte. Gleiche Eingabe gibt byte-gleiche Ausgabe.
+**Ergebnis `<ansicht>.json`**: `{ breite, hoehe, teile, gewebe, daten }`. Nummer 1 ist `teile[0]`, 0 ist leer. `daten` ist base64 über zlib: erst Läufe zeilenweise über das ganze Bild, je zwei LEB128-Zahlen (Nummer, Länge), dann je belegtem Pixel ein Byte mit dem Ton, plus 6 bei Sehne. Der Browser entpackt es in `entpacke()` (`frontend/src/lib/anatomie/bild.ts`). Mit `--buendel` ist die Datei eine Liste der Schichten von außen nach innen, jede dazu mit `schicht`. Gleiche Eingabe gibt byte-gleiche Ausgabe.
 
 ## Neue Ansicht oder Korrektur
 
 Ansicht: Eintrag in `ansichten.json`, mit `--nur <id>` rendern, `pixeln.py` laufen lassen, die 4×-Vorschau ansehen. Die Tabelle am Ende warnt vor Teilen unter 12 Pixeln. Korrektur: Koordinaten in der 1×-Vorschau ablesen, in `korrekturen.json` eintragen, nur `pixeln.py` neu laufen lassen.
 
-Vereinzelte Mischfarben, die Blender an Kanten ins ID-Bild setzt, übergeht `pixeln.py`. Bei mehr als 0,01 % bricht es ab: Dann stimmt eine Einstellung nicht.
+Vereinzelte Mischfarben, die Blender an Kanten ins ID-Bild setzt, übergeht `pixeln.py`. Bei mehr als 0,1 % bricht es ab: Dann stimmt eine Einstellung nicht.
 
 Die Stellschrauben (Rasterung, Schärfe, Gamma, Schwellen) stehen oben in `pixeln.py`, Licht und Umgebung oben in `rendern.py`.

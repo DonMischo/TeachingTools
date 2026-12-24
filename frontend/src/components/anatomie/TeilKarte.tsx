@@ -1,6 +1,7 @@
 "use client";
-/** Karte zum gewählten Teil: Namen, System, wie oft im Körper und wozu es da ist. */
+/** Karte zum gewählten Teil: Namen, System, wie oft im Körper und wozu es da ist; bei Muskeln auch, wo er zieht. */
 import { KNOCHEN } from "@/lib/anatomie/knochen";
+import { NACHGEBAUT } from "@/lib/anatomie/muskeln";
 import { name, SYSTEM_NAME, teil } from "@/lib/anatomie/teile";
 import type { TeilImBild } from "@/lib/anatomie/typen";
 import { useEinstellungen } from "./Einstellungen";
@@ -20,6 +21,17 @@ export function TeilKarte({ gewaehlt }: { gewaehlt: TeilImBild | null }) {
       {/* Gezählt wird nur bei Knochen: Haarzellen oder Wimpern gibt es je Seite viele. */}
       {t.anzahl === 2 && <p className="text-sm font-bold">{KNOCHEN.includes(t) ? "2 × im Körper (links und rechts)" : "Auf beiden Seiten"}</p>}
       <p className="text-sm">{t.text}</p>
+      {t.muskel && (
+        <>
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 text-sm mt-1">
+            <dt className="font-bold">Ursprung</dt><dd>{t.muskel.ursprung}</dd>
+            <dt className="font-bold">Ansatz</dt><dd>{t.muskel.ansatz}</dd>
+            <dt className="font-bold">Bewegung</dt><dd>{t.muskel.bewegung}</dd>
+          </dl>
+          <p className="text-xs text-muted">Der Muskel zieht den Ansatz zum Ursprung.</p>
+        </>
+      )}
+      {NACHGEBAUT.has(t.id) && <p className="text-xs text-muted">In den Muskelbildern vereinfacht nachgebaut: Dieser Muskel fehlt im 3D-Modell.</p>}
     </section>
   );
 }

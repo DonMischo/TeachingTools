@@ -2,9 +2,10 @@
  * Das Skelett der Sim »Anatomie«: 17 gerenderte Ansichten (scripts/anatomie), nach Körperregion gruppiert.
  * Jedes Bild ist ein eigener Brocken und wird erst geladen, wenn es gebraucht wird.
  */
-import { entpackeFarbig, type GerendertesBild } from "../bild";
+import { entpacke, type GerendertesBild } from "../bild";
+import { einmal } from "../einmal";
 import { teil } from "../teile";
-import type { Klasse, PixelBild } from "../typen";
+import type { Klasse } from "../typen";
 import { ZAEHNE } from "../zaehne";
 import WO from "./wo.json";
 
@@ -18,8 +19,8 @@ export type Ansicht = {
 };
 export type Gruppe = { id: string; name: string; ansichten: Ansicht[] };
 
-const VORN = "Du siehst den Menschen von vorn: Seine linke Seite liegt rechts im Bild.";
-const HINTEN = "Du siehst den Menschen von hinten: Seine linke Seite liegt links im Bild.";
+export const VORN = "Du siehst den Menschen von vorn: Seine linke Seite liegt rechts im Bild.";
+export const HINTEN = "Du siehst den Menschen von hinten: Seine linke Seite liegt links im Bild.";
 
 const ZAHN_IDS = ZAEHNE.map(t => t.id);
 const WEISHEIT = "Weisheitszähne hat das Modell nicht; mit ihnen wären es 32 statt 28 Zähne.";
@@ -81,18 +82,8 @@ const BILDER: Record<string, () => Promise<{ default: unknown }>> = {
   "becken-vorn": () => import("./bilder/becken-vorn.json"),
 };
 
-const fertig = new Map<string, Promise<PixelBild>>();
 /** Lädt und entpackt eine Ansicht, jede nur einmal. */
-export function ladeAnsicht(id: string): Promise<PixelBild> {
-  let b = fertig.get(id);
-  if (!b) {
-    b = BILDER[id]().then(m => entpackeFarbig(m.default as GerendertesBild));
-    fertig.set(id, b);
-    // Ohne Netz gescheitert: beim nächsten Mal neu versuchen.
-    b.catch(() => fertig.delete(id));
-  }
-  return b;
-}
+export const ladeAnsicht = einmal(id => BILDER[id]().then(m => entpacke(m.default as GerendertesBild)));
 
 /** Wie viele Teile dieser Gruppe sind für die Klasse beschriftet? Zu wenige lohnen kein Spiel. */
 export const spielbar = (g: Gruppe, klasse: Klasse) =>

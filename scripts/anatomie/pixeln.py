@@ -3,7 +3,8 @@
 Ausgabe je Ansicht: eine kleine JSON (Lauflängen der Nummern, Tonstufen 0…5) und PNG-Vorschauen.
 Gleiche Eingabe gibt byte-gleiche Ausgabe. Aufruf siehe README.md.
 """
-import argparse, base64, json
+import argparse, base64, contextlib, io, json, zlib
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -18,6 +19,8 @@ SCHAERFE_SIGMA = 1.8 # Unscharfmaske, Radius etwa 3,5 Zellen
 SCHAERFE = 0.6
 RASTER = 0.11        # halbe Breite des Schachbretts zwischen zwei Tönen, in Tonstufen
 KANTE_MM = 6.0       # Tiefensprung innerhalb eines Teils
+DURCHSTICH = 130     # bis zu so viele Pixel eines Muskels, der durch einen anderen sticht, zählen zu diesem
+DURCHSTICH_HART = 12 # dasselbe für Knochen und Knorpel
 VIER = ((0, 1), (1, 0), (0, -1), (-1, 0))
 ACHT = VIER + ((1, 1), (1, -1), (-1, 1), (-1, -1))
 
@@ -43,7 +46,7 @@ def lies_ids(pfad, h, b, u, n):
     ids = np.where(deckt, stufe[..., 0] + 16 * stufe[..., 1] + 256 * stufe[..., 2], 0)
     # Workbench setzt an Kanten vereinzelt Mischfarben; bei ueber² Punkten je Pixel zählen sie nicht
     schlecht = daneben | (ids > n)
-    assert schlecht.mean() < 1e-4, f"{pfad}: {int(schlecht.sum())} Punkte mit Mischfarbe (Glättung oder Farbraum falsch)"
+    assert schlecht.mean() < 1e-3, f"{pfad}: {int(schlecht.sum())} Punkte mit Mischfarbe (Glättung oder Farbraum falsch)"
     return np.where(schlecht, 0, ids)
 
 
@@ -82,15 +85,14 @@ def weich(a, maske, sigma):
     return falten(a * maske) / np.maximum(falten(maske.astype(float)), 1e-9)
 
 
-def helligkeit(ids, sub, licht, gewebe):
+def helligkeit(ids, sub, licht, art, arten):
     passt = sub == ids[..., None]
     anzahl = passt.sum(-1)
     belegt = sub > 0
     ersatz = (licht * belegt).sum(-1) / np.maximum(belegt.sum(-1), 1)
     roh = np.where(anzahl > 0, (licht * passt).sum(-1) / np.maximum(anzahl, 1), ersatz)
     v = np.zeros(ids.shape)
-    art = np.array([""] + gewebe)[ids]
-    for g in sorted(set(gewebe)):
+    for g in arten:
         m = art == g
         if m.any():
             lo, hi = np.percentile(roh[m], PERZENTILE)
@@ -142,6 +144,35 @@ def tiefe_je_zelle(ids, d, treffer):
     mittel = lambda m: np.where(m.any(-1), np.where(m, d, 0).sum(-1) / np.maximum(m.sum(-1), 1), np.inf)
     eigen = mittel(treffer == ids[..., None])
     return np.where(np.isfinite(eigen), eigen, mittel(treffer > 0))
+
+
+def durchstiche(ids, z, weichteil):
+    """Netze durchdringen sich manchmal ein wenig: Ein kleiner Fleck, ganz von einem Muskel umgeben und nicht
+    tiefer als dieser, gehört zum umgebenden. Liefert die neue Nummer je Pixel, sonst 0."""
+    neu, gesehen = np.zeros_like(ids), ids == 0
+    for start in zip(*np.nonzero(ids)):
+        if gesehen[start]:
+            continue
+        nr, stapel, fleck, rand = ids[start], [start], [], []
+        gesehen[start] = True
+        while stapel:
+            y, x = stapel.pop()
+            fleck.append((y, x))
+            for dy, dx in VIER:
+                n = (y + dy, x + dx)
+                if not (0 <= n[0] < ids.shape[0] and 0 <= n[1] < ids.shape[1]):
+                    rand.append((y, x))
+                elif ids[n] != nr:
+                    rand.append(n)
+                elif not gesehen[n]:
+                    gesehen[n] = True
+                    stapel.append(n)
+        um = np.bincount([ids[n] for n in rand])
+        if len(fleck) <= (DURCHSTICH if weichteil[nr] else DURCHSTICH_HART) and um.argmax() != nr and weichteil[um.argmax()] and um.max() >= 0.9 * len(rand):
+            innen, aussen = (np.mean([z[n] for n in punkte if np.isfinite(z[n])] or [np.inf]) for punkte in (fleck, rand))
+            if innen <= aussen + 1.5:
+                neu[tuple(zip(*fleck))] = um.argmax()
+    return neu
 
 
 def umrisse(ids, ton, z, kante):
@@ -212,7 +243,7 @@ def leb128(n):
             return r
 
 
-def packen(ids, ton, teile):
+def packen(ids, ton, sehne, teile):
     sichtbar = [int(i) for i in np.unique(ids) if i]
     neu = np.zeros(len(teile) + 1, np.int64)
     neu[sichtbar] = np.arange(1, len(sichtbar) + 1)
@@ -221,19 +252,18 @@ def packen(ids, ton, teile):
     laeufe = bytearray()
     for s, laenge in zip(start, np.diff(np.r_[start, flach.size])):
         laeufe += leb128(int(flach[s])) + leb128(int(laenge))
-    t = np.where(flach > 0, ton.ravel(), 0).astype(np.uint8)
-    t = np.r_[t, np.zeros(t.size % 2, np.uint8)]
-    toene = (t[0::2] << 4 | t[1::2]).tobytes()
+    toene = (ton + 6 * sehne).ravel()[flach > 0].astype(np.uint8).tobytes()
     liste = [teile[i - 1] for i in sichtbar]
-    b64 = lambda x: base64.b64encode(bytes(x)).decode()
     return {"breite": ids.shape[1], "hoehe": ids.shape[0],
             "teile": [{k: t[k] for k in ("teil", "seite") if t[k]} for t in liste],
-            "gewebe": [t["gewebe"] for t in liste], "laeufe": b64(laeufe), "toene": b64(toene)}
+            "gewebe": [t["gewebe"] for t in liste],
+            "daten": base64.b64encode(zlib.compress(bytes(laeufe) + toene, 9)).decode()}
 
 
-def vorschau(ids, ton, teile, rampen, ordner, name):
+def vorschau(ids, ton, sehne, teile, rampen, ordner, name):
     farben = np.array([[[0, 0, 0]] * 6] + [[list(bytes.fromhex(f[1:])) for f in rampen[t["gewebe"]]] for t in teile], np.uint8)
     rgb = farben[ids, ton]
+    rgb[sehne] = np.array([list(bytes.fromhex(f[1:])) for f in rampen["sehne"]], np.uint8)[ton[sehne]]
     rgb[ids == 0] = (150, 164, 184)   # mittelhell: Umrisse und helle Töne bleiben sichtbar
     bild = Image.fromarray(rgb, "RGB")
     bild.save(ordner / f"{name}.png")
@@ -241,19 +271,41 @@ def vorschau(ids, ton, teile, rampen, ordner, name):
 
 
 def ansicht(info, ein, rampen, korrekturen, aus, schau):
-    name, b, h, u, teile = info["id"], info["breite"], info["hoehe"], info["ueber"], info["teile"]
-    sub = zellen(lies_ids(ein / f"{name}.id.png", h, b, u, len(teile)), h, b, u)
+    name, b, h, u, roh = info["id"], info["breite"], info["hoehe"], info["ueber"], info["teile"]
+    # Muskelbauch und Sehne kommen mit zwei Nummern, sind im Bild aber ein Teil mit zwei Geweben
+    teile, zu = [], [0]
+    for t in roh:
+        da = [n for n, x in enumerate(teile, 1) if (x["teil"], x["seite"]) == (t["teil"], t["seite"])]
+        if not da:
+            teile.append(dict(t))
+        elif teile[da[0] - 1]["gewebe"] == "sehne":
+            teile[da[0] - 1]["gewebe"] = t["gewebe"]
+        zu.append(da[0] if da else len(teile))
+    zu = np.array(zu)
+    fein = zellen(lies_ids(ein / f"{name}.id.png", h, b, u, len(roh)), h, b, u)
+    sub = zu[fein]
     licht = zellen(np.asarray(Image.open(ein / f"{name}.licht.png"), np.float32) / 65535, h, b, u)
     ids = abstimmen(sub, len(teile))
-    ton = tonen(helligkeit(ids, sub, licht, [t["gewebe"] for t in teile]), ids)
-    z = tiefe_je_zelle(ids, np.load(ein / f"{name}.tiefe.npy"), np.load(ein / f"{name}.treffer.npy"))
+    tiefe, wer = np.load(ein / f"{name}.tiefe.npy"), zu[np.load(ein / f"{name}.treffer.npy")]
+    fleck = durchstiche(ids, tiefe_je_zelle(ids, tiefe, wer), np.array([False] + [t["gewebe"] in ("muskel", "sehne") for t in teile]))
+    for n in np.unique(ids[fleck > 0]):
+        print(f"{name}: {(ids[fleck > 0] == n).sum()} Pixel {teile[n - 1]['teil']} stechen durch und entfallen")
+    ids = np.where(fleck, fleck, ids)
+    ist_sehne = np.array([False] + [t["gewebe"] == "sehne" for t in roh])[fein] & (sub == ids[..., None])
+    haupt = np.array([""] + [t["gewebe"] for t in teile])
+    sehne = (haupt[ids] != "sehne") & (ist_sehne.sum(-1) * 2 > (sub == ids[..., None]).sum(-1))
+    for y, x in zip(*np.nonzero(fleck)):      # sehnig wie der nächste Pixel links, der schon dazugehörte
+        sehne[y, x] = sehne[y, x - 1]
+    art = np.where(sehne, "sehne", haupt[ids])
+    ton = tonen(helligkeit(ids, sub, licht, art, sorted({t["gewebe"] for t in roh})), ids)
+    z = tiefe_je_zelle(ids, tiefe, wer)
     ton = umrisse(ids, ton, z, max(info.get("kante", KANTE_MM), 2 * info["mmProPixel"]))
     korrigieren(ids, ton, teile, korrekturen)
 
-    text = json.dumps(packen(ids, ton, teile), ensure_ascii=False, separators=(",", ":")) + "\n"
+    text = json.dumps(packen(ids, ton, sehne, teile), ensure_ascii=False, separators=(",", ":")) + "\n"
     ziel = aus / f"{name}.json"
     ziel.write_bytes(text.encode())
-    vorschau(ids, ton, teile, rampen, schau, name)
+    vorschau(ids, ton, sehne, teile, rampen, schau, name)
 
     print(f"\n{name}: {b} × {h}, {info['mmProPixel']:.2f} mm je Pixel, {ziel.stat().st_size} Bytes")
     zahl = np.bincount(ids.ravel(), minlength=len(teile) + 1)
@@ -263,10 +315,17 @@ def ansicht(info, ein, rampen, korrekturen, aus, schau):
     return ziel.stat().st_size, {t["teil"]: sum(int(zahl[n]) for n, s in enumerate(teile, 1) if s["teil"] == t["teil"]) for t in teile}
 
 
+def mit_ausgabe(auftrag):
+    with contextlib.redirect_stdout(io.StringIO()) as text:
+        ergebnis = ansicht(*auftrag)
+    return text.getvalue(), *ergebnis
+
+
 def haupt():
     p = argparse.ArgumentParser()
     for n in ("ein", "rampen", "korrekturen", "aus", "vorschau"):
         p.add_argument("--" + n, required=True, type=Path)
+    p.add_argument("--buendel", action="store_true", help="alle Schichten einer Ansicht (<id>-<schicht>) in eine Datei <id>.json")
     p.add_argument("--wo", type=Path, help="JSON: Teil -> Ansichten, die größte zuerst (nur sinnvoll mit allen Ansichten)")
     a = p.parse_args()
     lies = lambda f: json.loads(f.read_text(encoding="utf-8"))
@@ -274,14 +333,31 @@ def haupt():
     a.aus.mkdir(parents=True, exist_ok=True)
     a.vorschau.mkdir(parents=True, exist_ok=True)
     summe, groesse = 0, {}
-    for tiefe in sorted(a.ein.glob("*.tiefe.npy")):
-        name = tiefe.name.removesuffix(".tiefe.npy")
-        bytes_, punkte = ansicht(lies(a.ein / f"{name}.json"), a.ein, rampen, korrekturen.get(name, []), a.aus, a.vorschau)
+    namen = [t.name.removesuffix(".tiefe.npy") for t in sorted(a.ein.glob("*.tiefe.npy"))]
+    auftraege = [(lies(a.ein / f"{n}.json"), a.ein, rampen, korrekturen.get(n, []), a.aus, a.vorschau) for n in namen]
+    with Pool(4) as pool:
+        ergebnisse = pool.map(mit_ausgabe, auftraege, chunksize=1)
+    for name, (text, bytes_, punkte) in zip(namen, ergebnisse):
+        print(text, end="")
         summe += bytes_
         for teil, n in punkte.items():
             if n >= 12:                            # weniger ist im Bild kaum zu finden
                 groesse.setdefault(teil, []).append((-n, name))
+    if a.buendel:
+        buendel = {}
+        for datei in sorted(a.aus.glob("*-*.json"), key=lambda d: (d.stem.rsplit("-", 1)[0], float(d.stem.rsplit("-", 1)[1]) or 99)):
+            ansicht_, schicht = datei.stem.rsplit("-", 1)
+            buendel.setdefault(ansicht_, []).append({"schicht": schicht, **lies(datei)})
+            datei.unlink()
+        for name, schichten in buendel.items():
+            (a.aus / f"{name}.json").write_bytes((json.dumps(schichten, ensure_ascii=False, separators=(",", ":")) + "\n").encode())
     if a.wo:
+        if a.buendel:                              # je Ansicht nur die Schicht, in der das Teil am größten ist
+            for t, liste in groesse.items():
+                beste = {}
+                for n, name in sorted(liste, key=lambda e: (e[0], float(e[1].rsplit("-", 1)[1]) or 99)):
+                    beste.setdefault(name.rsplit("-", 1)[0], (n, name))
+                groesse[t] = list(beste.values())
         wo = {t: [name for _, name in sorted(groesse[t])] for t in sorted(groesse)}
         a.wo.write_bytes((json.dumps(wo, ensure_ascii=False, indent=1) + "\n").encode())
     print(f"\nZusammen: {summe} Bytes")

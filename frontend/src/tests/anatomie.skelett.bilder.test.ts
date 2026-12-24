@@ -106,10 +106,10 @@ describe("Skelettbilder zusammen", () => {
     steigt(y("fuss-oben", ["phalanx-distalis-pedis-1", "phalanx-proximalis-pedis-1", "os-metatarsale-1", "os-cuneiforme-mediale", "os-naviculare", "talus", "calcaneus"]));
   });
 
-  it("zusammen bleiben unter 1,2 MB", async () => {
+  it("zusammen bleiben unter 300 kB", async () => {
     const { statSync } = await import("node:fs");
     const summe = IDS.reduce((s, id) => s + statSync(`src/lib/anatomie/skelett/bilder/${id}.json`).size, 0);
-    expect(summe).toBeLessThan(1.2e6);
+    expect(summe).toBeLessThan(3e5);
   });
 });
 

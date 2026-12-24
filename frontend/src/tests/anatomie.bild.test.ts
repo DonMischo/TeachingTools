@@ -1,34 +1,16 @@
+import { deflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import {
-  beschrifte, entpacke, entpackeFarbig, flecken, idBei, inLinse, maske, nummern, packe, sichtbar, treffer, umriss,
+  beschrifte, entpacke, flecken, idBei, inLinse, maske, nummern, sichtbar, treffer, umriss,
 } from "@/lib/anatomie/bild";
 import rampen from "@/lib/anatomie/rampen.json";
-import type { IdBild, TeilImBild } from "@/lib/anatomie/typen";
+import type { IdBild, PixelBild, TeilImBild } from "@/lib/anatomie/typen";
 
 /** Bild aus Zeilen: ».« = nichts, »1« … »9« = Nummer. */
 function bild(zeilen: string[], teile: TeilImBild[] = [{ teil: "a" }]): IdBild {
   const breite = zeilen[0].length;
   return { breite, hoehe: zeilen.length, ids: Uint16Array.from(zeilen.join(""), z => Number(z) || 0), teile };
 }
-
-describe("packen", () => {
-  it("kommt unverändert zurück, auch über Zeilenenden und bei langen Läufen", () => {
-    const ids = new Uint16Array(320 * 240);
-    ids.fill(300, 100, 40_000);
-    ids[ids.length - 1] = 2;
-    const b: IdBild = { breite: 320, hoehe: 240, ids, teile: [{ teil: "a", seite: "links" }] };
-    const g = packe(b);
-    expect(g.laeufe.length).toBeLessThan(40);
-    const zurueck = entpacke(g);
-    expect(zurueck).toEqual(b);
-  });
-
-  it("schreibt Läufe als zwei LEB128-Zahlen (Nummer, Länge)", () => {
-    // 200 × Nummer 1: 0x01, dann 200 = 0xC8 0x01
-    const g = packe({ breite: 200, hoehe: 1, ids: new Uint16Array(200).fill(1), teile: [] });
-    expect([...atob(g.laeufe)].map(z => z.charCodeAt(0))).toEqual([1, 200, 1]);
-  });
-});
 
 describe("treffen", () => {
   const b = bild(["11....", "11....", "......"]);
@@ -135,13 +117,25 @@ describe("beschrifte", () => {
 });
 
 describe("anatomie: gerendertes Bild (scripts/anatomie)", () => {
-  it("färbt jeden Pixel nach Gewebe und Tonstufe, zwei Pixel je Byte", () => {
-    const b = bild(["12.", "211"], [{ teil: "femur" }, { teil: "patella" }]);
-    // Tonstufen 0, 5, – / 3, 1, 4: das obere Halbbyte ist der erste Pixel
-    const farbig = entpackeFarbig({ ...packe(b), gewebe: ["knochen", "sehne"], toene: btoa(String.fromCharCode(0x05, 0x03, 0x14)) });
-    const hex = [...Array(6)].map((_, i) => farbig.farben[i * 4 + 3]
-      && `#${[0, 1, 2].map(k => farbig.farben[i * 4 + k].toString(16).padStart(2, "0")).join("")}`);
-    expect(hex).toEqual([rampen.knochen[0], rampen.sehne[5], 0, rampen.sehne[3], rampen.knochen[1], rampen.knochen[4]]);
-    expect([...farbig.ids]).toEqual([...b.ids]);
+  const packe = (bytes: number[]) => deflateSync(Uint8Array.from(bytes)).toString("base64");
+  const hex = (b: PixelBild) => Array.from(b.ids, (_, i) => b.farben[i * 4 + 3]
+    && `#${[0, 1, 2].map(k => b.farben[i * 4 + k].toString(16).padStart(2, "0")).join("")}`);
+
+  it("färbt jeden Pixel nach Gewebe und Tonstufe, Sehne ab 6", async () => {
+    const teile = [{ teil: "femur" }, { teil: "patella" }];
+    // Zeilen »12.« und »211«: Läufe über das Zeilenende hinweg, danach die Tonstufen ohne den leeren Punkt
+    const b = await entpacke({
+      breite: 3, hoehe: 2, teile, gewebe: ["knochen", "muskel"],
+      daten: packe([1, 1, 2, 1, 0, 1, 2, 1, 1, 2, /**/ 0, 5, 9, 1, 4]),
+    });
+    expect([...b.ids]).toEqual([1, 2, 0, 2, 1, 1]);
+    expect(b.teile).toBe(teile);
+    expect(hex(b)).toEqual([rampen.knochen[0], rampen.muskel[5], 0, rampen.sehne[3], rampen.knochen[1], rampen.knochen[4]]);
+  });
+
+  it("liest Nummern und Längen über 127 als LEB128-Zahlen", async () => {
+    // 200 × nichts (200 = 0xC8 0x01), dann 2 × Nummer 300 (0xAC 0x02)
+    const b = await entpacke({ breite: 101, hoehe: 2, teile: [], gewebe: Array(300).fill("knochen"), daten: packe([0, 200, 1, 172, 2, 2, /**/ 5, 5]) });
+    expect([b.ids[199], b.ids[200], b.ids[201]]).toEqual([0, 300, 300]);
   });
 });

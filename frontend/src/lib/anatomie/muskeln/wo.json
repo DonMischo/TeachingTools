@@ -1,0 +1,2347 @@
+{
+ "auricula": [
+  "kopf-vorn-3",
+  "kopf-seite-3",
+  "nacken-3.5",
+  "hals-vorn-3",
+  "hals-seite-1",
+  "koerper-vorn-3",
+  "koerper-hinten-3"
+ ],
+ "calcaneus": [
+  "fuss-sohle-4",
+  "fuss-oben-4",
+  "unterschenkel-aussen-0",
+  "unterschenkel-hinten-4",
+  "unterschenkel-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "cartilago-costalis": [
+  "rumpf-vorn-0",
+  "oberarm-vorn-0",
+  "koerper-vorn-0",
+  "ruecken-0",
+  "hals-vorn-0",
+  "oberarm-hinten-0",
+  "koerper-hinten-0",
+  "hals-seite-3.5"
+ ],
+ "cartilago-cricoidea": [
+  "hals-vorn-4",
+  "hals-seite-4",
+  "kopf-seite-3"
+ ],
+ "cartilago-nasi": [
+  "kopf-seite-2",
+  "kopf-vorn-2",
+  "hals-vorn-2",
+  "hals-seite-2",
+  "koerper-vorn-3"
+ ],
+ "cartilago-thyroidea": [
+  "hals-vorn-4",
+  "hals-seite-4",
+  "kopf-seite-3",
+  "kopf-vorn-3",
+  "koerper-vorn-2"
+ ],
+ "clavicula": [
+  "hals-vorn-5",
+  "hals-seite-0",
+  "nacken-0",
+  "oberarm-vorn-4",
+  "rumpf-vorn-0",
+  "oberarm-hinten-0",
+  "ruecken-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "concha-nasalis-inferior": [
+  "hals-vorn-0",
+  "kopf-vorn-0",
+  "koerper-vorn-0"
+ ],
+ "costa-1": [
+  "hals-vorn-0",
+  "nacken-0",
+  "hals-seite-0",
+  "ruecken-0",
+  "rumpf-vorn-5",
+  "koerper-vorn-0",
+  "koerper-hinten-0",
+  "oberarm-hinten-0"
+ ],
+ "costa-10": [
+  "ruecken-0",
+  "oberarm-hinten-0",
+  "oberarm-vorn-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "costa-11": [
+  "rumpf-vorn-0",
+  "ruecken-0",
+  "oberarm-hinten-0",
+  "oberarm-vorn-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "costa-12": [
+  "rumpf-vorn-0",
+  "ruecken-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0",
+  "oberarm-hinten-0",
+  "oberarm-vorn-0"
+ ],
+ "costa-2": [
+  "hals-vorn-0",
+  "nacken-0",
+  "oberarm-vorn-0",
+  "rumpf-vorn-0",
+  "hals-seite-0",
+  "ruecken-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0",
+  "oberarm-hinten-0"
+ ],
+ "costa-3": [
+  "oberarm-vorn-0",
+  "nacken-0",
+  "rumpf-vorn-0",
+  "hals-vorn-0",
+  "koerper-vorn-0",
+  "hals-seite-0",
+  "ruecken-0",
+  "koerper-hinten-0"
+ ],
+ "costa-4": [
+  "oberarm-vorn-0",
+  "rumpf-vorn-0",
+  "koerper-vorn-0",
+  "ruecken-0",
+  "hals-vorn-0",
+  "koerper-hinten-0",
+  "oberarm-hinten-0"
+ ],
+ "costa-5": [
+  "oberarm-vorn-0",
+  "rumpf-vorn-0",
+  "ruecken-0",
+  "oberarm-hinten-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "costa-6": [
+  "oberarm-vorn-0",
+  "rumpf-vorn-0",
+  "oberarm-hinten-0",
+  "ruecken-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "costa-7": [
+  "oberarm-vorn-0",
+  "oberarm-hinten-0",
+  "ruecken-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "costa-8": [
+  "oberarm-hinten-0",
+  "ruecken-0",
+  "oberarm-vorn-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "costa-9": [
+  "oberarm-hinten-0",
+  "ruecken-0",
+  "oberarm-vorn-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "dens-caninus-inferior": [
+  "hals-vorn-2",
+  "kopf-vorn-2",
+  "hals-seite-3.5",
+  "kopf-seite-0"
+ ],
+ "dens-caninus-superior": [
+  "hals-vorn-2",
+  "kopf-vorn-3",
+  "hals-seite-3.5",
+  "kopf-seite-0",
+  "nacken-0",
+  "koerper-vorn-2"
+ ],
+ "dens-incisivus-lateralis-inferior": [
+  "hals-vorn-2",
+  "kopf-vorn-2",
+  "hals-seite-2",
+  "kopf-seite-2",
+  "koerper-vorn-2"
+ ],
+ "dens-incisivus-lateralis-superior": [
+  "hals-vorn-2",
+  "kopf-vorn-3",
+  "hals-seite-2",
+  "kopf-seite-0",
+  "koerper-vorn-3",
+  "nacken-0"
+ ],
+ "dens-incisivus-medialis-inferior": [
+  "hals-vorn-2",
+  "kopf-vorn-2",
+  "koerper-vorn-2"
+ ],
+ "dens-incisivus-medialis-superior": [
+  "hals-vorn-2",
+  "kopf-vorn-3",
+  "hals-seite-2",
+  "kopf-seite-2",
+  "koerper-vorn-2"
+ ],
+ "dens-molaris-primus-inferior": [
+  "hals-seite-3.5",
+  "kopf-seite-0",
+  "hals-vorn-3.5",
+  "kopf-vorn-0",
+  "nacken-0"
+ ],
+ "dens-molaris-primus-superior": [
+  "hals-seite-3.5",
+  "kopf-seite-0",
+  "hals-vorn-3.5",
+  "kopf-vorn-0",
+  "nacken-0"
+ ],
+ "dens-molaris-secundus-inferior": [
+  "nacken-0",
+  "hals-seite-3.5",
+  "hals-vorn-3.5",
+  "kopf-vorn-0",
+  "kopf-seite-0",
+  "koerper-hinten-0"
+ ],
+ "dens-molaris-secundus-superior": [
+  "hals-seite-3.5",
+  "kopf-seite-0",
+  "nacken-0"
+ ],
+ "dens-premolaris-primus-inferior": [
+  "hals-vorn-2",
+  "kopf-vorn-2",
+  "hals-seite-3.5",
+  "kopf-seite-0"
+ ],
+ "dens-premolaris-primus-superior": [
+  "hals-vorn-3",
+  "hals-seite-3.5",
+  "kopf-vorn-3",
+  "kopf-seite-0",
+  "nacken-0"
+ ],
+ "dens-premolaris-secundus-inferior": [
+  "hals-vorn-2",
+  "hals-seite-3.5",
+  "kopf-seite-0",
+  "kopf-vorn-2"
+ ],
+ "dens-premolaris-secundus-superior": [
+  "hals-seite-3.5",
+  "hals-vorn-3.5",
+  "kopf-seite-0",
+  "kopf-vorn-0"
+ ],
+ "diaphragma": [
+  "rumpf-vorn-4",
+  "oberarm-vorn-3",
+  "koerper-vorn-3",
+  "ruecken-4",
+  "koerper-hinten-3"
+ ],
+ "discus-intervertebralis": [
+  "hals-vorn-0",
+  "rumpf-vorn-0",
+  "hals-seite-0",
+  "koerper-vorn-0",
+  "oberschenkel-vorn-4",
+  "kopf-vorn-0",
+  "ruecken-0",
+  "kopf-seite-0",
+  "nacken-0",
+  "oberschenkel-hinten-0",
+  "koerper-hinten-0"
+ ],
+ "femur": [
+  "oberschenkel-hinten-0",
+  "oberschenkel-vorn-4",
+  "koerper-hinten-0",
+  "koerper-vorn-0",
+  "unterschenkel-hinten-4",
+  "unterschenkel-vorn-0",
+  "unterschenkel-aussen-0",
+  "rumpf-vorn-4"
+ ],
+ "fibula": [
+  "unterschenkel-aussen-0",
+  "unterschenkel-hinten-0",
+  "unterschenkel-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0",
+  "fuss-sohle-4"
+ ],
+ "galea-aponeurotica": [
+  "kopf-seite-1",
+  "kopf-vorn-1",
+  "koerper-hinten-1",
+  "koerper-vorn-1"
+ ],
+ "humerus": [
+  "oberarm-vorn-0",
+  "oberarm-hinten-0",
+  "rumpf-vorn-5",
+  "ruecken-3.5",
+  "unterarm-innen-4",
+  "unterarm-aussen-0",
+  "koerper-vorn-0",
+  "hals-seite-0",
+  "koerper-hinten-0"
+ ],
+ "iris": [
+  "kopf-vorn-2",
+  "kopf-seite-2",
+  "koerper-vorn-2"
+ ],
+ "linea-alba": [
+  "rumpf-vorn-2.5",
+  "oberschenkel-vorn-2",
+  "koerper-vorn-2"
+ ],
+ "mandibula": [
+  "hals-seite-0",
+  "kopf-seite-0",
+  "hals-vorn-0",
+  "kopf-vorn-0",
+  "nacken-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "maxilla": [
+  "kopf-vorn-0",
+  "hals-vorn-0",
+  "kopf-seite-0",
+  "hals-seite-0",
+  "koerper-vorn-0",
+  "nacken-0",
+  "koerper-hinten-0"
+ ],
+ "musculus-abductor-digiti-minimi-manus": [
+  "hand-innen-1",
+  "hand-ruecken-1",
+  "unterarm-innen-1",
+  "unterarm-aussen-1",
+  "koerper-vorn-1",
+  "koerper-hinten-1"
+ ],
+ "musculus-abductor-digiti-minimi-pedis": [
+  "fuss-sohle-1",
+  "unterschenkel-aussen-1",
+  "unterschenkel-hinten-1",
+  "fuss-oben-1",
+  "koerper-hinten-1"
+ ],
+ "musculus-abductor-hallucis": [
+  "fuss-sohle-1",
+  "fuss-oben-1",
+  "unterschenkel-vorn-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-abductor-pollicis-brevis": [
+  "hand-innen-1",
+  "unterarm-innen-1",
+  "koerper-vorn-1",
+  "unterarm-aussen-1"
+ ],
+ "musculus-abductor-pollicis-longus": [
+  "unterarm-aussen-2",
+  "koerper-hinten-2",
+  "hand-innen-2",
+  "hand-ruecken-1",
+  "ruecken-2",
+  "unterarm-innen-2",
+  "koerper-vorn-2"
+ ],
+ "musculus-adductor-brevis": [
+  "oberschenkel-vorn-3",
+  "koerper-vorn-3",
+  "oberschenkel-hinten-3"
+ ],
+ "musculus-adductor-hallucis": [
+  "fuss-sohle-3",
+  "fuss-oben-1",
+  "unterschenkel-hinten-3",
+  "unterschenkel-vorn-3",
+  "koerper-hinten-2"
+ ],
+ "musculus-adductor-longus": [
+  "oberschenkel-vorn-2",
+  "koerper-vorn-2"
+ ],
+ "musculus-adductor-magnus": [
+  "oberschenkel-hinten-3",
+  "oberschenkel-vorn-3",
+  "koerper-hinten-3",
+  "koerper-vorn-3",
+  "unterschenkel-vorn-3",
+  "unterschenkel-hinten-3"
+ ],
+ "musculus-adductor-minimus": [
+  "oberschenkel-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-adductor-pollicis": [
+  "hand-innen-3",
+  "unterarm-innen-3",
+  "hand-ruecken-1",
+  "koerper-vorn-3",
+  "unterarm-aussen-3",
+  "koerper-hinten-1"
+ ],
+ "musculus-anconeus": [
+  "unterarm-aussen-1",
+  "ruecken-2",
+  "koerper-hinten-1",
+  "oberarm-hinten-2"
+ ],
+ "musculus-biceps-brachii": [
+  "oberarm-vorn-1",
+  "rumpf-vorn-1",
+  "koerper-vorn-1",
+  "unterarm-innen-1"
+ ],
+ "musculus-biceps-femoris": [
+  "oberschenkel-hinten-2",
+  "koerper-hinten-2",
+  "unterschenkel-aussen-2",
+  "unterschenkel-hinten-2",
+  "unterschenkel-vorn-2",
+  "oberschenkel-vorn-2",
+  "koerper-vorn-2"
+ ],
+ "musculus-brachialis": [
+  "oberarm-vorn-2",
+  "rumpf-vorn-2",
+  "unterarm-innen-2",
+  "oberarm-hinten-2",
+  "ruecken-2",
+  "koerper-vorn-2",
+  "koerper-hinten-2",
+  "unterarm-aussen-2"
+ ],
+ "musculus-brachioradialis": [
+  "unterarm-innen-1",
+  "koerper-vorn-1",
+  "oberarm-vorn-1",
+  "unterarm-aussen-1",
+  "oberarm-hinten-1",
+  "koerper-hinten-1",
+  "rumpf-vorn-1",
+  "hand-innen-1",
+  "ruecken-1",
+  "hand-ruecken-1"
+ ],
+ "musculus-buccinator": [
+  "hals-seite-3",
+  "kopf-seite-3",
+  "hals-vorn-3",
+  "kopf-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-coccygeus": [
+  "becken-oben-3",
+  "oberschenkel-hinten-3",
+  "rumpf-vorn-3",
+  "oberschenkel-vorn-3",
+  "koerper-hinten-2",
+  "koerper-vorn-3"
+ ],
+ "musculus-coracobrachialis": [
+  "oberarm-vorn-3",
+  "rumpf-vorn-2.5",
+  "oberarm-hinten-2",
+  "ruecken-3",
+  "koerper-vorn-3",
+  "koerper-hinten-2",
+  "hals-seite-3"
+ ],
+ "musculus-corrugator-supercilii": [
+  "kopf-vorn-2",
+  "kopf-seite-2",
+  "koerper-vorn-2"
+ ],
+ "musculus-deltoideus": [
+  "oberarm-hinten-1",
+  "oberarm-vorn-1",
+  "hals-seite-1",
+  "ruecken-1",
+  "rumpf-vorn-1",
+  "koerper-hinten-1",
+  "koerper-vorn-1",
+  "hals-vorn-1"
+ ],
+ "musculus-depressor-anguli-oris": [
+  "hals-vorn-1",
+  "hals-seite-1",
+  "kopf-vorn-1",
+  "kopf-seite-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-depressor-labii-inferioris": [
+  "hals-vorn-1",
+  "kopf-vorn-1",
+  "hals-seite-1",
+  "kopf-seite-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-digastricus": [
+  "kopf-seite-3",
+  "hals-seite-3",
+  "kopf-vorn-3",
+  "hals-vorn-3"
+ ],
+ "musculus-extensor-carpi-radialis-brevis": [
+  "unterarm-aussen-2",
+  "unterarm-innen-2",
+  "koerper-hinten-2",
+  "oberarm-hinten-2",
+  "hand-ruecken-1",
+  "koerper-vorn-2",
+  "oberarm-vorn-2",
+  "hand-innen-1",
+  "ruecken-2"
+ ],
+ "musculus-extensor-carpi-radialis-longus": [
+  "unterarm-aussen-1",
+  "koerper-hinten-1",
+  "oberarm-hinten-1",
+  "hand-ruecken-1",
+  "ruecken-1",
+  "hand-innen-1"
+ ],
+ "musculus-extensor-carpi-ulnaris": [
+  "unterarm-aussen-1",
+  "ruecken-1",
+  "koerper-hinten-1",
+  "hand-ruecken-1",
+  "hand-innen-1"
+ ],
+ "musculus-extensor-digiti-minimi": [
+  "unterarm-aussen-1",
+  "hand-ruecken-1",
+  "koerper-hinten-1",
+  "hand-innen-1",
+  "unterarm-innen-1"
+ ],
+ "musculus-extensor-digitorum": [
+  "hand-ruecken-1",
+  "unterarm-aussen-1",
+  "koerper-hinten-1",
+  "oberarm-hinten-1",
+  "ruecken-1"
+ ],
+ "musculus-extensor-digitorum-brevis": [
+  "fuss-oben-3",
+  "unterschenkel-aussen-3",
+  "unterschenkel-vorn-3",
+  "unterschenkel-hinten-3",
+  "fuss-sohle-2",
+  "koerper-vorn-3",
+  "koerper-hinten-1"
+ ],
+ "musculus-extensor-digitorum-longus": [
+  "unterschenkel-aussen-2",
+  "fuss-oben-1",
+  "unterschenkel-vorn-2",
+  "koerper-vorn-2",
+  "unterschenkel-hinten-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-extensor-hallucis-brevis": [
+  "fuss-oben-3",
+  "unterschenkel-aussen-3",
+  "unterschenkel-vorn-3",
+  "koerper-vorn-3",
+  "unterschenkel-hinten-3"
+ ],
+ "musculus-extensor-hallucis-longus": [
+  "unterschenkel-aussen-3",
+  "unterschenkel-vorn-3",
+  "fuss-oben-1",
+  "koerper-vorn-2"
+ ],
+ "musculus-extensor-indicis": [
+  "hand-ruecken-3",
+  "unterarm-aussen-3",
+  "koerper-hinten-2",
+  "ruecken-2"
+ ],
+ "musculus-extensor-pollicis-brevis": [
+  "unterarm-aussen-2",
+  "hand-ruecken-1",
+  "koerper-hinten-2",
+  "hand-innen-1",
+  "unterarm-innen-2"
+ ],
+ "musculus-extensor-pollicis-longus": [
+  "unterarm-aussen-2",
+  "hand-ruecken-1",
+  "koerper-hinten-2",
+  "ruecken-2",
+  "hand-innen-2"
+ ],
+ "musculus-fibularis-brevis": [
+  "unterschenkel-hinten-3",
+  "unterschenkel-aussen-3",
+  "koerper-hinten-3",
+  "fuss-oben-3",
+  "unterschenkel-vorn-3",
+  "fuss-sohle-2",
+  "koerper-vorn-3"
+ ],
+ "musculus-fibularis-longus": [
+  "unterschenkel-aussen-1",
+  "unterschenkel-hinten-1",
+  "unterschenkel-vorn-1",
+  "koerper-hinten-1",
+  "koerper-vorn-1",
+  "fuss-oben-1",
+  "fuss-sohle-1"
+ ],
+ "musculus-fibularis-tertius": [
+  "unterschenkel-aussen-3",
+  "unterschenkel-vorn-3",
+  "fuss-oben-1",
+  "koerper-vorn-3",
+  "unterschenkel-hinten-1",
+  "koerper-hinten-3"
+ ],
+ "musculus-flexor-carpi-radialis": [
+  "unterarm-innen-1",
+  "rumpf-vorn-1",
+  "koerper-vorn-1",
+  "hand-innen-1",
+  "oberarm-vorn-1"
+ ],
+ "musculus-flexor-carpi-ulnaris": [
+  "unterarm-aussen-1",
+  "ruecken-1",
+  "unterarm-innen-1",
+  "rumpf-vorn-1",
+  "koerper-hinten-1",
+  "koerper-vorn-1",
+  "oberschenkel-hinten-1",
+  "hand-innen-1",
+  "oberschenkel-vorn-1",
+  "hand-ruecken-1",
+  "oberarm-hinten-1",
+  "oberarm-vorn-1"
+ ],
+ "musculus-flexor-digiti-minimi-brevis-manus": [
+  "hand-innen-2",
+  "unterarm-innen-2",
+  "koerper-vorn-2",
+  "unterarm-aussen-1"
+ ],
+ "musculus-flexor-digiti-minimi-brevis-pedis": [
+  "fuss-sohle-2",
+  "unterschenkel-aussen-2",
+  "unterschenkel-hinten-2",
+  "koerper-hinten-3"
+ ],
+ "musculus-flexor-digitorum-brevis": [
+  "fuss-sohle-1",
+  "unterschenkel-aussen-1",
+  "unterschenkel-vorn-1",
+  "unterschenkel-hinten-1",
+  "koerper-vorn-1",
+  "koerper-hinten-1",
+  "fuss-oben-1"
+ ],
+ "musculus-flexor-digitorum-longus": [
+  "fuss-sohle-3",
+  "unterschenkel-hinten-3",
+  "unterschenkel-vorn-3",
+  "koerper-hinten-3",
+  "koerper-vorn-3",
+  "fuss-oben-1"
+ ],
+ "musculus-flexor-digitorum-profundus": [
+  "unterarm-innen-3",
+  "hand-innen-3",
+  "unterarm-aussen-3",
+  "rumpf-vorn-2.5",
+  "koerper-vorn-3",
+  "ruecken-3",
+  "koerper-hinten-3",
+  "hand-ruecken-3",
+  "oberschenkel-hinten-3",
+  "oberschenkel-vorn-3"
+ ],
+ "musculus-flexor-digitorum-superficialis": [
+  "unterarm-innen-2",
+  "hand-innen-2",
+  "rumpf-vorn-2",
+  "koerper-vorn-2",
+  "unterarm-aussen-2",
+  "ruecken-2",
+  "koerper-hinten-2",
+  "oberschenkel-vorn-2",
+  "oberarm-vorn-2",
+  "oberschenkel-hinten-2",
+  "hand-ruecken-1",
+  "oberarm-hinten-2"
+ ],
+ "musculus-flexor-hallucis-brevis": [
+  "fuss-sohle-3",
+  "unterschenkel-vorn-3",
+  "fuss-oben-3",
+  "unterschenkel-hinten-3",
+  "koerper-vorn-2",
+  "koerper-hinten-3"
+ ],
+ "musculus-flexor-hallucis-longus": [
+  "unterschenkel-hinten-3",
+  "fuss-sohle-3",
+  "koerper-hinten-3",
+  "unterschenkel-vorn-2",
+  "fuss-oben-1",
+  "unterschenkel-aussen-3",
+  "koerper-vorn-2"
+ ],
+ "musculus-flexor-pollicis-brevis": [
+  "hand-innen-2",
+  "unterarm-innen-2",
+  "koerper-vorn-2",
+  "hand-ruecken-1",
+  "unterarm-aussen-1"
+ ],
+ "musculus-flexor-pollicis-longus": [
+  "unterarm-innen-3",
+  "hand-innen-3",
+  "koerper-vorn-3",
+  "hand-ruecken-3",
+  "unterarm-aussen-3",
+  "koerper-hinten-3"
+ ],
+ "musculus-gastrocnemius": [
+  "unterschenkel-hinten-1",
+  "koerper-hinten-1",
+  "unterschenkel-aussen-1",
+  "unterschenkel-vorn-1",
+  "oberschenkel-hinten-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-gemellus-inferior": [
+  "oberschenkel-hinten-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-gemellus-superior": [
+  "oberschenkel-hinten-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-geniohyoideus": [
+  "kopf-vorn-3",
+  "hals-seite-4",
+  "kopf-seite-3"
+ ],
+ "musculus-gluteus-maximus": [
+  "oberschenkel-hinten-1",
+  "koerper-hinten-1",
+  "ruecken-1",
+  "oberschenkel-vorn-1"
+ ],
+ "musculus-gluteus-medius": [
+  "oberschenkel-hinten-2",
+  "ruecken-2",
+  "koerper-hinten-2",
+  "rumpf-vorn-2",
+  "oberschenkel-vorn-2",
+  "koerper-vorn-2"
+ ],
+ "musculus-gluteus-minimus": [
+  "oberschenkel-hinten-3",
+  "ruecken-3",
+  "koerper-hinten-3",
+  "rumpf-vorn-2.5",
+  "oberschenkel-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-gracilis": [
+  "oberschenkel-vorn-2",
+  "koerper-vorn-2",
+  "unterschenkel-vorn-2",
+  "oberschenkel-hinten-2",
+  "koerper-hinten-2",
+  "unterschenkel-hinten-1"
+ ],
+ "musculus-iliacus": [
+  "rumpf-vorn-3",
+  "oberschenkel-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-iliocostalis": [
+  "ruecken-3.5",
+  "nacken-3.5",
+  "oberarm-hinten-2",
+  "koerper-hinten-3",
+  "oberschenkel-hinten-3",
+  "hals-seite-3.5",
+  "hals-vorn-3.5",
+  "kopf-seite-3",
+  "rumpf-vorn-3",
+  "oberschenkel-vorn-3",
+  "kopf-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-infraspinatus": [
+  "oberarm-hinten-2",
+  "ruecken-2",
+  "koerper-hinten-2",
+  "hals-seite-2",
+  "oberarm-vorn-2"
+ ],
+ "musculus-intercostales-externi": [
+  "oberarm-vorn-3",
+  "rumpf-vorn-3",
+  "ruecken-3",
+  "hals-vorn-3",
+  "oberarm-hinten-2",
+  "koerper-vorn-3",
+  "koerper-hinten-3",
+  "hals-seite-3",
+  "nacken-3"
+ ],
+ "musculus-intercostales-interni": [
+  "oberarm-vorn-4",
+  "rumpf-vorn-4",
+  "ruecken-4",
+  "koerper-vorn-3",
+  "oberarm-hinten-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-intercostales-intimi": [
+  "rumpf-vorn-5",
+  "ruecken-5",
+  "oberarm-vorn-4"
+ ],
+ "musculus-interossei-dorsales-manus": [
+  "hand-ruecken-4",
+  "hand-innen-4",
+  "koerper-hinten-3",
+  "unterarm-aussen-3",
+  "unterarm-innen-4",
+  "koerper-vorn-3"
+ ],
+ "musculus-interossei-dorsales-pedis": [
+  "fuss-oben-4",
+  "fuss-sohle-4",
+  "unterschenkel-aussen-3",
+  "unterschenkel-vorn-3",
+  "unterschenkel-hinten-4",
+  "koerper-vorn-3"
+ ],
+ "musculus-interossei-palmares": [
+  "hand-innen-4",
+  "hand-ruecken-3",
+  "unterarm-innen-4",
+  "koerper-vorn-3",
+  "koerper-hinten-1"
+ ],
+ "musculus-interossei-plantares": [
+  "fuss-sohle-4",
+  "fuss-oben-1"
+ ],
+ "musculus-interspinales": [
+  "nacken-5",
+  "hals-seite-4",
+  "ruecken-5",
+  "kopf-seite-2"
+ ],
+ "musculus-intertransversarii": [
+  "rumpf-vorn-5",
+  "ruecken-5",
+  "nacken-5",
+  "hals-vorn-5",
+  "hals-seite-4",
+  "kopf-seite-3",
+  "kopf-vorn-3",
+  "oberschenkel-vorn-4"
+ ],
+ "musculus-latissimus-dorsi": [
+  "ruecken-1",
+  "oberarm-hinten-1",
+  "koerper-hinten-1",
+  "oberschenkel-hinten-1",
+  "oberarm-vorn-1",
+  "rumpf-vorn-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-levator-anguli-oris": [
+  "hals-vorn-2",
+  "kopf-vorn-2",
+  "hals-seite-2",
+  "kopf-seite-2",
+  "koerper-vorn-2"
+ ],
+ "musculus-levator-ani": [
+  "becken-oben-3",
+  "oberschenkel-hinten-2",
+  "koerper-hinten-2",
+  "oberschenkel-vorn-4",
+  "koerper-vorn-3",
+  "rumpf-vorn-2.5"
+ ],
+ "musculus-levator-labii-superioris": [
+  "kopf-vorn-1",
+  "hals-vorn-1",
+  "kopf-seite-1",
+  "hals-seite-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-levator-labii-superioris-alaeque-nasi": [
+  "kopf-vorn-1",
+  "hals-vorn-1",
+  "kopf-seite-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-levator-scapulae": [
+  "nacken-2",
+  "hals-seite-2",
+  "kopf-seite-2",
+  "ruecken-2",
+  "koerper-hinten-2",
+  "oberarm-hinten-2",
+  "hals-vorn-2",
+  "kopf-vorn-2"
+ ],
+ "musculus-levatores-costarum": [
+  "ruecken-5",
+  "nacken-5",
+  "rumpf-vorn-5",
+  "hals-vorn-5",
+  "hals-seite-4",
+  "koerper-hinten-3"
+ ],
+ "musculus-longissimus": [
+  "ruecken-3.5",
+  "nacken-3.5",
+  "hals-seite-3.5",
+  "koerper-hinten-3",
+  "kopf-seite-3",
+  "hals-vorn-3.5",
+  "kopf-vorn-3",
+  "rumpf-vorn-3",
+  "koerper-vorn-3",
+  "oberschenkel-hinten-2"
+ ],
+ "musculus-longus-capitis": [
+  "kopf-vorn-3",
+  "hals-seite-4",
+  "hals-vorn-5",
+  "kopf-seite-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-longus-colli": [
+  "hals-vorn-5",
+  "kopf-vorn-3",
+  "hals-seite-4",
+  "kopf-seite-3",
+  "rumpf-vorn-5"
+ ],
+ "musculus-lumbricales-manus": [
+  "hand-innen-2",
+  "hand-ruecken-1",
+  "koerper-vorn-2",
+  "unterarm-innen-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-lumbricales-pedis": [
+  "fuss-sohle-2",
+  "fuss-oben-1",
+  "unterschenkel-hinten-2"
+ ],
+ "musculus-masseter": [
+  "hals-seite-2",
+  "kopf-seite-2",
+  "hals-vorn-2",
+  "kopf-vorn-2",
+  "nacken-2",
+  "koerper-vorn-2",
+  "koerper-hinten-1"
+ ],
+ "musculus-mentalis": [
+  "hals-vorn-1",
+  "kopf-vorn-1",
+  "hals-seite-1",
+  "kopf-seite-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-multifidus": [
+  "ruecken-4",
+  "nacken-4",
+  "hals-seite-4",
+  "oberschenkel-hinten-4",
+  "koerper-hinten-3",
+  "rumpf-vorn-4",
+  "oberschenkel-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-mylohyoideus": [
+  "kopf-seite-3",
+  "kopf-vorn-3",
+  "hals-seite-3.5"
+ ],
+ "musculus-nasalis": [
+  "kopf-vorn-1",
+  "kopf-seite-1",
+  "hals-vorn-1",
+  "hals-seite-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-obliquus-capitis-inferior": [
+  "nacken-5",
+  "hals-seite-3.5",
+  "kopf-seite-3",
+  "koerper-hinten-2"
+ ],
+ "musculus-obliquus-capitis-superior": [
+  "hals-seite-3.5",
+  "nacken-5",
+  "kopf-seite-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-obliquus-externus-abdominis": [
+  "rumpf-vorn-1",
+  "koerper-vorn-1",
+  "oberarm-vorn-1",
+  "oberschenkel-vorn-1",
+  "ruecken-1",
+  "koerper-hinten-1",
+  "oberarm-hinten-1"
+ ],
+ "musculus-obliquus-internus-abdominis": [
+  "rumpf-vorn-2",
+  "koerper-vorn-2",
+  "oberschenkel-vorn-2",
+  "oberarm-vorn-2",
+  "ruecken-2",
+  "koerper-hinten-2",
+  "oberarm-hinten-2"
+ ],
+ "musculus-obturatorius-externus": [
+  "oberschenkel-vorn-4",
+  "oberschenkel-hinten-4",
+  "koerper-vorn-3",
+  "koerper-hinten-2"
+ ],
+ "musculus-obturatorius-internus": [
+  "becken-oben-3",
+  "oberschenkel-hinten-2",
+  "koerper-hinten-2",
+  "oberschenkel-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-occipitofrontalis": [
+  "kopf-vorn-1",
+  "kopf-seite-1",
+  "nacken-1",
+  "koerper-vorn-1",
+  "koerper-hinten-1"
+ ],
+ "musculus-omohyoideus": [
+  "hals-vorn-3",
+  "hals-seite-3",
+  "nacken-3",
+  "kopf-vorn-3",
+  "kopf-seite-3",
+  "oberarm-hinten-2",
+  "koerper-vorn-3",
+  "oberarm-vorn-3",
+  "ruecken-3",
+  "koerper-hinten-3",
+  "rumpf-vorn-2.5"
+ ],
+ "musculus-opponens-digiti-minimi-manus": [
+  "hand-innen-3",
+  "unterarm-innen-3",
+  "koerper-vorn-3",
+  "hand-ruecken-3"
+ ],
+ "musculus-opponens-digiti-minimi-pedis": [
+  "fuss-sohle-2",
+  "unterschenkel-aussen-2",
+  "fuss-oben-1",
+  "unterschenkel-hinten-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-opponens-pollicis": [
+  "hand-innen-3",
+  "unterarm-innen-3",
+  "koerper-vorn-3",
+  "unterarm-aussen-3",
+  "hand-ruecken-3"
+ ],
+ "musculus-orbicularis-oculi": [
+  "kopf-vorn-1",
+  "kopf-seite-1",
+  "koerper-vorn-1",
+  "hals-vorn-1"
+ ],
+ "musculus-orbicularis-oris": [
+  "hals-vorn-1",
+  "kopf-vorn-1",
+  "kopf-seite-1",
+  "hals-seite-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-palmaris-longus": [
+  "hand-innen-1",
+  "unterarm-innen-1",
+  "rumpf-vorn-1",
+  "koerper-vorn-1",
+  "hand-ruecken-1",
+  "unterarm-aussen-1",
+  "oberarm-vorn-1",
+  "oberschenkel-vorn-1",
+  "koerper-hinten-1",
+  "ruecken-1"
+ ],
+ "musculus-pectineus": [
+  "oberschenkel-vorn-2",
+  "koerper-vorn-2",
+  "rumpf-vorn-1",
+  "oberschenkel-hinten-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-pectoralis-major": [
+  "rumpf-vorn-1",
+  "oberarm-vorn-1",
+  "hals-vorn-1",
+  "koerper-vorn-1",
+  "hals-seite-1"
+ ],
+ "musculus-pectoralis-minor": [
+  "oberarm-vorn-2",
+  "rumpf-vorn-2",
+  "koerper-vorn-2",
+  "hals-seite-2"
+ ],
+ "musculus-piriformis": [
+  "oberschenkel-hinten-3",
+  "rumpf-vorn-3",
+  "becken-oben-3",
+  "koerper-hinten-3",
+  "oberschenkel-vorn-3",
+  "koerper-vorn-3",
+  "ruecken-2"
+ ],
+ "musculus-plantaris": [
+  "unterschenkel-hinten-2",
+  "koerper-hinten-2",
+  "oberschenkel-hinten-2",
+  "unterschenkel-aussen-2",
+  "unterschenkel-vorn-2",
+  "fuss-oben-1",
+  "koerper-vorn-1",
+  "fuss-sohle-1"
+ ],
+ "musculus-platysma": [
+  "hals-vorn-1",
+  "hals-seite-1",
+  "kopf-vorn-1",
+  "kopf-seite-1",
+  "koerper-vorn-1",
+  "rumpf-vorn-1",
+  "oberarm-vorn-1",
+  "nacken-1",
+  "oberarm-hinten-1",
+  "ruecken-1",
+  "koerper-hinten-1"
+ ],
+ "musculus-popliteus": [
+  "unterschenkel-hinten-3",
+  "koerper-hinten-3",
+  "unterschenkel-aussen-3",
+  "oberschenkel-hinten-3",
+  "unterschenkel-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-procerus": [
+  "kopf-vorn-1",
+  "kopf-seite-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-pronator-quadratus": [
+  "unterarm-innen-4",
+  "unterarm-aussen-3",
+  "hand-innen-4",
+  "koerper-vorn-3",
+  "rumpf-vorn-4",
+  "koerper-hinten-3",
+  "hand-ruecken-4"
+ ],
+ "musculus-pronator-teres": [
+  "unterarm-innen-1",
+  "rumpf-vorn-1",
+  "koerper-vorn-1",
+  "oberarm-vorn-1"
+ ],
+ "musculus-psoas-major": [
+  "rumpf-vorn-3",
+  "oberschenkel-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-pterygoideus-lateralis": [
+  "kopf-seite-3",
+  "hals-seite-3",
+  "kopf-vorn-2"
+ ],
+ "musculus-pterygoideus-medialis": [
+  "kopf-seite-3",
+  "hals-vorn-2",
+  "kopf-vorn-2",
+  "nacken-3.5",
+  "hals-seite-3"
+ ],
+ "musculus-quadratus-femoris": [
+  "oberschenkel-hinten-3",
+  "koerper-hinten-3",
+  "oberschenkel-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-quadratus-lumborum": [
+  "rumpf-vorn-4",
+  "ruecken-4",
+  "koerper-vorn-3",
+  "koerper-hinten-3"
+ ],
+ "musculus-quadratus-plantae": [
+  "fuss-sohle-2",
+  "unterschenkel-aussen-2",
+  "unterschenkel-hinten-2",
+  "unterschenkel-vorn-2",
+  "koerper-hinten-2",
+  "koerper-vorn-2"
+ ],
+ "musculus-rectus-abdominis": [
+  "rumpf-vorn-2",
+  "koerper-vorn-2",
+  "oberschenkel-vorn-2",
+  "oberarm-vorn-2",
+  "oberschenkel-hinten-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-rectus-capitis-anterior": [
+  "hals-seite-3.5"
+ ],
+ "musculus-rectus-capitis-lateralis": [
+  "hals-seite-4",
+  "hals-vorn-5",
+  "nacken-5",
+  "kopf-seite-3"
+ ],
+ "musculus-rectus-capitis-posterior-major": [
+  "nacken-5",
+  "hals-seite-3.5",
+  "kopf-seite-3",
+  "koerper-hinten-2"
+ ],
+ "musculus-rectus-capitis-posterior-minor": [
+  "nacken-5",
+  "koerper-hinten-2",
+  "hals-seite-2",
+  "kopf-seite-2"
+ ],
+ "musculus-rectus-femoris": [
+  "oberschenkel-vorn-1",
+  "koerper-vorn-1",
+  "unterschenkel-vorn-1",
+  "rumpf-vorn-1",
+  "unterschenkel-aussen-1"
+ ],
+ "musculus-rhomboideus-major": [
+  "ruecken-2",
+  "nacken-2",
+  "koerper-hinten-2",
+  "hals-seite-2",
+  "oberarm-hinten-2"
+ ],
+ "musculus-rhomboideus-minor": [
+  "nacken-2",
+  "ruecken-2",
+  "hals-seite-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-risorius": [
+  "hals-vorn-1",
+  "kopf-vorn-1",
+  "hals-seite-1",
+  "kopf-seite-1",
+  "koerper-vorn-1",
+  "nacken-1"
+ ],
+ "musculus-rotatores": [
+  "nacken-5",
+  "ruecken-5",
+  "rumpf-vorn-5",
+  "hals-seite-4",
+  "hals-vorn-5",
+  "oberschenkel-hinten-4",
+  "koerper-hinten-2"
+ ],
+ "musculus-sartorius": [
+  "oberschenkel-vorn-1",
+  "koerper-vorn-1",
+  "unterschenkel-vorn-1",
+  "rumpf-vorn-1",
+  "unterschenkel-hinten-1",
+  "koerper-hinten-1"
+ ],
+ "musculus-scalenus-anterior": [
+  "hals-vorn-4",
+  "hals-seite-3.5",
+  "kopf-vorn-3",
+  "kopf-seite-3",
+  "koerper-vorn-3",
+  "nacken-4",
+  "rumpf-vorn-2.5"
+ ],
+ "musculus-scalenus-medius": [
+  "hals-vorn-4",
+  "nacken-4",
+  "hals-seite-4",
+  "kopf-vorn-3",
+  "kopf-seite-3",
+  "koerper-vorn-3",
+  "ruecken-4",
+  "koerper-hinten-3"
+ ],
+ "musculus-scalenus-posterior": [
+  "nacken-4",
+  "hals-vorn-4",
+  "hals-seite-4",
+  "ruecken-4",
+  "koerper-hinten-3",
+  "koerper-vorn-2",
+  "oberarm-vorn-4"
+ ],
+ "musculus-semimembranosus": [
+  "oberschenkel-hinten-2",
+  "koerper-hinten-2",
+  "unterschenkel-hinten-2",
+  "unterschenkel-vorn-2",
+  "oberschenkel-vorn-2",
+  "koerper-vorn-2"
+ ],
+ "musculus-semispinalis": [
+  "nacken-4",
+  "hals-seite-4",
+  "ruecken-4",
+  "kopf-seite-2",
+  "koerper-hinten-3",
+  "hals-vorn-4",
+  "rumpf-vorn-4"
+ ],
+ "musculus-semitendinosus": [
+  "oberschenkel-hinten-2",
+  "koerper-hinten-2",
+  "unterschenkel-hinten-2",
+  "unterschenkel-vorn-2",
+  "koerper-vorn-2",
+  "unterschenkel-aussen-1"
+ ],
+ "musculus-serratus-anterior": [
+  "oberarm-hinten-2",
+  "ruecken-2",
+  "oberarm-vorn-2",
+  "rumpf-vorn-2",
+  "koerper-hinten-2",
+  "koerper-vorn-2",
+  "hals-vorn-2",
+  "nacken-2"
+ ],
+ "musculus-serratus-posterior-inferior": [
+  "ruecken-3",
+  "oberarm-hinten-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-serratus-posterior-superior": [
+  "nacken-3",
+  "ruecken-3",
+  "hals-seite-3",
+  "koerper-hinten-3",
+  "hals-vorn-3",
+  "oberarm-vorn-3",
+  "rumpf-vorn-2.5",
+  "oberarm-hinten-2"
+ ],
+ "musculus-soleus": [
+  "unterschenkel-hinten-2",
+  "unterschenkel-aussen-2",
+  "koerper-hinten-2",
+  "unterschenkel-vorn-2",
+  "koerper-vorn-2"
+ ],
+ "musculus-spinalis": [
+  "ruecken-3.5",
+  "nacken-3.5",
+  "hals-seite-3.5",
+  "koerper-hinten-3",
+  "kopf-seite-2"
+ ],
+ "musculus-splenius-capitis": [
+  "nacken-3",
+  "hals-seite-3",
+  "kopf-seite-3",
+  "ruecken-3",
+  "koerper-hinten-3",
+  "kopf-vorn-3",
+  "hals-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-splenius-cervicis": [
+  "ruecken-3",
+  "hals-seite-3",
+  "nacken-3",
+  "kopf-seite-3",
+  "koerper-hinten-3",
+  "kopf-vorn-3"
+ ],
+ "musculus-sternocleidomastoideus": [
+  "hals-vorn-2",
+  "hals-seite-2",
+  "kopf-seite-2",
+  "kopf-vorn-2",
+  "nacken-2",
+  "koerper-vorn-2",
+  "rumpf-vorn-2",
+  "koerper-hinten-2",
+  "ruecken-2"
+ ],
+ "musculus-sternohyoideus": [
+  "hals-vorn-3",
+  "hals-seite-3",
+  "kopf-vorn-3",
+  "koerper-vorn-3",
+  "rumpf-vorn-2.5",
+  "kopf-seite-3"
+ ],
+ "musculus-sternothyroideus": [
+  "hals-vorn-3.5",
+  "hals-seite-3.5",
+  "kopf-seite-3"
+ ],
+ "musculus-stylohyoideus": [
+  "kopf-seite-3",
+  "kopf-vorn-3",
+  "hals-seite-3",
+  "hals-vorn-3"
+ ],
+ "musculus-subclavius": [
+  "hals-vorn-2",
+  "hals-seite-2",
+  "rumpf-vorn-2",
+  "oberarm-vorn-2",
+  "nacken-3",
+  "koerper-vorn-2",
+  "ruecken-3",
+  "oberarm-hinten-2"
+ ],
+ "musculus-subscapularis": [
+  "oberarm-vorn-4",
+  "rumpf-vorn-4",
+  "koerper-vorn-3",
+  "hals-vorn-4",
+  "hals-seite-3.5"
+ ],
+ "musculus-supinator": [
+  "unterarm-aussen-3",
+  "unterarm-innen-3",
+  "koerper-hinten-3",
+  "ruecken-3",
+  "koerper-vorn-3",
+  "oberarm-vorn-2",
+  "oberarm-hinten-2",
+  "rumpf-vorn-2.5"
+ ],
+ "musculus-supraspinatus": [
+  "nacken-2",
+  "oberarm-hinten-2",
+  "oberarm-vorn-3",
+  "ruecken-2",
+  "hals-seite-2",
+  "rumpf-vorn-2",
+  "koerper-hinten-2",
+  "koerper-vorn-3",
+  "hals-vorn-3"
+ ],
+ "musculus-temporalis": [
+  "kopf-seite-2",
+  "kopf-vorn-2",
+  "koerper-vorn-1",
+  "koerper-hinten-2"
+ ],
+ "musculus-tensor-fasciae-latae": [
+  "rumpf-vorn-1",
+  "oberschenkel-vorn-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-teres-major": [
+  "oberarm-hinten-2",
+  "ruecken-3",
+  "oberarm-vorn-3",
+  "rumpf-vorn-2.5",
+  "koerper-hinten-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-teres-minor": [
+  "oberarm-hinten-2",
+  "ruecken-2",
+  "hals-seite-2",
+  "koerper-hinten-2",
+  "oberarm-vorn-3",
+  "rumpf-vorn-2.5",
+  "koerper-vorn-3"
+ ],
+ "musculus-thyrohyoideus": [
+  "hals-seite-3.5",
+  "hals-vorn-3.5",
+  "kopf-seite-3",
+  "kopf-vorn-3"
+ ],
+ "musculus-tibialis-anterior": [
+  "unterschenkel-aussen-1",
+  "unterschenkel-vorn-1",
+  "koerper-vorn-1",
+  "fuss-oben-1"
+ ],
+ "musculus-tibialis-posterior": [
+  "unterschenkel-hinten-4",
+  "fuss-sohle-4",
+  "unterschenkel-aussen-3",
+  "unterschenkel-vorn-3",
+  "fuss-oben-4",
+  "koerper-hinten-3",
+  "koerper-vorn-3"
+ ],
+ "musculus-transversus-abdominis": [
+  "rumpf-vorn-2.5",
+  "oberarm-vorn-2",
+  "ruecken-2",
+  "koerper-vorn-2",
+  "koerper-hinten-2"
+ ],
+ "musculus-transversus-thoracis": [
+  "rumpf-vorn-5",
+  "ruecken-5",
+  "koerper-vorn-3"
+ ],
+ "musculus-trapezius": [
+  "nacken-1",
+  "ruecken-1",
+  "hals-seite-1",
+  "koerper-hinten-1",
+  "oberarm-hinten-1",
+  "kopf-seite-1",
+  "hals-vorn-1",
+  "oberarm-vorn-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-triceps-brachii": [
+  "oberarm-hinten-1",
+  "ruecken-1",
+  "koerper-hinten-1",
+  "unterarm-aussen-1",
+  "oberarm-vorn-1",
+  "rumpf-vorn-1",
+  "unterarm-innen-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-vastus-intermedius": [
+  "oberschenkel-vorn-3",
+  "koerper-vorn-3",
+  "oberschenkel-hinten-3",
+  "koerper-hinten-3",
+  "unterschenkel-vorn-3",
+  "unterschenkel-aussen-3",
+  "unterschenkel-hinten-3"
+ ],
+ "musculus-vastus-lateralis": [
+  "oberschenkel-vorn-2",
+  "oberschenkel-hinten-2",
+  "koerper-vorn-2",
+  "koerper-hinten-2",
+  "unterschenkel-aussen-2",
+  "unterschenkel-vorn-2",
+  "unterschenkel-hinten-2"
+ ],
+ "musculus-vastus-medialis": [
+  "oberschenkel-vorn-2",
+  "koerper-vorn-2",
+  "unterschenkel-vorn-2",
+  "unterschenkel-aussen-2"
+ ],
+ "musculus-zygomaticus-major": [
+  "hals-vorn-1",
+  "kopf-vorn-1",
+  "hals-seite-1",
+  "kopf-seite-1",
+  "koerper-vorn-1"
+ ],
+ "musculus-zygomaticus-minor": [
+  "hals-vorn-1",
+  "kopf-vorn-1",
+  "hals-seite-1",
+  "kopf-seite-1",
+  "koerper-vorn-1"
+ ],
+ "os-capitatum": [
+  "hand-innen-4",
+  "hand-ruecken-4",
+  "unterarm-innen-4",
+  "unterarm-aussen-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "os-coccygis": [
+  "becken-oben-0",
+  "oberschenkel-hinten-0",
+  "oberschenkel-vorn-0",
+  "rumpf-vorn-5",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "os-coxae": [
+  "becken-oben-0",
+  "oberschenkel-hinten-0",
+  "rumpf-vorn-5",
+  "oberschenkel-vorn-0",
+  "ruecken-4",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "os-cuboideum": [
+  "fuss-sohle-4",
+  "fuss-oben-0",
+  "unterschenkel-aussen-0",
+  "unterschenkel-hinten-0",
+  "koerper-hinten-0",
+  "unterschenkel-vorn-0",
+  "koerper-vorn-0"
+ ],
+ "os-cuneiforme-intermedium": [
+  "fuss-oben-4",
+  "fuss-sohle-0",
+  "unterschenkel-aussen-0",
+  "unterschenkel-vorn-0",
+  "koerper-vorn-0"
+ ],
+ "os-cuneiforme-laterale": [
+  "fuss-oben-4",
+  "fuss-sohle-0",
+  "unterschenkel-aussen-0",
+  "unterschenkel-hinten-4",
+  "unterschenkel-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "os-cuneiforme-mediale": [
+  "fuss-oben-4",
+  "fuss-sohle-0",
+  "unterschenkel-vorn-0",
+  "koerper-vorn-0",
+  "unterschenkel-aussen-0"
+ ],
+ "os-ethmoidale": [
+  "kopf-vorn-0",
+  "kopf-seite-0",
+  "koerper-vorn-0"
+ ],
+ "os-frontale": [
+  "kopf-vorn-3",
+  "kopf-seite-0",
+  "koerper-vorn-0"
+ ],
+ "os-hamatum": [
+  "hand-ruecken-4",
+  "hand-innen-4",
+  "unterarm-aussen-2",
+  "unterarm-innen-4",
+  "koerper-hinten-2",
+  "koerper-vorn-0"
+ ],
+ "os-hyoideum": [
+  "hals-seite-0",
+  "kopf-seite-0",
+  "kopf-vorn-3"
+ ],
+ "os-lacrimale": [
+  "kopf-seite-0",
+  "kopf-vorn-0"
+ ],
+ "os-lunatum": [
+  "hand-innen-4",
+  "hand-ruecken-4",
+  "unterarm-aussen-0",
+  "unterarm-innen-4",
+  "koerper-hinten-2",
+  "koerper-vorn-0"
+ ],
+ "os-metacarpale-1": [
+  "hand-innen-0",
+  "hand-ruecken-0",
+  "unterarm-innen-0",
+  "unterarm-aussen-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "os-metacarpale-2": [
+  "hand-innen-0",
+  "hand-ruecken-0",
+  "unterarm-innen-0",
+  "unterarm-aussen-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "os-metacarpale-3": [
+  "hand-ruecken-0",
+  "hand-innen-0",
+  "unterarm-aussen-0",
+  "unterarm-innen-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "os-metacarpale-4": [
+  "hand-ruecken-0",
+  "hand-innen-0",
+  "unterarm-innen-0",
+  "unterarm-aussen-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "os-metacarpale-5": [
+  "hand-innen-0",
+  "hand-ruecken-0",
+  "unterarm-innen-0",
+  "unterarm-aussen-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "os-metatarsale-1": [
+  "fuss-sohle-0",
+  "fuss-oben-0",
+  "unterschenkel-vorn-0",
+  "unterschenkel-hinten-0",
+  "unterschenkel-aussen-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "os-metatarsale-2": [
+  "fuss-sohle-0",
+  "fuss-oben-0",
+  "unterschenkel-vorn-0",
+  "unterschenkel-aussen-0",
+  "koerper-vorn-0",
+  "unterschenkel-hinten-0",
+  "koerper-hinten-0"
+ ],
+ "os-metatarsale-3": [
+  "fuss-oben-0",
+  "fuss-sohle-0",
+  "unterschenkel-aussen-0",
+  "unterschenkel-vorn-0",
+  "koerper-vorn-0",
+  "unterschenkel-hinten-4",
+  "koerper-hinten-0"
+ ],
+ "os-metatarsale-4": [
+  "fuss-sohle-0",
+  "fuss-oben-0",
+  "unterschenkel-aussen-0",
+  "unterschenkel-hinten-0",
+  "unterschenkel-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "os-metatarsale-5": [
+  "fuss-sohle-0",
+  "fuss-oben-0",
+  "unterschenkel-aussen-0",
+  "unterschenkel-hinten-0",
+  "koerper-hinten-0",
+  "unterschenkel-vorn-0"
+ ],
+ "os-nasale": [
+  "kopf-vorn-0",
+  "kopf-seite-0",
+  "koerper-vorn-0"
+ ],
+ "os-naviculare": [
+  "fuss-oben-0",
+  "fuss-sohle-0",
+  "unterschenkel-vorn-0",
+  "unterschenkel-aussen-0",
+  "koerper-vorn-0",
+  "unterschenkel-hinten-4"
+ ],
+ "os-occipitale": [
+  "nacken-0",
+  "kopf-seite-0",
+  "hals-seite-0",
+  "koerper-hinten-0",
+  "kopf-vorn-0",
+  "hals-vorn-0",
+  "koerper-vorn-0"
+ ],
+ "os-palatinum": [
+  "nacken-0",
+  "kopf-seite-0",
+  "kopf-vorn-0"
+ ],
+ "os-parietale": [
+  "kopf-seite-3",
+  "kopf-vorn-3",
+  "koerper-hinten-0",
+  "koerper-vorn-3",
+  "nacken-1"
+ ],
+ "os-pisiforme": [
+  "hand-innen-2",
+  "unterarm-innen-2",
+  "hand-ruecken-3",
+  "koerper-vorn-2"
+ ],
+ "os-sacrum": [
+  "becken-oben-0",
+  "oberschenkel-vorn-0",
+  "oberschenkel-hinten-0",
+  "rumpf-vorn-5",
+  "ruecken-5",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "os-scaphoideum": [
+  "hand-ruecken-4",
+  "hand-innen-4",
+  "unterarm-aussen-0",
+  "unterarm-innen-4",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "os-sphenoidale": [
+  "kopf-vorn-0",
+  "kopf-seite-0",
+  "hals-seite-0",
+  "koerper-vorn-0"
+ ],
+ "os-temporale": [
+  "kopf-seite-0",
+  "kopf-vorn-0",
+  "nacken-0",
+  "hals-seite-0",
+  "koerper-vorn-0",
+  "hals-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "os-trapezium": [
+  "hand-innen-4",
+  "hand-ruecken-4",
+  "unterarm-innen-4",
+  "unterarm-aussen-0",
+  "koerper-vorn-0",
+  "koerper-hinten-3"
+ ],
+ "os-trapezoideum": [
+  "hand-ruecken-4",
+  "unterarm-aussen-0",
+  "hand-innen-4",
+  "unterarm-innen-4",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "os-triquetrum": [
+  "hand-ruecken-3",
+  "hand-innen-2",
+  "unterarm-aussen-2",
+  "unterarm-innen-4",
+  "koerper-hinten-2"
+ ],
+ "os-zygomaticum": [
+  "kopf-vorn-0",
+  "kopf-seite-3",
+  "hals-vorn-4",
+  "hals-seite-3",
+  "koerper-vorn-0",
+  "nacken-4"
+ ],
+ "patella": [
+  "unterschenkel-vorn-3",
+  "oberschenkel-vorn-2",
+  "unterschenkel-aussen-0",
+  "koerper-vorn-3",
+  "unterschenkel-hinten-4",
+  "koerper-hinten-0",
+  "oberschenkel-hinten-4"
+ ],
+ "phalanx-distalis-manus-1": [
+  "hand-innen-4",
+  "hand-ruecken-3",
+  "koerper-vorn-0",
+  "koerper-hinten-3"
+ ],
+ "phalanx-distalis-manus-2": [
+  "hand-innen-4",
+  "hand-ruecken-4",
+  "koerper-vorn-3",
+  "koerper-hinten-0"
+ ],
+ "phalanx-distalis-manus-3": [
+  "hand-innen-4",
+  "hand-ruecken-1",
+  "koerper-vorn-1",
+  "koerper-hinten-1"
+ ],
+ "phalanx-distalis-manus-4": [
+  "hand-innen-4",
+  "hand-ruecken-1",
+  "koerper-vorn-0"
+ ],
+ "phalanx-distalis-manus-5": [
+  "hand-innen-4",
+  "hand-ruecken-1",
+  "koerper-vorn-0",
+  "koerper-hinten-1"
+ ],
+ "phalanx-distalis-pedis-1": [
+  "fuss-sohle-4",
+  "fuss-oben-1",
+  "unterschenkel-vorn-1",
+  "koerper-vorn-2",
+  "unterschenkel-aussen-3",
+  "unterschenkel-hinten-4",
+  "koerper-hinten-0"
+ ],
+ "phalanx-distalis-pedis-2": [
+  "fuss-sohle-4",
+  "fuss-oben-0",
+  "unterschenkel-aussen-1",
+  "unterschenkel-vorn-1",
+  "koerper-vorn-0"
+ ],
+ "phalanx-distalis-pedis-3": [
+  "fuss-sohle-4",
+  "fuss-oben-3",
+  "unterschenkel-aussen-1",
+  "unterschenkel-vorn-1",
+  "koerper-vorn-2"
+ ],
+ "phalanx-distalis-pedis-4": [
+  "fuss-sohle-4",
+  "fuss-oben-0",
+  "unterschenkel-aussen-1",
+  "unterschenkel-vorn-1",
+  "koerper-vorn-3"
+ ],
+ "phalanx-distalis-pedis-5": [
+  "fuss-sohle-4",
+  "fuss-oben-3",
+  "unterschenkel-aussen-1",
+  "unterschenkel-vorn-3"
+ ],
+ "phalanx-media-manus-2": [
+  "hand-ruecken-4",
+  "hand-innen-4",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "phalanx-media-manus-3": [
+  "hand-ruecken-3",
+  "hand-innen-4",
+  "koerper-vorn-0",
+  "koerper-hinten-2"
+ ],
+ "phalanx-media-manus-4": [
+  "hand-ruecken-3",
+  "hand-innen-4",
+  "koerper-hinten-2",
+  "koerper-vorn-0"
+ ],
+ "phalanx-media-manus-5": [
+  "hand-innen-4",
+  "hand-ruecken-3",
+  "koerper-hinten-2",
+  "koerper-vorn-0"
+ ],
+ "phalanx-media-pedis-2": [
+  "fuss-sohle-4",
+  "fuss-oben-0",
+  "unterschenkel-vorn-0",
+  "unterschenkel-aussen-3",
+  "koerper-vorn-1"
+ ],
+ "phalanx-media-pedis-3": [
+  "fuss-sohle-4",
+  "fuss-oben-3",
+  "unterschenkel-aussen-2",
+  "unterschenkel-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "phalanx-media-pedis-4": [
+  "fuss-sohle-4",
+  "fuss-oben-3",
+  "unterschenkel-aussen-3",
+  "unterschenkel-vorn-3"
+ ],
+ "phalanx-media-pedis-5": [
+  "fuss-sohle-4",
+  "fuss-oben-3",
+  "unterschenkel-aussen-1"
+ ],
+ "phalanx-proximalis-manus-1": [
+  "hand-ruecken-4",
+  "hand-innen-4",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "phalanx-proximalis-manus-2": [
+  "hand-ruecken-0",
+  "hand-innen-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "phalanx-proximalis-manus-3": [
+  "hand-innen-0",
+  "hand-ruecken-0",
+  "koerper-vorn-0",
+  "koerper-hinten-3"
+ ],
+ "phalanx-proximalis-manus-4": [
+  "hand-ruecken-0",
+  "hand-innen-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "phalanx-proximalis-manus-5": [
+  "hand-ruecken-0",
+  "hand-innen-0",
+  "koerper-vorn-0",
+  "koerper-hinten-3"
+ ],
+ "phalanx-proximalis-pedis-1": [
+  "fuss-sohle-0",
+  "fuss-oben-0",
+  "unterschenkel-vorn-0",
+  "unterschenkel-hinten-0",
+  "koerper-vorn-0",
+  "unterschenkel-aussen-0",
+  "koerper-hinten-0"
+ ],
+ "phalanx-proximalis-pedis-2": [
+  "fuss-oben-0",
+  "fuss-sohle-4",
+  "unterschenkel-vorn-0",
+  "unterschenkel-aussen-3",
+  "koerper-vorn-1"
+ ],
+ "phalanx-proximalis-pedis-3": [
+  "fuss-sohle-0",
+  "fuss-oben-0",
+  "unterschenkel-aussen-3",
+  "unterschenkel-vorn-3"
+ ],
+ "phalanx-proximalis-pedis-4": [
+  "fuss-oben-0",
+  "fuss-sohle-0",
+  "unterschenkel-aussen-0",
+  "unterschenkel-vorn-3",
+  "koerper-vorn-3"
+ ],
+ "phalanx-proximalis-pedis-5": [
+  "fuss-sohle-4",
+  "fuss-oben-0",
+  "unterschenkel-aussen-0",
+  "unterschenkel-hinten-2",
+  "koerper-hinten-0"
+ ],
+ "pupilla": [
+  "kopf-vorn-1"
+ ],
+ "radius": [
+  "unterarm-aussen-0",
+  "unterarm-innen-0",
+  "koerper-hinten-0",
+  "hand-ruecken-0",
+  "koerper-vorn-0",
+  "hand-innen-0",
+  "ruecken-3.5",
+  "rumpf-vorn-4"
+ ],
+ "retinaculum-musculorum-flexorum": [
+  "hand-innen-1",
+  "unterarm-innen-1",
+  "koerper-vorn-1"
+ ],
+ "scapula": [
+  "oberarm-hinten-0",
+  "ruecken-0",
+  "oberarm-vorn-0",
+  "rumpf-vorn-0",
+  "hals-seite-0",
+  "koerper-hinten-0",
+  "nacken-4",
+  "koerper-vorn-0",
+  "hals-vorn-0"
+ ],
+ "sclera": [
+  "kopf-vorn-2",
+  "kopf-seite-2",
+  "koerper-vorn-2"
+ ],
+ "sternum": [
+  "rumpf-vorn-0",
+  "hals-vorn-4",
+  "koerper-vorn-0",
+  "hals-seite-4",
+  "ruecken-0",
+  "koerper-hinten-0"
+ ],
+ "talus": [
+  "fuss-oben-0",
+  "fuss-sohle-0",
+  "unterschenkel-hinten-0",
+  "unterschenkel-aussen-0",
+  "unterschenkel-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "tendo-calcaneus": [
+  "unterschenkel-hinten-2",
+  "koerper-hinten-2",
+  "unterschenkel-aussen-2",
+  "fuss-oben-1",
+  "fuss-sohle-1",
+  "unterschenkel-vorn-1",
+  "koerper-vorn-2"
+ ],
+ "tibia": [
+  "unterschenkel-vorn-0",
+  "unterschenkel-hinten-0",
+  "unterschenkel-aussen-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0",
+  "fuss-sohle-0"
+ ],
+ "trachea": [
+  "hals-vorn-4",
+  "hals-seite-4",
+  "rumpf-vorn-4",
+  "koerper-vorn-3"
+ ],
+ "tractus-iliotibialis": [
+  "oberschenkel-hinten-1",
+  "koerper-hinten-1",
+  "unterschenkel-aussen-1",
+  "oberschenkel-vorn-1",
+  "ruecken-1",
+  "koerper-vorn-1",
+  "unterschenkel-vorn-1",
+  "rumpf-vorn-1",
+  "unterschenkel-hinten-1"
+ ],
+ "ulna": [
+  "unterarm-aussen-0",
+  "unterarm-innen-0",
+  "ruecken-3.5",
+  "rumpf-vorn-5",
+  "koerper-hinten-0",
+  "koerper-vorn-0",
+  "hand-innen-0",
+  "hand-ruecken-0",
+  "oberarm-hinten-0"
+ ],
+ "vertebra-c1": [
+  "nacken-0",
+  "hals-seite-0",
+  "kopf-seite-0",
+  "koerper-hinten-0",
+  "hals-vorn-0",
+  "kopf-vorn-0"
+ ],
+ "vertebra-c2": [
+  "nacken-0",
+  "hals-seite-0",
+  "kopf-seite-0",
+  "koerper-hinten-0",
+  "hals-vorn-0",
+  "kopf-vorn-3"
+ ],
+ "vertebra-c3": [
+  "nacken-0",
+  "hals-seite-0",
+  "kopf-seite-0",
+  "koerper-hinten-0",
+  "kopf-vorn-3"
+ ],
+ "vertebra-c4": [
+  "nacken-0",
+  "hals-seite-0",
+  "kopf-seite-0",
+  "hals-vorn-0",
+  "kopf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-c5": [
+  "hals-vorn-0",
+  "kopf-vorn-0",
+  "nacken-0",
+  "hals-seite-0",
+  "kopf-seite-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0",
+  "ruecken-0"
+ ],
+ "vertebra-c6": [
+  "hals-vorn-0",
+  "hals-seite-0",
+  "nacken-0",
+  "ruecken-0",
+  "kopf-vorn-0",
+  "kopf-seite-0",
+  "koerper-vorn-0",
+  "koerper-hinten-0"
+ ],
+ "vertebra-c7": [
+  "hals-seite-0",
+  "nacken-0",
+  "hals-vorn-0",
+  "ruecken-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-l1": [
+  "ruecken-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-l2": [
+  "ruecken-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-l3": [
+  "ruecken-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-l4": [
+  "ruecken-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0",
+  "oberschenkel-vorn-3"
+ ],
+ "vertebra-l5": [
+  "oberschenkel-hinten-0",
+  "oberschenkel-vorn-0",
+  "ruecken-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-t1": [
+  "nacken-0",
+  "hals-vorn-0",
+  "hals-seite-0",
+  "ruecken-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-t10": [
+  "ruecken-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-t11": [
+  "ruecken-0",
+  "rumpf-vorn-5",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-t12": [
+  "ruecken-0",
+  "rumpf-vorn-5",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-t2": [
+  "nacken-0",
+  "hals-vorn-0",
+  "hals-seite-0",
+  "ruecken-0",
+  "rumpf-vorn-0",
+  "koerper-hinten-0",
+  "koerper-vorn-0"
+ ],
+ "vertebra-t3": [
+  "nacken-0",
+  "ruecken-0",
+  "koerper-hinten-0",
+  "hals-vorn-0",
+  "hals-seite-0",
+  "rumpf-vorn-0"
+ ],
+ "vertebra-t4": [
+  "ruecken-0",
+  "koerper-hinten-0",
+  "hals-vorn-5"
+ ],
+ "vertebra-t5": [
+  "ruecken-0",
+  "koerper-hinten-0"
+ ],
+ "vertebra-t6": [
+  "ruecken-0",
+  "koerper-hinten-0"
+ ],
+ "vertebra-t7": [
+  "ruecken-0",
+  "koerper-hinten-0"
+ ],
+ "vertebra-t8": [
+  "ruecken-0",
+  "koerper-hinten-0",
+  "rumpf-vorn-0"
+ ],
+ "vertebra-t9": [
+  "ruecken-0",
+  "koerper-hinten-0",
+  "rumpf-vorn-0",
+  "koerper-vorn-0"
+ ],
+ "vomer": [
+  "kopf-vorn-0",
+  "hals-vorn-0",
+  "nacken-0"
+ ]
+}

@@ -2,7 +2,7 @@
 
 Läuft in Blender (siehe README.md). Achsen wie in der Datei: x = links am Körper, y = hinten, z = oben.
 """
-import argparse, json, math, os, sys
+import argparse, json, math, os, sys, time
 from pathlib import Path
 
 import bpy
@@ -11,7 +11,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 UEBER = 8          # Unterpunkte je Pixel und Richtung
-PROBEN = 32        # Cycles-Proben
+PROBEN = 32        # Cycles-Proben (Vorgabe von --proben)
 HIMMEL = 0.42      # weiße Umgebung: verschattet Höhlen und Spalten (Ambient Occlusion)
 HAUPTLICHT = 2.4   # Sonne von links oben vorn (im Bild)
 AUFHELLER = 0.35   # schwache kühle Sonne von rechts
@@ -26,34 +26,72 @@ SEITEN = {
 
 def argumente():
     p = argparse.ArgumentParser()
-    p.add_argument("--obj", required=True, action="append")
-    for n in ("teile", "ansichten", "aus"):
+    for n in ("obj", "teile"):
+        p.add_argument("--" + n, required=True, action="append")
+    for n in ("ansichten", "aus"):
         p.add_argument("--" + n, required=True)
     p.add_argument("--nur", action="append")
     p.add_argument("--ueber", type=int, default=UEBER)
+    p.add_argument("--proben", type=int, default=PROBEN)
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 
-def abtrennen(o, z):
-    """Trennt alles unterhalb der Höhe z als eigenes Objekt ab (das Modell hat Kreuz- und Steißbein in einem Stück)."""
+def punkte_von(netz):
+    p = np.empty(len(netz.vertices) * 3)
+    netz.vertices.foreach_get("co", p)
+    return p.reshape(-1, 3)
+
+
+def unter(o, z):
+    """Alles unterhalb der Höhe z (das Modell hat Kreuz- und Steißbein in einem Stück)."""
+    return punkte_von(o.data)[:, 2] < z
+
+
+def sehnig(o, anteil=0.5):
+    """Die dünnen Enden eines Muskels: Er wird längs in Scheiben geteilt; Scheiben jenseits des Bauchs, deren
+    mittlere Dicke unter `anteil` der größten liegt, sind Sehne."""
+    m = o.data
+    p = punkte_von(m)
+    baum = BVHTree.FromPolygons(p.tolist(), [f.vertices[:] for f in m.polygons])
+    dicke = np.zeros(len(p))
+    for v in m.vertices:
+        n = v.normal
+        weite = baum.ray_cast(v.co - n * 0.05, -n)[3]
+        dicke[v.index] = 0 if weite is None else min(weite, 40)
+    achse = np.linalg.svd(p - p.mean(0), full_matrices=False)[2][0]
+    lage = (p - p.mean(0)) @ achse
+    scheibe = np.minimum(((lage - lage.min()) / 6).astype(int), int(np.ptp(lage) / 6))
+    d = np.array([np.median(dicke[scheibe == i]) if (scheibe == i).any() else 0 for i in range(scheibe.max() + 1)])
+    d = np.convolve(np.pad(d, 2, "edge"), np.ones(5) / 5, "valid")
+    dick = np.flatnonzero(d >= anteil * d.max())
+    # gezackter Übergang wie im Lehrbuch: Fasern laufen verschieden weit in die Sehne
+    quer = p @ np.linalg.svd(p - p.mean(0), full_matrices=False)[2][1]
+    zacke = 5 * np.sin(quer * 1.9) + 3 * np.sin(quer * 4.3 + 1)
+    s = (lage - lage.min() + zacke) / 6
+    return (s < dick[0]) | (s > dick[-1] + 1)
+
+
+def abtrennen(o, maske):
+    """Trennt die Flächen, deren Ecken überwiegend in der Maske liegen, als eigenes Objekt ab."""
     m = o.data
     neu = []
-    for unten in (False, True):
-        flaechen = [p.vertices[:] for p in m.polygons if (sum(m.vertices[i].co.z for i in p.vertices) / len(p.vertices) < z) == unten]
+    for ab in (False, True):
+        flaechen = [p.vertices[:] for p in m.polygons if (sum(maske[i] for i in p.vertices) * 2 > len(p.vertices)) == ab]
         netz = bpy.data.meshes.new(o.name)
         netz.from_pydata([v.co[:] for v in m.vertices], [], flaechen)
         netz.shade_smooth()
         neu.append(netz)
     o.data = neu[0]
-    u = bpy.data.objects.new(o.name + "-unten", neu[1])
+    u = bpy.data.objects.new(o.name + "-ab", neu[1])
     bpy.context.scene.collection.objects.link(u)
     return u
 
 
-def lade(ordner, tabelle):  # ordner: Liste, jede Datei nur aus einem davon
-    """OBJ-Dateien mit Blenders Importer lesen; liefert [(Objekt, (teil, seite, gewebe))]."""
+def lade(ordner, tabelle):  # ordner: Liste; liegt eine Datei in mehreren, zählt die erste
+    """OBJ-Dateien mit Blenders Importer lesen; liefert [(Objekt, (teil, seite, gewebe), schicht)], Schicht 0 = Knochen."""
     teile, ohne = [], []
-    for datei in sorted((d for o in ordner for d in Path(o).glob("*.obj")), key=lambda d: d.stem):
+    dateien = {d.stem: d for o in reversed(ordner) for d in Path(o).glob("*.obj")}
+    for _, datei in sorted(dateien.items()):
         e = tabelle.get(datei.stem)
         if not e:
             ohne.append(datei.stem)
@@ -64,9 +102,14 @@ def lade(ordner, tabelle):  # ordner: Liste, jede Datei nur aus einem davon
         for o in bpy.context.selected_objects:
             if o.type == "MESH" and o.data.polygons:
                 o.data.materials.clear()
-                teile.append((o, (e["teil"], e.get("seite"), e["gewebe"])))
+                if not o.data.has_custom_normals:
+                    o.data.shade_smooth()
+                schicht = e.get("schicht", 0)
+                teile.append((o, (e["teil"], e.get("seite"), e["gewebe"]), schicht))
                 if "unter" in e:
-                    teile.append((abtrennen(o, e["unter"]["z"]), (e["unter"]["teil"], e.get("seite"), e["gewebe"])))
+                    teile.append((abtrennen(o, unter(o, e["unter"]["z"])), (e["unter"]["teil"], e.get("seite"), e["gewebe"]), schicht))
+                if "sehne" in e:
+                    teile.append((abtrennen(o, sehnig(o, e["sehne"])), (e["teil"], e.get("seite"), "sehne"), schicht))
     if ohne:
         print(f"WARNUNG: {len(ohne)} Dateien ohne Eintrag in teile.json: {', '.join(ohne[:20])}")
     return teile
@@ -122,10 +165,10 @@ def id_einstellen(sc, pfad):
     sc.render.filepath = str(pfad)
 
 
-def licht_einstellen(sc, pfad):
+def licht_einstellen(sc, pfad, proben):
     sc.render.engine = "CYCLES"
     c = sc.cycles
-    c.device, c.samples, c.seed = "CPU", PROBEN, 0
+    c.device, c.samples, c.seed = "CPU", proben, 0
     c.use_denoising = False          # pixeln mittelt je Pixel über ueber² Punkte; ohne Filter doppelt so schnell
     c.pixel_filter_type, c.filter_width = "BOX", 0.01   # harte Kanten wie im ID-Bild
     c.max_bounces = c.diffuse_bounces = 1               # wenig Rücklicht, Höhlen bleiben dunkel
@@ -135,7 +178,7 @@ def licht_einstellen(sc, pfad):
     sc.render.filepath = str(pfad)
 
 
-def tiefe(dreiecke, nummern, ecken, ursprung, rechts, oben, blick, b, h, mm):
+def tiefe(dreiecke, nummern, ecken, ursprung, rechts, oben, blick, weit, b, h, mm):
     """Strahlen auf dem doppelten Pixelraster: braucht weder Compositor noch Renderpässe,
     hat an Kanten keine Mischwerte und ist bitgenau wiederholbar."""
     baum = BVHTree.FromPolygons(ecken, dreiecke)
@@ -144,15 +187,17 @@ def tiefe(dreiecke, nummern, ecken, ursprung, rechts, oben, blick, b, h, mm):
     for j in range(h * 2):
         zeile = ursprung + oben * ((h / 2 - (j + 0.5) / 2) * mm)
         for i in range(b * 2):
-            _, _, flaeche, weite = baum.ray_cast(zeile + rechts * (((i + 0.5) / 2 - b / 2) * mm), blick)
+            _, _, flaeche, weite = baum.ray_cast(zeile + rechts * (((i + 0.5) / 2 - b / 2) * mm), blick, weit)
             if flaeche is not None:
                 d[j, i], n[j, i] = weite, nummern[flaeche]
     return d, n
 
 
-def ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, ueber, licht):
-    wahl = [(o, e) for o, e in teile
-            if (a["teile"] == "alle" or e[0] in a["teile"]) and (not a.get("seite") or e[1] in (a["seite"], None))]
+def ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, ueber, proben, licht):
+    ab = a.get("schicht")            # nur Schichten ab dieser Nummer, die Knochen (0) immer; 0 = nur Knochen
+    wahl = [(o, e) for o, e, schicht in teile
+            if (a["teile"] == "alle" or e[0] in a["teile"]) and (not a.get("seite") or e[1] in (a["seite"], None))
+            and (not schicht or (ab and schicht >= ab)) and e[0] not in a.get("weg", ())]
     if not wahl:
         print(f"WARNUNG: {a['id']}: keine Teile, übersprungen")
         return
@@ -160,12 +205,13 @@ def ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, ueber, licht):
     nummer = {e: n + 1 for n, e in enumerate(schluessel)}
     assert len(schluessel) < 4096
 
-    for o, _ in teile:
+    for o, *_ in teile:
         o.hide_render = True
         o.matrix_world = Matrix.Identity(4)
-    roh = [np.array([v.co for v in o.data.vertices], float) for o, _ in wahl]
+    roh = [punkte_von(o.data) for o, _ in wahl]
     alle = np.concatenate(roh)
-    mitte = Vector((alle.min(0) + alle.max(0)) / 2)
+    # fester Ausschnitt: alle Schichten einer Ansicht liegen Punkt auf Punkt
+    mitte = Vector(a["mitte"]) if "mitte" in a else Vector((alle.min(0) + alle.max(0)) / 2)
     rx, ry, rz = (math.radians(w) for w in a.get("drehung", (0, 0, 0)))
     dreh = (Matrix.Rotation(rz, 4, "Z") @ Matrix.Rotation(ry, 4, "Y") @ Matrix.Rotation(rx, 4, "X"))
     lage = Matrix.Translation(mitte) @ dreh @ Matrix.Translation(-mitte)
@@ -180,19 +226,25 @@ def ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, ueber, licht):
     lo, hi = proj.min(0), proj.max(0)
     b, h, rand = a["breite"], a["hoehe"], a.get("rand", 6)
     mm = a.get("mmProPixel") or max((hi[0] - lo[0]) / (b - 2 * rand), (hi[1] - lo[1]) / (h - 2 * rand))
-    ziel = (lo + hi) / 2
-    ursprung = rechts * ziel[0] + oben * ziel[1] + blick * (lo[2] - 100)
+    ziel = achsen @ np.array(mitte) if "mitte" in a else (lo + hi) / 2
+    # "tiefe": [von, bis] schneidet entlang der Blickrichtung zu, gemessen ab `mitte` (negativ = näher an der Kamera)
+    nah, fern = (ziel[2] + t for t in a["tiefe"]) if "tiefe" in a else (lo[2] - 100, hi[2] + 900)
+    ursprung = rechts * ziel[0] + oben * ziel[1] + blick * (nah - 1)
 
     kamera.location = ursprung
     kamera.rotation_euler = Matrix((rechts, oben, -blick)).transposed().to_euler()
     kamera.data.ortho_scale = mm * max(b, h)
-    kamera.data.clip_start, kamera.data.clip_end = 1, hi[2] - lo[2] + 1000
+    kamera.data.clip_start, kamera.data.clip_end = 1, fern - nah + 1
     # Sonnen im Kameraraum, damit »links oben vorn« in jeder Ansicht gilt
     for sonne, richtung in zip(sonnen, (-rechts * 0.65 + oben * 0.7 - blick * 0.45, rechts * 0.9 + oben * 0.05 - blick * 0.3)):
         sonne.rotation_euler = richtung.to_track_quat("Z", "Y").to_euler()
 
     ecken, dreiecke, nummern = [], [], []
+    halb = np.array([b, h]) * mm / 2 + 20
     for (o, e), p in zip(wahl, punkte):
+        im_bild = p @ achsen[:2].T - ziel[:2]
+        if (im_bild.min(0) > halb).any() or (im_bild.max(0) < -halb).any():
+            continue
         n = nummer[e]
         o.hide_render = False
         o.matrix_world = lage
@@ -202,20 +254,21 @@ def ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, ueber, licht):
         o.data.calc_loop_triangles()
         start = len(ecken)
         ecken.extend(p.tolist())
-        for t in o.data.loop_triangles:
-            dreiecke.append([start + v for v in t.vertices])
-            nummern.append(n)
+        d = np.empty(len(o.data.loop_triangles) * 3, np.int32)
+        o.data.loop_triangles.foreach_get("vertices", d)
+        dreiecke.extend((d.reshape(-1, 3) + start).tolist())
+        nummern.extend([n] * (len(d) // 3))
 
     sc.render.resolution_x, sc.render.resolution_y = b * ueber, h * ueber
     name = a["id"]
     if licht:
-        licht_einstellen(sc, aus / f"{name}.licht.png")
+        licht_einstellen(sc, aus / f"{name}.licht.png", proben)
         bpy.ops.render.render(write_still=True)
-        print(f"LICHT {name}")
+        print(f"LICHT {name} ({time.process_time():.0f} s)")
         return
     id_einstellen(sc, aus / f"{name}.id.png")
     bpy.ops.render.render(write_still=True)
-    d, n = tiefe(dreiecke, nummern, ecken, ursprung, rechts, oben, blick, b, h, mm)
+    d, n = tiefe(dreiecke, nummern, ecken, ursprung + blick, rechts, oben, blick, fern - nah, b, h, mm)
     np.save(aus / f"{name}.tiefe.npy", d)
     np.save(aus / f"{name}.treffer.npy", n.astype(np.uint16))
     info = {"id": name, "breite": b, "hoehe": h, "ueber": ueber, "mmProPixel": round(float(mm), 5),
@@ -223,18 +276,21 @@ def ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, ueber, licht):
     if "kante" in a:
         info["kante"] = a["kante"]
     (aus / f"{name}.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
-    print(f"FERTIG {name}: {len(schluessel)} Teile, {mm:.3f} mm je Pixel")
+    print(f"FERTIG {name}: {len(schluessel)} Teile, {mm:.3f} mm je Pixel ({time.process_time():.0f} s)")
 
 
 def haupt():
     arg = argumente()
     lies = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
-    tabelle, ansichten = lies(arg.teile), lies(arg.ansichten)
+    tabelle = {k: v for t in arg.teile for k, v in lies(t).items()}
+    # "schichten": [1, 2, 0] macht aus einer Ansicht drei Bilder: <id>-1, <id>-2, <id>-0
+    ansichten = [{**a, "id": f"{a['id']}-{s}", "schicht": s, "weg": a.get("weg", {}).get(str(s), [])} if s is not None else a
+                 for a in lies(arg.ansichten) for s in a.get("schichten", [None])]
     if arg.nur:
-        unbekannt = set(arg.nur) - {a["id"] for a in ansichten}
+        unbekannt = set(arg.nur) - {a["id"] for a in ansichten} - {a["id"].rsplit("-", 1)[0] for a in ansichten}
         if unbekannt:
             sys.exit(f"Unbekannte Ansicht: {', '.join(sorted(unbekannt))}")
-        ansichten = [a for a in ansichten if a["id"] in arg.nur]
+        ansichten = [a for a in ansichten if a["id"] in arg.nur or a["id"].rsplit("-", 1)[0] in arg.nur]
     aus = Path(arg.aus).resolve()
     aus.mkdir(parents=True, exist_ok=True)
     sc, mat, kamera, sonnen = grundszene()
@@ -243,7 +299,7 @@ def haupt():
     # an Silhouettenkanten vereinzelt Mischfarben (mit Blender 5.3 nachgestellt).
     for licht in (False, True):
         for a in ansichten:
-            ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, arg.ueber, licht)
+            ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, arg.ueber, arg.proben, licht)
 
 
 haupt()

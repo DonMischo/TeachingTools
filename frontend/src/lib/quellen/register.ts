@@ -314,7 +314,8 @@ export const REGISTER: WerkzeugQuellen[] = [
     eintraege: [
       { quelle: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International", urheber: "Database Center for Life Science (DBCLS), Japan", lizenz: "CC BY 4.0",
         url: "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
-        verwendung: "3D-Modell der Knochen, Rippenknorpel und Bandscheiben (Archiv partof_BP3D_4.0) und der Zähne (isa_BP3D_4.0); bearbeitet: Kreuz- und Steißbein getrennt, gedreht und in Pixelbilder umgerechnet (scripts/anatomie, src/lib/anatomie/skelett/bilder)" },
+        verwendung: "3D-Modell der Knochen, Rippenknorpel und Bandscheiben (Archiv partof_BP3D_4.0), der Zähne und der Muskeln (isa_BP3D_4.0); bearbeitet: Kreuz- und Steißbein getrennt, Muskeln in Bauch und Sehne geteilt, gedreht und in Pixelbilder umgerechnet (scripts/anatomie, src/lib/anatomie/skelett/bilder, src/lib/anatomie/muskeln/bilder)" },
+      { quelle: "28 Muskeln, die BodyParts3D nicht hat", lizenz: "eigene Modellierung per Code", verwendung: "vereinfacht nach Ursprung und Ansatz auf den Knochen von BodyParts3D gebaut (scripts/anatomie/nachbau.py); in der Sim gekennzeichnet" },
       { quelle: "Bilder des Auges", lizenz: "eigene Zeichnung per Code", verwendung: "Schnitt, Außenansicht, Blick von vorn und Strahlengang (src/lib/anatomie/auge); keine fremden Bilder" },
       { quelle: "Bilder von Ohr, Schnecke und Hörbahn", lizenz: "eigene Zeichnung per Code", verwendung: "Schnitt durchs Ohr, Mittelohr, Corti-Organ, abgerollte Schnecke, Gehirn von vorn (src/lib/anatomie/ohr); keine fremden Bilder" },
       { quelle: "Optische Bank, Kamera und Fotos im Bild", lizenz: "eigene Zeichnung per Code", verwendung: "Reiter »Linse und Bild« (src/lib/anatomie/linse)" },

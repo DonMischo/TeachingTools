@@ -1,6 +1,6 @@
 # Plan: »Anatomie« — the human body in layers
 
-Status 2026-12-24: step 1 (1a and 1b) is built, step 2 is open. Curriculum references are the Thüringen drafts of 2026 (page = PDF page). Slug `anatomie`, because `koerper` is already the geometry sim.
+Status 2026-12-24: steps 1 (1a and 1b) and 2 are built, step 3 is open. Curriculum references are the Thüringen drafts of 2026 (page = PDF page). Slug `anatomie`, because `koerper` is already the geometry sim.
 
 ## 1. Idea
 
@@ -27,11 +27,11 @@ A standing person in detailed pixel art, front and back. Students strip the laye
 
 **Bones: 206, checked by a test.** Skull 22, hyoid 1, ear ossicles 6, spine 26 (24 vertebrae, sacrum, coccyx), ribs and sternum 25, arms and hands 64, legs and feet 62. Left and right share one entry, so there are fewer names than bones.
 
-**Muscles.** Counts in books range from about 600 to over 700, depending on what is counted as one. The rule here: every muscle that is visible in a view has a name, and every named muscle can be seen in at least one view. The whole-body view carries the large ones; face, hand, foot, neck and back get region views at four times the resolution for the small ones. The data file states how many are in, and the page shows that number honestly.
+**Muscles.** Counts in books range from about 600 to over 700, depending on what is counted as one. The rule here: every muscle that is visible in a view has a name, and every named muscle can be seen in at least one view. The whole-body view carries the large ones; face, hand, foot, neck and back get region views at four times the resolution for the small ones. The data file states how many are in, and the page shows that number honestly. Built: 167 muscles and muscle groups in 23 views with 110 layer pictures; tests check the rule in both directions. Tiny ones are left out (the muscles inside the larynx, tongue and throat, the ring muscles of the perineum); eye and ear muscles are in the tabs »Auge« and »Ohr«.
 
 **Organs: all** of the digestive, respiratory, urinary, circulatory, lymphatic, hormonal and nervous systems, the sense organs and the internal reproductive organs (see section 7).
 
-Each entry: German name, Latin name, everyday name where there is one (Schienbein, Tibia), system, layer, region, one or two sentences on its job, for muscles also origin, insertion and movement. Two switches in the head: names »Alltag / Fachsprache« and class 6 / 8 / 10, which sets how many parts are labelled. Everything stays tappable.
+Each entry: German name, Latin name, everyday name where there is one (Schienbein, Tibia), system, layer, region, one or two sentences on its job, for muscles also origin, insertion and movement (following the German textbooks where German and English sources swap origin and insertion). Two switches in the head: names »Alltag / Fachsprache« and class 6 / 8 / 10, which sets how many parts are labelled. Everything stays tappable.
 
 ## 4. Where the shapes come from
 
@@ -40,13 +40,13 @@ Drawing over 1,000 parts by hand in correct positions is not realistic, and imag
 | Source | Licence | Use | Checked on 2026-12-23 |
 |---|---|---|---|
 | BodyParts3D (DBCLS, Japan) | CC BY 4.0 | base for bones, organs, vessels, most muscles | licence page read; older copies say CC BY-SA, the official page is newer |
-| Z-Anatomy | CC BY-SA 4.0, **with exceptions** | only the large muscles missing above | its inner ear and kidney are marked non-commercial: do not use them |
+| Z-Anatomy | CC BY-SA 4.0, **with exceptions** | **not used**: the missing muscles are modelled by us (decided with step 2) | its inner ear and kidney are marked non-commercial: do not use them |
 | Terminologia Anatomica | terms are public domain | Latin names | |
 | Wikidata | CC0 | first draft of the German names via the FMA number | covers 513 of 1,518 terms, often only in Latin; the rest is written by hand |
 
 Gaps found in the BodyParts3D parts list:
 
-- **No** latissimus dorsi, straight and oblique abdominals (inner), chewing and facial muscles, erector spinae, quadratus lumborum: from Z-Anatomy.
+- **No** latissimus dorsi, straight, inner oblique and transverse abdominals, quadratus lumborum, multifidus, chewing and facial muscles, dorsal interossei of the foot, short toe extensors: 28 muscles, modelled by `nachbau.py` from origin and insertion on the bones of the model. They are simplified, least exact in the face, and the page marks each of them. (The erector spinae is there after all.)
 - **No** ear ossicles, cochlea, eardrum, outer ear, menisci, cruciate ligaments, lymph nodes, sciatic nerve, thyroid gland: drawn by us, mostly in the detail views.
 - The coccyx is part of the sacrum mesh; `rendern.py` cuts it off at its narrowest point.
 - The teeth and the cartilage of ribs 8 to 10 are not in `partof`. The 28 teeth come from `isa` (no wisdom teeth), the cartilage is missing altogether.
@@ -57,8 +57,7 @@ Gaps found in the BodyParts3D parts list:
 | File | Size | From | Needed for |
 |---|---|---|---|
 | `partof_BP3D_4.0_obj_99.zip` | 62 MB | dbarchive.biosciencedbc.jp | step 1b: all bones; later lungs and most organs |
-| `isa_BP3D_4.0_obj_99.zip` | 136 MB | dbarchive.biosciencedbc.jp | step 1b: the 28 teeth; step 2: muscles, spleen |
-| `Z-Anatomy.zip` | 87 MB | github.com/Z-Anatomy | step 2: the missing large muscles |
+| `isa_BP3D_4.0_obj_99.zip` | 136 MB | dbarchive.biosciencedbc.jp | step 1b: the 28 teeth; step 2: muscles; step 3: spleen |
 
 ### From the model to pixel art
 
@@ -70,7 +69,7 @@ Gaps found in the BodyParts3D parts list:
 
 The ID picture does most of the work at runtime: exact tapping without polygons, highlighting a part, labels at its centre, search, the find game, and the test that no visible pixel is nameless.
 
-Sizes: whole body 256 × 640 (one pixel is about 2.7 mm), region views four times finer. Seven layers, front and back, plus about ten regions: planned 3 MB, limit 5 MB. The skeleton with 17 views takes 1.1 MB.
+Sizes: whole body 256 × 640 (one pixel is about 2.7 mm), region views four times finer. Seven layers, front and back, plus about ten regions: planned 3 MB, limit 5 MB. The pictures are packed with zlib and unpacked in the browser: the skeleton with 17 views takes 0.2 MB, the muscles with 110 pictures 2.1 MB, loaded one view at a time.
 
 **Style bar:** detailed, calm textbook look with clear light from the upper left, muscle fibres following the direction of pull, no gore, no flat colour areas. The skin layer shows a neutral person in sports clothes with a choice of skin tones.
 
@@ -138,7 +137,7 @@ Sound starts only after a tap, quietly, with a fixed upper limit. No hearing tes
 |---|---|---|
 | 1a | sim frame, data format, layer engine (ID picture, tapping, labels, lens, highlight), drawn by code: **Auge** with »Linse und Bild« (5a), then **Ohr** with the way of hearing (5b). No download needed | eye, bench and ear work on touch and mouse; every visible pixel of eye and ear has a name; a complete ride from air to brain has been watched in the browser |
 | 1b | pipeline model → pixel art with the **skeleton**, front and back, plus skull, hand and foot as regions; all 206 bones named; »Finde es!« | bone test green, skeleton looked at in full size, total weight known |
-| 2 | muscles (two layers), regions face, neck, back, forearm; peel slider | name rule from section 3 tested |
+| 2 | muscles, whole body and eight regions, each in up to six layers; peel slider, X-ray lens, »Finde es!«; the 28 missing muscles modelled by us | name rule from section 3 tested |
 | 3 | organs, vessels, nerves; details **Herz**, **Lunge** | |
 | 4 | Ellenbogen/Knie, Verdauung, Niere; Reaktionsrennen, Reise eines Blutkörperchens | |
 | 5 | Skelett zusammensetzen, Röntgen-Detektiv; class session, evaluation, Lexi tour, stations, print sheets with blank labels | |
@@ -161,5 +160,5 @@ Sound starts only after a tap, quietly, with a fixed upper limit. No hearing tes
 | reduced 3D renders look like blurry photos, not pixel art | step 1b starts with one trial part (the skull) and is judged at real size before the rest is rendered |
 | wrong names or sides | Latin from the terminology, German checked by a second source; left/right from the ID of the model, not guessed; front view: the body's left is on the right of the picture, and the page says so |
 | too much on a phone | whole body shows only large labels, small parts appear in regions |
-| mixed licences | sources register per picture; everything made from Z-Anatomy shapes stays CC BY-SA 4.0 and is marked as such |
+| mixed licences | all shapes come from BodyParts3D (CC BY 4.0) or are our own; sources register names it |
 | size of the work | each step is usable alone; the data file grows with it |

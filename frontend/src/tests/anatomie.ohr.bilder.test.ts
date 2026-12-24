@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import rampen from "@/lib/anatomie/rampen.json";
 import { AUGE_TEILE } from "@/lib/anatomie/auge/teile";
 import { KNOCHEN } from "@/lib/anatomie/knochen";
+import { MUSKELN } from "@/lib/anatomie/muskeln";
 import { zeichneMittelohr } from "@/lib/anatomie/ohr/mittelohr";
 import { zeichneOhr } from "@/lib/anatomie/ohr/schnitt";
 import { TEILE_INNEN } from "@/lib/anatomie/ohr/teileInnen";
@@ -51,7 +52,7 @@ describe.each(bilder)("Ohrbild %s", (_, b) => {
   });
 
   it("nennt jeden sichtbaren Punkt", () => {
-    const bekannt = new Set([...TEILE_OHR, ...KNOCHEN, ...AUGE_TEILE].map(t => t.id).concat(INNEN));
+    const bekannt = new Set([...TEILE_OHR, ...KNOCHEN, ...AUGE_TEILE, ...MUSKELN].map(t => t.id).concat(INNEN));
     expect([...zaehle(b).keys()].filter(t => !bekannt.has(t))).toEqual([]);
   });
 

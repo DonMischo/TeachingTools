@@ -5,7 +5,7 @@ const ids = (text: string) => suche(TEILE, text).map(t => t.id);
 
 describe("Teile", () => {
   it("haben eindeutige Kennungen", () => {
-    expect(new Set(TEILE.map(t => t.id)).size).toBe(TEILE.length);
+    expect(TEILE.map(t => t.id).filter((id, i, alle) => alle.indexOf(id) !== i)).toEqual([]);
     expect(teil("clavicula").de).toBe("Schlüsselbein");
   });
 

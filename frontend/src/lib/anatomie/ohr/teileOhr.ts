@@ -1,6 +1,6 @@
 /**
  * Benannte Teile des äußeren Ohrs, des Mittelohrs, des Innenohrs und seiner Umgebung.
- * Hammer, Amboss, Steigbügel und Schläfenbein stehen bei den Knochen.
+ * Hammer, Amboss, Steigbügel und Schläfenbein stehen bei den Knochen, der Schläfenmuskel bei den Muskeln.
  */
 import type { Ebene, Klasse, System, Teil } from "../typen";
 
@@ -38,7 +38,6 @@ export const TEILE_OHR: Teil[] = [
   t("nervus-vestibularis", "Gleichgewichtsnerv", "Nervus vestibularis", "nerven", "nerven", 8, "Er leitet die Signale aus Vorhof und Bogengängen zum Gehirn. So weißt du auch mit geschlossenen Augen, wo oben ist."),
   t("nervus-facialis", "Gesichtsnerv", "Nervus facialis", "nerven", "nerven", 10, "Er läuft dicht am Ohr durch das Schläfenbein. Er steuert vor allem die Muskeln für deine Mimik."),
   t("lobus-temporalis", "Schläfenlappen", "Lobus temporalis", "nerven", "organe", 10, "Der Teil des Großhirns an der Seite, über dem Ohr. Hier liegt die Hörrinde, außerdem ist er wichtig für das Gedächtnis.", { region: "gehirn" }),
-  t("musculus-temporalis", "Schläfenmuskel", "Musculus temporalis", "muskeln", "muskeln", 10, "Ein breiter Kaumuskel an der Seite des Kopfes. Er hebt den Unterkiefer, wenn du zubeißt."),
   t("capilli", "Kopfhaar", "Capilli", "haut", "haut", 10, "Die Haare auf der Kopfhaut. Sie schützen vor Sonne und helfen, die Wärme zu halten."),
   t("tela-subcutanea", "Unterhautfettgewebe", "Tela subcutanea", "haut", "haut", 10, "Die weiche Schicht unter der Haut mit viel Fett. Sie polstert, hält warm und speichert Energie."),
   t("glandula-parotidea", "Ohrspeicheldrüse", "Glandula parotidea", "verdauung", "organe", 10, "Die größte Speicheldrüse, sie liegt vor und unter dem Ohr. Ihr Speichel fließt durch einen Gang in den Mund."),

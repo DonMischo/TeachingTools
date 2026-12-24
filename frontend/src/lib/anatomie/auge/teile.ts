@@ -42,7 +42,8 @@ export const AUGE_TEILE: Teil[] = [
   // Lider, Haut und Umgebung
   t("palpebra-superior", "Oberlid", "Palpebra superior", "haut", "haut", 6, "Es schützt das Auge und verteilt beim Blinzeln die Tränenflüssigkeit wie ein Scheibenwischer."),
   t("palpebra-inferior", "Unterlid", "Palpebra inferior", "haut", "haut", 6, "Die untere Hautfalte vor dem Auge. Sie schützt es von unten und hält die Tränenflüssigkeit am Auge."),
-  t("musculus-orbicularis-oculi", "Ringmuskel des Auges", "Musculus orbicularis oculi", "muskeln", "muskeln", 10, "Er liegt ringförmig um das Auge in den Lidern. Mit ihm kneifst und schließt du die Augen."),
+  t("musculus-orbicularis-oculi", "Ringmuskel des Auges", "Musculus orbicularis oculi", "muskeln", "muskeln", 10, "Er liegt ringförmig um das Auge in den Lidern. Mit ihm kneifst und schließt du die Augen.",
+    { muskel: { ursprung: "innerer Augenwinkel", ansatz: "Lider und Haut um das Auge", bewegung: "schließt die Augen" } }),
   t("tarsus", "Lidplatte", "Tarsus", "haut", "haut", 10, "Eine feste Platte aus Bindegewebe, die das Lid stützt. Ihre Drüsen geben einen Fettfilm ab, damit Tränen nicht so schnell verdunsten."),
   t("cilia", "Wimpern", "Cilia", "haut", "haut", 6, "Die Härchen am Lidrand halten Staub ab. Berührt sie etwas, schließt sich das Auge von selbst."),
   t("supercilium", "Augenbraue", "Supercilium", "haut", "haut", 6, "Der Haarstreifen über dem Auge. Er leitet Schweiß und Regen seitlich am Auge vorbei."),

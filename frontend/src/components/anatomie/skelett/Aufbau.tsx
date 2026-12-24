@@ -11,7 +11,8 @@ import { useAngesehen, useEinstellungen } from "../Einstellungen";
 import { PixelAnsicht } from "../PixelAnsicht";
 import { TeileListe } from "../TeileListe";
 import { TeilKarte } from "../TeilKarte";
-import { Laden } from "./Laden";
+import { Chips } from "../Chips";
+import { Laden } from "../Laden";
 import { useAnsichten } from "./useAnsichten";
 
 const TEILE = [...KNOCHEN, ...KNORPEL, ...ZAEHNE];
@@ -69,20 +70,10 @@ export default function Aufbau() {
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] items-start">
       <div className="flex flex-col gap-3 min-w-0">
         <div role="group" aria-label="Körperregion" className="flex flex-wrap items-center gap-2">
-          {GRUPPEN.map(g => (
-            <button key={g.id} type="button" onClick={() => zeige(g.ansichten[0])} aria-pressed={g === gruppe}
-              className={`chip min-h-10 ${g === gruppe ? "chip-on" : ""}`}>
-              {g.name}
-            </button>
-          ))}
+          <Chips werte={GRUPPEN} wert={gruppe} onWahl={g => zeige(g.ansichten[0])} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {gruppe.ansichten.length > 1 && gruppe.ansichten.map(a => (
-            <button key={a.id} type="button" onClick={() => zeige(a)} aria-pressed={a === ansicht}
-              className={`chip min-h-10 ${a === ansicht ? "chip-on" : ""}`}>
-              {a.name}
-            </button>
-          ))}
+          {gruppe.ansichten.length > 1 && <Chips werte={gruppe.ansichten} wert={ansicht} onWahl={zeige} />}
           <button type="button" aria-pressed={beschriftet} className={`chip min-h-10 ${beschriftet ? "chip-on" : ""}`}
             onClick={() => setBeschriftet(!beschriftet)}>
             Beschriftung

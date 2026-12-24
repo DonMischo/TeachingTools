@@ -4,7 +4,8 @@ import { useState } from "react";
 import { GRUPPEN, spielbar } from "@/lib/anatomie/skelett/ansichten";
 import { useEinstellungen } from "../Einstellungen";
 import { Finden } from "../Finden";
-import { Laden } from "./Laden";
+import { Chips } from "../Chips";
+import { Laden } from "../Laden";
 import { useAnsichten } from "./useAnsichten";
 
 export default function SkelettFinden() {
@@ -16,12 +17,7 @@ export default function SkelettFinden() {
   return (
     <div className="flex flex-col gap-3">
       <div role="group" aria-label="Körperregion" className="flex flex-wrap items-center gap-2">
-        {wahl.map(g => (
-          <button key={g.id} type="button" onClick={() => setGruppe(g)} aria-pressed={g === gruppe}
-            className={`chip min-h-10 ${g === gruppe ? "chip-on" : ""}`}>
-            {g.name}
-          </button>
-        ))}
+        <Chips werte={wahl} wert={gruppe} onWahl={setGruppe} />
         {wahl.length < GRUPPEN.length && <span className="text-xs text-muted">Für höhere Klassen kommen Regionen dazu.</span>}
       </div>
       {schichten ? <Finden key={gruppe.id} schichten={schichten} bereich={gruppe.name} passend /> : <Laden fehler={fehler} nochmal={nochmal} />}

@@ -5,7 +5,7 @@
   "icon": "🦴",
   "bereich": "simulationen",
   "pfad": "/simulationen/anatomie",
-  "beschreibung": "Das Skelett mit allen 206 Knochen und das Auge in Pixel-Art zum Antippen, dazu Röntgenlinse und Versuchen zu Sehen, Brille und Farben. Eine optische Bank zeigt, wie Linsen Bilder machen, eine Reise durchs Ohr, wie aus Schall Hören wird. Namen auf Deutsch und Latein, Beschriftung für Klasse 6, 8 oder 10.",
+  "beschreibung": "Das Skelett mit allen 206 Knochen, 167 Muskeln in Schichten zum Abnehmen und das Auge in Pixel-Art zum Antippen, dazu Versuche zu Sehen, Brille und Farben. Eine optische Bank zeigt, wie Linsen Bilder machen, eine Reise durchs Ohr, wie aus Schall Hören wird. Namen auf Deutsch und Latein, Beschriftung für Klasse 6, 8 oder 10.",
   "farbe": "#b45309",
   "reihenfolge": 265,
   "faecher": [
@@ -25,14 +25,14 @@
   },
   "station": {
     "config": {
-      "reiter?": "auge|linse|ohr|knochen",
-      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete; Ohr: aufbau|reise|stimme|laerm|richtung|finden; Skelett (knochen): aufbau|finden"
+      "reiter?": "auge|linse|ohr|knochen|muskeln",
+      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete; Ohr: aufbau|reise|stimme|laerm|richtung|finden; Skelett (knochen): aufbau|finden; Muskeln: aufbau|finden"
     },
     "objekt": "computer"
   },
   "standalone": true,
   "hilfe": {
-    "intro": "Auge, Ohr und Skelett ansehen, antippen und damit experimentieren. Oben wählst du Alltag oder Fachsprache und für welche Klasse das Bild beschriftet ist.",
+    "intro": "Auge, Ohr, Skelett und Muskeln ansehen, antippen und damit experimentieren. Oben wählst du Alltag oder Fachsprache und für welche Klasse das Bild beschriftet ist.",
     "sections": [
       {
         "label": "🧩 Aufbau",
@@ -77,6 +77,10 @@
       {
         "label": "🦴 Skelett",
         "text": "Das ganze Skelett von vorn und hinten, dazu Schädel, Zähne, Wirbelsäule, Brustkorb, Becken, Hand und Fuß aus der Nähe. Tippe einen Knochen an oder suche ihn in der Liste aller 206: Das Bild springt dorthin. »🔍 Größer« vergrößert."
+      },
+      {
+        "label": "💪 Muskeln",
+        "text": "Der ganze Körper und acht Regionen aus der Nähe. Mit dem Regler nimmst du die Muskeln Schicht für Schicht ab, bis nur Knochen übrig sind; die Röntgenlinse zeigt die nächste Schicht an einer Stelle. Die Karte nennt Ursprung, Ansatz und Bewegung. Einige Muskeln, vor allem im Gesicht, sind vereinfacht nachgebaut; das steht dann dabei."
       }
     ]
   }
