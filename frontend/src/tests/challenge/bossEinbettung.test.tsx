@@ -1,8 +1,11 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { configure, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ChallengeSpiel from "@/components/challenge/ChallengeSpiel";
 import type { ChallengeQuelle } from "@/lib/challenge/useChallengeLauf";
+
+// Die Spielart wird per lazy() nachgeladen; der erste Import (Tipp zieht das Modulregister mit) braucht allein schon rund 1 s.
+configure({ asyncUtilTimeout: 5000 });
 
 const brett = {
   stufe: 2, etappe: 1, leben: 3, fertig: false, spiel: "normal", deck: null,
