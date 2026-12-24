@@ -54,7 +54,7 @@ export default function Aufstellung({ stand, setStand, sprache, n, gegnerDeck, g
   return (
     <div className="card mx-auto flex w-full max-w-5xl flex-col gap-3 p-4" role="group" aria-label={de ? "Aufstellung wählen" : "Choose your line-up"}>
       <div className="flex flex-wrap items-center gap-3">
-        {gegnerKarte && <WesenBild karte={gegnerKarte} groesse={gegnerKarte.sprite ? 64 : 52} />}
+        {gegnerKarte && <WesenBild karte={gegnerKarte} groesse={gegnerKarte.sprite ? 64 : 52} bewegt />}
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-bold">🃏 {de ? `Duell gegen ${gegnerName}: Karten wählen` : `Duel against ${gegnerName}: choose your cards`}</h2>
           <p className="text-sm text-muted">

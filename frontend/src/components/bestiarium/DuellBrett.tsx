@@ -204,7 +204,7 @@ function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, s
       <h2 className="text-lg font-bold">🗺️ {de ? `Duell gegen ${gegnerName}: Orte wählen` : `Duel against ${gegnerName}: choose places`}</h2>
       {gegnerKarte && (
         <div className="flex items-center gap-3 rounded-xl border-2 p-2" style={{ borderColor: KLASSEN[gegnerKarte.klasse].farbe, background: `${KLASSEN[gegnerKarte.klasse].farbe}14` }}>
-          <WesenBild karte={gegnerKarte} groesse={gegnerKarte.sprite ? 72 : 56} />
+          <WesenBild karte={gegnerKarte} groesse={gegnerKarte.sprite ? 72 : 56} bewegt />
           <div className="min-w-0 leading-tight">
             <b className="text-base">{gegnerName}</b>
             <div className="text-sm"><span style={{ color: KLASSEN[gegnerKarte.klasse].farbe }}>{KLASSEN[gegnerKarte.klasse].icon} {t(KLASSEN[gegnerKarte.klasse].name, sprache)}</span> · <span style={{ color: "#f59e0b" }}>{"★".repeat(gegnerKarte.sterne)}</span></div>

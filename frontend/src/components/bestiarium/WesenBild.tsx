@@ -5,6 +5,8 @@
  * oder, solange es noch keines gibt, eine Schattenfigur mit dem Klassenzeichen.
  * Reihenfolge bei `art="figur"` (Welt, Duell, Gespräche): Ruhe-Safari-Bogen, eigene Pixelfigur, Kartenbild, Schattenfigur.
  * Bei `art="karte"` (Sammelkarten) steht das Kartenbild vorn.
+ * `bewegt`: Hat das Wesen einen Bogen mit Bewegungen (WesenBewegt.tsx), ruht oder geht es; mit `zeile` 2 zeigt es einmal seine besondere
+ * Bewegung. Ohne `bewegt` (Karten auf der Hand und auf dem Brett, viele auf einmal) steht die unbewegte Figur da.
  * `schatten` zeigt nur den Umriss (Gerücht).
  */
 import { Sprite } from "@/components/challenge/pixel/Sprite";
@@ -15,6 +17,7 @@ import FIGUREN from "@/lib/bestiarium/sprites.json";
 import PIXEL from "@/lib/bestiarium/pixelfiguren.json";
 import GRUSS from "@/lib/bestiarium/pixelgruss.json";
 import { usePixelLook } from "./pixelLook";
+import { useBewegt, WesenBewegt } from "./WesenBewegt";
 
 /** Wesen mit durchgesehenem Kartenbild (scripts/bestiarium/wesen_bilder.py; erst nach der Durchsicht eintragen) */
 const MIT_BILD = new Set(BILDER as string[]);
@@ -25,11 +28,12 @@ const MIT_GRUSS = new Set(GRUSS as string[]);
 /** Wesen mit eigener Pixelfigur (public/bestiarium/sprites/<id>.png, 256 × 256, aus dem Kartenbild; scripts/bestiarium/figuren_aus_karten.py) */
 const MIT_FIGUR = new Set(FIGUREN as string[]);
 
-export function WesenBild({ karte, groesse = 96, zeile = 0, schatten = false, spiegeln = false, art = "figur" }: {
-  karte: Karte; groesse?: number; zeile?: number; schatten?: boolean; spiegeln?: boolean; art?: "figur" | "karte";
+export function WesenBild({ karte, groesse = 96, zeile = 0, schatten = false, spiegeln = false, art = "figur", bewegt = false }: {
+  karte: Karte; groesse?: number; zeile?: number; schatten?: boolean; spiegeln?: boolean; art?: "figur" | "karte"; bewegt?: boolean;
 }) {
   const filter = schatten ? "brightness(0) opacity(0.55)" : undefined;
   const k = KLASSEN[karte.klasse];
+  const kannSich = useBewegt(karte.id);
   const look = usePixelLook();   // »klassisch« überspringt nur die neuen Chibi-Figuren; alles danach ist wie vorher
   // Sammelkarte: das Bild füllt den quadratischen Rahmen der Karte ganz (eingepasst, nichts abgeschnitten); keine Pixelfiguren mehr
   const kartenbild = art === "karte" ? (
@@ -43,13 +47,16 @@ export function WesenBild({ karte, groesse = 96, zeile = 0, schatten = false, sp
   );
   if (art === "karte" && MIT_BILD.has(karte.id)) return kartenbild;
   if (look === "neu" && MIT_PIXEL.has(karte.id) && art !== "karte") {
-    return (
+    const figur = (
       <span className="inline-block" style={{ width: groesse, height: groesse, filter, transform: spiegeln ? "scaleX(-1)" : undefined }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/bestiarium/pixel/${zeile === 2 && MIT_GRUSS.has(karte.id) ? "gruss/" : ""}${karte.id}.png`} alt="" width={groesse} height={groesse} loading="lazy" draggable={false}
           className="block object-contain be-pixel" style={{ width: groesse, height: groesse, imageRendering: groesse >= 128 ? "pixelated" : "auto" }} />   {/* verkleinert glätten: hart abgetastet verlöre das Sprite Pixel und wirkte gesprenkelt */}
       </span>
     );
+    return bewegt && kannSich
+      ? <WesenBewegt id={karte.id} groesse={groesse} spiegeln={spiegeln} besonderes={zeile === 2} filter={filter} ersatz={figur} />
+      : figur;
   }
   if (karte.sprite && art !== "karte") {
     const scale = groesse / KREATUR_SEITE;

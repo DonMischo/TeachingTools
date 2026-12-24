@@ -12,6 +12,7 @@ import { Leiste } from "./Welt";
 import { FIGUR_MASS, holeSzene, verwerfeBuehne, type KameraArt, type Person3D, type Welt3DSzene } from "./drei/szene";
 import type { Detail } from "./drei/leicht";
 import { STREIF_MS } from "@/lib/bestiarium/weltbau";
+import { gangSpur, setzeGang } from "./WesenBewegt";
 import { istFinster, LEUCHTEND } from "@/lib/bestiarium/licht";
 import { regionVon } from "@/lib/bestiarium/welt";
 import type { Avatar } from "@/components/gebaeude/avatar";
@@ -121,6 +122,7 @@ export default function Welt3D(props: WeltProps & {
       if (weg) { neu.pause(); return; }
       s = szene.current = neu;
       let bildNr = 0;
+      const begleiterGang = gangSpur();
       const verdeckt = new Map<string, boolean>();
       neu.beiBild(() => {
         bildNr++;
@@ -145,6 +147,12 @@ export default function Welt3D(props: WeltProps & {
           }
           gezeigt.current.set(o.id, z);
           const a = neu.aufSchirm(z[0] + 0.5, z[1] + 0.62);
+          // Wer unterwegs ist, geht in seine Richtung auf dem Schirm; wer steht, schaut zur Spielfigur
+          if (o.id.startsWith("w:")) {
+            const unterwegs = lang > 0.001 && lang <= 3;
+            const wohin = unterwegs ? neu.aufSchirm(o.p[0] + 0.5, o.p[1] + 0.62).x - a.x : ich.x - a.x;
+            setzeGang(el, unterwegs, Math.abs(wohin) > 0.15 * a.feld ? wohin < 0 : undefined);
+          }
           // Fundsachen (d:), Holz (h:), Truhen (k:) und die Zeichen der Verstecke (v:) weit weg ausblenden; Wege, Türen, Leute und Wesen
           // bleiben. Als CSS-Wert, damit die Dunkelheit weiter mitwirkt
           const naehe = /^[dhkv]:/.test(o.id) ? Math.max(0, Math.min(1, (DINGE_WEIT - Math.hypot(z[0] + 0.5 - L.x, z[1] + 0.5 - L.y)) / (DINGE_WEIT - DINGE_NAH))) : 1;
@@ -165,6 +173,7 @@ export default function Welt3D(props: WeltProps & {
           const a = neu.aufSchirm(B.x, B.y + 0.1);
           gefaehrte.style.transform = `translate(${a.x}px, ${a.y}px) translate(-50%, -100%) scale(${(a.feld / 32).toFixed(3)})`;
           gefaehrte.style.zIndex = String(Math.round(a.y));
+          begleiterGang(gefaehrte, B.x, B.y, (dx, dy) => (neu.aufSchirm(B.x + dx, B.y + 0.1 + dy).x - a.x) / Math.max(1, a.feld));
           // Die Bilder liegen immer über der 3D-Bühne: Steht der Begleiter hinter der Figur und überdeckt sie, wird er durchscheinend,
           // statt ihr auf dem Kopf zu sitzen (Figur: Füße bei ich.y + 0.7, Kopf bei ich.y − 0.85 Figurenhöhen-Einheiten)
           const fuss = ich.y + 0.7 * FIGUR_MASS * ich.feld, kopf = ich.y - 0.85 * FIGUR_MASS * ich.feld;
@@ -214,7 +223,7 @@ export default function Welt3D(props: WeltProps & {
           // Höhle ohne Fackel: Man sieht nichts. Nur Leute in der Nähe und leuchtende Wesen bleiben zu erkennen
           const imDunkeln = finster && !props.fackel && !o.figur3d && !istNah && !(o.id.startsWith("w:") && LEUCHTEND[o.id.slice(2)]);
           return (
-            <button key={o.id} ref={merke(o.id)} type="button" aria-label={o.label} title={o.label} data-nah={istNah || undefined}
+            <button key={o.id} ref={merke(o.id)} type="button" aria-label={o.label} title={o.label} data-nah={istNah || undefined} data-wesenmarke={o.id.startsWith("w:") ? o.id : undefined}
               onClick={e => { e.stopPropagation(); zuObjekt(o); }}
               className={`absolute left-0 top-0 flex items-end justify-center focus-visible:outline-2 focus-visible:outline-accent ${o.figur3d ? "be-figur3d" : ""}`}
               style={{ width: 64, height: o.figur3d ? Math.round(64 * FIGUR_MASS) : 64, transformOrigin: "50% 100%", opacity: imDunkeln ? "calc(var(--fern, 1) * 0.35)" : "var(--fern, 1)", ...(imDunkeln ? { filter: "brightness(0.06)" } : {}) }}>
@@ -225,7 +234,7 @@ export default function Welt3D(props: WeltProps & {
           );
         })}
         {zustand === "bereit" && props.begleiter && (
-          <span ref={merke("#begleiter")} className="pointer-events-none absolute left-0 top-0 flex items-end" style={{ transformOrigin: "50% 100%", transition: "opacity .25s" }} aria-label="Begleiter" role="img">
+          <span ref={merke("#begleiter")} data-wesenmarke="" className="pointer-events-none absolute left-0 top-0 flex items-end" style={{ transformOrigin: "50% 100%", transition: "opacity .25s" }} aria-label="Begleiter" role="img">
             {/* Schatten am Boden: Er schwebt nicht mit und zeigt, wo der Begleiter steht */}
             <span aria-hidden className="absolute left-1/2 -translate-x-1/2" style={{ bottom: -2, width: "75%", height: 7, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(0,0,0,.38), rgba(0,0,0,0))" }} />
             {props.begleiter.bild}

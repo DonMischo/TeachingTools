@@ -73,7 +73,7 @@ function Auswahl({ frage, sprache, onAntwort }: { frage: Frage; sprache: Sprache
 function Sprechblase({ karte, text, sprache, zeile = 0 }: { karte: Karte; text: string; sprache: Sprache; zeile?: number }) {
   return (
     <div className="flex items-end gap-3">
-      <div className="shrink-0 rounded-xl bg-surface-hover p-1"><WesenBild karte={karte} groesse={96} zeile={zeile} /></div>
+      <div className="shrink-0 rounded-xl bg-surface-hover p-1"><WesenBild karte={karte} groesse={96} zeile={zeile} bewegt /></div>
       <div className="relative rounded-xl border border-line bg-surface px-3 py-2 text-sm leading-snug" lang={sprache}>{text}</div>
       <Vorlesen text={text} sprache={sprache} className="self-start" />
     </div>
@@ -169,7 +169,7 @@ export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSch
       <>
         {/* Wer fordert mich heraus? Bild, Name, Klasse und Sterne stehen schon vor dem Duell da */}
         <div className="flex items-center gap-3 rounded-xl border-2 p-2" style={{ borderColor: KLASSEN[karte.klasse].farbe, background: `${KLASSEN[karte.klasse].farbe}14` }}>
-          <WesenBild karte={karte} groesse={karte.sprite ? 84 : 64} />
+          <WesenBild karte={karte} groesse={karte.sprite ? 84 : 64} bewegt />
           <div className="min-w-0">
             <div className="text-lg font-bold leading-tight">{name}</div>
             <div className="text-sm"><span style={{ color: KLASSEN[karte.klasse].farbe }}>{KLASSEN[karte.klasse].icon} {t(KLASSEN[karte.klasse].name, sprache)}</span> · <span style={{ color: "#f59e0b" }}>{"★".repeat(karte.sterne)}</span></div>
