@@ -3,11 +3,13 @@ import type { Namen } from "./teile";
 import type { Klasse } from "./typen";
 
 export type Vorgabe = {
-  /** »<reiter>/<blatt>«; ohne Angabe ist alles offen */
+  /** »<reiter>/<blatt>«; ohne Angabe sind alle offen, die nicht gesperrt sind */
   blaetter?: string[];
   klasse?: Klasse;
   namen?: Namen;
   auftrag?: string;
+  /** Das Blatt »Fortpflanzung« ist zu, bis die Lehrkraft es hiermit freischaltet, auch wenn sonst alles offen ist. */
+  fortpflanzung?: true;
 };
 
 export const KLASSEN: readonly Klasse[] = [6, 8, 10];
@@ -28,5 +30,6 @@ export function liesVorgabe(settings: unknown, bekannt: readonly string[]): Vorg
     ...(klasse ? { klasse } : {}),
     ...(namen ? { namen } : {}),
     ...(auftrag ? { auftrag } : {}),
+    ...(s.fortpflanzung === true ? { fortpflanzung: true } : {}),
   };
 }

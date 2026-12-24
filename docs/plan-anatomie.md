@@ -1,6 +1,6 @@
 # Plan: »Anatomie« — the human body in layers
 
-Status 2026-12-24: steps 1 (1a and 1b) to 5 are built, step 6 is open. Curriculum references are the Thüringen drafts of 2026 (page = PDF page). Slug `anatomie`, because `koerper` is already the geometry sim.
+Status 2026-12-24: all six steps are built. Curriculum references are the Thüringen drafts of 2026 (page = PDF page). Slug `anatomie`, because `koerper` is already the geometry sim.
 
 ## 1. Idea
 
@@ -10,14 +10,17 @@ A standing person in detailed pixel art, front and back. Students strip the laye
 
 | Class | Goal | Page | Covered by |
 |---|---|---|---|
-| MNT 6 | structure of the skeleton, functions of bones | MNT 26 | layer »Knochen« |
+| MNT 6 | structure of the skeleton, functions of bones, tube and plate bones, mineral salts | MNT 26, 29 | layer »Knochen«, detail »Knochen innen« |
 | MNT 6 | a joint as an example, muscles and skeleton working together | MNT 26 | detail »Ellenbogen und Knie« |
 | MNT 6 | build a skeleton model | MNT 26 | game »Skelett zusammensetzen« |
 | MNT 6 | path of the nutrients | MNT 26 | detail »Verdauung« |
+| MNT 6 | how tooth decay starts | MNT 27 | detail »Zahn« |
+| MNT 6 | female and male organs, pregnancy, umbilical cord | MNT 27 | detail »Fortpflanzung« (unlocked by the teacher) |
 | Bio 8 | structure and function of a sense organ (eye or ear) | 25 | details »Auge« and »Ohr« |
-| Bio 8 | stimulus-response chain, central and peripheral nervous system, nerve cell | 25 | layer »Nerven«, activity »Reaktionsrennen« |
+| Bio 8 | stimulus-response chain, central and peripheral nervous system, nerve cell, addictive substances | 25 | layer »Nerven«, activity »Reaktionsrennen«, details »Gehirn« and »Nervenzelle« |
+| Bio 8 | cycle and hormones, development before birth, variants of sex development | 25 | detail »Fortpflanzung« |
 | Bio 8 | breathing organs, movements, gas exchange | 26 | detail »Lunge« |
-| Bio 8 | kidney, urinary tract | 26 | detail »Niere« |
+| Bio 8 | kidney, urinary tract, skin as an excretory organ | 26 | details »Niere« and »Haut« |
 | Bio 8 | heart, lung and body circulation | 26 | detail »Herz«, layer »Gefäße« |
 | Bio 8 | systems working together | 26 | »Reise eines Blutkörperchens« |
 | Bio 10 | red-green colour blindness | 33 | detail »Auge«, glasses filter |
@@ -29,7 +32,7 @@ A standing person in detailed pixel art, front and back. Students strip the laye
 
 **Muscles.** Counts in books range from about 600 to over 700, depending on what is counted as one. The rule here: every muscle that is visible in a view has a name, and every named muscle can be seen in at least one view. The whole-body view carries the large ones; face, hand, foot, neck and back get region views at four times the resolution for the small ones. The data file states how many are in, and the page shows that number honestly. Built: 167 muscles and muscle groups in 23 views with 110 layer pictures; tests check the rule in both directions. Tiny ones are left out (the muscles inside the larynx, tongue and throat, the ring muscles of the perineum); eye and ear muscles are in the tabs »Auge« and »Ohr«.
 
-**Organs: all** of the digestive, respiratory, urinary, circulatory, lymphatic, hormonal and nervous systems, the sense organs and the internal reproductive organs (see section 7). Built in step 3: 110 organ parts in 33 views, 84 vessels in 19 views, 31 nerves and plexuses in 15 views (139 layer pictures). Reproductive organs are left out until step 6; the urethra is a short stump.
+**Organs: all** of the digestive, respiratory, urinary, circulatory, lymphatic, hormonal and nervous systems, the sense organs and the internal reproductive organs (see section 7). Built in step 3: 110 organ parts in 33 views, 84 vessels in 19 views, 31 nerves and plexuses in 15 views (139 layer pictures). Reproductive organs are not in these layers, only in the sheet »Fortpflanzung« (step 6); the urethra is a short stump.
 
 Each entry: German name, Latin name, everyday name where there is one (Schienbein, Tibia), system, layer, region, one or two sentences on its job, for muscles also origin, insertion and movement (following the German textbooks where German and English sources swap origin and insertion). Two switches in the head: names »Alltag / Fachsprache« and class 6 / 8 / 10, which sets how many parts are labelled. Everything stays tappable.
 
@@ -86,7 +89,7 @@ Sizes: whole body 256 × 640 (one pixel is about 2.7 mm), region views four time
   - **Auge:** cross-section with light path. Move an object and the lens bulges; change the light and the iris reacts; make the eyeball longer or shorter and put on glasses; blind spot test; colour vision filter. The retina shows a computed picture, upside down and blurred when out of focus. Belongs together with »Linse und Bild«, section 5a.
   - **Ohr:** the whole way of hearing as one animation, section 5b.
   - **Ellenbogen und Knie:** pull the biceps and the triceps gives way; types of joints compared.
-  - **Herz, Lunge, Verdauung, Niere, Gehirn, Haut, Zahn, Knochen innen, Nervenzelle:** one per step, same frame.
+  - **Herz, Lunge, Verdauung, Niere, Gehirn, Haut, Zahn, Knochen innen, Nervenzelle, Fortpflanzung:** same frame.
 
 ### 5a. »Linse und Bild« (part of the eye)
 
@@ -132,7 +135,7 @@ Sound starts only after a tap, quietly, with a fixed upper limit. No hearing tes
 
 ## 7. Care
 
-- Neutral and factual. No naked figure: the skin layer wears sports clothes. Internal reproductive organs appear only as schematic sectional drawings in their own detail view, which the teacher unlocks per session. They come last, and the wording follows the curriculum for class 8.
+- Neutral and factual. No naked figure: the skin layer wears sports clothes. Internal reproductive organs appear only as schematic sectional drawings in their own detail view, which the teacher unlocks per session. They come last, and the wording follows the curriculum for class 8. Built as `gesperrt` in the sheet list: teachers always see the sheet, students only when the session unlocks it. TaskCrawler stations and the offline file keep it closed. The lock is in the interface, not on the server. Contraception and sexually transmitted infections are not covered; they stay with the teacher.
 - No norm bodies: a note says that bodies differ and that organs vary in place and size.
 - No health advice and no input of personal health data. The reaction times stay on the device and are not stored; the class dashboard only learns that the race was played.
 - The lens and the peel effect respect `prefers-reduced-motion`; all parts are also reachable as a list with the keyboard.
@@ -147,7 +150,7 @@ Sound starts only after a tap, quietly, with a fixed upper limit. No hearing tes
 | 3 | tab »Organe« (views in layers, »Finde es!«) with the working sheets **Herzschlag**, **Blutkreislauf**, **Atmen** and **Gasaustausch**; tab »Adern und Nerven« | name rule from section 3 tested; pressure curve, stroke volume, breath volume and diffusion tested as pure functions; all sheets seen in the browser |
 | 4 | tab »Skelett«: **Ellenbogen und Knie** (real bones, turned by code; muscle force; knee also in section) and **Gelenkarten**; tab »Organe«: **Verdauung** with a lab and **Niere** down to one nephron; tab »Adern und Nerven«: **Reaktionsrennen** and **Reise eines Blutkörperchens** on paths along the real vessels and nerves | kneecap ligament and cruciate ligaments keep their length in the test, lever force matches the textbook value; kidney particles are conserved; the reaction stages add up to the measured time; every target of the journey is reachable and every way home ends in the right atrium; all sheets seen in the browser |
 | 5 | tab »Skelett«: **Skelett zusammensetzen** (five kits, pieces rendered with the camera of the finished picture) and **Röntgen-Detektiv** (36 cases, shadows computed from the thickness of the model); class session (sheets, class, names, task), evaluation, 20 Lexi tours, stations with class and names, print sheets with blank labels and separate solutions | every pixel of the finished skeleton belongs to a piece and the finished puzzle equals the picture; every case has a body picture in which the part is visible; labels on paper equal those on the screen and fit on the page for every view; both games, the session and a print sheet seen in the browser |
-| 6 | Gehirn, Haut, Zahn, Knochen innen, Nervenzelle; reproductive organs as in section 7 | |
+| 6 | tab »Skelett«: **Knochen innen**; tab »Organe«: **Zahn**, **Haut** and, unlocked by the teacher, **Fortpflanzung**; tab »Adern und Nerven«: **Gehirn** and **Nervenzelle**. All drawn by code | models tested as pure functions (threshold and conduction time, synapse particles, two-point distance, heat balance, acid in plaque, tube against rod, cycle, exchange in the placenta); a locked sheet appears only for teachers or in a session that unlocks it; all sheets seen in the browser |
 
 ## 9. Tests
 

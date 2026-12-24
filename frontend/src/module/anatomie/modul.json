@@ -5,7 +5,7 @@
   "icon": "🦴",
   "bereich": "simulationen",
   "pfad": "/simulationen/anatomie",
-  "beschreibung": "Das Skelett mit allen 206 Knochen, 167 Muskeln, die Organe, Adern und Nerven in Schichten zum Abnehmen und das Auge in Pixel-Art zum Antippen, dazu ein schlagendes Herz, Atmung, Verdauung und Niere in Bewegung, Ellenbogen und Knie, ein Reaktionsrennen und die Reise eines Blutkörperchens sowie Versuche zu Sehen, Brille und Farben. Eine optische Bank zeigt, wie Linsen Bilder machen, eine Reise durchs Ohr, wie aus Schall Hören wird. Namen auf Deutsch und Latein, Beschriftung für Klasse 6, 8 oder 10.",
+  "beschreibung": "Das Skelett mit allen 206 Knochen, 167 Muskeln, die Organe, Adern und Nerven in Schichten zum Abnehmen und das Auge in Pixel-Art zum Antippen, dazu ein schlagendes Herz, Atmung, Verdauung und Niere in Bewegung, Gehirn, Nervenzelle, Haut, Zahn und Knochen von innen, Ellenbogen und Knie, ein Reaktionsrennen und die Reise eines Blutkörperchens sowie Versuche zu Sehen, Brille und Farben. Eine optische Bank zeigt, wie Linsen Bilder machen, eine Reise durchs Ohr, wie aus Schall Hören wird. Namen auf Deutsch und Latein, Beschriftung für Klasse 6, 8 oder 10.",
   "farbe": "#b45309",
   "reihenfolge": 265,
   "faecher": [
@@ -28,7 +28,7 @@
       "reiter?": "auge|linse|ohr|knochen|muskeln|organe|adern",
       "klasse?": "6|8|10",
       "namen?": "alltag|fach",
-      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete; Ohr: aufbau|reise|stimme|laerm|richtung|finden; Skelett (knochen): aufbau|gelenk|gelenkarten|puzzle|roentgen|finden; Muskeln: aufbau|finden; Organe: aufbau|herzschlag|kreislauf|atmen|gasaustausch|verdauung|niere|finden; Adern und Nerven (adern): adern|nerven|reise|reaktion|finden"
+      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete; Ohr: aufbau|reise|stimme|laerm|richtung|finden; Skelett (knochen): aufbau|innen|gelenk|gelenkarten|puzzle|roentgen|finden; Muskeln: aufbau|finden; Organe: aufbau|herzschlag|kreislauf|atmen|gasaustausch|verdauung|zahn|niere|haut|finden; Adern und Nerven (adern): adern|nerven|gehirn|nervenzelle|reise|reaktion|finden"
     },
     "objekt": "computer"
   },
@@ -85,6 +85,10 @@
         "text": "Beuge Ellenbogen und Knie und sieh, welcher Muskel zieht und wie viel Kraft er braucht. Das Knie gibt es auch im Schnitt mit Kreuzbändern und Menisken. »Gelenkarten« zeigt fünf Bauweisen zum Bewegen."
       },
       {
+        "label": "🔬 Knochen innen",
+        "text": "Ein aufgeschnittener Oberschenkelknochen, dichter Knochen unter dem Mikroskop, eine Prüfbank für Knochen ohne Kalk oder ohne Eiweiß und ein Bruch, der heilt."
+      },
+      {
         "label": "🧩 Skelett zusammensetzen",
         "text": "Ziehe jeden Knochen vom Haufen auf seinen Platz, oder tippe erst den Knochen und dann den Platz an. Fünf Bausätze: das Skelett in 14 oder 33 Teilen, Hand, Fuß und Schädel. »Schwer« zeigt keinen Umriss und verrät nicht, ob links oder rechts."
       },
@@ -98,7 +102,7 @@
       },
       {
         "label": "🫀 Organe",
-        "text": "Wähle ein Organsystem und nimm die Organe mit dem Regler Schicht für Schicht ab. Die Karte sagt, welche Aufgabe ein Organ hat. Geschlechtsorgane sind noch nicht dabei."
+        "text": "Wähle ein Organsystem und nimm die Organe mit dem Regler Schicht für Schicht ab. Die Karte sagt, welche Aufgabe ein Organ hat. Die Fortpflanzungsorgane haben ein eigenes Blatt, das die Lehrkraft freischaltet."
       },
       {
         "label": "💓 Herzschlag und Blutkreislauf",
@@ -113,8 +117,16 @@
         "text": "Verfolge einen Bissen vom Mund bis zum Enddarm und zerlege Stärke, Eiweiß und Fett im Verdauungslabor. Bei der Niere geht es immer näher heran, bis du einem Nierenkanälchen beim Filtern zusiehst."
       },
       {
+        "label": "🦷 Zahn und Haut",
+        "text": "Der Zahn im Schnitt, ein Schultag mit Zucker und Säure und wie ein Loch entsteht. Die Haut als Block mit Haaren oder als Fingerkuppe, bei Hitze und Kälte und mit ihren Fühlern."
+      },
+      {
         "label": "🩸 Adern und Nerven",
         "text": "Arterien und Venen vom ganzen Körper bis zur Hand, dazu Gehirn, Rückenmark und die großen Nerven. Blau heißt: wenig Sauerstoff. Die meisten Nerven fehlen im 3D-Modell und sind vereinfacht nachgebaut; das steht auf ihrer Karte."
+      },
+      {
+        "label": "🧠 Gehirn und Nervenzelle",
+        "text": "Verfolge, welche Stellen im Gehirn beim Ballfangen, Vorlesen oder Erschrecken arbeiten. Bei der Nervenzelle löst du selbst einen Impuls aus und siehst, wie er über die Synapse zur nächsten Zelle kommt."
       },
       {
         "label": "🔴 Reise eines Blutkörperchens",
@@ -130,7 +142,7 @@
       },
       {
         "label": "👩‍🏫 Für Lehrkräfte",
-        "text": "Bei »Zum Mitmachen« wählst du, welche Blätter deine Klasse sieht, die Klassenstufe und die Namen, und schreibst einen Auftrag dazu. Ohne Auswahl ist alles offen."
+        "text": "Bei »Zum Mitmachen« wählst du, welche Blätter deine Klasse sieht, die Klassenstufe und die Namen, und schreibst einen Auftrag dazu. Ohne Auswahl ist alles offen, nur das Blatt »Fortpflanzung« nicht: Es bleibt für die Klasse zu, bis du es dort freischaltest."
       }
     ]
   }
