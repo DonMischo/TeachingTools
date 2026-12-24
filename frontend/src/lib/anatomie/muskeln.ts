@@ -549,6 +549,12 @@ export const NACHGEBAUT = new Set([
   "extensor-digitorum-brevis", "interossei-dorsales-pedis",
 ].map(id => `musculus-${id}`));
 
+/** Im 3D-Modell vorhanden, für die Bilder aber angepasst (scripts/anatomie/nachbau.py) */
+export const ANGEPASST: Record<string, string> = {
+  "musculus-obliquus-externus-abdominis": "In den Muskelbildern angepasst: Wo der Muskel in seine Sehnenplatte übergeht, zeigt das 3D-Modell nicht; die Grenze ist geschätzt.",
+  "musculus-longus-colli": "In den Muskelbildern angepasst: Im 3D-Modell gibt es diesen Muskel nur links; rechts ist er gespiegelt.",
+};
+
 const b = (region: Region, klasse: Klasse, system: Teil["system"], id: string, de: string, la: string, text: string, mehr: Partial<Teil> = {}): Teil =>
   ({ id, de, la, system, ebene: "muskeln", region, anzahl: 1, klasse, text, ...mehr });
 
