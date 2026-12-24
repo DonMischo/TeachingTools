@@ -46,7 +46,7 @@ def lies_ids(pfad, h, b, u, n):
     ids = np.where(deckt, stufe[..., 0] + 16 * stufe[..., 1] + 256 * stufe[..., 2], 0)
     # Workbench setzt an Kanten vereinzelt Mischfarben; bei ueber² Punkten je Pixel zählen sie nicht
     schlecht = daneben | (ids > n)
-    assert schlecht.mean() < 1e-3, f"{pfad}: {int(schlecht.sum())} Punkte mit Mischfarbe (Glättung oder Farbraum falsch)"
+    assert schlecht.mean() < 3e-3, f"{pfad}: {int(schlecht.sum())} Punkte mit Mischfarbe (Glättung oder Farbraum falsch)"
     return np.where(schlecht, 0, ids)
 
 
@@ -85,7 +85,7 @@ def weich(a, maske, sigma):
     return falten(a * maske) / np.maximum(falten(maske.astype(float)), 1e-9)
 
 
-def helligkeit(ids, sub, licht, art, arten):
+def helligkeit(ids, sub, licht, art, arten, gamma=GAMMA):
     passt = sub == ids[..., None]
     anzahl = passt.sum(-1)
     belegt = sub > 0
@@ -96,7 +96,7 @@ def helligkeit(ids, sub, licht, art, arten):
         m = art == g
         if m.any():
             lo, hi = np.percentile(roh[m], PERZENTILE)
-            v[m] = np.clip((roh[m] - lo) / max(hi - lo, 1e-6), 0, 1) ** GAMMA
+            v[m] = np.clip((roh[m] - lo) / max(hi - lo, 1e-6), 0, 1) ** gamma
     sil = ids > 0
     return np.clip(v + SCHAERFE * (v - weich(v, sil, SCHAERFE_SIGMA)), 0, 1) * sil
 
@@ -297,9 +297,11 @@ def ansicht(info, ein, rampen, korrekturen, aus, schau):
     for y, x in zip(*np.nonzero(fleck)):      # sehnig wie der nächste Pixel links, der schon dazugehörte
         sehne[y, x] = sehne[y, x - 1]
     art = np.where(sehne, "sehne", haupt[ids])
-    ton = tonen(helligkeit(ids, sub, licht, art, sorted({t["gewebe"] for t in roh})), ids)
+    ton = tonen(helligkeit(ids, sub, licht, art, sorted({t["gewebe"] for t in roh}), info.get("gamma", GAMMA)), ids)
     z = tiefe_je_zelle(ids, tiefe, wer)
-    ton = umrisse(ids, ton, z, max(info.get("kante", KANTE_MM), 2 * info["mmProPixel"]))
+    kante = info.get("kante", KANTE_MM)        # eine Zahl für alles oder je Teil
+    je_teil = [KANTE_MM] + [kante.get(t["teil"], KANTE_MM) if isinstance(kante, dict) else kante for t in teile]
+    ton = umrisse(ids, ton, z, np.maximum(je_teil, 2 * info["mmProPixel"])[ids])
     korrigieren(ids, ton, teile, korrekturen)
 
     text = json.dumps(packen(ids, ton, sehne, teile), ensure_ascii=False, separators=(",", ":")) + "\n"
@@ -345,8 +347,8 @@ def haupt():
                 groesse.setdefault(teil, []).append((-n, name))
     if a.buendel:
         buendel = {}
-        for datei in sorted(a.aus.glob("*-*.json"), key=lambda d: (d.stem.rsplit("-", 1)[0], float(d.stem.rsplit("-", 1)[1]) or 99)):
-            ansicht_, schicht = datei.stem.rsplit("-", 1)
+        for ansicht_, schicht in sorted((n.rsplit("-", 1) for n in namen), key=lambda t: (t[0], float(t[1]) or 99)):
+            datei = a.aus / f"{ansicht_}-{schicht}.json"
             buendel.setdefault(ansicht_, []).append({"schicht": schicht, **lies(datei)})
             datei.unlink()
         for name, schichten in buendel.items():

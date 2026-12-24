@@ -1,19 +1,21 @@
 "use client";
 /**
  * Sim »Anatomie« (docs/plan-anatomie.md): Reiter »Auge«, »Linse und Bild« und »Ohr« mit je mehreren
- * Blättern, dazu »Skelett« mit allen 206 Knochen und »Muskeln« zum schichtweisen Abnehmen. Im Kopf wählt
- * man Namen und Klasse der Beschriftung.
+ * Blättern, dazu »Skelett« mit allen 206 Knochen und »Muskeln«, »Organe« und »Adern und Nerven« zum
+ * schichtweisen Abnehmen. Im Kopf wählt man Namen und Klasse der Beschriftung.
  */
 import { useState, type ReactNode } from "react";
 import { SimKopf } from "@/components/SimKopf";
 import { useModulSpeicher } from "@/hooks/useModulSpeicher";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { ADERN_BLAETTER } from "./adern/blaetter";
 import { AUGE } from "./auge/blaetter";
 import { Blaetter, type BlattEintrag } from "./Blaetter";
 import { Einstellungen, STANDARD } from "./Einstellungen";
 import { LINSE } from "./linse/blaetter";
 import { MUSKELN_BLAETTER } from "./muskeln/blaetter";
 import { OHR } from "./ohr/blaetter";
+import { ORGANE_BLAETTER } from "./organe/blaetter";
 import { SKELETT } from "./skelett/blaetter";
 
 const REITER: { id: string; name: string; blaetter: BlattEintrag[] }[] = [
@@ -22,6 +24,8 @@ const REITER: { id: string; name: string; blaetter: BlattEintrag[] }[] = [
   { id: "ohr", name: "👂 Ohr", blaetter: OHR },
   { id: "knochen", name: "🦴 Skelett", blaetter: SKELETT },
   { id: "muskeln", name: "💪 Muskeln", blaetter: MUSKELN_BLAETTER },
+  { id: "organe", name: "🫀 Organe", blaetter: ORGANE_BLAETTER },
+  { id: "adern", name: "🩸 Adern und Nerven", blaetter: ADERN_BLAETTER },
 ];
 const NAMEN = [["alltag", "Alltag"], ["fach", "Fachsprache"]] as const;
 const KLASSEN = [6, 8, 10] as const;

@@ -3,20 +3,15 @@
  * jede in Schichten von außen nach innen, zuletzt nur die Knochen. Jede Ansicht ist ein eigener Brocken
  * und wird erst geladen, wenn sie gebraucht wird.
  */
-import { entpacke, type GerendertesBild } from "../bild";
-import { einmal } from "../einmal";
+import { ansichtVon, sammlung, type Gruppe } from "../sammlung";
 import { BEGLEITER, MUSKELN } from "../muskeln";
-import { HINTEN, VORN, type Ansicht, type Gruppe } from "../skelett/ansichten";
+import { HINTEN, VORN } from "../skelett/ansichten";
 import { teil } from "../teile";
-import type { Klasse, PixelBild, Region, Teil } from "../typen";
+import type { Region, Teil } from "../typen";
 import WO from "./wo.json";
 
-export type { Ansicht, Gruppe };
-
-/** Teil → je Ansicht die Schicht (»<ansicht>-<schicht>«), in der es am größten ist; die größte zuerst. */
-export const wo = WO as Record<string, string[] | undefined>;
-/** »kopf-vorn-2« → »kopf-vorn« */
-export const ansichtVon = (ort: string) => ort.slice(0, ort.lastIndexOf("-"));
+export type { SchichtBild } from "../sammlung";
+export { ansichtVon };
 
 export const TEILE_MUSKELN: Teil[] = [...MUSKELN, teil("musculus-orbicularis-oculi"), ...BEGLEITER];
 /** Mit dem Augenringmuskel, der bei den Teilen des Auges steht. */
@@ -66,20 +61,10 @@ export const GRUPPEN: Gruppe[] = [
   ] },
 ];
 
-export const gruppeVon = (ansicht: string) => GRUPPEN.find(g => g.ansichten.some(a => a.id === ansicht))!;
-
 /** Am größten ist ein Muskel manchmal in einer Nachbarregion: der Kaumuskel am Hals, lange Fingermuskeln an der Hand. */
 const HEIMAT: Partial<Record<Region, string>> = { gesicht: "kopf", "schulter-arm": "arm" };
 const GANZ_ZU_SEHEN: Record<string, string> = { "musculus-trapezius": "ruecken", "musculus-flexor-digitorum-longus": "unterschenkel-hinten" };
 
-/** Ansicht und Schicht, die für einen Muskel aus der Liste aufgehen */
-export function zielVon(id: string): string | undefined {
-  const daheim = (ansicht: string) =>
-    GANZ_ZU_SEHEN[id] ? ansicht === GANZ_ZU_SEHEN[id] : gruppeVon(ansicht).id === HEIMAT[teil(id).region];
-  return wo[id]?.find(ort => daheim(ansichtVon(ort))) ?? wo[id]?.[0];
-}
-
-/** Einzeln ausgeschrieben, damit jeder Bundler (Next, Vite, Einzeldatei) die Bilder findet. */
 const BILDER: Record<string, () => Promise<{ default: unknown }>> = {
   "koerper-vorn": () => import("./bilder/koerper-vorn.json"),
   "koerper-hinten": () => import("./bilder/koerper-hinten.json"),
@@ -106,24 +91,9 @@ const BILDER: Record<string, () => Promise<{ default: unknown }>> = {
   "fuss-sohle": () => import("./bilder/fuss-sohle.json"),
 };
 
-/** Eine Schicht einer Ansicht, passend zu `Schicht` des Betrachters. */
-export type SchichtBild = { id: string; name: string; bild: PixelBild; ohne: string[] };
-
-const MUSKEL_IDS = new Set(TEILE_MUSKELN.map(t => t.id));
-
-/** Lädt und entpackt alle Schichten einer Ansicht, jede Ansicht nur einmal. */
-export const ladeAnsicht = einmal(async (ansicht): Promise<SchichtBild[]> => {
-  const lagen = (await BILDER[ansicht]()).default as (GerendertesBild & { schicht: string })[];
-  return Promise.all(lagen.map(async (lage, i) => {
-    const bild = await entpacke(lage);
-    const knochen = i === lagen.length - 1;
-    // Ohne Beschriftung: in den Muskelschichten alles, was kein Muskel ist, bei den Knochen auch die Zähne.
-    const ohne = [...new Set(bild.teile.map(t => t.teil))].filter(id =>
-      knochen ? teil(id).system !== "skelett" : !MUSKEL_IDS.has(id));
-    return { id: `${ansicht}-${lage.schicht}`, name: knochen ? "Knochen" : i === 0 ? "außen" : String(i + 1), bild, ohne };
-  }));
+export const MUSKEL_SAMMLUNG = sammlung({
+  gruppen: GRUPPEN, teile: TEILE_MUSKELN, wo: WO, bilder: BILDER, knochenZuletzt: true,
+  daheim: (id, ansicht) => GANZ_ZU_SEHEN[id] ? ansicht === GANZ_ZU_SEHEN[id]
+    : GRUPPEN.find(g => g.ansichten.some(a => a.id === ansicht))!.id === HEIMAT[teil(id).region],
 });
-
-/** Wie viele Muskeln dieser Gruppe sind für die Klasse beschriftet? Zu wenige lohnen kein Spiel. */
-export const spielbar = (g: Gruppe, klasse: Klasse) =>
-  TEILE_MUSKELN.filter(t => t.klasse <= klasse && wo[t.id]?.some(ort => g.ansichten.some(a => a.id === ansichtVon(ort)))).length >= 6;
+export const { wo, gruppeVon, zielVon, lade: ladeAnsicht, spielbar } = MUSKEL_SAMMLUNG;

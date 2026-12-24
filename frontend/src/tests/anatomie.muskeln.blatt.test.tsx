@@ -143,7 +143,7 @@ describe("Finde es! an den Muskeln", () => {
 
   it("fragt nach Teilen der gewählten Region", async () => {
     zeige(<Finden />, 10);
-    expect(within(screen.getByRole("group", { name: "Körperregion" })).getByRole("button", { name: "Kopf" })).toBeInTheDocument();
+    expect(within(screen.getByRole("group", { name: "Bereich" })).getByRole("button", { name: "Kopf" })).toBeInTheDocument();
     fireEvent.click(knopf("Kopf"));
     await bildDa();
     const gefragt = screen.getByRole("heading").textContent!.replace("Finde:", "");

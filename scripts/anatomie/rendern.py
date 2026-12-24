@@ -5,6 +5,7 @@ Läuft in Blender (siehe README.md). Achsen wie in der Datei: x = links am Körp
 import argparse, json, math, os, sys, time
 from pathlib import Path
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -193,11 +194,44 @@ def tiefe(dreiecke, nummern, ecken, ursprung, rechts, oben, blick, weit, b, h, m
     return d, n
 
 
+def wegwerfen(objekte):
+    for o in objekte:
+        netz = o.data
+        bpy.data.objects.remove(o)
+        bpy.data.meshes.remove(netz)
+
+
+def aufschneiden(o, punkt, blick):
+    """Kopie des Objekts, an der Ebene durch `punkt` vorn abgeschnitten; die Schnittfläche ist gefüllt."""
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    schnitt = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=punkt, plane_no=blick, clear_inner=True)
+    kanten = [e for e in schnitt["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+    if kanten:
+        flaechen = [f for f in bmesh.ops.triangle_fill(bm, edges=kanten, use_beauty=True)["geom"] if isinstance(f, bmesh.types.BMFace)]
+        for f in flaechen:
+            f.smooth = False
+        bmesh.ops.split_edges(bm, edges=kanten)     # scharfe Schnittkante
+    netz = bpy.data.meshes.new("schnitt")
+    bm.to_mesh(netz)
+    bm.free()
+    neu = bpy.data.objects.new("schnitt", netz)
+    bpy.context.scene.collection.objects.link(neu)
+    return neu
+
+
 def ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, ueber, proben, licht):
     ab = a.get("schicht")            # nur Schichten ab dieser Nummer, die Knochen (0) immer; 0 = nur Knochen
-    wahl = [(o, e) for o, e, schicht in teile
-            if (a["teile"] == "alle" or e[0] in a["teile"]) and (not a.get("seite") or e[1] in (a["seite"], None))
-            and (not schicht or (ab and schicht >= ab)) and e[0] not in a.get("weg", ())]
+    weg, ordnung, als = set(a.get("weg", ())), a.get("ordnung", {}), a.get("als", {})
+    wahl = []
+    for o, (teil, seite, gewebe), schicht in teile:
+        schicht = ordnung.get(teil, schicht)
+        if ((a["teile"] == "alle" or teil in a["teile"]) and (not a.get("seite") or seite in (a["seite"], None))
+                and (not schicht or (ab and schicht >= ab)) and teil not in weg and f"{teil}:{seite}" not in weg):
+            neu = als.get(teil, teil)    # erst hier umbenennen: alles davor meint den ursprünglichen Namen
+            if isinstance(neu, str):
+                neu = {"teil": neu}
+            wahl.append((o, (neu["teil"], neu.get("seite", seite), gewebe)))
     if not wahl:
         print(f"WARNUNG: {a['id']}: keine Teile, übersprungen")
         return
@@ -208,6 +242,20 @@ def ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, ueber, proben, licht
     for o, *_ in teile:
         o.hide_render = True
         o.matrix_world = Matrix.Identity(4)
+    reste = []
+    if "schnitt" in a:      # Ebene quer zur Blickrichtung durch `mitte`; nur ohne `drehung`
+        blick = Vector(SEITEN[a["richtung"]][0])
+        punkt = Vector(a["mitte"]) + blick * a["schnitt"].get("bei", 0)
+        nur = a["schnitt"].get("teile", "alle")
+        for i, (o, e) in enumerate(wahl):
+            d = (punkte_von(o.data) - np.array(punkt)) @ np.array(blick)
+            if nur != "alle" and e[0] not in nur or d.min() >= 0:
+                continue
+            wahl[i] = None
+            if d.max() > 0:
+                reste.append(aufschneiden(o, punkt, blick))
+                wahl[i] = (reste[-1], e)
+        wahl = [w for w in wahl if w]
     roh = [punkte_von(o.data) for o, _ in wahl]
     alle = np.concatenate(roh)
     # fester Ausschnitt: alle Schichten einer Ansicht liegen Punkt auf Punkt
@@ -265,16 +313,17 @@ def ansicht_rendern(a, teile, sc, mat, kamera, sonnen, aus, ueber, proben, licht
         licht_einstellen(sc, aus / f"{name}.licht.png", proben)
         bpy.ops.render.render(write_still=True)
         print(f"LICHT {name} ({time.process_time():.0f} s)")
+        wegwerfen(reste)
         return
     id_einstellen(sc, aus / f"{name}.id.png")
     bpy.ops.render.render(write_still=True)
     d, n = tiefe(dreiecke, nummern, ecken, ursprung + blick, rechts, oben, blick, fern - nah, b, h, mm)
+    wegwerfen(reste)
     np.save(aus / f"{name}.tiefe.npy", d)
     np.save(aus / f"{name}.treffer.npy", n.astype(np.uint16))
     info = {"id": name, "breite": b, "hoehe": h, "ueber": ueber, "mmProPixel": round(float(mm), 5),
             "teile": [{"teil": t, "seite": s, "gewebe": g} for t, s, g in schluessel]}
-    if "kante" in a:
-        info["kante"] = a["kante"]
+    info.update({k: a[k] for k in ("kante", "gamma") if k in a})
     (aus / f"{name}.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     print(f"FERTIG {name}: {len(schluessel)} Teile, {mm:.3f} mm je Pixel ({time.process_time():.0f} s)")
 
@@ -284,8 +333,29 @@ def haupt():
     lies = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
     tabelle = {k: v for t in arg.teile for k, v in lies(t).items()}
     # "schichten": [1, 2, 0] macht aus einer Ansicht drei Bilder: <id>-1, <id>-2, <id>-0
-    ansichten = [{**a, "id": f"{a['id']}-{s}", "schicht": s, "weg": a.get("weg", {}).get(str(s), [])} if s is not None else a
-                 for a in lies(arg.ansichten) for s in a.get("schichten", [None])]
+    # "schichten": {"1": ["@lunge", "trachea"]} nennt je Bild die Teile selbst; »@name« steht für eine Gruppe aus gruppen.json
+    gruppen = lies(Path(__file__).parent / "gruppen.json")
+    offen = lambda liste: liste if liste == "alle" else [t for x in liste for t in (offen(gruppen[x[1:]]) if x[0] == "@" else [x])]
+    ansichten = []
+    for a in lies(arg.ansichten):
+        s = a.get("schichten")
+        if s is None:
+            ansichten.append(a)
+        for n in s or ():
+            b = {**a, "id": f"{a['id']}-{n}", "schicht": n, "weg": a.get("weg", {}).get(str(n), [])}
+            if isinstance(s, dict):
+                b.update(schicht=-1, teile=s[n])
+            ansichten.append(b)
+    # Ein Organ aus zwei Hälften: Die Seite zählt beim Auswählen, im Bild ist es ein Teil.
+    einzeln = {e["teil"]: {"teil": e["teil"], "seite": None} for e in tabelle.values() if e and e.get("einzeln")}
+    for a in ansichten:
+        a["teile"], a["weg"] = offen(a["teile"]), offen(a.get("weg", []))
+        for f in ("ordnung", "als"):
+            if f in a:
+                a[f] = {t: v for k, v in a[f].items() for t in offen([k])}
+        a["als"] = {**einzeln, **a.get("als", {})}
+        if a.get("schnitt", {}).get("teile", "alle") != "alle":
+            a["schnitt"] = {**a["schnitt"], "teile": offen(a["schnitt"]["teile"])}
     if arg.nur:
         unbekannt = set(arg.nur) - {a["id"] for a in ansichten} - {a["id"].rsplit("-", 1)[0] for a in ansichten}
         if unbekannt:
@@ -294,6 +364,9 @@ def haupt():
     aus = Path(arg.aus).resolve()
     aus.mkdir(parents=True, exist_ok=True)
     sc, mat, kamera, sonnen = grundszene()
+    if all(a["teile"] != "alle" for a in ansichten):    # nur lesen, was in einem Bild vorkommt
+        noetig = {t for a in ansichten for t in a["teile"]}
+        tabelle = {k: e for k, e in tabelle.items() if not e or e["teil"] in noetig or "unter" in e}
     teile = lade(arg.obj, tabelle)
     # Erst alle ID-Bilder, dann alle Lichtbilder: nach mehreren Cycles-Läufen setzt Workbench
     # an Silhouettenkanten vereinzelt Mischfarben (mit Blender 5.3 nachgestellt).

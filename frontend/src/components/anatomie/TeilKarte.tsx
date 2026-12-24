@@ -1,10 +1,16 @@
 "use client";
 /** Karte zum gewählten Teil: Namen, System, wie oft im Körper und wozu es da ist; bei Muskeln auch, wo er zieht. */
+import { NACHGEBAUT_ADERN } from "@/lib/anatomie/gefaesse";
 import { KNOCHEN } from "@/lib/anatomie/knochen";
 import { NACHGEBAUT } from "@/lib/anatomie/muskeln";
+import { NACHGEBAUT_NERVEN } from "@/lib/anatomie/nerven";
+import { NACHGEBAUT_ORGANE } from "@/lib/anatomie/organe";
 import { name, SYSTEM_NAME, teil } from "@/lib/anatomie/teile";
 import type { TeilImBild } from "@/lib/anatomie/typen";
 import { useEinstellungen } from "./Einstellungen";
+
+/** Organe, Adern und Nerven, die es im 3D-Modell nicht gibt */
+const OHNE_MODELL = new Set([...NACHGEBAUT_ORGANE, ...NACHGEBAUT_ADERN, ...NACHGEBAUT_NERVEN]);
 
 export function TeilKarte({ gewaehlt }: { gewaehlt: TeilImBild | null }) {
   const { namen } = useEinstellungen();
@@ -32,6 +38,7 @@ export function TeilKarte({ gewaehlt }: { gewaehlt: TeilImBild | null }) {
         </>
       )}
       {NACHGEBAUT.has(t.id) && <p className="text-xs text-muted">In den Muskelbildern vereinfacht nachgebaut: Dieser Muskel fehlt im 3D-Modell.</p>}
+      {OHNE_MODELL.has(t.id) && <p className="text-xs text-muted">In den Bildern der Organe, Adern und Nerven vereinfacht nachgebaut: Dieses Teil fehlt im 3D-Modell.</p>}
     </section>
   );
 }
