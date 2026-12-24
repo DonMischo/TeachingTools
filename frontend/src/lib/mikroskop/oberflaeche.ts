@@ -108,6 +108,8 @@ const CSS = `
 @media (max-width:639px) {
   .mk.mk .mk-buehne { aspect-ratio:4/3 }
   .mk.mk .mk-hinweis { bottom:60px; max-width:92%; font-size:13px }
+  .mk.mk .mk-hinweis.mk-klinge { left:auto; right:8px; bottom:8px; transform:none; max-width:70%; padding:4px 8px 8px }
+  .mk.mk .mk-zoom { top:8px; bottom:auto }
   .mk.mk .mk-wrap { grid-template-columns:minmax(0,1fr) }
   .mk.mk .mk-leiter { padding:8px }
   .mk.mk .mk-skala { position:relative; inset:auto; width:auto; height:60px }
@@ -229,6 +231,8 @@ export function baueMikroskop(wurzel: HTMLElement, o: Anschluss = {}): () => voi
     const start = !geschnitten && !bewegt && !anKlinge;
     hinweis.hidden = !anKlinge && !start;
     text(".mk-hinweis span", anKlinge ? "Zieh die Rasierklinge über das Blatt" : "Zoome in das Blatt: Mausrad, zwei Finger oder +");
+    // auf dem Handy in die Ecke, sonst liegt der Hinweis auf Klinge und Schnittlinie
+    hinweis.classList.toggle("mk-klinge", anKlinge);
     $(".mk-hinweis button").hidden = !anKlinge;
   }
 
