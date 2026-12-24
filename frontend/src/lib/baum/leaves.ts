@@ -234,6 +234,9 @@ import { BL } from "./bl";
     return `<g class="lf-inset">${shape}<text x="${x}" y="${y + 1.05}" text-anchor="middle">${label}</text></g>`;
   }
 
+  // Umriss eines einfachen Blattes in cm (Grund im Ursprung, Spitze bei -L): Vorlage für die Blätter der 3D-Ansicht
+  BL.leafOutline = spec => simpleOutline(spec.k === "oak" ? { ...spec, shape: "obovate", margin: "entire", tip: "round" } : spec, spec.L);
+
   BL.leafSVG = function (spec, opts = {}) {
     const out = [];
     let bb;
