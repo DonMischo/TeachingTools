@@ -33,6 +33,22 @@ def argumente():
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 
+def abtrennen(o, z):
+    """Trennt alles unterhalb der Höhe z als eigenes Objekt ab (das Modell hat Kreuz- und Steißbein in einem Stück)."""
+    m = o.data
+    neu = []
+    for unten in (False, True):
+        flaechen = [p.vertices[:] for p in m.polygons if (sum(m.vertices[i].co.z for i in p.vertices) / len(p.vertices) < z) == unten]
+        netz = bpy.data.meshes.new(o.name)
+        netz.from_pydata([v.co[:] for v in m.vertices], [], flaechen)
+        netz.shade_smooth()
+        neu.append(netz)
+    o.data = neu[0]
+    u = bpy.data.objects.new(o.name + "-unten", neu[1])
+    bpy.context.scene.collection.objects.link(u)
+    return u
+
+
 def lade(ordner, tabelle):
     """OBJ-Dateien mit Blenders Importer lesen; liefert [(Objekt, (teil, seite, gewebe))]."""
     teile, ohne = [], []
@@ -48,6 +64,8 @@ def lade(ordner, tabelle):
             if o.type == "MESH" and o.data.polygons:
                 o.data.materials.clear()
                 teile.append((o, (e["teil"], e.get("seite"), e["gewebe"])))
+                if "unter" in e:
+                    teile.append((abtrennen(o, e["unter"]["z"]), (e["unter"]["teil"], e.get("seite"), e["gewebe"])))
     if ohne:
         print(f"WARNUNG: {len(ohne)} Dateien ohne Eintrag in teile.json: {', '.join(ohne[:20])}")
     return teile

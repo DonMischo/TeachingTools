@@ -7,7 +7,7 @@ Zwei Stufen (Plan: `docs/plan-anatomie.md`, Abschnitt 4):
 
 ## Modell
 
-BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Das Archiv liegt **außerhalb des Repos**. Vor dem Herunterladen nachfragen. In einen eigenen, leeren Ordner entpacken und als nicht vertrauenswürdig behandeln: Die OBJ-Dateien werden nur mit Blenders OBJ-Importer gelesen, Materialien werden verworfen.
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (diese Nennung verlangt die [Lizenzseite](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)). Gebraucht wird `partof_BP3D_4.0_obj_99.zip` (62 MB, https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/). Das Archiv liegt **außerhalb des Repos**. Vor dem Herunterladen nachfragen. In einen eigenen, leeren Ordner entpacken und als nicht vertrauenswürdig behandeln: Die OBJ-Dateien werden nur mit Blenders OBJ-Importer gelesen, Materialien werden verworfen.
 
 Einheit Millimeter; x = links am Körper, y = hinten (vorn ist negativ), z = oben.
 
@@ -18,14 +18,15 @@ $blender = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
 & $blender --background --factory-startup --python-exit-code 1 --python scripts\anatomie\rendern.py -- `
   --obj D:\bodyparts3d\obj --teile scripts\anatomie\teile.json --ansichten scripts\anatomie\ansichten.json --aus D:\bodyparts3d\roh
 python scripts\anatomie\pixeln.py --ein D:\bodyparts3d\roh --rampen frontend\src\lib\anatomie\rampen.json `
-  --korrekturen scripts\anatomie\korrekturen.json --aus <Ordner für die JSON> --vorschau D:\bodyparts3d\vorschau
+  --korrekturen scripts\anatomie\korrekturen.json --aus frontend\src\lib\anatomie\skelett\bilder `
+  --wo frontend\src\lib\anatomie\skelett\wo.json --vorschau D:\bodyparts3d\vorschau
 ```
 
-`--nur <Ansicht>` (mehrfach möglich) rendert nur einzelne Ansichten, `--ueber 4` rendert zum Probieren schneller (sonst 8). `pixeln.py` verarbeitet alles, was im Ordner `--ein` liegt.
+`--nur <Ansicht>` (mehrfach möglich) rendert nur einzelne Ansichten, `--ueber 4` rendert viermal so schnell wie die Vorgabe 8. Die Bilder im Repo sind mit 4 gerendert, ein Unterschied ist kaum zu sehen. `pixeln.py` verarbeitet alles, was im Ordner `--ein` liegt.
 
 ## Dateien
 
-**`teile.json`**: OBJ-Dateiname ohne Endung → Teil. Mehrere Dateien dürfen auf dasselbe Teil zeigen. Dateien ohne Eintrag werden gemeldet und nicht gerendert. Solange das Modell fehlt, steht hier `{}`.
+**`teile.json`**: OBJ-Dateiname ohne Endung → Teil. Mehrere Dateien dürfen auf dasselbe Teil zeigen. Dateien ohne Eintrag werden gemeldet und nicht gerendert. `"unter": { "z": 816, "teil": "os-coccygis" }` trennt alles unterhalb dieser Höhe als eigenes Teil ab: Im Modell sind Kreuz- und Steißbein ein Stück. Nicht im Archiv sind die Gehörknöchelchen, die Knorpel der 8. bis 10. Rippe und die Zähne (die liegen in `isa_BP3D_4.0_obj_99.zip`).
 
 ```json
 { "FJ3200": { "teil": "femur", "seite": "links", "gewebe": "knochen" } }
@@ -48,7 +49,9 @@ python scripts\anatomie\pixeln.py --ein D:\bodyparts3d\roh --rampen frontend\src
 
 Bildrichtungen: Bei `vorn` liegt die linke Körperseite **rechts** im Bild. `schaedel-seite` nimmt `links`: Die Kamera steht an der linken Körperseite, das Gesicht schaut im Bild nach **links**. Bei `oben` und `unten` zeigt die Körpervorderseite im Bild nach oben.
 
-Die Haltung von Hand und Fuß im Modell ist noch nicht geprüft. `richtung` (und bei Bedarf `drehung`) von `hand-*` und `fuss-*` müssen am echten Modell kontrolliert werden.
+Das Modell steht aufrecht, die Handflächen zeigen nach vorn. `drehung` stellt die Finger nach oben und dreht den Fuß gerade.
+
+`wo.json` schreibt `pixeln.py` mit `--wo`: Teil → Ansichten, in denen es mindestens 12 Pixel groß ist, die größte zuerst. Nur mit allen Ansichten im Ordner `--ein` aufrufen.
 
 **`korrekturen.json`**: je Ansicht eine Liste, zuletzt und in dieser Reihenfolge angewendet. Nie im Ergebnis malen.
 

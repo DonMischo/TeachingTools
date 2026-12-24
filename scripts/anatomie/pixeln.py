@@ -16,9 +16,8 @@ PERZENTILE = (3, 97)
 GAMMA = 1.35         # > 1 dunkelt die Mitteltöne ab
 SCHAERFE_SIGMA = 1.8 # Unscharfmaske, Radius etwa 3,5 Zellen
 SCHAERFE = 0.6
-RASTER = 0.28        # Ausschlag der Bayer-Rasterung in Tonstufen
+RASTER = 0.11        # halbe Breite des Schachbretts zwischen zwei Tönen, in Tonstufen
 KANTE_MM = 6.0       # Tiefensprung innerhalb eines Teils
-BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + 0.5) / 16 - 0.5
 VIER = ((0, 1), (1, 0), (0, -1), (-1, 0))
 ACHT = VIER + ((1, 1), (1, -1), (-1, 1), (-1, -1))
 
@@ -102,16 +101,16 @@ def helligkeit(ids, sub, licht, gewebe):
 
 def tonen(v, ids):
     h, b = ids.shape
-    raster = np.tile(BAYER, (h // 4 + 1, b // 4 + 1))[:h, :b] * RASTER
+    raster = np.where(np.indices((h, b)).sum(0) % 2, RASTER, -RASTER)   # Streifen entlang der Tongrenze
     ton = np.where(ids > 0, np.clip(np.floor(1 + v * 5 + raster), 1, 5), 0).astype(np.int32)
-    # Schachbrett ab 4 × 4 ist gewollte Rasterung und bleibt stehen
+    # Schachbrett ab 3 × 3 ist gewollte Rasterung und bleibt stehen
     brett = np.zeros(ids.shape, bool)
-    for y in range(h - 3):
-        for x in range(b - 3):
-            f = ton[y:y + 4, x:x + 4]
+    for y in range(h - 2):
+        for x in range(b - 2):
+            f = ton[y:y + 3, x:x + 3]
             p, q = f[0, 0], f[0, 1]
-            if p != q and p and q and (f == np.where(np.indices((4, 4)).sum(0) % 2, q, p)).all():
-                brett[y:y + 4, x:x + 4] = True
+            if p != q and p and q and (f == np.where(np.indices((3, 3)).sum(0) % 2, q, p)).all():
+                brett[y:y + 3, x:x + 3] = True
     for _ in range(2):
         gleich = np.stack([schieb(ids, *d) == ids for d in VIER])
         werte = np.stack([schieb(ton, *d) for d in VIER])
@@ -261,22 +260,30 @@ def ansicht(info, ein, rampen, korrekturen, aus, schau):
     for n, t in sorted(enumerate(teile, 1), key=lambda e: (zahl[e[0]], e[0])):
         warnung = "  nicht sichtbar" if not zahl[n] else "  WARNUNG: unter 12 Pixel" if zahl[n] < 12 else ""
         print(f"  {t['teil']:32} {t['seite'] or '-':7} {zahl[n]:6}{warnung}")
-    return ziel.stat().st_size
+    return ziel.stat().st_size, {t["teil"]: sum(int(zahl[n]) for n, s in enumerate(teile, 1) if s["teil"] == t["teil"]) for t in teile}
 
 
 def haupt():
     p = argparse.ArgumentParser()
     for n in ("ein", "rampen", "korrekturen", "aus", "vorschau"):
         p.add_argument("--" + n, required=True, type=Path)
+    p.add_argument("--wo", type=Path, help="JSON: Teil -> Ansichten, die größte zuerst (nur sinnvoll mit allen Ansichten)")
     a = p.parse_args()
     lies = lambda f: json.loads(f.read_text(encoding="utf-8"))
     rampen, korrekturen = lies(a.rampen), lies(a.korrekturen)
     a.aus.mkdir(parents=True, exist_ok=True)
     a.vorschau.mkdir(parents=True, exist_ok=True)
-    summe = 0
+    summe, groesse = 0, {}
     for tiefe in sorted(a.ein.glob("*.tiefe.npy")):
         name = tiefe.name.removesuffix(".tiefe.npy")
-        summe += ansicht(lies(a.ein / f"{name}.json"), a.ein, rampen, korrekturen.get(name, []), a.aus, a.vorschau)
+        bytes_, punkte = ansicht(lies(a.ein / f"{name}.json"), a.ein, rampen, korrekturen.get(name, []), a.aus, a.vorschau)
+        summe += bytes_
+        for teil, n in punkte.items():
+            if n >= 12:                            # weniger ist im Bild kaum zu finden
+                groesse.setdefault(teil, []).append((-n, name))
+    if a.wo:
+        wo = {t: [name for _, name in sorted(groesse[t])] for t in sorted(groesse)}
+        a.wo.write_bytes((json.dumps(wo, ensure_ascii=False, indent=1) + "\n").encode())
     print(f"\nZusammen: {summe} Bytes")
 
 
