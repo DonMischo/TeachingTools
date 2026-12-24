@@ -1,6 +1,7 @@
 "use client";
 /** Eine Jagd auf einem Canvas. Der Spielstand liegt außerhalb von React, gezeichnet wird je Bild. */
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useLexiAufDerBuehne } from "@/contexts/BegleiterinContext";
 import { rng } from "@/lib/bausteine/rng";
 import { alleErwischt, jagdplan, neueJagd, tippe, vorbei, weiter, type Platz } from "@/lib/auslese/jagd";
 import { JAGD, SPIEL, type Genom } from "@/lib/auslese/werte";
@@ -32,6 +33,8 @@ export function Jagd({ rinde, pop, titel, onEnde, seed }: {
   const ende = useRef(onEnde);
   const [kopf, setKopf] = useState({ nr: 0, ansichten: 0, erwischt: 0, gesperrt: false });
   useEffect(() => { ende.current = onEnde; });
+  // Lexi stünde sonst auf der Rinde und verdeckte die Falter in der Ecke
+  useLexiAufDerBuehne();
 
   useEffect(() => {
     block.current?.scrollIntoView?.({ block: "center" });
