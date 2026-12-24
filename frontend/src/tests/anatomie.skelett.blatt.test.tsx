@@ -32,6 +32,7 @@ function waehle(text: string, name: RegExp) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  Element.prototype.scrollIntoView = vi.fn(); // fehlt in jsdom
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
 });
 
@@ -85,8 +86,7 @@ describe("Skelett", () => {
   });
 
   it("holt das Bild zurück, wenn es beim Wählen aus der Liste oben aus dem Fenster gerutscht ist", async () => {
-    const scrollen = vi.fn();
-    Element.prototype.scrollIntoView = scrollen;
+    const scrollen = vi.mocked(Element.prototype.scrollIntoView);
     zeige(<Aufbau />);
     await bildDa();
     const ort = vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({ bottom: 700 } as DOMRect);
@@ -95,6 +95,11 @@ describe("Skelett", () => {
     ort.mockReturnValue({ bottom: -400 } as DOMRect);
     waehle("Femur", /Oberschenkelknochen/);
     expect(scrollen).toHaveBeenCalledOnce();
+    // Mit Wechsel der Ansicht: erst, wenn das neue Bild steht.
+    waehle("Mondbein", /Mondbein/);
+    expect(scrollen).toHaveBeenCalledOnce();
+    await screen.findByText(/Blick auf die Handfläche/);
+    await waitFor(() => expect(scrollen).toHaveBeenCalledTimes(2));
     ort.mockRestore();
   });
 

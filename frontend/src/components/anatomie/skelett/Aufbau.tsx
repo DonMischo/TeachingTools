@@ -1,6 +1,6 @@
 "use client";
 /** Blatt »Skelett«: Körperregion und Blickrichtung wählen, Knochen antippen oder in der Liste aller 206 suchen. */
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { nummern } from "@/lib/anatomie/bild";
 import { KNOCHEN, KNORPEL } from "@/lib/anatomie/knochen";
 import { GRUPPEN, gruppeVon, wo } from "@/lib/anatomie/skelett/ansichten";
@@ -27,9 +27,17 @@ export default function Aufbau() {
   const [gross, setGross] = useState(false);
   const [gewaehlt, setGewaehlt] = useState<TeilImBild | null>(null);
   const buehne = useRef<HTMLDivElement>(null);
+  const zumBild = useRef(false);
   const gruppe = gruppeVon(ansicht.id);
   const ueberblick = gruppe === GRUPPEN[0];
   const { schichten, fehler, nochmal } = useAnsichten(useMemo(() => [ansicht], [ansicht]));
+
+  // Erst wenn das neue Bild steht: Solange es lädt, verschiebt der Browser die Seite wieder.
+  useEffect(() => {
+    if (!schichten || !zumBild.current) return;
+    zumBild.current = false;
+    buehne.current?.scrollIntoView({ block: "start" });
+  }, [schichten, gewaehlt]);
 
   const ohneNamen = beschriftet && !!schichten && !schichten[0].bild.teile.some(t => teil(t.teil).klasse <= klasse);
 
@@ -42,8 +50,9 @@ export default function Aufbau() {
     waehle({ teil: id });
     const ziel = wo[id]?.[0];
     if (!ziel || !schichten) return;
-    // Auf dem Handy steht die Liste weit unter dem Bild: dorthin zurück.
-    if (buehne.current && buehne.current.getBoundingClientRect().bottom < 100) buehne.current.scrollIntoView?.({ block: "start" });
+    // Auf dem Handy steht die Liste weit unter dem Bild: dorthin zurück. Die Legende unter dem Bild zählt nicht dazu.
+    const flaeche = buehne.current?.querySelector("canvas");
+    zumBild.current = !!flaeche && flaeche.getBoundingClientRect().bottom < 100;
     const { bild } = schichten[0];
     const nrs = new Set(nummern(bild, id));
     if (bild.ids.reduce((n, nr) => n + (nrs.has(nr) ? 1 : 0), 0) < GUT_ZU_SEHEN) {
