@@ -1,5 +1,6 @@
 {
   "knochen":      ["#3b2a2f", "#8a6a5c", "#b8977a", "#d9bf9a", "#efe0bf", "#fdf7e3"],
+  "zahn":         ["#40342f", "#a8998a", "#cdc2b1", "#e6dfd2", "#f6f2ea", "#ffffff"],
   "knorpel":      ["#2f3f4f", "#7f9aa6", "#a3bac0", "#c4d5d6", "#deeae8", "#f6fbf8"],
   "muskel":       ["#3a0f1c", "#6f1d2b", "#9c2f38", "#c24a48", "#dc7263", "#f0a48c"],
   "sehne":        ["#4a3b45", "#9a8a92", "#bdb0b0", "#d8cfc8", "#ece7dc", "#fbf9f0"],

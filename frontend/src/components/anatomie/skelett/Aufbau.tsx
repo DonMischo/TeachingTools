@@ -6,6 +6,7 @@ import { KNOCHEN, KNORPEL } from "@/lib/anatomie/knochen";
 import { GRUPPEN, gruppeVon, wo } from "@/lib/anatomie/skelett/ansichten";
 import { teil } from "@/lib/anatomie/teile";
 import type { Klasse, TeilImBild } from "@/lib/anatomie/typen";
+import { ZAEHNE } from "@/lib/anatomie/zaehne";
 import { useAngesehen, useEinstellungen } from "../Einstellungen";
 import { PixelAnsicht } from "../PixelAnsicht";
 import { TeileListe } from "../TeileListe";
@@ -13,7 +14,7 @@ import { TeilKarte } from "../TeilKarte";
 import { Laden } from "./Laden";
 import { useAnsichten } from "./useAnsichten";
 
-const TEILE = [...KNOCHEN, ...KNORPEL];
+const TEILE = [...KNOCHEN, ...KNORPEL, ...ZAEHNE];
 /** Ab so vielen Bildpunkten findet man ein Teil auch im ganzen Skelett. */
 const GUT_ZU_SEHEN = 60;
 /** Am ganzen Skelett stehen nur größere Knochen, sonst verdecken über 100 Namen das Bild. */
@@ -93,13 +94,13 @@ export default function Aufbau() {
         <div ref={buehne} className="scroll-mt-20">
           {schichten ? (
             <PixelAnsicht key={ansicht.id} ebenen={schichten} ebene={0} namen={namen} passend={!gross}
-              klasse={ueberblick && klasse > UEBERBLICK.klasse ? UEBERBLICK.klasse : klasse} ab={ueberblick ? UEBERBLICK.ab : 12} ohne={ansicht.dahinter}
+              klasse={ueberblick && klasse > UEBERBLICK.klasse ? UEBERBLICK.klasse : klasse} ab={ueberblick ? UEBERBLICK.ab : 12}
               gewaehlt={gewaehlt} onWahl={waehle} linse={false} beschriftet={beschriftet}
               hinweis={(
                 <p className="text-xs text-muted">
                   {ueberblick && beschriftet && "Kleine Knochen sind nur in den Nahansichten beschriftet. "}
                   {ohneNamen && `Für Klasse ${klasse} ist hier nichts beschriftet, antippen kannst du trotzdem jeden Knochen. `}
-                  {ansicht.hinweis}{gruppe.id === "schaedel" && " Die Zähne fehlen im Modell."}<br />
+                  {ansicht.hinweis}{gruppe.id === "schaedel" && " Die Zähne sind unter »Zähne« beschriftet."}<br />
                   Pixelbild nach einem 3D-Modell: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
                 </p>
               )} />
@@ -112,8 +113,8 @@ export default function Aufbau() {
           <p className="text-sm text-muted px-1">Im Skelett ist dieser Knochen nicht zu sehen. Er liegt im Mittelohr: Reiter »👂 Ohr«, Blatt »Aufbau«.</p>
         )}
         <div className="card p-3 flex flex-col gap-2">
-          <p className="text-sm text-muted">Alle 206 Knochen eines Erwachsenen. Tippe einen an, dann springt das Bild dorthin.</p>
-          <TeileListe teile={TEILE} gewaehlt={gewaehlt?.teil ?? null} onWahl={suche} />
+          <p className="text-sm text-muted">Alle 206 Knochen eines Erwachsenen, dazu die Zähne. Tippe einen Eintrag an, dann springt das Bild dorthin.</p>
+          <TeileListe nachRegion teile={TEILE} gewaehlt={gewaehlt?.teil ?? null} onWahl={suche} />
         </div>
       </div>
     </div>

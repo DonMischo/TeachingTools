@@ -9,7 +9,7 @@ export function useAnsichten(ansichten: Ansicht[]) {
   const [versuch, setVersuch] = useState(0);
   useEffect(() => {
     let aktuell = true;
-    Promise.all(ansichten.map(async a => ({ id: a.id, name: a.name, bild: await ladeAnsicht(a.id) }))).then(
+    Promise.all(ansichten.map(async a => ({ id: a.id, name: a.name, ohne: a.ohne, bild: await ladeAnsicht(a.id) }))).then(
       schichten => { if (aktuell) setStand({ fuer: ansichten, schichten }); },
       () => { if (aktuell) setStand({ fuer: ansichten, schichten: [] }); },
     );

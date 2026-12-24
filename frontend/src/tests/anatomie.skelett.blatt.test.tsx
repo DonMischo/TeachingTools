@@ -68,6 +68,20 @@ describe("Skelett", () => {
     expect(zahl()).toBe(27);
   });
 
+  it("beschriftet Zähne nur in ihren eigenen Ansichten und zählt sie nicht als Knochen", async () => {
+    zeige(<Aufbau />);
+    await bildDa();
+    const legende = () => within(screen.getByRole("list", { name: "Legende" }));
+    fireEvent.click(screen.getByRole("button", { name: "Schädel" }));
+    await screen.findByText(/Die Zähne sind unter »Zähne« beschriftet/);
+    expect(legende().queryByRole("button", { name: /zahn/ })).toBeNull();
+    waehle("2. Backenzahn oben", /2\. Backenzahn oben/);
+    await waitFor(() => expect(an("Zähne")).toBe(true));
+    await screen.findByText(/Blick von unten auf die Kauflächen/);
+    expect(legende().getAllByRole("button", { name: /zahn oben/ })).toHaveLength(7);
+    expect(screen.getByText("Auf beiden Seiten")).toBeInTheDocument();
+  });
+
   it("sagt, wenn für die Klasse nichts beschriftet ist", async () => {
     zeige(<Aufbau />);
     await bildDa();
@@ -125,6 +139,15 @@ describe("Finde es! am Skelett", () => {
     await bildDa();
     expect(screen.queryByRole("button", { name: "Hand" })).not.toBeInTheDocument();
     expect(screen.getByText("Für höhere Klassen kommen Regionen dazu.")).toBeInTheDocument();
+  });
+
+  it("fragt beim Schädel nicht nach Zähnen", async () => {
+    const { kandidaten } = await import("@/lib/anatomie/finden");
+    const schaedel = ansichten.GRUPPEN.find(g => g.id === "schaedel")!;
+    const schichten = await Promise.all(schaedel.ansichten.map(async a => ({ bild: await ansichten.ladeAnsicht(a.id), ohne: a.ohne })));
+    const gefragt = kandidaten(schichten, 10).map(f => f.teil);
+    expect(gefragt).toContain("os-frontale");
+    expect(gefragt.filter(id => id.startsWith("dens-"))).toEqual([]);
   });
 
   it("fragt in Klasse 10 nach den Knochen der gewählten Region", async () => {

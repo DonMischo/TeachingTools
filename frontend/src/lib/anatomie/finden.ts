@@ -25,12 +25,12 @@ const RUNDE = 10;
 /** Kleinere Flecken sind zu schwer zu treffen. */
 const MINDESTENS = 12;
 
-export function kandidaten(schichten: { bild: PixelBild }[], klasse: Klasse): Frage[] {
+export function kandidaten(schichten: { bild: PixelBild; ohne?: string[] }[], klasse: Klasse): Frage[] {
   const beste = new Map<string, { schicht: number; punkte: number }>();
-  schichten.forEach(({ bild }, schicht) => {
+  schichten.forEach(({ bild, ohne }, schicht) => {
     for (const f of flecken(bild)) {
       const id = bild.teile[f.nr - 1].teil;
-      if (teil(id).klasse <= klasse && f.punkte >= MINDESTENS && f.punkte > (beste.get(id)?.punkte ?? 0)) {
+      if (teil(id).klasse <= klasse && !ohne?.includes(id) && f.punkte >= MINDESTENS && f.punkte > (beste.get(id)?.punkte ?? 0)) {
         beste.set(id, { schicht, punkte: f.punkte });
       }
     }

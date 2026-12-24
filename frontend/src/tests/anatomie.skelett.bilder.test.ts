@@ -5,10 +5,11 @@ import { flecken, nummern } from "@/lib/anatomie/bild";
 import { GRUPPEN, gruppeVon, ladeAnsicht, spielbar, wo } from "@/lib/anatomie/skelett/ansichten";
 import { zeichneMittelohr } from "@/lib/anatomie/ohr/mittelohr";
 import type { PixelBild } from "@/lib/anatomie/typen";
+import { ZAEHNE } from "@/lib/anatomie/zaehne";
 
 const IDS = GRUPPEN.flatMap(g => g.ansichten.map(a => a.id));
 const bilder = new Map<string, PixelBild>(await Promise.all(IDS.map(async id => [id, await ladeAnsicht(id)] as const)));
-const bekannt = new Map([...KNOCHEN, ...KNORPEL].map(t => [t.id, t]));
+const bekannt = new Map([...KNOCHEN, ...KNORPEL, ...ZAEHNE].map(t => [t.id, t]));
 
 const punkte = (b: PixelBild) => {
   const m = new Map<string, number>();
@@ -47,9 +48,9 @@ describe.each(IDS)("Skelettbild %s", id => {
 });
 
 describe("Skelettbilder zusammen", () => {
-  it("zeigen alle 206 Knochen, die Gehörknöchelchen im Bild vom Mittelohr", () => {
+  it("zeigen alle 206 Knochen und 28 Zähne, die Gehörknöchelchen im Bild vom Mittelohr", () => {
     const mittelohr = punkte(zeichneMittelohr({ auslenkung: 0, knoechel: true }));
-    const fehlt = [...KNOCHEN, ...KNORPEL].filter(k => !wo[k.id]);
+    const fehlt = [...bekannt.values()].filter(k => !wo[k.id]);
     expect(fehlt.map(k => k.id).sort()).toEqual(["incus", "malleus", "stapes"]);
     expect(fehlt.filter(k => (mittelohr.get(k.id) ?? 0) < 12)).toEqual([]);
   });
@@ -80,6 +81,18 @@ describe("Skelettbilder zusammen", () => {
     const wirbel = [..."1234567"].map(n => `vertebra-c${n}`).concat(Array.from({ length: 12 }, (_, i) => `vertebra-t${i + 1}`), [..."12345"].map(n => `vertebra-l${n}`));
     steigt(y("wirbelsaeule-seite", [...wirbel, "os-sacrum", "os-coccygis"]));
     steigt(y("brustkorb-vorn", ["costa-1", "costa-3", "costa-5", "costa-7", "costa-12"]));
+    // Zähne von der Mitte nach hinten (vorn ist im Bild oben) und auf der richtigen Seite
+    for (const [ansicht, kiefer] of [["zaehne-oben", "superior"], ["zaehne-unten", "inferior"]]) {
+      const reihe = ZAEHNE.map(z => z.id).filter(id => id.endsWith(kiefer));
+      expect(reihe).toHaveLength(7);
+      for (const seite of ["links", "rechts"] as const) {
+        steigt(reihe.map(id => mitte(ansicht, id, seite).y));
+        const nachAussen = reihe.map(id => mitte(ansicht, id, seite).x * ((seite === "links") === (ansicht === "zaehne-oben") ? 1 : -1));
+        steigt(nachAussen);
+      }
+    }
+    // Von vorn stehen die oberen Zähne über den unteren.
+    expect(mitte("schaedel-vorn", "dens-caninus-superior").y).toBeLessThan(mitte("schaedel-vorn", "dens-caninus-inferior").y);
     // Linke Hand, Finger oben, Handfläche zu uns: Daumen links; auf dem Handrücken umgekehrt
     const finger = [1, 2, 3, 4, 5].map(n => `phalanx-distalis-manus-${n}`);
     steigt(x("hand-innen", finger));
@@ -104,7 +117,7 @@ describe("Gruppen", () => {
   it("finden sich über die Ansicht und lohnen sich je nach Klasse zum Spielen", () => {
     expect(gruppeVon("hand-ruecken").id).toBe("hand");
     const namen = (klasse: 6 | 8 | 10) => GRUPPEN.filter(g => spielbar(g, klasse)).map(g => g.id);
-    expect(namen(6)).toEqual(expect.arrayContaining(["skelett", "schaedel"]));
+    expect(namen(6)).toEqual(expect.arrayContaining(["skelett", "schaedel", "zaehne"]));
     expect(namen(6)).not.toContain("hand");
     expect(namen(10)).toEqual(expect.arrayContaining(["skelett", "schaedel", "wirbelsaeule", "brustkorb", "hand", "fuss"]));
   });

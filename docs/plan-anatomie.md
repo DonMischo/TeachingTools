@@ -49,7 +49,7 @@ Gaps found in the BodyParts3D parts list:
 - **No** latissimus dorsi, straight and oblique abdominals (inner), chewing and facial muscles, erector spinae, quadratus lumborum: from Z-Anatomy.
 - **No** ear ossicles, cochlea, eardrum, outer ear, menisci, cruciate ligaments, lymph nodes, sciatic nerve, thyroid gland: drawn by us, mostly in the detail views.
 - The coccyx is part of the sacrum mesh; `rendern.py` cuts it off at its narrowest point.
-- The teeth and the cartilage of ribs 8 to 10 are not in `partof`. The teeth are in `isa`, the cartilage is missing altogether.
+- The teeth and the cartilage of ribs 8 to 10 are not in `partof`. The 28 teeth come from `isa` (no wisdom teeth), the cartilage is missing altogether.
 - The model is an adult man. Uterus, ovaries and the female pelvis are missing and are drawn by us.
 
 **Downloads need the user's OK first.** They stay outside the repo; only the finished pixel pictures and the scripts go in.
@@ -57,7 +57,7 @@ Gaps found in the BodyParts3D parts list:
 | File | Size | From | Needed for |
 |---|---|---|---|
 | `partof_BP3D_4.0_obj_99.zip` | 62 MB | dbarchive.biosciencedbc.jp | step 1b: all bones; later lungs and most organs |
-| `isa_BP3D_4.0_obj_99.zip` | 136 MB | dbarchive.biosciencedbc.jp | step 2: muscles, spleen; the teeth for the skull |
+| `isa_BP3D_4.0_obj_99.zip` | 136 MB | dbarchive.biosciencedbc.jp | step 1b: the 28 teeth; step 2: muscles, spleen |
 | `Z-Anatomy.zip` | 87 MB | github.com/Z-Anatomy | step 2: the missing large muscles |
 
 ### From the model to pixel art
@@ -70,7 +70,7 @@ Gaps found in the BodyParts3D parts list:
 
 The ID picture does most of the work at runtime: exact tapping without polygons, highlighting a part, labels at its centre, search, the find game, and the test that no visible pixel is nameless.
 
-Sizes: whole body 256 × 640 (one pixel is about 2.7 mm), region views four times finer. Seven layers, front and back, plus about ten regions: planned 3 MB, limit 5 MB. The skeleton with 15 views takes 1.0 MB.
+Sizes: whole body 256 × 640 (one pixel is about 2.7 mm), region views four times finer. Seven layers, front and back, plus about ten regions: planned 3 MB, limit 5 MB. The skeleton with 17 views takes 1.1 MB.
 
 **Style bar:** detailed, calm textbook look with clear light from the upper left, muscle fibres following the direction of pull, no gore, no flat colour areas. The skin layer shows a neutral person in sports clothes with a choice of skin tones.
 

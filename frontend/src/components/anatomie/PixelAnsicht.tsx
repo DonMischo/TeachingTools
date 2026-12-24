@@ -12,7 +12,11 @@ import { male } from "./Leinwand";
 import { usePixelMass } from "./usePixelMass";
 import { fadenkreuz, farbe, hervorgehoben, linseAuf } from "./zeichnen";
 
-export type Schicht = { id: string; name: string; bild: PixelBild };
+export type Schicht = {
+  id: string; name: string; bild: PixelBild;
+  /** Antippbar, aber hier ohne Beschriftung und nicht im Spiel gefragt (feste Liste, nicht bei jedem Rendern neu). */
+  ohne?: string[];
+};
 
 const BREIT = 720, SPALTE = 150, LUECKE = 16, ZEILE = 32, RAND = 12;
 /** So weit sitzt die Linse beim Ziehen über dem Finger (CSS-Pixel). */
@@ -49,7 +53,7 @@ function auseinander(punkte: { x: number; y: number }[], abstand: number, breite
   return p;
 }
 
-export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, linsenRadius = 36, ebene, onEbene, beschriftet: mitSchrift, hinweis, stumm, passend, ab = 0, ohne }: {
+export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, linsenRadius = 36, ebene, onEbene, beschriftet: mitSchrift, hinweis, stumm, passend, ab = 0 }: {
   /** Von außen nach innen, alle gleich groß. */
   ebenen: Schicht[];
   namen: Namen;
@@ -68,11 +72,9 @@ export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, l
   passend?: boolean;
   /** Beschriftet werden nur Teile mit mindestens so vielen Bildpunkten. */
   ab?: number;
-  /** Diese Teile bekommen keine Beschriftung (feste Liste, nicht bei jedem Rendern neu). */
-  ohne?: string[];
 }) {
   const beschriftet = mitSchrift && !stumm;
-  const { bild } = ebenen[ebene];
+  const { bild, ohne } = ebenen[ebene];
   const { breite, hoehe } = bild;
   // Breit: Spalten links und rechts vom Bild, sonst Marken und Legende darunter.
   const { ref, platz, cssBreite, stufe } = usePixelMass(breite, passend ? fensterStufe(hoehe) : 4, w => (w < BREIT ? 0 : 2 * (beschriftet ? SPALTE + LUECKE : RAND)));

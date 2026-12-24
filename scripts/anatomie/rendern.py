@@ -26,7 +26,8 @@ SEITEN = {
 
 def argumente():
     p = argparse.ArgumentParser()
-    for n in ("obj", "teile", "ansichten", "aus"):
+    p.add_argument("--obj", required=True, action="append")
+    for n in ("teile", "ansichten", "aus"):
         p.add_argument("--" + n, required=True)
     p.add_argument("--nur", action="append")
     p.add_argument("--ueber", type=int, default=UEBER)
@@ -49,10 +50,10 @@ def abtrennen(o, z):
     return u
 
 
-def lade(ordner, tabelle):
+def lade(ordner, tabelle):  # ordner: Liste, jede Datei nur aus einem davon
     """OBJ-Dateien mit Blenders Importer lesen; liefert [(Objekt, (teil, seite, gewebe))]."""
     teile, ohne = [], []
-    for datei in sorted(Path(ordner).glob("*.obj")):
+    for datei in sorted((d for o in ordner for d in Path(o).glob("*.obj")), key=lambda d: d.stem):
         e = tabelle.get(datei.stem)
         if not e:
             ohne.append(datei.stem)

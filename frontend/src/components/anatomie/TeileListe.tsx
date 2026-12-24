@@ -5,13 +5,17 @@ import { REGION_NAME, suche, SYSTEM_NAME } from "@/lib/anatomie/teile";
 import type { Teil } from "@/lib/anatomie/typen";
 import { useEinstellungen } from "./Einstellungen";
 
-export function TeileListe({ teile, gewaehlt, onWahl }: { teile: Teil[]; gewaehlt: string | null; onWahl: (id: string) => void }) {
+export function TeileListe({ teile, gewaehlt, onWahl, nachRegion }: {
+  teile: Teil[]; gewaehlt: string | null; onWahl: (id: string) => void;
+  /** Immer nach Körperregion gruppieren, auch wenn mehrere Organsysteme dabei sind. */
+  nachRegion?: boolean;
+}) {
   const { namen } = useEinstellungen();
   const [text, setText] = useState("");
   const treffer = suche(teile, text);
 
   // Beim Suchen zählt die Reihenfolge der Treffer, sonst die Gruppen.
-  const nachSystem = new Set(teile.map(t => t.system)).size > 1;
+  const nachSystem = !nachRegion && new Set(teile.map(t => t.system)).size > 1;
   const gruppen = new Map<string, Teil[]>();
   for (const t of treffer) {
     const g = text.trim() ? "Treffer" : nachSystem ? SYSTEM_NAME[t.system] : REGION_NAME[t.region];

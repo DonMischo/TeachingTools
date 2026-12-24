@@ -79,6 +79,101 @@
   "skelett-hinten",
   "skelett-vorn"
  ],
+ "dens-caninus-inferior": [
+  "zaehne-unten",
+  "schaedel-vorn",
+  "schaedel-seite",
+  "schaedel-hinten",
+  "skelett-vorn"
+ ],
+ "dens-caninus-superior": [
+  "zaehne-oben",
+  "schaedel-vorn",
+  "schaedel-unten",
+  "schaedel-seite",
+  "schaedel-hinten",
+  "skelett-vorn"
+ ],
+ "dens-incisivus-lateralis-inferior": [
+  "zaehne-unten",
+  "schaedel-vorn",
+  "schaedel-hinten",
+  "schaedel-seite",
+  "skelett-vorn"
+ ],
+ "dens-incisivus-lateralis-superior": [
+  "zaehne-oben",
+  "schaedel-vorn",
+  "schaedel-hinten",
+  "schaedel-unten",
+  "schaedel-seite",
+  "skelett-vorn"
+ ],
+ "dens-incisivus-medialis-inferior": [
+  "zaehne-unten",
+  "schaedel-vorn",
+  "schaedel-hinten",
+  "skelett-vorn"
+ ],
+ "dens-incisivus-medialis-superior": [
+  "zaehne-oben",
+  "schaedel-vorn",
+  "schaedel-hinten",
+  "schaedel-unten",
+  "schaedel-seite",
+  "skelett-vorn"
+ ],
+ "dens-molaris-primus-inferior": [
+  "zaehne-unten",
+  "schaedel-seite",
+  "schaedel-hinten",
+  "schaedel-vorn"
+ ],
+ "dens-molaris-primus-superior": [
+  "zaehne-oben",
+  "schaedel-unten",
+  "schaedel-seite",
+  "schaedel-vorn",
+  "schaedel-hinten"
+ ],
+ "dens-molaris-secundus-inferior": [
+  "zaehne-unten",
+  "schaedel-hinten",
+  "schaedel-vorn",
+  "schaedel-seite",
+  "skelett-hinten"
+ ],
+ "dens-molaris-secundus-superior": [
+  "zaehne-oben",
+  "schaedel-unten",
+  "schaedel-hinten",
+  "schaedel-seite"
+ ],
+ "dens-premolaris-primus-inferior": [
+  "zaehne-unten",
+  "schaedel-vorn",
+  "schaedel-seite",
+  "schaedel-hinten"
+ ],
+ "dens-premolaris-primus-superior": [
+  "zaehne-oben",
+  "schaedel-unten",
+  "schaedel-vorn",
+  "schaedel-seite",
+  "schaedel-hinten"
+ ],
+ "dens-premolaris-secundus-inferior": [
+  "zaehne-unten",
+  "schaedel-vorn",
+  "schaedel-seite",
+  "schaedel-hinten"
+ ],
+ "dens-premolaris-secundus-superior": [
+  "zaehne-oben",
+  "schaedel-unten",
+  "schaedel-vorn",
+  "schaedel-seite"
+ ],
  "discus-intervertebralis": [
   "wirbelsaeule-seite",
   "skelett-vorn",
@@ -97,15 +192,17 @@
   "skelett-hinten"
  ],
  "mandibula": [
+  "zaehne-unten",
   "schaedel-hinten",
-  "schaedel-vorn",
   "schaedel-seite",
+  "schaedel-vorn",
   "skelett-vorn",
   "skelett-hinten"
  ],
  "maxilla": [
-  "schaedel-unten",
+  "zaehne-oben",
   "schaedel-vorn",
+  "schaedel-unten",
   "schaedel-seite",
   "schaedel-hinten",
   "skelett-vorn",
@@ -267,6 +364,7 @@
   "skelett-vorn"
  ],
  "os-palatinum": [
+  "zaehne-oben",
   "schaedel-unten",
   "schaedel-hinten",
   "schaedel-vorn",
@@ -533,8 +631,7 @@
  "vertebra-c2": [
   "hals-seite",
   "wirbelsaeule-seite",
-  "skelett-hinten",
-  "skelett-vorn"
+  "skelett-hinten"
  ],
  "vertebra-c3": [
   "hals-seite",

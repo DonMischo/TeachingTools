@@ -7,7 +7,7 @@ Zwei Stufen (Plan: `docs/plan-anatomie.md`, Abschnitt 4):
 
 ## Modell
 
-BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (diese Nennung verlangt die [Lizenzseite](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)). Gebraucht wird `partof_BP3D_4.0_obj_99.zip` (62 MB, https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/). Das Archiv liegt **außerhalb des Repos**. Vor dem Herunterladen nachfragen. In einen eigenen, leeren Ordner entpacken und als nicht vertrauenswürdig behandeln: Die OBJ-Dateien werden nur mit Blenders OBJ-Importer gelesen, Materialien werden verworfen.
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (diese Nennung verlangt die [Lizenzseite](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)). Gebraucht werden `partof_BP3D_4.0_obj_99.zip` (62 MB) und für die 28 Zähne `isa_BP3D_4.0_obj_99.zip` (136 MB), beide von https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/. Aus dem zweiten Archiv nur `FJ1254.obj` bis `FJ1281.obj` in einen eigenen Ordner entpacken: Viele Dateien stehen in beiden Archiven. Die Archive liegen **außerhalb des Repos**. Vor dem Herunterladen nachfragen. In einen eigenen, leeren Ordner entpacken und als nicht vertrauenswürdig behandeln: Die OBJ-Dateien werden nur mit Blenders OBJ-Importer gelesen, Materialien werden verworfen.
 
 Einheit Millimeter; x = links am Körper, y = hinten (vorn ist negativ), z = oben.
 
@@ -16,7 +16,7 @@ Einheit Millimeter; x = links am Körper, y = hinten (vorn ist negativ), z = obe
 ```powershell
 $blender = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
 & $blender --background --factory-startup --python-exit-code 1 --python scripts\anatomie\rendern.py -- `
-  --obj D:\bodyparts3d\obj --teile scripts\anatomie\teile.json --ansichten scripts\anatomie\ansichten.json --aus D:\bodyparts3d\roh
+  --obj D:\bodyparts3d\obj --obj D:\bodyparts3d\zaehne --teile scripts\anatomie\teile.json --ansichten scripts\anatomie\ansichten.json --aus D:\bodyparts3d\roh
 python scripts\anatomie\pixeln.py --ein D:\bodyparts3d\roh --rampen frontend\src\lib\anatomie\rampen.json `
   --korrekturen scripts\anatomie\korrekturen.json --aus frontend\src\lib\anatomie\skelett\bilder `
   --wo frontend\src\lib\anatomie\skelett\wo.json --vorschau D:\bodyparts3d\vorschau
@@ -26,7 +26,7 @@ python scripts\anatomie\pixeln.py --ein D:\bodyparts3d\roh --rampen frontend\src
 
 ## Dateien
 
-**`teile.json`**: OBJ-Dateiname ohne Endung → Teil. Mehrere Dateien dürfen auf dasselbe Teil zeigen. Dateien ohne Eintrag werden gemeldet und nicht gerendert. `"unter": { "z": 816, "teil": "os-coccygis" }` trennt alles unterhalb dieser Höhe als eigenes Teil ab: Im Modell sind Kreuz- und Steißbein ein Stück. Nicht im Archiv sind die Gehörknöchelchen, die Knorpel der 8. bis 10. Rippe und die Zähne (die liegen in `isa_BP3D_4.0_obj_99.zip`).
+**`teile.json`**: OBJ-Dateiname ohne Endung → Teil. Mehrere Dateien dürfen auf dasselbe Teil zeigen. Dateien ohne Eintrag werden gemeldet und nicht gerendert. `"unter": { "z": 816, "teil": "os-coccygis" }` trennt alles unterhalb dieser Höhe als eigenes Teil ab: Im Modell sind Kreuz- und Steißbein ein Stück. Nicht im Archiv sind die Gehörknöchelchen, die Knorpel der 8. bis 10. Rippe und Weisheitszähne.
 
 ```json
 { "FJ3200": { "teil": "femur", "seite": "links", "gewebe": "knochen" } }

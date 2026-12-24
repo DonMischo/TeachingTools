@@ -3,8 +3,9 @@ import { AUGE_TEILE } from "./auge/teile";
 import { KNOCHEN, KNORPEL } from "./knochen";
 import { OHR_TEILE } from "./ohr/teile";
 import type { Region, System, Teil } from "./typen";
+import { ZAEHNE } from "./zaehne";
 
-export const TEILE: Teil[] = [...KNOCHEN, ...KNORPEL, ...AUGE_TEILE, ...OHR_TEILE];
+export const TEILE: Teil[] = [...KNOCHEN, ...KNORPEL, ...ZAEHNE, ...AUGE_TEILE, ...OHR_TEILE];
 
 const NACH_ID = new Map(TEILE.map(t => [t.id, t]));
 export const teil = (id: string): Teil => NACH_ID.get(id)!;
@@ -38,5 +39,5 @@ export const SYSTEM_NAME: Record<System, string> = {
 export const REGION_NAME: Record<Region, string> = {
   schaedel: "Schädel", gehoerknoechelchen: "Gehörknöchelchen", hals: "Hals", wirbelsaeule: "Wirbelsäule",
   brustkorb: "Brustkorb", "schulter-arm": "Schulter und Arm", hand: "Hand", "becken-bein": "Becken und Bein",
-  fuss: "Fuß", auge: "Auge", ohr: "Ohr", gehirn: "Gehirn",
+  fuss: "Fuß", zaehne: "Zähne", auge: "Auge", ohr: "Ohr", gehirn: "Gehirn",
 };

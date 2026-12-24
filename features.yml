@@ -398,7 +398,7 @@ simulationen:
       - 'Ohr in Pixel-Art (ganzes Ohr, Mittelohr, Corti-Organ, Hörbahn) und »Weg des Schalls«: animierte Reise in sieben Stationen von der Luft bis zur Hörrinde mit eigenem Ton (Tonhöhe, Lautstärke, zwei Töne), Wanderwelle auf der abgerollten Schnecke und Reihenfolge-Aufgabe'
       - 'Hören ausprobieren: eigene Stimme per Mikrofon auf der Schnecke (nur auf dem Gerät, nichts wird gesendet), Lärm und Gehörschutz, Richtungshören mit Kopfhörern'
       - 'Spiel »Finde es!«: Ein Name erscheint, das Teil wird im Bild angetippt; Rückmeldung nennt das getroffene Teil, Verfehltes kommt in der Runde wieder'
-      - 'Skelett in Pixel-Art mit allen 206 Knochen zum Antippen, 15 Ansichten: ganzes Skelett von vorn und hinten, Schädel von vier Seiten, Wirbelsäule, Hals, Brustkorb, Becken, Hand und Fuß; aus der durchsuchbaren Liste springt das Bild zum gewählten Knochen (die Gehörknöchelchen stehen beim Ohr)'
+      - 'Skelett in Pixel-Art mit allen 206 Knochen und 28 Zähnen zum Antippen, 17 Ansichten: ganzes Skelett von vorn und hinten, Schädel von vier Seiten, Zähne im Ober- und Unterkiefer, Wirbelsäule, Hals, Brustkorb, Becken, Hand und Fuß; aus der durchsuchbaren Liste springt das Bild zum gewählten Knochen (die Gehörknöchelchen stehen beim Ohr)'
       - 'Deutscher und lateinischer Name zu jedem Teil; Namen wahlweise in Alltags- oder Fachsprache; TaskCrawler-Station mit fester Vorgabe von Reiter und Blatt'
   - id: wondervfx
     name: "WonderVFX"

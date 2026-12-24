@@ -1,10 +1,11 @@
 /**
- * Das Skelett der Sim »Anatomie«: 15 gerenderte Ansichten (scripts/anatomie), nach Körperregion gruppiert.
+ * Das Skelett der Sim »Anatomie«: 17 gerenderte Ansichten (scripts/anatomie), nach Körperregion gruppiert.
  * Jedes Bild ist ein eigener Brocken und wird erst geladen, wenn es gebraucht wird.
  */
 import { entpackeFarbig, type GerendertesBild } from "../bild";
 import { teil } from "../teile";
 import type { Klasse, PixelBild } from "../typen";
+import { ZAEHNE } from "../zaehne";
 import WO from "./wo.json";
 
 /** Teil → Ansichten, in denen es zu sehen ist, die größte zuerst (schreibt pixeln.py). */
@@ -12,24 +13,31 @@ export const wo = WO as Record<string, string[] | undefined>;
 
 export type Ansicht = {
   id: string; name: string; hinweis: string;
-  /** Hier nur durch eine Öffnung zu sehen (Nase, Mund, Hinterhauptsloch): antippbar, aber ohne Beschriftung. */
-  dahinter?: string[];
+  /** Antippbar, aber hier ohne Beschriftung: nur durch eine Öffnung zu sehen (Nase, Mund, Hinterhauptsloch), oder Zähne (eigene Ansichten). */
+  ohne?: string[];
 };
 export type Gruppe = { id: string; name: string; ansichten: Ansicht[] };
 
 const VORN = "Du siehst den Menschen von vorn: Seine linke Seite liegt rechts im Bild.";
 const HINTEN = "Du siehst den Menschen von hinten: Seine linke Seite liegt links im Bild.";
 
+const ZAHN_IDS = ZAEHNE.map(t => t.id);
+const WEISHEIT = "Weisheitszähne hat das Modell nicht; mit ihnen wären es 32 statt 28 Zähne.";
+
 export const GRUPPEN: Gruppe[] = [
   { id: "skelett", name: "Ganzes Skelett", ansichten: [
-    { id: "skelett-vorn", name: "von vorn", hinweis: VORN, dahinter: ["os-occipitale"] },
-    { id: "skelett-hinten", name: "von hinten", hinweis: HINTEN },
+    { id: "skelett-vorn", name: "von vorn", hinweis: VORN, ohne: ["os-occipitale", ...ZAHN_IDS] },
+    { id: "skelett-hinten", name: "von hinten", hinweis: HINTEN, ohne: ZAHN_IDS },
   ] },
   { id: "schaedel", name: "Schädel", ansichten: [
-    { id: "schaedel-vorn", name: "von vorn", hinweis: VORN, dahinter: ["os-occipitale"] },
-    { id: "schaedel-seite", name: "von der Seite", hinweis: "Die linke Seite des Schädels, das Gesicht schaut nach links." },
-    { id: "schaedel-hinten", name: "von hinten", hinweis: HINTEN },
-    { id: "schaedel-unten", name: "von unten", hinweis: "Blick von unten auf die Schädelbasis, ohne Unterkiefer. Oben im Bild liegt das Gesicht. Durch das große Loch zieht das Rückenmark.", dahinter: ["os-parietale"] },
+    { id: "schaedel-vorn", name: "von vorn", hinweis: VORN, ohne: ["os-occipitale", ...ZAHN_IDS] },
+    { id: "schaedel-seite", name: "von der Seite", hinweis: "Die linke Seite des Schädels, das Gesicht schaut nach links.", ohne: ZAHN_IDS },
+    { id: "schaedel-hinten", name: "von hinten", hinweis: HINTEN, ohne: ZAHN_IDS },
+    { id: "schaedel-unten", name: "von unten", hinweis: "Blick von unten auf die Schädelbasis, ohne Unterkiefer. Oben im Bild liegt das Gesicht. Durch das große Loch zieht das Rückenmark.", ohne: ["os-parietale", ...ZAHN_IDS] },
+  ] },
+  { id: "zaehne", name: "Zähne", ansichten: [
+    { id: "zaehne-oben", name: "Oberkiefer", hinweis: `Blick von unten auf die Kauflächen des Oberkiefers, die Schneidezähne oben im Bild. Die linke Körperseite liegt rechts im Bild. ${WEISHEIT}` },
+    { id: "zaehne-unten", name: "Unterkiefer", hinweis: `Blick von oben auf die Kauflächen des Unterkiefers, die Schneidezähne oben im Bild. Die linke Körperseite liegt links im Bild. ${WEISHEIT}` },
   ] },
   { id: "wirbelsaeule", name: "Wirbelsäule", ansichten: [
     { id: "wirbelsaeule-seite", name: "von der Seite", hinweis: "Die linke Seite, der Bauch liegt links im Bild. Gut zu sehen: die doppelte S-Form. Hellblau sind die Bandscheiben." },
@@ -60,6 +68,8 @@ const BILDER: Record<string, () => Promise<{ default: unknown }>> = {
   "schaedel-seite": () => import("./bilder/schaedel-seite.json"),
   "schaedel-hinten": () => import("./bilder/schaedel-hinten.json"),
   "schaedel-unten": () => import("./bilder/schaedel-unten.json"),
+  "zaehne-oben": () => import("./bilder/zaehne-oben.json"),
+  "zaehne-unten": () => import("./bilder/zaehne-unten.json"),
   "hand-innen": () => import("./bilder/hand-innen.json"),
   "hand-ruecken": () => import("./bilder/hand-ruecken.json"),
   "fuss-oben": () => import("./bilder/fuss-oben.json"),
@@ -86,4 +96,4 @@ export function ladeAnsicht(id: string): Promise<PixelBild> {
 
 /** Wie viele Teile dieser Gruppe sind für die Klasse beschriftet? Zu wenige lohnen kein Spiel. */
 export const spielbar = (g: Gruppe, klasse: Klasse) =>
-  Object.entries(wo).filter(([id, wo]) => teil(id).klasse <= klasse && wo!.some(a => g.ansichten.some(x => x.id === a))).length >= 6;
+  Object.entries(wo).filter(([id, wo]) => teil(id).klasse <= klasse && wo!.some(a => g.ansichten.some(x => x.id === a && !x.ohne?.includes(id)))).length >= 6;

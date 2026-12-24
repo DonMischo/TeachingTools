@@ -13,7 +13,7 @@ export type Ebene = "haut" | "muskeln" | "tiefe-muskeln" | "organe" | "gefaesse"
 
 export type Region =
   | "schaedel" | "gehoerknoechelchen" | "hals" | "wirbelsaeule" | "brustkorb"
-  | "schulter-arm" | "hand" | "becken-bein" | "fuss" | "auge" | "ohr" | "gehirn";
+  | "schulter-arm" | "hand" | "becken-bein" | "fuss" | "zaehne" | "auge" | "ohr" | "gehirn";
 
 /** Ab dieser Klasse steht das Teil von selbst am Bild. Antippen kann man es immer. */
 export type Klasse = 6 | 8 | 10;
