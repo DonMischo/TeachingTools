@@ -162,7 +162,8 @@ export const REGISTER: WerkzeugQuellen[] = [
   {
     slug: "vulkan", name: "🌋 Vulkane",
     eintraege: [
-      { quelle: "VoxelSpace", urheber: "Sebastian Macke", lizenz: "MIT", url: "https://github.com/s-macke/VoxelSpace", verwendung: "Algorithmus für den 3D-Flug; neu geschrieben (geteilt mit der Erosion)" },
+      { quelle: "three.js", urheber: "mrdoob und three.js-Autoren", lizenz: "MIT", url: "https://github.com/mrdoob/three.js", verwendung: "3D-Ansicht als Blockbild; AgX-Tonwertkurve nach der Fassung in three.js (Näherung von Benjamin Wrensch, Matrizen nach Filament). Stoffe, Himmel und Rauch sind eigene Shader, alle Texturen werden im Browser gerechnet" },
+      { quelle: "VoxelSpace", urheber: "Sebastian Macke", lizenz: "MIT", url: "https://github.com/s-macke/VoxelSpace", verwendung: "Algorithmus für den 3D-Flug in der Schema-Ansicht; neu geschrieben (geteilt mit der Erosion)" },
       { quelle: "Sandspiel", urheber: "Max Bittker", lizenz: "MIT", url: "https://github.com/MaxBittker/sandspiel", verwendung: "Vorbild für die Ausbruchswolke als fallender Sand (Teilchenregeln, Farbstreuung je Teilchen); neu in TypeScript geschrieben, kein Code übernommen" },
       { quelle: "Wikimedia Commons", urheber: "verschiedene (Nachweis an jedem Bild)", lizenz: "gemeinfrei, CC BY, CC BY-SA", url: "https://commons.wikimedia.org/", verwendung: "57 Fotos der Galerie »Echte Vulkane« und des Wissens, verkleinert; Urheber und Lizenz in src/lib/vulkan/bilder.json und unter jedem Bild" },
     ],
@@ -287,7 +288,9 @@ export const REGISTER: WerkzeugQuellen[] = [
   },
   {
     slug: "wilson", name: "🌋 Wilson-Zyklus",
-    eintraege: [],
+    eintraege: [
+      { quelle: "three.js", urheber: "mrdoob und three.js-Autoren", lizenz: "MIT", url: "https://github.com/mrdoob/three.js", verwendung: "3D-Ansicht als Blockbild; AgX-Tonwertkurve nach der Fassung in three.js (Näherung von Benjamin Wrensch, Matrizen nach Filament). Stoffe, Himmel und Rauch sind eigene Shader, alle Texturen werden im Browser gerechnet" },
+    ],
     literatur: [
       "Wilson, J. T. (1966): Did the Atlantic close and then re-open? Nature 211, 676–681.",
       "Vine, F. J. & Matthews, D. H. (1963): Magnetic anomalies over oceanic ridges. Nature 199, 947–949.",

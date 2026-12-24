@@ -1,0 +1,26 @@
+/* 3D-Blockbilder (Wilson-Zyklus, Vulkane): Leinwand und Schilder. Die Schilder liegen auf dem gerenderten Bild,
+   nicht auf der Seite: Sie bleiben in jedem Theme dunkel auf hell bzw. hell auf dunkel. */
+.bb-bild { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline: none; }
+.bb-bild:active { cursor: grabbing; }
+.bb-bild:focus-visible { box-shadow: inset 0 0 0 3px var(--accent); }
+.bb-schicht { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bb-schild { position: absolute; left: 0; top: 0; will-change: transform; }
+.bb-schild b { display: block; transform: translateX(-50%); padding: 2px 8px; border-radius: 6px; font: 700 12px/1.25 system-ui, sans-serif; white-space: nowrap; color: rgb(17 24 39); background: rgb(255 255 255 / .9); box-shadow: 0 1px 4px rgb(0 0 0 / .35); }
+.bb-schild::after { content: ""; position: absolute; left: var(--versatz, 0); top: 100%; width: 1.5px; height: var(--stiel, 0); margin-left: -.75px; background: linear-gradient(rgb(255 255 255 / .95), rgb(255 255 255 / .55)); }
+.bb-schild.gestein b { background: rgb(20 12 10 / .62); color: rgb(255 244 230); font-weight: 600; box-shadow: none; }
+.bb-schild.mass b { background: none; box-shadow: none; color: rgb(55 65 81); font: 600 11px/1.2 system-ui, sans-serif; padding: 0; text-shadow: 0 0 3px rgb(255 255 255 / .8); }
+.bb-schicht[data-nacht] .bb-schild.mass b { color: rgb(226 232 240); text-shadow: 0 0 3px rgb(0 0 0 / .9); }
+.bb-schild.tempo b { background: rgb(120 72 0 / .85); color: rgb(255 243 214); font-size: 11px; }
+@media (max-width: 640px) { .bb-schild b { font-size: 10px; padding: 1px 5px; } .bb-schild.mass b { font-size: 9px; } }
+
+.bb-rahmen { position: relative; width: 100%; max-height: max(320px, 66vh); overflow: hidden; background: rgb(122 146 178); }
+.bb-rahmen:fullscreen { max-height: none; border: 0; border-radius: 0; aspect-ratio: auto !important; width: 100vw; height: 100vh; }
+.bb-platz { position: absolute; inset: 0; }
+.bb-laedt { position: absolute; inset: 0; display: grid; place-items: center; font: 600 14px system-ui, sans-serif; color: rgb(255 255 255); background: rgb(70 88 112); }
+.bb-knoepfe { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 5px; }
+.bb-knopf { min-width: 34px; height: 34px; padding: 0 8px; border-radius: 9px; font: 700 16px/1 system-ui, sans-serif; color: rgb(17 24 39); background: rgb(255 255 255 / .84); box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+.bb-knopf:hover { background: rgb(255 255 255); }
+.bb-knopf[aria-pressed="true"] { background: rgb(17 24 39 / .88); color: rgb(255 255 255); }
+.bb-untertitel { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: min(92%, 760px); padding: 7px 14px; border-radius: 10px; text-align: center; font: 600 16px/1.35 system-ui, sans-serif; color: rgb(255 255 255); background: rgb(12 16 24 / .72); }
+@media (max-width: 640px) { .bb-knopf { min-width: 30px; height: 30px; } .bb-untertitel { font-size: 13px; bottom: 6px; } }
+.bb-links { position: absolute; left: 10px; top: 10px; font-size: 13px; }

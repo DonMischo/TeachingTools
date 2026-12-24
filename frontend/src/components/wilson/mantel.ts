@@ -17,8 +17,8 @@ const SEITEN = (X_MAX - X_MIN) / TIEFE;
 const STUECKE = [0, 15, 160, TIEFE];
 
 export class WilsonMantel {
-  readonly k = new Konvektion({ nx: 240, nz: 24, seiten: SEITEN, ra: 6e4, kernHeizt: false, zerfall: 8 });
-  private teilchen = Array.from({ length: 700 }, () => this.irgendwo());
+  readonly k = new Konvektion({ nx: 240, nz: 24, seiten: SEITEN, ra: 6e4, kernHeizt: false, zerfall: 8, moden: 80 });
+  readonly teilchen = Array.from({ length: 700 }, () => this.irgendwo());
   private bild: HTMLCanvasElement | null = null;
   private zuletzt = -1;
 

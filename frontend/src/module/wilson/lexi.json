@@ -30,6 +30,12 @@
           "achte": "Klicke auf »▶ abspielen«. Lass es laufen, bis »Grabenbruch« in der bunten Leiste hervorgehoben ist. Was passiert dabei mit dem Kontinent?"
         },
         {
+          "id": "block",
+          "titel": "Den Block drehen",
+          "text": "In der 3D-Ansicht liegt oben die Landschaft, an den Seiten siehst du ins Innere der Erde. Ziehen dreht den Block, und mit ⟲ kommst du zum Anfangsblick zurück.",
+          "achte": "Dreh den Block so, dass du von schräg oben schaust. Wie dünn ist die Kruste im Vergleich zu allem, was darunter liegt?"
+        },
+        {
           "id": "leiste",
           "titel": "Springen mit der Leiste",
           "text": "Die bunte Leiste zeigt alle Phasen. Ein Klick auf eine Phase springt dorthin, und der weiße Strich zeigt, wo du gerade bist.",

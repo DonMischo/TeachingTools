@@ -43,4 +43,13 @@ describe("Mantelkonvektion", () => {
     expect(Math.log10(viskositaetAusRa(1e7))).toBeGreaterThan(21);
     expect(Math.log10(viskositaetAusRa(1e7))).toBeLessThan(22);
   });
+
+  it("mit 80 statt aller Wellen bleibt die Strömung dieselbe (Wilson-Zyklus auf Schulrechnern)", () => {
+    const o = { nx: 240, nz: 24, seiten: 13.333, ra: 6e4, kernHeizt: false, zerfall: 8 }, a = new Konvektion(o, fest());
+    for (let i = 0; i < 40; i++) { for (let j = 3; j < 20; j++) { a.T[a.idx(60, j)] = 0; a.T[a.idx(150, j)] = 1.1; } a.schritt(); }
+    const b = new Konvektion({ ...o, moden: 80 }, fest()); b.T.set(a.T); a.stokes(); b.stokes();
+    let tempo = 0, fehler = 0;
+    for (let i = 0; i < a.u.length; i++) { tempo = Math.max(tempo, Math.hypot(a.u[i], a.w[i])); fehler = Math.max(fehler, Math.hypot(a.u[i] - b.u[i], a.w[i] - b.w[i])); }
+    expect(fehler / tempo).toBeLessThan(0.03);
+  });
 });

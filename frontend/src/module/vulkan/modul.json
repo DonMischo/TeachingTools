@@ -5,7 +5,7 @@
   "icon": "🌋",
   "bereich": "simulationen",
   "pfad": "/simulationen/vulkan",
-  "beschreibung": "Schildvulkan, Schichtvulkan oder Hotspot wie Hawaii? Kieselsäure und Gas des Magmas einstellen und den Berg Ausbruch für Ausbruch wachsen sehen: Aschesäule, fließende Lava, Glutlawinen, Caldera, Inselkette — mit Querschnitt durch alle Schichten, 3D-Flug und Fotos echter Vulkane.",
+  "beschreibung": "Schildvulkan, Schichtvulkan oder Hotspot wie Hawaii? Kieselsäure und Gas des Magmas einstellen und den Berg Ausbruch für Ausbruch wachsen sehen: Aschesäule, fließende Lava, Glutlawinen, Caldera, Inselkette — als aufgeschnittener 3D-Block mit allen Schichten, dazu Schema-Ansicht und Fotos echter Vulkane.",
   "farbe": "#b91c1c",
   "reihenfolge": 220,
   "faecher": [
@@ -45,11 +45,15 @@
         "text": "Kieselsäure (Zähigkeit und Temperatur der Lava), Gasgehalt (wie explosiv), Fördermenge, Flanken- und Spaltenausbrüche (Basalt: lange Spalten in Riftzonen; zähes Magma: Nebenkrater), Windrichtung und -stärke (wohin die Asche fällt). Darunter: Temperatur, Zähigkeit (mit Vergleich) und explosiver Anteil."
       },
       {
-        "label": "🔪 Querschnitt",
+        "label": "🧊 3D-Block",
+        "text": "Der Vulkan als Block mit herausgeschnittenem Tortenstück: Auf den Wänden liegen alle Schichten, dazu Schlot, Gänge zu Nebenkratern, Magmakammer und Ringbrüche. »🍰 Block aufschneiden« öffnet ihn von 0° (geschlossen) bis 180° (gerader Schnitt), »🔪 Schnitt A–B drehen« dreht den Schnitt. Beim Ausbruch steigt die Aschesäule auf, Bomben fliegen, Glutwolken rasen die Hänge hinab und Lava fließt; ein Untertitel sagt, was gerade geschieht. ☀️ 🌇 🌙 wechseln die Tageszeit. Höhen sind doppelt gezeigt, beim Hotspot zehnfach. Ruckelt es, senkt die Seite die Bildqualität; ohne 3D-Fähigkeit erscheint die Schema-Ansicht."
+      },
+      {
+        "label": "📐 Schema: Querschnitt",
         "text": "Schnitt A–B durch den Hauptschlot (Linie auf der Karte, mit dem Regler drehbar): alle Schichten in ihrer Reihenfolge, Schlot und Gänge zu Nebenkratern, Magmakammer (glüht beim Ausbruch), Caldera-Ringbrüche, Meeresspiegel. Die Überhöhung steht darunter."
       },
       {
-        "label": "🗺️ Karte und 3D",
+        "label": "📐 Schema: Karte und 3D-Flug",
         "text": "Von oben: junge Lava dunkel, alte bewachsen, Asche hell; Kraterseen füllen sich in Ruhe. »✨ Beschriften« zeigt Krater, Caldera, Nebenkrater, Spalten, Lavastrom, Kratersee, Vulkaninsel. 🛩️ 3D-Flug wie in der Erosion (W/A/S/D, Q/E, Maus)."
       },
       {
@@ -57,8 +61,8 @@
         "text": "Der Vulkan beginnt 350 m unter dem Meeresspiegel. Lava kühlt im Wasser sehr schnell ab und türmt sich als Kissenlava — erst nach vielen Ausbrüchen taucht eine Vulkaninsel auf. Im flachen Meer (bis 500 m) verdampft das Wasser schlagartig: Auch Basalt explodiert, eine Dampf- und Aschesäule bricht durch die Wasseroberfläche (surtseyanisch, wie Surtsey 1963). Tiefer verhindert der Wasserdruck jede Explosion."
       },
       {
-        "label": "💥 Ausbruch zum Zusehen",
-        "text": "Über dem Querschnitt läuft der Ausbruch als fallender Sand (Vorbild Sandspiel): Gas und heiße Asche steigen als Eruptionssäule auf, breiten sich oben als Schirmwolke aus und treiben mit dem Wind; Lapilli und Bomben fliegen auf Wurfbahnen und rollen den Hang hinab; feine Asche rieselt aus der Schirmwolke und treibt mit dem Wind aus dem Bild; bricht eine sehr explosive Säule zusammen, rasen Glutlawinen die Flanken hinab; dünnflüssiger Basalt spritzt als Lavafontäne. Auf der Karte zieht die Aschewolke mit dem Wind. Die Asche fällt dabei Schritt für Schritt — der Kegel wächst sichtbar mit."
+        "label": "📐 Schema: Ausbruch zum Zusehen",
+        "text": "In der Schema-Ansicht läuft über dem Querschnitt der Ausbruch als fallender Sand (Vorbild Sandspiel): Gas und heiße Asche steigen als Eruptionssäule auf, breiten sich oben als Schirmwolke aus und treiben mit dem Wind; Lapilli und Bomben fliegen auf Wurfbahnen und rollen den Hang hinab; feine Asche rieselt aus der Schirmwolke und treibt mit dem Wind aus dem Bild; bricht eine sehr explosive Säule zusammen, rasen Glutlawinen die Flanken hinab; dünnflüssiger Basalt spritzt als Lavafontäne. Auf der Karte zieht die Aschewolke mit dem Wind. Die Asche fällt dabei Schritt für Schritt — der Kegel wächst sichtbar mit."
       },
       {
         "label": "🌺 Hotspot (Hawaii)",

@@ -8,12 +8,15 @@
  *   Quiz        — Welche Phase ist das?
  *   Wissen      — echte Zyklen (Iapetus, Rheischer Ozean, Tethys), Quellen
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   PHASEN, ZYKLUS, phaseBei, streifen, zustand, type Phase,
 } from "@/lib/wilson/modell";
 import { spalten, zeichne } from "./zeichnen";
 import { WilsonMantel } from "./mantel";
+import { Buehne3D } from "@/components/blockbild/Buehne3D";
+import type { Einstellung } from "@/lib/blockbild/buehne";
+import type { WilsonSzene } from "@/lib/wilson/drei/szene";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useSimMelden, useStandMelden } from "@/hooks/useSimStand";
@@ -69,8 +72,19 @@ export default function WilsonZyklus({ action, vorgabe }: { action?: ReactNode; 
 
 interface Schalter { beschriftung: boolean; konvektion: boolean; magnet: boolean; beben: boolean }
 
+/** Der Querschnitt als 3D-Block, umschaltbar auf das gezeichnete Schema (auch Ersatz ohne WebGL 2). */
+function Buehne({ t, schalter, blick = null, untertitel, children }: { t: number; schalter: Schalter; blick?: Einstellung | null; untertitel?: string | null; children?: ReactNode }) {
+  return (
+    <Buehne3D<WilsonSzene> name="wilson" untertitel={untertitel} schema={<Schema t={t} schalter={schalter} />}
+      lade={async (box, opt) => { const { WilsonSzene } = await import("@/lib/wilson/drei/szene"); return new WilsonSzene(box, { ...opt, name: "Wilson-Zyklus" }); }}
+      stelle={s => { s.t = t; s.schalter = schalter; s.blick = blick; }}>
+      {children}
+    </Buehne3D>
+  );
+}
+
 /** Canvas, das bei Zeit oder Schaltern neu zeichnet und für Strömung/Beben weiterläuft. */
-function Buehne({ t, schalter }: { t: number; schalter: Schalter }) {
+function Schema({ t, schalter }: { t: number; schalter: Schalter }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const zustandRef = useRef({ t, schalter });
   const mantel = useRef<WilsonMantel | null>(null);
@@ -105,6 +119,29 @@ function Querschnitt({ start = 0 }: { start?: number }) {
   const melden = useSimMelden();
   const tRef = useRef(t);
   tRef.current = t;
+  // Film: Sekunden seit Beginn, null = aus. Das Drehbuch lädt erst mit dem ersten Klick (es bringt three.js mit).
+  const [film, setFilm] = useState<number | null>(null);
+  const drehbuch = useRef<typeof import("@/lib/wilson/drei/film") | null>(null);
+  const szene = film != null ? drehbuch.current?.filmBei(film) : undefined;
+  const filmLaeuft = film != null;
+  async function filmStart() {
+    drehbuch.current ??= await import("@/lib/wilson/drei/film");
+    setLaeuft(false); setFilm(0); melden.erkundet("Querschnitt: Film angesehen");
+  }
+  useEffect(() => {
+    if (!filmLaeuft) return;
+    let id = 0, letzte = performance.now();
+    const tick = (jetzt: number) => {
+      const dt = Math.min(.1, (jetzt - letzte) / 1000);
+      letzte = jetzt;
+      setFilm(f => (f == null ? null : f + dt >= drehbuch.current!.FILM_DAUER ? null : f + dt));
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [filmLaeuft]);
+  // Wer den Film anhält, bleibt an dieser Stelle des Zyklus
+  useEffect(() => { if (szene) setT(szene.t); }, [szene?.t]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!laeuft) return;
@@ -121,20 +158,26 @@ function Querschnitt({ start = 0 }: { start?: number }) {
 
   const z = zustand(t);
   const ph = z.phase;
-  const aeltester = Math.max(0, ...streifen(t).filter(s => s.abgetaucht === 0).map(s => s.alter));
+  // Die Zahlen rechts reichen auf eine Million Jahre genau; jedes Bild neu gerechnet, bremsten sie schwache Rechner.
+  const tZahl = Math.round(t);
+  const aeltester = useMemo(() => Math.max(0, ...streifen(tZahl).filter(s => s.abgetaucht === 0).map(s => s.alter)), [tZahl]);
   // Höchste Stelle im Bild — auch ein Vulkan am Bogen zählt.
-  const gipfel = Math.max(0, ...spalten(t).map(s => -s.oben));
+  const gipfel = useMemo(() => Math.max(0, ...spalten(tZahl).map(s => -s.oben)), [tZahl]);
   const umschalten = (k: keyof Schalter) => setSchalter(s => ({ ...s, [k]: !s[k] }));
 
   return (
     <div className="flex flex-col gap-3">
-      <Buehne t={t} schalter={schalter} />
+      <Buehne t={szene?.t ?? t} schalter={schalter} blick={szene?.blick} untertitel={szene?.text}>
+        <button type="button" className="bb-knopf bb-links" aria-pressed={filmLaeuft} onClick={() => (filmLaeuft ? setFilm(null) : filmStart())}>
+          {filmLaeuft ? "⏹ Film beenden" : "🎬 Als Film"}
+        </button>
+      </Buehne>
 
       {/* Zeitleiste mit Phasen */}
       <div className="flex flex-col gap-1">
         <div className="relative h-8 rounded-lg overflow-hidden flex text-[11px] font-bold text-white">
           {PHASEN.map(p => (
-            <button key={p.id} onClick={() => { setLaeuft(false); setT(p.von + 0.01); melden.erkundet(`Querschnitt: Phase »${p.name}« angesehen`, "phasen"); }}
+            <button key={p.id} onClick={() => { setLaeuft(false); setFilm(null); setT(p.von + 0.01); melden.erkundet(`Querschnitt: Phase »${p.name}« angesehen`, "phasen"); }}
               className={`h-full flex items-center justify-center px-1 truncate transition-opacity ${ph.id === p.id ? "opacity-100" : "opacity-60 hover:opacity-90"}`}
               style={{ width: `${((p.bis - p.von) / ZYKLUS) * 100}%`, background: PHASE_FARBE[p.id] }} title={p.name}>
               {p.name}
@@ -143,10 +186,10 @@ function Querschnitt({ start = 0 }: { start?: number }) {
           <div className="absolute top-0 bottom-0 w-0.5 bg-white pointer-events-none" style={{ left: `${(t / ZYKLUS) * 100}%` }} />
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <button onClick={() => { if (!laeuft) melden.erkundet("Querschnitt: Zyklus abgespielt"); setLaeuft(l => !l); }} className="btn-primary px-3 py-1">
+          <button onClick={() => { if (!laeuft) melden.erkundet("Querschnitt: Zyklus abgespielt"); setFilm(null); setLaeuft(l => !l); }} className="btn-primary px-3 py-1">
             {laeuft ? "⏸ anhalten" : "▶ abspielen"}
           </button>
-          <input type="range" min={0} max={ZYKLUS - 0.1} step={0.1} value={t} onChange={e => { setLaeuft(false); setT(+e.target.value); }} className="flex-1 min-w-[200px]" />
+          <input type="range" min={0} max={ZYKLUS - 0.1} step={0.1} value={t} onChange={e => { setLaeuft(false); setFilm(null); setT(+e.target.value); }} className="flex-1 min-w-[200px]" />
           <span className="font-mono w-36 text-right">{Math.round(t)} Mio. Jahre</span>
           <select value={tempo} onChange={e => setTempo(+e.target.value)} className="rounded-lg border border-line bg-surface px-2 py-1 text-xs">
             {TEMPI.map(v => <option key={v} value={v}>{v} Mio. J/s</option>)}

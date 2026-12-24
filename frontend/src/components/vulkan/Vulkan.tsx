@@ -2,10 +2,11 @@
 /**
  * Vulkane — Schildvulkan und Schichtvulkan wachsen Ausbruch für Ausbruch.
  * Die Form ist nicht vorgegeben: Sie entsteht aus Kieselsäure- und
- * Gasgehalt des Magmas (Modell in lib/vulkan/modell.ts). Karte von oben,
+ * Gasgehalt des Magmas (Modell in lib/vulkan/modell.ts). Zu sehen als 3D-Block
+ * mit herausgeschnittenem Tortenstück; als Schema und ohne WebGL 2: Karte von oben,
  * Querschnitt mit allen Schichten und 3D-Flug (Voxel Space wie bei der Erosion).
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStandMelden } from "@/hooks/useSimStand";
 import { ausbruchText } from "@/lib/vulkan/sitzung";
 import { wahl as vorgabeWahl, type Vorgabe } from "@/lib/vorgabe";
@@ -21,6 +22,8 @@ import { voxelAusGitter } from "@/components/gelaende/voxelGitter";
 import Formschilder from "@/components/gelaende/Formschilder";
 import FotoGalerie, { BildStreifen } from "@/components/galerie/FotoGalerie";
 import { BEREICHE, bilderZuTyp, GALERIE, nachweisFuer } from "@/lib/vulkan/galerie";
+import type { Tageszeit, VulkanSzene } from "@/lib/vulkan/drei/szene";
+import { Buehne3D } from "@/components/blockbild/Buehne3D";
 import { WISSEN_ZU_STOFF } from "@/lib/vulkan/wissen";
 import VulkanWissen from "./VulkanWissen";
 import { SimKopf } from "@/components/SimKopf";
@@ -51,6 +54,24 @@ function vergleich(eta: number) {
   return "wie kalter Asphalt";
 }
 
+const TAGESZEITEN: { id: Tageszeit; label: string }[] = [{ id: "tag", label: "☀️ Tag" }, { id: "abend", label: "🌇 Abend" }, { id: "nacht", label: "🌙 Nacht" }];
+/** So viele Schritte je Sekunde hat die Aschephase in der 3D-Ansicht, unabhängig von der Bildrate */
+const ASCHE_TAKT = 18;
+
+/** Was gerade geschieht, als Untertitel im 3D-Bild */
+export function geschehen(v: VulkanZustand): string | null {
+  const a = v.ausbruch;
+  if (!a) return v.wolke?.gross && v.wolke.alter < 60 ? "Die Magmakammer hat sich geleert: Der Gipfel sackt ein, eine Caldera entsteht." : null;
+  if (a.wasser === "tief") return "Tief unter Wasser verhindert der Druck Explosionen: Die Lava quillt als Kissenlava heraus.";
+  if (a.asche) {
+    if (a.wasser === "flach") return "Magma trifft auf flaches Wasser: Es verdampft schlagartig, Dampf und Asche schießen heraus.";
+    if (a.explosiv > 0.45 && a.asche.rest < a.asche.proSchritt * 28) return "Die Säule bricht zusammen: Eine Glutwolke rast den Hang hinab.";
+    return "Gas zerreißt das Magma: Asche schießt in die Höhe, der Wind trägt sie fort.";
+  }
+  if (a.rest > 0) return a.stoff === "basalt" ? "Dünnflüssige Basaltlava fließt weit den Hang hinab." : "Zähe Lava schiebt sich langsam den Hang hinab.";
+  return "Die Lava kühlt ab und erstarrt zu einer neuen Schicht.";
+}
+
 const LEGENDE: Stoff[] = ["basalt", "andesit", "rhyolith", "schlacke", "asche", "ignimbrit", "schutt"];
 
 /** `vorgabe` (TaskCrawler-Station): { typ: "schild" | "schicht", untergrund: "land" | "meer" } */
@@ -70,6 +91,9 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
   const [drei, setDrei] = useState(false);
   const [schilder, setSchilder] = useState(true);
   const [winkel, setWinkel] = useState(0);
+  /** Öffnung des Tortenstücks in Grad; der Hotspot zeigt seine Inselkette im geraden Schnitt */
+  const [oeffnung, setOeffnung] = useState<number | null>(null);
+  const [tageszeit, setTageszeit] = useState<Tageszeit>("tag");
   /** Simulation, Fotogalerie oder Wissen */
   const [seite, setSeite] = useState<(typeof SEITEN)[number]>("sim");
   const typName = typ === "eigen" ? "Eigenes Magma" : TYPEN.find(t => t.id === typ)?.label ?? typ;
@@ -78,7 +102,10 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
   const [wissenId, setWissenId] = useState("tephra");
   const wissenZeigen = (id: string) => { setWissenId(id); setSeite("wissen"); };
   const karteRef = useRef<HTMLCanvasElement>(null);
-  const schnittRef = useRef<HTMLCanvasElement>(null);
+  const schnittRef = useRef<HTMLCanvasElement | null>(null);
+  // Die Schema-Ansicht gibt es nur, wenn sie gewählt ist: Sobald ihr Canvas da ist, muss sie gezeichnet werden
+  const [schemaDa, setSchemaDa] = useState(false);
+  const schnittCv = useCallback((c: HTMLCanvasElement | null) => { schnittRef.current = c; setSchemaDa(!!c); if (!c) geoRef.current = null; }, []);
   const [ueberhoehung, setUeberhoehung] = useState(1);
   // Ausbruch zum Zusehen: fallender Sand über dem Querschnitt, Aschewolke über der Karte
   const sandRef = useRef(sandStart(SAND_W, SAND_H));
@@ -104,10 +131,14 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
   tempoRef.current = tempo;
   // Rechnen: läuft ein Ausbruch, fließt die Lava; sonst beginnt (Dauerbetrieb / Zeitraffer) der nächste
   useEffect(() => {
-    let raf = 0, bild = 0;
+    let raf = 0, bild = 0, uhr = 0, rest = 0;
     const lauf = () => {
       const v = zustand.current, t = performance.now();
+      const schema = !!schnittRef.current, dt = Math.min(0.1, (t - uhr) / 1000);
       let tat = true;
+      uhr = t; bild++; rest += dt * ASCHE_TAKT;
+      const schritte = Math.floor(rest);
+      rest -= schritte;
       if (rafferRef.current > 0) {
         while (performance.now() - t < 30 && rafferRef.current > 0) {
           if (!v.ausbruch) ausbrechen(v, magmaRef.current);
@@ -115,15 +146,15 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
           if (!v.ausbruch) { rafferRef.current--; setRaffer(rafferRef.current); }
         }
       } else if (v.ausbruch) {
-        // die Aschephase langsam (jedes zweite Bild ein Schritt), damit man die Säule sieht
-        bild++;
-        const n = v.ausbruch.asche ? bild % 2 : tempoRef.current;
+        // die Aschephase langsam (Schema: jedes zweite Bild ein Schritt), damit man die Säule sieht
+        const n = v.ausbruch.asche ? (schema ? bild % 2 : schritte) : tempoRef.current;
         for (let i = 0; i < n && v.ausbruch && performance.now() - t < 30; i++) schritt(v);
       } else if (dauerRef.current) ausbrechen(v, magmaRef.current);
-      else if (v.wolke) schritt(v);
+      else if (v.wolke) { for (let i = schema ? 1 : schritte; i > 0; i--) schritt(v); }
       else tat = false;
-      if (tat) setVersion(x => x + 1);
-      if (rafferRef.current === 0) teilchen(v);
+      // Die 3D-Bühne liest den Zustand selbst; Zahlen und Texte daneben brauchen nicht jedes Bild
+      if (tat && (schema || !v.ausbruch || bild % 6 === 0)) setVersion(x => x + 1);
+      if (schema && rafferRef.current === 0) teilchen(v);
       raf = requestAnimationFrame(lauf);
     };
     raf = requestAnimationFrame(lauf);
@@ -178,7 +209,7 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
     const b = ctx.createImageData(v.n, v.n);
     b.data.set(kartenFarben(v, seen));
     ctx.putImageData(b, 0, 0);
-  }, [version, v, seen, drei]);
+  }, [version, v, seen, drei, schemaDa]);
 
   useEffect(() => {
     const c = schnittRef.current;
@@ -196,7 +227,7 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
       boden[i] = y / SAND_PX;
     }
     setzeBoden(sandRef.current, boden);
-  }, [version, v, winkel, schilder, raffer]);
+  }, [version, v, winkel, schilder, raffer, schemaDa]);
 
   const voxelStand = Math.floor(version / 10);
   const karte3d = useMemo<VoxelKarte | null>(() => {
@@ -222,6 +253,24 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
 
   const typWaehlen = (t: TypId) => { if (t !== typ) melden.erkundet(`Typ gewählt: ${TYPEN.find(x => x.id === t)!.label}`, "typen"); setTyp(t); setMagma({ ...TYPEN.find(x => x.id === t)!.magma }); setHotspot(t === "hotspot"); neu(seed, meer, t === "hotspot"); };
   const beschreibung = typ === "eigen" ? "Eigenes Magma: Schiebe Kieselsäure und Gas und schau, welche Form entsteht." : TYPEN.find(t => t.id === typ)!.text;
+
+  const schnittRegler = (
+    <label className="flex items-center gap-2">🔪 Schnitt A–B drehen
+      <input type="range" min={0} max={175} step={5} value={winkel} onChange={x => setWinkel(Number(x.target.value))} className="w-32" />
+    </label>
+  );
+  const beschriften = <button className={`chip ${schilder ? "chip-on" : ""}`} onClick={() => setSchilder(x => !x)}>✨ Beschriften</button>;
+  const legende = (
+    <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted" aria-label="Legende">
+      {LEGENDE.map(s => (
+        <button key={s} className="flex items-center gap-1 hover:text-fg hover:underline" title={`${STOFFE[s].text} — mehr im Wissen`} onClick={() => wissenZeigen(WISSEN_ZU_STOFF[s])}>
+          <span className="inline-block h-3 w-5 rounded-sm border border-line" style={{ background: `rgb(${STOFFE[s].farbe.join(",")})` }} />{STOFFE[s].label}
+        </button>
+      ))}
+      <span className="flex items-center gap-1"><span className="inline-block h-3 w-5 rounded-sm border border-line" style={{ background: "rgb(122,112,104)" }} />Grundgebirge</span>
+    </div>
+  );
+  const offen = oeffnung ?? (v.platte ? 180 : 120);
 
   return (
     <div className="flex flex-col gap-4 p-4 sm:p-6 max-w-seite mx-auto w-full">
@@ -251,6 +300,27 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
       <p className="text-sm text-muted -mt-2">{beschreibung}</p>
 
       <div className="grid gap-3 lg:grid-cols-[1fr_340px]">
+        <div className="min-w-0">
+        <Buehne3D<VulkanSzene> name="vulkan" format="16 / 10" untertitel={schilder ? geschehen(v) : null}
+          lade={async (box, opt) => { const { VulkanSzene } = await import("@/lib/vulkan/drei/szene"); return new VulkanSzene(box, { ...opt, name: "Vulkan" }); }}
+          stelle={s => { s.bildstand = { v: zustand.current, magma, winkel, oeffnung: offen, schilder, marken, tageszeit, seen: ruhig && !laeuft ? seen : null }; }}
+          leiste={
+            <div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
+                <label className="flex items-center gap-2">🍰 Block aufschneiden
+                  <input type="range" min={0} max={180} step={10} value={offen} onChange={x => setOeffnung(Number(x.target.value))} className="w-32" />
+                </label>
+                {schnittRegler}
+                <div className="flex flex-wrap gap-1">
+                  {TAGESZEITEN.map(z => <button key={z.id} className={`chip ${tageszeit === z.id ? "chip-on" : ""}`} onClick={() => setTageszeit(z.id)}>{z.label}</button>)}
+                  {beschriften}
+                </div>
+                <span>{v.platte ? "Ausschnitt 320 km, Überhöhung × 10" : "Ausschnitt 16 km, Überhöhung × 2"}</span>
+              </div>
+              {legende}
+            </div>
+          }
+          schema={
         <div className="min-w-0 grid gap-3 xl:grid-cols-2 content-start">
           <div className="min-w-0">
             {drei && karte3d ? <VoxelFlug karte={karte3d} /> : (
@@ -269,29 +339,22 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
             <div className="mt-2 flex flex-wrap gap-1">
               <button className={`chip ${!drei ? "chip-on" : ""}`} onClick={() => setDrei(false)}>🗺️ Karte</button>
               <button className={`chip ${drei ? "chip-on" : ""}`} onClick={() => setDrei(true)}>🛩️ 3D-Flug</button>
-              <button className={`chip ${schilder ? "chip-on" : ""}`} onClick={() => setSchilder(x => !x)}>✨ Beschriften</button>
+              {beschriften}
             </div>
           </div>
           <div className="min-w-0">
             <div className="relative">
-              <canvas ref={schnittRef} width={SCHNITT_W} height={SCHNITT_H} className="block w-full rounded-xl border border-line" aria-label="Querschnitt durch den Vulkan" />
+              <canvas ref={schnittCv} width={SCHNITT_W} height={SCHNITT_H} className="block w-full rounded-xl border border-line" aria-label="Querschnitt durch den Vulkan" />
               <canvas ref={sandCv} width={SAND_W} height={SAND_H} className="pointer-events-none absolute inset-0 h-full w-full rounded-xl [image-rendering:pixelated]" aria-hidden />
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted">
-              <label className="flex items-center gap-2">🔪 Schnitt A–B drehen
-                <input type="range" min={0} max={175} step={5} value={winkel} onChange={x => setWinkel(Number(x.target.value))} className="w-32" />
-              </label>
+              {schnittRegler}
               <span>Überhöhung × {ueberhoehung.toFixed(1)}</span>
             </div>
-            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted" aria-label="Legende">
-              {LEGENDE.map(s => (
-                <button key={s} className="flex items-center gap-1 hover:text-fg hover:underline" title={`${STOFFE[s].text} — mehr im Wissen`} onClick={() => wissenZeigen(WISSEN_ZU_STOFF[s])}>
-                  <span className="inline-block h-3 w-5 rounded-sm border border-line" style={{ background: `rgb(${STOFFE[s].farbe.join(",")})` }} />{STOFFE[s].label}
-                </button>
-              ))}
-              <span className="flex items-center gap-1"><span className="inline-block h-3 w-5 rounded-sm border border-line" style={{ background: "rgb(122,112,104)" }} />Grundgebirge</span>
-            </div>
+            {legende}
           </div>
+        </div>
+          } />
         </div>
 
         <aside className="card flex flex-col gap-3 p-4 text-sm">
@@ -365,7 +428,7 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
         <div className="text-sm font-bold">📷 So sieht das in echt aus</div>
         <BildStreifen bilder={bilderZuTyp(hotspot ? "hotspot" : typ !== "eigen" ? typ : magma.sio2 < 54 ? "schild" : "schicht")} nachweisFuer={nachweisFuer} />
       </div>
-      <p className="text-xs text-muted">Eigenes, vereinfachtes Modell für den Unterricht (Lava als Zellautomat nach dem Bingham-Modell wie bei SCIARA/MAGFLOW, Asche als Ring + Windfahne). Ausbruchswolke als fallender Sand nach dem Vorbild von <a className="underline" href="https://github.com/MaxBittker/sandspiel" target="_blank" rel="noreferrer">Sandspiel</a> (Max Bittker, MIT); Gelände, Kraterseen und 3D-Flug aus der Erosion (<a className="underline" href="https://github.com/s-macke/VoxelSpace" target="_blank" rel="noreferrer">Voxel Space</a>, MIT) — alles neu geschrieben. Fotos: Wikimedia Commons, Nachweis an jedem Bild.</p>
+      <p className="text-xs text-muted">Eigenes, vereinfachtes Modell für den Unterricht (Lava als Zellautomat nach dem Bingham-Modell wie bei SCIARA/MAGFLOW, Asche als Ring + Windfahne). Im Schema: Ausbruchswolke als fallender Sand nach dem Vorbild von <a className="underline" href="https://github.com/MaxBittker/sandspiel" target="_blank" rel="noreferrer">Sandspiel</a> (Max Bittker, MIT); Gelände, Kraterseen und 3D-Flug aus der Erosion (<a className="underline" href="https://github.com/s-macke/VoxelSpace" target="_blank" rel="noreferrer">Voxel Space</a>, MIT) — alles neu geschrieben. Fotos: Wikimedia Commons, Nachweis an jedem Bild.</p>
       </div>
     </div>
   );
