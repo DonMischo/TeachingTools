@@ -408,7 +408,12 @@ simulationen:
       - '»Ellenbogen und Knie«: echte Knochen zum Beugen, Bizeps und Trizeps als Gegenspieler mit berechneter Muskelkraft, Knie von außen und im Schnitt mit Kreuzbändern, Menisken und Modellversuch; »Gelenkarten«: fünf bewegliche 3D-Modelle und Zuordnung zu Gelenken am eigenen Körper'
       - '»Verdauung«: einen Bissen durch sieben Stationen mit Nahbildern verfolgen (Peristaltik, Magen, Galle, Darmzotten), Verdauungslabor für Stärke, Eiweiß und Fett; »Niere«: Harnwege, Schnitt und ein arbeitendes Nephron, bei dem die Trinkmenge den Harn verändert'
       - '»Reise eines Blutkörperchens«: sechs Aufträge, an jeder echten Gabelung die richtige Ader wählen, zurück durch Venen und Lunge; »Reaktionsrennen«: Reaktionszeit auf Licht und Ton messen und in Zeitlupe durch Sinneszelle, Gehirn, Rückenmark, Nerv und Muskel verfolgen (die Zeiten bleiben auf dem Gerät)'
-      - 'Deutscher und lateinischer Name zu jedem Teil; Namen wahlweise in Alltags- oder Fachsprache; TaskCrawler-Station mit fester Vorgabe von Reiter und Blatt'
+      - '»Skelett zusammensetzen«: Knochen vom Haufen auf ihren Platz ziehen, antippen oder mit den Pfeiltasten schieben; fünf Bausätze (Skelett in 14 oder 33 Teilen, Hand, Fuß, Schädel), mit Umriss oder schwer ohne Umriss und ohne Seitenangabe'
+      - '»Röntgen-Detektiv«: 36 Knochen und Organe als Schattenbild am Leuchtkasten, aus dem 3D-Modell berechnet; erst den Namen, dann die Blickrichtung erkennen, Lösung im farbigen Körperbild'
+      - 'Arbeitsblätter als PDF aus jedem beschrifteten Bild: leere Linien zum Beschriften, farbig oder als Umriss zum Ausmalen, mit oder ohne Wortkasten; Lösungen als eigene Datei'
+      - 'Klassensitzung: Lehrkraft wählt Blätter, Klassenstufe, Namen und schreibt einen Auftrag; Dashboard und Auswertung zeigen je Aufgabe, was geschafft ist und wie viele Teile angesehen wurden'
+      - 'Lexi führt mit 20 Rundgängen durch die Blätter'
+      - 'Deutscher und lateinischer Name zu jedem Teil; Namen wahlweise in Alltags- oder Fachsprache; TaskCrawler-Station mit fester Vorgabe von Reiter, Blatt, Klassenstufe und Namen'
   - id: wondervfx
     name: "WonderVFX"
     kann:

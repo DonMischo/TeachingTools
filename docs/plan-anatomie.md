@@ -1,6 +1,6 @@
 # Plan: »Anatomie« — the human body in layers
 
-Status 2026-12-24: steps 1 (1a and 1b) to 4 are built, step 5 is open. Curriculum references are the Thüringen drafts of 2026 (page = PDF page). Slug `anatomie`, because `koerper` is already the geometry sim.
+Status 2026-12-24: steps 1 (1a and 1b) to 5 are built, step 6 is open. Curriculum references are the Thüringen drafts of 2026 (page = PDF page). Slug `anatomie`, because `koerper` is already the geometry sim.
 
 ## 1. Idea
 
@@ -75,7 +75,7 @@ The joints use the real bones: `gelenke.py` packs renders of arm and knee as spr
 
 The ID picture does most of the work at runtime: exact tapping without polygons, highlighting a part, labels at its centre, search, the find game, and the test that no visible pixel is nameless.
 
-Sizes: whole body 256 × 640 (one pixel is about 2.7 mm), region views four times finer. Seven layers, front and back, plus about ten regions: planned 3 MB, limit 5 MB. The pictures are packed with zlib and unpacked in the browser: the skeleton with 17 views takes 0.2 MB, the muscles with 110 pictures 2.1 MB, organs, vessels and nerves with 139 pictures 2.7 MB, loaded one view at a time.
+Sizes: whole body 256 × 640 (one pixel is about 2.7 mm), region views four times finer. Seven layers, front and back, plus about ten regions: planned 3 MB, limit 5 MB. The pictures are packed with zlib and unpacked in the browser: the skeleton with 17 views takes 0.2 MB, the muscles with 110 pictures 2.1 MB, organs, vessels and nerves with 139 pictures 2.7 MB, the puzzle pieces and X-ray shadows 0.25 MB, the joints 0.03 MB. Together 5.3 MB, a little over the limit; nothing loads more than the one view it shows (the X-ray sheet: all shadows, 0.17 MB).
 
 **Style bar:** detailed, calm textbook look with clear light from the upper left, muscle fibres following the direction of pull, no gore, no flat colour areas. The skin layer shows a neutral person in sports clothes with a choice of skin tones.
 
@@ -146,7 +146,7 @@ Sound starts only after a tap, quietly, with a fixed upper limit. No hearing tes
 | 2 | muscles, whole body and eight regions, each in up to six layers; peel slider, X-ray lens, »Finde es!«; the 28 missing muscles modelled by us | name rule from section 3 tested |
 | 3 | tab »Organe« (views in layers, »Finde es!«) with the working sheets **Herzschlag**, **Blutkreislauf**, **Atmen** and **Gasaustausch**; tab »Adern und Nerven« | name rule from section 3 tested; pressure curve, stroke volume, breath volume and diffusion tested as pure functions; all sheets seen in the browser |
 | 4 | tab »Skelett«: **Ellenbogen und Knie** (real bones, turned by code; muscle force; knee also in section) and **Gelenkarten**; tab »Organe«: **Verdauung** with a lab and **Niere** down to one nephron; tab »Adern und Nerven«: **Reaktionsrennen** and **Reise eines Blutkörperchens** on paths along the real vessels and nerves | kneecap ligament and cruciate ligaments keep their length in the test, lever force matches the textbook value; kidney particles are conserved; the reaction stages add up to the measured time; every target of the journey is reachable and every way home ends in the right atrium; all sheets seen in the browser |
-| 5 | Skelett zusammensetzen, Röntgen-Detektiv; class session, evaluation, Lexi tour, stations, print sheets with blank labels | |
+| 5 | tab »Skelett«: **Skelett zusammensetzen** (five kits, pieces rendered with the camera of the finished picture) and **Röntgen-Detektiv** (36 cases, shadows computed from the thickness of the model); class session (sheets, class, names, task), evaluation, 20 Lexi tours, stations with class and names, print sheets with blank labels and separate solutions | every pixel of the finished skeleton belongs to a piece and the finished puzzle equals the picture; every case has a body picture in which the part is visible; labels on paper equal those on the screen and fit on the page for every view; both games, the session and a print sheet seen in the browser |
 | 6 | Gehirn, Haut, Zahn, Knochen innen, Nervenzelle; reproductive organs as in section 7 | |
 
 ## 9. Tests
@@ -157,6 +157,7 @@ Sound starts only after a tap, quietly, with a fixed upper limit. No hearing tes
 - Optical bench: all five cases against the lens equation; blur is zero exactly at b; each principal ray meets the image point; no image at g = f; eye and bench use the same functions.
 - Ear: place on the cochlea falls steadily with pitch and stays within 20 Hz to 20 kHz (Greenwood function); two tones give two peaks; amplitude grows with volume; the microphone is off until tapped and is released on leaving.
 - Reaction race: the stages add up to the measured time.
+- Puzzle and X-ray: pieces cover the board, left and right are told apart, wrong answers are never the case itself; print layout stays on the page.
 - Sim manifest, sources register, colour guard with an exception for the pixel ramps, total size limit.
 
 ## 10. Risks
