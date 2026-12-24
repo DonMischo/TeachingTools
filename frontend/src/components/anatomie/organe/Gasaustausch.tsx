@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Blatt, Chips, Schieber } from "@/components/anatomie/auge/bedienung";
 import { useAngesehen, useEinstellungen } from "@/components/anatomie/Einstellungen";
+import { Fragen } from "@/components/anatomie/Fragen";
 import { Leinwand } from "@/components/anatomie/Leinwand";
 import { Buehne, gemerkt, useTakt, wenigBewegung } from "@/components/anatomie/ohr/buehne";
 import { TeilKarte } from "@/components/anatomie/TeilKarte";
@@ -46,39 +47,6 @@ const bilder: Record<Stufe, () => ReturnType<typeof zeichneTraube>> = {
   traube: () => gemerkt("gas-traube", zeichneTraube),
   blaeschen: () => gemerkt("gas-blaeschen", zeichneBlaeschen),
 };
-
-function Fragen() {
-  const melden = useSimMelden();
-  const [wahl, setWahl] = useState<(number | null)[]>(() => FRAGEN.map(() => null));
-  const tippe = (f: number, a: number) => {
-    const neu = wahl.map((w, i) => (i === f ? a : w));
-    setWahl(neu);
-    if (neu.some(w => w === null)) return;
-    const ok = neu.every((w, i) => w === FRAGEN[i].richtig);
-    melden.geloest("gasaustausch", ok, ok ? "Fragen zum Gasaustausch richtig beantwortet" : "Fragen zum Gasaustausch noch nicht alle richtig");
-  };
-  return (
-    <section aria-label="Aufgaben" className="card p-4 flex flex-col gap-4">
-      <h3 className="font-black">Verstanden? Tippe an.</h3>
-      {FRAGEN.map((f, i) => (
-        <fieldset key={f.frage} className="flex flex-col gap-2">
-          <legend className="text-sm font-bold mb-2">{i + 1}. {f.frage}</legend>
-          <div className="flex flex-wrap gap-2">
-            {f.antworten.map((a, n) => (
-              <button key={a} type="button" aria-pressed={wahl[i] === n} onClick={() => tippe(i, n)}
-                className={`chip min-h-10 text-left ${wahl[i] === n ? "chip-on" : ""}`}>{a}</button>
-            ))}
-          </div>
-          {wahl[i] !== null && (
-            <p role="status" className={`text-sm ${wahl[i] === f.richtig ? "text-ok" : "text-warn"}`}>
-              {wahl[i] === f.richtig ? `Richtig. ${f.grund}` : `Noch nicht. ${f.falsch[wahl[i]]}`}
-            </p>
-          )}
-        </fieldset>
-      ))}
-    </section>
-  );
-}
 
 export default function Gasaustausch() {
   const { namen } = useEinstellungen();
@@ -177,7 +145,7 @@ export default function Gasaustausch() {
         <p className="text-sm">Etwa 300 bis 500 Millionen Lungenbläschen, zusammen rund 100 m² Oberfläche. Die Wand zwischen Luft und Blut ist unter 1 µm dünn (weniger als 0,001 mm).</p>
       </section>
 
-      <Fragen />
+      <Fragen id="gasaustausch" thema="zum Gasaustausch" fragen={FRAGEN} />
     </div>
   );
 }

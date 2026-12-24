@@ -1,0 +1,10 @@
+[
+  {"id": "arm-oben", "richtung": "rechts", "seite": "rechts", "teile": ["humerus", "scapula", "clavicula"], "mitte": [-180, -55, 1190], "mmProPixel": 1.1, "breite": 200, "hoehe": 320},
+  {"id": "arm-unten", "richtung": "rechts", "seite": "rechts", "teile": ["ulna", "radius", "os-scaphoideum", "os-lunatum", "os-triquetrum", "os-pisiforme", "os-trapezium", "os-trapezoideum", "os-capitatum", "os-hamatum", "os-metacarpale-1", "os-metacarpale-2", "os-metacarpale-3", "os-metacarpale-4", "os-metacarpale-5", "phalanx-proximalis-manus-1", "phalanx-proximalis-manus-2", "phalanx-proximalis-manus-3", "phalanx-proximalis-manus-4", "phalanx-proximalis-manus-5", "phalanx-media-manus-2", "phalanx-media-manus-3", "phalanx-media-manus-4", "phalanx-media-manus-5", "phalanx-distalis-manus-1", "phalanx-distalis-manus-2", "phalanx-distalis-manus-3", "phalanx-distalis-manus-4", "phalanx-distalis-manus-5"], "mitte": [-240, -115, 850], "mmProPixel": 1.1, "breite": 180, "hoehe": 440},
+  {"id": "knie-femur", "richtung": "rechts", "seite": "rechts", "teile": ["femur"], "mitte": [-73, -80, 470], "mmProPixel": 0.6, "breite": 230, "hoehe": 380},
+  {"id": "knie-femur-schnitt", "richtung": "rechts", "seite": "rechts", "teile": ["femur"], "mitte": [-73, -80, 470], "mmProPixel": 0.6, "breite": 230, "hoehe": 380, "schnitt": {"bei": 0}},
+  {"id": "knie-tibia", "richtung": "rechts", "seite": "rechts", "teile": ["tibia", "fibula"], "mitte": [-73, -80, 280], "mmProPixel": 0.6, "breite": 230, "hoehe": 380},
+  {"id": "knie-tibia-schnitt", "richtung": "rechts", "seite": "rechts", "teile": ["tibia"], "mitte": [-73, -80, 280], "mmProPixel": 0.6, "breite": 230, "hoehe": 380, "schnitt": {"bei": 0}},
+  {"id": "knie-patella", "richtung": "rechts", "seite": "rechts", "teile": ["patella"], "mitte": [-82, -112, 381], "mmProPixel": 0.6, "breite": 80, "hoehe": 100},
+  {"id": "knie-patella-schnitt", "richtung": "rechts", "seite": "rechts", "teile": ["patella"], "mitte": [-80, -112, 381], "mmProPixel": 0.6, "breite": 80, "hoehe": 100, "schnitt": {"bei": 0}}
+]

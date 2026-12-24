@@ -24,7 +24,8 @@ export type GerendertesBild = {
 
 const SEHNE = 6;
 
-export async function entpacke({ breite, hoehe, teile, gewebe, daten }: GerendertesBild): Promise<PixelBild> {
+/** Packt die Nummern je Bildpunkt aus; `werte` hat danach noch ein Byte je belegtem Bildpunkt. */
+export async function entpackeNummern(daten: string, punkte: number): Promise<{ ids: Uint16Array; werte: Uint8Array }> {
   const strom = new DecompressionStream("deflate");
   const w = strom.writable.getWriter();
   void w.write(Uint8Array.from(atob(daten), c => c.charCodeAt(0))).then(() => w.close(), () => {});
@@ -35,15 +36,21 @@ export async function entpacke({ breite, hoehe, teile, gewebe, daten }: Gerender
     do { b = roh[p++]; n |= (b & 127) << stelle; stelle += 7; } while (b & 128);
     return n;
   };
-  const ids = new Uint16Array(breite * hoehe);
+  const ids = new Uint16Array(punkte);
   for (let i = 0; i < ids.length;) {
     const id = zahl(), laenge = zahl();
     ids.fill(id, i, i += laenge);
   }
+  return { ids, werte: roh.subarray(p) };
+}
+
+export async function entpacke({ breite, hoehe, teile, gewebe, daten }: GerendertesBild): Promise<PixelBild> {
+  const { ids, werte } = await entpackeNummern(daten, breite * hoehe);
+  let p = 0;
   const farben = new Uint8ClampedArray(ids.length * 4);
   ids.forEach((id, i) => {
     if (!id) return;
-    const ton = roh[p++];
+    const ton = werte[p++];
     tupfe(farben, i, ton >= SEHNE ? "sehne" : gewebe[id - 1] as Rampenname, ton % SEHNE);
   });
   return { breite, hoehe, teile, ids, farben };

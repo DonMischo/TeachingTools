@@ -3,21 +3,25 @@ import type { PixelBild } from "@/lib/anatomie/typen";
 
 export const B = 320, H = 240;
 
-/** Ganzzahlig vergrößerter Ausschnitt um (mx, my), am Bildrand angehalten. */
-export function ausschnitt(bild: PixelBild, zoom: number, mx: number, my: number): PixelBild {
-  if (zoom <= 1) return bild;
-  const x0 = Math.max(0, Math.min(Math.round(mx - B / zoom / 2), Math.floor(B - B / zoom)));
-  const y0 = Math.max(0, Math.min(Math.round(my - H / zoom / 2), Math.floor(H - H / zoom)));
-  const farben = new Uint8ClampedArray(B * H * 4), ids = new Uint16Array(B * H);
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < B; x++) {
-      const i = y * B + x, q = (y0 + Math.floor(y / zoom)) * B + x0 + Math.floor(x / zoom);
+/** Fenster von `b` × `h` Punkten auf ein Bild, ganzzahlig vergrößert, um (mx, my) und am Bildrand angehalten. */
+export function fenster(bild: PixelBild, b: number, h: number, zoom: number, mx: number, my: number): PixelBild {
+  const lage = (m: number, sicht: number, ganz: number) => Math.max(0, Math.min(Math.round(m - sicht / zoom / 2), Math.floor(ganz - sicht / zoom)));
+  const x0 = lage(mx, b, bild.breite), y0 = lage(my, h, bild.hoehe);
+  const farben = new Uint8ClampedArray(b * h * 4), ids = new Uint16Array(b * h);
+  for (let y = 0; y < h; y++) {
+    const zeile = (y0 + Math.floor(y / zoom)) * bild.breite + x0;
+    for (let x = 0; x < b; x++) {
+      const i = y * b + x, q = zeile + Math.floor(x / zoom);
       ids[i] = bild.ids[q];
-      farben.set(bild.farben.subarray(q * 4, q * 4 + 4), i * 4);
+      for (let k = 0; k < 4; k++) farben[i * 4 + k] = bild.farben[q * 4 + k];
     }
   }
-  return { breite: B, hoehe: H, teile: bild.teile, ids, farben };
+  return { breite: b, hoehe: h, teile: bild.teile, ids, farben };
 }
+
+/** Dasselbe in Bühnengröße für 320 × 240 große Bilder */
+export const ausschnitt = (bild: PixelBild, zoom: number, mx: number, my: number): PixelBild =>
+  zoom <= 1 ? bild : fenster(bild, B, H, zoom, mx, my);
 
 /** Niedrigere Bilder (320 × 160) mittig auf die Bühne. */
 export function aufBuehne(bild: PixelBild): PixelBild {

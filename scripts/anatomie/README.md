@@ -79,6 +79,22 @@ Das Modell hat nur Gehirn, Sehbahn und die Nerven der Augenhöhle, und einigen H
 python -I scripts\anatomie\nerven_nachbau.py --daten D:\bodyparts3d --aus D:\bodyparts3d\nachbau-nerven --tabelle scripts\anatomie\nerven-nachbau.json
 ```
 
+### Gelenke zum Bewegen
+
+`ansichten-gelenke.json` rendert Arm und Knie der rechten Seite von rechts, je beweglichem Knochenstück ein Bild, das Knie auch im Schnitt (mit `rendern.py` wie beim Skelett, Tabelle `teile.json`). `gelenke.py` packt daraus drehbare Einzelbilder mit der Gelenkachse und rechnet aus den Knochen aus, wie Schienbein und Kniescheibe beim Beugen gleiten. Die Kniescheibe sitzt im Modell zu tief und wird um 8 mm angehoben.
+
+```powershell
+python -I scripts\anatomie\gelenke.py --ein D:\bodyparts3d\roh-gelenke --obj D:\bodyparts3d\obj --aus frontend\src\lib\anatomie\gelenk\bilder.json
+```
+
+### Wege durch Adern und Nerven
+
+`wege.py` sucht in den fertigen Bildern den Weg zwischen Marken, der auf den genannten Adern oder Nerven bleibt, für »Reise eines Blutkörperchens« und »Reaktionsrennen«. Nach jeder Änderung an den Aderbildern neu laufen lassen und die Linien über dem Bild ansehen.
+
+```powershell
+python -I scripts\anatomie\wege.py --bilder frontend\src\lib\anatomie\adern\bilder --aus frontend\src\lib\anatomie\reise\wege.json
+```
+
 ### Schalter
 
 `--nur <Ansicht>` (mehrfach möglich; auch ein einzelnes Bild `<Ansicht>-<Schicht>`) rendert nur einzelne Ansichten, `--ueber 4` rendert viermal so schnell wie die Vorgabe 8. Die Bilder im Repo sind mit 4 gerendert, ein Unterschied ist kaum zu sehen. `--proben 16` halbiert die Zeit für das Licht. `--teile` und `--obj` dürfen mehrfach stehen: Spätere Tabellen überschreiben frühere, `null` nimmt eine Datei heraus. `pixeln.py` verarbeitet alles, was im Ordner `--ein` liegt.

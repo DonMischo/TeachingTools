@@ -1,5 +1,7 @@
 /** Vier Fragen zum Antippen; `richtig` ist die Nummer der richtigen Antwort, `falsch` sagt je Antwort, was nicht stimmt. */
-export const FRAGEN = [
+import type { Frage } from "../typen";
+
+export const FRAGEN: Frage[] = [
   {
     frage: "Du hältst die Luft an. Was passiert mit dem Sauerstoff im Lungenbläschen?",
     antworten: ["Er wird weniger.", "Er bleibt gleich.", "Er wird mehr."],
@@ -28,4 +30,4 @@ export const FRAGEN = [
     falsch: ["", "Auf das Gewicht kommt es hier nicht an. Denk an die Wand: Wo kann Gas hindurch?", "Das Herz ist ein eigenes Organ. Denk an die Wand: Wo kann Gas hindurch?"],
     grund: "Zusammen haben die Bläschen etwa 100 m² Oberfläche. An jeder Stelle davon kann Gas durch die Wand.",
   },
-] as const;
+];

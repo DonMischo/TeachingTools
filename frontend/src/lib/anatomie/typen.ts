@@ -56,3 +56,14 @@ export type IdBild = {
 
 /** Fertiges Pixelbild: Farben (RGBA) und Nummern liegen Punkt auf Punkt. */
 export type PixelBild = IdBild & { farben: Uint8ClampedArray };
+
+/** Frage zum Antippen (components/anatomie/Fragen.tsx) */
+export type Frage = {
+  frage: string;
+  antworten: string[];
+  /** Nummer der richtigen Antwort */
+  richtig: number;
+  /** je Antwort, was daran nicht stimmt; bei der richtigen leer */
+  falsch: string[];
+  grund: string;
+};
