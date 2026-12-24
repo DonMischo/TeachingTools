@@ -1,6 +1,6 @@
 /** Sim »Anatomie« in einer Sitzung: Vorgaben lesen, Blätter einschränken, Einstellungen der Lehrkraft. */
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import Anatomie, { BLAETTER_IDS, REITER } from "@/components/anatomie/Anatomie";
 import AnatomieSitzungOptionen from "@/components/anatomie/SitzungOptionen";
 import { anatomieAnsicht } from "@/lib/anatomie/sitzung";
@@ -9,10 +9,11 @@ import type { ToolSessionOut } from "@/lib/api";
 
 const mock = vi.hoisted(() => ({
   zugang: undefined as { code: string; token: string | null } | undefined,
+  rolle: undefined as string | undefined,
   get: vi.fn(),
   einstellungen: vi.fn(),
 }));
-vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ auth: null, ready: true }) }));
+vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ auth: mock.rolle ? { role: mock.rolle } : null, ready: true }) }));
 vi.mock("@/contexts/SimSitzungContext", () => ({ useSimZugang: () => mock.zugang }));
 vi.mock("@/hooks/useMeinStand", () => ({ useMeinStand: () => {} }));
 vi.mock("@/lib/api", () => ({ api: { toolSessions: { get: mock.get, einstellungen: mock.einstellungen } } }));
@@ -34,6 +35,7 @@ async function oeffne(settings: Record<string, unknown>) {
 beforeEach(() => {
   localStorage.clear();
   mock.zugang = undefined;
+  mock.rolle = undefined;
   mock.get.mockReset();
   mock.einstellungen.mockReset();
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
@@ -110,6 +112,57 @@ describe("ohne Sitzung oder an der Station", () => {
   });
 });
 
+describe("Das Blatt »Fortpflanzung«", () => {
+  const blatt = () => knopf(titel("organe/fortpflanzung"));
+  const organe = () => fireEvent.click(knopf(reiterName("organe"))!);
+
+  it("steht nicht unter den wählbaren Blättern", () => {
+    expect(BLAETTER_IDS).not.toContain("organe/fortpflanzung");
+    expect(liesVorgabe({ blaetter: ["organe/fortpflanzung"], fortpflanzung: "ja" }, BLAETTER_IDS)).toEqual({});
+  });
+
+  it("bleibt beim freien Üben, für Lernende und an der Station zu", () => {
+    for (const rolle of [undefined, "student"]) {
+      mock.rolle = rolle;
+      const { unmount } = render(<Anatomie />);
+      organe();
+      expect(blatt()).not.toBeInTheDocument();
+      unmount();
+    }
+    render(<Anatomie vorgabe={{ reiter: "organe", blatt: "fortpflanzung" }} />);
+    expect(blatt()).not.toBeInTheDocument();
+    expect(knopf(titel("organe/niere"))).toBeInTheDocument();
+  });
+
+  it("bleibt in der Sitzung zu, auch wenn das Laden der Einstellungen scheitert", async () => {
+    await oeffne({ blaetter: ["organe/niere", "organe/haut", "organe/fortpflanzung"] });
+    expect(knopf(titel("organe/haut"))).toBeInTheDocument();
+    expect(blatt()).not.toBeInTheDocument();
+    cleanup();
+    mock.get.mockRejectedValue(new Error("weg"));
+    render(<Anatomie />);
+    await act(async () => {});
+    organe();
+    expect(blatt()).not.toBeInTheDocument();
+  });
+
+  it("öffnet sich, wenn die Lehrkraft es freischaltet, auch neben einer Auswahl", async () => {
+    await oeffne({ blaetter: ["organe/niere"], fortpflanzung: true });
+    expect(blatt()).toBeInTheDocument();
+    expect(knopf(titel("organe/haut"))).not.toBeInTheDocument();
+    fireEvent.click(blatt()!);
+    expect(screen.queryByText(/sehen nur Lehrkräfte/)).not.toBeInTheDocument();
+  });
+
+  it("sieht die Lehrkraft vorab, mit Hinweis", () => {
+    mock.rolle = "teacher";
+    render(<Anatomie />);
+    organe();
+    fireEvent.click(blatt()!);
+    expect(screen.getByText(/sehen nur Lehrkräfte/)).toBeInTheDocument();
+  });
+});
+
 describe("Einstellungen der Lehrkraft", () => {
   const sitzung = (settings: Record<string, unknown>) => ({ code: "TEST01", settings }) as unknown as ToolSessionOut;
   const speichere = async () => { await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Speichern" })); }); };
@@ -127,6 +180,20 @@ describe("Einstellungen der Lehrkraft", () => {
     expect(mock.einstellungen).toHaveBeenCalledWith("TEST01", erwartet);
     expect(session.settings).toEqual(erwartet);
     expect(screen.getByRole("status")).toHaveTextContent("Gespeichert");
+  });
+
+  it("schaltet »Fortpflanzung« mit einem eigenen Haken frei und wieder zu", async () => {
+    const session = sitzung({});
+    mock.einstellungen.mockImplementation(async (_c, s) => ({ settings: s }));
+    render(<AnatomieSitzungOptionen session={session} />);
+    const haken = screen.getByRole("checkbox", { name: /Fortpflanzung/ });
+    expect(haken).not.toBeChecked();
+    fireEvent.click(haken);
+    await speichere();
+    expect(session.settings).toEqual({ fortpflanzung: true });
+    fireEvent.click(haken);
+    await speichere();
+    expect(session.settings).toEqual({});
   });
 
   it("wählt mit »alle« und »keine« einen ganzen Reiter und zeigt Fehler", async () => {

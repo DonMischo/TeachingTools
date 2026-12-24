@@ -2,7 +2,11 @@
 /** Ein Reiter aus mehreren Blättern: Chips zum Wechseln, darunter das offene Blatt. */
 import { useEffect, useState, type ComponentType } from "react";
 
-export type BlattEintrag = { id: string; titel: string; Blatt: ComponentType };
+export type BlattEintrag = {
+  id: string; titel: string; Blatt: ComponentType;
+  /** Zu, bis die Lehrkraft es für ihre Sitzung freischaltet (`fortpflanzung` in lib/anatomie/vorgabe.ts) */
+  gesperrt?: true;
+};
 
 export function Blaetter({ blaetter, blatt, onBlatt }: {
   blaetter: BlattEintrag[];

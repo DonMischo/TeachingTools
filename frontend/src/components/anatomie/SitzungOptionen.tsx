@@ -11,6 +11,7 @@ export default function AnatomieSitzungOptionen({ session }: { session: ToolSess
   const [klasse, setKlasse] = useState(String(start.klasse ?? ""));
   const [namen, setNamen] = useState<string>(start.namen ?? "");
   const [auftrag, setAuftrag] = useState(start.auftrag ?? "");
+  const [fortpflanzung, setFortpflanzung] = useState(!!start.fortpflanzung);
   const [stand, setStand] = useState<"" | "speichert" | "gespeichert">("");
   const [fehler, setFehler] = useState("");
 
@@ -21,8 +22,8 @@ export default function AnatomieSitzungOptionen({ session }: { session: ToolSess
   async function speichern() {
     setStand("speichert"); setFehler("");
     const neu: Record<string, unknown> = { ...session.settings };
-    for (const k of ["blaetter", "klasse", "namen", "auftrag"]) delete neu[k];
-    Object.assign(neu, liesVorgabe({ blaetter, klasse, namen, auftrag }, BLAETTER_IDS));
+    for (const k of ["blaetter", "klasse", "namen", "auftrag", "fortpflanzung"]) delete neu[k];
+    Object.assign(neu, liesVorgabe({ blaetter, klasse, namen, auftrag, fortpflanzung }, BLAETTER_IDS));
     try {
       session.settings = (await api.toolSessions.einstellungen(session.code, neu)).settings;
       setStand("gespeichert");
@@ -35,9 +36,10 @@ export default function AnatomieSitzungOptionen({ session }: { session: ToolSess
   return (
     <>
       <h3 className="text-sm font-black">Was soll die Klasse machen?</h3>
-      <p className="text-xs text-muted">Ohne Häkchen ist alles offen.</p>
+      <p className="text-xs text-muted">Ohne Häkchen ist alles offen, nur »Fortpflanzung« nicht.</p>
       {REITER.map(r => {
-        const ids = r.blaetter.map(b => `${r.id}/${b.id}`);
+        const wahl = r.blaetter.filter(b => !b.gesperrt);
+        const ids = wahl.map(b => `${r.id}/${b.id}`);
         const an = ids.filter(id => blaetter.includes(id)).length;
         return (
           <details key={r.id} className="rounded-lg border border-line px-2">
@@ -49,7 +51,7 @@ export default function AnatomieSitzungOptionen({ session }: { session: ToolSess
                 <button type="button" className="chip min-h-10" onClick={() => setzeAlle(ids, true)}>alle</button>
                 <button type="button" className="chip min-h-10" onClick={() => setzeAlle(ids, false)}>keine</button>
               </div>
-              {r.blaetter.map((b, i) => (
+              {wahl.map((b, i) => (
                 <label key={b.id} className="flex items-center gap-2 min-h-10 text-sm cursor-pointer">
                   <input type="checkbox" checked={blaetter.includes(ids[i])} onChange={e => setzeAlle([ids[i]], e.target.checked)} />
                   {b.titel}
@@ -59,6 +61,13 @@ export default function AnatomieSitzungOptionen({ session }: { session: ToolSess
           </details>
         );
       })}
+      <label className="flex items-start gap-2 min-h-10 text-sm cursor-pointer">
+        <input type="checkbox" className="mt-1" checked={fortpflanzung} onChange={e => aendere(setFortpflanzung)(e.target.checked)} />
+        <span>
+          <span className="font-bold">Blatt »Fortpflanzung« freischalten</span>
+          <span className="block text-xs text-muted">Schnittzeichnungen der Fortpflanzungsorgane, Zyklus und Entwicklung vor der Geburt, im Reiter »Organe«. Ohne diesen Haken sieht es niemand in der Klasse.</span>
+        </span>
+      </label>
       <label className="text-sm font-bold flex flex-col gap-1">
         Beschriftung für Klasse
         <select className="input min-h-10" value={klasse} onChange={e => aendere(setKlasse)(e.target.value)}>

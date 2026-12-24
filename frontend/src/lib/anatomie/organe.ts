@@ -93,7 +93,7 @@ export const ORGANE: Teil[] = [
   harn(6, "ren", "Niere", "Ren", "Beide Nieren zusammen filtern jeden Tag etwa 180 Liter Flüssigkeit aus dem Blut. Fast alles holen sie zurück, nur rund 1,5 Liter werden Urin.", PAAR),
   harn(8, "ureter", "Harnleiter", "Ureter", "Ein dünner, etwa 25 cm langer Muskelschlauch. Er schiebt den Urin in kleinen Wellen von der Niere zur Blase.", PAAR),
   harn(6, "vesica-urinaria", "Harnblase", "Vesica urinaria", "Sie sammelt den Urin und dehnt sich dabei aus. Schon bei etwa 200 bis 300 ml meldet sie sich, voll ist sie mit rund einem halben Liter."),
-  harn(10, "urethra", "Harnröhre", "Urethra", "Durch sie verlässt der Urin die Blase. Zu sehen ist nur ihr Anfang."),
+  harn(10, "urethra", "Harnröhre", "Urethra", "Durch sie verlässt der Urin den Körper. In den Bildern der Harnwege ist nur ihr Anfang zu sehen."),
 
   // Hormondrüsen
   hormon(8, "glandula-thyroidea", "Schilddrüse", "Glandula thyroidea", "Sie liegt wie ein Schmetterling vor der Luftröhre. Ihre Hormone bestimmen, wie schnell dein Stoffwechsel läuft. Dafür braucht sie Jod.", { region: "hals" }),

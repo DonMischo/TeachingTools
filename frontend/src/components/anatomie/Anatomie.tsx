@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 import { SimKopf } from "@/components/SimKopf";
+import { useAuth } from "@/contexts/AuthContext";
 import { useSimZugang } from "@/contexts/SimSitzungContext";
 import { useModulSpeicher } from "@/hooks/useModulSpeicher";
 import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
@@ -33,8 +34,8 @@ export const REITER: { id: string; name: string; blaetter: BlattEintrag[] }[] = 
   { id: "organe", name: "🫀 Organe", blaetter: ORGANE_BLAETTER },
   { id: "adern", name: "🩸 Adern und Nerven", blaetter: ADERN_BLAETTER },
 ];
-/** Alle Blätter als »<reiter>/<blatt>« */
-export const BLAETTER_IDS = REITER.flatMap(r => r.blaetter.map(b => `${r.id}/${b.id}`));
+/** Alle Blätter als »<reiter>/<blatt>«, ohne das gesperrte */
+export const BLAETTER_IDS = REITER.flatMap(r => r.blaetter.filter(b => !b.gesperrt).map(b => `${r.id}/${b.id}`));
 
 export default function Anatomie({ action, vorgabe }: {
   action?: ReactNode;
@@ -55,12 +56,17 @@ export default function Anatomie({ action, vorgabe }: {
   }, [code]);
   const laedt = !!code && geholt?.code !== code;
   const regel = liesVorgabe(vorgabe ?? (code ? geholt?.settings : undefined), BLAETTER_IDS);
-  const offen = regel.blaetter
-    ? REITER.map(r => ({ ...r, blaetter: r.blaetter.filter(b => regel.blaetter!.includes(`${r.id}/${b.id}`)) })).filter(r => r.blaetter.length)
-    : REITER;
+  const { auth } = useAuth();
+  const lehrkraft = auth?.role === "teacher" || auth?.role === "admin";
+  const offen = REITER.map(r => ({
+    ...r,
+    blaetter: r.blaetter.filter(b => (b.gesperrt
+      ? regel.fortpflanzung || lehrkraft
+      : !regel.blaetter || regel.blaetter.includes(`${r.id}/${b.id}`))),
+  })).filter(r => r.blaetter.length);
 
   // Ein Blatt ohne Reiter gehört zum Auge.
-  const fest = REITER.find(r => r.id === (vorgabe?.reiter ?? (vorgabe?.blatt ? "auge" : "")));
+  const fest = offen.find(r => r.id === (vorgabe?.reiter ?? (vorgabe?.blatt ? "auge" : "")));
   const [gewaehlt, setGewaehlt] = useState("");
   const reiter = fest ?? offen.find(r => r.id === gewaehlt) ?? offen[0];
   const [blatt, setBlatt] = useState<BlattEintrag>();
@@ -131,6 +137,12 @@ export default function Anatomie({ action, vorgabe }: {
                 </button>
               ))}
             </div>
+          )}
+
+          {blatt?.gesperrt && !regel.fortpflanzung && (
+            <p className="card p-3 text-sm">
+              Dieses Blatt sehen nur Lehrkräfte. Für deine Klasse schaltest du es bei »Zum Mitmachen« in der Sitzung frei.
+            </p>
           )}
 
           <Blaetter key={reiter.id} blaetter={reiter.blaetter} blatt={vorgabe?.blatt} onBlatt={setBlatt} />
