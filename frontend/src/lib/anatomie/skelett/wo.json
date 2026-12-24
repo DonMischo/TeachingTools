@@ -1,0 +1,660 @@
+{
+ "calcaneus": [
+  "fuss-aussen",
+  "fuss-oben",
+  "fuss-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "cartilago-costalis": [
+  "brustkorb-vorn",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "clavicula": [
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "concha-nasalis-inferior": [
+  "schaedel-vorn",
+  "skelett-vorn"
+ ],
+ "costa-1": [
+  "brustkorb-vorn",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "costa-10": [
+  "brustkorb-vorn",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "costa-11": [
+  "brustkorb-vorn",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "costa-12": [
+  "brustkorb-vorn",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "costa-2": [
+  "brustkorb-vorn",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "costa-3": [
+  "brustkorb-vorn",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "costa-4": [
+  "brustkorb-vorn",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "costa-5": [
+  "brustkorb-vorn",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "costa-6": [
+  "brustkorb-vorn",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "costa-7": [
+  "brustkorb-vorn",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "costa-8": [
+  "brustkorb-vorn",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "costa-9": [
+  "brustkorb-vorn",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "discus-intervertebralis": [
+  "wirbelsaeule-seite",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "femur": [
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "fibula": [
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "humerus": [
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "mandibula": [
+  "schaedel-hinten",
+  "schaedel-vorn",
+  "schaedel-seite",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "maxilla": [
+  "schaedel-unten",
+  "schaedel-vorn",
+  "schaedel-seite",
+  "schaedel-hinten",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "os-capitatum": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "os-coccygis": [
+  "becken-vorn",
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-coxae": [
+  "becken-vorn",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-cuboideum": [
+  "fuss-oben",
+  "fuss-aussen",
+  "fuss-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-cuneiforme-intermedium": [
+  "fuss-oben",
+  "fuss-aussen",
+  "fuss-innen",
+  "skelett-vorn"
+ ],
+ "os-cuneiforme-laterale": [
+  "fuss-oben",
+  "fuss-aussen",
+  "skelett-hinten"
+ ],
+ "os-cuneiforme-mediale": [
+  "fuss-oben",
+  "fuss-innen",
+  "skelett-vorn",
+  "fuss-aussen"
+ ],
+ "os-ethmoidale": [
+  "schaedel-vorn",
+  "schaedel-unten",
+  "schaedel-seite",
+  "skelett-vorn"
+ ],
+ "os-frontale": [
+  "schaedel-vorn",
+  "schaedel-seite",
+  "schaedel-unten",
+  "skelett-vorn"
+ ],
+ "os-hamatum": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-hyoideum": [
+  "hals-seite"
+ ],
+ "os-lacrimale": [
+  "schaedel-seite",
+  "schaedel-vorn"
+ ],
+ "os-lunatum": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-metacarpale-1": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "os-metacarpale-2": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "os-metacarpale-3": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-metacarpale-4": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-metacarpale-5": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "os-metatarsale-1": [
+  "fuss-oben",
+  "fuss-innen",
+  "skelett-vorn",
+  "skelett-hinten",
+  "fuss-aussen"
+ ],
+ "os-metatarsale-2": [
+  "fuss-oben",
+  "fuss-aussen",
+  "skelett-vorn",
+  "fuss-innen",
+  "skelett-hinten"
+ ],
+ "os-metatarsale-3": [
+  "fuss-oben",
+  "fuss-aussen",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "os-metatarsale-4": [
+  "fuss-oben",
+  "fuss-aussen",
+  "fuss-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-metatarsale-5": [
+  "fuss-oben",
+  "fuss-aussen",
+  "fuss-innen",
+  "skelett-hinten"
+ ],
+ "os-nasale": [
+  "schaedel-vorn",
+  "schaedel-seite",
+  "schaedel-unten",
+  "skelett-vorn"
+ ],
+ "os-naviculare": [
+  "fuss-oben",
+  "fuss-innen",
+  "fuss-aussen",
+  "skelett-vorn"
+ ],
+ "os-occipitale": [
+  "schaedel-unten",
+  "schaedel-hinten",
+  "schaedel-seite",
+  "skelett-hinten",
+  "schaedel-vorn",
+  "skelett-vorn"
+ ],
+ "os-palatinum": [
+  "schaedel-unten",
+  "schaedel-hinten",
+  "schaedel-vorn",
+  "schaedel-seite"
+ ],
+ "os-parietale": [
+  "schaedel-hinten",
+  "schaedel-seite",
+  "schaedel-vorn",
+  "schaedel-unten",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-pisiforme": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn"
+ ],
+ "os-sacrum": [
+  "becken-vorn",
+  "wirbelsaeule-seite",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "os-scaphoideum": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-sphenoidale": [
+  "schaedel-unten",
+  "schaedel-vorn",
+  "schaedel-seite",
+  "skelett-vorn"
+ ],
+ "os-temporale": [
+  "schaedel-unten",
+  "schaedel-seite",
+  "schaedel-vorn",
+  "schaedel-hinten",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "os-trapezium": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "os-trapezoideum": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "os-triquetrum": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-hinten"
+ ],
+ "os-zygomaticum": [
+  "schaedel-vorn",
+  "schaedel-seite",
+  "schaedel-unten",
+  "skelett-vorn",
+  "schaedel-hinten"
+ ],
+ "patella": [
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-distalis-manus-1": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-distalis-manus-2": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-distalis-manus-3": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-distalis-manus-4": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn"
+ ],
+ "phalanx-distalis-manus-5": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-distalis-pedis-1": [
+  "fuss-oben",
+  "fuss-innen",
+  "skelett-vorn",
+  "skelett-hinten",
+  "fuss-aussen"
+ ],
+ "phalanx-distalis-pedis-2": [
+  "fuss-oben",
+  "fuss-aussen",
+  "fuss-innen",
+  "skelett-vorn"
+ ],
+ "phalanx-distalis-pedis-3": [
+  "fuss-oben",
+  "fuss-aussen",
+  "skelett-vorn"
+ ],
+ "phalanx-distalis-pedis-4": [
+  "fuss-oben",
+  "fuss-aussen",
+  "skelett-vorn"
+ ],
+ "phalanx-distalis-pedis-5": [
+  "fuss-oben",
+  "fuss-aussen"
+ ],
+ "phalanx-media-manus-2": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "phalanx-media-manus-3": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-media-manus-4": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "phalanx-media-manus-5": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-media-pedis-2": [
+  "fuss-oben",
+  "fuss-aussen",
+  "skelett-vorn"
+ ],
+ "phalanx-media-pedis-3": [
+  "fuss-oben",
+  "fuss-aussen"
+ ],
+ "phalanx-media-pedis-4": [
+  "fuss-oben",
+  "fuss-aussen",
+  "fuss-innen"
+ ],
+ "phalanx-media-pedis-5": [
+  "fuss-oben",
+  "fuss-aussen",
+  "fuss-innen"
+ ],
+ "phalanx-proximalis-manus-1": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "phalanx-proximalis-manus-2": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-proximalis-manus-3": [
+  "hand-innen",
+  "hand-ruecken",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-proximalis-manus-4": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-proximalis-manus-5": [
+  "hand-ruecken",
+  "hand-innen",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "phalanx-proximalis-pedis-1": [
+  "fuss-oben",
+  "fuss-innen",
+  "skelett-vorn",
+  "fuss-aussen",
+  "skelett-hinten"
+ ],
+ "phalanx-proximalis-pedis-2": [
+  "fuss-oben",
+  "fuss-aussen",
+  "skelett-vorn"
+ ],
+ "phalanx-proximalis-pedis-3": [
+  "fuss-oben",
+  "fuss-aussen",
+  "skelett-vorn"
+ ],
+ "phalanx-proximalis-pedis-4": [
+  "fuss-oben",
+  "fuss-aussen",
+  "fuss-innen",
+  "skelett-vorn"
+ ],
+ "phalanx-proximalis-pedis-5": [
+  "fuss-oben",
+  "fuss-aussen",
+  "fuss-innen",
+  "skelett-hinten"
+ ],
+ "radius": [
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "scapula": [
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "sternum": [
+  "brustkorb-vorn",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "talus": [
+  "fuss-oben",
+  "fuss-innen",
+  "fuss-aussen",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "tibia": [
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "ulna": [
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-c1": [
+  "hals-seite",
+  "wirbelsaeule-seite",
+  "skelett-hinten"
+ ],
+ "vertebra-c2": [
+  "hals-seite",
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-c3": [
+  "hals-seite",
+  "wirbelsaeule-seite",
+  "skelett-hinten"
+ ],
+ "vertebra-c4": [
+  "hals-seite",
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-c5": [
+  "hals-seite",
+  "wirbelsaeule-seite",
+  "skelett-vorn",
+  "skelett-hinten"
+ ],
+ "vertebra-c6": [
+  "hals-seite",
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-c7": [
+  "hals-seite",
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-l1": [
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-l2": [
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-l3": [
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-l4": [
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-l5": [
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-t1": [
+  "brustkorb-vorn",
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-t10": [
+  "wirbelsaeule-seite",
+  "brustkorb-vorn",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-t11": [
+  "wirbelsaeule-seite",
+  "brustkorb-vorn",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-t12": [
+  "wirbelsaeule-seite",
+  "brustkorb-vorn",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-t2": [
+  "wirbelsaeule-seite",
+  "brustkorb-vorn",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vertebra-t3": [
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "brustkorb-vorn"
+ ],
+ "vertebra-t4": [
+  "wirbelsaeule-seite",
+  "skelett-hinten"
+ ],
+ "vertebra-t5": [
+  "wirbelsaeule-seite",
+  "skelett-hinten"
+ ],
+ "vertebra-t6": [
+  "wirbelsaeule-seite",
+  "skelett-hinten"
+ ],
+ "vertebra-t7": [
+  "wirbelsaeule-seite",
+  "skelett-hinten"
+ ],
+ "vertebra-t8": [
+  "wirbelsaeule-seite",
+  "skelett-hinten",
+  "brustkorb-vorn"
+ ],
+ "vertebra-t9": [
+  "wirbelsaeule-seite",
+  "brustkorb-vorn",
+  "skelett-hinten",
+  "skelett-vorn"
+ ],
+ "vomer": [
+  "schaedel-unten",
+  "schaedel-vorn",
+  "schaedel-hinten"
+ ]
+}

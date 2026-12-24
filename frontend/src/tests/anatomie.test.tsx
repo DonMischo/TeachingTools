@@ -134,7 +134,7 @@ describe("Sim", () => {
 
   it("zeigt zum gewählten Teil der Liste die Karte", () => {
     render(<Anatomie />);
-    fireEvent.click(screen.getByRole("button", { name: /Knochen/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Skelett/ }));
     expect(screen.getByText("Tippe ein Teil an oder wähle es in der Liste.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Jochbein|Wangenknochen/ }));
     const karte = screen.getByRole("region", { name: "Gewähltes Teil" });

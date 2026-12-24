@@ -1,5 +1,6 @@
 "use client";
 /** Karte zum gewählten Teil: Namen, System, wie oft im Körper und wozu es da ist. */
+import { KNOCHEN } from "@/lib/anatomie/knochen";
 import { name, SYSTEM_NAME, teil } from "@/lib/anatomie/teile";
 import type { TeilImBild } from "@/lib/anatomie/typen";
 import { useEinstellungen } from "./Einstellungen";
@@ -17,7 +18,7 @@ export function TeilKarte({ gewaehlt }: { gewaehlt: TeilImBild | null }) {
       {t.la !== kopf && <p className="text-sm text-muted">Latein: <i lang="la">{t.la}</i></p>}
       <p className="text-xs font-bold uppercase text-muted">{SYSTEM_NAME[t.system]}</p>
       {/* Gezählt wird nur bei Knochen: Haarzellen oder Wimpern gibt es je Seite viele. */}
-      {t.anzahl === 2 && <p className="text-sm font-bold">{t.system === "skelett" ? "2 × im Körper (links und rechts)" : "Auf beiden Seiten"}</p>}
+      {t.anzahl === 2 && <p className="text-sm font-bold">{KNOCHEN.includes(t) ? "2 × im Körper (links und rechts)" : "Auf beiden Seiten"}</p>}
       <p className="text-sm">{t.text}</p>
     </section>
   );

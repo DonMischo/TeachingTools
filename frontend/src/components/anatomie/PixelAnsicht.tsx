@@ -22,6 +22,12 @@ const SCHILD = 20;
 const DUNKEL = "rgba(15,23,42,0.75)";
 const SCHRITTE: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
+/** Vergrößerung, bei der das Bild ungefähr ins Fenster passt, gerundet auf ganze Gerätepunkte. */
+function fensterStufe(hoehe: number) {
+  const dpr = window.devicePixelRatio || 1;
+  return Math.min(4, Math.max(1, Math.round(((0.85 * window.innerHeight) / hoehe) * dpr)) / dpr);
+}
+
 /** Schiebt Marken, die sich überdecken, ein Stück auseinander. */
 function auseinander(punkte: { x: number; y: number }[], abstand: number, breite: number, hoehe: number) {
   const p = punkte.map(q => ({ ...q }));
@@ -43,7 +49,7 @@ function auseinander(punkte: { x: number; y: number }[], abstand: number, breite
   return p;
 }
 
-export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, linsenRadius = 36, ebene, onEbene, beschriftet: mitSchrift, hinweis, stumm }: {
+export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, linsenRadius = 36, ebene, onEbene, beschriftet: mitSchrift, hinweis, stumm, passend, ab = 0, ohne }: {
   /** Von außen nach innen, alle gleich groß. */
   ebenen: Schicht[];
   namen: Namen;
@@ -58,24 +64,30 @@ export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, l
   hinweis?: ReactNode;
   /** Verrät nichts (Spiel »Finde es!«): kein Namensschild, keine Ansage, keine Beschriftung. */
   stumm?: boolean;
+  /** Hohe Bilder nur so groß, dass sie ungefähr ins Fenster passen. */
+  passend?: boolean;
+  /** Beschriftet werden nur Teile mit mindestens so vielen Bildpunkten. */
+  ab?: number;
+  /** Diese Teile bekommen keine Beschriftung (feste Liste, nicht bei jedem Rendern neu). */
+  ohne?: string[];
 }) {
   const beschriftet = mitSchrift && !stumm;
   const { bild } = ebenen[ebene];
   const { breite, hoehe } = bild;
   // Breit: Spalten links und rechts vom Bild, sonst Marken und Legende darunter.
-  const { ref, platz, cssBreite, stufe } = usePixelMass(breite, 4, w => (w < BREIT ? 0 : 2 * (beschriftet ? SPALTE + LUECKE : RAND)));
+  const { ref, platz, cssBreite, stufe } = usePixelMass(breite, passend ? fensterStufe(hoehe) : 4, w => (w < BREIT ? 0 : 2 * (beschriftet ? SPALTE + LUECKE : RAND)));
   const cssHoehe = hoehe * stufe;
 
   const marken = useMemo(() => {
     const jeTeil = new Map<string, ReturnType<typeof flecken>[number]>();
     for (const f of flecken(bild)) {
       const id = bild.teile[f.nr - 1].teil;
-      if (teil(id).klasse <= klasse && f.punkte > (jeTeil.get(id)?.punkte ?? 0)) jeTeil.set(id, f);
+      if (teil(id).klasse <= klasse && !ohne?.includes(id) && f.punkte >= ab && f.punkte > (jeTeil.get(id)?.punkte ?? 0)) jeTeil.set(id, f);
     }
     return [...jeTeil].map(([id, f]) => ({ id, x: f.ankerX + 0.5, y: f.ankerY + 0.5 }))
       .sort((a, b) => a.y - b.y || a.x - b.x)
       .map((m, i) => ({ ...m, nr: i + 1 }));
-  }, [bild, klasse]);
+  }, [bild, klasse, ab, ohne]);
   const breit = beschriftet && platz >= BREIT && Math.ceil(marken.length / 2) * ZEILE <= cssHoehe;
 
   const canvas = useRef<HTMLCanvasElement>(null);

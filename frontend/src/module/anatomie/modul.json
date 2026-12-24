@@ -5,7 +5,7 @@
   "icon": "🦴",
   "bereich": "simulationen",
   "pfad": "/simulationen/anatomie",
-  "beschreibung": "Das Auge in Pixel-Art zum Antippen, mit Röntgenlinse und Versuchen zu Sehen, Brille und Farben. Eine optische Bank zeigt, wie Linsen Bilder machen, eine Reise durchs Ohr, wie aus Schall Hören wird. Dazu alle 206 Knochen mit deutschem und lateinischem Namen.",
+  "beschreibung": "Das Skelett mit allen 206 Knochen und das Auge in Pixel-Art zum Antippen, dazu Röntgenlinse und Versuchen zu Sehen, Brille und Farben. Eine optische Bank zeigt, wie Linsen Bilder machen, eine Reise durchs Ohr, wie aus Schall Hören wird. Namen auf Deutsch und Latein, Beschriftung für Klasse 6, 8 oder 10.",
   "farbe": "#b45309",
   "reihenfolge": 265,
   "faecher": [
@@ -26,13 +26,13 @@
   "station": {
     "config": {
       "reiter?": "auge|linse|ohr|knochen",
-      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete; Ohr: aufbau|reise|stimme|laerm|richtung|finden"
+      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete; Ohr: aufbau|reise|stimme|laerm|richtung|finden; Skelett (knochen): aufbau|finden"
     },
     "objekt": "computer"
   },
   "standalone": true,
   "hilfe": {
-    "intro": "Auge und Ohr ansehen und damit experimentieren, dazu die 206 Knochen nachschlagen. Oben wählst du Alltag oder Fachsprache und für welche Klasse das Bild beschriftet ist.",
+    "intro": "Auge, Ohr und Skelett ansehen, antippen und damit experimentieren. Oben wählst du Alltag oder Fachsprache und für welche Klasse das Bild beschriftet ist.",
     "sections": [
       {
         "label": "🧩 Aufbau",
@@ -75,8 +75,8 @@
         "text": "Es klingt nur, was du startest, und immer leise. Das Mikrofon geht erst nach dem Antippen an; der Ton wird nur auf diesem Gerät gezeigt, weder aufgenommen noch gesendet."
       },
       {
-        "label": "🦴 Knochen",
-        "text": "Alle 206 Knochen als Liste mit Suche und Karte. Das Skelett zum Antippen kommt als Nächstes."
+        "label": "🦴 Skelett",
+        "text": "Das ganze Skelett von vorn und hinten, dazu Schädel, Wirbelsäule, Brustkorb, Becken, Hand und Fuß aus der Nähe. Tippe einen Knochen an oder suche ihn in der Liste aller 206: Das Bild springt dorthin. »🔍 Größer« vergrößert."
       }
     ]
   }

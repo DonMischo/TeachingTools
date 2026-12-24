@@ -242,6 +242,14 @@ const FUSS: Teil[] = [
   glied("distalis", "pedis", 5, "Es bildet die Spitze der Kleinzehe und ist oft sehr klein."),
 ];
 
+/** Knorpel, den man am Skelett sieht. Zählt nicht zu den 206 Knochen. */
+export const KNORPEL: Teil[] = [
+  knochen("brustkorb", 2, 8, "cartilago-costalis", "Rippenknorpel", "Cartilago costalis",
+    "Biegsamer Knorpel verbindet die oberen Rippen mit dem Brustbein. Dadurch kann sich der Brustkorb beim Atmen weiten."),
+  knochen("wirbelsaeule", 1, 8, "discus-intervertebralis", "Zwischenwirbelscheibe", "Discus intervertebralis",
+    "Ein Polster aus Knorpel zwischen zwei Wirbeln, das Stöße abfängt. Du hast 23 davon; zwischen Atlas und Axis liegt keine.", "Bandscheibe"),
+];
+
 export const KNOCHEN: Teil[] = [
   ...SCHAEDEL, ...HALS_UND_OHR, ...WIRBELSAEULE, ...BRUSTKORB, ...ARM, ...HAND, ...BEIN, ...FUSS,
 ];

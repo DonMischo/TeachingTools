@@ -11,7 +11,7 @@ import type { TeilImBild } from "@/lib/anatomie/typen";
 import { useEinstellungen } from "./Einstellungen";
 import { PixelAnsicht, type Schicht } from "./PixelAnsicht";
 
-type Props = { schichten: Schicht[]; bereich: string };
+type Props = { schichten: Schicht[]; bereich: string; passend?: boolean };
 
 const punktZahl = (n: number) => String(n).replace(".", ",");
 
@@ -21,7 +21,7 @@ export function Finden(p: Props) {
   return <Spiel key={klasse} {...p} />;
 }
 
-function Spiel({ schichten, bereich }: Props) {
+function Spiel({ schichten, bereich, passend }: Props) {
   const { namen, klasse } = useEinstellungen();
   const melden = useSimMelden();
   const neueRunde = () => beginne(kandidaten(schichten, klasse), Math.random);
@@ -96,7 +96,7 @@ function Spiel({ schichten, bereich }: Props) {
       )}
 
       <div ref={flaeche}>
-        <PixelAnsicht stumm ebenen={schichten} ebene={ebene} namen={namen} klasse={klasse} gewaehlt={gezeigt}
+        <PixelAnsicht stumm passend={passend} ebenen={schichten} ebene={ebene} namen={namen} klasse={klasse} gewaehlt={gezeigt}
           onWahl={tippe} linse={false} beschriftet={false} />
       </div>
 
