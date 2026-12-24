@@ -340,26 +340,25 @@ def _generate_ko_matches(w: Wettkampf, db: Session) -> None:
         if r < len(stages) - 1:
             stage_by_round[r] = stages[r]
 
-    slots: list[WettkampfTeilnehmer | None] = [None] * size
-    for i, p in enumerate(participants):
-        slots[i] = p
+    # Höchstens ein Freilos je Begegnung, von hinten und erst die ungeraden Nummern:
+    # Zwei leere Plätze in einer Begegnung ergäben nie einen Sieger, der Baum bliebe stehen.
+    byes = set(sorted(range(size // 2), key=lambda i: (i % 2 == 0, -i))[:size - n])
+    rest = iter(participants)
 
     for match_num in range(size // 2):
-        p1 = slots[match_num * 2]
-        p2 = slots[match_num * 2 + 1]
+        p1 = next(rest)
+        p2 = None if match_num in byes else next(rest)
         stage = stage_by_round.get(0)
         m = WettkampfMatch(
             wettkampf_id=w.id,
             stage_id=stage.id if stage else None,
             round_number=0,
             match_number=match_num,
-            p1_id=p1.id if p1 else None,
+            p1_id=p1.id,
             p2_id=p2.id if p2 else None,
         )
-        if p1 and not p2:
+        if p2 is None:
             m.winner_id = p1.id
-        elif p2 and not p1:
-            m.winner_id = p2.id
         db.add(m)
 
     db.flush()

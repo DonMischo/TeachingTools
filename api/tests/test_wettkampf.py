@@ -301,6 +301,30 @@ class TestKOBracket:
                    {m["p2"]["id"] if m["p2"] else None for m in next_matches}
         assert winner_id in next_ids
 
+    @pytest.mark.parametrize("n", range(2, 13))
+    def test_every_team_count_ends_with_a_champion(self, client, teacher_token, n):
+        wid, _, data = _simple_ko_setup(client, teacher_token, [f"T{i}" for i in range(1, n + 1)])
+        played = 0
+        while open_matches := [m for m in data["matches"] if m["p1"] and m["p2"] and not m["winner_id"]]:
+            m = open_matches[0]
+            data = _set_result(client, teacher_token, wid, m["id"], m["p1"]["id"])
+            played += 1
+
+        assert played == n - 1  # jedes Spiel wirft genau ein Team raus
+        assert all(m["winner_id"] for m in data["matches"])
+
+        final = max(data["matches"], key=lambda m: m["round_number"])
+        client.post(f"/api/wettkampf/{wid}/finish", headers=auth(teacher_token))
+        r = client.get(f"/api/wettkampf/{wid}/urkunden", headers=auth(teacher_token))
+        first = [e["name"] for e in r.json()["platzierungen"] if e["platz"] == 1]
+        assert first == [final["p1"]["name"]]
+
+    def test_byes_do_not_meet_in_the_second_round(self, client, teacher_token):
+        # 6 Teams, 2 Freilose: jedes trifft auf ein Team, das schon gespielt hat
+        _, _, data = _simple_ko_setup(client, teacher_token, ["A", "B", "C", "D", "E", "F"])
+        second = [m for m in data["matches"] if m["round_number"] == 1]
+        assert all(bool(m["p1"]) != bool(m["p2"]) for m in second)
+
     def test_invalid_winner_rejected(self, client, teacher_token):
         wid, _, data = _simple_ko_setup(client, teacher_token, ["A", "B"])
         match = data["matches"][0]
