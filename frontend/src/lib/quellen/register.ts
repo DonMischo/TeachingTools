@@ -325,6 +325,29 @@ export const REGISTER: WerkzeugQuellen[] = [
         verwendung: "Effekt Smoke Poof (Wesen zieht sich zurück), public/bestiarium/effekte" },
     ],
   },
+  {
+    slug: "anatomie", name: "🦴 Anatomie",
+    eintraege: [
+      { quelle: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International", urheber: "Database Center for Life Science (DBCLS), Japan", lizenz: "CC BY 4.0",
+        url: "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+        verwendung: "3D-Modell der Knochen, Rippenknorpel und Bandscheiben (Archiv partof_BP3D_4.0), der Zähne, der Muskeln und einiger Organe (isa_BP3D_4.0), der Organe und Blutgefäße (beide Archive); bearbeitet: Kreuz- und Steißbein getrennt, Muskeln in Bauch und Sehne geteilt, Herzkammern und Dickdarm in Abschnitte geteilt, Fugen der Leber gefüllt, einige Halsgefäße ergänzt, gedreht und in Pixelbilder umgerechnet (scripts/anatomie, src/lib/anatomie/skelett/bilder, src/lib/anatomie/{muskeln,organe,adern}/bilder)" },
+      { quelle: "28 Muskeln, die BodyParts3D nicht hat", lizenz: "eigene Modellierung per Code", verwendung: "vereinfacht nach Ursprung und Ansatz auf den Knochen von BodyParts3D gebaut (scripts/anatomie/nachbau.py); in der Sim gekennzeichnet" },
+      { quelle: "Lunge, Schilddrüse, Ohrspeicheldrüse, Mandeln, Rückenmark, Lymphsystem, die meisten Nerven und einige Adern, die BodyParts3D nicht hat", lizenz: "eigene Modellierung per Code", verwendung: "vereinfacht aus den Nachbarteilen von BodyParts3D gebaut (scripts/anatomie/organe_nachbau.py, nerven_nachbau.py); in der Sim gekennzeichnet" },
+      { quelle: "Bilder zu Herzschlag, Blutkreislauf, Atmen und Gasaustausch", lizenz: "eigene Zeichnung per Code", verwendung: "aufgeschnittenes Herz, Kreislaufkarte, Brustkorb, Modelle, Lungenbläschen (src/lib/anatomie/herz, src/lib/anatomie/lunge); Herztöne per Web Audio erzeugt" },
+      { quelle: "Bilder des Auges", lizenz: "eigene Zeichnung per Code", verwendung: "Schnitt, Außenansicht, Blick von vorn und Strahlengang (src/lib/anatomie/auge); keine fremden Bilder" },
+      { quelle: "Bilder von Ohr, Schnecke und Hörbahn", lizenz: "eigene Zeichnung per Code", verwendung: "Schnitt durchs Ohr, Mittelohr, Corti-Organ, abgerollte Schnecke, Gehirn von vorn (src/lib/anatomie/ohr); keine fremden Bilder" },
+      { quelle: "Optische Bank, Kamera und Fotos im Bild", lizenz: "eigene Zeichnung per Code", verwendung: "Reiter »Linse und Bild« (src/lib/anatomie/linse)" },
+      { quelle: "Töne und Beispielklänge", lizenz: "eigene Klangerzeugung per Code (Web Audio)", verwendung: "Weg des Schalls, Deine Stimme, Richtung (src/lib/anatomie/ohr/klang.ts); keine Aufnahmen" },
+    ],
+    literatur: [
+      "Machado, G. M., Oliveira, M. M. & Fernandes, L. A. F. (2009): A Physiologically-based Model for Simulation of Color Vision Deficiency. IEEE Trans. Vis. Comput. Graph. 15(6), 1291–1298, DOI 10.1109/TVCG.2009.113 — Farbmatrizen für den Farbsinn-Filter.",
+      "Moon, P. & Spencer, D. E. (1944): On the Stiles-Crawford effect. J. Opt. Soc. Am. 34, 319–329 — Formel für den Durchmesser der Pupille.",
+      "Greenwood, D. D. (1990): A cochlear frequency-position function for several species — 29 years later. J. Acoust. Soc. Am. 87(6), 2592–2605, DOI 10.1121/1.399052 — an welchem Ort der Schnecke eine Tonhöhe ankommt.",
+      "Woodworth, R. S. (1938): Experimental Psychology. New York: Holt — Formel für den Laufzeitunterschied zwischen beiden Ohren.",
+      "NIOSH (1998): Criteria for a Recommended Standard: Occupational Noise Exposure. Publication No. 98-126 — Faustregel 85 dB(A) für acht Stunden, je 3 dB mehr nur halb so lang.",
+      "Federative International Programme for Anatomical Terminology: Terminologia Anatomica — lateinische Namen.",
+    ],
+  },
 ];
 
 /** Lizenzen, die eine Namensnennung verlangen — Hinweis auf der Seite. */

@@ -1,0 +1,904 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Schau in deinen Körper",
+      "schritte": [
+        {
+          "id": "reiter",
+          "titel": "Sieben Themen",
+          "text": "Oben wählst du ein Thema: Auge, Linse und Bild, Ohr, Skelett, Muskeln, Organe, Adern und Nerven. Darunter liegen die Blätter dazu. Hat deine Lehrkraft eine Auswahl getroffen, siehst du weniger.",
+          "achte": "Klicke ein Thema an und schau, welche Blätter darunter stehen. Zu vielen Blättern gibt es einen eigenen Rundgang von mir."
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Eine gute Reihenfolge",
+          "text": "Fang beim Skelett an, dann Muskeln, Organe sowie Adern und Nerven. So baust du den Körper von innen auf. Bei den Sinnen passt zuerst »🔍 Linse und Bild«, danach das Auge und dann das Ohr.",
+          "achte": "Du musst dich nicht daran halten. Nimm, was dich neugierig macht."
+        },
+        {
+          "id": "schalter",
+          "titel": "Namen und Klasse",
+          "text": "Ganz oben stellst du ein, wie die Teile heißen (»Alltag« oder »Fachsprache«) und für welche Klasse beschriftet wird. Manchmal hat deine Lehrkraft das schon festgelegt.",
+          "achte": "Schalte um, während ein beschriftetes Bild offen ist. Welche Namen ändern sich, und wie viele Schilder kommen dazu?"
+        },
+        {
+          "id": "spiele",
+          "titel": "Puzzle und Spiele",
+          "text": "Beim Skelett setzt du Knochen wie ein Puzzle zusammen und rätst als Röntgen-Detektiv, was auf dem Schattenbild ist. In den meisten Themen gibt es außerdem »🎯 Finde es!«.",
+          "achte": "Spiele erst, nachdem du ein Bild erkundet hast. Merkst du, wie viel du schon wiedererkennst?"
+        },
+        {
+          "id": "drucken",
+          "titel": "Zum Ausdrucken",
+          "text": "Unter jedem beschrifteten Bild steht »🖨️ Arbeitsblatt«. Dort bekommst du das Bild als »Aufgabenblatt (PDF)« zum Beschriften und als »Lösungsblatt (PDF)« zum Vergleichen.",
+          "achte": "Suche dir ein Thema aus und starte dort meinen Rundgang."
+        }
+      ]
+    },
+    {
+      "id": "auge-aufbau",
+      "titel": "Wie ist das Auge gebaut?",
+      "ort": "auge-aufbau",
+      "schritte": [
+        {
+          "id": "schnitt",
+          "titel": "Ein Blick hinein",
+          "text": "Du siehst das Auge im Schnitt: vorn links, hinten rechts der Sehnerv. Licht kommt also von links.",
+          "achte": "Folge mit dem Blick dem Weg des Lichts. Durch welche Teile muss es, bevor es hinten ankommt?"
+        },
+        {
+          "id": "antippen",
+          "titel": "Teile antippen",
+          "text": "Jedes Teil verrät seinen Namen und seine Aufgabe. Du kannst es im Bild antippen oder in der Liste wählen.",
+          "achte": "Tippe die Linse und die Netzhaut an. Welches Teil lenkt das Licht, welches fängt es auf?",
+          "bei": "erkundet:teile"
+        },
+        {
+          "id": "aussen",
+          "titel": "Von außen",
+          "text": "Wechsle zu »Außen: Augapfel und Muskeln«. Das Auge sitzt nicht fest in seiner Höhle.",
+          "achte": "Wohin würde sich das Auge drehen, wenn sich einer der Muskeln verkürzt? Vermute erst und tippe dann den Muskel an."
+        },
+        {
+          "id": "linse",
+          "titel": "Die Röntgenlinse",
+          "text": "Mit »🔍 Röntgenlinse« schaust du durch die Außenansicht in das Innere, ohne die Schicht zu wechseln.",
+          "achte": "Fahre mit der Linse über das Auge und verändere »Größe der Linse«. Wo liegt die Iris unter der Oberfläche?",
+          "bei": "geaendert:groesse-der-linse"
+        },
+        {
+          "id": "test",
+          "titel": "Ohne Schilder",
+          "text": "Schalte »Beschriftung« aus und prüfe dich selbst.",
+          "achte": "Zeige auf drei Teile und sage ihren Namen, bevor du sie antippst."
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Du kennst jetzt die Teile. Wie sie zusammenarbeiten, zeigen die nächsten Blätter: »🔭 Nah und fern«, »👓 Brille« und »💡 Hell und dunkel«."
+        }
+      ]
+    },
+    {
+      "id": "auge-nah",
+      "titel": "Wie stellt das Auge scharf?",
+      "ort": "auge-nah",
+      "schritte": [
+        {
+          "id": "kerze",
+          "titel": "Nah heran",
+          "text": "Die Kerze sendet Licht ins Auge, und die Linse lenkt es auf die Netzhaut. Verschiebe die Kerze mit »Abstand der Kerze«.",
+          "achte": "Vermute zuerst: Wird die Linse runder oder flacher, wenn die Kerze näher kommt? Dann schieb und vergleiche.",
+          "bei": "geaendert:abstand-der-kerze"
+        },
+        {
+          "id": "muskel",
+          "titel": "Wer zieht da?",
+          "text": "Die Linse hängt an Bändern. Rings um sie liegt ein Muskel, der Ziliarmuskel.",
+          "achte": "Beobachte »Ziliarmuskel« und »Linsenbänder«, während du die Kerze bewegst. Warum passt »angespannt« zu »schlaff«?"
+        },
+        {
+          "id": "grenze",
+          "titel": "Bis hierher und nicht weiter",
+          "text": "Schieb die Kerze ganz nah an das Auge heran.",
+          "achte": "Ab wann bleibt das Bild unscharf? Schau dir an, wo sich die Strahlen dann treffen würden."
+        },
+        {
+          "id": "selbst",
+          "titel": "Jetzt steuerst du",
+          "text": "Schalte »Auge stellt selbst scharf« aus. Nun bist du der Ziliarmuskel.",
+          "achte": "Stelle die Kerze weiter weg oder näher und ändere nichts an der Linse. Was zeigt die Lupe?",
+          "bei": "geaendert:abstand-der-kerze"
+        },
+        {
+          "id": "aufgabe",
+          "titel": "Scharf stellen",
+          "text": "Unter »Aufgabe: Stelle die Kerze scharf« wählst du einen Abstand, stellst die »Brechkraft der Linse« ein und drückst »Prüfen«.",
+          "achte": "Brauchst du für nahe oder für ferne Dinge mehr Brechkraft?",
+          "bei": "geloest:schaerfe"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Das Auge passt also die Form der Linse an. Was passiert, wenn der Augapfel selbst nicht passt, erfährst du auf dem Blatt »👓 Brille«."
+        }
+      ]
+    },
+    {
+      "id": "auge-brille",
+      "titel": "Welche Brille hilft?",
+      "ort": "auge-brille",
+      "schritte": [
+        {
+          "id": "augen",
+          "titel": "Drei Augen",
+          "text": "Du untersuchst die Augen A, B und C. Stelle zuerst »weit weg« ein und vergleiche sie ohne Brille.",
+          "achte": "Wo liegt bei jedem Auge der scharfe Punkt: vor, auf oder hinter der Netzhaut?"
+        },
+        {
+          "id": "laenge",
+          "titel": "Woran liegt es?",
+          "text": "Ganz unten steht »Länge des Augapfels«.",
+          "achte": "Verändere die Länge und beobachte die Netzhaut. Wandert der scharfe Punkt oder die Netzhaut?",
+          "bei": "geaendert:laenge-des-augapfels"
+        },
+        {
+          "id": "glas",
+          "titel": "Ein Glas davor",
+          "text": "Wähle wieder ein unscharfes Auge und verschiebe »Brille«. Im Minus ist es eine Zerstreuungslinse, im Plus eine Sammellinse.",
+          "achte": "Vermute vor dem Schieben, in welche Richtung du musst. Wie laufen die Strahlen hinter dem Brillenglas?",
+          "bei": "geaendert:brille"
+        },
+        {
+          "id": "pruefen",
+          "titel": "Richtig angepasst?",
+          "text": "Bist du zufrieden, drücke »Prüfen«.",
+          "achte": "Schau zur Kontrolle auch bei »weit weg«, ob die Linse entspannt bleiben kann.",
+          "bei": "geloest:brille"
+        },
+        {
+          "id": "nah",
+          "titel": "Nah hinschauen",
+          "text": "Stelle auf »nah (25 cm)« und vergleiche die Augen noch einmal.",
+          "achte": "Welches Auge muss seine Linse am stärksten anstrengen? Die Zeile »Linse stellt nach« hilft."
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Ein zu langer und ein zu kurzer Augapfel brauchen verschiedene Gläser. Wie eine Linse überhaupt ein Bild macht, zeigt das Thema »🔍 Linse und Bild«."
+        }
+      ]
+    },
+    {
+      "id": "linse-bauen",
+      "titel": "Wie findet man das Bild?",
+      "ort": "linse-bauen",
+      "schritte": [
+        {
+          "id": "zeig",
+          "titel": "Drei besondere Strahlen",
+          "text": "Wähle »Zeig es mir« und drücke »Weiter«. Die Strahlen starten alle an der Spitze der Flamme.",
+          "achte": "Vermute vor jedem »Weiter«, wohin der Strahl hinter der Linse läuft."
+        },
+        {
+          "id": "bild",
+          "titel": "Wo sie sich treffen",
+          "text": "Am Treffpunkt der Strahlen liegt das Bild der Flammenspitze.",
+          "achte": "Vergleiche Bild und Kerze. Was ist größer, was steht kopf? Schau auf b und B im Text."
+        },
+        {
+          "id": "selbst",
+          "titel": "Du zeichnest",
+          "text": "Wähle »Selbst zeichnen«. Zieh einen Strahl zur Linse und dann weiter. Mit den Pfeilknöpfen und »Festlegen« geht es auch.",
+          "achte": "Welche Regel gilt für deinen Strahl, parallel, durch die Mitte oder durch F?",
+          "bei": "erkundet:bildbauen"
+        },
+        {
+          "id": "punkt",
+          "titel": "Das Bild antippen",
+          "text": "Zwei Strahlen reichen. Tippe danach dorthin, wo du das Bild der Flammenspitze erwartest.",
+          "achte": "Warum genügen zwei Strahlen? Schau, was der dritte danach macht.",
+          "bei": "geloest:strahlen"
+        },
+        {
+          "id": "lupe",
+          "titel": "Die Lupe",
+          "text": "Hole dir mit »🔍 Lupe (g kleiner als f)« eine neue Aufgabe.",
+          "achte": "Treffen sich die Strahlen hinter der Linse noch? Verfolge die gestrichelten Verlängerungen."
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Mit »Neue Aufgabe« übst du andere Abstände. Ob ein Schirm das Bild wirklich auffängt, probierst du auf dem Blatt »🕯️ Scharf oder unscharf«."
+        }
+      ]
+    },
+    {
+      "id": "linse-scharf",
+      "titel": "Wann wird das Bild scharf?",
+      "ort": "linse-scharf",
+      "schritte": [
+        {
+          "id": "faelle",
+          "titel": "Fünf Fälle",
+          "text": "Mit den Knöpfen von »weiter als 2f« bis »näher als f« springst du zu fünf Abständen der Kerze.",
+          "achte": "Gehe sie der Reihe nach durch. Wie ändern sich Größe und Lage des Bildes auf dem Schirm?"
+        },
+        {
+          "id": "schirm",
+          "titel": "Nur der richtige Platz",
+          "text": "Verschiebe »Schirm hinter der Linse«.",
+          "achte": "Was siehst du, wenn der Schirm zu nah oder zu weit weg steht? Schau, wo sich die Strahlen kreuzen.",
+          "bei": "geaendert:schirm-hinter-der-linse"
+        },
+        {
+          "id": "kerze",
+          "titel": "Die Kerze rückt näher",
+          "text": "Verändere nun »Gegenstandsweite g« in kleinen Schritten.",
+          "achte": "Vermute: Rückt das Bild weiter weg oder näher an die Linse, wenn die Kerze näher kommt?",
+          "bei": "geaendert:gegenstandsweite-g"
+        },
+        {
+          "id": "brennweite",
+          "titel": "Eine andere Linse",
+          "text": "Mit »Brennweite f« tauschst du die Linse aus.",
+          "achte": "Vergleiche b bei kurzer und bei langer Brennweite, ohne die Kerze zu bewegen.",
+          "bei": "geaendert:brennweite-f"
+        },
+        {
+          "id": "aufgabe",
+          "titel": "Scharf stellen",
+          "text": "Drücke »Aufgabe starten«. Schieb nur den Schirm und drücke »Prüfen«.",
+          "achte": "Wie erkennst du am Bild, dass du näher herankommst?",
+          "bei": "geloest:scharf"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Näher als f wird auf dem Schirm nichts scharf, durch die Linse siehst du aber ein großes Bild. Wie Kamera und Auge scharf stellen, zeigt »📷 Kamera und Auge«."
+        }
+      ]
+    },
+    {
+      "id": "ohr-reise",
+      "titel": "Dem Schall hinterher",
+      "ort": "ohr-reise",
+      "schritte": [
+        {
+          "id": "ton",
+          "titel": "Dein Ton",
+          "text": "Unter »Dein Ton« stellst du ein, was ins Ohr kommt. Mit »🔊 Ton anhören« hörst du ihn leise.",
+          "achte": "Verschiebe »Tonhöhe«. Was ändert sich an der Welle in der Luft?",
+          "bei": "geaendert:tonhoehe"
+        },
+        {
+          "id": "reise",
+          "titel": "Sieben Stationen",
+          "text": "Drücke »▶ Reise starten«. Mit den Nummern springst du zu einer Station, mit »⏸ Anhalten« bleibst du stehen.",
+          "achte": "Was bewegt sich an jeder Station: Luft, Häutchen, Knochen, Flüssigkeit oder Signal?"
+        },
+        {
+          "id": "knochen",
+          "titel": "Drei kleine Knochen",
+          "text": "An Station 4 gibt es den Knopf »Ohne Gehörknöchelchen«.",
+          "achte": "Vermute, was ohne die Knochen im Innenohr ankommt. Dann schalte um und vergleiche."
+        },
+        {
+          "id": "schnecke",
+          "titel": "Hoch und tief",
+          "text": "An Station 5 siehst du die Schnecke. Steht die Reise, drücke »Schnecke ausrollen«.",
+          "achte": "Wechsle zwischen »Brummen« und »Pfeifen«. An welcher Stelle wackelt die Membran jeweils am stärksten?"
+        },
+        {
+          "id": "laut",
+          "titel": "Laut und leise",
+          "text": "An Station 7 siehst du die Impulse einer Nervenfaser.",
+          "achte": "Verschiebe »Lautstärke«. Woran merkt das Gehirn, dass ein Ton lauter ist?",
+          "bei": "geaendert:lautstaerke"
+        },
+        {
+          "id": "ordnen",
+          "titel": "Der ganze Weg",
+          "text": "Lass die Reise bis zum Ende laufen. Dann kannst du die Stationen in die richtige Reihenfolge tippen.",
+          "achte": "Überlege vor jedem Tippen, was die Station davor weitergegeben hat.",
+          "bei": "geloest:hoerweg"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Aus Druckwellen sind Signale für das Gehirn geworden. Probiere als Nächstes »🎤 Deine Stimme« oder »🔊 Lärm« aus."
+        }
+      ]
+    },
+    {
+      "id": "knochen-aufbau",
+      "titel": "Das Gerüst des Körpers",
+      "ort": "knochen-aufbau",
+      "schritte": [
+        {
+          "id": "ganz",
+          "titel": "Das ganze Skelett",
+          "text": "Du siehst zuerst das ganze Skelett. Unter dem Bild steht, aus welcher Richtung du schaust.",
+          "achte": "Vergleiche »von vorn« und »von hinten«. Auf welcher Bildseite liegt jeweils die linke Körperseite?"
+        },
+        {
+          "id": "antippen",
+          "titel": "Knochen antippen",
+          "text": "Tippe einen Knochen an. Du erfährst seinen Namen und wozu er da ist.",
+          "achte": "Suche einen langen und einen flachen Knochen. Was schützt der flache, was bewegt der lange?",
+          "bei": "erkundet:teile"
+        },
+        {
+          "id": "region",
+          "titel": "Näher heran",
+          "text": "Oben wählst du eine Körperregion, zum Beispiel »Schädel«, »Hand« oder »Fuß«.",
+          "achte": "Vergleiche Hand und Fuß. Was ist ähnlich gebaut, was ist anders?"
+        },
+        {
+          "id": "saeule",
+          "titel": "Die Wirbelsäule",
+          "text": "Wähle »Wirbelsäule«.",
+          "achte": "Welche Form hat sie von der Seite? Überlege, warum das besser federt als ein gerader Stab."
+        },
+        {
+          "id": "suchen",
+          "titel": "In der Liste suchen",
+          "text": "In »Teil suchen« findest du jeden Knochen, und das Bild springt dorthin. »🔍 Größer« zeigt mehr Einzelheiten.",
+          "achte": "Suche das Zungenbein. Womit ist es befestigt?"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Teste dein Wissen auf »🧩 Skelett zusammensetzen«. Wie Knochen sich gegeneinander bewegen, zeigt »🦵 Ellenbogen und Knie«."
+        }
+      ]
+    },
+    {
+      "id": "knochen-gelenk",
+      "titel": "Wie beugt sich ein Gelenk?",
+      "ort": "knochen-gelenk",
+      "schritte": [
+        {
+          "id": "beugen",
+          "titel": "Beugen und strecken",
+          "text": "Verschiebe »Beugung« oder drücke »Bizeps zieht« und »Trizeps zieht«.",
+          "achte": "Welcher Muskel wird dabei kürzer und welcher länger? Die Längen stehen unter dem Regler.",
+          "bei": "geaendert:beugung"
+        },
+        {
+          "id": "gegen",
+          "titel": "Warum zwei Muskeln?",
+          "text": "Der ziehende Muskel ist im Bild heller.",
+          "achte": "Vermute, ob ein Muskel allein den Arm beugen und wieder zurückschieben könnte."
+        },
+        {
+          "id": "kugel",
+          "titel": "Mit Gewicht",
+          "text": "Gib dir mit »Kugel in der Hand« etwas zu halten.",
+          "achte": "Vergleiche »Kraft des Bizeps zum Halten« mit dem Gewicht der Kugel. Warum ist die Kraft so viel größer?",
+          "bei": "geaendert:kugel-in-der-hand"
+        },
+        {
+          "id": "knie",
+          "titel": "Das Knie",
+          "text": "Wechsle zu »Knie« und dann zu »im Schnitt«.",
+          "achte": "Folge der Sehne über die Kniescheibe. Was passiert mit ihr beim Beugen?"
+        },
+        {
+          "id": "band",
+          "titel": "Ein Modellversuch",
+          "text": "Im Schnitt gibt es »Modellversuch: ohne vorderes Kreuzband«.",
+          "achte": "Vermute, wohin das Schienbein ohne das Band rutscht. Dann beuge das Knie und prüfe."
+        },
+        {
+          "id": "fragen",
+          "titel": "Verstanden?",
+          "text": "Unten warten Fragen zu beiden Gelenken.",
+          "achte": "Bist du unsicher, probiere die Antwort oben am Modell aus.",
+          "bei": "geloest:gelenk"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Muskeln können nur ziehen, darum arbeiten sie als Gegenspieler. Weitere Arten von Gelenken findest du auf »⚙️ Gelenkarten«."
+        }
+      ]
+    },
+    {
+      "id": "knochen-puzzle",
+      "titel": "Setz das Skelett zusammen",
+      "ort": "knochen-puzzle",
+      "schritte": [
+        {
+          "id": "bausatz",
+          "titel": "Bausatz wählen",
+          "text": "Es gibt das Skelett in 14 oder 33 Teilen, dazu Hand, Fuß und Schädel. Wähle dazu »Mit Umriss« oder »Schwer«.",
+          "achte": "Lies über dem Brett, aus welcher Richtung du schaust."
+        },
+        {
+          "id": "legen",
+          "titel": "Ablegen",
+          "text": "Zieh ein Teil auf seinen Platz oder tippe erst das Teil und dann den Platz an.",
+          "achte": "Achte auf die Form: Wo ist oben, und zu welcher Körperseite gehört das Teil?"
+        },
+        {
+          "id": "seiten",
+          "titel": "Links und rechts",
+          "text": "Schaust du das Skelett von vorn an, ist es wie bei einem Menschen, der dir gegenübersteht.",
+          "achte": "Überlege vor dem Ablegen, auf welcher Bildseite seine linke Hand liegt."
+        },
+        {
+          "id": "hilfe",
+          "titel": "Wenn es hakt",
+          "text": "Nach drei Fehlversuchen wird der richtige Platz umrandet. Unter dem Brett steht, was beim Bausatz vereinfacht ist.",
+          "achte": "Lies die Meldung nach jedem Versuch. Sie sagt, in welche Richtung du musst."
+        },
+        {
+          "id": "fertig",
+          "titel": "Alles an seinem Platz",
+          "text": "Lege alle Teile. Am Ende siehst du, wie viele beim ersten Versuch gepasst haben.",
+          "achte": "Welche Knochen waren schwer? Sieh sie dir danach auf »🦴 Knochen« an.",
+          "bei": "geloest:puzzle"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Klappt es gut, dann probiere »Schwer« oder den nächsten Bausatz."
+        }
+      ]
+    },
+    {
+      "id": "knochen-roentgen",
+      "titel": "Schattenbilder lesen",
+      "ort": "knochen-roentgen",
+      "schritte": [
+        {
+          "id": "hell",
+          "titel": "Hell und dunkel",
+          "text": "Am Leuchtkasten hängt ein Schattenbild. Wo viele Strahlen hängen bleiben, ist das Bild hell.",
+          "achte": "Welche Stellen sind besonders hell? Überlege, wo dort dickes oder festes Material liegt."
+        },
+        {
+          "id": "raten",
+          "titel": "Was hängt hier?",
+          "text": "Wähle aus, was du erkennst. Liegst du daneben, nennt dir ein Satz, woran man das andere erkennt.",
+          "achte": "Achte zuerst auf den Umriss, dann auf Löcher, Gelenkköpfe und Spalten."
+        },
+        {
+          "id": "blick",
+          "titel": "Von wo schaust du?",
+          "text": "Ist der Name richtig, fragt dich das Blatt nach der Blickrichtung.",
+          "achte": "Welche Teile liegen in einem Schatten übereinander? Daran erkennst du, was das Bild nicht zeigen kann."
+        },
+        {
+          "id": "loesung",
+          "titel": "Vergleichen",
+          "text": "In der Lösung ist das Teil im Körper pink umrandet.",
+          "achte": "Stell dir vor, du drehst es. Wie sähe sein Schatten aus einer anderen Richtung aus?"
+        },
+        {
+          "id": "runde",
+          "titel": "Die ganze Runde",
+          "text": "Spiele alle Fälle. Am Ende kannst du jeden noch einmal antippen.",
+          "achte": "Sieh dir die Fälle an, bei denen kein Haken steht.",
+          "bei": "geloest:roentgen"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Unter »Wie entsteht ein Röntgenbild?« liest du, was beim echten Röntgen anders ist."
+        }
+      ]
+    },
+    {
+      "id": "muskeln-aufbau",
+      "titel": "Muskeln Schicht für Schicht",
+      "ort": "muskeln-aufbau",
+      "schritte": [
+        {
+          "id": "aussen",
+          "titel": "Ganz außen",
+          "text": "Du siehst die oberste Muskelschicht. Hell sind die Sehnen, rot ist das Muskelfleisch.",
+          "achte": "Wo gehen Muskeln in Sehnen über? Schau an Armen und Beinen besonders nah an die Gelenke."
+        },
+        {
+          "id": "karte",
+          "titel": "Ursprung und Ansatz",
+          "text": "Tippe einen Muskel an. Seine Karte sagt, wo er beginnt, wo er endet und was er bewegt.",
+          "achte": "Lies erst Ursprung und Ansatz und vermute die Bewegung. Dann vergleiche.",
+          "bei": "erkundet:teile"
+        },
+        {
+          "id": "tiefer",
+          "titel": "Darunter",
+          "text": "Mit dem Regler »Muskeln abnehmen« oder dem Knopf »Abnehmen« trägst du Schichten ab.",
+          "achte": "Welche Muskeln kommen zum Vorschein? Verlaufen ihre Fasern in dieselbe Richtung wie die darüber?",
+          "bei": "geaendert:muskeln-abnehmen"
+        },
+        {
+          "id": "linse",
+          "titel": "Hindurchschauen",
+          "text": "Die »🩻 Röntgenlinse« zeigt die nächste Schicht, ohne alles abzunehmen. Sie fehlt, wenn es nur eine Schicht gibt.",
+          "achte": "Fahre über eine Stelle und vergleiche oben mit unten."
+        },
+        {
+          "id": "region",
+          "titel": "Näher heran",
+          "text": "Oben wählst du Bereich und Blickrichtung, zum Beispiel »Arm« oder »Kopf«.",
+          "achte": "Suche am Oberarm zwei Gegenspieler. Welcher beugt, welcher streckt?"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Muskeln ziehen meist den Ansatz zum Ursprung. Prüfe dich mit »🎯 Finde es!«."
+        }
+      ]
+    },
+    {
+      "id": "organe-aufbau",
+      "titel": "Was liegt wo im Körper?",
+      "ort": "organe-aufbau",
+      "schritte": [
+        {
+          "id": "rumpf",
+          "titel": "Brust und Bauch",
+          "text": "Zuerst siehst du Brust und Bauch mit den Rippen.",
+          "achte": "Vermute, welche Organe unter den Rippen liegen, bevor du etwas abnimmst."
+        },
+        {
+          "id": "abnehmen",
+          "titel": "Schicht für Schicht",
+          "text": "Verschiebe »Organe abnehmen« oder drücke »Abnehmen«.",
+          "achte": "Was verdeckt was? Schau, welche Organe erst ganz am Schluss sichtbar werden.",
+          "bei": "geaendert:organe-abnehmen"
+        },
+        {
+          "id": "antippen",
+          "titel": "Wer bist du?",
+          "text": "Jedes Organ lässt sich antippen.",
+          "achte": "Finde zwei Organe, die zusammenarbeiten. Lies, was jedes tut.",
+          "bei": "erkundet:teile"
+        },
+        {
+          "id": "hinten",
+          "titel": "Von hinten",
+          "text": "Wechsle bei »Brust und Bauch« auf »von hinten«.",
+          "achte": "Wo liegen die Nieren? Vergleiche mit dem, was du vermutet hast."
+        },
+        {
+          "id": "systeme",
+          "titel": "Organsysteme",
+          "text": "Oben findest du Bereiche wie »Atmung«, »Herz«, »Verdauung« oder »Gehirn«.",
+          "achte": "Wähle einen Bereich. Welche Organe bilden dort gemeinsam eine Kette oder ein System?"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Jetzt weißt du, wo die Organe liegen. Bei der Arbeit siehst du sie auf »💓 Herzschlag«, »🫁 Atmen«, »🍎 Verdauung« und »🫘 Niere«."
+        }
+      ]
+    },
+    {
+      "id": "organe-herzschlag",
+      "titel": "Das Herz bei der Arbeit",
+      "ort": "organe-herzschlag",
+      "schritte": [
+        {
+          "id": "hin",
+          "titel": "Zwei Hälften",
+          "text": "Das Herz ist aufgeschnitten. Die rechte Körperseite liegt im Bild links.",
+          "achte": "Welche Hälfte führt Blut mit wenig Sauerstoff? Wohin pumpt sie es?"
+        },
+        {
+          "id": "schritte",
+          "titel": "Vier Abschnitte",
+          "text": "Halte mit »⏸ Pause« an und tippe die vier Abschnitte der Reihe nach an.",
+          "achte": "Welche Klappen sind gerade offen? Sind jemals beide Sorten gleichzeitig offen?"
+        },
+        {
+          "id": "druck",
+          "titel": "Die Druckkurve",
+          "text": "Unter dem Herzen läuft der Druck in der linken Kammer und in der Aorta.",
+          "achte": "Was passiert bei den Taschenklappen, wenn der Druck in der Kammer höher wird als in der Aorta?"
+        },
+        {
+          "id": "toene",
+          "titel": "Lub und Dub",
+          "text": "Drücke »🔊 Herztöne anhören«.",
+          "achte": "Schau beim Hören auf die Klappen. Welche schlagen gerade zu?"
+        },
+        {
+          "id": "puls",
+          "titel": "Schneller schlagen",
+          "text": "Verändere »Schläge je Minute«.",
+          "achte": "Vermute, welcher Abschnitt am meisten Zeit verliert, wenn das Modellherz schneller schlägt.",
+          "bei": "geaendert:schlaege-je-minute"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Die Klappen sorgen dafür, dass das Blut nur in eine Richtung fließt. Wohin es dann geht, zeigt »🔁 Blutkreislauf«."
+        }
+      ]
+    },
+    {
+      "id": "organe-atmen",
+      "titel": "Wie kommt die Luft hinein?",
+      "ort": "organe-atmen",
+      "schritte": [
+        {
+          "id": "sehen",
+          "titel": "Ein Brustkorb atmet",
+          "text": "Du siehst Lunge, Zwerchfell und Rippen. Die Säule daneben zeigt, wie viel Luft in der Lunge ist.",
+          "achte": "Wohin bewegt sich das Zwerchfell beim Einatmen?"
+        },
+        {
+          "id": "selbst",
+          "titel": "Du atmest für das Modell",
+          "text": "Bewege »Selbst atmen«.",
+          "achte": "Beobachte den Text zum Druck. Was passiert, wenn du den Regler stillhältst?",
+          "bei": "geaendert:selbst-atmen"
+        },
+        {
+          "id": "weise",
+          "titel": "Zwerchfell oder Rippen",
+          "text": "Wähle »Nur Zwerchfell (Bauchatmung)« und »Nur Rippen (Brustatmung)«.",
+          "achte": "Vermute, womit das Modell mehr Luft je Atemzug schafft, und prüfe in den Werten."
+        },
+        {
+          "id": "art",
+          "titel": "Ruhe und Anstrengung",
+          "text": "Wechsle zwischen »In Ruhe«, »Tief« und »Nach dem Sprint«.",
+          "achte": "Was ändert das Modell, um mehr Luft je Minute zu bekommen: die Zahl der Züge, ihre Größe oder beides?"
+        },
+        {
+          "id": "ballon",
+          "titel": "Das Ballonmodell",
+          "text": "Weiter unten bedienst du mit »Gummihaut ziehen« ein Modell.",
+          "achte": "Warum füllen sich die Ballons, obwohl niemand hineinpustet?",
+          "bei": "geaendert:gummihaut-ziehen"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Die Lunge hat keine eigenen Muskeln, sie wird gedehnt. Was in den Lungenbläschen geschieht, zeigt »💨 Gasaustausch«."
+        }
+      ]
+    },
+    {
+      "id": "organe-verdauung",
+      "titel": "Die Reise eines Bissens",
+      "ort": "organe-verdauung",
+      "schritte": [
+        {
+          "id": "weg",
+          "titel": "Station für Station",
+          "text": "Bei »Weg der Nahrung« wählst du die Stationen mit den Nummern. Oben siehst du den Überblick, darunter die Nahaufnahme.",
+          "achte": "Was tut jede Station: zerkleinern, mischen, aufnehmen oder Wasser holen?"
+        },
+        {
+          "id": "duenn",
+          "titel": "Der Dünndarm",
+          "text": "Gehe zu »5 Dünndarm«.",
+          "achte": "Vermute, was eine Wand mit Zotten gegenüber einer glatten Wand bringt. Dann lies die Zahlen der Bausteine."
+        },
+        {
+          "id": "ordnen",
+          "titel": "Die Reihenfolge",
+          "text": "Unter dem Bild kannst du die Stationen ordnen.",
+          "achte": "Überlege zuerst, welche Station ganz am Anfang und welche ganz am Ende steht.",
+          "bei": "geloest:nahrungsweg"
+        },
+        {
+          "id": "labor",
+          "titel": "Das Labor",
+          "text": "Wechsle zu »Verdauungslabor«. Gib Säfte zu Stärke, Eiweiß und Fett.",
+          "achte": "Welcher Saft schneidet welchen Stoff? Was macht die Galle mit dem Fett?"
+        },
+        {
+          "id": "bausteine",
+          "titel": "Klein genug",
+          "text": "Zerlege alle drei Stoffe, bis ihre Bausteine durch die Darmwand passen.",
+          "achte": "Probiere die Säfte in der Reihenfolge des Körpers. Mit »Neu füllen« fängst du von vorn an.",
+          "bei": "geloest:verdauungslabor"
+        },
+        {
+          "id": "fragen",
+          "titel": "Verstanden?",
+          "text": "Unten warten Fragen zur Verdauung.",
+          "achte": "Bist du unsicher, schau noch einmal an der passenden Station nach.",
+          "bei": "geloest:verdauung"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Aus großen Stoffen werden kleine Bausteine, die ins Blut oder in die Lymphe gehen. Wie das Blut wieder gereinigt wird, zeigt »🫘 Niere«."
+        }
+      ]
+    },
+    {
+      "id": "organe-niere",
+      "titel": "Wie entsteht Urin?",
+      "ort": "organe-niere",
+      "schritte": [
+        {
+          "id": "wege",
+          "titel": "Die Harnwege",
+          "text": "Bei »1 Harnwege« siehst du Nieren, Harnleiter und Blase.",
+          "achte": "Fließt der Urin gleichmäßig in die Blase oder in Portionen? Was schiebt ihn?"
+        },
+        {
+          "id": "schnitt",
+          "titel": "Die Niere im Schnitt",
+          "text": "Wechsle zu »2 Niere im Schnitt«.",
+          "achte": "Verfolge den Weg vom hellen Rahmen bis in den Harnleiter."
+        },
+        {
+          "id": "nephron",
+          "titel": "Ein Nephron",
+          "text": "Öffne »3 Ein Nephron«. Hier wird gefiltert und zurückgeholt.",
+          "achte": "Welche Teilchen der Legende kommen gar nicht erst ins Kanälchen?"
+        },
+        {
+          "id": "tabelle",
+          "titel": "Zählen",
+          "text": "Die Tabelle zählt, was gefiltert wird, was zurück ins Blut geht und was im Urin landet.",
+          "achte": "Vermute vorher, was mit der Glukose und was mit dem Harnstoff passiert. Dann vergleiche."
+        },
+        {
+          "id": "trinken",
+          "titel": "Viel oder wenig",
+          "text": "Verändere »Wie viel hast du getrunken?« und lass das Modell eine Weile laufen.",
+          "achte": "Was ändert sich am Urin im Glas, und welche Zahl in der Tabelle hängt damit zusammen?",
+          "bei": "geaendert:wie-viel-hast-du-getrunken"
+        },
+        {
+          "id": "fragen",
+          "titel": "Verstanden?",
+          "text": "Unten warten Fragen zur Niere.",
+          "achte": "Nutze »Zeitlupe« und »⏭ Schritt«, wenn dir etwas zu schnell ging.",
+          "bei": "geloest:niere"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Die Niere filtert viel und holt das Meiste zurück. So bleibt im Blut, was der Körper braucht."
+        }
+      ]
+    },
+    {
+      "id": "adern-adern",
+      "titel": "Das Netz der Adern",
+      "ort": "adern-adern",
+      "schritte": [
+        {
+          "id": "farben",
+          "titel": "Rot und blau",
+          "text": "Rot sind Gefäße mit sauerstoffreichem Blut, blau mit sauerstoffarmem. Echtes Blut ist immer rot.",
+          "achte": "Verlaufen rote und blaue Adern eher nebeneinander oder weit getrennt?"
+        },
+        {
+          "id": "antippen",
+          "titel": "Namen finden",
+          "text": "Tippe eine Ader an oder suche sie in der Liste.",
+          "achte": "Folge einer Arterie vom Herzen weg. Ändert sich unterwegs ihr Name?",
+          "bei": "erkundet:teile"
+        },
+        {
+          "id": "abnehmen",
+          "titel": "Schicht für Schicht",
+          "text": "Mit »Adern abnehmen« verschwinden erst die Hautvenen, dann die tiefen Venen.",
+          "achte": "Vermute, ob die Arterien eher tief oder dicht unter der Haut liegen. Prüfe es.",
+          "bei": "geaendert:adern-abnehmen"
+        },
+        {
+          "id": "pfortader",
+          "titel": "Eine Ausnahme",
+          "text": "Wähle »Brust und Bauch« und dann »Pfortader«.",
+          "achte": "Woher kommt das violett gezeigte Blut, und wohin fließt es, bevor es zum Herzen geht?"
+        },
+        {
+          "id": "region",
+          "titel": "Näher heran",
+          "text": "Es gibt auch Ansichten von Kopf, Arm, Hand, Bein und Fuß.",
+          "achte": "Wähle eine Hand oder einen Fuß. Wo verbinden sich Adern zu Bögen, und wozu könnte das gut sein?"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Arterien führen vom Herzen weg, Venen zum Herzen hin. Erlebe den Weg auf »🔴 Reise eines Blutkörperchens«."
+        }
+      ]
+    },
+    {
+      "id": "adern-reise",
+      "titel": "Als Blutkörperchen unterwegs",
+      "ort": "adern-reise",
+      "schritte": [
+        {
+          "id": "auftrag",
+          "titel": "Dein Auftrag",
+          "text": "Wähle oben ein Ziel. Du startest in der linken Herzkammer und sollst Sauerstoff dorthin bringen.",
+          "achte": "Schau auf die Übersicht mit dem gelben Ring. Muss dein Weg nach oben oder nach unten?"
+        },
+        {
+          "id": "gabel",
+          "titel": "An der Kreuzung",
+          "text": "An jeder Verzweigung wählst du eine Ader, mit den Knöpfen oder den Tasten 1 bis 4.",
+          "achte": "Lies den Namen. Verrät er, wohin die Ader führt?"
+        },
+        {
+          "id": "ankommen",
+          "titel": "Angekommen",
+          "text": "Am Ziel siehst du das Haargefäß von nah. Bist du falsch abgebogen, geht es eine ganze Runde weiter.",
+          "achte": "Wohin wandert der Sauerstoff, und was kommt dafür ins Blut?"
+        },
+        {
+          "id": "heim",
+          "titel": "Zurück und durch die Lunge",
+          "text": "Drücke »Zurück zum Herzen«. Mit »⏭ Schneller« springst du weiter.",
+          "achte": "Welche Farbe hast du auf dem Rückweg, und wo ändert sie sich wieder?",
+          "bei": "erkundet:blutreise"
+        },
+        {
+          "id": "direkt",
+          "titel": "Ohne Umweg",
+          "text": "Nimm dir einen neuen Auftrag vor und versuche, gleich beim ersten Mal anzukommen.",
+          "achte": "Überlege vor jeder Kreuzung, in welchem Körperteil dein Ziel liegt.",
+          "bei": "geloest:blutreise"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Jede Runde führt durch den Körper und durch die Lunge. Probiere einen längeren Weg, zum Beispiel zum vorderen Schienbeinmuskel."
+        }
+      ]
+    },
+    {
+      "id": "adern-reaktion",
+      "titel": "Vom Reiz zur Reaktion",
+      "ort": "adern-reaktion",
+      "schritte": [
+        {
+          "id": "messen",
+          "titel": "Das Rennen",
+          "text": "Wähle »Sehen« oder »Hören« und starte. Reagiere erst auf das Signal. Nach fünf gültigen Versuchen läuft die Zeitlupe mit deiner Zeit.",
+          "achte": "Überlege währenddessen, durch welche Teile des Körpers das Signal laufen muss.",
+          "bei": "erkundet:reaktion"
+        },
+        {
+          "id": "zeit",
+          "titel": "In Zeitlupe",
+          "text": "In der Zeitlupe unter der Messung verschiebst du »Zeit« oder drückst »⏭ Schritt«.",
+          "achte": "Vermute, welche Station am längsten dauert. Vergleiche dann die Balken.",
+          "bei": "geaendert:zeit"
+        },
+        {
+          "id": "sinne",
+          "titel": "Auge oder Ohr",
+          "text": "Wechsle zwischen »Sehen« und »Hören«.",
+          "achte": "Welche Stationen sind bei beiden gleich, und wo trennen sich die Wege?"
+        },
+        {
+          "id": "ordnen",
+          "titel": "Die Kette",
+          "text": "Tippe die Stationen vom Reiz zur Reaktion in der richtigen Reihenfolge.",
+          "achte": "Folge dabei dem Signal in der Zeitlupe.",
+          "bei": "geloest:reiz-reaktion"
+        },
+        {
+          "id": "reflex",
+          "titel": "Der Reflex",
+          "text": "Lies unten »Reflex oder Reaktion?«.",
+          "achte": "Welche Station lässt ein Reflex aus, und warum ist er deshalb schneller?"
+        },
+        {
+          "id": "schluss",
+          "titel": "Und weiter",
+          "text": "Vom Sinn zum Muskel läuft alles über Nerven. Wo sie liegen, zeigt das Blatt »⚡ Nerven«."
+        }
+      ]
+    }
+  ]
+}

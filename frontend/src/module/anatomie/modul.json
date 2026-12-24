@@ -1,0 +1,137 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "anatomie",
+  "titel": "Anatomie",
+  "icon": "🦴",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/anatomie",
+  "beschreibung": "Das Skelett mit allen 206 Knochen, 167 Muskeln, die Organe, Adern und Nerven in Schichten zum Abnehmen und das Auge in Pixel-Art zum Antippen, dazu ein schlagendes Herz, Atmung, Verdauung und Niere in Bewegung, Ellenbogen und Knie, ein Reaktionsrennen und die Reise eines Blutkörperchens sowie Versuche zu Sehen, Brille und Farben. Eine optische Bank zeigt, wie Linsen Bilder machen, eine Reise durchs Ohr, wie aus Schall Hören wird. Namen auf Deutsch und Latein, Beschriftung für Klasse 6, 8 oder 10.",
+  "farbe": "#b45309",
+  "reihenfolge": 265,
+  "faecher": [
+    "Biologie",
+    "Physik"
+  ],
+  "komponente": "@/components/anatomie/Anatomie",
+  "ansicht": "@/lib/anatomie/sitzung#anatomieAnsicht",
+  "speicher": {
+    "maxKB": 16
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "auge|linse|ohr|knochen|muskeln|organe|adern",
+      "klasse?": "6|8|10",
+      "namen?": "alltag|fach",
+      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete; Ohr: aufbau|reise|stimme|laerm|richtung|finden; Skelett (knochen): aufbau|gelenk|gelenkarten|puzzle|roentgen|finden; Muskeln: aufbau|finden; Organe: aufbau|herzschlag|kreislauf|atmen|gasaustausch|verdauung|niere|finden; Adern und Nerven (adern): adern|nerven|reise|reaktion|finden"
+    },
+    "objekt": "computer"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Auge, Ohr, Skelett, Muskeln, Organe, Adern und Nerven ansehen, antippen und damit experimentieren. Oben wählst du Alltag oder Fachsprache und für welche Klasse das Bild beschriftet ist.",
+    "sections": [
+      {
+        "label": "🧩 Aufbau",
+        "text": "Das Auge von außen und im Schnitt. Tippe ein Teil an oder wähle es in der Liste; mit »🔍 Röntgenlinse« schaust du von außen ins Innere."
+      },
+      {
+        "label": "🔭 Nah und fern",
+        "text": "Die Kerze verschieben und sehen, wie sich die Linse verformt. In der Aufgabe stellst du selbst scharf."
+      },
+      {
+        "label": "👓 Brille",
+        "text": "Zu lange und zu kurze Augäpfel: Welches Brillenglas macht das Bild scharf, in der Ferne und in der Nähe?"
+      },
+      {
+        "label": "💡 Hell und dunkel",
+        "text": "Helligkeit verstellen oder eine Lampe anschalten und zusehen, wie die Pupille enger oder weiter wird."
+      },
+      {
+        "label": "⚫ Blinder Fleck",
+        "text": "Schau mit einem Auge auf das Kreuz, bis der Punkt daneben verschwindet."
+      },
+      {
+        "label": "🎨 Farben sehen",
+        "text": "Mit der Lupe durch eine Farbsehschwäche schauen, eine Punktetafel ausprobieren und die drei Zapfenarten ansehen."
+      },
+      {
+        "label": "🎯 Finde es!",
+        "text": "Ein Name erscheint, du tippst das Teil im Bild an. Was du verfehlst, kommt später noch einmal."
+      },
+      {
+        "label": "🔍 Linse und Bild",
+        "text": "Eine optische Bank mit Kerze, Linse und Schirm: Brennweite messen, das Bild aus drei Strahlen selbst zeichnen, scharf stellen. »Kamera und Auge« vergleicht, wie beide scharf stellen."
+      },
+      {
+        "label": "👂 Ohr",
+        "text": "Das Ohr zum Antippen und der »Weg des Schalls« als Reise in sieben Stationen, von der Luft bis ins Gehirn, mit eigenem Ton. Dazu die eigene Stimme auf der Schnecke, Lärm und Gehörschutz und warum du die Richtung hörst."
+      },
+      {
+        "label": "🎤 Ton und Mikrofon",
+        "text": "Es klingt nur, was du startest, und immer leise. Das Mikrofon geht erst nach dem Antippen an; der Ton wird nur auf diesem Gerät gezeigt, weder aufgenommen noch gesendet."
+      },
+      {
+        "label": "🦴 Skelett",
+        "text": "Das ganze Skelett von vorn und hinten, dazu Schädel, Zähne, Wirbelsäule, Brustkorb, Becken, Hand und Fuß aus der Nähe. Tippe einen Knochen an oder suche ihn in der Liste aller 206: Das Bild springt dorthin. »🔍 Größer« vergrößert."
+      },
+      {
+        "label": "🦵 Gelenke",
+        "text": "Beuge Ellenbogen und Knie und sieh, welcher Muskel zieht und wie viel Kraft er braucht. Das Knie gibt es auch im Schnitt mit Kreuzbändern und Menisken. »Gelenkarten« zeigt fünf Bauweisen zum Bewegen."
+      },
+      {
+        "label": "🧩 Skelett zusammensetzen",
+        "text": "Ziehe jeden Knochen vom Haufen auf seinen Platz, oder tippe erst den Knochen und dann den Platz an. Fünf Bausätze: das Skelett in 14 oder 33 Teilen, Hand, Fuß und Schädel. »Schwer« zeigt keinen Umriss und verrät nicht, ob links oder rechts."
+      },
+      {
+        "label": "🩻 Röntgen-Detektiv",
+        "text": "Am Leuchtkasten hängt der Schatten eines Knochens oder Organs. Was ist es, und von wo schaust du? Der Maßstab unten links verrät die Größe."
+      },
+      {
+        "label": "💪 Muskeln",
+        "text": "Der ganze Körper und acht Regionen aus der Nähe. Mit dem Regler nimmst du die Muskeln Schicht für Schicht ab, bis nur Knochen übrig sind; die Röntgenlinse zeigt die nächste Schicht an einer Stelle. Die Karte nennt Ursprung, Ansatz und Bewegung. Einige Muskeln, vor allem im Gesicht, sind vereinfacht nachgebaut; das steht dann dabei."
+      },
+      {
+        "label": "🫀 Organe",
+        "text": "Wähle ein Organsystem und nimm die Organe mit dem Regler Schicht für Schicht ab. Die Karte sagt, welche Aufgabe ein Organ hat. Geschlechtsorgane sind noch nicht dabei."
+      },
+      {
+        "label": "💓 Herzschlag und Blutkreislauf",
+        "text": "Das aufgeschnittene Herz schlägt in Zeitlupe: Klappen, Druck und Herztöne laufen mit, den Puls stellst du ein. Auf der Karte des Kreislaufs folgst du einem Blutkörperchen durch Lunge und Körper."
+      },
+      {
+        "label": "🫁 Atmen und Gasaustausch",
+        "text": "Bewege Zwerchfell und Rippen und sieh, wie Volumen und Druck sich ändern. Dann geht es immer näher heran, bis Sauerstoff und Kohlenstoffdioxid durch die Wand eines Lungenbläschens wandern."
+      },
+      {
+        "label": "🍎 Verdauung und Niere",
+        "text": "Verfolge einen Bissen vom Mund bis zum Enddarm und zerlege Stärke, Eiweiß und Fett im Verdauungslabor. Bei der Niere geht es immer näher heran, bis du einem Nierenkanälchen beim Filtern zusiehst."
+      },
+      {
+        "label": "🩸 Adern und Nerven",
+        "text": "Arterien und Venen vom ganzen Körper bis zur Hand, dazu Gehirn, Rückenmark und die großen Nerven. Blau heißt: wenig Sauerstoff. Die meisten Nerven fehlen im 3D-Modell und sind vereinfacht nachgebaut; das steht auf ihrer Karte."
+      },
+      {
+        "label": "🔴 Reise eines Blutkörperchens",
+        "text": "Bring Sauerstoff an den richtigen Ort: An jeder Gabelung wählst du die Ader. Zurück geht es durch die Venen und die Lunge."
+      },
+      {
+        "label": "⏱️ Reaktionsrennen",
+        "text": "Miss, wie schnell du auf Licht und auf Ton reagierst, und sieh in Zeitlupe, was in dieser Zeit in Auge, Ohr, Gehirn, Nerven und Muskeln passiert. Die Zeiten bleiben auf deinem Gerät und werden nicht gespeichert."
+      },
+      {
+        "label": "🖨️ Arbeitsblatt",
+        "text": "Unter jedem beschrifteten Bild steht »🖨️ Arbeitsblatt«: Das PDF zeigt das Bild mit leeren Linien zum Beschriften, farbig oder als Umriss zum Ausmalen. Die Lösungen kommen als eigenes PDF."
+      },
+      {
+        "label": "👩‍🏫 Für Lehrkräfte",
+        "text": "Bei »Zum Mitmachen« wählst du, welche Blätter deine Klasse sieht, die Klassenstufe und die Namen, und schreibst einen Auftrag dazu. Ohne Auswahl ist alles offen."
+      }
+    ]
+  }
+}

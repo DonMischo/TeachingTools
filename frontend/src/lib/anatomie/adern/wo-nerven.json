@@ -1,0 +1,1078 @@
+{
+ "aorta-abdominalis": [
+  "nerven-rumpf-2"
+ ],
+ "aorta-ascendens": [
+  "nerven-rumpf-2"
+ ],
+ "aorta-thoracica": [
+  "nerven-rumpf-2"
+ ],
+ "arcus-aortae": [
+  "nerven-rumpf-1"
+ ],
+ "calcaneus": [
+  "nerven-fuss-sohle-1",
+  "nerven-wade-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "cartilago-costalis": [
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "cartilago-cricoidea": [
+  "nerven-rumpf-1"
+ ],
+ "cartilago-thyroidea": [
+  "nerven-kopf-1",
+  "nerven-rumpf-1"
+ ],
+ "cauda-equina": [
+  "rueckenmark-2",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "cerebellum": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2",
+  "rueckenmark-2",
+  "nerven-koerper-hinten-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "chiasma-opticum": [
+  "nerven-gehirn-1"
+ ],
+ "clavicula": [
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1",
+  "nerven-koerper-hinten-2"
+ ],
+ "concha-nasalis-inferior": [
+  "nerven-koerper-vorn-1"
+ ],
+ "conus-elasticus": [
+  "nerven-rumpf-1"
+ ],
+ "cor": [
+  "nerven-rumpf-1"
+ ],
+ "costa-1": [
+  "nerven-rumpf-3",
+  "rueckenmark-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "costa-10": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-oberarm-hinten-1",
+  "nerven-oberarm-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "costa-11": [
+  "nerven-rumpf-3",
+  "rueckenmark-1",
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "costa-12": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1"
+ ],
+ "costa-2": [
+  "nerven-rumpf-1",
+  "rueckenmark-1",
+  "nerven-oberarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-oberarm-hinten-1"
+ ],
+ "costa-3": [
+  "nerven-rumpf-2",
+  "rueckenmark-1",
+  "nerven-oberarm-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "costa-4": [
+  "nerven-rumpf-3",
+  "rueckenmark-1",
+  "nerven-oberarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-oberarm-hinten-1"
+ ],
+ "costa-5": [
+  "nerven-rumpf-3",
+  "rueckenmark-1",
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "costa-6": [
+  "nerven-rumpf-3",
+  "rueckenmark-1",
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "costa-7": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "costa-8": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-oberarm-hinten-1",
+  "nerven-oberarm-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "costa-9": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-oberarm-hinten-1",
+  "nerven-oberarm-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "dens-caninus-inferior": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "dens-caninus-superior": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "dens-incisivus-lateralis-inferior": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "dens-incisivus-lateralis-superior": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-2"
+ ],
+ "dens-incisivus-medialis-inferior": [
+  "nerven-koerper-vorn-1"
+ ],
+ "dens-incisivus-medialis-superior": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "dens-molaris-primus-inferior": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "dens-molaris-primus-superior": [
+  "nerven-kopf-1"
+ ],
+ "dens-molaris-secundus-inferior": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "dens-molaris-secundus-superior": [
+  "nerven-kopf-1",
+  "nerven-koerper-hinten-2"
+ ],
+ "dens-premolaris-primus-inferior": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "dens-premolaris-primus-superior": [
+  "nerven-kopf-1"
+ ],
+ "dens-premolaris-secundus-inferior": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "dens-premolaris-secundus-superior": [
+  "nerven-kopf-1"
+ ],
+ "diaphragma": [
+  "nerven-rumpf-1"
+ ],
+ "discus-intervertebralis": [
+  "nerven-rumpf-3",
+  "nerven-koerper-vorn-1",
+  "rueckenmark-1",
+  "nerven-oberschenkel-1",
+  "nerven-oberschenkel-hinten-1",
+  "nerven-kopf-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "epiglottis": [
+  "nerven-rumpf-1",
+  "nerven-kopf-1"
+ ],
+ "femur": [
+  "nerven-oberschenkel-1",
+  "nerven-oberschenkel-hinten-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1",
+  "nerven-wade-1",
+  "nerven-unterschenkel-1"
+ ],
+ "fibula": [
+  "nerven-wade-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1",
+  "nerven-fuss-sohle-1"
+ ],
+ "gaster": [
+  "nerven-rumpf-2"
+ ],
+ "gyrus-postcentralis": [
+  "nerven-kopf-2",
+  "nerven-koerper-hinten-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "gyrus-praecentralis": [
+  "nerven-kopf-2",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "humerus": [
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "hypophysis": [
+  "nerven-gehirn-1"
+ ],
+ "lingua": [
+  "nerven-kopf-2"
+ ],
+ "lobus-frontalis": [
+  "nerven-kopf-2",
+  "nerven-gehirn-1",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "lobus-occipitalis": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "lobus-parietalis": [
+  "nerven-kopf-2",
+  "nerven-koerper-hinten-2",
+  "nerven-gehirn-1"
+ ],
+ "lobus-temporalis": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "mandibula": [
+  "nerven-kopf-1",
+  "nerven-koerper-hinten-2"
+ ],
+ "maxilla": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "medulla-oblongata": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2",
+  "rueckenmark-2",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "medulla-spinalis": [
+  "rueckenmark-2",
+  "nerven-koerper-hinten-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "membrana-thyrohyoidea": [
+  "nerven-kopf-1",
+  "nerven-rumpf-1"
+ ],
+ "mesencephalon": [
+  "nerven-gehirn-1"
+ ],
+ "musculi-laryngis": [
+  "nerven-rumpf-1",
+  "nerven-kopf-1"
+ ],
+ "nervi-intercostales": [
+  "rueckenmark-2",
+  "nerven-rumpf-3",
+  "nerven-oberarm-hinten-1",
+  "nerven-oberarm-1",
+  "nerven-koerper-hinten-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "nervi-olfactorii": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "nervi-spinales": [
+  "rueckenmark-2",
+  "nerven-koerper-hinten-2",
+  "nerven-rumpf-3",
+  "nerven-koerper-vorn-2",
+  "nerven-oberschenkel-1",
+  "nerven-kopf-1"
+ ],
+ "nervus-abducens": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2"
+ ],
+ "nervus-accessorius": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2",
+  "nerven-rumpf-1",
+  "nerven-koerper-hinten-2",
+  "nerven-koerper-vorn-2",
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1"
+ ],
+ "nervus-axillaris": [
+  "nerven-oberarm-hinten-1",
+  "nerven-oberarm-1",
+  "nerven-rumpf-1",
+  "nerven-koerper-hinten-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "nervus-facialis": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2",
+  "nerven-rumpf-1",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "nervus-femoralis": [
+  "nerven-oberschenkel-1",
+  "nerven-koerper-vorn-2",
+  "nerven-oberschenkel-hinten-1",
+  "nerven-rumpf-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "nervus-fibularis-communis": [
+  "nerven-unterschenkel-1",
+  "nerven-wade-1",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-1",
+  "nerven-oberschenkel-hinten-1",
+  "nerven-fuss-sohle-1",
+  "nerven-oberschenkel-1"
+ ],
+ "nervus-glossopharyngeus": [
+  "nerven-gehirn-1",
+  "nerven-rumpf-1",
+  "nerven-kopf-2",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "nervus-hypoglossus": [
+  "nerven-gehirn-1",
+  "nerven-rumpf-1",
+  "nerven-kopf-2",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "nervus-ischiadicus": [
+  "nerven-oberschenkel-hinten-1",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-1",
+  "nerven-oberschenkel-1"
+ ],
+ "nervus-mandibularis": [
+  "nerven-kopf-2",
+  "nerven-rumpf-1",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "nervus-maxillaris": [
+  "nerven-kopf-2",
+  "nerven-koerper-vorn-2",
+  "nerven-rumpf-1"
+ ],
+ "nervus-medianus": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1",
+  "nerven-rumpf-1",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-1"
+ ],
+ "nervus-musculocutaneus": [
+  "nerven-oberarm-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-vorn-2",
+  "nerven-rumpf-1",
+  "nerven-koerper-hinten-2",
+  "nerven-oberarm-hinten-1"
+ ],
+ "nervus-obturatorius": [
+  "nerven-oberschenkel-1",
+  "nerven-oberschenkel-hinten-1",
+  "nerven-koerper-vorn-2",
+  "nerven-rumpf-1",
+  "nerven-koerper-hinten-2"
+ ],
+ "nervus-oculomotorius": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2"
+ ],
+ "nervus-ophthalmicus": [
+  "nerven-kopf-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "nervus-opticus": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "nervus-phrenicus": [
+  "nerven-rumpf-3",
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2",
+  "nerven-oberarm-1",
+  "nerven-oberarm-hinten-1"
+ ],
+ "nervus-radialis": [
+  "nerven-unterarm-1",
+  "nerven-oberarm-hinten-1",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-1",
+  "nerven-oberarm-1",
+  "nerven-rumpf-1",
+  "nerven-hand-1"
+ ],
+ "nervus-saphenus": [
+  "nerven-unterschenkel-1",
+  "nerven-oberschenkel-1",
+  "nerven-koerper-vorn-2",
+  "nerven-oberschenkel-hinten-1",
+  "nerven-wade-1",
+  "nerven-koerper-hinten-1",
+  "nerven-fuss-sohle-1"
+ ],
+ "nervus-tibialis": [
+  "nerven-fuss-sohle-1",
+  "nerven-wade-1",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-1",
+  "nerven-unterschenkel-1",
+  "nerven-oberschenkel-hinten-1"
+ ],
+ "nervus-trigeminus": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "nervus-trochlearis": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2"
+ ],
+ "nervus-ulnaris": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-oberarm-hinten-1",
+  "nerven-oberarm-1",
+  "nerven-rumpf-1",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-1"
+ ],
+ "nervus-vagus": [
+  "nerven-rumpf-3",
+  "nerven-gehirn-1",
+  "nerven-koerper-vorn-2",
+  "nerven-kopf-2",
+  "nerven-koerper-hinten-2"
+ ],
+ "nervus-vestibulocochlearis": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2"
+ ],
+ "oesophagus": [
+  "nerven-rumpf-2"
+ ],
+ "os-capitatum": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-coxae": [
+  "rueckenmark-2",
+  "nerven-oberschenkel-hinten-1",
+  "nerven-rumpf-1",
+  "nerven-oberschenkel-1",
+  "nerven-koerper-hinten-2",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-cuboideum": [
+  "nerven-fuss-sohle-1",
+  "nerven-wade-1",
+  "nerven-koerper-hinten-1",
+  "nerven-unterschenkel-1"
+ ],
+ "os-cuneiforme-intermedium": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-cuneiforme-laterale": [
+  "nerven-fuss-sohle-1",
+  "nerven-wade-1",
+  "nerven-koerper-hinten-1",
+  "nerven-unterschenkel-1"
+ ],
+ "os-cuneiforme-mediale": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-ethmoidale": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-frontale": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-hamatum": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-hyoideum": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-2"
+ ],
+ "os-lacrimale": [
+  "nerven-kopf-1"
+ ],
+ "os-lunatum": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-metacarpale-1": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "os-metacarpale-2": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "os-metacarpale-3": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-metacarpale-4": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-metacarpale-5": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-metatarsale-1": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1",
+  "nerven-wade-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "os-metatarsale-2": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1",
+  "nerven-wade-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "os-metatarsale-3": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1",
+  "nerven-wade-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "os-metatarsale-4": [
+  "nerven-fuss-sohle-1",
+  "nerven-wade-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-metatarsale-5": [
+  "nerven-fuss-sohle-1",
+  "nerven-wade-1",
+  "nerven-koerper-hinten-1",
+  "nerven-unterschenkel-1"
+ ],
+ "os-nasale": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-naviculare": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1",
+  "nerven-wade-1"
+ ],
+ "os-occipitale": [
+  "nerven-kopf-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-palatinum": [
+  "nerven-kopf-1"
+ ],
+ "os-parietale": [
+  "nerven-kopf-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-pisiforme": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-sacrum": [
+  "nerven-oberschenkel-hinten-1",
+  "nerven-oberschenkel-1",
+  "rueckenmark-1",
+  "nerven-rumpf-1",
+  "nerven-koerper-hinten-2",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-scaphoideum": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-sphenoidale": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-temporale": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "os-trapezium": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "os-trapezoideum": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "os-triquetrum": [
+  "nerven-hand-1",
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "os-zygomaticum": [
+  "nerven-kopf-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "patella": [
+  "nerven-unterschenkel-1",
+  "nerven-oberschenkel-1",
+  "nerven-koerper-vorn-1",
+  "nerven-wade-1",
+  "nerven-koerper-hinten-1",
+  "nerven-oberschenkel-hinten-1"
+ ],
+ "phalanx-distalis-manus-1": [
+  "nerven-hand-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "phalanx-distalis-manus-2": [
+  "nerven-hand-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "phalanx-distalis-manus-3": [
+  "nerven-hand-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "phalanx-distalis-manus-4": [
+  "nerven-hand-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-distalis-manus-5": [
+  "nerven-hand-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "phalanx-distalis-pedis-1": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1",
+  "nerven-wade-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "phalanx-distalis-pedis-2": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-distalis-pedis-3": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-distalis-pedis-4": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-distalis-pedis-5": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1"
+ ],
+ "phalanx-media-manus-2": [
+  "nerven-hand-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-media-manus-3": [
+  "nerven-hand-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "phalanx-media-manus-4": [
+  "nerven-hand-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-media-manus-5": [
+  "nerven-hand-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-media-pedis-2": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-media-pedis-3": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-media-pedis-4": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1"
+ ],
+ "phalanx-media-pedis-5": [
+  "nerven-fuss-sohle-1"
+ ],
+ "phalanx-proximalis-manus-1": [
+  "nerven-hand-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "phalanx-proximalis-manus-2": [
+  "nerven-hand-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-proximalis-manus-3": [
+  "nerven-hand-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "phalanx-proximalis-manus-4": [
+  "nerven-hand-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-proximalis-manus-5": [
+  "nerven-hand-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "phalanx-proximalis-pedis-1": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-wade-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "phalanx-proximalis-pedis-2": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-proximalis-pedis-3": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1"
+ ],
+ "phalanx-proximalis-pedis-4": [
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "phalanx-proximalis-pedis-5": [
+  "nerven-fuss-sohle-1",
+  "nerven-wade-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "plexus-brachialis": [
+  "rueckenmark-2",
+  "nerven-rumpf-3",
+  "nerven-oberarm-1",
+  "nerven-koerper-hinten-2",
+  "nerven-koerper-vorn-2",
+  "nerven-kopf-1"
+ ],
+ "plexus-cervicalis": [
+  "rueckenmark-2",
+  "nerven-kopf-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "plexus-lumbosacralis": [
+  "rueckenmark-2",
+  "nerven-rumpf-3",
+  "nerven-koerper-vorn-2",
+  "nerven-oberschenkel-1",
+  "nerven-koerper-hinten-2",
+  "nerven-oberschenkel-hinten-1"
+ ],
+ "pons": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2",
+  "nerven-koerper-vorn-2"
+ ],
+ "radius": [
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-hand-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "scapula": [
+  "nerven-oberarm-hinten-1",
+  "nerven-oberarm-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "sclera": [
+  "nerven-gehirn-1",
+  "nerven-kopf-2"
+ ],
+ "talus": [
+  "nerven-wade-1",
+  "nerven-fuss-sohle-1",
+  "nerven-unterschenkel-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "tibia": [
+  "nerven-unterschenkel-1",
+  "nerven-wade-1",
+  "nerven-koerper-vorn-1",
+  "nerven-koerper-hinten-1",
+  "nerven-fuss-sohle-1"
+ ],
+ "trachea": [
+  "nerven-rumpf-1"
+ ],
+ "tractus-opticus": [
+  "nerven-gehirn-1"
+ ],
+ "truncus-sympathicus": [
+  "rueckenmark-2",
+  "nerven-rumpf-3",
+  "nerven-koerper-vorn-2",
+  "nerven-koerper-hinten-2",
+  "nerven-kopf-1",
+  "nerven-oberschenkel-1"
+ ],
+ "ulna": [
+  "nerven-unterarm-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1",
+  "nerven-hand-1",
+  "nerven-oberarm-hinten-1"
+ ],
+ "vertebra-c1": [
+  "nerven-kopf-1",
+  "rueckenmark-1",
+  "nerven-rumpf-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "vertebra-c2": [
+  "nerven-kopf-1",
+  "rueckenmark-1",
+  "nerven-rumpf-1",
+  "nerven-koerper-hinten-1"
+ ],
+ "vertebra-c3": [
+  "nerven-kopf-1",
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1"
+ ],
+ "vertebra-c4": [
+  "nerven-kopf-1",
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-c5": [
+  "nerven-kopf-1",
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-c6": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-kopf-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-c7": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-l1": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-l2": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-l3": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-l4": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1",
+  "nerven-oberschenkel-1"
+ ],
+ "vertebra-l5": [
+  "rueckenmark-1",
+  "nerven-rumpf-1",
+  "nerven-oberschenkel-hinten-1",
+  "nerven-oberschenkel-1",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t1": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t10": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t11": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t12": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t2": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t3": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t4": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t5": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t6": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t7": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t8": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ],
+ "vertebra-t9": [
+  "rueckenmark-1",
+  "nerven-rumpf-3",
+  "nerven-koerper-hinten-1",
+  "nerven-koerper-vorn-1"
+ ]
+}
