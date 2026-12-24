@@ -1,6 +1,6 @@
 # Plan: »Anatomie« — the human body in layers
 
-Status 2026-12-24: steps 1 (1a and 1b) and 2 are built, step 3 is open. Curriculum references are the Thüringen drafts of 2026 (page = PDF page). Slug `anatomie`, because `koerper` is already the geometry sim.
+Status 2026-12-24: steps 1 (1a and 1b), 2 and 3 are built, step 4 is open. Curriculum references are the Thüringen drafts of 2026 (page = PDF page). Slug `anatomie`, because `koerper` is already the geometry sim.
 
 ## 1. Idea
 
@@ -29,7 +29,7 @@ A standing person in detailed pixel art, front and back. Students strip the laye
 
 **Muscles.** Counts in books range from about 600 to over 700, depending on what is counted as one. The rule here: every muscle that is visible in a view has a name, and every named muscle can be seen in at least one view. The whole-body view carries the large ones; face, hand, foot, neck and back get region views at four times the resolution for the small ones. The data file states how many are in, and the page shows that number honestly. Built: 167 muscles and muscle groups in 23 views with 110 layer pictures; tests check the rule in both directions. Tiny ones are left out (the muscles inside the larynx, tongue and throat, the ring muscles of the perineum); eye and ear muscles are in the tabs »Auge« and »Ohr«.
 
-**Organs: all** of the digestive, respiratory, urinary, circulatory, lymphatic, hormonal and nervous systems, the sense organs and the internal reproductive organs (see section 7).
+**Organs: all** of the digestive, respiratory, urinary, circulatory, lymphatic, hormonal and nervous systems, the sense organs and the internal reproductive organs (see section 7). Built in step 3: 110 organ parts in 33 views, 84 vessels in 19 views, 31 nerves and plexuses in 15 views (139 layer pictures). Reproductive organs are left out until step 6; the urethra is a short stump.
 
 Each entry: German name, Latin name, everyday name where there is one (Schienbein, Tibia), system, layer, region, one or two sentences on its job, for muscles also origin, insertion and movement (following the German textbooks where German and English sources swap origin and insertion). Two switches in the head: names »Alltag / Fachsprache« and class 6 / 8 / 10, which sets how many parts are labelled. Everything stays tappable.
 
@@ -50,6 +50,8 @@ Gaps found in the BodyParts3D parts list:
 - **No** ear ossicles, cochlea, eardrum, outer ear, menisci, cruciate ligaments, lymph nodes, sciatic nerve, thyroid gland: drawn by us, mostly in the detail views.
 - The coccyx is part of the sacrum mesh; `rendern.py` cuts it off at its narrowest point.
 - The teeth and the cartilage of ribs 8 to 10 are not in `partof`. The 28 teeth come from `isa` (no wisdom teeth), the cartilage is missing altogether.
+- **No** lungs (only the bronchi and vessels inside them), thyroid, parathyroids, parotid gland, tonsils, spinal cord, lymph nodes and lymph vessels: modelled by `organe_nachbau.py` from the neighbouring parts. It also splits the ventricles and the colon into named sections and fills the grooves between the liver segments.
+- **No** nerves except those of the eye socket, and gaps in the neck arteries and veins: modelled by `nerven_nachbau.py` as tubes along bones, muscles and vessels. Nerves are drawn thicker than they are. Fine skin nerves and the pelvic and genital nerves are left out.
 - The model is an adult man. Uterus, ovaries and the female pelvis are missing and are drawn by us.
 
 **Downloads need the user's OK first.** They stay outside the repo; only the finished pixel pictures and the scripts go in.
@@ -69,7 +71,7 @@ Gaps found in the BodyParts3D parts list:
 
 The ID picture does most of the work at runtime: exact tapping without polygons, highlighting a part, labels at its centre, search, the find game, and the test that no visible pixel is nameless.
 
-Sizes: whole body 256 × 640 (one pixel is about 2.7 mm), region views four times finer. Seven layers, front and back, plus about ten regions: planned 3 MB, limit 5 MB. The pictures are packed with zlib and unpacked in the browser: the skeleton with 17 views takes 0.2 MB, the muscles with 110 pictures 2.1 MB, loaded one view at a time.
+Sizes: whole body 256 × 640 (one pixel is about 2.7 mm), region views four times finer. Seven layers, front and back, plus about ten regions: planned 3 MB, limit 5 MB. The pictures are packed with zlib and unpacked in the browser: the skeleton with 17 views takes 0.2 MB, the muscles with 110 pictures 2.1 MB, organs, vessels and nerves with 139 pictures 2.7 MB, loaded one view at a time.
 
 **Style bar:** detailed, calm textbook look with clear light from the upper left, muscle fibres following the direction of pull, no gore, no flat colour areas. The skin layer shows a neutral person in sports clothes with a choice of skin tones.
 
@@ -138,7 +140,7 @@ Sound starts only after a tap, quietly, with a fixed upper limit. No hearing tes
 | 1a | sim frame, data format, layer engine (ID picture, tapping, labels, lens, highlight), drawn by code: **Auge** with »Linse und Bild« (5a), then **Ohr** with the way of hearing (5b). No download needed | eye, bench and ear work on touch and mouse; every visible pixel of eye and ear has a name; a complete ride from air to brain has been watched in the browser |
 | 1b | pipeline model → pixel art with the **skeleton**, front and back, plus skull, hand and foot as regions; all 206 bones named; »Finde es!« | bone test green, skeleton looked at in full size, total weight known |
 | 2 | muscles, whole body and eight regions, each in up to six layers; peel slider, X-ray lens, »Finde es!«; the 28 missing muscles modelled by us | name rule from section 3 tested |
-| 3 | organs, vessels, nerves; details **Herz**, **Lunge** | |
+| 3 | tab »Organe« (views in layers, »Finde es!«) with the working sheets **Herzschlag**, **Blutkreislauf**, **Atmen** and **Gasaustausch**; tab »Adern und Nerven« | name rule from section 3 tested; pressure curve, stroke volume, breath volume and diffusion tested as pure functions; all sheets seen in the browser |
 | 4 | Ellenbogen/Knie, Verdauung, Niere; Reaktionsrennen, Reise eines Blutkörperchens | |
 | 5 | Skelett zusammensetzen, Röntgen-Detektiv; class session, evaluation, Lexi tour, stations, print sheets with blank labels | |
 | 6 | Gehirn, Haut, Zahn, Knochen innen, Nervenzelle; reproductive organs as in section 7 | |

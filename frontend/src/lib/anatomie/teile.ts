@@ -1,7 +1,9 @@
 /** Alle Teile der Sim »Anatomie« zusammen, mit Namen und Suche. */
 import { AUGE_TEILE } from "./auge/teile";
 import { GEFAESSE } from "./gefaesse";
+import { HERZ_TEILE } from "./herz/teile";
 import { KNOCHEN, KNORPEL } from "./knochen";
+import { LUNGE_TEILE } from "./lunge/teile";
 import { BEGLEITER, MUSKELN } from "./muskeln";
 import { NERVEN } from "./nerven";
 import { OHR_TEILE } from "./ohr/teile";
@@ -9,7 +11,7 @@ import { ORGANE } from "./organe";
 import type { Region, System, Teil } from "./typen";
 import { ZAEHNE } from "./zaehne";
 
-export const TEILE: Teil[] = [...KNOCHEN, ...KNORPEL, ...ZAEHNE, ...AUGE_TEILE, ...OHR_TEILE, ...MUSKELN, ...BEGLEITER, ...ORGANE, ...GEFAESSE, ...NERVEN];
+export const TEILE: Teil[] = [...KNOCHEN, ...KNORPEL, ...ZAEHNE, ...AUGE_TEILE, ...OHR_TEILE, ...MUSKELN, ...BEGLEITER, ...ORGANE, ...GEFAESSE, ...NERVEN, ...LUNGE_TEILE, ...HERZ_TEILE];
 
 const NACH_ID = new Map(TEILE.map(t => [t.id, t]));
 export const teil = (id: string): Teil => NACH_ID.get(id)!;

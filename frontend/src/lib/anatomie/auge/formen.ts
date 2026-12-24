@@ -36,27 +36,32 @@ export function glatt(p: number[][], n = 6): number[][] {
 /** Ergebnis des letzten Treffers: v quer (−1…1), nx/ny Richtung quer, s Länge ab Anfang, l Gesamtlänge, quer in mm. */
 export const T = { v: 0, nx: 0, ny: 0, s: 0, l: 0, quer: 0, rand: 0 };
 
+// Beide Formen werden für jeden Bildpunkt gefragt: Zahlenfelder statt Punktlisten und keine Math.hypot-Aufrufe,
+// sonst dauert ein bewegtes Bild ein Mehrfaches.
+
 /** Dickes Band entlang einer Linie; Punkte sind [x, y, halbe Breite]. */
 export function band(punkte: number[][], rund = true) {
-  const p = rund ? glatt(punkte) : punkte;
-  const lang = [0];
-  for (let i = 1; i < p.length; i++) lang.push(lang[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
-  const w = Math.max(...p.map(q => q[2]));
-  const x0 = Math.min(...p.map(q => q[0])) - w, x1 = Math.max(...p.map(q => q[0])) + w;
-  const y0 = Math.min(...p.map(q => q[1])) - w, y1 = Math.max(...p.map(q => q[1])) + w;
+  const p = rund ? glatt(punkte) : punkte, n = p.length;
+  const X = Float64Array.from(p, q => q[0]), Y = Float64Array.from(p, q => q[1]), W = Float64Array.from(p, q => q[2]);
+  const lang = new Float64Array(n);
+  for (let i = 1; i < n; i++) lang[i] = lang[i - 1] + Math.hypot(X[i] - X[i - 1], Y[i] - Y[i - 1]);
+  const w = Math.max(...W);
+  const x0 = Math.min(...X) - w, x1 = Math.max(...X) + w, y0 = Math.min(...Y) - w, y1 = Math.max(...Y) + w;
   return (x: number, y: number): boolean => {
     if (x < x0 || x > x1 || y < y0 || y > y1) return false;
     let best = 1;
     let treffer = false;
-    for (let i = 1; i < p.length; i++) {
-      const a = p[i - 1], b = p[i], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1e-9;
-      const t = klemme(((x - a[0]) * dx + (y - a[1]) * dy) / l2);
-      const ex = x - a[0] - dx * t, ey = y - a[1] - dy * t, d = Math.hypot(ex, ey), h = a[2] + (b[2] - a[2]) * t;
-      if (d > h || d / h >= best) continue;
+    for (let i = 1; i < n; i++) {
+      const ax = X[i - 1], ay = Y[i - 1], dx = X[i] - ax, dy = Y[i] - ay, l2 = dx * dx + dy * dy || 1e-9;
+      const t = klemme(((x - ax) * dx + (y - ay) * dy) / l2);
+      const ex = x - ax - dx * t, ey = y - ay - dy * t, d2 = ex * ex + ey * ey, h = W[i - 1] + (W[i] - W[i - 1]) * t;
+      if (d2 > h * h) continue;
+      const d = Math.sqrt(d2);
+      if (d / h >= best) continue;
       best = d / h; treffer = true;
       const seite = dx * ey - dy * ex < 0 ? -1 : 1, l = Math.sqrt(l2);
       T.v = seite * best; T.quer = seite * d; T.nx = -dy / l; T.ny = dx / l;
-      T.s = lang[i - 1] + l * t; T.l = lang[lang.length - 1]; T.rand = h - d;
+      T.s = lang[i - 1] + l * t; T.l = lang[n - 1]; T.rand = h - d;
     }
     return treffer;
   };
@@ -64,25 +69,34 @@ export function band(punkte: number[][], rund = true) {
 
 /** Geschlossene Fläche; ein Treffer liefert in T.rand den Abstand zum Rand und in T.nx/ny die Richtung dorthin. */
 export function flaeche(punkte: number[][], rund = true) {
-  const p = rund ? glatt([...punkte, punkte[0]], 5) : [...punkte, punkte[0]];
-  const x0 = Math.min(...p.map(q => q[0])), x1 = Math.max(...p.map(q => q[0]));
-  const y0 = Math.min(...p.map(q => q[1])), y1 = Math.max(...p.map(q => q[1]));
+  const p = rund ? glatt([...punkte, punkte[0]], 5) : [...punkte, punkte[0]], n = p.length;
+  const X = Float64Array.from(p, q => q[0]), Y = Float64Array.from(p, q => q[1]);
+  const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+  /** Kante zuletzt: Der nächste Bildpunkt hat fast immer dieselbe, dann fallen die meisten anderen sofort weg. */
+  let zuletzt = 1;
   return (x: number, y: number): boolean => {
     if (x < x0 || x > x1 || y < y0 || y > y1) return false;
     let drin = false;
-    for (let i = 1; i < p.length; i++) {
-      const a = p[i - 1], b = p[i];
-      if ((a[1] > y) !== (b[1] > y) && x < a[0] + ((y - a[1]) * (b[0] - a[0])) / (b[1] - a[1])) drin = !drin;
+    for (let i = 1; i < n; i++) {
+      const ay = Y[i - 1], by = Y[i];
+      if ((ay > y) !== (by > y) && x < X[i - 1] + ((y - ay) * (X[i] - X[i - 1])) / (by - ay)) drin = !drin;
     }
     if (!drin) return false;
-    let best = Infinity;
-    for (let i = 1; i < p.length; i++) {
-      const a = p[i - 1], b = p[i], dx = b[0] - a[0], dy = b[1] - a[1];
-      const t = klemme(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1e-9));
-      const ex = a[0] + dx * t - x, ey = a[1] + dy * t - y, d = Math.hypot(ex, ey);
-      if (d < best) { best = d; T.nx = ex / (d || 1); T.ny = ey / (d || 1); }
+    let best = Infinity, nahe = zuletzt;
+    for (let k = 0; k < n; k++) {
+      const i = k || zuletzt, ax = X[i - 1], ay = Y[i - 1], bx = X[i], by = Y[i];
+      // Schon der Kasten um die Kante liegt weiter weg als die beste bisher
+      const kx = ax < bx ? (x < ax ? ax - x : x > bx ? x - bx : 0) : x < bx ? bx - x : x > ax ? x - ax : 0;
+      const ky = ay < by ? (y < ay ? ay - y : y > by ? y - by : 0) : y < by ? by - y : y > ay ? y - ay : 0;
+      if (kx * kx + ky * ky >= best) continue;
+      const dx = bx - ax, dy = by - ay;
+      const t = klemme(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1e-9));
+      const ex = ax + dx * t - x, ey = ay + dy * t - y, d2 = ex * ex + ey * ey;
+      if (d2 < best) { best = d2; nahe = i; T.nx = ex; T.ny = ey; }
     }
-    T.rand = best;
+    zuletzt = nahe;
+    T.rand = Math.sqrt(best);
+    T.nx /= T.rand || 1; T.ny /= T.rand || 1;
     return true;
   };
 }
@@ -94,7 +108,7 @@ export function zellen(x: number, y: number, g: number) {
   Z.d1 = Z.d2 = 1e9;
   for (let j = cy - 1; j <= cy + 1; j++) for (let i = cx - 1; i <= cx + 1; i++) {
     const kx = (i + 0.15 + 0.7 * zufall(i, j)) * g, ky = (j + 0.15 + 0.7 * zufall(j + 91, i)) * g;
-    const d = Math.hypot(x - kx, y - ky);
+    const d = Math.sqrt((x - kx) ** 2 + (y - ky) ** 2);
     if (d < Z.d1) { Z.d2 = Z.d1; Z.d1 = d; Z.dx = x - kx; Z.dy = y - ky; Z.h = zufall(i + 7, j + 13); }
     else if (d < Z.d2) Z.d2 = d;
   }
