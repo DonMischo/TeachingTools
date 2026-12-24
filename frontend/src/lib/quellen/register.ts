@@ -150,6 +150,7 @@ export const REGISTER: WerkzeugQuellen[] = [
     slug: "baum", name: "🌳 Baumleben",
     eintraege: [
       { quelle: "Wikimedia Commons", urheber: "verschiedene (Nachweis an jedem Bild)", lizenz: "gemeinfrei, CC0, CC BY, CC BY-SA", url: "https://commons.wikimedia.org/", verwendung: "30 Baumfotos (Wikidata-Hauptbild je Art), verkleinert; Urheber und Lizenz in src/lib/baum/credits.ts und unter jedem Bild" },
+      { quelle: "three.js", urheber: "three.js authors", lizenz: "MIT", url: "https://github.com/mrdoob/three.js", verwendung: "3D-Bühne des Lebenslaufs; AgX-Tonwertkurve nach der Fassung in three.js (Näherung von Benjamin Wrensch, Matrizen nach Filament). Alle Texturen und Geräusche werden im Browser gerechnet" },
     ],
     literatur: [
       "Runions, A., Lane, B. & Prusinkiewicz, P. (2007): Modeling trees with a space colonization algorithm. Eurographics Workshop on Natural Phenomena.",
@@ -157,6 +158,7 @@ export const REGISTER: WerkzeugQuellen[] = [
       "Weber, J. & Penn, J. (1995): Creation and rendering of realistic trees. SIGGRAPH 1995.",
       "Renton, M., Guédon, Y., Godin, C. & Costes, E. (2006): Similarities and gradients in growth unit branching patterns during ontogeny in Fuji apple trees: a stochastic approach. Journal of Experimental Botany 57.",
       "Shinozaki, K. et al. (1964): A quantitative analysis of plant form — the pipe model theory. Japanese Journal of Ecology 14.",
+      "Strahler, A. N. (1957): Quantitative analysis of watershed geomorphology. Transactions of the American Geophysical Union 38 (Astordnungen der Fraktal-Ansicht).",
     ],
   },
   {

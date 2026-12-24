@@ -48,6 +48,18 @@
           "achte": "Halte mit »Pause« an, wenn die Blätter zu sehen sind. Welche Jahreszeit zeigt das Bild gerade?"
         },
         {
+          "id": "film",
+          "titel": "Das Leben als Film",
+          "text": "Der Knopf »Baumleben als Film« erzählt das ganze Leben in gut zwei Minuten. Mit der Maus kannst du den Baum dabei drehen.",
+          "achte": "Schau bis zum Schluss. Was wächst am Ende dort, wo der alte Baum lag?"
+        },
+        {
+          "id": "fraktal",
+          "titel": "Baum im Baum",
+          "text": "»Fraktal« färbt die Äste nach ihrer Ordnung. Dünne Triebe haben die Ordnung 1, der Stamm hat die höchste.",
+          "achte": "Klicke auf »Tiefer hinein«. Woran erkennst du noch, dass du nur einen Ast siehst und keinen ganzen Baum?"
+        },
+        {
           "id": "ringe",
           "titel": "Jahresringe lesen",
           "text": "Jeder Jahresring ist eine Schicht Holz, die das Kambium in einem Jahr gebildet hat. Wie breit er wird, hängt vom Jahr ab.",

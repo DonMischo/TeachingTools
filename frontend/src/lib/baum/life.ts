@@ -2,6 +2,7 @@
 /* eslint-disable */
 // Baumleben: aus der eigenständigen Fassung übernommen, ungeprüftes JavaScript.
 import { BL } from "./bl";
+import { ansicht, drehbuch, filmBei, filmlaenge, groesseBei, totBei } from "./drei/lage";
 /* Lebenslauf: das ganze Baumleben wird beim Ändern der Parameter vorausberechnet; die Zeitleiste spielt es ab. */
 BL.Life = (function () {
   const SPECIES = {
@@ -74,6 +75,14 @@ BL.Life = (function () {
   // speed 0 = Jahreszeiten (ein Jahr dauert YEAR_S Sekunden), sonst Jahre pro Sekunde bei fester Jahreszeit
   let speed = BL.store.get("lifeSpeed", 0), real = BL.store.get("lifeReal", true), dayOn = BL.store.get("lifeDay", true);
   let dayT = 10 / 24, acc = 0, sFix = 0, sunXNow = -.6, fgCv, fgCtx, phX = 0, phP = 0, lastFlow = 0;
+  // Darstellung: "natur" und "fraktal" zeigt die 3D-Bühne (drei/szene.ts, erst bei Bedarf geladen), "schema" die Zeichnung.
+  // Ohne WebGL 2 übernimmt die Zeichnung auch »Natürlich«.
+  let bild = BL.store.get("lifeBild", real ? "natur" : "schema"), an3 = { wurzeln: false, stroeme: false, pilze: true, bewohner: false, mass: true, ...BL.store.get("lifeAn", {}) };
+  let drei = null, laedt = false, kann3d = true, tiefe = 0, film = null, lauf = 0, ton = false, dimension = null, langsam = false, sah = true;
+  real = bild !== "schema";
+  const in3d = () => kann3d && bild !== "schema";
+  // Die Offline-Datei hängt alle Simulationen zugleich ein und blendet sie nur aus: Unsichtbar wird weder gebaut noch gezeichnet
+  const sichtbar = () => !root.hidden && root.getClientRects().length > 0;
   const YEAR_S = 20, DAY_S = 36, SEASON_AT = [.1, .35, .63, .85];
   const frac = x => ((x % 1) + 1) % 1;
   // Beim Springen über Jahre und beim Ziehen am Regler bleibt die Jahreszeit stehen
@@ -220,7 +229,7 @@ BL.Life = (function () {
     colors.dark = true; // alle Farbthemen der TeachingTools sind dunkel
   }
   function draw() {
-    if (!ctx) return;
+    if (!ctx || in3d()) return;
     const S = sim.S, st = stageAt(t), a = Math.max(0, Math.floor(t)), y = sim.years[Math.min(a, sim.years.length - 1)];
     const season = frac(t), groundY = Hc * .72;
     // Maßstab: kleine Pflanzen groß zeigen, große Bäume ganz
@@ -674,11 +683,98 @@ BL.Life = (function () {
     }
   }
 
+  // ---------- 3D-Bühne ----------
+  const saisonJetzt = () => film ? film.bild.saison : frac(t);
+  const zeitText = (dead, a) => t < 0 ? "Herbst vor der Keimung" : dead ? `${Math.floor(t - sim.deathAge)} Jahre nach dem Tod` : `Jahr ${a} · ${seasonName(saisonJetzt())}`;
+  function lage3d() {
+    const y = sim.years[BL.clamp(Math.floor(t), 0, sim.deathAge)], g = groesseBei(sim, t);
+    return { art: params.sp, seed: params.seed, licht: params.light, endDurchmesser: sim.years[sim.deathAge].D / 100, t, ...g, tot: totBei(sim, t), saison: saisonJetzt(),
+      stunde: film ? film.bild.stunde : dayOn ? dayT * 24 : 13.5, ereignis: t >= 0 ? y.ev : null };
+  }
+  // Fraktal lohnt sich erst, wenn der Baum Äste hat
+  const fraktalGeht = () => t >= 3 && stageAt(t) <= 5;
+  function ansicht3d() {
+    if (film) return film.bild.szene.ansicht.fraktal ? { ...film.bild.szene.ansicht, tiefe: Math.min(film.bild.szene.ansicht.tiefe, Math.ceil(film.bild.anteil * 3.4)) } : film.bild.szene.ansicht;
+    const f = bild === "fraktal" && fraktalGeht();
+    // Keimung spielt sich im Boden ab: Das Profil öffnet sich von selbst
+    return ansicht({ ...an3, wurzeln: !f && (an3.wurzeln || (t >= -.1 && t < 1)), stroeme: !f && an3.stroeme, fraktal: f, tiefe: f ? tiefe : 0 });
+  }
+  // Die gefundene Güte gilt nur für diese Browsersitzung: Ein einzelner schlechter Tag soll das Gerät nicht festlegen
+  let kleiner = () => {};
+  function merkeGuete(g) { try { if (g != null) sessionStorage.setItem("hp_baum_guete", String(g)); const w = sessionStorage.getItem("hp_baum_guete"); return w == null ? null : +w; } catch { return g ?? null; } }
+  function starte3d() {
+    if (drei || laedt || !in3d() || !sichtbar()) return;
+    const box = BL.$("#lf-box"), meins = lauf, wahl = /[?&]guete=([012])/.exec(location.search), takt = /[?&]takt\b/.test(location.search); laedt = true;
+    const start = wahl ? +wahl[1] : merkeGuete() ?? (matchMedia("(pointer: coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4 ? 1 : 2);
+    const scheitert = e => { if (meins !== lauf) return; laedt = false; console.error(e); ohne3d(); };
+    import("./drei/szene").then(m => {
+      // Die neue Bühne entsteht unsichtbar; beim Umbau läuft die alte weiter, bis die neue fertig ist
+      const baue = async guete => {
+        if (meins !== lauf || !root.isConnected) return;
+        laedt = true; const neu = new m.BaumSzene(box, { guete, vonHand: takt });
+        try { neu.zeige(lage3d(), ansicht3d()); await neu.vorbereiten(); } catch (e) { neu.entsorge(); throw e; }
+        if (meins !== lauf) return neu.entsorge();
+        laedt = false; if (!root.isConnected || !in3d()) return neu.entsorge();
+        if (drei) { neu.winkel = drei.winkel; neu.neigung = drei.neigung; neu.zoom = drei.zoom; weg3d(); }
+        drei = neu; drei.film = !!film; if (ton) drei.klang.schalte(true);
+        drei.onLangsam = () => { if (!laedt) langsam = true; }; drei.onVerloren = () => ohne3d();
+        kleiner = () => { merkeGuete(guete - 1); baue(guete - 1).catch(scheitert); };
+        if (takt) window.hpBaum = { szene: drei, setze: (nt, st) => { t = nt; holdSeason(); if (st != null) dayT = st / 24; render(); }, takt: dt => { schritt(dt); }, film: sek => { if (!film) filmAn(); film.sek = sek; } };
+        BL.$("#lf-lade").hidden = true;
+      };
+      return baue(start);
+    }).catch(scheitert);
+  }
+  function weg3d() { drei?.entsorge(); drei = null; }
+  // Kein WebGL 2 oder Grafik verloren: Die Zeichnung springt ein
+  function ohne3d() { kann3d = false; weg3d(); filmAus(); BL.$("#lf-lade").hidden = true; stelleUm(); }
+  function stelleUm() {
+    const d = in3d(); BL.$("#lf-box").dataset.drei = d; cv.hidden = d; BL.$("#lf-hud").hidden = !d; BL.$("#lf-film").disabled = !kann3d;
+    if (d) starte3d(); else if (drei) weg3d();
+    BL.$("#lf-lade").hidden = !d || !!drei;
+    BL.$("#lf-flow").checked = d ? an3.stroeme : showFlow; BL.$("#lf-myc").checked = d ? an3.pilze : showMyc;
+    for (const [id, k] of [["#lf-wurz", "wurzeln"], ["#lf-gast", "bewohner"], ["#lf-mass", "mass"]]) { BL.$(id).checked = d ? an3[k] : true; BL.$(id).disabled = !d; }
+    BL.$$("#lf-style button").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.r === bild)); if (b.dataset.r === "fraktal") b.disabled = !kann3d; });
+    resize();
+  }
+  function hud() {
+    if (!drei) return;
+    const st = stageAt(t), a = Math.max(0, Math.floor(t)), y = sim.years[Math.min(a, sim.deathAge)], an = ansicht3d(), dead = st >= 6;
+    const setze = (id, html) => { const e = BL.$(id); if (e._h !== html) { e._h = html; e.innerHTML = html; } e.hidden = !html; };
+    setze("#lf-hudzeit", film ? "" : `<b>${STAGES[st].n}</b><span>${zeitText(dead, a)}</span>`);
+    setze("#lf-hudev", !film && y.ev && t >= 0 && st <= 5 && !an.fraktal ? `<span data-gut="${y.ev === "nass" || y.ev === "nachbar"}">${EVENT_TXT[y.ev].split(":")[0]}</span>` : "");
+    setze("#lf-text", film ? film.bild.szene.text : bild === "fraktal" && !an.fraktal ? (dead ? "Die Fraktal-Ansicht zeigt nur lebende Bäume. Geh auf der Zeitleiste zurück." : "Noch keine Äste: Die Fraktal-Ansicht beginnt im dritten Jahr.") : "");
+    BL.$("#lf-filmleiste").hidden = !film; if (film) BL.$("#lf-filmweg").style.width = Math.min(100, film.sek / film.laenge * 100) + "%";
+    if (!an.fraktal || !drei.ordnung) return setze("#lf-legende", "");
+    const o = drei.ordnung, x = drei.ausschnitte[Math.min(an.tiefe, drei.ausschnitte.length - 1)], n = o.zahl.length;
+    if (!dimension || dimension.o !== o) dimension = { o, d: null };
+    if (dimension.d == null && !playing && !film) dimension.d = drei.dimension();
+    setze("#lf-legende", `<b>${an.tiefe ? "Ein Ast, betrachtet wie ein Baum" : "Der Baum als Fraktal"}</b>
+      <p>${an.tiefe ? `Ausschnitt ${an.tiefe}: ${BL.fmt(x.laenge, x.laenge < 3 ? 1 : 0)} m lang, ${BL.fmt(x.knoten)} Triebstücke. Gleiche Gestalt, kleinerer Maßstab.` : "Eine Regel für alle Größen: Triebe wachsen ins freie Licht und verzweigen sich. Darum gleicht jeder Ast dem ganzen Baum."}</p>
+      <table>${film ? "" : "<tr><th>Ordnung</th><th>Anzahl</th><th>mittlere Länge</th></tr>"}${o.zahl.map((z, i) => [z, i]).filter(([z]) => z > 0).reverse().map(([z, i]) => `<tr><td><i style="background:${drei.farben[Math.min(i, 7)]}"></i>${i + 1}${i + 1 === n ? " (Stamm)" : i ? "" : " (Triebe)"}</td><td>${BL.fmt(z)}</td><td>${BL.fmt(o.laenge[i], o.laenge[i] < 3 ? 1 : 0)} m</td></tr>`).join("")}</table>
+      ${film ? "" : `<p>Je Ordnung etwa <b>${BL.fmt(o.verhaeltnis, 1)}-mal</b> so viele Äste.${dimension.d ? ` Fraktale Dimension <b>${BL.fmt(dimension.d, 2)}</b>: ${dimension.d < 2 ? "mehr als eine Linie (1), weniger als eine Fläche (2)" : "mehr als eine Fläche (2), weniger als ein Körper (3)"}.` : ""}</p>
+      <div class="row"><button class="btn" data-tief="1" ${an.tiefe >= drei.ausschnitte.length - 1 ? "disabled" : ""}>Tiefer hinein</button><button class="btn" data-tief="-1" ${an.tiefe ? "" : "disabled"}>Zurück</button></div>`}`);
+  }
+  // Film: das ganze Leben in gut zwei Minuten, Alter und Jahreszeit auf getrennten Uhren
+  function filmAn() {
+    if (bild === "schema") { bild = "natur"; BL.store.set("lifeBild", bild); stelleUm(); }
+    playing = false; syncPlay(); const szenen = drehbuch(sim, { reif: sim.S.fruit, name: sim.S.name, nadel: sim.S.conifer, grund: sim.cause });
+    film = { szenen, laenge: filmlaenge(szenen), sek: 0, zu: t, halt: false, bild: filmBei(szenen, 0) }; t = film.bild.t; BL.$("#lf-film").textContent = "Film beenden"; BL.$("#lf-halt").textContent = "Pause"; BL.$("#lf-halt").hidden = false; if (drei) { drei.film = true; drei.zurueck(); }
+  }
+  function filmAus(ende) { if (!film) return; const zu = film.zu; film = null; if (drei) drei.film = false; if (!ende) t = zu; holdSeason(); BL.$("#lf-film").textContent = "Baumleben als Film"; BL.$("#lf-halt").hidden = true; render(); }
+  /** Ein Zeitschritt der 3D-Bühne; roh = echte Bilddauer, daran misst die Bühne ihre Auflösung */
+  function schritt(dt, roh = dt) {
+    if (film && drei) { if (!film.halt) film.sek += dt; film.bild = filmBei(film.szenen, film.sek); t = Math.min(film.bild.t, sim.end); if (film.bild.ende) { t = sim.end - 1 + film.bild.saison; filmAus(true); } }
+    if (!drei) return;
+    drei.gaeste = currentDwellers(stageAt(t)); drei.zeige(lage3d(), ansicht3d()); drei.schritt(roh); hud();
+    if (langsam) { langsam = false; kleiner(); }
+  }
+
   // ---------- Seitenleiste ----------
   function updatePanel() {
     const st = stageAt(t), a = Math.max(0, Math.floor(t)), y = sim.years[Math.min(a, sim.deathAge)], S = sim.S;
     const alive = st >= 1 && st <= 5, dead = st >= 6;
-    const timeTxt = t < 0 ? "Herbst vor der Keimung" : dead ? `${Math.floor(t - sim.deathAge)} Jahre nach dem Tod` : `Jahr ${a} · ${seasonName(t)}`;
+    const timeTxt = zeitText(dead, a);
     BL.$("#lf-time").textContent = timeTxt;
     BL.$("#lf-stage").textContent = STAGES[st].n;
     BL.$("#lf-stagetxt").textContent = st === 1 ? STAGES[1].d + " " + S.germ : st === 6 && a === sim.deathAge + 0 ? STAGES[6].d : STAGES[st].d;
@@ -733,10 +829,9 @@ BL.Life = (function () {
     const evs = sim.years.filter(y2 => y2.ev && y2.a <= Math.min(a, sim.deathAge)).slice(-6).reverse();
     BL.$("#lf-events").innerHTML = evs.length ? evs.map(e => `<li><span class="num">Jahr ${e.a}</span> ${EVENT_TXT[e.ev]}</li>`).join("") : `<li class="note">Noch keine besonderen Jahre.</li>`;
     BL.$("#lf-slider").value = Math.floor(t);
-    const si = Math.floor(frac(t) * 4);
+    const si = Math.floor(saisonJetzt() * 4);
     BL.$$("#lf-season button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === si)));
-    BL.$$("#lf-style button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.r === "1") === real)));
-    BL.$("#lf-day").disabled = !real;
+    BL.$("#lf-day").disabled = bild === "schema";
   }
   const fmtL = v => v > 10000 ? BL.fmt(v / 1000, 0) + " m³" : v > 1000 ? BL.fmt(v / 1000, 1) + " m³" : BL.fmt(v, v < 10 ? 2 : 0) + " L";
   const fmtKg = v => v < 1 ? BL.fmt(v * 1000) + " g" : v > 1000 ? BL.fmt(v / 1000, 2) + " t" : BL.fmt(v, 1) + " kg";
@@ -759,15 +854,40 @@ BL.Life = (function () {
   #lf-dwell { display: grid; gap: 8px } #lf-dwell ul, #lf-events { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 3px; font-size: .9rem }
   .rings { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px; align-items: center }
   @media (max-width: 480px) { .rings { grid-template-columns: minmax(0, 1fr) } }
+  #lf-box { height: clamp(340px, min(50vw, 66vh), 700px) }
+  #lf-box:fullscreen { height: 100vh; max-height: none; border: 0; border-radius: 0 }
+  .b3-bild { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; outline-offset: -3px } .b3-bild:active { cursor: grabbing }
+  .b3-schicht { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+  .b3-schild { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: .8rem; color: #f6f1e6; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 8px rgba(0, 0, 0, .5) }
+  .b3-klein, .b3-mass { margin-left: -1.6em; margin-top: -1.2em; font-family: var(--mono) } .b3-mass { font-size: .95rem; font-weight: 700 }
+  .b3-schicht-name { font-weight: 600; margin-top: -.7em }
+  .b3-gas { font-family: var(--mono); font-weight: 700; font-size: .95rem }
+  .b3-gast { font-size: 1.25rem; margin: -1em 0 0 -.95em; width: 1.9em; height: 1.9em; display: grid; place-items: center; border-radius: 50%; background: rgba(12, 18, 14, .5); border: 1px solid rgba(255, 255, 255, .35); pointer-events: auto; text-shadow: none }
+  #lf-hud { position: absolute; inset: 0; z-index: 2; pointer-events: none; color: #f6f1e6; font-size: .9rem } #lf-hud button { pointer-events: auto }
+  #lf-hud .btn { background: rgba(12, 18, 14, .62); color: #f6f1e6; border-color: rgba(255, 255, 255, .28) } #lf-hud .btn:hover { border-color: #fff }
+  #lf-hudlinks { position: absolute; left: 14px; top: 12px; display: grid; gap: 6px; justify-items: start; text-shadow: 0 1px 4px rgba(0, 0, 0, .8) }
+  #lf-hudzeit b { display: block; font-size: 1.15rem } #lf-hudev span { background: rgba(120, 34, 18, .78); padding: 3px 10px; border-radius: 6px; text-shadow: none } #lf-hudev span[data-gut="true"] { background: rgba(20, 70, 110, .78) }
+  #lf-hudrechts { position: absolute; right: 12px; top: 12px; display: flex; gap: 6px } #lf-hudrechts .btn { min-width: 38px; padding: 6px 9px }
+  #lf-legende { position: absolute; right: 12px; bottom: 12px; width: min(300px, 62%); max-height: calc(100% - 70px); overflow: auto; pointer-events: auto; background: rgba(8, 12, 26, .72); border: 1px solid rgba(255, 255, 255, .16); border-radius: 10px; padding: 12px 14px; font-size: .82rem; display: grid; gap: 8px }
+  #lf-legende[hidden], #lf-text[hidden] { display: none } #lf-legende b { font-size: .92rem } #lf-legende td, #lf-legende th { text-align: left; padding: 1px 10px 1px 0; font-variant-numeric: tabular-nums; font-weight: 400 } #lf-legende i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px }
+  #lf-text { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); width: min(760px, 88%); text-align: center; font-size: clamp(1rem, 2vw, 1.4rem); font-weight: 600; text-wrap: balance; text-shadow: 0 1px 3px rgba(0, 0, 0, .95), 0 0 22px rgba(0, 0, 0, .85) }
+  #lf-filmleiste { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, .18) } #lf-filmweg { display: block; height: 100%; width: 0; background: #e8c066 }
+  @media (max-width: 640px) {
+    .timeline { grid-template-columns: minmax(0, 1fr) } #lf-stages { font-size: .6rem; hyphens: auto }
+    #lf-box { height: clamp(420px, 62vh, 560px) }
+    #lf-legende { left: 8px; right: 8px; bottom: 8px; width: auto; padding: 9px 12px; gap: 6px } #lf-legende table { display: none }
+  }
+  #lf-lade { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; color: #f6f1e6; background: #10180f; font-size: 1.1rem }
   details.panel > summary { cursor: pointer; font-family: var(--display); font-size: 1.1rem }
   details.panel[open] > summary { margin-bottom: 10px }
   `;
   function init(el) {
-    root = el; readColors();
+    weg3d(); lauf++; film = null; ton = false; laedt = false; root = el; readColors();
+    try { kann3d = !!document.createElement("canvas").getContext("webgl2"); } catch { kann3d = false; }
     BL.addStyle(CSS);
     root.innerHTML = `
       <div class="stack"><h2>Lebenslauf eines Baumes</h2>
-        <p class="lead">Vom Samen bis zum Humus: Wähle Baumart und Standort und lass ein ganzes Baumleben ablaufen. Dürrejahre, Mastjahre und Stürme sind im Jahresring abzulesen. Blaue Punkte zeigen Wasser im Xylem, gelbe Punkte Zucker im Phloem.</p></div>
+        <p class="lead">Vom Samen bis zum Humus: Wähle Baumart und Standort und lass ein ganzes Baumleben ablaufen. Der Baum wächst nach einer Regel, die sich in jedem Ast wiederholt: Schalte auf »Fraktal« und tauche hinein. Dürrejahre, Mastjahre und Stürme sind im Jahresring abzulesen. Bei den Stoffströmen steht Blau für Wasser im Xylem, Gelb für Zucker im Phloem.</p></div>
       <div class="panel life-ctrl">
         <label>Baumart <select id="lf-sp">${Object.entries(SPECIES).map(([k, s]) => `<option value="${k}">${s.name}</option>`).join("")}</select></label>
         <label>Standort <select id="lf-light"><option value="0">Freistand</option><option value="1">Waldrand</option><option value="2">im Wald (Unterstand)</option></select></label>
@@ -775,15 +895,21 @@ BL.Life = (function () {
         <label class="slider" style="min-width:min(100%,330px)">Niederschlag <input type="range" id="lf-rain" min="400" max="1400" step="50"><output id="lf-rain-o"></output></label>
         <button class="btn" id="lf-seed" title="Andere Wetterabfolge">Neues Wetter</button>
       </div>
+      <div class="canvas-box" id="lf-box"><canvas id="lf-cv" aria-label="Baum im Zeitverlauf"></canvas>
+        <div id="lf-hud" hidden><div id="lf-hudlinks"><div id="lf-hudzeit"></div><div id="lf-hudev"></div></div>
+          <div id="lf-hudrechts"><button class="btn" id="lf-halt" hidden>Pause</button><button class="btn" id="lf-ton" aria-pressed="false" title="Geräusche an oder aus">🔇</button><button class="btn" id="lf-nah" title="Näher heran">+</button><button class="btn" id="lf-fern" title="Weiter weg">−</button><button class="btn" id="lf-voll" title="Vollbild">⛶</button></div>
+          <div id="lf-legende" hidden></div><div id="lf-text" aria-live="polite" hidden></div><div id="lf-filmleiste" hidden><i id="lf-filmweg"></i></div></div>
+        <div id="lf-lade" hidden>Der Wald wächst …</div></div>
+      <div class="stack">
+        <div class="timeline"><div class="row"><button class="btn primary" id="lf-play">Abspielen</button><button class="btn" id="lf-film" title="Das ganze Leben in gut zwei Minuten">Baumleben als Film</button></div><input type="range" id="lf-slider" step="1" aria-label="Jahr"><div class="seg" id="lf-speed">${[[0, "Jahreszeiten"], [1, "1 J/s"], [4, "4 J/s"], [15, "15 J/s"]].map(([s, l]) => `<button data-s="${s}" aria-pressed="${s === speed}" title="${s ? "Jahre überspringen, die Jahreszeit bleibt stehen" : "Ein Jahr in " + YEAR_S + " Sekunden, mit allen Jahreszeiten"}">${l}</button>`).join("")}</div></div>
+        <div id="lf-stages">${STAGES.map(s => `<i>${s.n}</i>`).join("")}</div>
+        <div class="row"><div class="seg" id="lf-style" aria-label="Darstellung"><button data-r="natur">Natürlich</button><button data-r="fraktal" title="Astordnungen in Farbe, Tauchgang von Ast zu Ast">Fraktal</button><button data-r="schema">Schema</button></div>
+          <div class="seg" id="lf-season" aria-label="Jahreszeit">${["Frühling", "Sommer", "Herbst", "Winter"].map((n, i) => `<button data-i="${i}">${n}</button>`).join("")}</div>
+          <label title="Die Tageszeit läuft auf eigener Uhr, unabhängig vom Wachstum"><input type="checkbox" id="lf-day"> Tag und Nacht</label></div>
+        <div class="row"><label><input type="checkbox" id="lf-wurz"> Wurzeln und Bodenschichten</label><label><input type="checkbox" id="lf-flow"> Stoffströme</label><label><input type="checkbox" id="lf-myc"> Pilzgeflecht (Mykorrhiza)</label><label><input type="checkbox" id="lf-gast"> Bewohner</label><label><input type="checkbox" id="lf-mass"> Maßstab</label></div>
+      </div>
       <div class="bench">
         <div class="stack">
-          <div class="canvas-box" id="lf-box"><canvas id="lf-cv" aria-label="Baum im Zeitverlauf"></canvas></div>
-          <div class="timeline"><button class="btn primary" id="lf-play">Abspielen</button><input type="range" id="lf-slider" step="1" aria-label="Jahr"><div class="seg" id="lf-speed">${[[0, "Jahreszeiten"], [1, "1 J/s"], [4, "4 J/s"], [15, "15 J/s"]].map(([s, l]) => `<button data-s="${s}" aria-pressed="${s === speed}" title="${s ? "Jahre überspringen, die Jahreszeit bleibt stehen" : "Ein Jahr in " + YEAR_S + " Sekunden, mit allen Jahreszeiten"}">${l}</button>`).join("")}</div></div>
-          <div id="lf-stages">${STAGES.map(s => `<i>${s.n}</i>`).join("")}</div>
-          <div class="row"><div class="seg" id="lf-season" aria-label="Jahreszeit">${["Frühling", "Sommer", "Herbst", "Winter"].map((n, i) => `<button data-i="${i}">${n}</button>`).join("")}</div>
-            <div class="seg" id="lf-style" aria-label="Darstellung"><button data-r="1">Natürlich</button><button data-r="0">Schema</button></div>
-            <label title="Die Tageszeit läuft auf eigener Uhr, unabhängig vom Wachstum"><input type="checkbox" id="lf-day"> Tag und Nacht</label></div>
-          <div class="row"><label><input type="checkbox" id="lf-flow" checked> Stoffströme</label><label><input type="checkbox" id="lf-myc" checked> Pilzgeflecht (Mykorrhiza)</label></div>
           <div class="panel rings"><canvas id="lf-rings" aria-label="Stammquerschnitt"></canvas>
             <div class="stack"><h3>Jahresringe</h3><p class="note">Jedes Jahr legt das Kambium eine Schicht helles Frühholz (weite Gefäße für viel Wasser) und dunkles Spätholz (dickwandig, stabil) an. ${"In Dürrejahren (rot) und Mastjahren (gelb) bleiben die Ringe schmal."}</p><canvas id="lf-spark" aria-label="Ringbreite je Jahr"></canvas><p class="note">Ringbreite je Jahr</p></div></div>
         </div>
@@ -802,35 +928,42 @@ BL.Life = (function () {
       BL.store.set("lifeParams", params); recompute(false);
     };
     ["#lf-sp", "#lf-light", "#lf-soil"].forEach(s => BL.$(s).addEventListener("change", () => { change(); }));
-    BL.$("#lf-sp").addEventListener("change", () => { skel = buildSkeleton(); t = -0.6; render(); });
+    BL.$("#lf-sp").addEventListener("change", () => { filmAus(); tiefe = 0; skel = buildSkeleton(); t = -0.6; render(); if (drei) { weg3d(); stelleUm(); } });
     BL.$("#lf-light").addEventListener("change", () => { skel = buildSkeleton(); render(); });
     BL.$("#lf-rain").addEventListener("input", change);
     BL.$("#lf-seed").onclick = () => { params.seed = Math.floor(Math.random() * 1e6); change(); skel = buildSkeleton(); };
-    BL.$("#lf-play").onclick = () => { playing = !playing; if (playing && t >= sim.end - .01) t = -1 + frac(t); holdSeason(); syncPlay(); };
+    BL.$("#lf-play").onclick = () => { filmAus(true); playing = !playing; if (playing && t >= sim.end - .01) t = -1 + frac(t); holdSeason(); syncPlay(); };
     // Der Regler springt in ganzen Jahren, die Jahreszeit bleibt
-    BL.$("#lf-slider").addEventListener("input", e => { t = Math.min(sim.end, +e.target.value + frac(t)); holdSeason(); render(); });
+    BL.$("#lf-slider").addEventListener("input", e => { filmAus(true); t = Math.min(sim.end, +e.target.value + frac(t)); holdSeason(); render(); });
     BL.$("#lf-speed").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; speed = +b.dataset.s; BL.store.set("lifeSpeed", speed); holdSeason(); BL.$$("[data-s]", BL.$("#lf-speed")).forEach(x => x.setAttribute("aria-pressed", x === b)); });
-    BL.$("#lf-season").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; t = Math.min(sim.end, Math.floor(t) + SEASON_AT[+b.dataset.i]); holdSeason(); render(); });
-    BL.$("#lf-style").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; real = b.dataset.r === "1"; BL.store.set("lifeReal", real); render(); });
+    BL.$("#lf-season").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; filmAus(true); t = Math.min(sim.end, Math.floor(t) + SEASON_AT[+b.dataset.i]); holdSeason(); render(); });
+    BL.$("#lf-style").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b || b.disabled) return; filmAus(); bild = b.dataset.r; tiefe = 0; real = bild !== "schema"; BL.store.set("lifeBild", bild); stelleUm(); });
     BL.$("#lf-day").checked = dayOn;
     BL.$("#lf-day").onchange = e => { dayOn = e.target.checked; BL.store.set("lifeDay", dayOn); render(); };
-    BL.$("#lf-flow").onchange = e => { showFlow = e.target.checked; render(); };
-    BL.$("#lf-myc").onchange = e => { showMyc = e.target.checked; render(); };
+    const haken = (id, k, zeichnung) => BL.$(id).onchange = e => { if (in3d()) { an3[k] = e.target.checked; BL.store.set("lifeAn", an3); } else zeichnung?.(e.target.checked); render(); };
+    haken("#lf-flow", "stroeme", v => { showFlow = v; }); haken("#lf-myc", "pilze", v => { showMyc = v; }); haken("#lf-wurz", "wurzeln"); haken("#lf-gast", "bewohner"); haken("#lf-mass", "mass");
+    BL.$("#lf-film").onclick = () => { if (film) filmAus(); else { filmAn(); BL.$("#lf-box").scrollIntoView({ block: "nearest" }); } };
+    BL.$("#lf-halt").onclick = e => { if (film) { film.halt = !film.halt; e.currentTarget.textContent = film.halt ? "Weiter" : "Pause"; } };
+    BL.$("#lf-nah").onclick = () => drei?.naeher(.75); BL.$("#lf-fern").onclick = () => drei?.naeher(1.33);
+    BL.$("#lf-ton").onclick = e => { ton = !ton; drei?.klang.schalte(ton); e.currentTarget.textContent = ton ? "🔊" : "🔇"; e.currentTarget.setAttribute("aria-pressed", String(ton)); };
+    BL.$("#lf-voll").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else BL.$("#lf-box").requestFullscreen?.(); };
+    BL.$("#lf-legende").addEventListener("click", e => { const b = e.target.closest("[data-tief]"); if (b) tiefe = BL.clamp(tiefe + +b.dataset.tief, 0, 3); });
     new ResizeObserver(resize).observe(BL.$("#lf-box"));
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); render(); });
     skel = buildSkeleton(); recompute(true);
     t = BL.store.get("lifeT", 35.35); if (t > sim.end) t = 35.35;
     holdSeason();
-    resize(); requestAnimationFrame(loop);
+    stelleUm(); const meins = lauf; requestAnimationFrame(function takt(ts) { if (meins !== lauf) return; if (!root.isConnected) { weg3d(); return; } requestAnimationFrame(takt); loop(ts); });
   }
   function recompute() {
+    filmAus(); // Das Drehbuch gehört zum alten Leben
     sim = simulate();
     const s = BL.$("#lf-slider"); s.min = -1; s.max = Math.floor(sim.end); if (t > sim.end) t = sim.end;
     BL.$("#lf-rain-o").textContent = params.rain + " mm";
     render();
   }
   function resize() {
-    const box = BL.$("#lf-box"); if (!box.clientWidth) return; W = box.clientWidth; Hc = Math.round(BL.clamp(W * .78, 340, 560));
+    const box = BL.$("#lf-box"); if (!box?.clientWidth) return; W = box.clientWidth; Hc = box.clientHeight;
     ctx = BL.fitCanvas(cv, W, Hc);
     if (!fgCv) fgCv = document.createElement("canvas");
     fgCtx = BL.fitCanvas(fgCv, W, Hc);
@@ -842,10 +975,10 @@ BL.Life = (function () {
   function syncPlay() { BL.$("#lf-play").textContent = playing ? "Pause" : t >= sim.end - .01 ? "Nochmal" : "Abspielen"; }
   let lastPanel = 0;
   function loop(ts) {
-    if (!root.isConnected) return;
-    const dt = Math.min(.1, (ts - last) / 1000 || 0); last = ts;
-    if (!root.hidden) {
-      if (real && dayOn) dayT = frac(dayT + dt / DAY_S);
+    const roh = (ts - last) / 1000 || 0, dt = Math.min(.1, roh); last = ts;
+    const da = sichtbar(); if (da !== sah) { sah = da; drei?.klang.schalte(ton && da); }
+    if (da) {
+      if (bild !== "schema" && dayOn && !window.hpBaum) dayT = frac(dayT + dt / DAY_S);
       if (playing) {
         if (!speed || t < 1) {
           // Jahreszeiten: ein Jahr in YEAR_S Sekunden. Samen und Keimung laufen immer so, damit man sie sieht;
@@ -858,10 +991,9 @@ BL.Life = (function () {
         }
         if (t >= sim.end) { t = sim.end; playing = false; syncPlay(); }
       }
-      draw();
-      if (playing && ts - lastPanel > 120) { lastPanel = ts; drawRings(); updatePanel(); BL.store.set("lifeT", t); }
+      if (in3d()) { if (!drei) starte3d(); if (!window.hpBaum) schritt(dt, roh); } else draw();
+      if ((playing || film) && ts - lastPanel > 120) { lastPanel = ts; drawRings(); updatePanel(); if (!film) BL.store.set("lifeT", t); }
     }
-    requestAnimationFrame(loop);
   }
-  return { init, onHide() { playing = false; if (root) syncPlay(); } };
+  return { init, onHide() { playing = false; if (root) { filmAus(); syncPlay(); } } };
 })();
