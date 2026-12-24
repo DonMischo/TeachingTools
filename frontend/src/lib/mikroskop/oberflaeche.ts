@@ -59,21 +59,21 @@ const CSS = `
 .mk.mk :focus-visible { outline:2px solid var(--border-selected); outline-offset:2px }
 .mk.mk input[type=range] { width:100%; accent-color:var(--accent); min-height:24px; padding:0 }
 .mk.mk .mk-links { display:grid; gap:8px; min-width:0; align-content:start }
-.mk.mk .mk-wrap { display:grid; grid-template-columns:minmax(0,1fr) 144px; gap:8px; min-width:0 }
+.mk.mk .mk-wrap { display:grid; grid-template-columns:144px minmax(0,1fr); gap:8px; min-width:0 }
 .mk.mk .mk-buehne { position:relative; aspect-ratio:16/9; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--bg) }
 .mk.mk canvas { position:absolute; inset:0; width:100%; height:100%; max-width:none; display:block; cursor:crosshair }
 .mk.mk .mk-platte { position:absolute; left:8px; top:8px; padding:4px 10px; font-size:13px; pointer-events:none; ${PLATTE} }
 .mk.mk .mk-platte b { display:block; font-size:16px }
 .mk.mk .mk-mass { position:absolute; left:8px; bottom:8px; padding:4px 8px; font-size:12px; text-align:center; pointer-events:none; ${PLATTE} }
 .mk.mk .mk-mass i { display:block; height:6px; border:2px solid; border-top:0 }
-.mk.mk .mk-zoom { position:absolute; right:8px; bottom:8px; display:flex; gap:6px }
+.mk.mk .mk-zoom { position:absolute; right:8px; top:8px; display:flex; gap:6px }
 .mk.mk .mk-zoom button { width:44px; height:44px; font-size:24px; border:0; ${PLATTE} }
 .mk.mk .mk-hinweis { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); width:max-content; max-width:60%; padding:6px 12px; font-size:14px; text-align:center; display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; ${PLATTE} }
 .mk.mk .mk-hinweis button { background:var(--accent); color:var(--accent-text); border:0; font-weight:700; min-height:44px }
 .mk.mk .mk-ruettel { animation:mk-ruettel .4s }
 @keyframes mk-ruettel { 20%,60% { margin-left:-10px } 40%,80% { margin-left:10px } }
 .mk.mk .mk-schild { position:absolute; transform:translate(-50%,-130%); padding:3px 8px; font-size:13px; font-weight:700; white-space:nowrap; pointer-events:none; ${PLATTE} }
-.mk.mk .mk-leiter { position:relative; min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:12px }
+.mk.mk .mk-leiter { order:-1; position:relative; min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:12px }
 .mk.mk .mk-skala { position:absolute; top:12px; bottom:12px; left:4px; width:136px }
 .mk.mk .mk-skala input { position:absolute; left:34px; top:0; width:22px; height:100%; min-height:0; writing-mode:vertical-lr; direction:ltr; margin:0 }
 .mk.mk .mk-marke { position:absolute; left:0; top:calc(var(--p) * 100%); transform:translateY(-50%); font-size:10px; width:32px; text-align:right; white-space:nowrap }
@@ -109,9 +109,8 @@ const CSS = `
   .mk.mk .mk-buehne { aspect-ratio:4/3 }
   .mk.mk .mk-hinweis { bottom:60px; max-width:92%; font-size:13px }
   .mk.mk .mk-hinweis.mk-klinge { left:auto; right:8px; bottom:8px; transform:none; max-width:70%; padding:4px 8px 8px }
-  .mk.mk .mk-zoom { top:8px; bottom:auto }
   .mk.mk .mk-wrap { grid-template-columns:minmax(0,1fr) }
-  .mk.mk .mk-leiter { padding:8px }
+  .mk.mk .mk-leiter { order:0; padding:8px }
   .mk.mk .mk-skala { position:relative; inset:auto; width:auto; height:60px }
   .mk.mk .mk-skala input { left:0; top:14px; width:100%; height:44px; writing-mode:horizontal-tb }
   .mk.mk .mk-marke { top:0; left:calc(var(--p) * 100%); transform:translateX(-50%); width:auto }
