@@ -3,8 +3,8 @@
 Neu bauen (aus dem Repo-Wurzelverzeichnis, je Bild ein eigener Aufruf):
   B="C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
   for i in 1 2 3 4 5 6; do "$B" -b --factory-startup -P scripts/mikroskop/wiese.py -- --bilder $i --breite 1600 --proben 112 --aus <ordner>; done
-  python scripts/mikroskop/webp.py <ordner>        # PNG -> frontend/public/mikroskop/foto-N.webp
   "$B" -b --factory-startup -P scripts/mikroskop/klinge.py -- <ordner>
+  python scripts/mikroskop/webp.py <ordner>        # PNG -> frontend/public/mikroskop/foto-N.webp und klinge.webp
 foto.json allein (ohne Rendern): ... wiese.py -- --nur-json
 """
 import argparse

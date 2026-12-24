@@ -68,7 +68,7 @@ const CSS = `
 .mk.mk .mk-mass i { display:block; height:6px; border:2px solid; border-top:0 }
 .mk.mk .mk-zoom { position:absolute; right:8px; bottom:8px; display:flex; gap:6px }
 .mk.mk .mk-zoom button { width:44px; height:44px; font-size:24px; border:0; ${PLATTE} }
-.mk.mk .mk-hinweis { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); width:max-content; max-width:52%; padding:6px 12px; font-size:14px; text-align:center; display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; ${PLATTE} }
+.mk.mk .mk-hinweis { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); width:max-content; max-width:60%; padding:6px 12px; font-size:14px; text-align:center; display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; ${PLATTE} }
 .mk.mk .mk-hinweis button { background:var(--accent); color:var(--accent-text); border:0; font-weight:700; min-height:44px }
 .mk.mk .mk-ruettel { animation:mk-ruettel .4s }
 @keyframes mk-ruettel { 20%,60% { margin-left:-10px } 40%,80% { margin-left:10px } }

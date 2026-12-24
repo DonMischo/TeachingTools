@@ -1,10 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { erzeugeGewebe, GEWEBE_TEIL, zeichneGewebe } from "@/lib/mikroskop/gewebe";
 import { neuerHaushalt, schritt, STANDARD, type Umwelt } from "@/lib/mikroskop/modell";
 import { neuesBild, Stift } from "@/lib/mikroskop/raster";
 import { symbolBild } from "@/lib/mikroskop/symbole";
+import { TEIL_NR } from "@/lib/mikroskop/teile";
 import { LUFT_PHASE } from "@/lib/mikroskop/teilchen";
 import { neueWelt, type WeltZustand } from "@/lib/mikroskop/welt";
+import { sichtBei } from "@/lib/mikroskop/zoom";
 
 const GEWEBE = { x: 0, y: 0, b: 250 };
 
@@ -95,6 +97,33 @@ describe("mikroskop: bewegte Welt", () => {
     leer.welt.zeichne(b, GEWEBE, voll.z());
     expect(voll.bild().teil).toEqual(b.teil);
   });
+
+  it("verschmiert auf langsamen Geräten beim Zoomen nichts", () => {
+    // jede Messung »dauert« 100 ms: Das ruhende Bild wird dann nur jedes vierte Mal neu gezeichnet
+    let uhr = 0;
+    const zeit = vi.spyOn(performance, "now").mockImplementation(() => (uhr += 100));
+    try {
+      const welt = neueWelt(), genau = neueWelt(), a = neuesBild(), b = neuesBild();
+      const zuviel: string[] = [];
+      // aus der Ferne zählt der Chloroplast als ein Teil, aus der Nähe sind es Stroma, Grana und mehr
+      const innen = new Set(["st", "gr", "lu", "sk", "dna", "am"].map((k) => TEIL_NR[k]));
+      const grob = (t: number) => (innen.has(t) ? TEIL_NR.chl : t);
+      const z: WeltZustand = { u: STANDARD, h: neuerHaushalt(), t: 0, gewaehlt: 0, ruhig: true };
+      // ohne 80 bis 125 µm: Dort blendet das Zellinnere ein, die Teile wechseln also ohnehin
+      const hinaus = [6, 6.8, 9, 14, 22, 24, 40, 70, 128, 140, 150, 260, 600, 1100, 1900];
+      for (const breit of [...hinaus, ...[...hinaus].reverse()]) {
+        const s = sichtBei(breit * 1e-6), sicht = { x: s.x * 1e6, y: s.y * 1e6, b: breit };
+        welt.zeichne(a, sicht, z);
+        // einmal weit weg, dann zweimal dieselbe Stelle: sicher frisch gezeichnet
+        genau.zeichne(b, { x: 0, y: 0, b: 3000 }, z);
+        genau.zeichne(b, sicht, z);
+        genau.zeichne(b, sicht, z);
+        const anders = a.teil.reduce((n, t, i) => n + (grob(t) === grob(b.teil[i]) ? 0 : 1), 0) / a.teil.length;
+        if (anders >= .12) zuviel.push(`${breit} µm: ${anders.toFixed(2)}`);
+      }
+      expect(zuviel).toEqual([]);
+    } finally { zeit.mockRestore(); }
+  }, 60_000);
 
   it("steht bei »weniger Bewegung« still", () => {
     const l = lauf(STANDARD);

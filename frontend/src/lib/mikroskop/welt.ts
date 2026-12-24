@@ -21,6 +21,9 @@ export interface Welt {
 /** Ab diesem Maßstab (µm je Pixel) ist das Blatt nur noch Bänder: nichts bewegt sich. */
 const FERN = 2.6;
 
+/** Zeichenart bei der Bildbreite b: ferne Bänder, Gewebe oder das Innere der Zellen. */
+const art = (b: number) => (b / BREIT > FERN ? 0 : b / BREIT >= INNEN_AB ? 1 : 2);
+
 const begrenzt = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 /** Anteil jeder Stufe bei der Bildbreite b (µm). */
@@ -99,7 +102,7 @@ interface Perle { pixel: number[]; dx: number; dy: number; phase: number }
 export function neueWelt(): Welt & { teilchen(): (TeilchenOrt & { stufe: number })[] } {
   const g = erzeugeGewebe(1);
   const ruhe = neuesBild();
-  let stand = "", letzte = "", dauer = 0, ausgelassen = 0;
+  let stand = "", letzte = "", letzteB = 0, dauer = 0, ausgelassen = 0;
   let cache: SichtUm = { x: 0, y: 0, b: 1 };
   let perlen: Perle[] = [], perlenKarte: Int16Array | null = null;
   const spalte = new Int32Array(BREIT);
@@ -182,6 +185,13 @@ export function neueWelt(): Welt & { teilchen(): (TeilchenOrt & { stufe: number 
     cache = { ...sicht };
   }
 
+  /** Lässt sich der Ausschnitt aus dem alten Bild nehmen, ohne dass Rand oder Zeichenart fehlen? */
+  function reicht(sicht: SichtUm): boolean {
+    const q = sicht.b / cache.b, luft = (cache.b * 1.02 - sicht.b) / 2;
+    return art(cache.b) === art(sicht.b) && q > 0.6
+      && Math.abs(sicht.x - cache.x) <= luft && Math.abs(sicht.y - cache.y) <= (luft * HOCH) / BREIT;
+  }
+
   /** Das alte ruhende Bild auf den neuen Ausschnitt umrechnen (nächster Nachbar). */
   function umrechnen(bild: PixelBild, sicht: SichtUm) {
     const px = sicht.b / BREIT, alt = cache.b / BREIT;
@@ -202,16 +212,19 @@ export function neueWelt(): Welt & { teilchen(): (TeilchenOrt & { stufe: number 
     const ansicht = `${sicht.x} ${sicht.y} ${sicht.b}`;
     const nah = sicht.b / BREIT < INNEN_AB;
     const neu = `${ansicht} ${sicht.b / BREIT > FERN ? 0 : verschobenFuer} ${nah ? korn : 0}`;
-    const bewegtSich = ansicht !== letzte;
+    const bewegtSich = ansicht !== letzte, hinaus = sicht.b > letzteB;
     letzte = ansicht;
+    letzteB = sicht.b;
     if (neu !== stand) {
       // Beim Zoomen auf langsamen Geräten nur jedes paar Bild scharf zeichnen
       const jedes = dauer > 50 ? 4 : dauer > 30 ? 3 : dauer > 12 ? 2 : 1;
-      if (!stand || !bewegtSich || ++ausgelassen >= jedes) {
+      if (!stand || !bewegtSich || ++ausgelassen >= jedes || !reicht(sicht)) {
         const anfang = performance.now();
-        male(sicht, z);
+        // beim Herauszoomen etwas mehr zeichnen, damit auch die nächsten Bilder hineinpassen
+        const weit = bewegtSich && hinaus && jedes > 1 && art(sicht.b * 1.2) === art(sicht.b);
+        male(weit ? { ...sicht, b: sicht.b * 1.2 } : sicht, z);
         dauer = performance.now() - anfang;
-        stand = neu;
+        stand = weit ? "weit" : neu;
         ausgelassen = 0;
       }
     }

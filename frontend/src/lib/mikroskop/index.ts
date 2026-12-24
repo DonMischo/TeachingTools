@@ -252,6 +252,7 @@ export function mount(canvas: HTMLCanvasElement, o: Optionen): () => void {
     ctx.shadowColor = "rgba(0,0,0,.45)";
     ctx.shadowBlur = 10 * dpr;
     ctx.shadowOffsetY = 6 * dpr;
+    ctx.filter = `brightness(${.5 + .5 * tag})`;
     if (klinge.naturalWidth) ctx.drawImage(klinge, k.x - gross / 2, y - hoch * .85, gross, hoch);
     else klingeZeichnen(ctx, k.x - gross / 2, y - hoch * .85, gross, hoch * .85);
     ctx.restore();
