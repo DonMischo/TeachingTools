@@ -13,6 +13,6 @@ export default function Aufbau() {
           {" "}Lungenflügel, Schilddrüse, Ohrspeicheldrüse, Mandeln, Rückenmark und Lymphsystem fehlen in dem Modell. Sie sind vereinfacht nachgebaut; auf ihrer Karte steht es dabei.
         </>
       )}
-      liste="Alle Organe nach Organsystem. Geschlechtsorgane sind hier noch nicht dabei." />
+      liste="Alle Organe nach Organsystem. Geschlechtsorgane sind in diesen Bildern nicht zu sehen." />
   );
 }
