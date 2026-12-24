@@ -5,9 +5,11 @@
  * nummerierte Marken mit Legende (schmal). Maus, Finger und Tastatur.
  */
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
-import { beschrifte, flecken, inLinse, nummern, sichtbar, treffer } from "@/lib/anatomie/bild";
+import { beschrifte, inLinse, nummern, sichtbar, treffer } from "@/lib/anatomie/bild";
+import { marken as beschriftungen } from "@/lib/anatomie/druck/marken";
 import { name, teil, type Namen } from "@/lib/anatomie/teile";
 import type { Klasse, PixelBild, TeilImBild } from "@/lib/anatomie/typen";
+import { Druck } from "./Druck";
 import { male } from "./Leinwand";
 import { usePixelMass } from "./usePixelMass";
 import { fadenkreuz, farbe, hervorgehoben, linseAuf } from "./zeichnen";
@@ -53,7 +55,7 @@ function auseinander(punkte: { x: number; y: number }[], abstand: number, breite
   return p;
 }
 
-export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, linsenRadius = 36, ebene, onEbene, beschriftet: mitSchrift, hinweis, stumm, passend, ab = 0 }: {
+export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, linsenRadius = 36, ebene, onEbene, beschriftet: mitSchrift, hinweis, stumm, passend, ab = 0, druck, quelle }: {
   /** Von außen nach innen, alle gleich groß. */
   ebenen: Schicht[];
   namen: Namen;
@@ -72,6 +74,10 @@ export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, l
   passend?: boolean;
   /** Beschriftet werden nur Teile mit mindestens so vielen Bildpunkten. */
   ab?: number;
+  /** Titel des Bildes: Dann gibt es darunter ein Arbeitsblatt zum Drucken. */
+  druck?: string;
+  /** Quellenangabe fürs Arbeitsblatt, wenn das Bild aus dem 3D-Modell stammt. */
+  quelle?: string;
 }) {
   const beschriftet = mitSchrift && !stumm;
   const { bild, ohne } = ebenen[ebene];
@@ -80,16 +86,7 @@ export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, l
   const { ref, platz, cssBreite, stufe } = usePixelMass(breite, passend ? fensterStufe(hoehe) : 4, w => (w < BREIT ? 0 : 2 * (beschriftet ? SPALTE + LUECKE : RAND)));
   const cssHoehe = hoehe * stufe;
 
-  const marken = useMemo(() => {
-    const jeTeil = new Map<string, ReturnType<typeof flecken>[number]>();
-    for (const f of flecken(bild)) {
-      const id = bild.teile[f.nr - 1].teil;
-      if (teil(id).klasse <= klasse && !ohne?.includes(id) && f.punkte >= ab && f.punkte > (jeTeil.get(id)?.punkte ?? 0)) jeTeil.set(id, f);
-    }
-    return [...jeTeil].map(([id, f]) => ({ id, x: f.ankerX + 0.5, y: f.ankerY + 0.5 }))
-      .sort((a, b) => a.y - b.y || a.x - b.x)
-      .map((m, i) => ({ ...m, nr: i + 1 }));
-  }, [bild, klasse, ab, ohne]);
+  const marken = useMemo(() => beschriftungen(bild, klasse, ab, ohne), [bild, klasse, ab, ohne]);
   const breit = beschriftet && platz >= BREIT && Math.ceil(marken.length / 2) * ZEILE <= cssHoehe;
 
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -302,6 +299,7 @@ export function PixelAnsicht({ ebenen, namen, klasse, gewaehlt, onWahl, linse, l
         </button>
       )}
       {hinweis}
+      {druck && !stumm && <Druck titel={druck} quelle={quelle} bild={bild} marken={marken} namen={namen} />}
 
       {beschriftet && !breit && (
         <ol aria-label="Legende" className="flex flex-wrap gap-1">

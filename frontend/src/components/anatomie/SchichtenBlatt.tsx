@@ -158,6 +158,8 @@ export function SchichtenBlatt({ sammlung, abnehmen, was, mehrzahl, laden, ueber
             <PixelAnsicht key={ansicht.id} ebenen={schichten} ebene={ebene} onEbene={zeigeEbene} namen={namen} passend={!gross}
               klasse={ueberblick && klasse > UEBERBLICK.klasse ? UEBERBLICK.klasse : klasse} ab={ueberblick ? UEBERBLICK.ab : 12}
               gewaehlt={gewaehlt} onWahl={waehle} linse={linse} linsenRadius={radius} beschriftet={beschriftet}
+              druck={`${mehrzahl}, ${gruppe.name}: ${ansicht.name}${zahl > 1 ? `, ${stufe}` : ""}`}
+              quelle={`${BILDQUELLE} Teile, die dem Modell fehlen, sind vereinfacht nachgebaut.`}
               hinweis={(
                 <p className="text-xs text-muted">
                   {ueberblick && beschriftet && `Kleine ${mehrzahl} sind nur in den Nahansichten beschriftet. `}

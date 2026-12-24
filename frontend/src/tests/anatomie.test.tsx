@@ -126,6 +126,16 @@ describe("usePixelMass", () => {
 });
 
 describe("Sim", () => {
+  it("eine Station legt Klasse und Namen fest, ohne den eigenen Stand zu ändern", () => {
+    localStorage.setItem("hp_modul_anatomie", JSON.stringify({ namen: "alltag", klasse: 6 }));
+    render(<Anatomie vorgabe={{ reiter: "knochen", klasse: "10", namen: "fach" }} />);
+    expect(screen.queryByRole("group", { name: "Namen" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "Beschriftung für Klasse" })).not.toBeInTheDocument();
+    expect(screen.getByText(/Klasse 10,/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Os frontale/ })).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem("hp_modul_anatomie")!)).toEqual({ namen: "alltag", klasse: 6 });
+  });
+
   it("eine Vorgabe legt Reiter und Blatt fest", () => {
     render(<Anatomie vorgabe={{ reiter: "knochen" }} />);
     expect(screen.queryByRole("button", { name: /Auge/ })).not.toBeInTheDocument();

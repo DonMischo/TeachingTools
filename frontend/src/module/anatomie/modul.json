@@ -26,7 +26,9 @@
   "station": {
     "config": {
       "reiter?": "auge|linse|ohr|knochen|muskeln|organe|adern",
-      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete; Ohr: aufbau|reise|stimme|laerm|richtung|finden; Skelett (knochen): aufbau|gelenk|gelenkarten|finden; Muskeln: aufbau|finden; Organe: aufbau|herzschlag|kreislauf|atmen|gasaustausch|verdauung|niere|finden; Adern und Nerven (adern): adern|nerven|reise|reaktion|finden"
+      "klasse?": "6|8|10",
+      "namen?": "alltag|fach",
+      "blatt?": "Auge: aufbau|nah|brille|licht|fleck|farben|finden; Linse: linsen|bauen|scharf|geraete; Ohr: aufbau|reise|stimme|laerm|richtung|finden; Skelett (knochen): aufbau|gelenk|gelenkarten|puzzle|roentgen|finden; Muskeln: aufbau|finden; Organe: aufbau|herzschlag|kreislauf|atmen|gasaustausch|verdauung|niere|finden; Adern und Nerven (adern): adern|nerven|reise|reaktion|finden"
     },
     "objekt": "computer"
   },
@@ -83,6 +85,14 @@
         "text": "Beuge Ellenbogen und Knie und sieh, welcher Muskel zieht und wie viel Kraft er braucht. Das Knie gibt es auch im Schnitt mit Kreuzbändern und Menisken. »Gelenkarten« zeigt fünf Bauweisen zum Bewegen."
       },
       {
+        "label": "🧩 Skelett zusammensetzen",
+        "text": "Ziehe jeden Knochen vom Haufen auf seinen Platz, oder tippe erst den Knochen und dann den Platz an. Fünf Bausätze: das Skelett in 14 oder 33 Teilen, Hand, Fuß und Schädel. »Schwer« zeigt keinen Umriss und verrät nicht, ob links oder rechts."
+      },
+      {
+        "label": "🩻 Röntgen-Detektiv",
+        "text": "Am Leuchtkasten hängt der Schatten eines Knochens oder Organs. Was ist es, und von wo schaust du? Der Maßstab unten links verrät die Größe."
+      },
+      {
         "label": "💪 Muskeln",
         "text": "Der ganze Körper und acht Regionen aus der Nähe. Mit dem Regler nimmst du die Muskeln Schicht für Schicht ab, bis nur Knochen übrig sind; die Röntgenlinse zeigt die nächste Schicht an einer Stelle. Die Karte nennt Ursprung, Ansatz und Bewegung. Einige Muskeln, vor allem im Gesicht, sind vereinfacht nachgebaut; das steht dann dabei."
       },
@@ -113,6 +123,14 @@
       {
         "label": "⏱️ Reaktionsrennen",
         "text": "Miss, wie schnell du auf Licht und auf Ton reagierst, und sieh in Zeitlupe, was in dieser Zeit in Auge, Ohr, Gehirn, Nerven und Muskeln passiert. Die Zeiten bleiben auf deinem Gerät und werden nicht gespeichert."
+      },
+      {
+        "label": "🖨️ Arbeitsblatt",
+        "text": "Unter jedem beschrifteten Bild steht »🖨️ Arbeitsblatt«: Das PDF zeigt das Bild mit leeren Linien zum Beschriften, farbig oder als Umriss zum Ausmalen. Die Lösungen kommen als eigenes PDF."
+      },
+      {
+        "label": "👩‍🏫 Für Lehrkräfte",
+        "text": "Bei »Zum Mitmachen« wählst du, welche Blätter deine Klasse sieht, die Klassenstufe und die Namen, und schreibst einen Auftrag dazu. Ohne Auswahl ist alles offen."
       }
     ]
   }

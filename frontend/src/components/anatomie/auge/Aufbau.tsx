@@ -64,6 +64,7 @@ export default function Aufbau() {
         </div>
         <PixelAnsicht ebenen={ebenen} ebene={ebene} onEbene={zeige} namen={namen} klasse={klasse}
           gewaehlt={gewaehlt} onWahl={waehle} linse={linse} linsenRadius={radius} beschriftet={beschriftet}
+          druck={`Auge, ${ebenen[ebene].name}`}
           hinweis={(
             <p className="text-xs text-muted">
               Vereinfacht wie im Schulbuch: Gelber Fleck und blinder Fleck liegen in Wirklichkeit nebeneinander, der blinde Fleck näher an der Nase. Ein Schnitt von oben nach unten trifft nicht beide. Hornhaut links, Sehnerv rechts: Dieses Auge schaut nach links.

@@ -54,7 +54,7 @@ export default function Aufbau() {
           </button>
         </div>
         <PixelAnsicht key={wahl.id} ebenen={ebenen} ebene={0} namen={namen} klasse={klasse}
-          gewaehlt={gewaehlt} onWahl={waehle} linse={false} beschriftet={beschriftet}
+          gewaehlt={gewaehlt} onWahl={waehle} linse={false} beschriftet={beschriftet} druck={`Ohr: ${wahl.name}`}
           hinweis={<p className="text-xs text-muted">{wahl.hinweis}</p>} />
       </div>
       <div className="flex flex-col gap-3">

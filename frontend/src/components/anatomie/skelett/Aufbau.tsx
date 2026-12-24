@@ -9,6 +9,7 @@ import type { Klasse, TeilImBild } from "@/lib/anatomie/typen";
 import { ZAEHNE } from "@/lib/anatomie/zaehne";
 import { useAngesehen, useEinstellungen } from "../Einstellungen";
 import { PixelAnsicht } from "../PixelAnsicht";
+import { BILDQUELLE } from "../SchichtenBlatt";
 import { TeileListe } from "../TeileListe";
 import { TeilKarte } from "../TeilKarte";
 import { Chips } from "../Chips";
@@ -87,12 +88,13 @@ export default function Aufbau() {
             <PixelAnsicht key={ansicht.id} ebenen={schichten} ebene={0} namen={namen} passend={!gross}
               klasse={ueberblick && klasse > UEBERBLICK.klasse ? UEBERBLICK.klasse : klasse} ab={ueberblick ? UEBERBLICK.ab : 12}
               gewaehlt={gewaehlt} onWahl={waehle} linse={false} beschriftet={beschriftet}
+              druck={ueberblick ? `Skelett ${ansicht.name}` : `${gruppe.name}: ${ansicht.name}`} quelle={BILDQUELLE}
               hinweis={(
                 <p className="text-xs text-muted">
                   {ueberblick && beschriftet && "Kleine Knochen sind nur in den Nahansichten beschriftet. "}
                   {ohneNamen && `Für Klasse ${klasse} ist hier nichts beschriftet, antippen kannst du trotzdem jeden Knochen. `}
                   {ansicht.hinweis}{gruppe.id === "schaedel" && " Die Zähne sind unter »Zähne« beschriftet."}<br />
-                  Pixelbild nach einem 3D-Modell: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
+                  {BILDQUELLE}
                 </p>
               )} />
           ) : <Laden fehler={fehler} nochmal={nochmal} />}
