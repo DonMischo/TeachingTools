@@ -405,6 +405,9 @@ simulationen:
       - '»Herzschlag«: aufgeschnittenes Herz in Zeitlupe bei 40 bis 200 Schlägen je Minute, mit Klappen, Druckkurve, Liter je Minute und Herztönen'
       - '»Blutkreislauf«: Karte von Lungen- und Körperkreislauf in Ruhe und beim Sport, einem Blutkörperchen durch zehn Stationen folgen, Reihenfolge-Aufgabe'
       - '»Atmen« und »Gasaustausch«: Brustkorb und Zwerchfell bewegen sich mit Volumen und Druck, dazu Glocken- und Rippenmodell; vom Bronchialbaum bis zum Lungenbläschen, wo Sauerstoff und Kohlenstoffdioxid als Teilchen durch die Wand wandern, mit vier Fragen'
+      - '»Ellenbogen und Knie«: echte Knochen zum Beugen, Bizeps und Trizeps als Gegenspieler mit berechneter Muskelkraft, Knie von außen und im Schnitt mit Kreuzbändern, Menisken und Modellversuch; »Gelenkarten«: fünf bewegliche 3D-Modelle und Zuordnung zu Gelenken am eigenen Körper'
+      - '»Verdauung«: einen Bissen durch sieben Stationen mit Nahbildern verfolgen (Peristaltik, Magen, Galle, Darmzotten), Verdauungslabor für Stärke, Eiweiß und Fett; »Niere«: Harnwege, Schnitt und ein arbeitendes Nephron, bei dem die Trinkmenge den Harn verändert'
+      - '»Reise eines Blutkörperchens«: sechs Aufträge, an jeder echten Gabelung die richtige Ader wählen, zurück durch Venen und Lunge; »Reaktionsrennen«: Reaktionszeit auf Licht und Ton messen und in Zeitlupe durch Sinneszelle, Gehirn, Rückenmark, Nerv und Muskel verfolgen (die Zeiten bleiben auf dem Gerät)'
       - 'Deutscher und lateinischer Name zu jedem Teil; Namen wahlweise in Alltags- oder Fachsprache; TaskCrawler-Station mit fester Vorgabe von Reiter und Blatt'
   - id: wondervfx
     name: "WonderVFX"

@@ -1,6 +1,6 @@
 # Plan: »Anatomie« — the human body in layers
 
-Status 2026-12-24: steps 1 (1a and 1b), 2 and 3 are built, step 4 is open. Curriculum references are the Thüringen drafts of 2026 (page = PDF page). Slug `anatomie`, because `koerper` is already the geometry sim.
+Status 2026-12-24: steps 1 (1a and 1b) to 4 are built, step 5 is open. Curriculum references are the Thüringen drafts of 2026 (page = PDF page). Slug `anatomie`, because `koerper` is already the geometry sim.
 
 ## 1. Idea
 
@@ -60,6 +60,10 @@ Gaps found in the BodyParts3D parts list:
 |---|---|---|---|
 | `partof_BP3D_4.0_obj_99.zip` | 62 MB | dbarchive.biosciencedbc.jp | step 1b: all bones; later lungs and most organs |
 | `isa_BP3D_4.0_obj_99.zip` | 136 MB | dbarchive.biosciencedbc.jp | step 1b: the 28 teeth; step 2: muscles; step 3: spleen |
+
+### Parts that move (step 4)
+
+The joints use the real bones: `gelenke.py` packs renders of arm and knee as sprites with a turning point and works out from the 3D bones how tibia and kneecap glide. Muscles, ligaments and cartilage are drawn by code at the current angle. `wege.py` finds the routes of the blood cell and the nerve signal along the pixels of the vessels and nerves.
 
 ### From the model to pixel art
 
@@ -130,7 +134,7 @@ Sound starts only after a tap, quietly, with a fixed upper limit. No hearing tes
 
 - Neutral and factual. No naked figure: the skin layer wears sports clothes. Internal reproductive organs appear only as schematic sectional drawings in their own detail view, which the teacher unlocks per session. They come last, and the wording follows the curriculum for class 8.
 - No norm bodies: a note says that bodies differ and that organs vary in place and size.
-- No health advice and no input of personal health data. The reaction times stay on the device unless a class session is running; then only the numbers are sent.
+- No health advice and no input of personal health data. The reaction times stay on the device and are not stored; the class dashboard only learns that the race was played.
 - The lens and the peel effect respect `prefers-reduced-motion`; all parts are also reachable as a list with the keyboard.
 
 ## 8. Steps
@@ -141,7 +145,7 @@ Sound starts only after a tap, quietly, with a fixed upper limit. No hearing tes
 | 1b | pipeline model → pixel art with the **skeleton**, front and back, plus skull, hand and foot as regions; all 206 bones named; »Finde es!« | bone test green, skeleton looked at in full size, total weight known |
 | 2 | muscles, whole body and eight regions, each in up to six layers; peel slider, X-ray lens, »Finde es!«; the 28 missing muscles modelled by us | name rule from section 3 tested |
 | 3 | tab »Organe« (views in layers, »Finde es!«) with the working sheets **Herzschlag**, **Blutkreislauf**, **Atmen** and **Gasaustausch**; tab »Adern und Nerven« | name rule from section 3 tested; pressure curve, stroke volume, breath volume and diffusion tested as pure functions; all sheets seen in the browser |
-| 4 | Ellenbogen/Knie, Verdauung, Niere; Reaktionsrennen, Reise eines Blutkörperchens | |
+| 4 | tab »Skelett«: **Ellenbogen und Knie** (real bones, turned by code; muscle force; knee also in section) and **Gelenkarten**; tab »Organe«: **Verdauung** with a lab and **Niere** down to one nephron; tab »Adern und Nerven«: **Reaktionsrennen** and **Reise eines Blutkörperchens** on paths along the real vessels and nerves | kneecap ligament and cruciate ligaments keep their length in the test, lever force matches the textbook value; kidney particles are conserved; the reaction stages add up to the measured time; every target of the journey is reachable and every way home ends in the right atrium; all sheets seen in the browser |
 | 5 | Skelett zusammensetzen, Röntgen-Detektiv; class session, evaluation, Lexi tour, stations, print sheets with blank labels | |
 | 6 | Gehirn, Haut, Zahn, Knochen innen, Nervenzelle; reproductive organs as in section 7 | |
 
