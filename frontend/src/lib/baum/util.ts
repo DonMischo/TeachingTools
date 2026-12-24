@@ -14,7 +14,7 @@ BL.shuffle = (arr, r = Math.random) => { const a = arr.slice(); for (let i = a.l
 BL.css = (name) => getComputedStyle(BL.root || document.documentElement).getPropertyValue(name).trim();
 const geladen = new Set();
 // Alle Regeln gelten nur unter .baumleben, damit nichts mit den Klassen der App kollidiert (.btn, .chip, .label …)
-BL.scope = (css) => css.replace(/(^|[{}])(\s*)([^{}@][^{}]*?)\s*\{/g, (m, pre, ws, sel) => {
+BL.scope = (css) => css.replace(/(^|[{}])(\s*)([^{}@\s][^{}]*?)\s*\{/g, (m, pre, ws, sel) => {
   if (/^(from|to|\d+%)/.test(sel.trim())) return m;
   return pre + ws + sel.split(",").map(x => x.trim()).map(x => x === ":root" || x === "body" ? ".baumleben" : x.startsWith(":root") ? ".baumleben" + x.slice(5) : ".baumleben " + x).join(", ") + " {";
 });
