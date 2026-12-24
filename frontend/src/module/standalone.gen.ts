@@ -27,29 +27,30 @@ import k23 from "@/components/leviathan/Leviathan";
 import k24 from "@/components/lgs/Lgs";
 import k25 from "@/components/markieren/Markieren";
 import k26 from "@/components/medien/Medien";
-import k27 from "@/components/pcbau/PcWerkstatt";
-import k28 from "@/components/prozent/Prozent";
-import k29 from "@/components/pse/Periodensystem";
-import k30 from "@/components/quadratisch/Quadratisch";
-import k31 from "@/components/simulationen/Rechenregeln";
-import k32 from "@/components/rechenzeichen/Rechenzeichen";
-import k33 from "@/components/regeln/RegelLabor";
-import k34 from "@/components/schichten/Schichtenmodell";
-import k35 from "@/components/schriftlich/Schriftlich";
-import k36 from "@/components/spielalgo/Spielalgorithmen";
-import k37 from "@/components/stadt/Stadtentwicklung";
-import k38 from "@/components/stellenwert/Stellenwert";
-import k39 from "@/components/strahlensaetze/Strahlensaetze";
-import k40 from "@/components/stroemung/Stroemung";
-import k41 from "@/components/stromkreis/Stromkreis";
-import k42 from "@/components/struktur/Strukturformeln";
-import k43 from "@/components/tabelle/Tabelle";
-import k44 from "@/components/trigonometrie/Trigonometrie";
-import k45 from "@/components/simulationen/Vierecke";
-import k46 from "@/components/vulkan/Vulkan";
-import k47 from "@/components/wfc/Wellenkollaps";
-import k48 from "@/components/wilson/WilsonZyklus";
-import k49 from "@/components/zahlenbereiche/Zahlenbereiche";
+import k27 from "@/components/mikroskop/Mikroskop";
+import k28 from "@/components/pcbau/PcWerkstatt";
+import k29 from "@/components/prozent/Prozent";
+import k30 from "@/components/pse/Periodensystem";
+import k31 from "@/components/quadratisch/Quadratisch";
+import k32 from "@/components/simulationen/Rechenregeln";
+import k33 from "@/components/rechenzeichen/Rechenzeichen";
+import k34 from "@/components/regeln/RegelLabor";
+import k35 from "@/components/schichten/Schichtenmodell";
+import k36 from "@/components/schriftlich/Schriftlich";
+import k37 from "@/components/spielalgo/Spielalgorithmen";
+import k38 from "@/components/stadt/Stadtentwicklung";
+import k39 from "@/components/stellenwert/Stellenwert";
+import k40 from "@/components/strahlensaetze/Strahlensaetze";
+import k41 from "@/components/stroemung/Stroemung";
+import k42 from "@/components/stromkreis/Stromkreis";
+import k43 from "@/components/struktur/Strukturformeln";
+import k44 from "@/components/tabelle/Tabelle";
+import k45 from "@/components/trigonometrie/Trigonometrie";
+import k46 from "@/components/simulationen/Vierecke";
+import k47 from "@/components/vulkan/Vulkan";
+import k48 from "@/components/wfc/Wellenkollaps";
+import k49 from "@/components/wilson/WilsonZyklus";
+import k50 from "@/components/zahlenbereiche/Zahlenbereiche";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
@@ -80,27 +81,28 @@ export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
   "lgs": k24,
   "markieren": k25,
   "medien": k26,
-  "pcbau": k27,
-  "prozent": k28,
-  "pse": k29,
-  "quadratisch": k30,
-  "rechenregeln": k31,
-  "rechenzeichen": k32,
-  "regeln": k33,
-  "schichten": k34,
-  "schriftlich": k35,
-  "spielalgo": k36,
-  "stadt": k37,
-  "stellenwert": k38,
-  "strahlensaetze": k39,
-  "stroemung": k40,
-  "stromkreis": k41,
-  "strukturformeln": k42,
-  "tabelle": k43,
-  "trigonometrie": k44,
-  "vierecke": k45,
-  "vulkan": k46,
-  "wfc": k47,
-  "wilson": k48,
-  "zahlenbereiche": k49,
+  "mikroskop": k27,
+  "pcbau": k28,
+  "prozent": k29,
+  "pse": k30,
+  "quadratisch": k31,
+  "rechenregeln": k32,
+  "rechenzeichen": k33,
+  "regeln": k34,
+  "schichten": k35,
+  "schriftlich": k36,
+  "spielalgo": k37,
+  "stadt": k38,
+  "stellenwert": k39,
+  "strahlensaetze": k40,
+  "stroemung": k41,
+  "stromkreis": k42,
+  "strukturformeln": k43,
+  "tabelle": k44,
+  "trigonometrie": k45,
+  "vierecke": k46,
+  "vulkan": k47,
+  "wfc": k48,
+  "wilson": k49,
+  "zahlenbereiche": k50,
 };

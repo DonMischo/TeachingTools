@@ -1,0 +1,52 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "mikroskop",
+  "titel": "Mikroskop",
+  "icon": "🔬",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/mikroskop",
+  "beschreibung": "Vom Baum auf der Wiese bis in den Chloroplasten zoomen, ein Blatt mit der Rasierklinge schneiden und die Fotosynthese mit Licht, CO₂ und Temperatur steuern.",
+  "farbe": "#3f8f4f",
+  "reihenfolge": 251,
+  "faecher": [
+    "Biologie"
+  ],
+  "komponente": "@/components/mikroskop/Mikroskop",
+  "ansicht": "@/lib/mikroskop/sitzung#mikroskopAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "hilfe": {
+    "intro": "Ein durchgehender Zoom: Baum, Zweig, Blatt, Schnitt, Gewebe, Zelle, Chloroplast. Die Zahlen sind Modellwerte für den Unterricht.",
+    "sections": [
+      {
+        "label": "🔎 Zoomen",
+        "text": "Mausrad, zwei Finger, die Knöpfe − und + oder die Leiter am Bildrand. Ein Klick auf eine Station fährt dorthin. Mit der Tastatur: Plus und Minus, Bild auf und ab."
+      },
+      {
+        "label": "🪒 Schneiden",
+        "text": "Am Blatt ziehst du die Rasierklinge entlang der gestrichelten Linie. Erst danach geht es tiefer hinein. »Für mich schneiden« oder die Eingabetaste macht es von selbst."
+      },
+      {
+        "label": "☀️ Licht, CO₂, Temperatur",
+        "text": "Drei Regler steuern die Fotosynthese. Darunter steht, was gerade fehlt und ob Atmung oder Fotosynthese überwiegt."
+      },
+      {
+        "label": "👆 Teile anklicken",
+        "text": "Klicke im Bild auf ein Teil oder wähle es unter »Was ist zu sehen?«. Name und Erklärung erscheinen."
+      },
+      {
+        "label": "⚖️ Bilanz",
+        "text": "Gezählt wird, wie viel CO₂ und Sauerstoff hinein und hinaus gehen, wie viel Zucker entstanden ist und wie viel Stärke im Blatt liegt."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR. Die Lehrkraft sieht, welche Stationen erreicht wurden."
+      }
+    ]
+  },
+  "standalone": true
+}

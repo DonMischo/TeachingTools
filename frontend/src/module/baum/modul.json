@@ -14,7 +14,7 @@
     "Geografie"
   ],
   "komponente": "@/components/baum/Baumleben",
-  "braucht": ["dla"],
+  "braucht": ["dla", "mikroskop"],
   "ansicht": "@/lib/baum/sitzung#baumAnsicht",
   "rechte": {
     "use": {

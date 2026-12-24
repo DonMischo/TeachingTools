@@ -409,6 +409,12 @@ simulationen:
       - 'Zweite Runde »Alle gleich«: identische Falter ohne Mutation, vier Generationen lang; die Auslese ändert nichts, weil ihr die Unterschiede fehlen'
       - 'Rinde, Flechten und Falter sind berechnet, keine Bilder; der Kontrast kommt aus Helligkeit und Muster und nur zum kleinen Teil aus dem Farbton (Achse Blau–Gelb), damit das Spiel auch bei Rot-Grün-Schwäche fair bleibt'
       - 'Das Dashboard zeigt nur, welche Runde gespielt ist, keine Fangquoten; läuft offline in der Datei zum Mitnehmen'
+  - id: mikroskop
+    name: "Mikroskop"
+    kann:
+      - Durchgehender Zoom vom Baum auf der Wiese bis in den Chloroplasten, auch in »Baumleben« unter Fotosynthese
+      - Das Blatt mit der Rasierklinge selbst schneiden und auf die Schnittfläche schauen
+      - Fotosynthese mit Licht, CO₂ und Temperatur steuern, Bilanz mitzählen, Teile anklicken
   - id: wondervfx
     name: "WonderVFX"
     kann:
