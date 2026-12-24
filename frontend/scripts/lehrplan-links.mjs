@@ -25,6 +25,8 @@ const ZIELE = {
   },
   physik: {
     sonnensystem: ["rs2026-78-astro-17", "rs2026-78-astro-18", "rs2026-910-astro-02", "gy2026-78-astro-17", "gy2026-78-astro-18", "gy2026-910-astro-02"],
+    anatomie: ["rs2026-78-opt-10", "rs2026-78-opt-11", "rs2026-78-opt-12", "rs2026-78-opt-13", "rs2026-78-opt-14",
+      "gy2026-78-opt-11", "gy2026-78-opt-12", "gy2026-78-opt-13", "gy2026-78-opt-14", "gy2026-78-opt-15"],
   },
 };
 
