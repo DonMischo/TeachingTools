@@ -1,0 +1,369 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Klima",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier findest du heraus, warum es auf der Erde so warm ist, wie es ist. Oben stehen neun Reiter.",
+          "achte": "Die ersten sechs gehören zu Physik, die letzten drei zu Geografie."
+        },
+        {
+          "id": "physik",
+          "titel": "Der Weg für Physik",
+          "text": "Fang mit »Strahlen und Luft« an. Danach verstehst du den »Thermostat Erde« viel leichter. »Kippen« kommt am besten zum Schluss.",
+          "achte": "Bei fast allem sollst du erst schätzen oder vermuten. Danebenliegen ist erlaubt, daran merkst du dir am meisten."
+        },
+        {
+          "id": "geo",
+          "titel": "Der Weg für Geografie",
+          "text": "Beginne mit »Klimadiagramme«. Bei »Klimafaktoren« siehst du dann, woher die Unterschiede kommen.",
+          "achte": "Die Orte sind echt, nur der Kontinent ist erfunden."
+        },
+        {
+          "id": "spiele",
+          "titel": "Und die Spiele",
+          "text": "»Planetenwache« und »Wo bin ich?« sind Spiele. Du kannst sie sofort versuchen, aber mit den Blättern davor gewinnst du öfter.",
+          "achte": "Jeder Reiter hat einen eigenen Rundgang. Klick mich an, wenn du einen brauchst."
+        }
+      ]
+    },
+    {
+      "id": "strahlen",
+      "titel": "Strahlen und Luft",
+      "ort": "strahlen",
+      "schritte": [
+        {
+          "id": "wahl",
+          "titel": "Strahlung wählen",
+          "text": "Es gibt drei Arten: UV, Licht und Wärmestrahlung. UV und Licht kommen von der Sonne, Wärmestrahlung schickt der Boden nach oben.",
+          "achte": "Achte auf die Richtung: Wo starten die Teilchen?"
+        },
+        {
+          "id": "leer",
+          "titel": "Nur Stickstoff und Sauerstoff",
+          "text": "Am Anfang sind nur Stickstoff und Sauerstoff in der Luft. Schick 20 Teilchen los und zähl mit.",
+          "achte": "Wie viele kommen durch, und was passiert mit dem Rest?",
+          "bei": "erkundet:strahlen"
+        },
+        {
+          "id": "stoffe",
+          "titel": "Stoffe dazu",
+          "text": "Jetzt schalte Stoffe zu und schick dieselbe Strahlung noch einmal los. Ändere immer nur einen Stoff, sonst weißt du nicht, wer es war.",
+          "achte": "Vergleiche Wärmestrahlung mit 15 µm: einmal ohne CO₂, einmal mit.",
+          "bei": "erkundet:strahlen"
+        },
+        {
+          "id": "himmel",
+          "titel": "Blau und rot",
+          "text": "Kleine Teilchen streuen blaues Licht stärker als rotes. Darum ist der Himmel blau.",
+          "achte": "Warum ist die Sonne abends rot? Denk an den langen Weg durch die Luft."
+        },
+        {
+          "id": "vermuten",
+          "titel": "Deine Vermutung",
+          "text": "Unter »Vermuten« warten sechs Fragen. Leg dich fest, dann zeigt der Versuch die Antwort.",
+          "achte": "Wenn du danebenliegst, spiel den Versuch unter »Ausprobieren« nach.",
+          "bei": "geloest:strahl"
+        },
+        {
+          "id": "ende",
+          "titel": "Das nimmst du mit",
+          "text": "Die Luft lässt Licht hinein, hält aber einen Teil der Wärmestrahlung fest. Genau das ist der Treibhauseffekt.",
+          "achte": "Im nächsten Reiter siehst du, was das für die Temperatur der Erde bedeutet."
+        }
+      ]
+    },
+    {
+      "id": "bilanz",
+      "titel": "Thermostat Erde",
+      "ort": "bilanz",
+      "schritte": [
+        {
+          "id": "pfeile",
+          "titel": "Rein und raus",
+          "text": "Gelbe Pfeile sind Licht von der Sonne, rote sind Wärmestrahlung. Die Zahlen geben Watt je Quadratmeter an.",
+          "achte": "Such den Pfeil, der ins All geht. Ist er so groß wie das, was die Erde aufnimmt?"
+        },
+        {
+          "id": "regler",
+          "titel": "Dreh an einem Regler",
+          "text": "Verstell zum Beispiel die Treibhausgase. Die Erde wird nicht sofort wärmer, sie braucht Zeit.",
+          "achte": "Schau auf die Waage: Solange mehr hineinkommt als hinausgeht, steigt die Temperatur.",
+          "bei": "erkundet:bilanz"
+        },
+        {
+          "id": "flaechen",
+          "titel": "Die Farbe der Erde",
+          "text": "Bei den Flächen tauschst du Eis, Wald, Wüste und Meer. Helle Flächen werfen viel Licht zurück.",
+          "achte": "Was ist dunkler: Wald oder Wüste?"
+        },
+        {
+          "id": "auftrag",
+          "titel": "Ein Auftrag",
+          "text": "Nimm dir einen Auftrag vor. Du schätzt zuerst, dann rechnet die Erde nach.",
+          "achte": "Beginne mit der Erde ohne Treibhausgase. Die Antwort überrascht fast alle.",
+          "bei": "geloest:haushalt"
+        },
+        {
+          "id": "ende",
+          "titel": "Merksatz",
+          "text": "Die Temperatur bleibt gleich, wenn genauso viel hinausgeht, wie hineinkommt.",
+          "achte": "Erklär jemandem mit diesem Satz, warum mehr CO₂ die Erde wärmer macht."
+        }
+      ]
+    },
+    {
+      "id": "mensch",
+      "titel": "Mensch und CO₂",
+      "ort": "mensch",
+      "schritte": [
+        {
+          "id": "anteil",
+          "titel": "Natürlich oder nicht?",
+          "text": "Der Treibhauseffekt ist zum größten Teil natürlich. Menschen haben ihn verstärkt.",
+          "achte": "Schätz zuerst, wie groß dieser zusätzliche Teil ist."
+        },
+        {
+          "id": "wanne",
+          "titel": "Die Badewanne",
+          "text": "Die Luft ist wie eine Badewanne: Der Hahn ist unser Ausstoß, der Abfluss sind Meer und Wald.",
+          "achte": "Was passiert mit dem Wasserstand, wenn du den Hahn nur halb zudrehst?"
+        },
+        {
+          "id": "plan",
+          "titel": "Dein Plan",
+          "text": "Stell ein, bis wann der Ausstoß sinkt und wie weit. Dann schau dir die Kurven bis 2200 an.",
+          "achte": "Sieh dir CO₂ und Temperatur getrennt an. Sie verhalten sich verschieden."
+        },
+        {
+          "id": "frage",
+          "titel": "Finde das Jahr",
+          "text": "Bei den Fragen suchst du einen Plan, der ein Ziel gerade noch erreicht.",
+          "achte": "Probier erst grob, dann in kleinen Schritten.",
+          "bei": "geloest:zukunft"
+        },
+        {
+          "id": "ende",
+          "titel": "So genau ist das",
+          "text": "Das Modell ist einfach gebaut. Die echte Erwärmung kann um etwa ein Drittel höher oder niedriger liegen.",
+          "achte": "Sicher ist die Richtung: Solange der Hahn läuft, steigt das CO₂."
+        }
+      ]
+    },
+    {
+      "id": "versuche",
+      "titel": "Modellversuche",
+      "ort": "versuche",
+      "schritte": [
+        {
+          "id": "wahl",
+          "titel": "Such dir einen Versuch aus",
+          "text": "Die sechs Versuche kannst du auch in echt machen. Hier siehst du sie im Zeitraffer.",
+          "achte": "Welcher Versuch passt zu Gletschern, welcher zu Wüsten?"
+        },
+        {
+          "id": "vermutung",
+          "titel": "Erst vermuten",
+          "text": "Lies den Aufbau und leg dich fest. Erst dann startet der Versuch.",
+          "achte": "Überleg dir auch einen Grund für deine Vermutung."
+        },
+        {
+          "id": "beobachten",
+          "titel": "Genau hinschauen",
+          "text": "Beschreib zuerst nur, was du siehst. Die Erklärung kommt danach.",
+          "achte": "Lies die Messwerte im Bild ab, bevor du antwortest.",
+          "bei": "geloest:versuch"
+        },
+        {
+          "id": "grenzen",
+          "titel": "Was das Modell nicht kann",
+          "text": "Unter der Erklärung steht, was am Modell stimmt und was in Wirklichkeit anders ist.",
+          "achte": "Mit diesen Sätzen kannst du in der Arbeit ein Modell bewerten."
+        }
+      ]
+    },
+    {
+      "id": "kippen",
+      "titel": "Kippen",
+      "ort": "kippen",
+      "schritte": [
+        {
+          "id": "teile",
+          "titel": "Drei Teile",
+          "text": "»Schneeball« zeigt, was Kippen heißt. »Kreisläufe« erklärt, warum es passiert. »Kippelemente« zeigt, wo es droht.",
+          "achte": "Fang mit dem Schneeball an."
+        },
+        {
+          "id": "einfrieren",
+          "titel": "Die Erde einfrieren",
+          "text": "Vermute zuerst. Dann dreh die Sonne langsam herunter.",
+          "achte": "Ab wann geht es plötzlich ganz schnell? Deine Spur im Diagramm verrät es."
+        },
+        {
+          "id": "zurueck",
+          "titel": "Und zurück",
+          "text": "Stell die Sonne wieder auf 100 Prozent.",
+          "achte": "Kommt die alte Erde zurück?",
+          "bei": "geloest:schwelle"
+        },
+        {
+          "id": "kreise",
+          "titel": "Plus und Minus",
+          "text": "In »Kreisläufe« gibst du jedem Pfeil ein Vorzeichen. Danach stößt du den Kreislauf an.",
+          "achte": "Zähl die Minuszeichen. Fällt dir nach drei Kreisläufen etwas auf?",
+          "bei": "geloest:kreis"
+        },
+        {
+          "id": "ende",
+          "titel": "Kippelemente",
+          "text": "Tipp auf dem Globus eine Marke an. Der helle Balken zeigt, wie unsicher die Schwelle ist.",
+          "achte": "Kippen heißt nicht, dass morgen alles weg ist. Such ein Beispiel, das sehr lange dauert."
+        }
+      ]
+    },
+    {
+      "id": "wache",
+      "titel": "Planetenwache",
+      "ort": "wache",
+      "schritte": [
+        {
+          "id": "ziel",
+          "titel": "Dein Auftrag",
+          "text": "Halte die junge Erde im grünen Bereich. Jeder Sprung dauert 10 Millionen Jahre.",
+          "achte": "Die Sonne wird langsam heller. Was heißt das für dein CO₂?"
+        },
+        {
+          "id": "spaeher",
+          "titel": "Hör auf den Späher",
+          "text": "Er sagt dir, was als Nächstes kommt. Deine Hebel wirken erst nach und nach.",
+          "achte": "Unter »Wirkt noch nach« siehst du, was von deinen letzten Zügen noch ankommt."
+        },
+        {
+          "id": "kraft",
+          "titel": "Teil dir die Kraft ein",
+          "text": "Du hast nicht genug Kraft, um jede Runde zu handeln. Manchmal ist Abwarten der beste Zug.",
+          "achte": "Ruß macht Eis dunkel. Heb ihn dir für den Notfall auf."
+        },
+        {
+          "id": "ende",
+          "titel": "Nach dem Spiel",
+          "text": "Lies am Ende nach, wann es gekippt ist. Mit »Gleiche Ereignisse« versuchst du dieselbe Erde noch einmal.",
+          "achte": "Was machst du beim zweiten Mal eine Runde früher?"
+        }
+      ]
+    },
+    {
+      "id": "diagramme",
+      "titel": "Klimadiagramme",
+      "ort": "diagramme",
+      "schritte": [
+        {
+          "id": "aufbau",
+          "titel": "Zwei Skalen",
+          "text": "Links steht die Temperatur, rechts der Niederschlag. 10 Grad stehen immer neben 20 Millimetern.",
+          "achte": "Die rote Linie gehört nach links, die blauen Säulen gehören nach rechts."
+        },
+        {
+          "id": "ort",
+          "titel": "Wähl einen Ort",
+          "text": "Such dir einen Ort aus und lies das Diagramm in fünf Schritten.",
+          "achte": "Nimm zuerst Erfurt, danach einen Ort, der ganz anders ist.",
+          "bei": "erkundet:diagramme"
+        },
+        {
+          "id": "lesen",
+          "titel": "Trocken oder feucht?",
+          "text": "Liegt die Temperaturlinie über den Säulen, ist der Monat trocken: Es kann mehr verdunsten, als regnet.",
+          "achte": "Zähl die trockenen Monate.",
+          "bei": "geloest:lesen"
+        },
+        {
+          "id": "zeichnen",
+          "titel": "Selbst zeichnen",
+          "text": "Beim Zeichnen ziehst du Punkte und Säulen auf die richtige Höhe.",
+          "achte": "Lies jeden Wert zweimal ab: erst in der Tabelle, dann an der richtigen Skala.",
+          "bei": "geloest:zeichnen"
+        },
+        {
+          "id": "ende",
+          "titel": "Und dein Ort?",
+          "text": "Unter »Unser Klima« kannst du Messwerte eurer Wetterstation eintragen.",
+          "achte": "Wenn du sicher bist, probier das Spiel »Wo bin ich?«."
+        }
+      ]
+    },
+    {
+      "id": "faktoren",
+      "titel": "Klimafaktoren",
+      "ort": "faktoren",
+      "schritte": [
+        {
+          "id": "karte",
+          "titel": "Dein Kontinent",
+          "text": "Schieb die Wetterstation über die Karte. Das Diagramm ändert sich sofort mit.",
+          "achte": "Zieh sie langsam vom Äquator nach Norden. Was passiert mit der roten Linie?",
+          "bei": "erkundet:zonen"
+        },
+        {
+          "id": "meer",
+          "titel": "Meer oder Land",
+          "text": "Bleib auf derselben Breite und wechsle von der Küste ins Landesinnere.",
+          "achte": "Wo ist der Unterschied zwischen Sommer und Winter größer?"
+        },
+        {
+          "id": "wind",
+          "titel": "Wind und Berge",
+          "text": "Schalte unter der Karte »Winde« ein. Mit dem Monatsregler wandert die Regenzone der Sonne hinterher.",
+          "achte": "Stell oben ein Gebirge an die Küste. Auf welcher Seite regnet es?"
+        },
+        {
+          "id": "suche",
+          "titel": "Such den Ort",
+          "text": "Bei den Suchaufträgen findest du selbst eine Stelle, die passt.",
+          "achte": "Überleg zuerst: Welche Breite? Wie weit vom Meer? Welche Seite vom Gebirge?",
+          "bei": "geloest:suche"
+        },
+        {
+          "id": "ende",
+          "titel": "Vergleich mit der Erde",
+          "text": "Unter jeder Lösung steht ein echter Ort mit ähnlichem Klima.",
+          "achte": "Such ihn im Atlas. Liegt er auf der Erde an der gleichen Stelle wie hier?"
+        }
+      ]
+    },
+    {
+      "id": "raten",
+      "titel": "Wo bin ich?",
+      "ort": "raten",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Du bist verloren gegangen",
+          "text": "Du siehst nur ein Klimadiagramm. Damit findest du heraus, wo du bist.",
+          "achte": "Drück auf »Los« und schau zuerst nur auf die Form der roten Linie."
+        },
+        {
+          "id": "fragen",
+          "titel": "Drei Fragen",
+          "text": "Jede Antwort macht einen Teil der Erde dunkel. Hell bleibt, was noch passt.",
+          "achte": "Wann ist es am wärmsten? Daran erkennst du die Halbkugel."
+        },
+        {
+          "id": "tippen",
+          "titel": "Dein Tipp",
+          "text": "Dreh den Globus und tipp auf eine helle Stelle. Es gibt oft mehrere passende Gegenden.",
+          "achte": "Punkte bekommst du auch für dasselbe Klima an einer anderen Stelle."
+        },
+        {
+          "id": "ende",
+          "titel": "Danach",
+          "text": "Lies nach, warum das Klima dort so ist.",
+          "achte": "Merk dir den Ort mit einem Satz, zum Beispiel: nah am Äquator, jeden Monat Regen."
+        }
+      ]
+    }
+  ]
+}

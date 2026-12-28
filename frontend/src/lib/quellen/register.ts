@@ -77,6 +77,22 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "klima", name: "🌍 Klima",
+    eintraege: [
+      { quelle: "Klimatabellen von 23 Orten (Wetterdienste, meist 1991–2020)", urheber: "Wikipedia, die Artikel der Orte", lizenz: "CC BY-SA 4.0", url: "https://en.wikipedia.org/wiki/Weather_box",
+        verwendung: "Diagramme und Spiel »Wo bin ich?« (src/lib/klima/stationen.ts)" },
+      { quelle: "Klimazonen nach Köppen-Geiger, 1991–2020", urheber: "Beck u. a. (2023)", lizenz: "CC BY 4.0", url: "https://doi.org/10.6084/m9.figshare.21789074",
+        verwendung: "Eingrenzen auf dem Globus, umgerechnet (public/karten/welt-klima-globus.png)" },
+      { quelle: "Erde und Wolken", urheber: "NASA, wie in der Simulation »Sonnensystem«", lizenz: "siehe dort", verwendung: "Globus (public/sonnensystem/texturen)" },
+      { quelle: "Energiehaushalt der Erde", urheber: "IPCC, Sechster Sachstandsbericht, Arbeitsgruppe I, Kapitel 7", lizenz: "Zahlenwerte", url: "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/", verwendung: "alle Pfeile im Blatt »Thermostat Erde«" },
+      { quelle: "CO₂-Jahresmittel, Mauna Loa", urheber: "NOAA Global Monitoring Laboratory", lizenz: "gemeinfrei (US-Behörde)", url: "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt", verwendung: "Kurve im Blatt »Mensch und CO₂«" },
+      { quelle: "CO₂-Ausstoß 2025", urheber: "Global Carbon Budget 2026", lizenz: "Zahlenwerte", url: "https://globalcarbonbudget.org/gcb-2026/", verwendung: "heutiger Ausstoß mit Abholzung" },
+      { quelle: "Anteile am natürlichen Treibhauseffekt", urheber: "Schmidt u. a. (2010)", lizenz: "Zahlenwerte", url: "https://en.wikipedia.org/wiki/Greenhouse_gas", verwendung: "Aufteilung auf Wasserdampf, Wolken und CO₂" },
+      { quelle: "Schwellen der Kippelemente", urheber: "Armstrong McKay u. a. (2022), Science 377, eabn7950", lizenz: "Zahlenwerte", url: "https://doi.org/10.1126/science.abn7950", verwendung: "Weltkarte im Blatt »Kippen«" },
+      { quelle: "Modelle für CO₂ und Temperatur", urheber: "Joos u. a. (2013); Geoffroy u. a. (2013); Budyko, Sellers und North", lizenz: "Formeln, eigener Code", verwendung: "src/lib/klima/zukunft.ts und eisplanet.ts" },
+    ],
+  },
+  {
     slug: "saeuren", name: "🍋 Säuren und Basen",
     eintraege: [
       { quelle: "Säurekonstanten (pKₛ bei 25 °C)", urheber: "LibreTexts, nach CRC Handbook", lizenz: "Zahlenwerte",

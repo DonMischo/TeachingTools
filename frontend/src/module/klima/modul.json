@@ -1,0 +1,76 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "klima",
+  "titel": "Klima",
+  "icon": "🌍",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/klima",
+  "beschreibung": "Warum ist es auf der Erde so warm, wie es ist? Strahlen durch die Luft schicken, am Haushalt der Erde drehen, die Erde einfrieren und wieder auftauen, Klimadiagramme lesen und eine Wetterstation über einen erfundenen Kontinent schieben. Dazu zwei Spiele: eine Erde bewohnbar halten und den eigenen Ort nur am Klimadiagramm erkennen.",
+  "farbe": "#0d9488",
+  "reihenfolge": 296,
+  "faecher": [
+    "Geografie",
+    "Physik"
+  ],
+  "braucht": [
+    "karten"
+  ],
+  "komponente": "@/components/klima/Klima",
+  "ansicht": "@/lib/klima/sitzung#klimaAnsicht",
+  "speicher": {
+    "maxKB": 16
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "strahlen|bilanz|mensch|versuche|kippen|wache|diagramme|faktoren|raten"
+    },
+    "objekt": "globus"
+  },
+  "hilfe": {
+    "intro": "Warum ist es auf der Erde so warm, wie es ist, und warum nicht überall gleich? Neun Blätter: die ersten sechs für Physik ab Klasse 9, die letzten drei für Geografie ab Klasse 6. Alle rechnen mit denselben Modellen.",
+    "sections": [
+      {
+        "label": "☀️ Strahlen und Luft",
+        "text": "Lichtteilchen und Wärmestrahlung einzeln durch die Luft schicken und Stoffe dazuschalten: Was kommt durch, was wird gestreut, was aufgenommen? »Vermuten« stellt sechs Fragen dazu, die der Versuch selbst beantwortet."
+      },
+      {
+        "label": "🌡️ Thermostat Erde",
+        "text": "Der Strahlungshaushalt als bewegtes Bild mit allen Pfeilen in W/m². Sonne, Wolken, Flächen und Treibhausgase verstellen, die Temperatur pendelt sich ein. Fünf Aufträge, immer erst schätzen."
+      },
+      {
+        "label": "🏭 Mensch und CO₂",
+        "text": "Welcher Teil des Treibhauseffekts ist natürlich, welcher von Menschen gemacht? Danach die Badewanne: den Ausstoß bis 2200 selbst einstellen und sehen, was CO₂ und Temperatur tun. Ein vereinfachtes Modell, die Wirklichkeit streut um etwa ein Drittel."
+      },
+      {
+        "label": "🧪 Modellversuche",
+        "text": "Sechs Analogieversuche: vermuten, zusehen, beobachten. Am Ende steht immer, was das Modell zeigt und was nicht. Alle lassen sich auch wirklich durchführen."
+      },
+      {
+        "label": "⛄ Kippen",
+        "text": "»Schneeball« friert die Erde ein und zeigt, warum der Rückweg länger ist. »Kreisläufe« klärt, welche Rückkopplung verstärkt und welche bremst. »Kippelemente« zeigt zehn Stellen der Erde mit ihren Schwellen, jede mit Spanne."
+      },
+      {
+        "label": "🛰️ Planetenwache",
+        "text": "Spiel: 24 Runden lang eine junge Erde zwischen Eis und Hitze halten. Alles wirkt mit Verzögerung, der Späher warnt eine Runde vorher. »Gleiche Ereignisse« gibt allen dieselbe Ausgangslage."
+      },
+      {
+        "label": "📊 Klimadiagramme",
+        "text": "23 echte Orte: in fünf Schritten lesen, zwei Orte vergleichen, ein Diagramm aus der Tabelle selbst zeichnen, eigene Messwerte eintragen. 10 °C stehen neben 20 mm, über 100 mm ist die Skala gestaucht."
+      },
+      {
+        "label": "🏝️ Klimafaktoren",
+        "text": "Eine Wetterstation über einen erfundenen Kontinent schieben: Das Diagramm entsteht live aus Sonnenhöhe, Meer, Wind und Gebirge. Acht Suchaufträge führen zu Seeklima, Landklima, Monsun und Regenschatten."
+      },
+      {
+        "label": "🧭 Wo bin ich?",
+        "text": "Spiel: ein Diagramm ohne Namen. Drei Fragen verdunkeln auf dem Globus, was nicht passt, dann wird getippt. Punkte gibt es auch für eine andere Gegend mit demselben Klima."
+      }
+    ]
+  }
+}

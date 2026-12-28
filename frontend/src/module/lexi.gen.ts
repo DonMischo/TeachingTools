@@ -23,6 +23,7 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "ki": () => import("./ki/lexi.json"),
   "kikompass": () => import("./kikompass/lexi.json"),
   "klikk": () => import("./klikk/lexi.json"),
+  "klima": () => import("./klima/lexi.json"),
   "koerper": () => import("./koerper/lexi.json"),
   "kreis": () => import("./kreis/lexi.json"),
   "kueste": () => import("./kueste/lexi.json"),

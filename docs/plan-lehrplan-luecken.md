@@ -27,6 +27,8 @@ Limits:
 
 ## 3. Gaps worth filling
 
+> Newer and complete: [lehrplan-offene-themen.md](lehrplan-offene-themen.md) (2026-12-24).
+
 A topic is on this list only if watching or trying helps clearly more than a textbook does. Order = my recommendation.
 
 | # | Topic and place in the plan | Activity | Game |
@@ -37,7 +39,7 @@ A topic is on this list only if watching or trying helps clearly more than a tex
 | 4 | **Moon phases, eclipses, seasons** – physics 78-astro-05 to 13; Geografie p. 11 | *Das Zimmer ist das All*: the projector is the Sun, each pupil is Earth and the phone is their Moon | *Finsternis-Regie*: tilt and turn the orbit until an eclipse happens, and find out why it doesn't every month |
 | 5 | **Acids, bases, neutralisation** – Chemie p. 27 to 29 | *Tropfen für Tropfen*: a burette with a particle view. Each pH step is visibly ten times more | *Das blinde Becken*: the class neutralises one tank, but each pupil sees only their own indicator |
 | 6 | **Body systems and control loops** – Bio p. 25, 26 | Keep blood sugar steady by hand, then let the control loop take over | *Körper-Crew*: five phones are five organs of one athlete. Each sees only its own readings, so they have to talk |
-| 7 | **Radiation balance, tipping points** – physics 910-astro-18 to 23, **Gymnasium only** | *Thermostat Erde*: set albedo and greenhouse gases, read the balance | *Schneeball*: tip the Earth into ice, then try to get back. The way back is much longer |
+| 7 | **Radiation balance, tipping points** – physics GY 910-astro-18 to 23, RS 910-wellen-15 to 20 | *Thermostat Erde*: set albedo and greenhouse gases, read the balance | *Schneeball*: tip the Earth into ice, then try to get back. The way back is much longer |
 | 8 | **Spreading** – Bio p. 26 (immunity), maths Kl. 9/10 (exponential, logarithm), MBI 9/10 (opinion forming) | *Flüsterfieber*: an invented rumour or illness jumps from phone to phone. The curve grows live | Place five vaccine doses in the network so that the chain breaks |
 | 9 | **Divisors and primes** – maths 56-zahl-06, 07, 13 | Lay each number as a rectangle. Primes refuse | *Zikaden*: choose a life cycle in years so that predators rarely meet you (kgV). The biological explanation is disputed, and the sim should say so |
 | 10 | **Weimar Republic, elections** – Geschichte p. 25, 26 | *Reichstag-Baukasten*: form majorities, switch a 5 % hurdle on and off. Labelled as a model | *Sechs Minuten Regierung*: keep a coalition alive. The extremist parties are run by the system, and nobody plays them |
@@ -238,7 +240,7 @@ Linked on 2026-12-23 by `frontend/scripts/lehrplan-links.mjs`. New sims get a li
 | `schreibwerkstatt` | MBI 56-gest-03 |
 | `pixel`, `bildformate` | MBI 56-gest-10 |
 | `klikk` | MBI 910-ges-10. Not `elemon`: the standalone version has no ads or purchases |
-| `sonnensystem` | physics 78-astro-17, 18; 910-astro-02 (Kepler). Not 78-astro-16 and 19: origin of the solar system and the role of small bodies are missing |
+| `sonnensystem` | physics 78-astro-06 to 13 (Moon, eclipses, seasons; since 2026-12-25), 17, 18; 910-astro-02 (Kepler). Not 78-astro-16 and 19: origin of the solar system and the role of small bodies are missing |
 
 **Dead link `binaerrechner`:** remove it from 56-gest-06, which already links `stellenwert`. Replace it with `stellenwert` in 56-gest-09.
 

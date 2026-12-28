@@ -29,6 +29,8 @@ const ZIELE = {
       "gy2026-78-astro-06", "gy2026-78-astro-07", "gy2026-78-astro-08", "gy2026-78-astro-09", "gy2026-78-astro-10", "gy2026-78-astro-11", "gy2026-78-astro-12", "gy2026-78-astro-13"],
     anatomie: ["rs2026-78-opt-10", "rs2026-78-opt-11", "rs2026-78-opt-12", "rs2026-78-opt-13", "rs2026-78-opt-14",
       "gy2026-78-opt-11", "gy2026-78-opt-12", "gy2026-78-opt-13", "gy2026-78-opt-14", "gy2026-78-opt-15"],
+    klima: ["rs2026-910-wellen-15", "rs2026-910-wellen-16", "rs2026-910-wellen-17", "rs2026-910-wellen-18", "rs2026-910-wellen-19", "rs2026-910-wellen-20",
+      "gy2026-910-astro-18", "gy2026-910-astro-19", "gy2026-910-astro-20", "gy2026-910-astro-21", "gy2026-910-astro-22", "gy2026-910-astro-23"],
   },
 };
 
