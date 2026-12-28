@@ -1,0 +1,153 @@
+{
+  "werkzeug": "stromkreis",
+  "titel": "Stromkreise",
+  "beschreibung": "Zwei gleiche Lämpchen, eine Batterie: Wann leuchten sie heller? 💡\n\nIn unserer Simulation baut deine Klasse beide Schaltungen selbst und sieht den Strom laufen. In Reihe zeigt das Messgerät 127 mA und die Lämpchen glimmen. Parallel sind es 486 mA und beide leuchten hell.\n\nWem Strom zu abstrakt ist, der schaltet auf das Wassermodell um: Schraube statt Batterie, Ventil statt Widerstand, Hahn statt Schalter.\n\nDabei sind 16 Beispielschaltungen, vom einfachen Stromkreis bis zum Transformator. TT - Teaching Tools ist Open Source und läuft auf dem eigenen Schulserver. Link in der Bio.\n\nMit welchem Versuch steigst du in das Thema ein?",
+  "hashtags": [
+    "physikunterricht",
+    "stromkreis",
+    "physiklehrer",
+    "lehrerzimmer",
+    "opensource"
+  ],
+  "nachweis": "Alle Bilder sind eigene Aufnahmen aus der Simulation. Keine fremden Bilder, kein Nachweis nötig. Vorbild der Bedienung ist der Circuit Simulator von Paul Falstad, ohne übernommenen Code.",
+  "vorher": [
+    "Link zum Repository in die Bio setzen."
+  ],
+  "folien": [
+    {
+      "art": "titel",
+      "bild": "titel.png",
+      "versatz": -230,
+      "titel": "Zwei Lämpchen, eine Batterie: Wann leuchten sie heller?",
+      "text": "Eine Simulation für den Physikunterricht",
+      "alt": "Schaltung mit Batterie, Strommesser und zwei parallel geschalteten, hell leuchtenden Lämpchen. Titel: Zwei Lämpchen, eine Batterie: Wann leuchten sie heller?"
+    },
+    {
+      "art": "vergleich",
+      "titel": "In Reihe oder parallel?",
+      "paare": [
+        {
+          "bild": "reihe.png",
+          "name": "Reihe",
+          "werte": [
+            [
+              "127 mA",
+              "im Messgerät"
+            ],
+            [
+              "1 Weg",
+              "für den Strom"
+            ],
+            [
+              "schwach",
+              "leuchten beide"
+            ]
+          ]
+        },
+        {
+          "bild": "parallel.png",
+          "name": "Parallel",
+          "werte": [
+            [
+              "486 mA",
+              "im Messgerät"
+            ],
+            [
+              "2 Wege",
+              "für den Strom"
+            ],
+            [
+              "hell",
+              "leuchten beide"
+            ]
+          ]
+        }
+      ],
+      "fuss": "Werte aus der Simulation mit einer 4,5-V-Batterie.",
+      "alt": "Vergleich zweier Schaltungen mit je zwei Lämpchen. In Reihe: 127 mA, beide leuchten schwach. Parallel: 486 mA, beide leuchten hell."
+    },
+    {
+      "art": "vergleich",
+      "titel": "Strom fließt wie Wasser",
+      "paare": [
+        {
+          "bild": "wasser.png",
+          "versatz": -190,
+          "name": "Wasser",
+          "werte": [
+            [
+              "Schraube",
+              "treibt an"
+            ],
+            [
+              "Ventil",
+              "bremst"
+            ],
+            [
+              "Hahn",
+              "sperrt ab"
+            ]
+          ]
+        },
+        {
+          "bild": "wasser-strom.png",
+          "versatz": -190,
+          "name": "Strom",
+          "werte": [
+            [
+              "Batterie",
+              "treibt an"
+            ],
+            [
+              "Widerstand",
+              "bremst"
+            ],
+            [
+              "Schalter",
+              "trennt"
+            ]
+          ]
+        }
+      ],
+      "fuss": "Ein Regler blendet vom Wasser zum Strom über.",
+      "alt": "Oben ein Wasserkreislauf mit Schraube, Ventil und Hahn, unten derselbe Aufbau als Stromkreis mit Batterie, Widerstand und Schalter."
+    },
+    {
+      "art": "bild",
+      "bild": "plan.png",
+      "titel": "Licht im Treppenhaus",
+      "text": "Zwei Umschalter, ein Lämpchen: Jeder schaltet es ein und aus. Als Schaltplan oder wie im Experimentierkasten.",
+      "marken": [
+        {
+          "text": "Schalter unten",
+          "x": 35,
+          "y": 38,
+          "lx": 23,
+          "ly": 22
+        },
+        {
+          "text": "Schalter oben",
+          "x": 65,
+          "y": 41,
+          "lx": 77,
+          "ly": 22
+        }
+      ],
+      "alt": "Schaltplan einer Wechselschaltung mit zwei Umschaltern und einem leuchtenden Lämpchen."
+    },
+    {
+      "art": "schluss",
+      "bild": "titel.png",
+      "lage": 49,
+      "titel": "Für deinen Unterricht",
+      "punkte": [
+        "Läuft im Browser",
+        "16 Beispielschaltungen zum Umbauen",
+        "Du gibst Schaltung und Auftrag vor, alle arbeiten an einer eigenen Kopie",
+        "Open Source, für den eigenen Schulserver"
+      ],
+      "link": "github.com/DonMischo/TeachingTools",
+      "alt": "Zwei leuchtende Lämpchen in einer Schaltung, darunter vier Punkte zum Einsatz im Unterricht und die Adresse github.com/DonMischo/TeachingTools."
+    }
+  ]
+}

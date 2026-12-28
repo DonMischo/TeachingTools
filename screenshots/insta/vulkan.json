@@ -1,0 +1,166 @@
+{
+  "werkzeug": "vulkan",
+  "titel": "Vulkane",
+  "beschreibung": "Warum ist der Mauna Loa flach und der Vesuv steil? 🌋\n\nIn unserer Vulkan-Simulation findet deine Klasse es selbst heraus: Kieselsäure und Gas im Magma einstellen, ausbrechen lassen, zuschauen, wie der Berg wächst. Wenig Kieselsäure ergibt dünnflüssige Lava und einen flachen Schildvulkan. Mehr Kieselsäure und mehr Gas ergeben zähe Lava, Asche und einen steilen Schichtvulkan.\n\nDanach den 3D-Block aufschneiden: Schlot, Magmakammer und jede einzelne Schicht liegen offen.\n\nVereinfachtes Modell für den Unterricht in Geografie, Chemie und Physik. TT - Teaching Tools ist Open Source und läuft auf dem eigenen Schulserver. Link in der Bio.\n\nWelches Thema würdest du gern als Simulation sehen?",
+  "hashtags": [
+    "geografieunterricht",
+    "erdkunde",
+    "vulkane",
+    "lehrerzimmer",
+    "opensource"
+  ],
+  "nachweis": "Alle Bilder sind eigene Aufnahmen aus der Simulation. Keine fremden Fotos, kein Nachweis nötig.",
+  "vorher": [
+    "Link zum Repository in die Bio setzen."
+  ],
+  "folien": [
+    {
+      "art": "titel",
+      "bild": "ausbruch-Nacht-3.png",
+      "titel": "Warum wird ein Vulkan steil und ein anderer flach?",
+      "text": "Eine Simulation für Geografie, Chemie und Physik",
+      "versatz": -170,
+      "alt": "Aufgeschnittener Vulkan bei Nacht, glühende Lava läuft vom Gipfel, darüber eine Aschewolke. Titel: Warum wird ein Vulkan steil und ein anderer flach?"
+    },
+    {
+      "art": "vergleich",
+      "titel": "Das Magma entscheidet",
+      "paare": [
+        {
+          "bild": "vergleich-schild.png",
+          "name": "Schildvulkan",
+          "werte": [
+            [
+              "49 %",
+              "Kieselsäure"
+            ],
+            [
+              "1186 °C",
+              "Lava, zäh wie Ketchup"
+            ],
+            [
+              "5°",
+              "Hangneigung"
+            ]
+          ]
+        },
+        {
+          "bild": "vergleich-schicht.png",
+          "name": "Schichtvulkan",
+          "werte": [
+            [
+              "61 %",
+              "Kieselsäure"
+            ],
+            [
+              "1018 °C",
+              "Lava, zäh wie Teer"
+            ],
+            [
+              "27°",
+              "Hangneigung"
+            ]
+          ]
+        }
+      ],
+      "fuss": "Werte aus der Simulation nach je 30 Ausbrüchen. Höhen im Bild verdoppelt.",
+      "alt": "Vergleich zweier Vulkane im Querschnitt. Schildvulkan: 49 % Kieselsäure, 1186 °C, 5° Hangneigung. Schichtvulkan: 61 % Kieselsäure, 1018 °C, 27° Hangneigung."
+    },
+    {
+      "art": "bild",
+      "bild": "innen.png",
+      "titel": "Aufschneiden und hineinschauen",
+      "text": "Jeder Ausbruch legt neue Schichten auf den Berg. Den Schnitt öffnet und dreht deine Klasse selbst.",
+      "marken": [
+        {
+          "text": "Krater",
+          "x": 51,
+          "y": 23,
+          "lx": 73,
+          "ly": 17
+        },
+        {
+          "text": "Schlot",
+          "x": 50.3,
+          "y": 36,
+          "lx": 25,
+          "ly": 25
+        },
+        {
+          "text": "Asche- und Lavaschichten",
+          "x": 57,
+          "y": 42,
+          "lx": 73,
+          "ly": 57
+        },
+        {
+          "text": "Magmakammer",
+          "x": 46,
+          "y": 75,
+          "lx": 22,
+          "ly": 68
+        }
+      ],
+      "fuss": "Höhen im Bild verdoppelt.",
+      "alt": "Aufgeschnittener Schichtvulkan mit Beschriftung: Krater, Schlot, Asche- und Lavaschichten, Magmakammer."
+    },
+    {
+      "art": "bild",
+      "bild": "hotspot.png",
+      "titel": "Zusehen, wie eine Inselkette entsteht",
+      "text": "Der Hotspot bleibt, die Platte wandert 9 cm im Jahr. So wächst neben alten Inseln eine neue.",
+      "marken": [
+        {
+          "text": "2,0 Mio. Jahre",
+          "x": 20,
+          "y": 48.5,
+          "lx": 17,
+          "ly": 25
+        },
+        {
+          "text": "1,2 Mio. Jahre",
+          "x": 41.5,
+          "y": 45,
+          "lx": 46,
+          "ly": 25
+        },
+        {
+          "text": "Junge Insel",
+          "x": 71,
+          "y": 42.5,
+          "lx": 77,
+          "ly": 25
+        },
+        {
+          "text": "← Pazifische Platte",
+          "x": 36,
+          "y": 60,
+          "lx": 24,
+          "ly": 70
+        },
+        {
+          "text": "Hotspot",
+          "x": 74,
+          "y": 70,
+          "lx": 57,
+          "ly": 77
+        }
+      ],
+      "fuss": "Höhen im Bild zehnfach überhöht.",
+      "alt": "Querschnitt durch den Pazifik: zwei alte Vulkane, 2,0 und 1,2 Millionen Jahre alt, und eine junge Insel über dem Hotspot."
+    },
+    {
+      "art": "schluss",
+      "bild": "ausbruch-Abend-3.png",
+      "titel": "Für deinen Unterricht",
+      "punkte": [
+        "Läuft im Browser",
+        "Klasse tritt per QR-Code bei, auf Wunsch auch ohne Konto",
+        "57 Fotos echter Vulkane und 21 Wissenseinträge",
+        "Open Source, für den eigenen Schulserver"
+      ],
+      "link": "github.com/DonMischo/TeachingTools",
+      "alt": "Ausbrechender Vulkan am Abend, darunter vier Punkte zum Einsatz im Unterricht und die Adresse github.com/DonMischo/TeachingTools."
+    }
+  ]
+}
