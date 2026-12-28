@@ -7,6 +7,7 @@
  */
 import { KM_JE_AE, KOERPER, NATUERLICH, SATELLITEN } from "./daten";
 import { AUFTRAEGE } from "./auftraege";
+import { HIMMELSAUFGABEN, aufgabenVon, type Himmelsblatt } from "./himmelsaufgaben";
 import { ORTE, orteVon } from "./orte";
 
 export interface Statistik {
@@ -38,10 +39,12 @@ export const LEERE_STATISTIK: Statistik = {
 export interface ErfolgsDaten {
   erforscht: readonly string[];
   erledigt: readonly string[];
+  /** Aufgaben zu Mond, Finsternissen und Jahreszeiten; fehlt in alten Ständen */
+  geloest?: readonly string[];
   statistik: Statistik;
 }
 
-export type Gruppe = "Erforschen" | "Raumfahrt" | "Aufträge" | "Reisen" | "Pilot" | "Missgeschicke";
+export type Gruppe = "Erforschen" | "Raumfahrt" | "Aufträge" | "Himmel" | "Reisen" | "Pilot" | "Missgeschicke";
 
 export interface Erfolg {
   id: string;
@@ -64,6 +67,8 @@ const ERD_ORTE = orteVon("erde").map(o => o.id);
 const GALILEI = ["io", "europa", "ganymed", "kallisto"];
 const zaehle = (liste: readonly string[], aus: readonly string[]) => aus.filter(id => liste.includes(id)).length;
 const stufe = (n: 1 | 2 | 3) => AUFTRAEGE.filter(a => a.stufe === n).map(a => a.id);
+/** Himmelsaufgaben eines Blatts (oder aller), die gelöst sind. */
+const himmel = (d: ErfolgsDaten, blatt?: Himmelsblatt) => zaehle(d.geloest ?? [], (blatt ? aufgabenVon(blatt) : HIMMELSAUFGABEN).map(a => a.id));
 const minuten = (s: number) => `${Math.floor(s / 60)} min`;
 const ae = (km: number) => `${(km / KM_JE_AE).toLocaleString("de-DE", { maximumFractionDigits: 1 })} AE`;
 
@@ -89,6 +94,12 @@ export const ERFOLGE: Erfolg[] = [
   { id: "auftrag-12", gruppe: "Aufträge", icon: "🧠", name: "Wissensdurst", text: "Löse zwölf Forschungsaufträge.", ziel: 12, wert: d => d.erledigt.length },
   { id: "profi", gruppe: "Aufträge", icon: "🎓", name: "Profi-Wissen", text: "Löse alle Aufträge der Stufe Profi.", ziel: stufe(3).length, wert: d => zaehle(d.erledigt, stufe(3)) },
   { id: "auftrag-alle", gruppe: "Aufträge", icon: "🏆", name: "Alle Rätsel gelöst", text: `Löse alle ${AUFTRAEGE.length} Forschungsaufträge.`, ziel: AUFTRAEGE.length, wert: d => d.erledigt.length },
+
+  // ── Himmel: Mond, Finsternisse, Jahreszeiten ──
+  { id: "himmel-mond", gruppe: "Himmel", icon: "🌙", name: "Mondversteher", text: "Löse alle Aufgaben auf dem Blatt »Mond«.", ziel: aufgabenVon("mond").length, wert: d => himmel(d, "mond") },
+  { id: "himmel-finsternis", gruppe: "Himmel", icon: "🎬", name: "Regie: Finsternis", text: "Löse alle Aufgaben auf dem Blatt »Finsternisse«.", ziel: aufgabenVon("finsternis").length, wert: d => himmel(d, "finsternis") },
+  { id: "himmel-jahr", gruppe: "Himmel", icon: "🍂", name: "Einmal ums Jahr", text: "Löse alle Aufgaben auf dem Blatt »Jahreszeiten«.", ziel: aufgabenVon("jahreszeiten").length, wert: d => himmel(d, "jahreszeiten") },
+  { id: "himmel-alle", gruppe: "Himmel", icon: "🌌", name: "Der Blick nach oben", text: `Löse alle ${HIMMELSAUFGABEN.length} Aufgaben zu Mond, Finsternissen und Jahreszeiten.`, ziel: HIMMELSAUFGABEN.length, wert: d => himmel(d) },
 
   // ── Reisen ──
   { id: "strecke-1", gruppe: "Reisen", icon: "📏", name: "Eine Astronomische Einheit", text: "Fliege so weit wie von der Sonne zur Erde: 150 Mio. km.", ziel: KM_JE_AE, wert: d => d.statistik.strecke, einheit: ae },

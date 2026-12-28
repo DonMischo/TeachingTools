@@ -652,8 +652,13 @@ simulationen:
       - Flugmodus mit Pulsantrieb, Overdrive, Autopilot und Scanner
       - Mehrspieler-Flug je Sitzungscode (Live-Raum /api/sonnensystem/{code}/ws) — Mitspieler als Autopilot-Ziel, Zusammenstöße
       - Prozedurale Raumschiffe je Spieler (Port von SpaceshipGenerator, MIT), erkennbare Modelle der echten Raumfahrzeuge
-      - 31 Forschungsaufträge, 35 Erfolge, Kodex als PDF
+      - 31 Forschungsaufträge, 38 Erfolge, Kodex als PDF
       - Größen, Entfernungen mit Lichtlauf, Kepler-Gesetze
+      - Mond - Phasen auf der Bahn einstellen (echte Ephemeriden, jedes Datum), Auf- und Untergang am eigenen Ort, Mondkarte zum Suchen, Mond und Erde im Vergleich (Sprung, Fall, Gewicht, Strahlung), Beobachtungsprotokoll als PDF mit getrennten Lösungen
+      - »Das Zimmer ist das All« - Beamer als Sonne, Handy in der Hand als Mond (Lagesensor nur über https, sonst Regler)
+      - Finsternisse - Regiepult für Mond, Knotenlinie, Kippung und Abstand mit maßstäblichen Schatten, Jahresband, nächste Finsternisse über Erfurt
+      - Jahreszeiten - Erdbahn und Erdkugel nebeneinander, Achsneigung frei einstellbar, Tageslänge, Sonnenhöhe und Energie für sieben Orte, Postkartenspiel »Wo bin ich?«
+      - 25 Aufgaben zu Mond, Finsternissen und Jahreszeiten mit Hinweisen zur eigenen Einstellung
       - Erdmagnetfeld mit Sonnensturm
       - Galerie mit rund 90 Bildern zum Freischalten
       - Sitzungs-Dashboard - Scans, gelöste Aufträge, Erfolge und Flugzeit je Lernendem, Verlauf der Funde

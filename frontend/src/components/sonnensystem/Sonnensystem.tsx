@@ -1,12 +1,15 @@
 "use client";
 /**
- * Simulation »Sonnensystem« — sieben Reiter über denselben Daten.
+ * Simulation »Sonnensystem« — zehn Reiter über denselben Daten.
  *
  *   🪐 Übersicht     3D, echte Bahnen zu jedem Datum, Zeitraffer
  *   🚀 Flug          selbst fliegen, scannen, Forschungsaufträge, Erfolge
  *   ⚖️ Größen        maßstabsgetreu nebeneinander
  *   📏 Entfernungen  maßstabsgetreues Band, Lichtstrahl, Reisezeiten
  *   📐 Kepler        die drei Gesetze zum Einstellen und Ablaufen
+ *   🌙 Mond          Phasen, Stand am Himmel, Mondkarte, Vergleich mit der Erde
+ *   🌑 Finsternisse  selbst Regie führen: wann trifft welcher Schatten?
+ *   🌍 Jahreszeiten  schiefe Achse, Tageslänge, Sonnenhöhe, »Wo bin ich?«
  *   🔭 Galerie       Teleskop-, Sonden- und Missionsbilder — freigeschaltet durch Scans
  *   📓 Kodex         alles Erforschte, Erfolge, Statistik, PDF
  *
@@ -30,18 +33,22 @@ import { Entfernungen } from "./Entfernungen";
 import { Kepler } from "./Kepler";
 import { Galerie } from "./Galerie";
 import { Kodex, type KodexBereich } from "./Kodex";
-import { useForschung } from "./fortschritt";
+import { mitEintrag, useForschung } from "./fortschritt";
 import { useFlugLive, type Zugang } from "./useFlugLive";
 import { useMusik } from "./musik";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand } from "@/hooks/useSimStand";
 import { leererSonnensystemStand, sonnensystemAbgleich } from "@/lib/sonnensystem/sitzung";
-import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { useLexiEreignis, useLexiOrt } from "@/components/begleiterin/useLexiOrt";
+import { ereignisName } from "@/lib/lexi/rundgang";
 
 const Uebersicht = lazy(() => import("./Uebersicht"));
 const Flug = lazy(() => import("./Flug"));
+const Mond = lazy(() => import("./himmel/Mond"));
+const Finsternisse = lazy(() => import("./himmel/Finsternisse"));
+const Jahreszeiten = lazy(() => import("./himmel/Jahreszeiten"));
 
-type Reiter = "uebersicht" | "flug" | "groessen" | "entfernungen" | "kepler" | "galerie" | "kodex";
+type Reiter = "uebersicht" | "flug" | "groessen" | "entfernungen" | "kepler" | "mond" | "finsternis" | "jahreszeiten" | "galerie" | "kodex";
 
 const REITER: { id: Reiter; name: string }[] = [
   { id: "uebersicht", name: "🪐 Übersicht" },
@@ -49,6 +56,9 @@ const REITER: { id: Reiter; name: string }[] = [
   { id: "groessen", name: "⚖️ Größen" },
   { id: "entfernungen", name: "📏 Entfernungen" },
   { id: "kepler", name: "📐 Kepler" },
+  { id: "mond", name: "🌙 Mond" },
+  { id: "finsternis", name: "🌑 Finsternisse" },
+  { id: "jahreszeiten", name: "🌍 Jahreszeiten" },
   { id: "galerie", name: "🔭 Galerie" },
   { id: "kodex", name: "📓 Kodex" },
 ];
@@ -57,7 +67,7 @@ export const BLAETTER = REITER;
 
 /**
  * `vorgabe` (TaskCrawler-Station): `{ reiter: "uebersicht" | "flug" | "groessen" | "entfernungen"
- * | "kepler" | "galerie" | "kodex" }` legt den Reiter fest und blendet die Reiterleiste aus.
+ * | "kepler" | "mond" | "finsternis" | "jahreszeiten" | "galerie" | "kodex" }` legt den Reiter fest und blendet die Reiterleiste aus.
  */
 export default function Sonnensystem({ action, speicherSchluessel = "geraet", lehrkraft = false, vorgabe, zugang = null }: {
   action?: ReactNode;
@@ -69,7 +79,7 @@ export default function Sonnensystem({ action, speicherSchluessel = "geraet", le
   /** Lehrkräfte dürfen Galerie und Kodex ohne Scans ganz aufdecken. */
   lehrkraft?: boolean;
 }) {
-  const festerReiter = wahl(vorgabe, "reiter", ["uebersicht", "flug", "groessen", "entfernungen", "kepler", "galerie", "kodex"] as const);
+  const festerReiter = wahl(vorgabe, "reiter", ["uebersicht", "flug", "groessen", "entfernungen", "kepler", "mond", "finsternis", "jahreszeiten", "galerie", "kodex"] as const);
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "uebersicht");
   const [ausgewaehlt, setAusgewaehlt] = useState<string | null>(null);
   const [steckbrief, setSteckbrief] = useState<string | null>(null);
@@ -93,7 +103,13 @@ export default function Sonnensystem({ action, speicherSchluessel = "geraet", le
   const offenerKoerper = steckbrief ? KOERPER_NACH_ID[steckbrief]?.name : null;
   const aktuell = `${REITER.find(r => r.id === reiter)?.name ?? reiter}${offenerKoerper ? ` · Steckbrief ${offenerKoerper}` : ""}`;
   const { stand: meldung, aendern: meldeAendern } = useSimStand("sonnensystem", leererSonnensystemStand, aktuell);
-  const { geladen } = forschung;
+  const { geladen, aendere } = forschung;
+  const lexi = useLexiEreignis();
+  const loese = useCallback((id: string) => {
+    aendere(f => (f.geloest.includes(id) ? f : { ...f, geloest: mitEintrag(f.geloest, id) }));
+    lexi(ereignisName("geloest", id));
+  }, [aendere, lexi]);
+  const aufgaben = { geloest: fortschritt.geloest, onGeloest: loese };
   useEffect(() => {
     if (!geladen) return;
     meldeAendern(s => sonnensystemAbgleich(s, { ...fortschritt, flugzeit: fortschritt.statistik.flugzeit }));
@@ -212,6 +228,9 @@ export default function Sonnensystem({ action, speicherSchluessel = "geraet", le
               {reiter === "uebersicht" && (
                 <Uebersicht ausgewaehlt={ausgewaehlt} onWaehle={waehle} onKepler={() => setReiter("kepler")} />
               )}
+              {reiter === "mond" && <Mond {...aufgaben} />}
+              {reiter === "finsternis" && <Finsternisse {...aufgaben} />}
+              {reiter === "jahreszeiten" && <Jahreszeiten {...aufgaben} />}
             </Suspense>
           )}
           {reiter === "groessen" && <Groessen onWaehle={waehle} />}

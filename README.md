@@ -105,7 +105,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 
 **[Naturwissenschaften](https://github.com/DonMischo/TeachingTools/wiki/Sim-Naturwissenschaften)**
 
-- **Sonnensystem** — 3D-Modell mit echten Bahnen und Mehrspieler-Flugmodus
+- **Sonnensystem** — 3D-Modell mit echten Bahnen, Mondphasen, Finsternisse und Jahreszeiten zum Einstellen, Mehrspieler-Flugmodus
 - **Stromkreise** — Schaltungen bauen und rechnen, Schaltplan oder realistisch, Wassermodell
 - **Druck und Strömung** — Wasser und Luft in Rohren, gerechnet wie ein Stromkreis
 - **SynthForge** — Klänge aus dem Nichts: über 2000 Instrumente, Spieleffekte aus einem Seed, Tongenerator und ganze Stücke, alles berechnet, ohne Samples (Mix, Notenrolle, WAV-Export)

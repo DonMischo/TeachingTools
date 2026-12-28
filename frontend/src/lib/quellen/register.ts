@@ -252,6 +252,13 @@ export const REGISTER: WerkzeugQuellen[] = [
     eintraege: [
       { quelle: "SpaceshipGenerator", urheber: "Michael Davies", lizenz: "MIT", url: "https://github.com/a1studmuffin/SpaceshipGenerator", verwendung: "Verfahren der Raumschiffe im Flug (Würfel, Rumpfabschnitte, Triebwerke, Gitter, Antennen, Geschütze); Blender-Skript nach TypeScript übertragen in components/sonnensystem/raumschiff.ts, Texturen selbst gezeichnet" },
     ],
+    literatur: [
+      "Jean Meeus: Astronomical Algorithms, 2. Aufl., Willmann-Bell 1998 (gekürzte Reihen für Sonne und Mond in lib/sonnensystem/himmel.ts, Finsternisse in finsternis.ts)",
+      "NASA GSFC, Fred Espenak: Eclipse Web Site, eclipse.gsfc.nasa.gov (Vergleichswerte der Tests für 2026 bis 2029)",
+      "S. Zhang, R. F. Wimmer-Schweingruber u. a.: First measurements of the radiation dose on the lunar surface, Science Advances 6 (39), 2020, eaaz1334; Vergleich mit der Erdoberfläche: DLR, 25.09.2020 (Mond oder Erde?: Strahlung)",
+      "WMO: World Weather and Climate Extremes Archive (tiefste und höchste Temperatur der Erde)",
+      "NASA, Lunar Reconnaissance Orbiter: Temperaturen der Mondoberfläche",
+    ],
   },
   {
     slug: "hacking", name: "🕶️ Cyberspace – Hacking-Spiele",

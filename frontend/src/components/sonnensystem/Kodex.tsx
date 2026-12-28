@@ -214,7 +214,7 @@ function Eintrag({ koerper: k, bekannt, gross = false, monde, onSteckbrief }: {
   );
 }
 
-const GRUPPEN: Gruppe[] = ["Erforschen", "Raumfahrt", "Aufträge", "Reisen", "Pilot", "Missgeschicke"];
+const GRUPPEN: Gruppe[] = ["Erforschen", "Raumfahrt", "Aufträge", "Himmel", "Reisen", "Pilot", "Missgeschicke"];
 
 function Erfolge({ fortschritt }: { fortschritt: Fortschritt }) {
   return (

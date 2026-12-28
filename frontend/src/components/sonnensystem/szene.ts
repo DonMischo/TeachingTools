@@ -15,7 +15,7 @@ import * as THREE from "three";
 import { baueFahrzeug } from "./satelliten";
 import type { Koerper } from "@/lib/sonnensystem/daten";
 import { textur as texturNachweis } from "@/lib/sonnensystem/bilder";
-import type { Vec3 } from "@/lib/sonnensystem/bahnen";
+import { achsKippung, type Vec3 } from "@/lib/sonnensystem/bahnen";
 
 export function zuSzene([x, y, z]: Vec3, ziel = new THREE.Vector3()): THREE.Vector3 {
   return ziel.set(x, z, -y);
@@ -159,7 +159,7 @@ export function baueKoerper(k: Koerper, radius: number, texturen: Texturen, fein
   const achse = new THREE.Group();
   // Um die x-Achse — genau wie `kippe` die Mondbahnen kippt, sonst lägen die
   // Uranusmonde nicht über seinem Äquator.
-  achse.rotation.x = THREE.MathUtils.degToRad(k.achsneigung ?? 0);
+  achse.rotation.x = THREE.MathUtils.degToRad(achsKippung(k));
   gruppe.add(achse);
 
   const karte = texturen.holen(k.id);
@@ -332,9 +332,4 @@ export function entsorge(obj: THREE.Object3D) {
     if (Array.isArray(mat)) mat.forEach(x => x.dispose());
     else mat?.dispose();
   });
-}
-
-/** Planetendrehung: Winkel zur Zeit jd. Rückwärts drehende Körper haben negative Stunden. */
-export function drehwinkel(k: Koerper, jd: number): number {
-  return k.rotationStunden ? ((jd * 24) / k.rotationStunden) * Math.PI * 2 : 0;
 }

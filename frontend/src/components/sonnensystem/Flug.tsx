@@ -20,7 +20,7 @@ import * as THREE from "three";
 import {
   HAUPTKOERPER, KM_JE_AE, KOERPER, KOERPER_NACH_ID, LICHT_KM_S, mondeVon, type Koerper,
 } from "@/lib/sonnensystem/daten";
-import { heliozentrisch, julianischerTag, mondVersatz, satellitVersatz, type Vec3 } from "@/lib/sonnensystem/bahnen";
+import { drehwinkel, heliozentrisch, julianischerTag, mondVersatz, satellitVersatz, type Vec3 } from "@/lib/sonnensystem/bahnen";
 import { ERFASSBAR, ORTE, ORTE_NACH_ID, ortAmPlaneten, ortHeliozentrisch, type Ort } from "@/lib/sonnensystem/orte";
 import { flugBahnRadius, flugMondbahn, flugOrt, flugRadius, FLUG_KM_JE_EINHEIT } from "@/lib/sonnensystem/massstab";
 import { AUFTRAEGE, STUFEN_NAME, auftragZu, type Auftrag } from "@/lib/sonnensystem/auftraege";
@@ -30,7 +30,7 @@ import {
 } from "@/lib/sonnensystem/flugmodell";
 import { dauer, km, zahl } from "@/lib/sonnensystem/format";
 import {
-  Texturen, baueHimmel, baueKoerper, baueSatellit, baueSonne, drehwinkel, entsorge, leuchtTextur, webglVerfuegbar, zuSzene,
+  Texturen, baueHimmel, baueKoerper, baueSatellit, baueSonne, entsorge, leuchtTextur, webglVerfuegbar, zuSzene,
   type KoerperObjekt,
 } from "./szene";
 import { baueMagnetfeld, baueSturmwolke } from "./magnetfeld";

@@ -11,12 +11,12 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { HAUPTKOERPER, KOERPER, KOERPER_NACH_ID } from "@/lib/sonnensystem/daten";
-import { bahnPunkte, datumAusJd, heliozentrisch, julianischerTag, mondVersatz, type Vec3 } from "@/lib/sonnensystem/bahnen";
+import { bahnPunkte, datumAusJd, drehwinkel, heliozentrisch, julianischerTag, mondVersatz, type Vec3 } from "@/lib/sonnensystem/bahnen";
 import {
   uebersichtAbstand, uebersichtMondbahn, uebersichtOrt, uebersichtRadius, type AbstandsModus, type GroessenModus,
 } from "@/lib/sonnensystem/massstab";
 import {
-  Texturen, baueGuertel, baueHimmel, baueKoerper, baueSonne, drehwinkel, entsorge, webglVerfuegbar, zuSzene, type KoerperObjekt,
+  Texturen, baueGuertel, baueHimmel, baueKoerper, baueSonne, entsorge, webglVerfuegbar, zuSzene, type KoerperObjekt,
 } from "./szene";
 import { Schalter, Knopfgruppe } from "./Bedienung";
 

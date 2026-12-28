@@ -151,6 +151,7 @@ function sonnensystem(person = ""): SchauErfolg[] {
     return aus({
       erforscht: f.erforscht ?? [],
       erledigt: f.erledigt ?? [],
+      geloest: f.geloest ?? [],
       statistik: { ...LEERE_STATISTIK, ...(f.statistik ?? {}) },
     });
   });

@@ -8,12 +8,12 @@
           "id": "start",
           "titel": "Hallo!",
           "text": "Hier siehst du Sonne und Planeten auf echten Bahnen. Du vergleichst Größen und Entfernungen und kannst selbst durchs All fliegen.",
-          "achte": "Oben stehen sieben Reiter. Welcher davon ist der, in dem du selbst fliegen kannst?"
+          "achte": "Oben stehen zehn Reiter. Welcher davon ist der, in dem du selbst fliegen kannst?"
         },
         {
           "id": "reihenfolge",
           "titel": "Eine gute Reihenfolge",
-          "text": "Fang mit der Übersicht an, dort siehst du die Bahnen. Danach kommen Größen und Entfernungen, und Kepler erklärt, warum die Bahnen so laufen.",
+          "text": "Fang mit der Übersicht an, dort siehst du die Bahnen. Danach kommen Größen, Entfernungen und Kepler. Mond, Finsternisse und Jahreszeiten kannst du auch einzeln machen.",
           "achte": "Galerie und Kodex füllen sich erst, wenn du im Flug etwas scannst. Du musst die Reiter nicht der Reihe nach durchgehen."
         },
         {
@@ -188,6 +188,125 @@
           "titel": "Alle Planeten auf einer Geraden",
           "text": "Im Diagramm rechts sind beide Achsen in Zehnerschritten geteilt: 1, 10, 100. So liegen alle Planeten auf einer Geraden. Wie steil sie ist, steht im Text darunter.",
           "achte": "Klick in der Tabelle auf Jupiter. Wo liegt sein Punkt im Diagramm, verglichen mit dem der Erde?"
+        }
+      ]
+    },
+    {
+      "id": "mond",
+      "titel": "Mond: Warum er sich verändert",
+      "ort": "mond",
+      "schritte": [
+        {
+          "id": "bahn",
+          "titel": "Einmal um die Erde",
+          "text": "In der Mitte steht die Erde, das Sonnenlicht kommt immer von rechts. Mit dem Regler »Stand auf der Bahn« schiebst du den Mond herum. Das Bild daneben zeigt, wie er von der Erde aus aussieht.",
+          "achte": "Schieb den Regler einmal langsam herum. Wo steht der Mond, wenn er voll aussieht?",
+          "bei": "geaendert:mond-bahn"
+        },
+        {
+          "id": "voll",
+          "titel": "Die erste Aufgabe",
+          "text": "Unter »Aufgaben« sollst du den Vollmond einstellen. Mit »Prüfen« siehst du, ob es stimmt. Wenn nicht, bekommst du einen Hinweis.",
+          "achte": "Steht die Sonne bei Vollmond vor dir oder in deinem Rücken?",
+          "bei": "geloest:mond-voll"
+        },
+        {
+          "id": "himmel",
+          "titel": "Der Mond am Himmel",
+          "text": "Oben im Blatt »Am Himmel« siehst du, wann der Mond bei dir auf- und untergeht. Der Regler »Uhrzeit« lässt Sonne und Mond wandern.",
+          "achte": "Schieb die Uhrzeit weiter. In welche Richtung wandert der Mond?",
+          "bei": "geaendert:uhrzeit"
+        },
+        {
+          "id": "karte",
+          "titel": "Meere ohne Wasser",
+          "text": "Die »Mondkarte« zeigt Meere, Krater und den Landeplatz von Apollo 11. Unter »Suchen« findest du fünf Ziele selbst.",
+          "achte": "Tipp auf Tycho. Wie alt ist der Krater ungefähr?"
+        },
+        {
+          "id": "zimmer",
+          "titel": "Selbst der Mond sein",
+          "text": "Bei »Das Zimmer ist das All« ist eine Lampe die Sonne, dein Kopf die Erde und das Handy in deiner Hand der Mond.",
+          "achte": "Wie weit musst du dich drehen, damit aus Neumond Vollmond wird?"
+        }
+      ]
+    },
+    {
+      "id": "finsternis",
+      "titel": "Finsternisse: Du führst Regie",
+      "ort": "finsternis",
+      "schritte": [
+        {
+          "id": "vorbei",
+          "titel": "Neumond, und nichts passiert",
+          "text": "Klick auf »Mond vor die Sonne«. Die Mondbahn ist gekippt, darum geht der Schatten meistens an der Erde vorbei. Rechts steht, was man von der Erde aus sieht.",
+          "achte": "Geht der Schatten über oder unter der Erde vorbei?"
+        },
+        {
+          "id": "knoten",
+          "titel": "Die Knotenlinie",
+          "text": "Wo die Mondbahn die Ebene der Erdbahn schneidet, liegen zwei rosa Punkte: die Knoten. Der Regler »Knotenlinie drehen« bewegt sie.",
+          "achte": "Dreh die Knotenlinie, bis sie zur Sonne zeigt. Was macht der Schatten?",
+          "bei": "geaendert:regie-knoten"
+        },
+        {
+          "id": "sonne",
+          "titel": "Eine totale Sonnenfinsternis",
+          "text": "Unter »Aufgaben« stellst du eine totale Sonnenfinsternis. Der Abstand des Mondes zählt mit: ist er weit weg, wirkt er zu klein für die Sonne.",
+          "achte": "Wie groß ist der dunkle Fleck auf der Erde: so groß wie ein Land oder wie ein Kontinent?",
+          "bei": "geloest:finster-sonne"
+        },
+        {
+          "id": "jahr",
+          "titel": "Ein ganzes Jahr",
+          "text": "Unten siehst du alle Neu- und Vollmonde eines Jahres. Nur im hellen Band ist der Mond nah genug an der Erdbahnebene.",
+          "achte": "Wie oft im Jahr liegen Punkte im hellen Band?"
+        },
+        {
+          "id": "erfurt",
+          "titel": "Die nächste über Erfurt",
+          "text": "Die Liste ganz unten nennt die nächsten Finsternisse über Erfurt, mit Uhrzeit und wie viel verdeckt wird.",
+          "achte": "Welche davon kannst du als Nächstes sehen?"
+        }
+      ]
+    },
+    {
+      "id": "jahreszeiten",
+      "titel": "Jahreszeiten: Die schiefe Achse",
+      "ort": "jahreszeiten",
+      "schritte": [
+        {
+          "id": "bahn",
+          "titel": "Ein Jahr um die Sonne",
+          "text": "Links läuft die Erde um die Sonne, und ihre Achse zeigt immer in dieselbe Richtung. Der Regler »Tag im Jahr« schiebt sie weiter.",
+          "achte": "Schieb vom Juni in den Dezember. Zeigt der Nordpol zur Sonne hin oder von ihr weg?",
+          "bei": "geaendert:jahr-tag"
+        },
+        {
+          "id": "ort",
+          "titel": "Tag und Nacht am Ort",
+          "text": "Rechts siehst du die Erde aus der Nähe. Der Breitenkreis deines Ortes ist am Tag gelb und in der Nacht blau. Im Auswahlfeld 📍 wechselst du den Ort.",
+          "achte": "Wähle Tromsø. Wie viel vom Kreis ist im Juni noch blau?",
+          "bei": "geaendert:jahr-ort"
+        },
+        {
+          "id": "neigung",
+          "titel": "Und ohne schiefe Achse?",
+          "text": "Die Achse ist um 23,4° geneigt. Mit dem Regler »Neigung der Erdachse« stellst du sie gerade oder kippst sie ganz um.",
+          "achte": "Stell die Neigung auf 0. Was passiert mit der Tageslänge, wenn du den Tag änderst?",
+          "bei": "geaendert:jahr-neigung"
+        },
+        {
+          "id": "abstand",
+          "titel": "Nicht der Abstand",
+          "text": "Unter der Bühne steht der Abstand zur Sonne. Er ist für alle Orte gleich, und Anfang Januar ist er am kleinsten.",
+          "achte": "Vergleiche den Abstand im Januar und im Juli. Passt das zu unserem Sommer?"
+        },
+        {
+          "id": "post",
+          "titel": "Wo bin ich?",
+          "text": "Ganz unten liegt eine Postkarte. Aus Sonnenhöhe und Tageslänge findest du heraus, von welchem Breitengrad sie kommt.",
+          "achte": "Steht die Sonne auf deiner Karte mittags im Süden oder im Norden? Was verrät dir das?"
         }
       ]
     },

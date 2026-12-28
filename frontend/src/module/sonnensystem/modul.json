@@ -5,7 +5,7 @@
   "icon": "🪐",
   "bereich": "simulationen",
   "pfad": "/simulationen/sonnensystem",
-  "beschreibung": "Planeten und Monde auf echten Bahnen in 3D, maßstabsgetreue Größen und Entfernungen, Bilder von Hubble, Webb und Raumsonden — und ein Flugmodus mit Pulsantrieb, Scanner und Forschungsaufträgen.",
+  "beschreibung": "Planeten und Monde auf echten Bahnen in 3D, Mondphasen, Finsternisse und Jahreszeiten zum Einstellen, maßstabsgetreue Größen und Entfernungen, Bilder von Hubble, Webb und Raumsonden — und ein Flugmodus mit Pulsantrieb, Scanner und Forschungsaufträgen.",
   "farbe": "#38bdf8",
   "reihenfolge": 70,
   "faecher": [
@@ -23,12 +23,12 @@
   },
   "station": {
     "config": {
-      "reiter": "uebersicht|flug|groessen|entfernungen|kepler|galerie|kodex"
+      "reiter": "uebersicht|flug|groessen|entfernungen|kepler|mond|finsternis|jahreszeiten|galerie|kodex"
     },
     "objekt": "teleskop"
   },
   "hilfe": {
-    "intro": "Sonne, acht Planeten, Ceres, Pluto, 19 wichtige Monde, sieben Raumfahrzeuge in der Erdumlaufbahn und die Lagrangepunkte — mit echten Daten, Fotos von Raumsonden und sechs Ansichten. Klick auf einen Himmelskörper öffnet überall seinen Steckbrief.",
+    "intro": "Sonne, acht Planeten, Ceres, Pluto, 19 wichtige Monde, sieben Raumfahrzeuge in der Erdumlaufbahn und die Lagrangepunkte — mit echten Daten, Fotos von Raumsonden und neun Ansichten. Klick auf einen Himmelskörper öffnet überall seinen Steckbrief.",
     "sections": [
       {
         "label": "🪐 Übersicht",
@@ -60,7 +60,7 @@
       },
       {
         "label": "📓 Kodex und 🏆 Erfolge",
-        "text": "Jeder Scan füllt den Kodex: Planeten mit ihren Monden darunter, mit Foto, Zahlen und Besonderheiten. »Kodex als PDF« lädt alle Himmelskörper als Heft herunter (auch die noch nicht gescannten) — mit Bildnachweisen. Am Ende steht ein eigener Abschnitt für die Lagrangepunkte. Daneben 34 Erfolge fürs Erforschen, für die Raumfahrt, für Aufträge, weite Strecken, Flugkünste und Missgeschicke, dazu eine Flugstatistik."
+        "text": "Jeder Scan füllt den Kodex: Planeten mit ihren Monden darunter, mit Foto, Zahlen und Besonderheiten. »Kodex als PDF« lädt alle Himmelskörper als Heft herunter (auch die noch nicht gescannten) — mit Bildnachweisen. Am Ende steht ein eigener Abschnitt für die Lagrangepunkte. Daneben 38 Erfolge fürs Erforschen, für Mond und Jahreszeiten, für die Raumfahrt, für Aufträge, weite Strecken, Flugkünste und Missgeschicke, dazu eine Flugstatistik."
       },
       {
         "label": "⚖️ Größen",
@@ -73,6 +73,22 @@
       {
         "label": "📐 Kepler",
         "text": "Die drei Keplerschen Gesetze zum Einstellen. 1. Gesetz: eine Ellipse mit regelbarer Exzentrizität, beiden Brennpunkten und Voreinstellungen von Venus (e = 0,007) bis zum Halleyschen Kometen (0,967) — man sieht, dass die Bahnen fast rund sind und trotzdem die Sonne nicht in der Mitte steht. 2. Gesetz: der Umlauf in zwölf gleich lange Zeitabschnitte zerlegt; die Kuchenstücke sind alle gleich groß, die zurückgelegten Wege aber nicht — deshalb ist der Planet nah an der Sonne schneller. Die Flächen stehen als Zahl daneben. 3. Gesetz: eine Tabelle aller Planeten mit a, T, a³, T² und T²/a³ (überall 1,000) und dasselbe als doppelt logarithmisches Diagramm, in dem alle Punkte auf einer Geraden der Steigung 3/2 liegen. Aus der Übersicht führt ein Link hierher."
+      },
+      {
+        "label": "🌙 Mond",
+        "text": "Fünf Blätter. »Phasen«: den Mond um die Erde ziehen und daneben sehen, wie er von hier aussieht, zu jedem Datum richtig gerechnet; »Abstand echt« zeigt die dreißig Erden Platz dazwischen. »Am Himmel«: wann und wo der Mond am eigenen Ort steht, mit Auf- und Untergang und den letzten Tagen; dazu gibt es ein Beobachtungsprotokoll für einen Monat als PDF, die Lösungen als eigenes Blatt. »Mondkarte«: elf Ziele auf der Vorderseite ansehen oder selbst suchen. »Mond oder Erde?«: springen, Hammer und Feder fallen lassen, Gewichtskraft, Lufthülle, Temperatur und Strahlung vergleichen. »Das Zimmer ist das All«: der Beamer ist die Sonne, der Kopf die Erde, das Handy in der Hand der Mond. Der Lagesensor des Handys braucht https; ohne geht es mit einem Regler."
+      },
+      {
+        "label": "🌑 Finsternisse",
+        "text": "Hier führt man selbst Regie: Mond auf der Bahn verschieben, die Knotenlinie drehen, Kippung und Abstand ändern. Kugeln und Schatten sind maßstäblich, nur der Abstand ist fünffach verkürzt. Rechts steht, was man von der Erde aus sieht: total, ringförmig, partiell oder gar nichts. Darunter ein Jahresband mit allen Neu- und Vollmonden: meist nur zweimal im Jahr liegen sie nah genug an der Erdbahnebene. Die Liste nennt die nächsten Finsternisse über Erfurt mit Uhrzeit und Bedeckung."
+      },
+      {
+        "label": "🌍 Jahreszeiten",
+        "text": "Links läuft die Erde um die Sonne, ihre Achse zeigt immer in dieselbe Richtung. Rechts sieht man sie aus der Nähe: der Breitenkreis des gewählten Ortes ist am Tag gelb und in der Nacht blau. Einstellbar sind Tag, Uhrzeit, Ort und die Neigung der Achse, auch 0° oder 90°. Dazu Tageslänge, Sonnenhöhe, Energie und der Abstand zur Sonne, der im Januar am kleinsten ist. Im Spiel »Wo bin ich?« verrät eine Postkarte nur den Sonnenstand, gesucht ist der Breitengrad."
+      },
+      {
+        "label": "🌗 Aufgaben zum Himmel",
+        "text": "25 Aufgaben in den drei Blättern: einstellen (»Stell den Vollmond ein«), erklären und zwei Spiele. Bei einem Fehler kommt ein Hinweis, der sich auf die eigene Einstellung bezieht. In einer Sitzung stehen die gelösten Aufgaben im Dashboard."
       },
       {
         "label": "🔭 Galerie",

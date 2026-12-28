@@ -1,5 +1,5 @@
 /**
- * Was im Flug erforscht, gelöst und erflogen wurde. Lebt nur im Browser
+ * Was im Flug erforscht, gelöst und erflogen wurde, dazu die Himmelsaufgaben. Lebt nur im Browser
  * (localStorage): die Aufträge sind zum Üben da, nicht für Hauspunkte.
  * Gespeichert wird je Gerät und — über `schluessel` — je Sitzungscode oder Konto.
  *
@@ -13,12 +13,14 @@ import { LEERE_STATISTIK, neueErfolge, type Erfolg, type Statistik } from "@/lib
 export interface Fortschritt {
   erforscht: string[];
   erledigt: string[];
+  /** Gelöste Aufgaben zu Mond, Finsternissen und Jahreszeiten (lib/sonnensystem/himmelsaufgaben.ts) */
+  geloest: string[];
   statistik: Statistik;
   /** Erfolgs-Id → Zeitpunkt (ms) */
   erfolge: Record<string, number>;
 }
 
-export const LEERER_FORTSCHRITT: Fortschritt = { erforscht: [], erledigt: [], statistik: LEERE_STATISTIK, erfolge: {} };
+export const LEERER_FORTSCHRITT: Fortschritt = { erforscht: [], erledigt: [], geloest: [], statistik: LEERE_STATISTIK, erfolge: {} };
 
 const name = (schluessel: string) => `sonnensystem-forschung-v1:${schluessel}`;
 const liste = (x: unknown): string[] => (Array.isArray(x) ? x.filter(v => typeof v === "string") : []);
@@ -32,6 +34,7 @@ export function ladeFortschritt(schluessel: string): Fortschritt {
     return {
       erforscht: liste(f.erforscht),
       erledigt: liste(f.erledigt),
+      geloest: liste(f.geloest),
       statistik: { ...s, umrundet: liste(s.umrundet), abgestuerztAuf: liste(s.abgestuerztAuf) },
       erfolge: f.erfolge && typeof f.erfolge === "object" ? f.erfolge : {},
     };

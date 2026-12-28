@@ -4,11 +4,15 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { pruefeLexi } from "@/lib/lexi/rundgang";
 import { BLAETTER } from "@/components/sonnensystem/Sonnensystem";
+import { HIMMELSAUFGABEN } from "@/lib/sonnensystem/himmelsaufgaben";
 
 const { datei, fehler } = pruefeLexi(JSON.parse(readFileSync(join(process.cwd(), "src/module/sonnensystem/lexi.json"), "utf8")));
 const ORTE: string[] = BLAETTER.map(b => b.id);
-// Keine Ereignisse: der Reiter meldet nichts an die Sitzung, Schritte gehen nur mit »Weiter«.
-const EREIGNISSE: string[] = [];
+// Gelöst meldet der Himmelsteil selbst, verstellte Regler meldet Lexi über data-lexi.
+const EREIGNISSE: string[] = [
+  ...HIMMELSAUFGABEN.map(a => `geloest:${a.id}`),
+  ...["mond-bahn", "uhrzeit", "regie-knoten", "jahr-tag", "jahr-ort", "jahr-neigung"].map(k => `geaendert:${k}`),
+];
 
 describe("lexi.json: sonnensystem", () => {
   it("ohne Fehler, mit Überblick; Orte und Ereignisse stimmen", () => {

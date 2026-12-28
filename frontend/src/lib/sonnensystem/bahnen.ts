@@ -30,6 +30,26 @@ export function datumAusJd(jd: number): Date {
   return new Date((jd - 2_440_587.5) * 86_400_000);
 }
 
+/**
+ * Wie weit die Achse eines Planeten in der Szene um die x-Achse gekippt ist, Grad.
+ *
+ * Bei der Erde zählt das Vorzeichen: ihr Nordpol lehnt zur ekliptikalen Länge
+ * 90° — dorthin, wo am 21. Juni die Sonne steht. Andersherum gekippt hätte die
+ * Nordhalbkugel im Juni Winter. Uranus liegt wirklich zur anderen Seite; bei den
+ * übrigen stimmt nur der Betrag, nicht die Richtung.
+ */
+export const achsKippung = (k: Koerper) => (k.id === "erde" ? -1 : 1) * (k.achsneigung ?? 0);
+
+/**
+ * Planetendrehung zur Zeit jd, Bogenmaß. Rückwärts drehende Körper haben
+ * negative Stunden. Bei der Erde ist es die Sternzeit: dann ist dort Tag, wo
+ * wirklich gerade Tag ist.
+ */
+export function drehwinkel(k: Koerper, jd: number): number {
+  if (k.id === "erde") return (280.46061837 + 360.98564736629 * (jd - J2000)) * GRAD;
+  return k.rotationStunden ? ((jd * 24) / k.rotationStunden) * Math.PI * 2 : 0;
+}
+
 /** Löst die Keplergleichung E − e·sin E = M (Bogenmaß) nach E. */
 export function loeseKepler(M: number, e: number): number {
   // Erst auf −180 … 180 holen: bei Chandra sind seit J2000 über 3 600 Umläufe
@@ -144,13 +164,13 @@ export function satellitVersatz(sat: Koerper, mutter: Koerper, jd: number): Vec3
   const b = sat.satBahn!;
   // Geostationär: derselbe Winkel wie die Drehung des Planeten, also steht er still.
   const u = b.geostationaer
-    ? ((jd * 24) / mutter.rotationStunden!) * 2 * Math.PI + b.phase * GRAD
+    ? drehwinkel(mutter, jd) + b.phase * GRAD
     : ((jd - J2000) * 1440 * 2 * Math.PI) / b.umlaufMinuten + b.phase * GRAD;
   const E = loeseKepler(u, b.e);
   const x = b.aKm * (Math.cos(E) - b.e);
   const y = b.aKm * Math.sqrt(1 - b.e * b.e) * Math.sin(E);
   // Bahnebene: x in der Äquatorebene, y um Neigung plus Achsneigung gekippt.
-  const w = (b.neigung + (mutter.achsneigung ?? 0)) * GRAD;
+  const w = (b.neigung + achsKippung(mutter)) * GRAD;
   return [x, y * Math.cos(w), y * Math.sin(w)];
 }
 

@@ -146,7 +146,7 @@ export const KOERPER: Koerper[] = [
   {
     id: "erde", name: "Erde", art: "planet", farbe: "#3b82f6", saum: "#6db3ff",
     radiusKm: 6_371, masseKg: 5.972e24, dichte: 5.51, schwerkraft: 9.81,
-    rotationStunden: 23.934, sonnentagStunden: 24, achsneigung: 23.44,
+    rotationStunden: 23.9344696, sonnentagStunden: 24, achsneigung: 23.44,
     temperatur: "−89 °C bis 57 °C, im Mittel 15 °C",
     atmosphaere: "78 % Stickstoff, 21 % Sauerstoff, 1 % Argon",
     mondeAnzahl: 1,

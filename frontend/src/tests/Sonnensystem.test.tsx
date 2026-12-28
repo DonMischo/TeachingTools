@@ -145,4 +145,38 @@ describe("Flug und Lichtlauf", () => {
     expect(scroller!.contains(sonne)).toBe(false);
     expect(screen.getByText("10 px")).toBeInTheDocument();
   });
+
+  it("Mond: die erste Aufgabe gibt erst einen Hinweis und zählt dann als gelöst", async () => {
+    localStorage.clear();
+    render(<Sonnensystem />);
+    reiter(/Mond/);
+    const bahn = await screen.findByRole("slider", { name: /Stand auf der Bahn/ }, { timeout: 20_000 });
+    fireEvent.change(bahn, { target: { value: "0" } });
+    fireEvent.click(screen.getByRole("button", { name: "Prüfen" }));
+    expect(screen.getByText(/Wo muss der Mond dann stehen/)).toBeInTheDocument();
+    fireEvent.change(bahn, { target: { value: "180" } });
+    fireEvent.click(screen.getByRole("button", { name: "Prüfen" }));
+    expect(screen.getByText(/Die Sonne steht dir im Rücken/)).toBeInTheDocument();
+    expect(localStorage.getItem("sonnensystem-forschung-v1:geraet")).toContain("mond-voll");
+    localStorage.clear();
+  });
+
+  it("Finsternisse: Neumond wird erst mit gedrehter Knotenlinie zur totalen Sonnenfinsternis", async () => {
+    render(<Sonnensystem />);
+    reiter(/Finsternisse/);
+    fireEvent.click(await screen.findByRole("button", { name: /Mond vor die Sonne/ }, { timeout: 20_000 }));
+    expect(screen.getByText(/keine Finsternis: der Schatten geht/)).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("slider", { name: /Knotenlinie drehen/ }), { target: { value: "0" } });
+    fireEvent.change(screen.getByRole("slider", { name: /Abstand des Mondes/ }), { target: { value: "0" } });
+    expect(screen.getByText("Totale Sonnenfinsternis")).toBeInTheDocument();
+  });
+
+  it("Jahreszeiten: Erfurts Junitag dauert über 16 Stunden, ohne geneigte Achse gut zwölf", async () => {
+    render(<Sonnensystem />);
+    reiter(/Jahreszeiten/);
+    fireEvent.click(await screen.findByRole("button", { name: "21. Juni" }, { timeout: 20_000 }));
+    expect(screen.getByText("16 h 19 min")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("slider", { name: /Neigung der Erdachse/ }), { target: { value: "0" } });
+    expect(screen.getByText(/^12 h \d\d min$/)).toBeInTheDocument();
+  });
 });

@@ -3,7 +3,7 @@ import { leererSonnensystemStand, sonnensystemAbgleich, sonnensystemAnsicht } fr
 import { AUFTRAEGE } from "@/lib/sonnensystem/auftraege";
 import type { LogEintrag } from "@/lib/sitzung/typen";
 
-const leer = { erforscht: [], erledigt: [], erfolge: {}, flugzeit: 0 };
+const leer = { erforscht: [], erledigt: [], geloest: [], erfolge: {}, flugzeit: 0 };
 
 describe("Sonnensystem: Stand für die Sitzung", () => {
   it("meldet einen gelösten Auftrag und schreibt ihn in den Verlauf", () => {

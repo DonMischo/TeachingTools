@@ -24,7 +24,9 @@ const ZIELE = {
     tabelle: ["mbi2026-78-daten-02", "mbi2026-78-daten-06"],
   },
   physik: {
-    sonnensystem: ["rs2026-78-astro-17", "rs2026-78-astro-18", "rs2026-910-astro-02", "gy2026-78-astro-17", "gy2026-78-astro-18", "gy2026-910-astro-02"],
+    sonnensystem: ["rs2026-78-astro-17", "rs2026-78-astro-18", "rs2026-910-astro-02", "gy2026-78-astro-17", "gy2026-78-astro-18", "gy2026-910-astro-02",
+      "rs2026-78-astro-06", "rs2026-78-astro-07", "rs2026-78-astro-08", "rs2026-78-astro-09", "rs2026-78-astro-10", "rs2026-78-astro-11", "rs2026-78-astro-12", "rs2026-78-astro-13",
+      "gy2026-78-astro-06", "gy2026-78-astro-07", "gy2026-78-astro-08", "gy2026-78-astro-09", "gy2026-78-astro-10", "gy2026-78-astro-11", "gy2026-78-astro-12", "gy2026-78-astro-13"],
     anatomie: ["rs2026-78-opt-10", "rs2026-78-opt-11", "rs2026-78-opt-12", "rs2026-78-opt-13", "rs2026-78-opt-14",
       "gy2026-78-opt-11", "gy2026-78-opt-12", "gy2026-78-opt-13", "gy2026-78-opt-14", "gy2026-78-opt-15"],
   },
