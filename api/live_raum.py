@@ -5,6 +5,9 @@ Beitritt ab (Sitzung suchen, Person bestimmen, bei Fehler mit eigenem Code
 schließen) und führt die Verbindungen je Person. Mehrere Tabs derselben Person
 zählen als eine Person.
 """
+import asyncio
+import time
+from collections import deque
 from dataclasses import dataclass, field
 
 from fastapi import WebSocket
@@ -14,7 +17,7 @@ from .display_names import short_name
 from .freigabe import darf_sitzung
 from .models import Student, Teacher, ToolSession
 from .ws_auth import ws_guest, ws_identity
-from .ws_manager import reject
+from .ws_manager import SENDE_FRIST, reject
 
 
 @dataclass
@@ -97,3 +100,35 @@ class Verbindungen:
     async def an_alle(self, msg: dict) -> None:
         for key in self.keys():
             await self.an(key, msg)
+
+
+def schicke_neues(raum, key: str, msg: dict) -> None:
+    """Nur Neues, und je Person und Art höchstens eine Nachricht unterwegs: Ein hängendes Handy hält den Takt nicht auf.
+
+    `raum` führt `verb`, `zuletzt` und `unterwegs`, beide mit (key, Art) als Schlüssel.
+    """
+    slot = (key, msg["typ"])
+    if slot in raum.unterwegs or raum.zuletzt.get(slot) == msg:
+        return
+    raum.zuletzt[slot] = msg
+
+    async def senden():
+        try:
+            await asyncio.wait_for(raum.verb.an(key, msg), SENDE_FRIST)
+        except asyncio.TimeoutError:
+            raum.zuletzt.pop(slot, None)
+        finally:
+            raum.unterwegs.pop(slot, None)
+
+    raum.unterwegs[slot] = asyncio.create_task(senden())
+
+
+def zu_schnell(takte: dict, key: str, hoechstens: int = 15, fenster: float = 1.0) -> bool:
+    """Bremse je Person: mehr als `hoechstens` Nachrichten je Fenster werden übergangen."""
+    jetzt, t = time.monotonic(), takte.setdefault(key, deque())
+    while t and jetzt - t[0] >= fenster:
+        t.popleft()
+    if len(t) >= hoechstens:
+        return True
+    t.append(jetzt)
+    return False

@@ -11,16 +11,15 @@ import logging
 import math
 import random
 import time
-from collections import deque
 from dataclasses import dataclass, field
 
 from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..live_raum import Verbindungen, beitreten
+from ..live_raum import Verbindungen, beitreten, schicke_neues, zu_schnell
 from ..nobody_wurm import ZELLEN, Wurm
-from ..ws_manager import SENDE_FRIST, receive_json
+from ..ws_manager import receive_json
 
 router = APIRouter(prefix="/api/nobody", tags=["nobody"])
 log = logging.getLogger(__name__)
@@ -32,7 +31,6 @@ MAX_WUERMER = 6
 TAKT = 0.1
 WEG_FRIST = 20.0        # so lange bleibt eine Zelle nach einem Abriss einfach still
 FRAGE_NACH, PILOT_NACH = 40.0, 50.0
-RATE_MAX, RATE_FENSTER = 15, 1.0
 
 # Wer zwei Zellen hat, bekommt eines dieser Paare: nie zwei Enden einer Verbindung, nie links und rechts zusammen.
 PAARE = (("licht", "links"), ("dunkel", "rechts"), ("m2", "m3"), ("m1", "still"))
@@ -226,24 +224,6 @@ def sicht_leitung(raum: Raum) -> dict:
     }
 
 
-def _schicke(raum: Raum, key: str, msg: dict) -> None:
-    """Nur Neues, und je Person höchstens eine Nachricht unterwegs: Ein hängendes Handy hält den Takt nicht auf."""
-    slot = (key, msg["typ"])
-    if slot in raum.unterwegs or raum.zuletzt.get(slot) == msg:
-        return
-    raum.zuletzt[slot] = msg
-
-    async def senden():
-        try:
-            await asyncio.wait_for(raum.verb.an(key, msg), SENDE_FRIST)
-        except asyncio.TimeoutError:
-            raum.zuletzt.pop(slot, None)
-        finally:
-            raum.unterwegs.pop(slot, None)
-
-    raum.unterwegs[slot] = asyncio.create_task(senden())
-
-
 def _verteile(raum: Raum, takt: int) -> None:
     buehne = sicht_buehne(raum) if takt % 2 == 0 else None
     leitung = sicht_leitung(raum) if takt % 5 == 0 else None
@@ -251,9 +231,9 @@ def _verteile(raum: Raum, takt: int) -> None:
         if raum.lehrkraft.get(key):
             for msg in (buehne, leitung):
                 if msg:
-                    _schicke(raum, key, msg)
+                    schicke_neues(raum, key, msg)
         else:
-            _schicke(raum, key, sicht_zelle(raum, key))
+            schicke_neues(raum, key, sicht_zelle(raum, key))
 
 
 async def _lauf(code: str, raum: Raum) -> None:
@@ -267,16 +247,6 @@ async def _lauf(code: str, raum: Raum) -> None:
         except Exception:
             log.exception("Nobody-Raum %s", code)
         takt, vorher = takt + 1, jetzt
-
-
-def _zu_schnell(raum: Raum, key: str) -> bool:
-    jetzt, t = time.monotonic(), raum.takte.setdefault(key, deque())
-    while t and jetzt - t[0] >= RATE_FENSTER:
-        t.popleft()
-    if len(t) >= RATE_MAX:
-        return True
-    t.append(jetzt)
-    return False
 
 
 @router.websocket("/{code}/ws")
@@ -302,7 +272,7 @@ async def nobody_ws(code: str, websocket: WebSocket, db: Session = Depends(get_d
     try:
         while True:
             n = await receive_json(websocket, db)
-            if isinstance(n, dict) and not _zu_schnell(raum, key):
+            if isinstance(n, dict) and not zu_schnell(raum.takte, key):
                 handeln(raum, key, n)
     except WebSocketDisconnect:
         pass

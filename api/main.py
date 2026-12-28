@@ -128,6 +128,8 @@ from .routers import saeuren_live as saeuren_live_router
 app.include_router(saeuren_live_router.router)
 from .routers import nobody as nobody_router
 app.include_router(nobody_router.router)
+from .routers import satt as satt_router
+app.include_router(satt_router.router)
 from .routers import sitzungen as sitzungen_router
 app.include_router(sitzungen_router.router)
 from .routers import klikk as klikk_router

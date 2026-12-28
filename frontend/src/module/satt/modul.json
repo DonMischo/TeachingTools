@@ -1,0 +1,55 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "satt",
+  "titel": "SATT",
+  "icon": "🐇",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/satt",
+  "beschreibung": "Der Raum ist ein Wald, jedes Handy ein Bestand: Gras, Hase oder Luchs. Du musst fressen, um zu leben. Wenn sich aber alle satt fressen, verhungern alle.",
+  "farbe": "#b93a22",
+  "reihenfolge": 575,
+  "faecher": [
+    "Biologie"
+  ],
+  "komponente": "@/components/satt/Satt",
+  "ansicht": "@/lib/satt/sitzung#sattAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "hilfe": {
+    "intro": "Ein Live-Spiel für vier bis 36 Leute über Nahrungsnetz, Räuber und Beute, Energiefluss und Stoffkreislauf. Vorn wird jedes Jahr ein neues Bild des Waldes gedruckt.",
+    "sections": [
+      {
+        "label": "▶ So geht es los",
+        "text": "Die Lehrkraft startet eine Sitzung (»📱 Zum Mitmachen«), alle treten mit dem Code bei. Dann eine Runde wählen: erst »Wald« ohne Erklärung, danach »Eine Art fehlt« oder »Dürre«. Eine Runde hat 16 Jahre und dauert etwa sechs Minuten."
+      },
+      {
+        "label": "🌿 Du bist eine Pflanze",
+        "text": "Wachsen bringt am meisten, du wirst aber leicht gefressen. Wehren macht dich bitter oder stachlig, du wächst langsamer. Wurzeln legen Vorräte an, an die niemand herankommt."
+      },
+      {
+        "label": "🐇 Du bist ein Tier",
+        "text": "Verstecken oder Ruhen spart Kraft, du frisst aber kaum. Wer sich vollfrisst, wächst schnell und wird leichter gesehen. Mit »Zuerst« bestimmst du, welche Nahrung du suchst."
+      },
+      {
+        "label": "🍄 Du bist ein Pilz",
+        "text": "Wer verhungert oder gefressen wird, ist nicht draußen. Als Pilz zersetzt du, was gestorben ist, und bestimmst, welche Pflanze die Nährstoffe bekommt. Nach zwei Jahren kehrst du zurück, sobald eine Art genug Nahrung findet."
+      },
+      {
+        "label": "🖨 Das Bild vorn",
+        "text": "Pflanzen sind blaugrün, Pflanzenfresser schwarz, Raubtiere rot. Fehlt eine Art, bleibt ihr Umriss als weiße Lücke im Druck."
+      },
+      {
+        "label": "📈 Rückblick",
+        "text": "Nach jeder Runde stehen vorn die Bestände aller Arten, das Nahrungsnetz und die Energie je Stufe. Mit dem Regler druckt ihr jedes Jahr noch einmal. Frage dazu: Wann waren die meisten Hasen da, und wann die meisten Luchse?"
+      },
+      {
+        "label": "⚠ Was das Modell nicht zeigt",
+        "text": "Echte Tiere sprechen sich nicht ab und halten sich nicht zurück. Hunger, Verstecke und Reviere begrenzen sie. Alter, Krankheiten und Wanderungen fehlen hier."
+      }
+    ]
+  }
+}
