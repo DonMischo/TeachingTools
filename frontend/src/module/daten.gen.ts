@@ -75,19 +75,20 @@ import m71 from "./suche/modul.json";
 import m72 from "./synthforge/modul.json";
 import m73 from "./tabelle/modul.json";
 import m74 from "./tippen/modul.json";
-import m75 from "./trigonometrie/modul.json";
-import m76 from "./uebung/modul.json";
-import m77 from "./uhrzeit/modul.json";
-import m78 from "./verkehr/modul.json";
-import m79 from "./vierecke/modul.json";
-import m80 from "./vokabeln/modul.json";
-import m81 from "./vulkan/modul.json";
-import m82 from "./wfc/modul.json";
-import m83 from "./wilson/modul.json";
-import m84 from "./wondervfx/modul.json";
-import m85 from "./zahlenbereiche/modul.json";
-import m86 from "./zeitstrahl/modul.json";
-import m87 from "./zettelbombe/modul.json";
+import m75 from "./tippfehler/modul.json";
+import m76 from "./trigonometrie/modul.json";
+import m77 from "./uebung/modul.json";
+import m78 from "./uhrzeit/modul.json";
+import m79 from "./verkehr/modul.json";
+import m80 from "./vierecke/modul.json";
+import m81 from "./vokabeln/modul.json";
+import m82 from "./vulkan/modul.json";
+import m83 from "./wfc/modul.json";
+import m84 from "./wilson/modul.json";
+import m85 from "./wondervfx/modul.json";
+import m86 from "./zahlenbereiche/modul.json";
+import m87 from "./zeitstrahl/modul.json";
+import m88 from "./zettelbombe/modul.json";
 
 export const MANIFESTE = [
   m0,
@@ -178,4 +179,5 @@ export const MANIFESTE = [
   m85,
   m86,
   m87,
+  m88,
 ] as unknown as Modul[];

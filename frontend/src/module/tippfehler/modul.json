@@ -1,0 +1,47 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "tippfehler",
+  "titel": "Tippfehler",
+  "icon": "🧶",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/tippfehler",
+  "beschreibung": "Schreib DNA ab, Buchstabe für Buchstabe, während der Strang durch die Nadel läuft. Wie oft verschreibst du dich, und was passiert, wenn ein Buchstabe fehlt?",
+  "farbe": "#b22a56",
+  "reihenfolge": 576,
+  "faecher": [
+    "Biologie"
+  ],
+  "komponente": "@/components/tippfehler/Tippfehler",
+  "ansicht": "@/lib/tippfehler/sitzung#tippfehlerAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "hilfe": {
+    "intro": "Beim Kopieren von DNA bekommt jeder Buchstabe seinen Partner. Hier machst du das selbst, gegen die Zeit. Das Spiel ist im Aufbau: Bisher gibt es nur das Abschreiben.",
+    "sections": [
+      {
+        "label": "🧶 So geht es",
+        "text": "Der Strang läuft von rechts durch das Nadelöhr. Tippe für jeden Buchstaben den Partner: A und T gehören zusammen, C und G auch. Am Computer gehen die Tasten A, T, C und G."
+      },
+      {
+        "label": "✋ Kein Zurück",
+        "text": "Ob ein Buchstabe falsch war, siehst du erst am Ende des Strangs. Ein zweiter Tipp verbessert nichts, er setzt einen Buchstaben zu viel."
+      },
+      {
+        "label": "🕳️ Fehlt ein Buchstabe",
+        "text": "Dann rutscht alles danach um einen Platz nach vorn. DNA wird immer in Dreiergruppen gelesen, deshalb ändern sich alle Gruppen dahinter."
+      },
+      {
+        "label": "⏱ Das Tempo",
+        "text": "Nach einem Strang ohne Fehler läuft der nächste schneller, nach Fehlern langsamer. So verschreibt sich jede Person ungefähr gleich oft."
+      },
+      {
+        "label": "👩‍🏫 Für die Lehrkraft",
+        "text": "Mit einer Sitzung (»📱 Zum Mitmachen«) zeigt das Dashboard je Person, wie viele Buchstaben falsch, vergessen oder doppelt waren. Wenige Fehler sind hier kein Verdienst, denn das Tempo passt sich an."
+      }
+    ]
+  }
+}

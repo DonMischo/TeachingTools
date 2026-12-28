@@ -160,6 +160,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Stille Post 3000** — Live-Spiel für die Klasse: Nachrichten wandern durch enge Kanäle (Blitzblick, Telegramm, Emojis, Zeichnung, Rauschen), dazu ein Kanal-Labor zum Ausprobieren
 - **Nobody** — Live-Spiel (Wurm-Test): Alle im Raum sind Nervenzellen eines Wurms und bringen ihn ohne Reden zum Licht
 - **SATT** — Live-Spiel: Der Raum ist ein Wald, jedes Handy ein Bestand (Gras, Hase, Luchs …); Räuber und Beute, Nahrungsnetz, Energie und Stoffkreislauf als Linolschnitt, der jedes Jahr neu gedruckt wird
+- **Tippfehler** — im Aufbau: DNA gegen die Zeit abschreiben, als gestrickter Strang durch ein Nadelöhr; zählt falsche, fehlende und doppelte Buchstaben
 - **Rock your Life** — Lebenssimulation: fünf Jahre nach der 10. Klasse
 - **Leviathan** — vernetzte Regierungssimulation
 - **GTA – Verkehr** — zu Fuß durchs echte Schulviertel, mit Fußgänger-Führerschein
