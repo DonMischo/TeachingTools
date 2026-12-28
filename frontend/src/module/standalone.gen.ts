@@ -36,22 +36,23 @@ import k32 from "@/components/quadratisch/Quadratisch";
 import k33 from "@/components/simulationen/Rechenregeln";
 import k34 from "@/components/rechenzeichen/Rechenzeichen";
 import k35 from "@/components/regeln/RegelLabor";
-import k36 from "@/components/schichten/Schichtenmodell";
-import k37 from "@/components/schriftlich/Schriftlich";
-import k38 from "@/components/spielalgo/Spielalgorithmen";
-import k39 from "@/components/stadt/Stadtentwicklung";
-import k40 from "@/components/stellenwert/Stellenwert";
-import k41 from "@/components/strahlensaetze/Strahlensaetze";
-import k42 from "@/components/stroemung/Stroemung";
-import k43 from "@/components/stromkreis/Stromkreis";
-import k44 from "@/components/struktur/Strukturformeln";
-import k45 from "@/components/tabelle/Tabelle";
-import k46 from "@/components/trigonometrie/Trigonometrie";
-import k47 from "@/components/simulationen/Vierecke";
-import k48 from "@/components/vulkan/Vulkan";
-import k49 from "@/components/wfc/Wellenkollaps";
-import k50 from "@/components/wilson/WilsonZyklus";
-import k51 from "@/components/zahlenbereiche/Zahlenbereiche";
+import k36 from "@/components/saeuren/Saeuren";
+import k37 from "@/components/schichten/Schichtenmodell";
+import k38 from "@/components/schriftlich/Schriftlich";
+import k39 from "@/components/spielalgo/Spielalgorithmen";
+import k40 from "@/components/stadt/Stadtentwicklung";
+import k41 from "@/components/stellenwert/Stellenwert";
+import k42 from "@/components/strahlensaetze/Strahlensaetze";
+import k43 from "@/components/stroemung/Stroemung";
+import k44 from "@/components/stromkreis/Stromkreis";
+import k45 from "@/components/struktur/Strukturformeln";
+import k46 from "@/components/tabelle/Tabelle";
+import k47 from "@/components/trigonometrie/Trigonometrie";
+import k48 from "@/components/simulationen/Vierecke";
+import k49 from "@/components/vulkan/Vulkan";
+import k50 from "@/components/wfc/Wellenkollaps";
+import k51 from "@/components/wilson/WilsonZyklus";
+import k52 from "@/components/zahlenbereiche/Zahlenbereiche";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
@@ -91,20 +92,21 @@ export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
   "rechenregeln": k33,
   "rechenzeichen": k34,
   "regeln": k35,
-  "schichten": k36,
-  "schriftlich": k37,
-  "spielalgo": k38,
-  "stadt": k39,
-  "stellenwert": k40,
-  "strahlensaetze": k41,
-  "stroemung": k42,
-  "stromkreis": k43,
-  "strukturformeln": k44,
-  "tabelle": k45,
-  "trigonometrie": k46,
-  "vierecke": k47,
-  "vulkan": k48,
-  "wfc": k49,
-  "wilson": k50,
-  "zahlenbereiche": k51,
+  "saeuren": k36,
+  "schichten": k37,
+  "schriftlich": k38,
+  "spielalgo": k39,
+  "stadt": k40,
+  "stellenwert": k41,
+  "strahlensaetze": k42,
+  "stroemung": k43,
+  "stromkreis": k44,
+  "strukturformeln": k45,
+  "tabelle": k46,
+  "trigonometrie": k47,
+  "vierecke": k48,
+  "vulkan": k49,
+  "wfc": k50,
+  "wilson": k51,
+  "zahlenbereiche": k52,
 };

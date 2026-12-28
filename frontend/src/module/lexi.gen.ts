@@ -43,6 +43,7 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "rechenregeln": () => import("./rechenregeln/lexi.json"),
   "rechenzeichen": () => import("./rechenzeichen/lexi.json"),
   "regeln": () => import("./regeln/lexi.json"),
+  "saeuren": () => import("./saeuren/lexi.json"),
   "schichten": () => import("./schichten/lexi.json"),
   "schreibwerkstatt": () => import("./schreibwerkstatt/lexi.json"),
   "schriftlich": () => import("./schriftlich/lexi.json"),

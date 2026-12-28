@@ -1,0 +1,77 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "saeuren",
+  "titel": "Säuren und Basen",
+  "icon": "🍋",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/saeuren",
+  "beschreibung": "Alltagsstoffe mit Indikatoren prüfen, den pH-Wert als Würfel mit genau einem Ion sehen, Protonen von Hand verschieben, sieben Schulversuche vorhersagen und titrieren, bis der Kolben umschlägt. Dazu ein Spiel für die ganze Klasse: ein abgedecktes Becken neutralisieren, in das jede Person nur durch einen Indikator schaut.",
+  "farbe": "#c2410c",
+  "reihenfolge": 295,
+  "faecher": [
+    "Chemie"
+  ],
+  "komponente": "@/components/saeuren/Saeuren",
+  "ansicht": "@/lib/saeuren/sitzung#saeurenAnsicht",
+  "speicher": {
+    "maxKB": 16
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "stoffe|zehnmal|teilchen|versuche|tropfen|formeln|becken"
+    },
+    "objekt": "laborbank"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Was macht eine Lösung sauer, und wie wird sie wieder neutral? Sieben Blätter für Klasse 8 und 10, alle rechnen mit derselben Chemie: Farben, Kurven und Teilchen passen immer zusammen.",
+    "sections": [
+      {
+        "label": "🍋 Was ist sauer?",
+        "text": "16 Flüssigkeiten aus dem Alltag, sechs Indikatoren und ein pH-Meter. Erst vermuten, dann tropfen: Die Liste »Deine Proben« sammelt, was jeder Indikator dazu sagt. »Einordnen« bringt Stoffe in eine Reihenfolge, »Unbekannte Probe« grenzt einen pH-Wert mit möglichst wenigen Indikatoren ein."
+      },
+      {
+        "label": "🔟 Zehnmal mehr",
+        "text": "Ein Würfel aus Lösung, immer genau so groß, dass ein einziges H⁺ darin steckt. Bei pH 7 ist er größer als ein Grippevirus, bei pH 3 nur noch 12 Nanometer breit. Darunter wird achtmal auf ein Zehntel verdünnt: Glas 8 überrascht viele."
+      },
+      {
+        "label": "🔬 Teilchen",
+        "text": "»In Wasser lösen« zeigt, welche Stoffe in Ionen zerfallen und welche Lösung den Strom leitet. »Protonen verschieben« (Kl. 10): das rote Proton mit Maus oder Finger zum anderen Molekül ziehen und schätzen, bei wie vielen Paaren es dort bleibt."
+      },
+      {
+        "label": "⚗️ Versuche",
+        "text": "Sieben Schulversuche: vorhersagen, zusehen, Beobachtung wählen, Erklärung mit Gleichung lesen. Metall und Säure mit Knallgasprobe, Kalk, Schwefel, Calcium in Wasser, Verdünnen, weißer Rauch und der Nachweis von Ammonium. Die Versuche ersetzen kein Experiment, sie bereiten es vor oder nach."
+      },
+      {
+        "label": "💧 Tropfen für Tropfen",
+        "text": "Ein Titrierstand mit echten Schlieren im Kolben, Teilchenlupe und Kurve. »Welcher Indikator?« vergleicht Umschlag und Sprung, »Gehalt bestimmen« gibt eine Flasche ohne Etikett: titrieren, ablesen, rechnen. Die Rückmeldung unterscheidet, ob falsch gerechnet oder ungenau getropft wurde."
+      },
+      {
+        "label": "🧩 Formeln",
+        "text": "Säure und Lauge wählen, Mengen einstellen, zusammengießen: Jedes H⁺ sucht sich ein OH⁻. Bleibt nichts übrig, steht die ausgeglichene Gleichung da und das Salz kommt in die Sammlung (34 Salze). »Namen« verbindet Säure, Formel und Säurerest."
+      },
+      {
+        "label": "🌫️ Das blinde Becken, allein",
+        "text": "Ein Becken mit 1000 Litern muss auf pH 6,5 bis 9, bevor der Schieber zum Fluss aufgeht. Den pH-Wert verrät niemand, nur die Farbe der Indikatoren. Vier Fälle und ein Überraschungsbecken; hinterher zeigt eine Kurve, was wirklich passiert ist."
+      },
+      {
+        "label": "👥 Das blinde Becken, mit der Klasse",
+        "text": "Sitzung starten (»📱 Zum Mitmachen«), alle öffnen das Blatt, die Lehrkraft wählt unter »Mit der Klasse« einen Fall. Jedes Gerät zeigt nur die Farbe eines Indikators, der Beamer gar keine. Reihum steht jemand an der Pumpe und muss die anderen fragen. Den Schieber öffnet die Mehrheit. Der Server gibt nur Zugaben und Stimmen weiter, keinen Text."
+      },
+      {
+        "label": "⚠️ Sicherheit",
+        "text": "Die Sim zeigt auch Versuche, die nur Lehrkräfte vorführen dürfen, etwa Schwefeldioxid, konzentrierte Säuren und Ammoniak. Nichts davon zu Hause nachmachen. Für echte Versuche gelten die Gefährdungsbeurteilung und die Regeln der Schule."
+      },
+      {
+        "label": "Was vereinfacht ist",
+        "text": "Gerechnet wird für verdünnte Lösungen bei 25 °C. Teilchen sind viel zu groß und zu wenige gezeichnet, Wasser ist nur angedeutet. Bilder zeigen H₃O⁺, Gleichungen für Klasse 8 schreiben kurz H⁺."
+      }
+    ]
+  }
+}

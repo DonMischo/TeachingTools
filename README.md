@@ -113,6 +113,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Physiklabor** — Baukasten, in dem Mechanik, Strom, Wärme, Licht und Magnetismus zusammenwirken (ein Box2D-Löser, 2D und 3D); Kettenreaktionen bauen, jede Übergabe anklicken und nachrechnen, zurückspulen, Energiebuch; Aufgaben mit Sternen, Teile und Aufgaben je Klasse freigeben, Kettenbörse in der Sitzung
 - **Periodensystem** — alle 118 Elemente mit Steckbrief und PSE-Rallye
 - **Atommodelle** — fünf Atommodelle, Bindungs- und Lewis-Labor, Teilchenmodell
+- **Säuren und Basen** — Alltagsstoffe mit Indikatoren prüfen, der pH-Wert als Würfel mit genau einem Ion, Protonen verschieben, sieben Schulversuche vorhersagen, titrieren mit Teilchenlupe, Neutralisation ausgleichen; Spiel »Das blinde Becken«, allein oder live mit der Klasse (Chemie Kl. 8 und 10)
 - **Strukturformeln** — IUPAC-Namen eintippen, Strukturformel und 3D-Modell entstehen
 - **Baumleben** — ein Baum vom Samen bis zum Humus in 3D, auch als Film und als Fraktal, Fotosynthese, Bestimmen, Spiel
 - **Tarnung – ihr seid die Auslese** — Evolution zum Selberspielen: acht Generationen Falter auf einer Baumrinde jagen, vorher eine Vorhersage abgeben, am Ende mit einer ausgelosten Kontrollgruppe vergleichen; zweite Runde mit lauter gleichen Faltern (Bio Kl. 9/10)

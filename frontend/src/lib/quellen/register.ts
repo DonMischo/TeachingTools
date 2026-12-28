@@ -77,6 +77,21 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "saeuren", name: "🍋 Säuren und Basen",
+    eintraege: [
+      { quelle: "Säurekonstanten (pKₛ bei 25 °C)", urheber: "LibreTexts, nach CRC Handbook", lizenz: "Zahlenwerte",
+        url: "https://chem.libretexts.org/Bookshelves/Ancillary_Materials/Reference/Reference_Tables/Equilibrium_Constants/E1%3A_Acid_Dissociation_Constants_at_25C",
+        verwendung: "Rechnung aller pH-Werte, Kurven und Teilchenbilder (src/lib/saeuren/loesung.ts)" },
+      { quelle: "Umschlagbereiche der Indikatoren", urheber: "Universität Bremen, Didaktik der Chemie", lizenz: "Zahlenwerte", url: "https://chemiedidaktik.uni-bremen.de/material/Teilchen/SaeurenBasen/SaeurenBasen/sb1a6.htm",
+        verwendung: "Farben von Methylorange, Lackmus, Bromthymolblau und Phenolphthalein" },
+      { quelle: "Rotkohl als Indikator", urheber: "Universität Bremen; Universität Basel, SNI", lizenz: "Zahlenwerte", url: "https://projekte.chemiedidaktik.uni-bremen.de/salis_zusatz/salis_pdf/rotkohlindikator_79.pdf",
+        verwendung: "Farbstufen von Rotkohlsaft" },
+      { quelle: "pH-Werte im Alltag", urheber: "chemie.de, Lexikon", lizenz: "Zahlenwerte", url: "https://www.chemie.de/lexikon/PH-Wert.html", verwendung: "16 Flüssigkeiten im Regal, gerundet" },
+      { quelle: "pH-Werte in Gewässern", urheber: "U.S. EPA, CADDIS", lizenz: "gemeinfrei (US-Behörde)", url: "https://www.epa.gov/caddis-vol2/pH", verwendung: "erlaubter Bereich im Spiel »Das blinde Becken« (pH 6,5 bis 9)" },
+      { quelle: "Zeichnungen von Labor, Versuchen, Teilchen und Becken", lizenz: "eigene Zeichnung per Code", verwendung: "alle Bilder der Simulation; keine fremden Bilder" },
+    ],
+  },
+  {
     slug: "strukturformeln", name: "⬡ Strukturformeln",
     eintraege: [
       { quelle: "Strukturformelzeichner (strukturformelzeichner.de)", lizenz: "nur als Vorbild angesehen, kein Code übernommen",

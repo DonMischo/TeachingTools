@@ -1,0 +1,224 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Säuren und Basen",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Hier findest du heraus, was eine Lösung sauer macht und wie sie wieder neutral wird. Oben stehen sieben Reiter.",
+          "achte": "Der erste heißt »Was ist sauer?«. Fang dort an, wenn du das Thema gerade erst kennenlernst."
+        },
+        {
+          "id": "weg",
+          "titel": "Ein guter Weg",
+          "text": "Danach kommen »Zehnmal mehr« und »Teilchen«. »Tropfen für Tropfen« und »Formeln« brauchst du, wenn ihr die Neutralisation übt.",
+          "achte": "In »Versuche« steht bei jedem Versuch die Klasse dabei. Welche gehören zu Klasse 8?"
+        },
+        {
+          "id": "spiel",
+          "titel": "Und das Spiel",
+          "text": "»Das blinde Becken« geht allein oder mit der Klasse. Dafür solltest du die Farben der Indikatoren schon kennen.",
+          "achte": "Jeder Reiter hat einen eigenen Rundgang. Klick mich an, wenn du einen brauchst."
+        }
+      ]
+    },
+    {
+      "id": "stoffe",
+      "titel": "Was ist sauer?",
+      "ort": "stoffe",
+      "schritte": [
+        {
+          "id": "vermuten",
+          "titel": "Erst vermuten",
+          "text": "Wähl eine Flüssigkeit aus dem Regal und entscheide dich: sauer, neutral oder basisch?",
+          "achte": "Nimm etwas, bei dem du dir unsicher bist, zum Beispiel Milch oder Kaffee."
+        },
+        {
+          "id": "tropfen",
+          "titel": "Dann tropfen",
+          "text": "Tropf einen Indikator hinein. Manche Indikatoren verraten viel, andere nur, ob du über oder unter einem bestimmten pH-Wert bist.",
+          "achte": "Prüfe dieselbe Flüssigkeit mit Methylorange und mit Phenolphthalein. Was weißt du danach, was nicht?"
+        },
+        {
+          "id": "ordnen",
+          "titel": "Ordnen",
+          "text": "Unter »Einordnen« bringst du Stoffe in eine Reihenfolge von sauer nach basisch.",
+          "achte": "Welche zwei Stoffe liegen am dichtesten beieinander?",
+          "bei": "geloest:einordnen"
+        },
+        {
+          "id": "probe",
+          "titel": "Unbekannte Probe",
+          "text": "Zum Schluss grenzt du eine Probe ein, ohne ihren pH-Wert zu sehen. Jeder Indikator schneidet ein Stück der Skala weg.",
+          "achte": "Überlege vor jedem Tropfen: Welcher Indikator halbiert das, was noch möglich ist?"
+        }
+      ]
+    },
+    {
+      "id": "zehnmal",
+      "titel": "Zehnmal mehr",
+      "ort": "zehnmal",
+      "schritte": [
+        {
+          "id": "wuerfel",
+          "titel": "Ein Ion, ein Würfel",
+          "text": "Der Würfel ist immer so groß, dass genau ein H⁺ darin steckt. Verstell den pH-Wert und schau, was neben ihm auftaucht.",
+          "achte": "Geh von pH 7 auf pH 3. Wird der Würfel größer oder kleiner? Warum?",
+          "bei": "geaendert:wuerfel-ph"
+        },
+        {
+          "id": "verduennen",
+          "titel": "Verdünnen",
+          "text": "Weiter unten steht ein Ständer mit acht Gläsern. In jedes kommt ein Zehntel der Säure aus dem Glas davor.",
+          "achte": "Sag vorher, welchen pH-Wert Glas 8 hat. Kann eine Säure durch Verdünnen basisch werden?",
+          "bei": "geloest:zehn"
+        },
+        {
+          "id": "faktor",
+          "titel": "Der Faktor zehn",
+          "text": "Ein Schritt auf der Skala heißt zehnmal mehr oder weniger H⁺, zwei Schritte hundertmal.",
+          "achte": "Wie viel mehr H⁺ hat Cola mit pH 2,5 als reines Wasser mit pH 7? Mehr oder weniger als tausendmal?"
+        }
+      ]
+    },
+    {
+      "id": "teilchen",
+      "titel": "Teilchen in Lösung",
+      "ort": "teilchen",
+      "schritte": [
+        {
+          "id": "loesen",
+          "titel": "In Wasser lösen",
+          "text": "Wähl einen Stoff, sag voraus, ob die Lampe leuchtet, und gib ihn ins Wasser.",
+          "achte": "Vergleiche Kochsalz und Zucker. Beide lösen sich, aber nur einer leitet.",
+          "bei": "geloest:leitet"
+        },
+        {
+          "id": "schwach",
+          "titel": "Stark und schwach",
+          "text": "Bei Ethansäure leuchtet die Lampe nur schwach. Die meisten Moleküle bleiben ganz.",
+          "achte": "Zähl im Bild: Wie viele Moleküle haben ihr Proton abgegeben?"
+        },
+        {
+          "id": "protonen",
+          "titel": "Protonen verschieben",
+          "text": "Unter »Protonen verschieben« ziehst du ein Proton selbst zum anderen Molekül. Wer es abgibt, ist die Säure.",
+          "achte": "Probier »H₂O + H₂O«. Welches Wassermolekül ist hier die Säure?"
+        }
+      ]
+    },
+    {
+      "id": "versuche",
+      "titel": "So läuft ein Versuch",
+      "ort": "versuche",
+      "schritte": [
+        {
+          "id": "wahl",
+          "titel": "Versuch wählen",
+          "text": "Such dir einen Versuch aus. Zuerst sagst du voraus, was passiert, dann startest du ihn.",
+          "achte": "Rate ruhig. Eine falsche Vorhersage merkt man sich besser als gar keine."
+        },
+        {
+          "id": "schauen",
+          "titel": "Genau hinsehen",
+          "text": "Achte auf Blasen, Farben und Temperatur. Danach wirst du gefragt, was du beobachtet hast.",
+          "achte": "Beobachten heißt: nur sagen, was man sieht. Die Erklärung kommt erst danach.",
+          "bei": "geloest:versuch"
+        },
+        {
+          "id": "gleichung",
+          "titel": "Die Gleichung",
+          "text": "Zum Schluss steht die Erklärung mit der Gleichung da. Probier danach eine andere Variante.",
+          "achte": "Vergleiche beim ersten Versuch Magnesium und Kupfer. Was fehlt bei Kupfer in der Gleichung?"
+        }
+      ]
+    },
+    {
+      "id": "tropfen",
+      "titel": "Tropfen für Tropfen",
+      "ort": "tropfen",
+      "schritte": [
+        {
+          "id": "hahn",
+          "titel": "Der Hahn",
+          "text": "Oben am Titrierstand öffnest du den Hahn. Je weiter er offen ist, desto schneller läuft es.",
+          "achte": "Schau in den Kolben: Wo die Tropfen landen, wechselt die Farbe kurz und verschwindet wieder.",
+          "bei": "geaendert:hahn"
+        },
+        {
+          "id": "sprung",
+          "titel": "Der Sprung",
+          "text": "Lange passiert fast nichts, dann springt der pH-Wert mit wenigen Tropfen. Werde vorher langsamer.",
+          "achte": "Halte an, sobald die Farbe nach dem Umrühren bleibt. Wie viel Milliliter waren es?",
+          "bei": "erkundet:sprung"
+        },
+        {
+          "id": "paarung",
+          "titel": "Andere Lösungen",
+          "text": "Unter »Was mit was?« wählst du andere Lösungen, zum Beispiel Essigsäure.",
+          "achte": "Ist der Sprung bei Essigsäure größer oder kleiner? Und liegt er noch bei pH 7?",
+          "bei": "geaendert:paarung"
+        },
+        {
+          "id": "gehalt",
+          "titel": "Wozu das Ganze?",
+          "text": "Unter »Gehalt bestimmen« bekommst du eine Flasche ohne Angabe. Mit einer Titration findest du heraus, wie viel darin steckt.",
+          "achte": "Dort fehlen pH-Meter und Kurve. Du hast nur die Farbe, so wie im echten Labor."
+        }
+      ]
+    },
+    {
+      "id": "formeln",
+      "titel": "Gleichungen ausgleichen",
+      "ort": "formeln",
+      "schritte": [
+        {
+          "id": "waehlen",
+          "titel": "Säure und Lauge",
+          "text": "Wähl eine Säure und eine Lauge und stell ein, wie viel du von jeder nimmst.",
+          "achte": "Schau auf das Bild: Wie viele H⁺ bringt ein Molekül der Säure mit, wie viele OH⁻ die Lauge?"
+        },
+        {
+          "id": "giessen",
+          "titel": "Zusammengießen",
+          "text": "Jedes H⁺ sucht sich ein OH⁻, zusammen werden sie Wasser. Bleibt etwas übrig, stimmen die Mengen noch nicht.",
+          "achte": "Fang mit Schwefelsäure und Natriumhydroxid an. Warum reicht eins zu eins nicht?",
+          "bei": "geloest:salz"
+        },
+        {
+          "id": "sammlung",
+          "titel": "Deine Sammlung",
+          "text": "Jedes richtige Salz landet in der Tabelle darunter. »Namen« übt, welcher Säurerest zu welcher Säure gehört.",
+          "achte": "Vergleiche Sulfat und Sulfit. Welche Säure gehört zu welchem?"
+        }
+      ]
+    },
+    {
+      "id": "becken",
+      "titel": "Das blinde Becken",
+      "ort": "becken",
+      "schritte": [
+        {
+          "id": "ziel",
+          "titel": "Dein Auftrag",
+          "text": "Das Becken ist zu, den pH-Wert siehst du nie. Du hast nur Indikatoren und zwei Pumpen.",
+          "achte": "Wähl die Metallwerkstatt zum Üben. Erlaubt ist pH 6,5 bis 9."
+        },
+        {
+          "id": "schauen",
+          "titel": "Klug schauen",
+          "text": "Ein Blick kostet wenig, ein falsch geöffneter Schieber viel. Kombiniere zwei Indikatoren.",
+          "achte": "Methylorange ist gelb, Bromthymolblau auch. In welchem Bereich liegt der pH-Wert dann?"
+        },
+        {
+          "id": "klein",
+          "titel": "Kleine Portionen",
+          "text": "Kurz vor dem Ziel springt der pH-Wert. Nimm dann die kleinste Menge.",
+          "achte": "Hinterher zeigt dir eine Kurve, wie der pH-Wert wirklich verlaufen ist. Wo war der Sprung?"
+        }
+      ]
+    }
+  ]
+}
