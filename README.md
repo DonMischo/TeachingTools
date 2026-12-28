@@ -126,8 +126,8 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 **[Geografie](https://github.com/DonMischo/TeachingTools/wiki/Sim-Geografie)**
 
 - **Aufbau der Erde** — Erde in 3D mit Keil, Schichtdaten, Erdbebenwellen, Konvektion
-- **Wilson-Zyklus** — ein ganzer Plattenzyklus im Querschnitt und Zeitraffer
-- **Vulkane** — Schild-, Schichtvulkan und Hotspot wachsen aus dem Magma
+- **Wilson-Zyklus** — ein ganzer Plattenzyklus als 3D-Blockbild, im Zeitraffer oder als Film
+- **Vulkane** — Schild-, Schichtvulkan und Hotspot wachsen aus dem Magma, als aufgeschnittener 3D-Block mit Ausbruch
 - **Erosion** — Regen formt Gelände, Küsten und Verwitterung
 - **Küstendynamik** — Flach- und Steilküste, Gezeiten, Sturmfluten, Küstenschutz
 - **Stadtentwicklung** — zwölf Stadttypen aufbauen, wachsen lassen und planen; im Aufbauspiel wächst die europäische Stadt mit Warenketten um die eigenen Gebäude

@@ -36,6 +36,12 @@
           "achte": "Klicke auf »💥 Ein Ausbruch«. Steht im Kasten »Gipfelkrater«, »Spalte an der Flanke« oder »Nebenkrater«?"
         },
         {
+          "id": "schneiden",
+          "titel": "Den Block aufschneiden",
+          "text": "In der 3D-Ansicht fehlt dem Vulkan ein Stück, wie bei einer angeschnittenen Torte. So siehst du hinein. Mit »🍰 Block aufschneiden« machst du die Lücke größer oder kleiner.",
+          "achte": "Schieb »🍰 Block aufschneiden« ganz nach links und dann ganz nach rechts. Was siehst du nur, wenn der Block offen ist?"
+        },
+        {
           "id": "typ",
           "titel": "Ein anderes Magma",
           "text": "Die Knöpfe oben wählen den Vulkantyp. Jeder Typ setzt das Magma auf seine eigenen Werte, und der Berg fängt neu an.",

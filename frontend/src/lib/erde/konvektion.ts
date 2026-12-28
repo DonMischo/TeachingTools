@@ -31,6 +31,8 @@ export interface KonvektionsOptionen {
   zerfall: number;
   /** Kontinent als Deckel: [von, bis] in Anteilen der Breite, oder null. */
   deckel: [number, number] | null;
+  /** So viele Wellen in x rechnen (Standard: alle). Kurze Wellen dämpft die Zähigkeit mit k⁴, sie tragen fast nichts bei. */
+  moden?: number;
 }
 
 export const STANDARD: KonvektionsOptionen = {
@@ -143,7 +145,7 @@ export class Konvektion {
   /** Löst ∇⁴ψ = Ra ∂T/∂x mit der Doppel-Sinus-Reihe, dann u und w. */
   stokes() {
     const { nx, nz, dx, dz, T, psi, u, w, hilf, hilf2, sx, sz } = this;
-    const W = nx + 1;
+    const W = nx + 1, M = Math.min(nx, this.opt.moden ?? nx);
     // Quelle ∂T/∂x im Inneren.
     hilf.fill(0);
     for (let j = 1; j < nz; j++) for (let i = 1; i < nx; i++) {
@@ -151,7 +153,7 @@ export class Konvektion {
     }
     // Vorwärts in x (je Zeile) ...
     hilf2.fill(0);
-    for (let j = 1; j < nz; j++) for (let m = 1; m < nx; m++) {
+    for (let j = 1; j < nz; j++) for (let m = 1; m < M; m++) {
       let s = 0;
       const zm = m * (nx + 1);
       for (let i = 1; i < nx; i++) s += hilf[j * W + i] * sx[zm + i];
@@ -159,7 +161,7 @@ export class Konvektion {
     }
     // ... und in z (je Spalte), dann teilen durch k⁴.
     const L = this.opt.seiten;
-    for (let m = 1; m < nx; m++) {
+    for (let m = 1; m < M; m++) {
       const kx = (m * Math.PI) / L;
       for (let n = 1; n < nz; n++) {
         let s = 0;
@@ -172,7 +174,7 @@ export class Konvektion {
     }
     // Zurück: erst z, dann x.
     hilf2.fill(0);
-    for (let m = 1; m < nx; m++) for (let j = 1; j < nz; j++) {
+    for (let m = 1; m < M; m++) for (let j = 1; j < nz; j++) {
       let s = 0;
       for (let n = 1; n < nz; n++) s += hilf[n * W + m] * sz[n * (nz + 1) + j];
       hilf2[j * W + m] = s;
@@ -180,7 +182,7 @@ export class Konvektion {
     psi.fill(0);
     for (let j = 1; j < nz; j++) for (let i = 1; i < nx; i++) {
       let s = 0;
-      for (let m = 1; m < nx; m++) s += hilf2[j * W + m] * sx[m * (nx + 1) + i];
+      for (let m = 1; m < M; m++) s += hilf2[j * W + m] * sx[m * (nx + 1) + i];
       psi[j * W + i] = s;
     }
     // Geschwindigkeiten; am Rand ist die senkrechte Komponente null.

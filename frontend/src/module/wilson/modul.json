@@ -5,7 +5,7 @@
   "icon": "🌋",
   "bereich": "simulationen",
   "pfad": "/simulationen/wilson",
-  "beschreibung": "Ein Superkontinent zerbricht, ein Ozean öffnet sich mit Magnetstreifen, wird verschluckt und endet als Gebirge — ein ganzer Zyklus im Zeitraffer, mit Quiz.",
+  "beschreibung": "Ein Superkontinent zerbricht, ein Ozean öffnet sich mit Magnetstreifen, wird verschluckt und endet als Gebirge — ein ganzer Zyklus als 3D-Blockbild im Zeitraffer, mit Film und Quiz.",
   "farbe": "#7c3aed",
   "reihenfolge": 130,
   "faecher": [
@@ -33,6 +33,10 @@
       {
         "label": "🌋 Querschnitt",
         "text": "Ein ganzer Zyklus von 560 Mio. Jahren im Zeitraffer (5–40 Mio. Jahre je Sekunde) oder mit dem Schieber: Superkontinent mit Plume, Grabenbruch, junges Meer, Ozean mit Rücken, Subduktion mit Tiefseerinne und Vulkanbogen, Schließen, Kollision mit Gebirgswurzel und Abtragung zum Rumpfgebirge. Die bunte Leiste springt zu jeder Phase."
+      },
+      {
+        "label": "🧊 3D und 📐 Schema",
+        "text": "Der Block zeigt oben die Landschaft und an den Schnittflächen Kruste, Lithosphäre und Mantel. Ziehen dreht, + und − zoomen, ⟲ setzt den Blick zurück, ⛶ füllt den Bildschirm. Senkrecht ist er gestaucht, die Skala am Rand nennt die echten Tiefen. »🎬 Als Film« zeigt den Zyklus in 90 Sekunden mit Untertiteln, gut für den Beamer. »📐 Schema« ist der gezeichnete Querschnitt. Er erscheint auch von selbst, wenn ein Rechner kein 3D kann. Ruckelt es, senkt die Seite die Bildqualität."
       },
       {
         "label": "🧲 Was man sieht",

@@ -83,7 +83,7 @@ export const TYPEN = [
   },
   {
     id: "hotspot", icon: "🌺", label: "Hotspot (Hawaii)",
-    text: "Ein ortsfester Mantelplume schmilzt die Pazifische Platte von unten an. Die Platte wandert nach Westen weiter — jeder Vulkan wird vom Schlot weggetragen, erlischt, sinkt und wird abgetragen. So entsteht eine Inselkette, die nach Westen immer älter wird (160 km breiter Ausschnitt).",
+    text: "Ein ortsfester Mantelplume schmilzt die Pazifische Platte von unten an. Die Platte wandert nach Westen weiter — jeder Vulkan wird vom Schlot weggetragen, erlischt, sinkt und wird abgetragen. So entsteht eine Inselkette, die nach Westen immer älter wird (320 km breiter Ausschnitt).",
     magma: { sio2: 48, gas: 0.6, menge: 2, flanke: 0.35, windAus: 70, wind: 1 } as Magma,
   },
 ] as const;
@@ -178,7 +178,7 @@ export interface Vulkan {
 }
 
 /**
- * `hotspot`: Ausschnitt 160 km (Zellen à 1 km) über 3000 m tiefem Ozeanboden;
+ * `hotspot`: Ausschnitt 320 km (Zellen à 2 km) über 3000 m tiefem Ozeanboden;
  * die Platte wandert nach Westen über den ortsfesten Hotspot in der Mitte.
  */
 export function vulkanStart(seed: number, meer = false, hotspot = false, n = N_GITTER): Vulkan {
