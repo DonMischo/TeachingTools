@@ -1,0 +1,56 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "nobody",
+  "titel": "Nobody",
+  "icon": "🪱",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/nobody",
+  "beschreibung": "Alle im Raum sind Nervenzellen eines Wurms: Auf jedem Handy leuchtet ein Punkt, auf dem Beamer kriecht der Wurm, und niemand steuert ihn. Findet ihr zum Licht, ohne zu reden?",
+  "farbe": "#0f766e",
+  "reihenfolge": 574,
+  "faecher": [
+    "Biologie",
+    "Informatik"
+  ],
+  "komponente": "@/components/nobody/Nobody",
+  "ansicht": "@/lib/nobody/sitzung#nobodyAnsicht",
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "hilfe": {
+    "intro": "Ein Live-Spiel für vier bis 36 Leute. Jede Person ist eine oder zwei Nervenzellen eines Wurms. Keine Zelle kennt ihre Aufgabe, aber zusammen können sie den Wurm zum Licht bringen.",
+    "sections": [
+      {
+        "label": "▶ So geht es los",
+        "text": "Die Lehrkraft startet eine Sitzung (»📱 Zum Mitmachen«), alle treten mit dem Code bei. Dann »Fünf Minuten starten«. Je acht Leute bilden einen Wurm; sind es weniger, bekommen einige zwei Punkte."
+      },
+      {
+        "label": "👆 Tippen und Halten",
+        "text": "Leuchtet ein Faden, hat eine verbundene Zelle gefeuert. Kurz tippen gibt das Signal weiter, gedrückt halten hält deine Zelle still. Die Fäden bleiben immer am selben Platz: Achte darauf, bei welchem Faden Tippen gut war. Auf alles zu tippen hilft dem Wurm nicht."
+      },
+      {
+        "label": "🟨 Funken",
+        "text": "Jedes Tippen kostet einen Funken, ohne Signal zwei. Alle zwei Sekunden kommt einer zurück. Halten kostet einen Funken je Sekunde."
+      },
+      {
+        "label": "🔁 Gewohnheiten",
+        "text": "Beantwortete Signale machen eine Verbindung stärker, übergangene schwächer. Eine sehr starke Verbindung feuert von selbst, auch wenn sie falsch ist. Dann hilft nur Halten."
+      },
+      {
+        "label": "⭕ Ringe",
+        "text": "Ein goldener Ring, der aufgeht: Der Wurm hat das Licht erreicht, alle benutzten Verbindungen werden stärker. Ein gestrichelter roter Ring, der zugeht: Er ist gegen die Wand gestoßen. Ein blauer Ring um deinen Punkt: Du bist kurz gesperrt."
+      },
+      {
+        "label": "🔒 Wenn jemand stört",
+        "text": "Wer hämmert, ermüdet und lehrt den Wurm nichts. Für alle, die nichts tun, spielt nach 50 Sekunden eine Automatik. Unter »Nur für mich« kann die Lehrkraft jemanden stummschalten, ohne dass es jemand merkt. Diese Liste gehört auf ein zweites Gerät, nicht auf den Beamer."
+      },
+      {
+        "label": "🎯 Geschafft?",
+        "text": "Ein Wurm hat es geschafft, wenn er in fünf Minuten zwei Lichter erreicht. Am Ende erfahren alle, welche Zelle sie waren, und vorn erscheint die Verdrahtung."
+      }
+    ]
+  }
+}

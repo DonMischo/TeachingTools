@@ -126,6 +126,8 @@ from .routers import physik_live as physik_live_router
 app.include_router(physik_live_router.router)
 from .routers import saeuren_live as saeuren_live_router
 app.include_router(saeuren_live_router.router)
+from .routers import nobody as nobody_router
+app.include_router(nobody_router.router)
 from .routers import sitzungen as sitzungen_router
 app.include_router(sitzungen_router.router)
 from .routers import klikk as klikk_router

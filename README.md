@@ -158,6 +158,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Klikk** — eine Schulwoche mit einer Social-Media-App, danach der Datenspiegel
 - **Höllenpost** — erst als Teufelslehrling Chat-Nachrichten verdrehen, dann als Schutzengel retten und Chat-Regeln fürs Plakat schreiben, am Himmelstor erfundene Chat-Apps verhören; live als »Teufel gegen Engel« mit Klassen-Abstimmung über die Regeln
 - **Stille Post 3000** — Live-Spiel für die Klasse: Nachrichten wandern durch enge Kanäle (Blitzblick, Telegramm, Emojis, Zeichnung, Rauschen), dazu ein Kanal-Labor zum Ausprobieren
+- **Nobody** — Live-Spiel (Wurm-Test): Alle im Raum sind Nervenzellen eines Wurms und bringen ihn ohne Reden zum Licht
 - **Rock your Life** — Lebenssimulation: fünf Jahre nach der 10. Klasse
 - **Leviathan** — vernetzte Regierungssimulation
 - **GTA – Verkehr** — zu Fuß durchs echte Schulviertel, mit Fußgänger-Führerschein
