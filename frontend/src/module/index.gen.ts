@@ -8,6 +8,7 @@ export type Lade = () => Promise<{ default: ComponentType<any> }>;
 export const LADEN: Record<string, Lade> = {
   "abacus": () => import("@/components/simulationen/Abakus"),
   "aehnlichkeit": () => import("@/components/aehnlichkeit/Aehnlichkeit"),
+  "akte": () => import("@/components/akte/Akte"),
   "algo": () => import("@/components/algo/Algorithmen"),
   "anatomie": () => import("@/components/anatomie/Anatomie"),
   "atommodelle": () => import("@/components/atome/Atomwerkstatt"),
@@ -102,6 +103,7 @@ export const STATION_LADEN: Record<string, Lade> = {
 export const ANSICHT_LADEN: Record<string, () => Promise<SitzungAnsicht>> = {
   "abacus": () => import("@/lib/abacus/sitzung").then(m => m.abakusAnsicht()),
   "aehnlichkeit": () => import("@/lib/aehnlichkeit/sitzung").then(m => m.aehnlichkeitAnsicht()),
+  "akte": () => import("@/lib/akte/sitzung").then(m => m.akteAnsicht()),
   "anatomie": () => import("@/lib/anatomie/sitzung").then(m => m.anatomieAnsicht()),
   "atommodelle": () => import("@/lib/atome/sitzung").then(m => m.atomAnsicht()),
   "auslese": () => import("@/lib/auslese/sitzung").then(m => m.ausleseAnsicht()),

@@ -24,7 +24,7 @@ The numbers stay fixed. Finished topics are crossed out, not removed.
 | 6 | Heredity: crossing, DNA, cell division | Bio p. 18, 28, 32 | Continues »Tarnung«, whose moths already have real genes |
 | 7 | Blood sugar and immune defence | Bio p. 25, 26 | Continues »Anatomie« |
 | 8 | ~~Climate: radiation balance, tipping points, climate diagrams~~ | Physics RS 910-wellen-15 to 20, GY 910-astro-18 to 23; Geografie p. 8, 13, 15, 20 | Done on 2026-12-28, as »Klima« ([plan](plan-klima.md)) |
-| 9 | Databases | MBI 78-daten-08, 09, 12 to 14 | Follows »Lebende Tabelle« |
+| 9 | ~~Databases~~ | MBI 78-daten-09, 12 to 14, 15 (Gymnasium) | Done on 2026-12-29, as »Akte Schulfest« ([plan](plan-akte.md)). 78-daten-08 (where databases are used) is still open |
 | 10 | Divisors, multiples, primes, sequences | Maths 56-zahl-06, 07, 11, 13 | Small to build, Kl. 5/6 |
 | 11 | Market, economic cycle, business cycle | WRT p. 17, 23, 25 | Works best with a whole class |
 | 12 | Sensors, actuators, control loops | MBI 78-phys-01 to 03; WRT p. 26 | Same idea as blood sugar, but as technology |
@@ -95,7 +95,8 @@ The numbers stay fixed. Finished topics are crossed out, not removed.
 
 | Topic | Place | State | Idea |
 |---|---|---|---|
-| Databases: model, queries, filters | 78-daten-08, 09, 12 to 14 | open | *Akte Schulfest*: solve a case by combining filters |
+| ~~Databases: model, queries, filters~~ | 78-daten-09, 12 to 14 | done as »Akte Schulfest« | |
+| Where databases are used | 78-daten-08 | open | |
 | Charts from data | 78-daten-03, 07 | partly: »Lebende Tabelle« has no charts yet | Chart sheet (step 3 of its plan) |
 | Sensors, actuators, robots | 78-phys-01 to 03 | partly: »PC-Werkstatt« sorts devices | Greenhouse with sensors that you program |
 | Slides: design, sharing | 56-gest-11, 12, 14 | open | Repair a terrible slide and see where the class looks first |
@@ -103,7 +104,7 @@ The numbers stay fixed. Finished topics are crossed out, not removed.
 | Accessible content | 78-gest-05 | open | Use your own page with blurred sight or read aloud |
 | Reverse image search | 78-info-06 | open | An invented picture archive: where did this photo really come from? |
 | Disinformation, political media, media power | 910-ges-01, 03, 06, 07 | partly: »Klikk« and »Höllenpost« | You run the platform and set the rules for ranking |
-| Large amounts of data | 910-daten-01 to 05; 910-algo-02 | open | Find the pattern, then find the person in "anonymous" data |
+| Large amounts of data | 910-daten-01 to 05; 910-algo-02 | partly: »Akte Schulfest« finds a person in "anonymous" data | Find the pattern in a large data set |
 | Computer games: principles, age rating | 910-ges-09, 11 to 13 | open | Change one rule and feel how the game tips |
 | Formal and complex documents | 910-gest-02 to 06 | partly: »Schreibwerkstatt« | Templates and automatic contents |
 

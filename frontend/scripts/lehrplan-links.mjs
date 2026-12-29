@@ -22,6 +22,7 @@ const ZIELE = {
     stellenwert: ["mbi2026-56-gest-09"],
     klikk: ["mbi2026-910-ges-10"],
     tabelle: ["mbi2026-78-daten-02", "mbi2026-78-daten-06"],
+    akte: ["mbi2026-78-daten-09", "mbi2026-78-daten-12", "mbi2026-78-daten-13", "mbi2026-78-daten-14", "mbi2026-78-daten-15-gy"],
   },
   physik: {
     sonnensystem: ["rs2026-78-astro-17", "rs2026-78-astro-18", "rs2026-910-astro-02", "gy2026-78-astro-17", "gy2026-78-astro-18", "gy2026-910-astro-02",

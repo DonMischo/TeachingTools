@@ -1,0 +1,161 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Akte Schulfest",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Jemand hat beim Schulfest den Goldenen Gummistiefel mitgenommen. Du findest heraus, wer es war, ganz ohne Verhör: Du fragst eine Datenbank.",
+          "achte": "Die Figuren auf dem Hof sind die Gäste. Sie laufen los, sobald du fragst."
+        },
+        {
+          "id": "wege",
+          "titel": "Vier Reiter",
+          "text": "Fang mit »Der Fall« an. »Drei Kästen« erklärt, warum es mehrere Tabellen gibt. Bei »SQL« tippst du selbst.",
+          "achte": "»Anonym?« kommt am besten zum Schluss. Dann stehst du selbst in der Menge."
+        },
+        {
+          "id": "hilfe",
+          "titel": "Wenn es klemmt",
+          "text": "Bei jeder Aufgabe gibt es Tipps. Eine falsche Antwort kostet nichts, und du liest, woran es liegt.",
+          "achte": "Jeder Reiter hat einen eigenen Rundgang. Klick mich an, wenn du einen brauchst."
+        }
+      ]
+    },
+    {
+      "id": "fall",
+      "titel": "Der Fall",
+      "ort": "fall",
+      "schritte": [
+        {
+          "id": "zettel",
+          "titel": "Lies den Hinweis",
+          "text": "Oben steht, was jemand gesehen hat, und darunter dein Auftrag. Frau Klinke hat eine Kappe gesehen.",
+          "achte": "Welche Spalte der Tabelle erzählt etwas über den Kopf?"
+        },
+        {
+          "id": "bedingung",
+          "titel": "Eine Bedingung bauen",
+          "text": "Tippe auf »＋ Bedingung« und wähle Spalte, Vergleich und Wert. Die Gäste laufen sofort los.",
+          "achte": "Lies das SQL daneben mit. Dort steht dieselbe Frage als Text.",
+          "bei": "geloest:kappe"
+        },
+        {
+          "id": "undoder",
+          "titel": "UND und ODER",
+          "text": "Der zweite Hinweis braucht beides. Neben eine Bedingung legst du mit ODER eine andere, darunter mit UND.",
+          "achte": "Bleibt niemand übrig? Dann hast du etwas verlangt, das nicht gleichzeitig stimmen kann.",
+          "bei": "geloest:shirt"
+        },
+        {
+          "id": "weiter",
+          "titel": "Jetzt du",
+          "text": "Noch fünf Hinweise, dann die Anklage. Deine Akte merkt sich, was du schon weißt.",
+          "achte": "Verlass dich nicht auf einen einzigen Hinweis. Am Ende müssen alle zu einer Person passen."
+        }
+      ]
+    },
+    {
+      "id": "kaesten",
+      "titel": "Drei Kästen",
+      "ort": "kaesten",
+      "schritte": [
+        {
+          "id": "liste",
+          "titel": "Eine Riesenliste",
+          "text": "Hier steht alles in einer einzigen Tabelle. Junas Klasse ist falsch eingetragen. Finde jede Stelle.",
+          "achte": "Wie oft musst du dasselbe verbessern?",
+          "bei": "geloest:liste"
+        },
+        {
+          "id": "schluessel",
+          "titel": "Schlüssel",
+          "text": "Jetzt sind es drei Kästen. Verbinde die Spalten, die dasselbe meinen.",
+          "achte": "Gleiche Zahlen genügen nicht. Gast 3 und Stand 3 haben nichts miteinander zu tun.",
+          "bei": "geloest:schluessel"
+        },
+        {
+          "id": "modell",
+          "titel": "Dein Modell",
+          "text": "Eine Bücherei braucht auch Kästen. Leg jede Angabe in den Kasten, in dem sie nur einmal steht.",
+          "achte": "Frag dich: Gehört das zum Buch, zur Person oder zum Ausleihen?",
+          "bei": "geloest:modell"
+        },
+        {
+          "id": "pflege",
+          "titel": "Die Tabelle pflegen",
+          "text": "Zum Schluss fügst du einen Gast ein, änderst einen und löschst einen.",
+          "achte": "Was würde passieren, wenn das WHERE fehlt?"
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "titel": "SQL",
+      "ort": "sql",
+      "schritte": [
+        {
+          "id": "schreiben",
+          "titel": "Selbst schreiben",
+          "text": "Im Feld tippst du deine Abfrage. »Ausführen« startet sie, Strg und Enter auch.",
+          "achte": "Bei einem Fehler zeigt eine Marke, wo die Datenbank hängen geblieben ist.",
+          "bei": "geloest:sql"
+        },
+        {
+          "id": "reihenfolge",
+          "titel": "Die Reihenfolge",
+          "text": "SQL hat eine feste Reihenfolge: SELECT, FROM, JOIN, WHERE, GROUP BY, ORDER BY.",
+          "achte": "Texte stehen in Anführungszeichen, Zahlen nicht."
+        },
+        {
+          "id": "frei",
+          "titel": "Frei probieren",
+          "text": "Unter »Frei« darfst du alles, auch ändern und löschen.",
+          "achte": "Das ist nur deine Kopie. Mit einem Klick ist alles wieder wie am Anfang.",
+          "bei": "erkundet:frei"
+        },
+        {
+          "id": "ende",
+          "titel": "Fertig",
+          "text": "Mehr brauchst du nicht, um in vielen echten Datenbanken eine Frage zu stellen.",
+          "achte": "Lies die Aufgabe genau: Reihenfolge und Anzahl zählen auch."
+        }
+      ]
+    },
+    {
+      "id": "anonym",
+      "titel": "Anonym?",
+      "ort": "anonym",
+      "schritte": [
+        {
+          "id": "angaben",
+          "titel": "Sechs harmlose Fragen",
+          "text": "Wähle Antworten. Es müssen nicht die echten sein. Sie bleiben hier im Browser und werden nicht gespeichert.",
+          "achte": "Dein Name kommt nirgends vor."
+        },
+        {
+          "id": "finden",
+          "titel": "Wo bist du?",
+          "text": "Schalte eine Angabe nach der anderen ein. Die Menge wird kleiner, bis nur noch du dastehst.",
+          "achte": "Wie viele Angaben hat es gebraucht?",
+          "bei": "geloest:gefunden"
+        },
+        {
+          "id": "schuetzen",
+          "titel": "Die Liste schützen",
+          "text": "Jetzt bist du für die Liste verantwortlich. Mach Angaben gröber oder lass Spalten weg, bis in jeder Gruppe mindestens fünf stehen.",
+          "achte": "Die Frage der Schule soll trotzdem beantwortbar bleiben.",
+          "bei": "geloest:geschuetzt"
+        },
+        {
+          "id": "merken",
+          "titel": "Was bleibt",
+          "text": "Nur den Namen zu löschen reicht nicht. Wer eine Liste weitergibt, prüft vorher die kleinste Gruppe.",
+          "achte": "Achte darauf, was du bei Umfragen angibst, auch wenn »anonym« drübersteht."
+        }
+      ]
+    }
+  ]
+}

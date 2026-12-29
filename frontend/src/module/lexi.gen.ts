@@ -3,6 +3,7 @@
 export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "abacus": () => import("./abacus/lexi.json"),
   "aehnlichkeit": () => import("./aehnlichkeit/lexi.json"),
+  "akte": () => import("./akte/lexi.json"),
   "algo": () => import("./algo/lexi.json"),
   "anatomie": () => import("./anatomie/lexi.json"),
   "atommodelle": () => import("./atommodelle/lexi.json"),
