@@ -1323,6 +1323,8 @@ simulationen:
       - Entscheidungen beim Einbau (Wärmeleitpaste, P8/P9, Pin 1, Dual Channel, SD-Karte), die sich beim Einschalten zeigen
       - Einschalten mit Piepcodes, BIOS-Meldungen, Schäden, Warnungen oder Bootbildschirm
       - Realistische Ansicht und Schaltplan, auch nebeneinander
+      - Gaming-PC in 3D zum Drehen und Vergrößern — Teile schweben über ihrem Platz und docken an, beim Einschalten laufen Lüfter und Licht (ohne WebGL oder auf Wunsch als Zeichnung)
+      - Andockgeräusche je nach Teil, abschaltbar
       - Teile erkennen und Quiz für alle Geräte inklusive Smartphone
       - Smartphone in vier Schichten zerlegen (Rückseite, Bleche, Akku)
       - EVAS – am laufenden PC tippen und dem Signal von der Eingabe über Verarbeitung und Arbeitsspeicher bis zum Monitor folgen, speichern, ausschalten, Teile herausziehen

@@ -14,7 +14,7 @@ import "./blockbild.css";
 const RUHE = 20;
 let kann: boolean | null = null, intel = false;
 /** WebGL 2 mit Gleitkomma-Zielen? Einmal prüfen, dann merken */
-function kann3D(): boolean {
+export function kann3D(): boolean {
   if (kann !== null) return kann;
   if (typeof WebGL2RenderingContext === "undefined") return (kann = false);
   const gl = document.createElement("canvas").getContext("webgl2");
@@ -24,7 +24,7 @@ function kann3D(): boolean {
 }
 const lies = (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } };
 const merke = (k: string, w: string) => { try { sessionStorage.setItem(k, w); } catch { /* privates Fenster */ } };
-function startGuete(name: string): Guete {
+export function startGuete(name: string): Guete {
   const fest = new URLSearchParams(location.search).get("guete") ?? lies(`hp_3d_${name}`);
   if (fest && /^[012]$/.test(fest)) return +fest as Guete;
   return intel || (navigator.hardwareConcurrency || 4) <= 4 || matchMedia("(pointer: coarse)").matches ? 1 : 2;

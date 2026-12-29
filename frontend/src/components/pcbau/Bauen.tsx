@@ -10,8 +10,11 @@ import {
   antwortRichtig, ausbauen, einbauen, einschalten, hindernis, istDrin, kabel, kabelAbziehen, kabelDrin, kisteTeile,
   stecken, steckenAnKnoten, teil, teilDrin, tipp, vollstaendig, type Startergebnis, type Steckergebnis,
 } from "@/lib/pcbau/logik";
+import { abdocken, andocken, greifen, hochfahren, setzeTon, tonAn } from "@/lib/pcbau/klang";
+import { RAUM } from "@/lib/pcbau/raum";
 import { LEER, type Bau, type Geraet } from "@/lib/pcbau/typen";
-import { Ansicht, type Auswahl, type Blick } from "./Ansichten";
+import { Ansicht3D } from "./Ansicht3D";
+import { Realansicht, Schaltplan, type AnsichtProps, type Auswahl, type Blick } from "./Ansichten";
 import { Bildschirm, FrageDialog, KabelSymbol, KategorieChip, PiepAnzeige, Vorschau, piepen } from "./Teile";
 
 const bestKey = (id: string) => `hp_pcbau_best_${id}`;
@@ -30,7 +33,13 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
   const [start, setStart] = useState<number | null>(null);
   const [fehler, setFehler] = useState(0);
   const [best, setBest] = useState<number | null>(null);
+  const [ton, setTon] = useState(true);
   const melden = useSimMelden();
+  // Andock-Klänge gibt es für Geräte mit 3D-Ansicht; ohne Bewegung (Schaltplan) rastet es sofort ein.
+  const raum = RAUM[g.id];
+  const fahrt = (id: string) => blick === "schema" ? 0 : raum?.teile[id]?.dauer ?? 0;
+
+  useEffect(() => { setTon(tonAn()); }, []);
 
   useEffect(() => {
     try { const v = localStorage.getItem(bestKey(g.id)); setBest(v ? Number(v) : null); } catch { setBest(null); }
@@ -46,6 +55,7 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
     if (h) { sag(h, false); return; }
     setAuswahl({ art: "teil", id });
     setMarkiert(id);
+    if (raum) greifen();
     setMeldung({ text: `${t.name}: Klicke auf die leuchtende Stelle.`, ok: true });
   }
 
@@ -56,17 +66,24 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
     setMeldung({ text: `${kabel(g, id)!.name}: Klicke nacheinander auf die beiden Anschlüsse.`, ok: true });
   }
 
+  function klingeln(id: string) {
+    const k = raum?.teile[id]?.klang;
+    if (k) andocken(k, fahrt(id));
+  }
+
   function setzeEin(id: string) {
     const t = teil(g, id)!;
     setAuswahl(null);
     if (t.frage) { setOffen({ art: "teil", id, bau }); return; }
     aendern(einbauen(g, bau, id));
+    klingeln(id);
     sag(`${t.name} sitzt.`, true);
   }
 
   function nachStecken(r: Steckergebnis, id: string) {
     if (!r.ok) { sag(r.meldung, false); return; }
     sag(r.meldung, true);
+    if (raum?.kabel[id]) andocken(raum.kabel[id].klang);
     if (r.fertig) {
       setAuswahl(null);
       if (kabel(g, id)!.frage) { setBau(r.bau); setOffen({ art: "kabel", id, bau: r.bau }); return; }
@@ -78,6 +95,7 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
     if (!offen) return;
     const { art, id, bau: b } = offen;
     setOffen(null);
+    if (art === "teil" && !b.drin.includes(id)) klingeln(id);
     aendern(art === "teil" && !b.drin.includes(id) ? einbauen(g, b, id, i) : { ...b, antworten: { ...b.antworten, [id]: i } });
     sag(`${(teil(g, id) ?? kabel(g, id))!.name} ist drin.`, true);
   }
@@ -105,7 +123,8 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
       : ergebnis.stufe === "ok" ? `${g.name} eingeschaltet: läuft, aber noch nicht vollständig`
         : `${g.name} eingeschaltet: ${ergebnis.pruefung.titel}`);
     setAuswahl(null);
-    if (ergebnis.stufe !== "ok" && ergebnis.pruefung.piep && (!g.lautsprecher || kabelDrin(bau, g.lautsprecher))) piepen(ergebnis.pruefung.piep);
+    if (raum && ergebnis.stufe === "ok") hochfahren();
+    if (ton && ergebnis.stufe !== "ok" && ergebnis.pruefung.piep && (!g.lautsprecher || kabelDrin(bau, g.lautsprecher))) piepen(ergebnis.pruefung.piep);
   }
 
   function zeigeTipp() {
@@ -123,6 +142,8 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
     setBau(LEER); setAuswahl(null); setMarkiert(null); setMeldung(null); setLauf(null); setStart(null); setFehler(0);
   }
 
+  function schalteTon() { setzeTon(!ton); setTon(!ton); if (!ton && raum) greifen(); }
+
   const an = lauf?.ergebnis.stufe === "ok";
   const mTeil = markiert ? teil(g, markiert) : undefined;
   const mKabel = markiert ? kabel(g, markiert) : undefined;
@@ -130,19 +151,24 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
   const fortschritt = [...kisteTeile(g), ...g.kabel].filter(x => !x.optional);
   const geschafft = fortschritt.filter(x => istDrin(g, bau, x.id)).length;
 
+  const ansicht: AnsichtProps = {
+    g, bau, an, auswahl, markiert,
+    onTeil: id => { setMarkiert(id); setAuswahl(null); },
+    onZiel: setzeEin,
+    onPort: p => { if (auswahl?.art === "kabel") nachStecken(stecken(g, bau, auswahl.id, p), auswahl.id); },
+    onKnoten: id => {
+      if (auswahl?.art === "teil") { if (auswahl.id === id) setzeEin(id); else sag(`Hier gehört ${teil(g, auswahl.id)!.name} nicht hin.`, false); }
+      else if (auswahl?.art === "kabel") nachStecken(steckenAnKnoten(g, bau, auswahl.id, id), auswahl.id);
+      else setMarkiert(id);
+    },
+  };
+  const real = raum ? <Ansicht3D {...ansicht} schwebend={offen?.art === "teil" && !bau.drin.includes(offen.id) ? offen.id : null} /> : <Realansicht {...ansicht} />;
+
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] items-start">
       <div className="grid gap-3">
         <div className="relative">
-          <Ansicht blick={blick} g={g} bau={bau} an={an} auswahl={auswahl} markiert={markiert}
-            onTeil={id => { setMarkiert(id); setAuswahl(null); }}
-            onZiel={setzeEin}
-            onPort={p => auswahl?.art === "kabel" && nachStecken(stecken(g, bau, auswahl.id, p), auswahl.id)}
-            onKnoten={id => {
-              if (auswahl?.art === "teil") { if (auswahl.id === id) setzeEin(id); else sag(`Hier gehört ${teil(g, auswahl.id)!.name} nicht hin.`, false); }
-              else if (auswahl?.art === "kabel") nachStecken(steckenAnKnoten(g, bau, auswahl.id, id), auswahl.id);
-              else setMarkiert(id);
-            }} />
+          {blick === "real" ? real : blick === "schema" ? <Schaltplan {...ansicht} /> : <div className="grid gap-3 xl:grid-cols-2 items-start">{real}<Schaltplan {...ansicht} /></div>}
           {offen && fragZiel?.frage && <FrageDialog titel={fragZiel.name} frage={fragZiel.frage} onAntwort={antworte} onAbbruch={abbrechen} />}
         </div>
 
@@ -150,6 +176,7 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
           <button className="btn btn-primary text-base px-5" onClick={anschalten}>⏻ Einschalten</button>
           <button className="btn btn-secondary" onClick={zeigeTipp}>💡 Tipp</button>
           <button className="btn btn-secondary" onClick={neu}>↺ Alles ausbauen</button>
+          <button className="btn btn-secondary" onClick={schalteTon} aria-pressed={!ton} aria-label={ton ? "Ton ausschalten" : "Ton einschalten"} title={ton ? "Ton ausschalten" : "Ton einschalten"}>{ton ? "🔊" : "🔇"}</button>
           <div className="ml-auto flex items-center gap-3 text-sm text-muted">
             <span>🔩 {geschafft}/{fortschritt.length}</span>
             <span>❌ {fehler}</span>
@@ -183,10 +210,10 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
             <p className="text-sm text-muted mt-1">{mTeil?.info ?? mKabel!.info}</p>
             <div className="flex flex-wrap gap-2 mt-3">
               {mTeil && !mTeil.fest && teilDrin(g, bau, mTeil.id) && (
-                <button className="btn btn-secondary text-sm" onClick={() => { aendern(ausbauen(g, bau, mTeil.id)); setMeldung({ text: `${mTeil.name} ausgebaut.`, ok: true }); }}>🔧 Ausbauen</button>
+                <button className="btn btn-secondary text-sm" onClick={() => { const k = raum?.teile[mTeil.id]?.klang; if (k) abdocken(k); aendern(ausbauen(g, bau, mTeil.id)); setMeldung({ text: `${mTeil.name} ausgebaut.`, ok: true }); }}>🔧 Ausbauen</button>
               )}
               {mKabel && bau.stecker[mKabel.id] && (
-                <button className="btn btn-secondary text-sm" onClick={() => aendern(kabelAbziehen(bau, mKabel.id))}>🔌 Abziehen</button>
+                <button className="btn btn-secondary text-sm" onClick={() => { const k = raum?.kabel[mKabel.id]; if (k) abdocken(k.klang); aendern(kabelAbziehen(bau, mKabel.id)); }}>🔌 Abziehen</button>
               )}
               {(mTeil?.frage && bau.drin.includes(mTeil.id)) || (mKabel?.frage && kabelDrin(bau, mKabel.id)) ? (
                 <button className="btn btn-secondary text-sm" onClick={() => setOffen({ art: mTeil ? "teil" : "kabel", id: markiert!, bau })}>🤔 Neu entscheiden</button>

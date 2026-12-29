@@ -31,11 +31,11 @@
     "sections": [
       {
         "label": "🔧 Bauen",
-        "text": "Gaming-PC, 386er-PC und Raspberry Pi. Teil in der Teilekiste wählen, dann die leuchtende Stelle anklicken; Kabel wählen, dann beide Anschlüsse anklicken. Manche Teile brauchen eine Entscheidung (Prozessor einsetzen, Wärmeleitpaste, RAM-Steckplätze, P8/P9, Flachbandkabel, SD-Karte) — falsche Antworten rächen sich erst beim Einschalten."
+        "text": "Gaming-PC, 386er-PC und Raspberry Pi. Teil in der Teilekiste wählen, dann die leuchtende Stelle anklicken; Kabel wählen, dann beide Anschlüsse anklicken. Den Gaming-PC gibt es in 3D: ziehen dreht, Mausrad (nach einem Klick ins Bild) oder zwei Finger vergrößern, »2D« wechselt zur Zeichnung für langsame Rechner. Das gewählte Teil schwebt über seinem Platz und dockt dann hörbar an; 🔊 schaltet alle Töne aus. Manche Teile brauchen eine Entscheidung (Prozessor einsetzen, Wärmeleitpaste, RAM-Steckplätze, P8/P9, Flachbandkabel, SD-Karte) — falsche Antworten rächen sich erst beim Einschalten."
       },
       {
         "label": "⏻ Einschalten",
-        "text": "Jederzeit möglich: Fehlt etwas, zeigt die Werkstatt, was passiert — nichts, Piepcodes (auch hörbar), Fehlermeldungen auf dem Bildschirm oder durchgebrannte Chips. Beim 386er piept es nur mit angeschlossenem Lautsprecher. Bestzeit für einen kompletten, richtigen Bau im Browser."
+        "text": "Jederzeit möglich: Fehlt etwas, zeigt die Werkstatt, was passiert — nichts, Piepcodes (auch hörbar), Fehlermeldungen auf dem Bildschirm oder durchgebrannte Chips. Beim 386er piept es nur mit angeschlossenem Lautsprecher. In 3D stellt sich der Gaming-PC auf, Lüfter und Licht gehen an. Bestzeit für einen kompletten, richtigen Bau im Browser."
       },
       {
         "label": "🔍 Erkennen",
