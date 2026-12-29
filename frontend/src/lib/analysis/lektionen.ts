@@ -1,5 +1,5 @@
 /** Die elf Lektionen der Analysis mit ihren Aufgaben (Lehrplan Gymnasium Thüringen 2026, 4.1). */
-import { zk, zt, type Aufgabe, type Lektion, type Wuerfel } from "@/lib/bausteine/oberstufe/aufgabe";
+import { pm, zk, zt, type Aufgabe, type Lektion, type Wuerfel } from "@/lib/bausteine/oberstufe/aufgabe";
 import { ableiten, lies, poly, polyAbl, polyStamm, polyTex, tex } from "@/lib/bausteine/oberstufe/term";
 
 /** Koeffizienten (höchste Potenz zuerst) als lesbarer Term für `lies` */
@@ -34,7 +34,7 @@ function rate(w: Wuerfel, st: 1 | 2 | 3): Aufgabe {
     frage: `Die mittlere Änderungsrate von $${F([1, p, 0])}$ im Intervall $[${zt(a)};\\,b]$ beträgt $${zt(m)}$. Bestimme $b$.`,
     felder: [{ key: "b", label: "$b$", art: "zahl", loesung: b }],
     tipps: ["Stelle den Differenzenquotienten mit der Unbekannten b auf.", `$b^2 - ${zk(a)}^2 = (b - ${zk(a)})(b + ${zk(a)})$: So lässt sich kürzen.`],
-    weg: [`$\\frac{(b^2 ${p < 0 ? "-" : "+"} ${Math.abs(p)}b) - (${zt(poly([1, p, 0], a))})}{b - ${zk(a)}} = b + ${zk(a)} ${p < 0 ? "-" : "+"} ${Math.abs(p)}$`, `$b + ${zk(a + p)} = ${zt(m)}$, also $b = ${zt(b)}$`],
+    weg: [`$\\frac{(b^2 ${pm(p, "b")}) - (${zt(poly([1, p, 0], a))})}{b - ${zk(a)}} = b + ${zk(a)} ${p < 0 ? "-" : "+"} ${Math.abs(p)}$`, `$b + ${zk(a + p)} = ${zt(m)}$, also $b = ${zt(b)}$`],
     daten: { typ: "rate3", f: pt([1, p, 0]), a, m },
   };
 }
@@ -134,7 +134,7 @@ function regeln(w: Wuerfel, st: 1 | 2 | 3, eA: boolean): Aufgabe {
 function euler(w: Wuerfel, st: 1 | 2 | 3, eA: boolean): Aufgabe {
   const a = w.ganz(2, 6), b = w.ohne0(-5, 5);
   if (st === 1) return {
-    frage: `Gegeben ist $f(x) = ${a}e^x ${b < 0 ? "-" : "+"} ${Math.abs(b)}x$. Berechne $f(0)$ und $f'(0)$.`,
+    frage: `Gegeben ist $f(x) = ${a}e^x ${pm(b, "x")}$. Berechne $f(0)$ und $f'(0)$.`,
     felder: [{ key: "y", label: "$f(0)$", art: "zahl", loesung: a }, { key: "m", label: "$f'(0)$", art: "zahl", loesung: a + b }],
     tipps: ["Hoch null ergibt immer 1.", "Die e-Funktion bleibt beim Ableiten gleich."],
     weg: [`$e^0 = 1$, also $f(0) = ${a}$`, `$f'(x) = ${a}e^x ${b < 0 ? "-" : "+"} ${Math.abs(b)}$, also $f'(0) = ${a + b}$`],

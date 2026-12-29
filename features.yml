@@ -397,6 +397,13 @@ simulationen:
       - 'Ableitungsmaschine: eigene Funktion eintippen, die Regeln werden Schritt für Schritt aufgedeckt; Termeingaben zählen in jeder gleichwertigen Form'
       - 'Streifen- und Tangentenbild aus »Rechenzeichen«, Integral dort jetzt auch mit negativen Flächen; Rotationskörper in 3D aus Scheiben'
       - 'Spiele: Ableitungs-Pilot (der Steuerknüppel ist f′ oder f″), Staudamm (aus der Rate die Menge schätzen), Paare (f und f′ zuordnen)'
+  - id: vektoren
+    name: "Vektoren im Raum"
+    kann:
+      - 'Zehn Lektionen für Kl. 11/12 nach dem Thüringer Lehrplan 2026 (Entwurf in docs/plan-mathe-sek2.md): Punkte, Vektoren, lineare Abhängigkeit, Skalar- und Vektorprodukt, Geraden, ihre Lage, Ebenen, Schnitte und Winkel, Abstände (eA)'
+      - 'Drehbarer 3D-Raum mit Achsen wie in der Schule, ohne WebGL als Schrägbild'
+      - 'Lernpfad mit Sternen und Rängen, umschaltbar zwischen gA und eA; Aufgaben in drei Stufen mit Tipps und Lösungsweg, bei Normalen- und Richtungsvektoren zählt jedes Vielfache'
+      - 'Spiele: Drohnenkurier (Linearkombination zwischen Hochhäusern), Spiegellaser (über eine Spiegelebene ins Ziel), Fluglotse (Lage zweier Flugbahnen unter Zeitdruck)'
   - id: zellteilung
     name: "Zellteilung von Hand"
     kann:

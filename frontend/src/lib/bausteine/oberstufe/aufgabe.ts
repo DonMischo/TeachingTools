@@ -105,6 +105,8 @@ export function loesungText(f: Feld): string {
 export const zt = (x: number, nk = 2) => z(x, nk).replace("−", "-").replace(",", "{,}").replace(/\u202f/g, "\\,");
 /** wie zt, aber negative Zahlen in Klammern */
 export const zk = (x: number, nk = 2) => (x < 0 ? `(${zt(x, nk)})` : zt(x, nk));
+/** Glied einer Summe: pm(-1, "t") = "- t", pm(2, "t") = "+ 2t" */
+export const pm = (k: number, v: string) => `${k < 0 ? "-" : "+"} ${Math.abs(k) === 1 ? "" : zt(Math.abs(k))}${v}`;
 /** Spaltenvektor in LaTeX */
 export const vt = (v: readonly (number | string)[]) => `\\begin{pmatrix}${v.map(x => (typeof x === "number" ? zt(x) : x)).join("\\\\")}\\end{pmatrix}`;
 

@@ -38,6 +38,9 @@ function fenster(): THREE.CanvasTexture {
 }
 
 type Schild = { el: HTMLDivElement; pos: THREE.Vector3 };
+/** Was sich zusammen austauscht: die ruhende und die bewegte Schicht */
+type Schicht = { g: THREE.Group; einmal: THREE.BufferGeometry[]; schilder: Schild[]; rotoren: THREE.Object3D[] };
+const neueSchicht = (): Schicht => ({ g: new THREE.Group(), einmal: [], schilder: [], rotoren: [] });
 
 export class RaumSzene {
   private renderer: THREE.WebGLRenderer;
@@ -46,12 +49,12 @@ export class RaumSzene {
   private steuerung: OrbitControls;
   private ro: ResizeObserver;
   private fest = new THREE.Group();
-  private modell = new THREE.Group();
-  private schilder: Schild[] = [];
+  private schichten = [neueSchicht(), neueSchicht()];
+  /** Schicht, in die gerade gezeichnet wird */
+  private s = this.schichten[0];
   private festSchilder: Schild[] = [];
   private ebene = document.createElement("div");
   private stoffe = new Map<string, THREE.Material>();
-  private rotoren: THREE.Object3D[] = [];
   private schwebt: THREE.Points | null = null;
   private laeuft = true;
   private id = 0;
@@ -61,7 +64,6 @@ export class RaumSzene {
   private kegel = new THREE.ConeGeometry(1, 1, 20);
   private kugel = new THREE.SphereGeometry(1, 24, 16);
   private kasten = new THREE.BoxGeometry(1, 1, 1);
-  private einmal: THREE.BufferGeometry[] = [];
 
   constructor(private halter: HTMLElement, private dunkel: boolean, private stil: Stil, private w: number, private unten: number, private namen: readonly string[]) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: stil === "labor" });
@@ -71,18 +73,20 @@ export class RaumSzene {
     Object.assign(this.renderer.domElement.style, { display: "block", width: "100%", height: "100%", touchAction: "none" });
     Object.assign(this.ebene.style, { position: "absolute", inset: "0", pointerEvents: "none", overflow: "hidden" });
     halter.appendChild(this.ebene);
-    this.szene.add(this.fest, this.modell);
+    this.szene.add(this.fest, ...this.schichten.map(x => x.g));
     const nacht = stil === "nacht";
     const haupt = new THREE.DirectionalLight(nacht ? 0x9db8ff : 0xffffff, nacht ? 1.4 : 2.6); haupt.position.set(6, 12, 8);
     const gegen = new THREE.DirectionalLight(nacht ? 0xff7ac8 : 0xbfdcff, nacht ? 0.8 : 1); gegen.position.set(-8, 3, -6);
     this.szene.add(haupt, gegen, new THREE.HemisphereLight(nacht ? 0x3b4d8f : 0xffffff, nacht ? 0x0a0d1c : 0xaab4c4, nacht ? 1.6 : 1.5));
     if (nacht) {
-      this.szene.background = verlauf([[0, "#050714"], [0.55, "#141a3d"], [0.8, "#46306b"], [1, "#a14f6d"]]);
-      this.szene.fog = new THREE.Fog(0x1a1f45, w * 3.5, w * 8);
+      // Himmel als Kuppel, damit das Abendrot am Horizont bleibt, wenn man dreht
+      const kuppel = new THREE.Mesh(new THREE.SphereGeometry(w * 18, 32, 32), new THREE.MeshBasicMaterial({ map: verlauf([[0, "#050714"], [0.3, "#101638"], [0.43, "#3a2b63"], [0.485, "#8d4a6c"], [0.5, "#241d47"], [1, "#0a0e22"]]), side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false }));
+      kuppel.renderOrder = -1; this.szene.add(kuppel);
+      this.szene.fog = new THREE.Fog(0x241d47, w * 3, w * 7.5);
       this.sterne();
     }
     this.boden();
-    this.kamera.position.copy(v3([w * 2.5, w * 1.15, w * 1.55]));
+    this.kamera.position.copy(v3([w * 2.75, w * 1.3, w * 1.7]));
     this.steuerung = new OrbitControls(this.kamera, this.renderer.domElement);
     Object.assign(this.steuerung, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: w, maxDistance: w * 6 });
     this.steuerung.target.set(0, (w + unten) * 0.3, 0);
@@ -116,7 +120,7 @@ export class RaumSzene {
       this.fest.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: linie, transparent: true, opacity: o })));
     }
     if (nacht) {
-      const m = new THREE.Mesh(new THREE.CircleGeometry(w * 7, 48), new THREE.MeshStandardMaterial({ color: 0x0b1026, roughness: 0.55, metalness: 0.3 }));
+      const m = new THREE.Mesh(new THREE.CircleGeometry(w * 7, 48), new THREE.MeshLambertMaterial({ color: 0x141a3a }));
       m.rotation.x = -Math.PI / 2; m.position.y = -0.03; this.fest.add(m);
     }
     const lo: V3 = [-w, -w, this.unten], d = w * 0.006;
@@ -177,31 +181,32 @@ export class RaumSzene {
     liste.push({ el, pos: v3(p) });
   }
 
-  private netz(g: THREE.BufferGeometry, stoff: THREE.Material) { this.einmal.push(g); const m = new THREE.Mesh(g, stoff); this.modell.add(m); return m; }
+  private netz(g: THREE.BufferGeometry, stoff: THREE.Material) { this.s.einmal.push(g); const m = new THREE.Mesh(g, stoff); this.s.g.add(m); return m; }
 
-  zeige(dinge: readonly Ding[]) {
-    this.modell.clear(); this.einmal.forEach(g => g.dispose()); this.einmal = [];
-    this.schilder.forEach(s => s.el.remove()); this.schilder = []; this.rotoren = [];
-    const w = this.w, d = w * 0.011, sch = (t: string | undefined, p: V3, f: string) => t && this.schild(this.schilder, t, p, f);
+  zeige(dinge: readonly Ding[], nr = 0) {
+    const alt = this.s = this.schichten[nr];
+    alt.g.clear(); alt.einmal.forEach(g => g.dispose()); alt.schilder.forEach(s => s.el.remove());
+    Object.assign(alt, { einmal: [], schilder: [], rotoren: [] });
+    const w = this.w, d = w * 0.011, sch = (t: string | undefined, p: V3, f: string) => t && this.schild(this.s.schilder, t, p, f);
     for (const x of dinge) {
       if (x.art === "punkt") {
-        const m = new THREE.Mesh(this.kugel, this.stoff(x.farbe, 1, 0.3)); m.position.copy(v3(x.p)); m.scale.setScalar(x.r ?? d * 2); this.modell.add(m);
+        const m = new THREE.Mesh(this.kugel, this.stoff(x.farbe, 1, 0.3)); m.position.copy(v3(x.p)); m.scale.setScalar(x.r ?? d * 2); this.s.g.add(m);
         if (x.lot) { const [a, b, c] = x.p; const e = "#94a3b8"; this.strichel([a, b, c], [a, b, 0], e); this.strichel([a, b, 0], [a, 0, 0], e); this.strichel([a, b, 0], [0, b, 0], e); }
         sch(x.name, x.p, x.farbe);
       } else if (x.art === "pfeil") {
-        this.pfeil(this.modell, x.von, x.nach, x.farbe, d, d * 3); sch(x.name, x.von.map((a, i) => (a + x.nach[i]) / 2) as V3, x.farbe);
+        this.pfeil(this.s.g, x.von, x.nach, x.farbe, d, d * 3); sch(x.name, x.von.map((a, i) => (a + x.nach[i]) / 2) as V3, x.farbe);
       } else if (x.art === "strecke") {
-        if (x.gestrichelt) this.strichel(x.von, x.nach, x.farbe); else this.stab(this.modell, x.von, x.nach, x.farbe, x.dick ?? d * 0.7);
+        if (x.gestrichelt) this.strichel(x.von, x.nach, x.farbe); else this.stab(this.s.g, x.von, x.nach, x.farbe, x.dick ?? d * 0.7);
         sch(x.name, x.von.map((a, i) => (a + x.nach[i]) / 2) as V3, x.farbe);
       } else if (x.art === "gerade") {
-        const s = imKasten(x.g, w, this.unten); if (s) { this.stab(this.modell, s[0], s[1], x.farbe, d * 0.8); sch(x.name, s[1], x.farbe); }
+        const s = imKasten(x.g, w, this.unten); if (s) { this.stab(this.s.g, s[0], s[1], x.farbe, d * 0.8); sch(x.name, s[1], x.farbe); }
       } else if (x.art === "ebene" || x.art === "flaeche") {
         const e = x.art === "ebene" ? ebeneImKasten(x.e, w, this.unten) : x.ecken;
         if (e.length < 3) continue;
         const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(e.flatMap(p => v3(p).toArray()), 3));
         g.setIndex(e.slice(2).flatMap((_, i) => [0, i + 1, i + 2])); g.computeVertexNormals();
         this.netz(g, this.stoff(x.farbe, x.art === "ebene" ? 0.3 : x.deckkraft ?? 0.4));
-        e.forEach((p, i) => this.stab(this.modell, p, e[(i + 1) % e.length], x.farbe, d * 0.35));
+        e.forEach((p, i) => this.stab(this.s.g, p, e[(i + 1) % e.length], x.farbe, d * 0.35));
         if (x.art === "ebene") sch(x.name, e[0], x.farbe);
       } else if (x.art === "dreh") {
         const p = x.profil.map(([a, r]) => new THREE.Vector2(Math.max(r, 0), a));
@@ -219,7 +224,7 @@ export class RaumSzene {
 
   private strichel(a: V3, b: V3, farbe: string) {
     const l = Math.hypot(...a.map((x, i) => x - b[i])), k = Math.min(60, Math.max(1, Math.round(l / (this.w * 0.05))));
-    for (let i = 0; i < k; i++) { const t = (s: number) => a.map((x, j) => x + (b[j] - x) * s) as V3; this.stab(this.modell, t(i / k), t((i + 0.55) / k), farbe, this.w * 0.004); }
+    for (let i = 0; i < k; i++) { const t = (s: number) => a.map((x, j) => x + (b[j] - x) * s) as V3; this.stab(this.s.g, t(i / k), t((i + 0.55) / k), farbe, this.w * 0.004); }
   }
 
   private turm(p: V3, b: number, h: number, hell: boolean) {
@@ -232,19 +237,19 @@ export class RaumSzene {
     this.netz(g, da).position.copy(v3([p[0], p[1], p[2] + h / 2]));
     const f = hell ? "#fb7185" : "#38bdf8", o = p[2] + h, r = b / 2;
     const e: V3[] = [[-r, -r, o], [r, -r, o], [r, r, o], [-r, r, o]].map(q => [q[0] + p[0], q[1] + p[1], q[2]]);
-    e.forEach((q, i) => this.stab(this.modell, q, e[(i + 1) % 4], f, this.w * 0.004));
-    this.stab(this.modell, [p[0], p[1], o], [p[0], p[1], o + b * 0.5], "#94a3b8", this.w * 0.003);
-    this.leuchte(this.modell, v3([p[0], p[1], o + b * 0.5]), f, this.w * 0.14);
+    e.forEach((q, i) => this.stab(this.s.g, q, e[(i + 1) % 4], f, this.w * 0.004));
+    this.stab(this.s.g, [p[0], p[1], o], [p[0], p[1], o + b * 0.5], "#94a3b8", this.w * 0.003);
+    this.leuchte(this.s.g, v3([p[0], p[1], o + b * 0.5]), f, this.w * 0.14);
   }
 
   private figur(typ: "drohne" | "paket" | "flugzeug" | "laser" | "ziel", p: V3, richtung: V3 | undefined, farbe: string) {
-    const g = new THREE.Group(), s = this.w * 0.075;
+    const g = new THREE.Group(), s = this.w * (typ === "drohne" ? 0.105 : typ === "flugzeug" ? 0.1 : 0.075);
     const teil = (geo: THREE.BufferGeometry, f: string, x: number, y: number, z: number, a: number, b: number, c: number, o = 1) => { const m = new THREE.Mesh(geo, this.stoff(f, o)); m.position.set(x, y, z); m.scale.set(a, b, c); g.add(m); return m; };
     if (typ === "drohne") {
       teil(this.kugel, "#e2e8f0", 0, 0, 0, 0.6, 0.3, 0.6); teil(this.kugel, farbe, 0, -0.12, 0.42, 0.16, 0.16, 0.16);
       for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
         const arm = teil(this.zyl, "#334155", a * 0.5, 0.05, b * 0.5, 0.06, 1.2, 0.06); arm.quaternion.setFromUnitVectors(OBEN, new THREE.Vector3(a, 0, b).normalize());
-        const rot = new THREE.Group(); rot.position.set(a * 0.92, 0.2, b * 0.92); g.add(rot); this.rotoren.push(rot);
+        const rot = new THREE.Group(); rot.position.set(a * 0.92, 0.2, b * 0.92); g.add(rot); this.s.rotoren.push(rot);
         const blatt = new THREE.Mesh(this.kasten, this.stoff("#cbd5e1")); blatt.scale.set(1.05, 0.03, 0.1); rot.add(blatt);
         const scheibe = new THREE.Mesh(this.zyl, this.stoff(farbe, 0.22)); scheibe.scale.set(0.56, 0.02, 0.56); rot.add(scheibe);
         this.leuchte(g, new THREE.Vector3(a * 0.92, 0.05, b * 0.92), a > 0 ? "#22c55e" : "#ef4444", 0.6);
@@ -262,10 +267,10 @@ export class RaumSzene {
       const m = teil(this.zyl, "#475569", 0, 0, 0, 0.3, 1.1, 0.3); if (richtung) m.quaternion.setFromUnitVectors(OBEN, v3(richtung).normalize());
       teil(this.kugel, "#1e293b", 0, 0, 0, 0.42, 0.42, 0.42); this.leuchte(g, new THREE.Vector3(0, 0, 0), farbe, 2.2);
     } else {
-      for (const [r, f] of [[0.95, farbe], [0.55, "#f8fafc"]] as const) { const t = new THREE.TorusGeometry(r, 0.09, 10, 36); this.einmal.push(t); const m = new THREE.Mesh(t, this.stoff(f, 1, 0.4)); m.quaternion.copy(this.kamera.quaternion); g.add(m); }
+      for (const [r, f] of [[0.95, farbe], [0.55, "#f8fafc"]] as const) { const t = new THREE.TorusGeometry(r, 0.09, 10, 36); this.s.einmal.push(t); const m = new THREE.Mesh(t, this.stoff(f, 1, 0.4)); m.quaternion.copy(this.kamera.quaternion); g.add(m); }
       teil(this.kugel, farbe, 0, 0, 0, 0.24, 0.24, 0.24); this.leuchte(g, new THREE.Vector3(0, 0, 0), farbe, 3.2);
     }
-    g.scale.setScalar(s); g.position.copy(v3(p)); this.modell.add(g);
+    g.scale.setScalar(s); g.position.copy(v3(p)); this.s.g.add(g);
   }
 
   private groesse() {
@@ -277,7 +282,7 @@ export class RaumSzene {
   bild() {
     this.renderer.render(this.szene, this.kamera);
     const b = this.halter.clientWidth, h = this.halter.clientHeight, p = new THREE.Vector3();
-    for (const s of [...this.festSchilder, ...this.schilder]) {
+    for (const s of [...this.festSchilder, ...this.schichten.flatMap(x => x.schilder)]) {
       p.copy(s.pos).project(this.kamera);
       s.el.style.display = p.z > 1 ? "none" : ""; s.el.style.left = `${((p.x + 1) / 2) * b}px`; s.el.style.top = `${((1 - p.y) / 2) * h}px`;
     }
@@ -286,7 +291,7 @@ export class RaumSzene {
     if (!this.laeuft) return;
     this.id = requestAnimationFrame(this.schleife);
     this.steuerung.update();
-    for (const r of this.rotoren) r.rotation.y += 0.7;
+    for (const x of this.schichten) for (const r of x.rotoren) r.rotation.y += 0.7;
     if (this.schwebt) this.schwebt.position.y = Math.sin(performance.now() / 2600) * this.w * 0.05;
     this.bild();
   };
@@ -294,7 +299,7 @@ export class RaumSzene {
   zerstoere() {
     this.laeuft = false; cancelAnimationFrame(this.id); this.ro.disconnect(); this.steuerung.dispose();
     this.szene.traverse(o => { (o as THREE.Mesh).geometry?.dispose?.(); });
-    this.einmal.forEach(g => g.dispose()); this.stoffe.forEach(m => m.dispose()); this.scheinT.dispose(); this.fensterT.dispose();
+    this.schichten.forEach(x => x.einmal.forEach(g => g.dispose())); this.stoffe.forEach(m => m.dispose()); this.scheinT.dispose(); this.fensterT.dispose();
     this.renderer.dispose(); this.renderer.domElement.remove(); this.ebene.remove();
   }
 }

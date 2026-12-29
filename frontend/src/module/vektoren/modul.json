@@ -1,0 +1,61 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "vektoren",
+  "titel": "Vektoren im Raum",
+  "icon": "🧭",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/vektoren",
+  "beschreibung": "Analytische Geometrie für Klasse 11 und 12 in drehbarem 3D: von Punkten und Pfeilen über Geraden und Ebenen bis zu Abständen, mit Aufgaben in drei Stufen und drei Spielen.",
+  "farbe": "#0d9488",
+  "reihenfolge": 353,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/vektoren/Vektoren",
+  "ansicht": "@/lib/vektoren/sitzung#vektorenAnsicht",
+  "speicher": {
+    "maxKB": 4
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "raum|vektor|abhaengig|skalar|kreuz|gerade|lage|ebene|schnitt|abstand|ueben|drohne|laser|lotse"
+    },
+    "objekt": "computer"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Vom Punkt im Raum bis zum Abstand von einer Ebene. Nach dem Thüringer Lehrplan Gymnasium 2026 und den Bildungsstandards für das Abitur.",
+    "sections": [
+      {
+        "label": "🗺️ Lernpfad",
+        "text": "Zehn Lektionen mit einem Raum zum Drehen (Maus oder Finger ziehen, Mausrad zoomt). Jede endet mit einem Check. Einen Stern gibt es für die richtige Lösung im ersten Versuch ohne Tipp, bis zu drei je Lektion."
+      },
+      {
+        "label": "gA und eA",
+        "text": "Oben rechts stellt man das Anforderungsniveau ein. Bei gA geht es um Schnitte mit den Koordinatenebenen, bei eA um beliebige Ebenen, Geradenscharen, Abstände und Spiegelungen."
+      },
+      {
+        "label": "Eingaben",
+        "text": "Vektoren und Punkte tippt man als 1 | −2 | 3 oder mit Semikolon oder Leerzeichen. Brüche wie 3/4 gehen auch. Bei Normalen- und Richtungsvektoren zählt jedes Vielfache."
+      },
+      {
+        "label": "🚁 Drohnenkurier",
+        "text": "Aus drei Triebwerksvektoren die richtige Summe bauen. Die Reihenfolge ändert das Ziel nicht, aber den Weg, und auf dem stehen Hochhäuser."
+      },
+      {
+        "label": "🔦 Spiegellaser und 🗼 Fluglotse",
+        "text": "Beim Laser zielt man über eine Spiegelebene, der Bildpunkt hilft. Als Fluglotse beurteilt man zwei Flugbahnen, bevor die Flugzeuge am kritischen Punkt sind."
+      },
+      {
+        "label": "Ohne 3D",
+        "text": "Geräte ohne WebGL zeigen statt des drehbaren Raums ein Schrägbild."
+      }
+    ]
+  }
+}

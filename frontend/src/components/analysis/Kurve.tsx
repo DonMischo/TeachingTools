@@ -21,9 +21,9 @@ export function KurveBlatt() {
       <Zeile>{([["d", "f′ zeigen"], ["dd", "f″ zeigen"]] as const).map(([i, t]) => <label key={i} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!an[i]} onChange={e => setAn({ ...an, [i]: e.target.checked })} />{t}</label>)}</Zeile>
       <Plot label="Funktion mit Extrem- und Wendepunkten" x={[-3, 3]} y={[-5, 6]} kurven={[...(an.dd ? [{ f: (t: number) => poly(dd, t), farbe: FARBE.dd, gestrichelt: true, breite: 2 }] : []), ...(an.d ? [{ f: (t: number) => poly(d, t), farbe: FARBE.d, gestrichelt: true, breite: 2 }] : []), { f: t => poly(k, t), breite: 4 }]} punkte={[...extrema, wende, { x, y: poly(k, x), farbe: FARBE.gelb }]} zieh={v => setX(v)} />
       <Zeile><Schieber name="x³-Anteil" sagt={z(a / 2)} wert={a} setze={v => setA(v || 0.5)} min={-2} max={2} step={0.5} /><Schieber name="x-Anteil" sagt={z(c / 2)} wert={c} setze={setC} min={-6} max={6} step={0.5} /></Zeile>
-      <Tex tex={`f(x) = ${polyTex(k)} \\qquad f'(x) = ${polyTex(d)} \\qquad f''(x) = ${polyTex(dd)}`} className="overflow-x-auto" />
+      <Tex tex={`f(x) = ${polyTex(k)} \\qquad f'(x) = ${polyTex(d)} \\qquad f''(x) = ${polyTex(dd)}`} className="overflow-x-auto overflow-y-hidden py-1" />
       <p className="text-sm" aria-live="polite">Gelber Punkt bei x = {z(x)}: f′ = {z(poly(d, x))} ({Math.abs(poly(d, x)) < 0.15 ? "waagerecht" : poly(d, x) > 0 ? "steigt" : "fällt"}), f″ = {z(poly(dd, x))} ({Math.abs(poly(dd, x)) < 0.15 ? "Wechsel der Krümmung" : poly(dd, x) > 0 ? "Linkskurve" : "Rechtskurve"}).</p>
-      <div className="overflow-x-auto"><table className="text-sm"><tbody>
+      <div className="overflow-x-auto overflow-y-hidden py-1"><table className="text-sm"><tbody>
         <tr><th className="pr-4 text-left">Extremstelle</th><td><T>{"notwendig: $f'(x) = 0$. Hinreichend: dazu $f''(x) \\neq 0$, bei $f'' < 0$ Hochpunkt, bei $f'' > 0$ Tiefpunkt."}</T></td></tr>
         <tr className="border-t border-line"><th className="pr-4 text-left">Wendestelle</th><td><T>{"notwendig: $f''(x) = 0$. Hinreichend: dazu $f'''(x) \\neq 0$. Ist auch $f'(x) = 0$, ist es ein Sattelpunkt."}</T></td></tr>
       </tbody></table></div>

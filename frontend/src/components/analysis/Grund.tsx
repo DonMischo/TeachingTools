@@ -36,7 +36,7 @@ export function AbleitungBlatt() {
     <Karte titel="Derselbe Vorgang in Zahlen">
       <T>{"Für $f(x) = x^2$: Rechne die Sekantensteigung für immer kleinere $h$ aus."}</T>
       <Schieber name="Stelle x₀" wert={x0} setze={setX0} min={-3} max={3} step={0.5} />
-      <div className="overflow-x-auto"><table className="text-sm tabular-nums"><tbody>
+      <div className="overflow-x-auto overflow-y-hidden py-1"><table className="text-sm tabular-nums"><tbody>
         <tr><th className="pr-3 text-left">h</th>{hs.map(h => <td key={h} className="border-l border-line px-3 py-1 text-center">{z(h, 3)}</td>)}<td className="border-l border-line px-3 font-bold">→ 0</td></tr>
         <tr className="border-t border-line"><th className="pr-3 text-left">Steigung</th>{hs.map(h => <td key={h} className="border-l border-line px-3 py-1 text-center">{z((f(x0 + h) - f(x0)) / h, 3)}</td>)}<td className="border-l border-line px-3 font-bold text-accent">{z(2 * x0)}</td></tr>
       </tbody></table></div>

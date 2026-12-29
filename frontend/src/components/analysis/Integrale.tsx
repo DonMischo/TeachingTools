@@ -43,8 +43,8 @@ export function HauptsatzBlatt() {
       <Schieber name="C" wert={c} setze={setC} min={-2} max={4} step={0.25} />
       <p className="text-center font-bold">F(4) − F(1) = {z(0.75)}, egal wie groß C ist.</p>
     </Karte>
-    <Karte titel="Rückwärts ableiten: die wichtigsten Stammfunktionen"><div className="overflow-x-auto"><Tex display tex="\begin{array}{c|c|c|c|c} f(x) & x^n\;(n\neq-1) & e^x & \sin x & \cos x \\ \hline F(x) & \frac{1}{n+1}x^{n+1} & e^x & -\cos x & \sin x \end{array}" /></div></Karte>
-    <NurEA><h3 className="font-bold">Warum das so ist, und zwei Regeln mehr</h3><T>{"Rückt $x$ um $h$ weiter, kommt ein schmaler Streifen dazu: $F(x+h) - F(x) \\approx f(x) \\cdot h$. Teilt man durch $h$ und lässt $h \\to 0$, steht links $F'(x)$ und rechts $f(x)$."}</T><Tex display tex="\int \frac{1}{x}\,dx = \ln x + C\;(x>0) \qquad \int f(ax+b)\,dx = \frac{1}{a}F(ax+b) + C" className="overflow-x-auto" /></NurEA>
+    <Karte titel="Rückwärts ableiten: die wichtigsten Stammfunktionen"><div className="overflow-x-auto overflow-y-hidden py-1"><Tex display tex="\begin{array}{c|c|c|c|c} f(x) & x^n\;(n\neq-1) & e^x & \sin x & \cos x \\ \hline F(x) & \frac{1}{n+1}x^{n+1} & e^x & -\cos x & \sin x \end{array}" /></div></Karte>
+    <NurEA><h3 className="font-bold">Warum das so ist, und zwei Regeln mehr</h3><T>{"Rückt $x$ um $h$ weiter, kommt ein schmaler Streifen dazu: $F(x+h) - F(x) \\approx f(x) \\cdot h$. Teilt man durch $h$ und lässt $h \\to 0$, steht links $F'(x)$ und rechts $f(x)$."}</T><Tex display tex="\int \frac{1}{x}\,dx = \ln x + C\;(x>0) \qquad \int f(ax+b)\,dx = \frac{1}{a}F(ax+b) + C" className="overflow-x-auto overflow-y-hidden py-1" /></NurEA>
   </>;
 }
 

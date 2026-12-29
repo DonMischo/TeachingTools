@@ -85,17 +85,18 @@ import m81 from "./tippfehler/modul.json";
 import m82 from "./trigonometrie/modul.json";
 import m83 from "./uebung/modul.json";
 import m84 from "./uhrzeit/modul.json";
-import m85 from "./verkehr/modul.json";
-import m86 from "./vierecke/modul.json";
-import m87 from "./vokabeln/modul.json";
-import m88 from "./vulkan/modul.json";
-import m89 from "./wfc/modul.json";
-import m90 from "./wilson/modul.json";
-import m91 from "./wondervfx/modul.json";
-import m92 from "./zahlenbereiche/modul.json";
-import m93 from "./zeitstrahl/modul.json";
-import m94 from "./zellteilung/modul.json";
-import m95 from "./zettelbombe/modul.json";
+import m85 from "./vektoren/modul.json";
+import m86 from "./verkehr/modul.json";
+import m87 from "./vierecke/modul.json";
+import m88 from "./vokabeln/modul.json";
+import m89 from "./vulkan/modul.json";
+import m90 from "./wfc/modul.json";
+import m91 from "./wilson/modul.json";
+import m92 from "./wondervfx/modul.json";
+import m93 from "./zahlenbereiche/modul.json";
+import m94 from "./zeitstrahl/modul.json";
+import m95 from "./zellteilung/modul.json";
+import m96 from "./zettelbombe/modul.json";
 
 export const MANIFESTE = [
   m0,
@@ -194,4 +195,5 @@ export const MANIFESTE = [
   m93,
   m94,
   m95,
+  m96,
 ] as unknown as Modul[];

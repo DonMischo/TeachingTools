@@ -5,11 +5,12 @@ import { ebeneImKasten, imKasten, schraeg, type Ding, type V3 } from "@/lib/baus
 import type { RaumSzene, Stil } from "./raumSzene";
 
 const namen = (a: string) => [...a].map(k => ("123".includes(k) ? `x${"₁₂₃"[Number(k) - 1]}` : k));
+const NICHTS: Ding[] = [];
 const nie = () => () => {};
 const webglDa = () => typeof window !== "undefined" && "WebGL2RenderingContext" in window;
 
-export default function Raum({ dinge, label, w = 6, unten = -w, hoehe = 460, stil = "labor", blick, achsen = "123" }: {
-  dinge: Ding[]; label: string; /** halbe Kantenlänge des Ausschnitts */ w?: number; /** unterer Rand der x₃-Achse */ unten?: number;
+export default function Raum({ dinge, bewegt = NICHTS, label, w = 6, unten = -w, hoehe = 460, stil = "labor", blick, achsen = "123" }: {
+  dinge: Ding[]; /** eigene Schicht für das, was sich in jedem Bild ändert */ bewegt?: Ding[]; label: string; /** halbe Kantenlänge des Ausschnitts */ w?: number; /** unterer Rand der x₃-Achse */ unten?: number;
   hoehe?: number; stil?: Stil; /** Kamerastandort in Schulkoordinaten */ blick?: V3; /** Namen der Achsen: Ziffern oder Buchstaben, z. B. "zxy" */ achsen?: string;
 }) {
   const mitGL = useSyncExternalStore(nie, webglDa, () => false), halter = useRef<HTMLDivElement>(null);
@@ -26,10 +27,11 @@ export default function Raum({ dinge, label, w = 6, unten = -w, hoehe = 460, sti
     return () => { weg = true; s?.zerstoere(); setSzene(null); };
   }, [mitGL, kaputt, stil, w, unten, achsen]);
   useEffect(() => { szene?.zeige(dinge); }, [szene, dinge]);
+  useEffect(() => { szene?.zeige(bewegt, 1); }, [szene, bewegt]);
   const ort = blick?.join();
   useEffect(() => { if (szene && ort) szene.blick(ort.split(",").map(Number) as V3); }, [szene, ort]);
 
-  if (!mitGL || kaputt) return <Ersatz dinge={dinge} label={label} w={w} unten={unten} achsen={achsen} />;
+  if (!mitGL || kaputt) return <Ersatz dinge={[...dinge, ...bewegt]} label={label} w={w} unten={unten} achsen={achsen} />;
   return (
     <div className="flex flex-col gap-1">
       <div ref={halter} role="img" aria-label={label} className="relative w-full overflow-hidden rounded-xl border border-line bg-surface"

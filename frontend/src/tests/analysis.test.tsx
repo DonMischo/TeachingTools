@@ -62,6 +62,7 @@ describe("Aufgaben", () => {
       const text = [a.frage, ...a.weg, ...a.tipps].join(" ");
       expect(text, `${l.id} ${st} ${s}`).not.toMatch(/NaN|undefined|Infinity|--|\+ -|- -/);
       expect(text.split("$").length % 2, text).toBe(1);
+      expect(text.split("$").filter((_, i) => i % 2 === 0).join(" ")).not.toMatch(/\{,\}|\\/);
       for (const f of a.felder) {
         // Die angezeigte Lösung muss man auch so eintippen können
         const ein = f.art === "wahl" ? String(f.loesung) : f.art === "zahl" ? String(Math.round(f.loesung * 100) / 100).replace(".", ",") : f.art === "vektor" ? f.loesung.join(" | ") : f.loesung;
