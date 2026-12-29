@@ -84,6 +84,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Abakus** — Rechenrahmen zum Schieben
 - **Rechenregeln** — Punkt vor Strich am Obstkorb
 - **Rechenzeichen** — ein Bild zu jedem Zeichen, von + bis ∫ und f′
+- **Analysis** — Differenzial- und Integralrechnung für Kl. 11/12 (gA und eA): elf Lektionen von der Änderungsrate bis zum Rotationskörper, Ableitungsmaschine, Aufgaben in drei Stufen und die Spiele Ableitungs-Pilot, Staudamm und Paare
 - **Stellenwerttafeln** — Dezimal-, Binär- und Hexadezimaltafel mit Bündeln und Spielen, Binär-Rechner als Hilfsmittel
 - **Zahlenbereiche** — ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ mit Mengendiagramm und Zahlenstrahl-Lupe
 - **Brüche** — Brüche als Pizza und Band, Rechnen mit Bild
