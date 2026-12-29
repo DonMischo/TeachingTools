@@ -14,7 +14,7 @@ klezmer|Klezmer|europa,nordamerika|jüdische Gemeinden Osteuropas|1600||Klezmer|
 rembetiko|Rembetiko|europa|Piräus und Smyrna|1880|1955|Rebetiko|Rembetiko|bouzouki,gitarre
 irish-trad|Irische traditionelle Musik|europa|Irland|1700||Irish traditional music|Irische Musik|geige,bodhran,dudelsack,akkordeon
 balkan-brass|Balkan-Brass|europa|Serbien und Nordmazedonien|1830||Balkan brass|Balkan Brass|trompete,tuba,davul
-georgische-polyphonie|Georgischer mehrstimmiger Gesang|europa|Georgien|900||Music of Georgia (country)|Polyphoner Gesang in Georgien|
+georgische-polyphonie|Georgischer mehrstimmiger Gesang|europa|Georgien|1100||Music of Georgia (country)|Polyphoner Gesang in Georgien|
 bulgarischer-frauengesang|Bulgarischer Frauengesang|europa|Schopluk, Bulgarien|1800||Bulgarian State Television Female Vocal Choir|Le Mystère des Voix Bulgares|dudelsack
 joik|Joik|europa|Sápmi (Nordskandinavien)|||Joik|Joik|
 jodeln|Jodeln|europa|Alpenraum|1500||Yodeling|Jodeln|alphorn,akkordeon,zither
