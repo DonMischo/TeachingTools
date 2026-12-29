@@ -1,0 +1,8 @@
+/* Glasbühne: eigener dunkler Rahmen, damit beim Laden nichts aufblitzt; der Hinweis »Block drehen« passt hier nicht */
+.zt-buehne .bb-rahmen { background: radial-gradient(circle at 50% 50%, #e9dcc4, #6b6390 60%, #221c3c); }
+.zt-buehne .bb-laedt { background: transparent; color: #211a35; }
+.zt-buehne .bb-schild.zt-zahl b { background: rgb(33 26 53 / .78); color: #fffaf0; }
+.zt-buehne > div > div:first-child > p { display: none; }
+@keyframes zt-schluepf { from { opacity: 0; transform: scale(.6) rotate(-8deg); } }
+.zt-schluepf { animation: zt-schluepf .5s ease-out backwards; }
+@media (prefers-reduced-motion: reduce) { .zt-schluepf { animation: none; } }

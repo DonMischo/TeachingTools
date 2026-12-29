@@ -1,0 +1,60 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "zellteilung",
+  "titel": "Zellteilung von Hand",
+  "icon": "🫧",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/zellteilung",
+  "beschreibung": "Zieh die Chromosomen selbst auseinander: Mitose, Meiose, Crossing-over. Wer sich vergreift, findet den Fehler in den neuen Zellen wieder. Danach züchtest du Falter über mehrere Generationen.",
+  "farbe": "#4338ca",
+  "reihenfolge": 256,
+  "faecher": [
+    "Biologie"
+  ],
+  "braucht": [
+    "auslese"
+  ],
+  "komponente": "@/components/zellteilung/Zellteilung",
+  "ansicht": "@/lib/zellteilung/sitzung#zellteilungAnsicht",
+  "speicher": {
+    "maxKB": 16
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "mitose|meiose|geschwister|zucht|spuren"
+    },
+    "objekt": "mikroskop"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Fünf Blätter über dieselben sechs Chromosomen. Du ziehst sie mit Maus oder Finger, oder du benutzt die Knöpfe unter dem Bild. Nichts wird heimlich berichtigt: Was du falsch verteilst, steckt danach in den Zellen.",
+    "sections": [
+      {
+        "label": "🫧 Mitose",
+        "text": "Chromosomen verdoppeln, in die Mitte ziehen, Kopien trennen, Zelle abschnüren. Eine Tochterzelle lässt sich weiterteilen, auch wenn ihre Zahl nicht stimmt."
+      },
+      {
+        "label": "✂️ Keimzellen",
+        "text": "Meiose: Partner zusammenbringen, Enden tauschen (Crossing-over), zweimal trennen. Danach suchst du eine der vier Zellen für die Befruchtung aus."
+      },
+      {
+        "label": "👯 Geschwister",
+        "text": "Warum Geschwister verschieden sind: acht Keimzellen aus drei Paaren sammeln, auf 23 Paare hochrechnen und zwei Geschwister Stück für Stück vergleichen."
+      },
+      {
+        "label": "🦋 Zucht",
+        "text": "Falter kreuzen, bis das gesuchte Muster da ist. Jedes Merkmal wird an den Chromosomen abgelesen, die in Ei und Spermium ankamen. Teilen kann der Zufall oder du selbst."
+      },
+      {
+        "label": "🔍 Spuren",
+        "text": "Spiel: Du siehst nur die fertigen Zellen und findest heraus, was beim Teilen geschah. Sechs Fälle, höchstens 60 Punkte."
+      }
+    ]
+  }
+}

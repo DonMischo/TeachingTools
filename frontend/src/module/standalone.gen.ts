@@ -55,6 +55,7 @@ import k51 from "@/components/vulkan/Vulkan";
 import k52 from "@/components/wfc/Wellenkollaps";
 import k53 from "@/components/wilson/WilsonZyklus";
 import k54 from "@/components/zahlenbereiche/Zahlenbereiche";
+import k55 from "@/components/zellteilung/Zellteilung";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
@@ -113,4 +114,5 @@ export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
   "wfc": k52,
   "wilson": k53,
   "zahlenbereiche": k54,
+  "zellteilung": k55,
 };

@@ -91,7 +91,8 @@ import m87 from "./wilson/modul.json";
 import m88 from "./wondervfx/modul.json";
 import m89 from "./zahlenbereiche/modul.json";
 import m90 from "./zeitstrahl/modul.json";
-import m91 from "./zettelbombe/modul.json";
+import m91 from "./zellteilung/modul.json";
+import m92 from "./zettelbombe/modul.json";
 
 export const MANIFESTE = [
   m0,
@@ -186,4 +187,5 @@ export const MANIFESTE = [
   m89,
   m90,
   m91,
+  m92,
 ] as unknown as Modul[];

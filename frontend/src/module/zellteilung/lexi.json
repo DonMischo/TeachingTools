@@ -1,0 +1,203 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Zellteilung",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "In jeder Zelle hier liegen sechs Chromosomen, immer zwei gehören zusammen. Du verteilst sie auf neue Zellen, und zwar selbst.",
+          "achte": "Bernstein und kobalt sind nur Farben, damit du siehst, woher ein Stück kommt."
+        },
+        {
+          "id": "reihe",
+          "titel": "Welche Reihenfolge?",
+          "text": "Fang mit »Mitose« an, dann »Keimzellen«. »Geschwister« und »Zucht« zeigen, was daraus wird.",
+          "achte": "Mit »Spuren« prüfst du am Schluss, ob du Fehler wiedererkennst."
+        },
+        {
+          "id": "bedienen",
+          "titel": "So greifst du zu",
+          "text": "Zieh mit der Maus oder dem Finger. Wenn dir das zu fummelig ist, klapp unter dem Bild »Mit Knöpfen statt mit der Hand« auf.",
+          "achte": "Fehler sind erlaubt, manche Aufgaben verlangen sogar einen. Jeder Reiter hat einen eigenen Rundgang."
+        }
+      ]
+    },
+    {
+      "id": "mitose",
+      "titel": "Mitose",
+      "ort": "mitose",
+      "schritte": [
+        {
+          "id": "kopieren",
+          "titel": "Erst kopieren",
+          "text": "Klick auf »DNA verdoppeln«. Aus jedem Stab werden zwei gleiche Hälften, die noch zusammenhängen.",
+          "achte": "Lies die Buchstaben auf beiden Hälften. Sind sie gleich?"
+        },
+        {
+          "id": "mitte",
+          "titel": "In die Mitte",
+          "text": "Zieh alle sechs Chromosomen in die Mitte und geh weiter.",
+          "achte": "In echten Zellen erledigen das feine Fäden. Du siehst sie, sobald das erste Chromosom liegt."
+        },
+        {
+          "id": "trennen",
+          "titel": "Trennen",
+          "text": "Zieh jedes Paar von Hälften auseinander, eine nach links, eine nach rechts. Dann schnür die Zelle ab.",
+          "achte": "Zähl danach: Wie viele Chromosomen hat jede neue Zelle?",
+          "bei": "geloest:mitose"
+        },
+        {
+          "id": "fehler",
+          "titel": "Jetzt mit Absicht falsch",
+          "text": "Nimm eine neue Zelle und greif eine helle Perle: So wandern beide Hälften auf dieselbe Seite. Teile danach eine der beiden Zellen sauber weiter.",
+          "achte": "Verschwindet der Fehler beim nächsten Mal?",
+          "bei": "geloest:fehler"
+        },
+        {
+          "id": "ende",
+          "titel": "Das nimmst du mit",
+          "text": "Bei der Mitose bekommt jede Zelle den ganzen Satz. Ein Fehler wird genauso treu weiterkopiert wie alles andere.",
+          "achte": "Bei »Keimzellen« ist das Ziel ein anderes: der halbe Satz."
+        }
+      ]
+    },
+    {
+      "id": "meiose",
+      "titel": "Keimzellen",
+      "ort": "meiose",
+      "schritte": [
+        {
+          "id": "partner",
+          "titel": "Partner finden",
+          "text": "Verdopple die DNA und zieh dann beide Chromosomen eines Paars in die Mitte. Partner haben dieselben Gene, aber nicht immer dieselben Buchstaben.",
+          "achte": "D und d gehören zum selben Gen."
+        },
+        {
+          "id": "tausch",
+          "titel": "Enden tauschen",
+          "text": "Tippe auf einen der inneren Stränge. Ab dieser Stelle tauschen die Partner ihre Enden, das heißt Crossing-over.",
+          "achte": "Probier eine Stelle zwischen D und R. Was steht danach auf den inneren Strängen?"
+        },
+        {
+          "id": "zweimal",
+          "titel": "Zweimal trennen",
+          "text": "Zuerst gehen die Partner auseinander, danach in beiden Zellen die Kopien. Schnür jedes Mal ab.",
+          "achte": "Am Ende sollen es vier Zellen mit je drei Chromosomen sein.",
+          "bei": "geloest:meiose"
+        },
+        {
+          "id": "befruchten",
+          "titel": "Befruchten",
+          "text": "Klick unter dem Bild eine der vier Zellen an. Dann kommt eine Keimzelle von einem anderen Falter dazu.",
+          "achte": "Wie viele Chromosomen sind es jetzt? Warum müssen Keimzellen den halben Satz haben?"
+        },
+        {
+          "id": "ende",
+          "titel": "Zum Weiterforschen",
+          "text": "Lass einmal in der ersten Teilung ein Paar zusammen und einmal in der zweiten zwei Kopien.",
+          "achte": "Vergleiche, wie viele der vier Zellen jeweils betroffen sind."
+        }
+      ]
+    },
+    {
+      "id": "geschwister",
+      "titel": "Geschwister",
+      "ort": "geschwister",
+      "schritte": [
+        {
+          "id": "album",
+          "titel": "Acht Keimzellen",
+          "text": "Dreh Paare um und leg die Zellen ins Album, bis alle acht Felder voll sind.",
+          "achte": "Jede Teilung bringt zwei neue. Welche Drehung brauchst du noch?",
+          "bei": "geloest:acht"
+        },
+        {
+          "id": "paare",
+          "titel": "Mehr Paare",
+          "text": "Schieb den Regler auf 23 Paare, so viele hat ein Mensch.",
+          "achte": "Jedes Paar verdoppelt die Zahl. Rechne die ersten Schritte im Kopf mit.",
+          "bei": "geaendert:paare"
+        },
+        {
+          "id": "vergleich",
+          "titel": "Zwei Geschwister",
+          "text": "Würfle ein paar Mal neue Geschwister. Grün heißt: Hier haben beide dasselbe Stück geerbt.",
+          "achte": "Wie oft sind es genau 50 Prozent?",
+          "bei": "erkundet:geschwister"
+        },
+        {
+          "id": "ende",
+          "titel": "Das nimmst du mit",
+          "text": "Zwei Dinge mischen die Gene: welcher Partner in welche Zelle kommt, und der Tausch der Enden.",
+          "achte": "Schalte den Tausch aus und würfle noch einmal. Woran siehst du den Unterschied?"
+        }
+      ]
+    },
+    {
+      "id": "zucht",
+      "titel": "Zucht",
+      "ort": "zucht",
+      "schritte": [
+        {
+          "id": "lesen",
+          "titel": "Lies die Buchstaben",
+          "text": "Unter jedem Falter stehen seine Chromosomen. Ein großer Buchstabe genügt, dann sieht man das Merkmal.",
+          "achte": "Welches Merkmal steckt in den Eltern, ohne dass man es sieht?"
+        },
+        {
+          "id": "eier",
+          "titel": "Zwölf Eier",
+          "text": "Lass den Zufall teilen und sieh dir die Falter an. Die Strichliste zählt mit.",
+          "achte": "Leg noch ein paar Mal, bis sich das Verhältnis nicht mehr viel ändert.",
+          "bei": "erkundet:gelege"
+        },
+        {
+          "id": "weiter",
+          "titel": "Weiterzüchten",
+          "text": "Klick einen Falter an, dann kommt er in den Kasten. So suchst du die nächsten Eltern aus.",
+          "achte": "Du brauchst immer ein Männchen und ein Weibchen."
+        },
+        {
+          "id": "hand",
+          "titel": "Ein Ei von Hand",
+          "text": "Wenn du genau weißt, welche Buchstaben ins Ei sollen, teile selbst.",
+          "achte": "D und R sitzen auf demselben Chromosom. Wie bringst du sie auseinander?",
+          "bei": "erkundet:vonhand"
+        },
+        {
+          "id": "ende",
+          "titel": "Drei Aufträge",
+          "text": "Beim zweiten und dritten Auftrag brauchst du mehrere Generationen. Wenn du festhängst, gibt es Tipps.",
+          "achte": "Frag dich vor jeder Kreuzung: Welche Keimzellen können diese beiden überhaupt machen?"
+        }
+      ]
+    },
+    {
+      "id": "spuren",
+      "titel": "Spuren",
+      "ort": "spuren",
+      "schritte": [
+        {
+          "id": "zellen",
+          "titel": "Erst die Zellen zählen",
+          "text": "Zwei Zellen sprechen für eine Mitose, vier für eine Meiose.",
+          "achte": "Am Anfang war es immer eine Zelle mit drei Paaren."
+        },
+        {
+          "id": "paare",
+          "titel": "Dann die Paare",
+          "text": "Zähl in jeder Zelle, wie oft jedes Paar vorkommt. Länge und Buchstaben helfen dir.",
+          "achte": "Fehlt überall etwas, oder hat eine Zelle zu viel, was der anderen fehlt?"
+        },
+        {
+          "id": "ende",
+          "titel": "Los geht’s",
+          "text": "Beim ersten Versuch gibt es 10 Punkte, beim zweiten noch 5.",
+          "achte": "Zwei Fälle sehen fast gleich aus: Achte darauf, ob alle vier Zellen betroffen sind."
+        }
+      ]
+    }
+  ]
+}

@@ -389,6 +389,16 @@ aktivitaeten:
       - Dorfleute erzählen Gerüchte, scheue Wesen zeigen sich erst aus der Nähe
       - Kartenduell »Drei Orte« gegen den Computer (drei Stufen), sechs Klassenfähigkeiten, Deck mit 12 Karten/24 Sternen, Dorfhüter als Kapitel-Abschluss; vor Runde 2 und 3 kommen die nachgezogenen Karten einzeln auf die Hand (aus 20 Kacheln gebaut, wackeln nach Sternen und drehen sich um, zehn goldene Punkte zeigen den Weg, Fallen mit Staub, Ausbruch je Klasse, Sternstein), überspringbar per Knopf, Klick oder Esc
 simulationen:
+  - id: zellteilung
+    name: "Zellteilung von Hand"
+    kann:
+      - 'Fünf Blätter (Biologie Kl. 9/10, Entwurf in docs/plan-zellteilung.md): Chromosomen mit Maus, Finger oder Knöpfen ziehen; Fehler werden nicht berichtigt, sondern stecken in den Tochterzellen'
+      - 'Mitose: verdoppeln, aufreihen, trennen, abschnüren; Tochterzellen lassen sich weiterteilen, auch mit falscher Chromosomenzahl'
+      - 'Keimzellen: Paare finden, Crossing-over an frei gewählter Stelle, beide Reifeteilungen, Nicht-Trennung in der ersten oder zweiten Teilung, Befruchtung'
+      - 'Geschwister: Album der acht Keimzellen, 2 hoch n bis 31 Paare, zwei Geschwister Stück für Stück vergleichen, 200 Paare als Verteilung'
+      - 'Zucht: drei Aufträge und freies Züchten mit Birkenspannern; dominant, rezessiv, gekoppelt und Geschlecht (ZW) werden an den tatsächlich gezogenen Chromosomen abgelesen'
+      - 'Spiel »Spuren«: an fertigen Zellen erkennen, was beim Teilen geschah (6 Fälle, 60 Punkte)'
+      - 'Glasbühne in 3D mit Shadern, gezeichnetes Schema ohne WebGL, Lexi-Rundgänge je Blatt, Dashboard und Auswertung, Station im TaskCrawler'
   - id: tippfehler
     name: "Tippfehler"
     kann:

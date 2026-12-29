@@ -73,4 +73,5 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "wilson": () => import("./wilson/lexi.json"),
   "wondervfx": () => import("./wondervfx/lexi.json"),
   "zahlenbereiche": () => import("./zahlenbereiche/lexi.json"),
+  "zellteilung": () => import("./zellteilung/lexi.json"),
 };
