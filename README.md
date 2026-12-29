@@ -158,6 +158,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 
 - **KI-Kompass** — Kompetenzraster, KI-Führerschein und Material für Lehrkräfte
 - **Geschichte der Medien** — 81 Stationen von der Höhlenmalerei bis zur KI, mit Mitmach-Demos, Medienarten (rezeptiv/interaktiv, öffentlich-rechtlich/privat) und dem Sortierspiel »Wer sendet, wer zahlt?«
+- **Akte Schulfest** — Datenbanken an einem Kriminalfall: 60 Gäste auf dem Schulhof laufen bei jeder Abfrage in Gruppen; erst Blöcke, dann SQL von Hand, Schlüssel und mehrere Tabellen; am Ende findet man sich selbst in einer »anonymen« Liste und schützt sie (MBI Kl. 7/8)
 - **Klikk** — eine Schulwoche mit einer Social-Media-App, danach der Datenspiegel
 - **Höllenpost** — erst als Teufelslehrling Chat-Nachrichten verdrehen, dann als Schutzengel retten und Chat-Regeln fürs Plakat schreiben, am Himmelstor erfundene Chat-Apps verhören; live als »Teufel gegen Engel« mit Klassen-Abstimmung über die Regeln
 - **Stille Post 3000** — Live-Spiel für die Klasse: Nachrichten wandern durch enge Kanäle (Blitzblick, Telegramm, Emojis, Zeichnung, Rauschen), dazu ein Kanal-Labor zum Ausprobieren

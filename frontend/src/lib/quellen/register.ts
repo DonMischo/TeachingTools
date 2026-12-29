@@ -403,6 +403,14 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "akte", name: "🕵️ Akte Schulfest",
+    eintraege: [
+      { quelle: "Gäste, Stände, Besuche, Umfrage und der ganze Fall", lizenz: "eigenes Werk, frei erfunden", verwendung: "alle Personen und Daten erzeugt der Rechner aus festen Startzahlen (src/lib/akte); keine echten Personen" },
+      { quelle: "Figuren, Schulhof und Druckbild", lizenz: "eigene Zeichnung per Code", verwendung: "3D-Hof mit Riso-Raster (src/lib/akte/hof.ts, figur.ts, boden.ts); keine fremden Modelle oder Texturen" },
+    ],
+    literatur: ["Sweeney, L. (2002): k-Anonymity: A Model for Protecting Privacy. Int. J. Uncertainty, Fuzziness and Knowledge-Based Systems 10(5), 557–570, DOI 10.1142/S0218488502001648 — Idee der kleinsten Gruppe im Blatt »Anonym?«."],
+  },
+  {
     slug: "anatomie", name: "🦴 Anatomie",
     eintraege: [
       { quelle: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International", urheber: "Database Center for Life Science (DBCLS), Japan", lizenz: "CC BY 4.0",

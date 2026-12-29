@@ -1,0 +1,61 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "akte",
+  "titel": "Akte Schulfest",
+  "icon": "🕵️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/akte",
+  "beschreibung": "Datenbanken an einem Kriminalfall: 60 Gäste stehen auf dem Schulhof, und jede Abfrage lässt sie auseinanderlaufen. Erst mit Blöcken, dann als SQL von Hand. Am Ende findest du dich selbst in einer Liste ohne Namen.",
+  "farbe": "#e4572e",
+  "reihenfolge": 566,
+  "faecher": [
+    "Informatik"
+  ],
+  "komponente": "@/components/akte/Akte",
+  "ansicht": "@/lib/akte/sitzung#akteAnsicht",
+  "speicher": {
+    "maxKB": 16
+  },
+  "standalone": true,
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "fall|kaesten|sql|anonym"
+    },
+    "objekt": "computer"
+  },
+  "hilfe": {
+    "intro": "Der Goldene Gummistiefel ist weg. Eine Datenbank weiß, wer da war. Du stellst ihr Fragen, und die Gäste auf dem Hof laufen in Gruppen: Wer passt, bleibt farbig stehen.",
+    "sections": [
+      {
+        "label": "🕵️ Der Fall",
+        "text": "Sieben Hinweise, sieben Abfragen, eine Anklage. Baue die Frage aus Blöcken, der SQL-Text steht daneben und ändert sich mit. »Das ist meine Antwort« prüft deine Abfrage auch auf einem zweiten Fest mit anderen Gästen. Nummern abschreiben hilft deshalb nicht."
+      },
+      {
+        "label": "🎪 Der Hof",
+        "text": "Bei UND und ODER laufen die Gäste durch Tore oder stellen sich in Ringe, bei ORDER BY in eine Reihe, bei GROUP BY in Gruppen. Bei JOIN hält jeder Gast so viele Zettel, wie Zeilen zu ihm gehören. »Plan« zeigt den Hof flach von oben."
+      },
+      {
+        "label": "🗂️ Drei Kästen",
+        "text": "Warum eine Riesenliste sich selbst widerspricht, wie Schlüssel Tabellen verbinden und in welchen Kasten eine Angabe gehört. Danach fügst du einen Datensatz ein, änderst ihn und löschst ihn."
+      },
+      {
+        "label": "⌨️ SQL",
+        "text": "Acht Aufgaben zum Selbertippen und ein freies Feld. Ändern und Löschen wirken nur auf deine Kopie. Strg+Enter führt aus."
+      },
+      {
+        "label": "👤 Anonym?",
+        "text": "Sechs harmlose Fragen, und du findest dich in einer Liste ohne Namen. Danach schützt du die Liste. Deine Antworten bleiben im Browser, bis du die Seite verlässt. Sie werden weder gespeichert noch verschickt, die Lehrkraft sieht sie auch nicht."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR. Im Dashboard sieht die Lehrkraft, welche Hinweise und Aufgaben geschafft sind."
+      }
+    ]
+  }
+}

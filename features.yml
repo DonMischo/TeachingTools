@@ -399,6 +399,15 @@ simulationen:
       - 'Zucht: drei Aufträge und freies Züchten mit Birkenspannern; dominant, rezessiv, gekoppelt und Geschlecht (ZW) werden an den tatsächlich gezogenen Chromosomen abgelesen'
       - 'Spiel »Spuren«: an fertigen Zellen erkennen, was beim Teilen geschah (6 Fälle, 60 Punkte)'
       - 'Glasbühne in 3D mit Shadern, gezeichnetes Schema ohne WebGL, Lexi-Rundgänge je Blatt, Dashboard und Auswertung, Station im TaskCrawler'
+  - id: akte
+    name: "Akte Schulfest"
+    kann:
+      - 'Datenbanken an einem Kriminalfall (MBI Kl. 7/8): 60 Gäste stehen als Figuren im Riso-Druck auf dem Schulhof, jede Abfrage lässt sie loslaufen; UND und ODER als Tore oder Ringe, ORDER BY als Reihe, GROUP BY als Säulen aus Menschen, JOIN als Zettel auf dem Kopf; dazu ein flacher Plan ohne 3D'
+      - 'Blatt »Der Fall«: sieben Hinweise und eine Anklage; Abfragen aus Blöcken mit dem passenden SQL daneben oder selbst getippt; geprüft wird auch auf einem zweiten Fest, Nummern abschreiben besteht deshalb nicht'
+      - 'Blatt »Drei Kästen«: Widersprüche in einer Riesenliste, Schlüssel verbinden, Datenmodell einer Schulbücherei, dazu Einfügen, Ändern und Löschen'
+      - 'Blatt »SQL«: acht Aufgaben und ein freies Feld; eigene Abfragemaschine (lib/akte/sql) mit deutschen Fehlermeldungen samt Stelle, nichts Getipptes wird als Code ausgeführt'
+      - 'Blatt »Anonym?«: sich mit sechs harmlosen Angaben in einer Liste ohne Namen wiederfinden, danach die Liste schützen (gröber, weglassen, k-Anonymität ab 5); die Angaben bleiben im Browser und werden weder gespeichert noch gemeldet'
+      - 'Mit Maus, Finger und Tastatur, auch auf dem Handy; der Stand wandert mit dem Konto; Lexi-Rundgang je Blatt; Sitzungsstand fürs Dashboard; läuft offline in der Datei zum Mitnehmen'
   - id: tippfehler
     name: "Tippfehler"
     kann:

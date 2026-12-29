@@ -1,0 +1,16 @@
+/** Blatt »SQL«: acht Aufgaben zum Schreiben von Hand. */
+import type { Ziel } from "./pruefen";
+
+export type Aufgabe = { id: string; titel: string; text: string; geruest: string; tipp: string; ziel: Ziel };
+const V = "FROM gaeste JOIN besuche ON gaeste.gast_id = besuche.gast_id";
+
+export const AUFGABEN: Aufgabe[] = [
+  { id: "alles", titel: "Alles zeigen", text: "Zeig alle Stände mit allen Spalten.", geruest: "SELECT *\nFROM …", tipp: "Der Stern heißt: alle Spalten. Hinter FROM steht der Name der Tabelle.", ziel: { muster: "SELECT * FROM staende", schau: ["staende"], spalten: ["stand_id", "name", "ort"] } },
+  { id: "krone", titel: "Gekrönte Häupter", text: "Name und Größe aller Gäste mit einer Krone auf dem Kopf.", geruest: "SELECT …, …\nFROM gaeste\nWHERE …", tipp: "Spalten trennst du mit Komma. Texte stehen in Anführungszeichen: 'Krone'.", ziel: { muster: "SELECT name, groesse FROM gaeste WHERE kopf = 'Krone'", schau: ["gaeste"], spalten: ["name", "groesse"] } },
+  { id: "foto", titel: "Das Klassenfoto", text: "Alle aus Klasse 5 oder 6, die kein rotes T-Shirt tragen.", geruest: "SELECT *\nFROM gaeste\nWHERE (… OR …)\n  AND NOT …", tipp: "Ohne Klammer gilt AND zuerst. Dann rutschen rote T-Shirts aus einer der Klassen mit hinein.", ziel: { muster: "SELECT * FROM gaeste WHERE (klasse = 5 OR klasse = 6) AND NOT shirt = 'rot'", schau: ["gaeste"] } },
+  { id: "anfang", titel: "Angefangen mit E", text: "Auf einem Los steht nur noch der erste Buchstabe: E. Welche Gäste fangen so an?", geruest: "SELECT *\nFROM gaeste\nWHERE name LIKE …", tipp: "Das Prozentzeichen steht für beliebig viele Zeichen: 'E%'.", ziel: { muster: "SELECT * FROM gaeste WHERE name LIKE 'E%'", schau: ["gaeste"] } },
+  { id: "riesen", titel: "Vorne im Bild", text: "Die drei Größten, von groß nach klein.", geruest: "SELECT *\nFROM gaeste\nORDER BY …\nLIMIT …", tipp: "DESC sortiert absteigend, LIMIT 3 nimmt nur die ersten drei Zeilen.", ziel: { muster: "SELECT * FROM gaeste ORDER BY groesse DESC LIMIT 3", schau: ["gaeste"], ordnung: true } },
+  { id: "klassen", titel: "Wer war da?", text: "Wie viele Gäste kamen aus jeder Klasse?", geruest: "SELECT klasse, COUNT(*)\nFROM gaeste\nGROUP BY …", tipp: "Gruppiert wird nach der Spalte, für die du je eine Zeile haben willst.", ziel: { muster: "SELECT klasse, COUNT(*) FROM gaeste GROUP BY klasse", schau: ["gaeste"], gruppen: true } },
+  { id: "torwand", titel: "Früh am Ball", text: "Wer war vor 14:30 Uhr an der Torwand (Stand 5)?", geruest: "SELECT *\nFROM gaeste\nJOIN besuche ON …\nWHERE …", tipp: "Verbinde über gast_id. Uhrzeiten stehen in Anführungszeichen: zeit < '14:30'.", ziel: { muster: `SELECT * ${V} WHERE stand_id = 5 AND zeit < '14:30'`, schau: ["gaeste"] } },
+  { id: "beliebt", titel: "Der beliebteste Stand", text: "Wie viele Besuche hatte jeder Stand? Mit Namen, der beliebteste zuerst.", geruest: "SELECT staende.name, COUNT(*)\nFROM besuche\nJOIN staende ON …\nGROUP BY …\nORDER BY …", tipp: "Hier brauchst du nur besuche und staende, verbunden über stand_id.", ziel: { muster: "SELECT staende.name, COUNT(*) FROM besuche JOIN staende ON besuche.stand_id = staende.stand_id GROUP BY staende.name ORDER BY COUNT(*) DESC", schau: ["besuche"], gruppen: true, ordnung: true } },
+];
