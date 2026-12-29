@@ -82,6 +82,10 @@
         "text": "Eigener Reiter für die Frage, was »lernen« heißt. Beim Neuron liegt die Trennlinie erst falsch; zwei Regler stellen sie von Hand, »Maschine übt« macht es selbst — sichtbar Schritt für Schritt, rund zwölf genügen. Der Datensatz »Knifflig« ist mit einer Geraden nicht zu lösen, und genau das ist die Begründung für tiefe Netze. Daneben »Zeichnen & Erkennen«: malen, benennen, erkennen lassen — die Maschine vergleicht Kästchen und sagt dazu, an welchem Beispiel ihre Antwort hängt."
       },
       {
+        "label": "🕸️ Dein Netz",
+        "text": "Im Reiter »Lernen« ein eigenes Netz bauen (bis zu drei Schichten mit je acht Neuronen) und trainieren. Es lernt, Pixelgesichter zu lesen: froh, traurig, staunt. Selbst malen geht auch, das Netz rät schon beim Malen mit. Fünf Aufträge zeigen, was beim Training schiefgeht, und lassen es reparieren: zu klein, zu hastig, auswendig gelernt, unfair geübt. »🔍 Zeitlupe« schickt ein Beispiel vorwärts und seinen Fehler rückwärts durch das Netz. Ada, Bo und Cem sind erfunden, ihre Zeichnungen gewürfelt; eigene Zeichnungen bleiben auf dem Gerät. In der Auswertung steht nur, welcher Auftrag geschafft ist."
+      },
+      {
         "label": "🕵️ Echt oder KI",
         "text": "Bildpaare raten: Bild A gegen Bild B, welches ist die Fotografie? Erst nach dem Tippen kommt die Auflösung vom Server — vorher steht sie nirgends auf der Seite. Die Lehrkraft legt die Paare unter »Paare sammeln« an: zwei Bilder ablegen, das echte anklicken, fertig. Sie bleiben in der eigenen Sammlung und stehen in jeder Sitzung dieser Lehrkraft bereit."
       },

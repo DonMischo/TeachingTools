@@ -241,6 +241,27 @@ export const GLOSSAR: Record<string, Glossareintrag> = {
     lang: "Der Gradient ist genau diese Richtung. Die Schrittweite heißt Lernrate: zu klein und es dauert ewig, zu groß und man springt über das Tal hinweg.",
     bild: "tal",
   },
+  Lernrate: {
+    titel: "Lernrate",
+    kurz: "Sie legt fest, wie weit jedes Gewicht bei einem Lernschritt rückt.",
+    lang: "Zu klein, und das Training dauert ewig. Zu groß, und es springt über das Tal hinweg: Der Fehler steigt, statt zu fallen.",
+    bild: "tal",
+  },
+  Überanpassung: {
+    titel: "Überanpassung (Overfitting)",
+    auch: ["Overfitting"],
+    kurz: "Das Modell hat seine Übungsbeispiele auswendig gelernt und versagt bei neuen.",
+    lang: "Man erkennt sie daran, dass der Fehler beim Üben weiter fällt, bei fremden Beispielen aber nicht mehr oder sogar steigt. Dagegen helfen vor allem mehr und verschiedenere Beispiele.",
+  },
+  Testdaten: {
+    titel: "Testdaten",
+    kurz: "Beispiele, die das Modell nie zum Üben bekommt — nur zum Nachmessen, ob es wirklich etwas kann.",
+    lang: "Wer mit den Testdaten übt, misst nur noch, wie gut das Modell auswendig lernt. Deshalb werden sie vor dem Training beiseitegelegt.",
+  },
+  Trainingsdaten: {
+    titel: "Trainingsdaten",
+    kurz: "Alle Beispiele, mit denen ein Modell übt — was darin fehlt, kann es nicht lernen.",
+  },
   "Full Batch": {
     titel: "Full-Batch",
     auch: ["Full-Batch-Gradientenabstieg", "Full-Batch-Gradientenabstiegs"],

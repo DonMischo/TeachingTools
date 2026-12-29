@@ -158,6 +158,44 @@
       ]
     },
     {
+      "id": "netzbau",
+      "titel": "Ein eigenes Netz trainieren",
+      "ort": "lernen",
+      "schritte": [
+        {
+          "id": "aufmachen",
+          "titel": "Dein Netz",
+          "text": "Hier baust und trainierst du ein Netz selbst. Es soll Gesichter aus Kästchen lesen: froh, traurig oder staunend.",
+          "achte": "Öffne »🕸️ Dein Netz«. Links ist das Bild, in der Mitte das Netz, rechts die Antwort."
+        },
+        {
+          "id": "ueben",
+          "titel": "Üben lassen",
+          "text": "Am Anfang sind alle Gewichte gewürfelt, das Netz rät nur. Beim Üben ändern sich die Linien und die kleinen Bilder in Schicht 1.",
+          "achte": "Klicke auf »▶︎ Üben lassen« und schau auf die Fehlerkurve. Male danach selbst ein Gesicht und sag dazu, was es ist.",
+          "bei": "geloest:netz-lernen"
+        },
+        {
+          "id": "neuronen",
+          "titel": "Wonach sucht ein Neuron?",
+          "text": "Jedes Neuron in Schicht 1 ist ein kleines Bild. Volle Kästchen machen es lauter, kleine Punkte leiser.",
+          "achte": "Tippe ein paar Neuronen an. Wo sind die Kästchen am kräftigsten: bei den Augen oder beim Mund?"
+        },
+        {
+          "id": "zeitlupe",
+          "titel": "Ein Schritt in Zeitlupe",
+          "text": "Beim schnellen Üben sieht man nicht, was passiert. In der Zeitlupe läuft ein einziges Bild vorwärts durch das Netz und sein Fehler rückwärts zurück.",
+          "achte": "Klicke auf »🔍 Zeitlupe« und dann auf »Weiter ▸«. Um wie viel wird die richtige Antwort am Ende besser?"
+        },
+        {
+          "id": "schief",
+          "titel": "Mit Absicht falsch",
+          "text": "Die anderen Aufträge gehen zuerst schief, und das sollen sie auch. Danach reparierst du das Netz.",
+          "achte": "Probiere »⚖️ Unfair geübt«. Lies unten die Prüfung für jede Person einzeln. Was verrät der Durchschnitt nicht?"
+        }
+      ]
+    },
+    {
       "id": "echt",
       "titel": "Echt oder von einer KI?",
       "ort": "echt",

@@ -10,18 +10,21 @@
  *   🧠🧠 Zwei Neuronen    Dieselbe Aufgabe, eine Schicht mehr: Was mit einem
  *                        Neuron unmöglich war, geht jetzt. Mit echter
  *                        Backpropagation, nicht nachgespielt.
+ *   🕸️ Dein Netz         Selbst bauen, selbst trainieren: ein Netz, das Pixel-
+ *                        gesichter liest — und die Fehler, die dabei passieren.
  *   ✏️ Zeichnen & Erkennen  Beispiele geben, vergleichen lassen. Lernen ohne
  *                        eine einzige Formel — und mit allen Tücken, die auch
  *                        große Bilderkenner haben.
  *
- * Beide brauchen keine Sitzung und keinen Server: Sie rechnen im Browser.
+ * Keine davon braucht eine Sitzung oder einen Server: Alle rechnen im Browser.
  */
 import { useState } from "react";
 import { Neuron } from "@/components/ki/Neuron";
 import { Neuron2 } from "@/components/ki/Neuron2";
+import { NetzBauen } from "@/components/ki/netzbau/NetzBauen";
 import { Zeichnen } from "@/components/ki/Zeichnen";
 
-type Teil = "neuron" | "neuron2" | "zeichnen";
+type Teil = "neuron" | "neuron2" | "netzbau" | "zeichnen";
 
 export function Lernen() {
   const [teil, setTeil] = useState<Teil>("neuron");
@@ -32,6 +35,7 @@ export function Lernen() {
         {([
           ["neuron", "🧠 Das Neuron"],
           ["neuron2", "🧠🧠 Zwei Neuronen"],
+          ["netzbau", "🕸️ Dein Netz"],
           ["zeichnen", "✏️ Zeichnen & Erkennen"],
         ] as const).map(([id, label]) => (
           <button
@@ -49,10 +53,11 @@ export function Lernen() {
         ))}
       </div>
 
-      {/* Beide bleiben montiert: angelernte Beispiele sollen nicht verschwinden,
+      {/* Alle bleiben montiert: angelernte Beispiele sollen nicht verschwinden,
           weil jemand kurz zum Neuron schaut. */}
       <div hidden={teil !== "neuron"}><Neuron /></div>
       <div hidden={teil !== "neuron2"}><Neuron2 /></div>
+      <div hidden={teil !== "netzbau"}><NetzBauen /></div>
       <div hidden={teil !== "zeichnen"}><Zeichnen /></div>
     </div>
   );

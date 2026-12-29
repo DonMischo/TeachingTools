@@ -241,6 +241,29 @@ export const WISSEN: Record<string, Wissenstext> = {
     },
   },
 
+  netzbau: {
+    titel: "Was passiert beim Training wirklich?",
+    stufen: {
+      "5-7": [
+        "Am Anfang sind alle Gewichte gewürfelt. Das Netz rät nur. Dann bekommt es ein Bild, sagt etwas und erfährt, was richtig gewesen wäre.",
+        "Danach rückt jedes Gewicht ein kleines Stück, sodass die richtige Antwort beim nächsten Mal etwas lauter wird. Das passiert tausende Male. Mehr steckt nicht dahinter.",
+        "Wenn du immer nur dieselben neun Aufgaben übst, kannst du sie irgendwann auswendig. Ob du es verstanden hast, zeigt erst eine neue Aufgabe. Darum gibt es hier ein Übungsheft und eine Prüfung.",
+      ],
+      "8+": [
+        "Ein Durchgang heißt: Jedes Bild im Übungsheft war einmal dran. Nach jeweils acht Bildern wird nachgestellt. Die Lernrate bestimmt, wie weit: zu klein dauert ewig, zu groß springt über das Ziel hinaus.",
+        "In der ersten Schicht hat jedes Neuron 100 Gewichte, für jedes Kästchen eines. Deshalb kann man es als Bild zeichnen. Meist werden die Kästchen kräftig, in denen sich die Mienen unterscheiden, also rund um den Mund. Nicht jedes Neuron ergibt ein schönes Muster: Das Netz soll richtig antworten, nicht verständlich sein.",
+        "Fällt der Fehler im Übungsheft weiter, während er in der Prüfung wieder steigt, lernt das Netz auswendig. Das heißt Überanpassung. Mehr und verschiedenere Beispiele helfen fast immer besser als längeres Üben.",
+        "Achte darauf, wer in den Daten vorkommt. Ein Durchschnitt von 80 % kann heißen: für alle ganz gut, oder für die einen perfekt und für andere gar nicht.",
+      ],
+      "10+": [
+        "Verdeckte Schichten rechnen mit der Sigmoid, die Ausgabe mit Softmax, der Fehler ist die Kreuzentropie, also der negative Logarithmus des Anteils der richtigen Antwort. Diese Kombination hat einen angenehmen Gradienten: Ausgabe minus Sollwert.",
+        "Trainiert wird mit stochastischem Gradientenabstieg in Portionen von acht Beispielen (Mini-Batch). Die Startgewichte sind umso kleiner, je mehr Eingänge ein Neuron hat, sonst lägen die Summen gleich zu Beginn im flachen Teil der Sigmoid.",
+        "Bei sehr großer Lernrate werden die Gewichte riesig und die Sigmoid sättigt: a·(1−a) wird fast null, der Gradient verschwindet, und das Netz erholt sich auch mit kleiner Lernrate kaum noch. Deshalb hilft im Auftrag »Zu hastig« nur ein Neustart.",
+        "Ein Sprachmodell wird nach demselben Prinzip trainiert, mit Kreuzentropie über dem nächsten Token statt über drei Mienen. Es ist aber ein Transformer mit Attention statt einer einfachen Kette von Schichten, und die Zielantwort steht schon im Text (selbstüberwachtes Lernen), niemand muss sie dazuschreiben. Das gezählte Wortnetz im Reiter »Sprachmodell« ist dagegen gar kein neuronales Netz.",
+      ],
+    },
+  },
+
   erkennen: {
     titel: "Wie erkennt eine Maschine, was auf einem Bild ist?",
     stufen: {

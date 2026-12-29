@@ -145,7 +145,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Schichtenmodell** — OSI/TCP-IP mit echten Bytes, ein Katzenfoto reist nach Tokio
 - **Algorithmen-Werkstatt** — Automaten, Flussdiagramme und Code-Abenteuer mit Blöcken
 - **Diagramm-Werkstatt** — Ablaufdiagramme und Mindmaps mit D2
-- **KI-Werkstatt** — wie Sprach- und Bildmodelle arbeiten
+- **KI-Werkstatt** — wie Sprach- und Bildmodelle arbeiten; ein kleines neuronales Netz selbst bauen und trainieren
 - **Regel-Labor** — Ersetzungsregeln nach MarkovJunior, Labyrinthe, Gebäude
 - **Spielalgorithmen** — wie Spiele ihre Welten prozedural bauen, dazu Parallax-Scrolling und Sprünge, die sich gut anfühlen (mit Scratch-Minimalbeispielen)
 - **Wellenfunktionskollaps** — Wave Function Collapse und Textur-Synthese Schritt für Schritt

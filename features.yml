@@ -689,9 +689,11 @@ simulationen:
       - Attention-Minispiel, Mensch gegen Maschine raten
       - Diffusion (Verrauschen, Bildfolgen, Punktwolke mit Guidance)
       - Neuron lernen lassen, Zeichnen und Erkennen
+      - »Dein Netz« - kleines neuronales Netz bauen und im Browser trainieren (gemalte Gesichter, Ring, Spirale), Fehlerkurve, Zeitlupe vorwärts und rückwärts, Prüfung mit unbekannten Zeichnungen
+      - Vier Pannen mit Absicht - zu kleines Netz, zu große Lernrate, auswendig gelernt, unfaire Übungsdaten
       - »Echt oder KI« mit eigenen Bildpaaren
       - Hintergrundtexte in drei Lesestufen
-      - "Sitzungs-Dashboard: Zerlegen, Raten, Neuron, zwei Neuronen und Echt oder KI als Aufgaben, geschriebene Texte und erkannte Zeichnungen, Verlauf"
+      - "Sitzungs-Dashboard: Zerlegen, Raten, Neuron, zwei Neuronen, die fünf Aufträge aus »Dein Netz« und Echt oder KI als Aufgaben, geschriebene Texte und erkannte Zeichnungen, Verlauf"
   - id: sonnensystem
     name: Sonnensystem
     kann:

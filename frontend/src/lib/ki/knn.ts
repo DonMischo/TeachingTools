@@ -45,15 +45,15 @@ export function abstand(a: Bild, b: Bild): number {
   return summe;
 }
 
-/** Die Zeichnung in die Mitte des Feldes schieben. */
-export function zentriere(bild: Bild): Bild {
-  let minX = KANTE;
+/** Die Zeichnung in die Mitte des Feldes schieben (`kante` = Kästchen je Seite). */
+export function zentriere(bild: Bild, kante = KANTE): Bild {
+  let minX = kante;
   let maxX = -1;
-  let minY = KANTE;
+  let minY = kante;
   let maxY = -1;
-  for (let y = 0; y < KANTE; y++) {
-    for (let x = 0; x < KANTE; x++) {
-      if (bild[y * KANTE + x] > 0) {
+  for (let y = 0; y < kante; y++) {
+    for (let x = 0; x < kante; x++) {
+      if (bild[y * kante + x] > 0) {
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
         if (y < minY) minY = y;
@@ -62,16 +62,16 @@ export function zentriere(bild: Bild): Bild {
     }
   }
   if (maxX < 0) return bild;
-  const dx = Math.round((KANTE - 1 - maxX - minX) / 2);
-  const dy = Math.round((KANTE - 1 - maxY - minY) / 2);
+  const dx = Math.round((kante - 1 - maxX - minX) / 2);
+  const dy = Math.round((kante - 1 - maxY - minY) / 2);
   if (dx === 0 && dy === 0) return bild;
-  const out = leeresBild();
-  for (let y = 0; y < KANTE; y++) {
-    for (let x = 0; x < KANTE; x++) {
+  const out = new Array<number>(kante * kante).fill(0);
+  for (let y = 0; y < kante; y++) {
+    for (let x = 0; x < kante; x++) {
       const zx = x + dx;
       const zy = y + dy;
-      if (zx >= 0 && zx < KANTE && zy >= 0 && zy < KANTE) {
-        out[zy * KANTE + zx] = bild[y * KANTE + x];
+      if (zx >= 0 && zx < kante && zy >= 0 && zy < kante) {
+        out[zy * kante + zx] = bild[y * kante + x];
       }
     }
   }
