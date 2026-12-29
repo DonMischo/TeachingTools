@@ -43,17 +43,18 @@ import k39 from "@/components/schriftlich/Schriftlich";
 import k40 from "@/components/spielalgo/Spielalgorithmen";
 import k41 from "@/components/stadt/Stadtentwicklung";
 import k42 from "@/components/stellenwert/Stellenwert";
-import k43 from "@/components/strahlensaetze/Strahlensaetze";
-import k44 from "@/components/stroemung/Stroemung";
-import k45 from "@/components/stromkreis/Stromkreis";
-import k46 from "@/components/struktur/Strukturformeln";
-import k47 from "@/components/tabelle/Tabelle";
-import k48 from "@/components/trigonometrie/Trigonometrie";
-import k49 from "@/components/simulationen/Vierecke";
-import k50 from "@/components/vulkan/Vulkan";
-import k51 from "@/components/wfc/Wellenkollaps";
-import k52 from "@/components/wilson/WilsonZyklus";
-import k53 from "@/components/zahlenbereiche/Zahlenbereiche";
+import k43 from "@/components/sterne/Sterne";
+import k44 from "@/components/strahlensaetze/Strahlensaetze";
+import k45 from "@/components/stroemung/Stroemung";
+import k46 from "@/components/stromkreis/Stromkreis";
+import k47 from "@/components/struktur/Strukturformeln";
+import k48 from "@/components/tabelle/Tabelle";
+import k49 from "@/components/trigonometrie/Trigonometrie";
+import k50 from "@/components/simulationen/Vierecke";
+import k51 from "@/components/vulkan/Vulkan";
+import k52 from "@/components/wfc/Wellenkollaps";
+import k53 from "@/components/wilson/WilsonZyklus";
+import k54 from "@/components/zahlenbereiche/Zahlenbereiche";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
@@ -100,15 +101,16 @@ export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
   "spielalgo": k40,
   "stadt": k41,
   "stellenwert": k42,
-  "strahlensaetze": k43,
-  "stroemung": k44,
-  "stromkreis": k45,
-  "strukturformeln": k46,
-  "tabelle": k47,
-  "trigonometrie": k48,
-  "vierecke": k49,
-  "vulkan": k50,
-  "wfc": k51,
-  "wilson": k52,
-  "zahlenbereiche": k53,
+  "sterne": k43,
+  "strahlensaetze": k44,
+  "stroemung": k45,
+  "stromkreis": k46,
+  "strukturformeln": k47,
+  "tabelle": k48,
+  "trigonometrie": k49,
+  "vierecke": k50,
+  "vulkan": k51,
+  "wfc": k52,
+  "wilson": k53,
+  "zahlenbereiche": k54,
 };

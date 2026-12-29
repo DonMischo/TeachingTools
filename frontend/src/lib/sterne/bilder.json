@@ -1,0 +1,306 @@
+{
+  "antares": {
+    "datei": "/sterne/antares.webp",
+    "titel": "VLTI reconstructed view of the surface of Antares",
+    "urheber": "ESO/K. Ohnaka",
+    "seite": "https://www.eso.org/public/images/eso1726a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "auswurf": {
+    "datei": "/sterne/auswurf.webp",
+    "titel": "Magnificent CME Erupts on the Sun with Earth to Scale",
+    "urheber": "NASA/GSFC",
+    "seite": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001660",
+    "lizenz": "gemeinfrei (NASA)",
+    "lizenzUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "beteigeuze-begleiter": {
+    "datei": "/sterne/beteigeuze-begleiter.webp",
+    "titel": "Betelgeuse and wake of its companion star (artist’s concept)",
+    "urheber": "NASA, ESA, E. Wheatley (STScI), Science: A. Dupree (CfA)",
+    "seite": "https://esahubble.org/images/opo2602/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "beteigeuze-dunkel": {
+    "datei": "/sterne/beteigeuze-dunkel.webp",
+    "titel": "Betelgeuse’s surface before and during its 2019–2020 Great Dimming",
+    "urheber": "ESO/M. Montargès et al.",
+    "seite": "https://www.eso.org/public/images/eso2109a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "beteigeuze-wolke": {
+    "datei": "/sterne/beteigeuze-wolke.webp",
+    "titel": "Betelgeuse’s Dust Cloud (Artist’s Impression)",
+    "urheber": "ESO, ESA/Hubble, M. Kornmesser",
+    "seite": "https://esahubble.org/images/heic2014a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "casa": {
+    "datei": "/sterne/casa.webp",
+    "titel": "Cas A (NIRCam image)",
+    "urheber": "NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent)",
+    "seite": "https://esawebb.org/images/weic2330a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "etacarinae": {
+    "datei": "/sterne/etacarinae.webp",
+    "titel": "Cosmic Fireworks in Ultraviolet",
+    "urheber": "NASA, ESA, N. Smith (University of Arizona, Tucson), and J. Morse (BoldlyGo Institute, New York)",
+    "seite": "https://esahubble.org/images/heic1912a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "helix": {
+    "datei": "/sterne/helix.webp",
+    "titel": "A new view of the Helix Nebula",
+    "urheber": "NASA , ESA , C.R. O'Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon ( Space Telescope Science Institute )",
+    "seite": "https://esahubble.org/images/opo0432d/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "hh211": {
+    "datei": "/sterne/hh211.webp",
+    "titel": "HH 211 (NIRCam image)",
+    "urheber": "ESA/Webb, NASA, CSA, T. Ray (Dublin Institute for Advanced Studies)",
+    "seite": "https://esawebb.org/images/weic2322b/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "klippen": {
+    "datei": "/sterne/klippen.webp",
+    "titel": "NIRCam Image of the “Cosmic Cliffs” in Carina",
+    "urheber": "NASA, ESA, CSA, and STScI",
+    "seite": "https://esawebb.org/images/weic2205a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "krebs-hubble": {
+    "datei": "/sterne/krebs-hubble.webp",
+    "titel": "Most detailed image of the Crab Nebula",
+    "urheber": "NASA , ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin ( ESA / Hubble )",
+    "seite": "https://esahubble.org/images/heic0515a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "krebs-webb": {
+    "datei": "/sterne/krebs-webb.webp",
+    "titel": "The Crab Nebula",
+    "urheber": "NASA, ESA, CSA, STScI, T. Temim (Princeton University)",
+    "seite": "https://esawebb.org/images/weic2326a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "l1527": {
+    "datei": "/sterne/l1527.webp",
+    "titel": "Protostar L1527",
+    "urheber": "NASA, ESA, CSA, and STScI, J. DePasquale (STScI)",
+    "seite": "https://esawebb.org/images/weic2219a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "m87": {
+    "datei": "/sterne/m87.webp",
+    "titel": "First Image of a Black Hole",
+    "urheber": "EHT Collaboration",
+    "seite": "https://www.eso.org/public/images/eso1907a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "magnetar": {
+    "datei": "/sterne/magnetar.webp",
+    "titel": "A Magnetar Loses Mass (Artist's Concept)",
+    "urheber": "NASA/JPL-Caltech",
+    "seite": "https://images.nasa.gov/details/PIA26274",
+    "lizenz": "gemeinfrei (NASA)",
+    "lizenzUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "neutronensterne": {
+    "datei": "/sterne/neutronensterne.webp",
+    "titel": "Different Types of Neutron Stars (Illustration)",
+    "urheber": "NASA/JPL-Caltech",
+    "seite": "https://images.nasa.gov/details/PIA23863",
+    "lizenz": "gemeinfrei (NASA)",
+    "lizenzUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "ngc1637": {
+    "datei": "/sterne/ngc1637.webp",
+    "titel": "NGC 1637 (Hubble WFC3 and Webb NIRCam images, annotated)",
+    "urheber": "NASA, ESA, CSA, STScI, C. Kilpatrick (Northwestern), A. Suresh (Northwestern); Image Processing: J. DePasquale (STScI)",
+    "seite": "https://esawebb.org/images/weic2604b/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "omega": {
+    "datei": "/sterne/omega.webp",
+    "titel": "The majestic globular Omega Centauri",
+    "urheber": "NASA , ESA and the Hubble Heritage Team (STScI/AURA) Acknowlegement: A. Cool (San Francisco State Univ.) and J. Anderson (STScI)",
+    "seite": "https://esahubble.org/images/heic0809a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "orion": {
+    "datei": "/sterne/orion.webp",
+    "titel": "Hubble’s sharpest view of the Orion Nebula",
+    "urheber": "NASA , ESA , M. Robberto ( Space Telescope Science Institute / ESA ) and the Hubble Space Telescope Orion Treasury Project Team",
+    "seite": "https://esahubble.org/images/heic0601a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "rdoradus": {
+    "datei": "/sterne/rdoradus.webp",
+    "titel": "Detailed images of the surface of the star R Doradus",
+    "urheber": "ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al.",
+    "seite": "https://www.eso.org/public/images/eso2412a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "ringnebel": {
+    "datei": "/sterne/ringnebel.webp",
+    "titel": "Webb captures detailed beauty of Ring Nebula (NIRCam and MIRI images)",
+    "urheber": "ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson",
+    "seite": "https://esawebb.org/images/weic2320a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "saeulen": {
+    "datei": "/sterne/saeulen.webp",
+    "titel": "Webb Takes a Stunning, Star-Filled Portrait of the Pillars of Creation (Full View)",
+    "urheber": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI).",
+    "seite": "https://esawebb.org/images/weic2216b/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "scheibe": {
+    "datei": "/sterne/scheibe.webp",
+    "titel": "Black Hole Accretion Disk Visualization",
+    "urheber": "NASA’s Goddard Space Flight Center/Jeremy Schnittman",
+    "seite": "https://svs.gsfc.nasa.gov/13326/",
+    "lizenz": "gemeinfrei (NASA)",
+    "lizenzUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "schmetterling": {
+    "datei": "/sterne/schmetterling.webp",
+    "titel": "Butterfly Nebula NGC 6302 (Webb and ALMA image)",
+    "urheber": "ESA/Webb, NASA & CSA, M. Matsuura, ALMA (ESO/NAOJ/NRAO), N. Hirano, M. Zamani (ESA/Webb)",
+    "seite": "https://esawebb.org/images/weic2517b/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "sgra": {
+    "datei": "/sterne/sgra.webp",
+    "titel": "A view of the Milky Way supermassive black hole Sagittarius A* in polarised light",
+    "urheber": "EHT Collaboration",
+    "seite": "https://www.eso.org/public/images/eso2406a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "sirius": {
+    "datei": "/sterne/sirius.webp",
+    "titel": "The Dog Star, Sirius A, and its tiny companion",
+    "urheber": "NASA , ESA , H. Bond ( STScI ), and M. Barstow (University of Leicester)",
+    "seite": "https://esahubble.org/images/heic0516a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "sn1987a": {
+    "datei": "/sterne/sn1987a.webp",
+    "titel": "SN 1987A (NIRCam image)",
+    "urheber": "NASA, ESA, CSA, M. Matsuura (Cardiff University), R. Arendt (NASA’s Goddard Spaceflight Center & University of Maryland, Baltimore County), C. Fransson (Stockholm University), J. Larsson (KTH Royal Institute of Technology), A. Pagan (STScI)",
+    "seite": "https://esawebb.org/images/SN1987a-1/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "sonne-131": {
+    "datei": "/sterne/sonne-131.webp",
+    "titel": "SDO, 10. Mai 2024 (0131)",
+    "urheber": "NASA/SDO and the AIA, EVE, and HMI science teams",
+    "seite": "https://sdo.gsfc.nasa.gov/data/aiahmi/",
+    "lizenz": "gemeinfrei (NASA)",
+    "lizenzUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "sonne-171": {
+    "datei": "/sterne/sonne-171.webp",
+    "titel": "SDO, 10. Mai 2024 (0171)",
+    "urheber": "NASA/SDO and the AIA, EVE, and HMI science teams",
+    "seite": "https://sdo.gsfc.nasa.gov/data/aiahmi/",
+    "lizenz": "gemeinfrei (NASA)",
+    "lizenzUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "sonne-193": {
+    "datei": "/sterne/sonne-193.webp",
+    "titel": "SDO, 10. Mai 2024 (0193)",
+    "urheber": "NASA/SDO and the AIA, EVE, and HMI science teams",
+    "seite": "https://sdo.gsfc.nasa.gov/data/aiahmi/",
+    "lizenz": "gemeinfrei (NASA)",
+    "lizenzUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "sonne-304": {
+    "datei": "/sterne/sonne-304.webp",
+    "titel": "SDO, 10. Mai 2024 (0304)",
+    "urheber": "NASA/SDO and the AIA, EVE, and HMI science teams",
+    "seite": "https://sdo.gsfc.nasa.gov/data/aiahmi/",
+    "lizenz": "gemeinfrei (NASA)",
+    "lizenzUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "sonne-magnet": {
+    "datei": "/sterne/sonne-magnet.webp",
+    "titel": "SDO, 10. Mai 2024 (HMIB)",
+    "urheber": "NASA/SDO and the AIA, EVE, and HMI science teams",
+    "seite": "https://sdo.gsfc.nasa.gov/data/aiahmi/",
+    "lizenz": "gemeinfrei (NASA)",
+    "lizenzUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "sonne-sichtbar": {
+    "datei": "/sterne/sonne-sichtbar.webp",
+    "titel": "SDO, 10. Mai 2024 (HMIIC)",
+    "urheber": "NASA/SDO and the AIA, EVE, and HMI science teams",
+    "seite": "https://sdo.gsfc.nasa.gov/data/aiahmi/",
+    "lizenz": "gemeinfrei (NASA)",
+    "lizenzUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "suedring": {
+    "datei": "/sterne/suedring.webp",
+    "titel": "Southern Ring Nebula (NIRCam Image)",
+    "urheber": "NASA, ESA, CSA, STScI, and the Webb ERO Production Team",
+    "seite": "https://esawebb.org/images/weic2207b/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "westerlund": {
+    "datei": "/sterne/westerlund.webp",
+    "titel": "The exotic stellar population of Westerlund 1",
+    "urheber": "ESA/Webb, NASA & CSA, M. Zamani (ESA/Webb), M. G. Guarcello (INAF-OAPA) and the EWOCS team",
+    "seite": "https://esawebb.org/images/potm2409a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "wohg64": {
+    "datei": "/sterne/wohg64.webp",
+    "titel": "Image of the star WOH G64 taken by the VLTI",
+    "urheber": "ESO/K. Ohnaka et al.",
+    "seite": "https://www.eso.org/public/images/eso2417a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "wohg64-bild": {
+    "datei": "/sterne/wohg64-bild.webp",
+    "titel": "Image of the star WOH G64 side-by-side with an artistic reconstruction",
+    "urheber": "ESO/K. Ohnaka et al., L. Calçada",
+    "seite": "https://www.eso.org/public/images/eso2417b/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "wr124": {
+    "datei": "/sterne/wr124.webp",
+    "titel": "Wolf-Rayet 124 (NIRCam and MIRI composite image)",
+    "urheber": "NASA, ESA, CSA, STScI, Webb ERO Production Team",
+    "seite": "https://esawebb.org/images/weic2307a/",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Sternenleben",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Sterne werden geboren, leben und sterben. Wie das ausgeht, steht schon am Anfang fest: Es hängt an der Masse.",
+          "achte": "Unsere Sonne ist überall dabei, zum Vergleichen."
+        },
+        {
+          "id": "weg",
+          "titel": "So gehst du vor",
+          "text": "Fang mit »Ein Sternenleben« an, dann kommt der »Größenvergleich«. Danach verstehst du auch die Diagramme.",
+          "achte": "Bei »Neu erforscht« sind sich selbst die Fachleute nicht einig."
+        }
+      ]
+    },
+    {
+      "id": "leben",
+      "titel": "Ein Sternenleben",
+      "ort": "leben",
+      "schritte": [
+        {
+          "id": "masse",
+          "titel": "Eine Zahl",
+          "text": "Stell die Masse ein. Probier zuerst die Sonne.",
+          "achte": "Sag voraus, was am Ende übrig bleibt. Raten ist erlaubt."
+        },
+        {
+          "id": "sehen",
+          "titel": "Zusehen",
+          "text": "Starte das Leben und bleib bis zum Schluss dabei.",
+          "achte": "Links steht die Sonne von heute als Maßstab. Irgendwann ist sie nur noch ein Punkt.",
+          "bei": "erkundet:leben"
+        },
+        {
+          "id": "schwer",
+          "titel": "Und jetzt schwer",
+          "text": "Nimm 15 oder 30 Sonnenmassen. Der Stern hat viel mehr Brennstoff.",
+          "achte": "Lebt er länger oder kürzer? Schau auf »Ganzes Leben«."
+        }
+      ]
+    },
+    {
+      "id": "groessen",
+      "titel": "Größenvergleich",
+      "ort": "groessen",
+      "schritte": [
+        {
+          "id": "raten",
+          "titel": "Erst schätzen",
+          "text": "Rechts sollst du schätzen, wie viele Sonnen nebeneinander in einen Stern passen.",
+          "achte": "Trau dich ruhig, groß zu denken."
+        },
+        {
+          "id": "groesser",
+          "titel": "Immer größer",
+          "text": "Klick dich mit »größer« durch die Reihe.",
+          "achte": "Ab Deneb tauchen Ringe auf. Das sind die Bahnen unserer Planeten.",
+          "bei": "erkundet:groessen"
+        },
+        {
+          "id": "hin",
+          "titel": "Zur Sonne",
+          "text": "Wähl Beteigeuze und flieg zur Sonne hin.",
+          "achte": "Die Wand daneben ist der Stern."
+        }
+      ]
+    },
+    {
+      "id": "farbe",
+      "titel": "Farbe und Temperatur",
+      "ort": "farbe",
+      "schritte": [
+        {
+          "id": "regler",
+          "titel": "Heiz ein",
+          "text": "Schieb die Temperatur nach rechts und schau auf die Farbe.",
+          "achte": "Wohin wandert der Gipfel der Kurve?"
+        },
+        {
+          "id": "frage",
+          "titel": "Zwei Schultern",
+          "text": "Beantworte die Frage zu Beteigeuze und Rigel.",
+          "achte": "Am Wasserhahn ist es umgekehrt!",
+          "bei": "geloest:farbe"
+        },
+        {
+          "id": "karte",
+          "titel": "Die Landkarte",
+          "text": "Trag die Sterne ins Diagramm ein.",
+          "achte": "Heiß ist links. Das ist ungewohnt, aber alle machen es so."
+        }
+      ]
+    },
+    {
+      "id": "haufen",
+      "titel": "Sternhaufen",
+      "ort": "haufen",
+      "schritte": [
+        {
+          "id": "zeit",
+          "titel": "Zeit läuft",
+          "text": "Lass die Zeit laufen. Alle 300 Sterne sind gleich alt.",
+          "achte": "Welche verschwinden zuerst?",
+          "bei": "erkundet:haufen"
+        },
+        {
+          "id": "knick",
+          "titel": "Der Knick",
+          "text": "Die Reihe wird von oben her kürzer. Am Knick kannst du das Alter ablesen.",
+          "achte": "Nimm dir die Plejaden vor und schieb das Alter, bis es passt."
+        }
+      ]
+    },
+    {
+      "id": "sonne",
+      "titel": "Unsere Sonne",
+      "ort": "sonne",
+      "schritte": [
+        {
+          "id": "kern",
+          "titel": "Hineinschauen",
+          "text": "Klick auf »Kern«, »Strahlungszone« und »Konvektionszone«.",
+          "achte": "Nur im Kern entsteht Energie.",
+          "bei": "erkundet:sonne"
+        },
+        {
+          "id": "augen",
+          "titel": "Sechs Augen",
+          "text": "Weiter unten siehst du sechs Bilder vom selben Tag.",
+          "achte": "Such die große Fleckengruppe in jedem davon."
+        }
+      ]
+    },
+    {
+      "id": "bilder",
+      "titel": "Echte Bilder",
+      "ort": "bilder",
+      "schritte": [
+        {
+          "id": "ordnen",
+          "titel": "Ordnung schaffen",
+          "text": "Bring die sechs Bilder in die Reihenfolge eines Lebens.",
+          "achte": "Am Anfang ist immer eine Wolke.",
+          "bei": "geloest:ordnen"
+        },
+        {
+          "id": "galerie",
+          "titel": "Stöbern",
+          "text": "Darunter ist die Galerie. Ein Klick macht ein Bild groß.",
+          "achte": "Steht »Zeichnung« oder »gerechnet« dabei? Dann ist es kein Foto."
+        }
+      ]
+    },
+    {
+      "id": "neu",
+      "titel": "Neu erforscht",
+      "ort": "neu",
+      "schritte": [
+        {
+          "id": "lesen",
+          "titel": "Wie sicher ist das?",
+          "text": "Lies, was gemessen wurde, und schätz dann die Aussage ein.",
+          "achte": "Eine Messung und ihre Deutung sind zweierlei."
+        }
+      ]
+    }
+  ]
+}

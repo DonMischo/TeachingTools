@@ -7,7 +7,7 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 
-export interface Nachweis { datei: string; titel: string; seite: string; lizenz: string; lizenzUrl?: string; urheber: string }
+export interface Nachweis { datei: string; titel: string; seite: string; lizenz: string; lizenzUrl?: string; urheber: string; /** Woher, wenn nicht von Wikimedia Commons */ quelle?: string }
 export interface FotoBild { id: string; bereich: string; titel: string; text: string; begriffe?: string[] }
 export interface FotoBereich { id: string; name: string; icon: string }
 type Nachweise = (id: string) => Nachweis | undefined;
@@ -19,7 +19,7 @@ function Nachweiszeile({ id, nachweisFuer }: { id: string; nachweisFuer: Nachwei
     <span>
       Foto: {n.urheber} ·{" "}
       {n.lizenzUrl ? <a href={n.lizenzUrl} target="_blank" rel="noreferrer" className="underline">{n.lizenz}</a> : n.lizenz} ·{" "}
-      <a href={n.seite} target="_blank" rel="noreferrer" className="underline">Wikimedia Commons</a>
+      <a href={n.seite} target="_blank" rel="noreferrer" className="underline">{n.quelle ?? "Wikimedia Commons"}</a>
     </span>
   );
 }
@@ -87,13 +87,15 @@ export function BildStreifen({ bilder, nachweisFuer }: { bilder: FotoBild[]; nac
   );
 }
 
-export default function FotoGalerie({ bilder, bereiche, nachweisFuer, einleitung, gesperrt }: {
+export default function FotoGalerie({ bilder, bereiche, nachweisFuer, einleitung, gesperrt, herkunft }: {
   bilder: FotoBild[];
   bereiche: FotoBereich[];
   nachweisFuer: Nachweise;
   einleitung: ReactNode;
   /** Optional: Hinweis, wie man ein gesperrtes Foto freischaltet (null = frei) */
   gesperrt?: (b: FotoBild) => string | null;
+  /** Satz unter den Bildnachweisen, wenn die Bilder nicht von Wikimedia Commons sind */
+  herkunft?: string;
 }) {
   const [bereich, setBereich] = useState<string | null>(null);
   const [offen, setOffen] = useState<number | null>(null);
@@ -153,7 +155,7 @@ export default function FotoGalerie({ bilder, bereiche, nachweisFuer, einleitung
             {bilder.filter(b => !gesperrt?.(b)).map(b => <li key={b.id}><b className="text-fg">{b.titel}:</b> <Nachweiszeile id={b.id} nachweisFuer={nachweisFuer} /></li>)}
           </ul>
         )}
-        <p className="text-xs text-muted mt-2">Alle Fotos stammen von Wikimedia Commons und stehen unter freien Lizenzen (gemeinfrei, CC0, CC BY, CC BY-SA). Sie liegen verkleinert auf dem Schulserver.</p>
+        <p className="text-xs text-muted mt-2">{herkunft ?? "Alle Fotos stammen von Wikimedia Commons und stehen unter freien Lizenzen (gemeinfrei, CC0, CC BY, CC BY-SA)."} Sie liegen verkleinert auf dem Schulserver.</p>
       </section>
 
       {offen !== null && <Leuchtkasten liste={liste} index={offen} setIndex={setOffen} nachweisFuer={nachweisFuer} />}

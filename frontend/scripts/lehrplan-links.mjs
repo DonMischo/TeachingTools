@@ -30,6 +30,7 @@ const ZIELE = {
     anatomie: ["rs2026-78-opt-10", "rs2026-78-opt-11", "rs2026-78-opt-12", "rs2026-78-opt-13", "rs2026-78-opt-14",
       "gy2026-78-opt-11", "gy2026-78-opt-12", "gy2026-78-opt-13", "gy2026-78-opt-14", "gy2026-78-opt-15"],
     atommodelle: ["rs2026-910-elek-05", "gy2026-78-elek-05"],
+    sterne: ["04", "06", "08", "11", "12", "13", "16"].flatMap(n => [`rs2026-910-astro-${n}`, `gy2026-910-astro-${n}`]),
     klima: ["rs2026-910-wellen-15", "rs2026-910-wellen-16", "rs2026-910-wellen-17", "rs2026-910-wellen-18", "rs2026-910-wellen-19", "rs2026-910-wellen-20",
       "gy2026-910-astro-18", "gy2026-910-astro-19", "gy2026-910-astro-20", "gy2026-910-astro-21", "gy2026-910-astro-22", "gy2026-910-astro-23"],
   },

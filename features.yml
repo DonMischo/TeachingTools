@@ -424,6 +424,15 @@ simulationen:
       - '»Klimadiagramme«: 23 echte Orte in fünf Schritten lesen, vergleichen, aus der Tabelle zeichnen, eigene Messwerte eintragen'
       - '»Klimafaktoren«: Wetterstation über einen erfundenen Kontinent schieben, Diagramm und Vegetationszone entstehen live; acht Suchaufträge, zu jeder Lösung ein echter Ort als Vergleich'
       - 'Spiel »Wo bin ich?«: Diagramm ohne Namen, drei Fragen grenzen den 3D-Globus ein, Punkte auch für dasselbe Klima an anderer Stelle'
+  - id: sterne
+    name: "Sternenleben"
+    kann:
+      - 'Masse von 0,1 bis 60 Sonnen wählen, das Ende vorhersagen und das Leben in 3D ansehen (ohne WebGL gezeichnet): Gaswolke, Hauptreihe, Riese, planetarischer Nebel oder Supernova, Weißer Zwerg, Neutronenstern oder Schwarzes Loch mit gekrümmtem Licht'
+      - '»Größenvergleich«: 18 Himmelskörper maßstäblich neben der Sonne, von 26 km bis 1540 Sonnenradien, mit Planetenbahnen und Schätzaufgabe'
+      - '»Farbe und Temperatur«: Spektrum und Sternfarbe nach Temperatur, fünf echte Sterne ins Hertzsprung-Russell-Diagramm eintragen'
+      - '»Sternhaufen«: 300 gleich alte Sterne altern lassen, Alter von Plejaden, Hyaden und M 67 bestimmen'
+      - '»Unsere Sonne«: Schnitt mit Kern, Strahlungs- und Konvektionszone, Atmosphäre, Kernfusion, sechs SDO-Bilder vom 10. Mai 2024'
+      - '38 Bilder von NASA, ESA und ESO in einer Galerie, Lebenswege ordnen; »Neu erforscht«: sechs aktuelle Aussagen nach Sicherheit einschätzen, mit Quellen'
   - id: berg
     name: "Der Berg"
     kann:

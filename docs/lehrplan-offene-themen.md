@@ -76,7 +76,8 @@ The numbers stay fixed. Finished topics are crossed out, not removed.
 | World views | 78-astro-15 | open | Explain the loop of Mars first with the Earth, then with the Sun in the centre |
 | Constellations, observing | 78-astro-03 to 05 | open | Tonight's sky above your town, and a constellation of your own |
 | Gravitation, tides, black holes | 910-astro-01 | partly: orbits and tides exist, the law itself doesn't | Place masses and throw moons |
-| Sun and stars: structure, colour, life, distance | 910-astro-04 to 13 | open; nuclear fusion exists in the »Physiklabor« | Pick a mass and live through the star's life. Heavy ones die young |
+| ~~Sun and stars: structure, colour, life~~ | 910-astro-04, 06, 08, 11 to 13 | done as »Sternenleben« ([plan](plan-sterne.md)) | |
+| Light in the atom, distance of stars | 910-astro-05, 10 | open | Parallax: hold up a thumb, then use the Earth's orbit as the two eyes |
 | Milky Way, origin of the universe | 910-astro-14 to 17 | open | Zoom outwards, the counterpart to »Mikroskop« |
 | ~~Radiation balance, greenhouse effect, tipping points~~ | RS 910-wellen-15 to 20, GY 910-astro-18 to 23 | done as »Klima« | |
 

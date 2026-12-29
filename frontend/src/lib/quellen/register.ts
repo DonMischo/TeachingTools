@@ -110,6 +110,18 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "sterne", name: "🌟 Sternenleben",
+    eintraege: [
+      { quelle: "38 Bilder von NASA, ESA/Webb, ESA/Hubble, ESO und Event Horizon Telescope", urheber: "je Bild in src/lib/sterne/bilder.json, steht unter jedem Foto", lizenz: "NASA gemeinfrei, ESA und ESO CC BY 4.0", url: "https://esawebb.org/copyright/", verwendung: "Galerie, Lebenswege ordnen, Satellitenblicke, »Neu erforscht« (public/sterne, geholt mit scripts/fetch-sterne.mjs, verkleinert)" },
+      { quelle: "Leuchtkraft und Radius auf der Hauptreihe", urheber: "Tout, Pols, Eggleton & Han 1996", lizenz: "Formel", url: "https://doi.org/10.1093/mnras/281.1.257", verwendung: "src/lib/sterne/modell.ts" },
+      { quelle: "Dauer der Hauptreihe", urheber: "Hurley, Pols & Tout 2000", lizenz: "Formel", url: "https://arxiv.org/abs/astro-ph/0001295", verwendung: "an 10,0 Milliarden Jahre für die Sonne angepasst" },
+      { quelle: "Zukunft der Sonne", urheber: "Schröder & Smith 2008", lizenz: "Zahlenwerte", url: "https://arxiv.org/abs/0801.4031", verwendung: "Roter Riese, Heliumbrennen, Schicksal der Erde" },
+      { quelle: "Dauer des Heliumbrennens, Endmassen", urheber: "Ekström u. a. 2012", lizenz: "Zahlenwerte", url: "https://arxiv.org/abs/1110.5049", verwendung: "Sterne ab 3 Sonnenmassen; Riesen dazwischen mit eigenen gerundeten Stützstellen" },
+      { quelle: "Radien, Massen und Temperaturen einzelner Sterne", urheber: "Artikel der englischen Wikipedia zu den Sternen, dort mit Originalarbeiten", lizenz: "Zahlenwerte", url: "https://en.wikipedia.org/wiki/List_of_largest_stars", verwendung: "Größenvergleich (src/lib/sterne/koerper.ts), Stand 12/2026" },
+      { quelle: "Farbe glühender Körper", urheber: "Wyman, Sloan & Shirley 2013 (Näherung der CIE-Kurven)", lizenz: "Formel", url: "https://jcgt.org/published/0002/02/01/", verwendung: "Sternfarben aus der Temperatur" },
+    ],
+  },
+  {
     slug: "berg", name: "⛰️ Der Berg",
     eintraege: [
       { quelle: "Aktivierungsenergien beim Zerfall von Wasserstoffperoxid", urheber: "Fred Senese, General Chemistry Online, nach Moelwyn-Hughes, Physical Chemistry", lizenz: "Zahlenwerte",

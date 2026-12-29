@@ -1,0 +1,69 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "sterne",
+  "titel": "Sternenleben",
+  "icon": "🌟",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/sterne",
+  "beschreibung": "Wähle die Masse eines Sterns und sieh sein ganzes Leben in 3D: von der Gaswolke bis zum Weißen Zwerg, Neutronenstern oder Schwarzen Loch. Dazu ein Größenvergleich mit unserer Sonne, Farbe und Temperatur, Sternhaufen datieren, echte Bilder von NASA, ESA und ESO und neue Forschung zum Einschätzen.",
+  "farbe": "#c2410c",
+  "reihenfolge": 298,
+  "faecher": [
+    "Physik"
+  ],
+  "komponente": "@/components/sterne/Sterne",
+  "ansicht": "@/lib/sterne/sitzung#sterneAnsicht",
+  "speicher": {
+    "maxKB": 4
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "leben|groessen|farbe|haufen|sonne|bilder|neu"
+    },
+    "objekt": "laborbank"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Ein Stern hat nur eine wichtige Zahl: seine Masse. Sieben Blätter für Klasse 9 und 10 (Astronomie in Physik). Unsere Sonne ist überall der Maßstab.",
+    "sections": [
+      {
+        "label": "🌟 Ein Sternenleben",
+        "text": "Masse zwischen 0,1 und 60 Sonnen wählen, das Ende vorhersagen, das Leben ansehen. Der Balken zeigt, wie viel Zeit der Stern in jedem Abschnitt verbringt. Überraschung: Schwere Sterne haben mehr Brennstoff und sind trotzdem viel früher fertig."
+      },
+      {
+        "label": "📏 Größenvergleich",
+        "text": "18 Himmelskörper vom Neutronenstern bis WOH G64, maßstäblich neben der Sonne. »Zur Sonne hinfliegen« zeigt, wie winzig sie neben einem Überriesen ist. Erst schätzen, dann nachsehen. Wo sich Messungen widersprechen, steht die Spanne dabei."
+      },
+      {
+        "label": "🌈 Farbe und Temperatur",
+        "text": "Regler für die Temperatur mit Farbe und Spektrum, dazu das Hertzsprung-Russell-Diagramm: fünf echte Sterne an die richtige Stelle klicken."
+      },
+      {
+        "label": "⏳ Sternhaufen",
+        "text": "300 Sterne, gleichzeitig geboren. Erst die Zeit laufen lassen, dann das Alter von Plejaden, Hyaden und M 67 bestimmen."
+      },
+      {
+        "label": "☀️ Unsere Sonne",
+        "text": "Schnitt durch die Sonne mit Kern, Strahlungszone und Konvektionszone. Darunter sechs Satellitenbilder vom selben Tag, dem 10. Mai 2024."
+      },
+      {
+        "label": "🔭 Echte Bilder",
+        "text": "Lebenswege aus Fotos ordnen und in der Galerie stöbern. Bei jedem Bild steht, ob es ein Foto, eine Zeichnung oder eine Rechnung ist."
+      },
+      {
+        "label": "📰 Neu erforscht",
+        "text": "Sechs Aussagen aus der Forschung einschätzen: gut belegt, wahrscheinlich oder umstritten? Die Einschätzung ist unsere, die Quellen stehen dabei. Gut als Gesprächsanlass."
+      },
+      {
+        "label": "Was vereinfacht ist",
+        "text": "Es geht um einzelne Sterne ohne Begleiter. Leuchtkraft, Größe und Lebensdauer folgen veröffentlichten Formeln, bei Riesen anderer Massen als der Sonne gerundeten Werten dazwischen. Die Grenze zwischen Neutronenstern und Schwarzem Loch ist nicht scharf. Gaswolke, Nebel und Explosion sind nicht maßstäblich, und die Farben sind kräftiger als in Wirklichkeit: Aus dem All sieht die Sonne weiß aus."
+      }
+    ]
+  }
+}

@@ -53,6 +53,7 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "spielalgo": () => import("./spielalgo/lexi.json"),
   "stadt": () => import("./stadt/lexi.json"),
   "stellenwert": () => import("./stellenwert/lexi.json"),
+  "sterne": () => import("./sterne/lexi.json"),
   "stillepost": () => import("./stillepost/lexi.json"),
   "stochastik": () => import("./stochastik/lexi.json"),
   "strahlensaetze": () => import("./strahlensaetze/lexi.json"),
