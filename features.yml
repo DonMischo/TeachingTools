@@ -396,6 +396,14 @@ simulationen:
       - 'Tippfehler entstehen beim Tippen selbst: falscher Buchstabe, Buchstabe fehlt, Buchstabe doppelt; erst nach dem Strang sichtbar, im Vergleich mit dem Original'
       - 'Tempo passt sich an (Ziel: etwa ein Tippfehler auf zwei Stränge); mehr als acht Fehler zählen nicht mit'
       - 'Auszählung je Art auf dem eigenen Gerät, mit Sitzung auch im Dashboard der Lehrkraft; Wesen, Orte und Live-Raum fehlen noch'
+  - id: schlund
+    name: "SCHLUND"
+    kann:
+      - 'Actionspiel über den Sitzungscode für bis zu 40 Leute, Entwurf in docs/plan-schlund.md: Alle steuern ein Schwarzes Loch in derselben Arena, verschlucken Sterne und Löcher, die mindestens ein Fünftel leichter sind; der Server rechnet, die Arena wächst mit der Gruppe, Computer-Löcher füllen auf'
+      - 'Jet gegen Masse, Supernovae mit Druckwelle, Rückkehr nach drei Sekunden mit kurzem Schutz; üben, bis die Lehrkraft eine Runde von zwei, drei oder fünf Minuten startet; Rangliste nach größter Masse'
+      - 'Allein: drei Minuten gegen sieben Computer-Löcher mit denselben Regeln im Browser; am Ende Vergleich mit gemessenen Schwarzen Löchern'
+      - 'Bild in three.js mit eigenen Shadern: Lichtablenkung, Akkretionsscheiben, Gravitationsgitter, Wellen, Leuchten; Lehrkraft zeigt die ganze Arena oder verfolgt die Spitze; gerechnete Klänge, abschaltbar'
+      - 'Maus, Tastatur oder Finger mit Jet-Knopf; weniger Bewegung und Farbsäume, wenn das Gerät es so eingestellt hat; langsame Rechner bekommen weniger Bildpunkte'
   - id: satt
     name: "SATT"
     kann:

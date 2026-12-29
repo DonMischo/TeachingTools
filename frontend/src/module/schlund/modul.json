@@ -1,0 +1,27 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "schlund",
+  "titel": "SCHLUND",
+  "icon": "🕳️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/schlund",
+  "beschreibung": "Du bist ein Schwarzes Loch. Verschlucke Sterne, wachse und verschlucke kleinere Löcher, bevor ein größeres dich erwischt. Mit der ganzen Klasse oder allein.",
+  "farbe": "#f59e0b",
+  "reihenfolge": 576,
+  "faecher": ["Physik"],
+  "komponente": "@/components/schlund/Schlund",
+  "ansicht": "@/lib/schlund/sitzung#schlundAnsicht",
+  "rechte": { "use": { "teacher": true, "student": true } },
+  "hilfe": {
+    "intro": "Ein Actionspiel für bis zu 40 Leute. Alle steuern ein Schwarzes Loch in derselben Arena. Wer am Ende die größte Masse erreicht hat, gewinnt.",
+    "sections": [
+      { "label": "🎮 Steuern", "text": "Maus: Das Loch folgt dem Zeiger, gedrückt halten zündet den Jet. Tastatur: Pfeiltasten oder WASD, Leertaste für den Jet. Handy: Finger aufsetzen und ziehen, der Knopf rechts unten zündet den Jet." },
+      { "label": "⭐ Fressen", "text": "Rote Zwerge bringen 1, gelbe Sterne 2, Blaue Riesen 6 und Neutronensterne 12 Sonnenmassen. Die Zahlen sind für das Spiel gewählt." },
+      { "label": "🕳️ Andere Löcher", "text": "Blau leuchtende Scheiben kannst du verschlucken, rote sind gefährlich, violette etwa gleich schwer. Du musst mindestens ein Fünftel schwerer sein. Verschluckt? Nach drei Sekunden geht es klein und kurz geschützt weiter. Deine größte Masse behältst du." },
+      { "label": "🚀 Jet", "text": "Der Jet macht dich fast doppelt so schnell und kostet Masse. Der Staub, der zurückbleibt, füttert andere." },
+      { "label": "💥 Supernova", "text": "Alle 25 Sekunden flackert ein Riesenstern und explodiert. Die Druckwelle schleudert auch große Löcher weg. Danach liegt dort viel Futter." },
+      { "label": "📱 Mit der Klasse", "text": "Die Lehrkraft startet eine Sitzung (»📱 Zum Mitmachen«), alle treten mit dem Code bei und können sofort üben. Die Lehrkraft wählt zwei, drei oder fünf Minuten und startet die Runde. Vorn läuft die ganze Arena. Fehlen Leute, spielen Computer-Löcher mit; sie heißen wie echte Schwarze Löcher." },
+      { "label": "⚠ Was hier nicht stimmt", "text": "Schwarze Löcher saugen nicht wie Staubsauger. Aus der Ferne ziehen sie genauso an wie ein Stern mit derselben Masse: Würde die Sonne zu einem, kreiste die Erde weiter wie bisher. Ihr Radius wächst außerdem im gleichen Maß wie die Masse, hier langsamer. Echt ist, dass sie Licht ablenken, Sterne zerreißen, Jets haben und beim Verschmelzen Gravitationswellen aussenden." }
+    ]
+  }
+}
