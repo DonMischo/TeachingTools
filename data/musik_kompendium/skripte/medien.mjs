@@ -16,7 +16,7 @@ const zeilen = d => readFileSync(join(hier, d), "utf8").split(/\r?\n/).filter(z 
 const BILD = zeilen("bildwahl.txt").map(([id, datei, text, wer]) => ({ id, datei, text, wer }));
 const TON = zeilen("tonwahl.txt").map(([id, datei, ab, lang, text, wer]) => ({ id, datei, ab, lang, text, wer }));
 /** Nachhilfe in Dezibel, wo die Angleichung danebenliegt */
-const PEGEL = { cello: 9, charango: -9 };
+const PEGEL = { cello: 9, glasharmonika: 4, synthesizer: 5 };
 const metaDatei = join(a, "meta.json"), meta = existsSync(metaDatei) ? JSON.parse(readFileSync(metaDatei, "utf8")) : {};
 const klar = s => (s ?? "").replace(/<style[\s\S]*?<\/style>|<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;|\s+/g, " ").trim();
 const roh = (art, id, datei) => join(a, art, id + extname(datei).toLowerCase());
