@@ -1,0 +1,57 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "stochastik-sek2",
+  "titel": "Stochastik Oberstufe",
+  "icon": "🔔",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/stochastik-sek2",
+  "beschreibung": "Stochastik für Klasse 11 und 12: von der Bernoulli-Kette über Binomialverteilung, Erwartungswert und Standardabweichung bis zu Prognose- und Konfidenzintervall und Normalverteilung, mit Aufgaben in drei Stufen und drei Spielen.",
+  "farbe": "#7c3aed",
+  "reihenfolge": 354,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/stochastik-sek2/StochastikSek2",
+  "ansicht": "@/lib/stochastik-sek2/sitzung#stochastikSek2Ansicht",
+  "speicher": {
+    "maxKB": 4
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "bernoulli|wege|formel|verteilung|kenn|prognose|trichter|konfidenz|normal|ueben|galton|angler|detektiv"
+    },
+    "objekt": "computer"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Vom einzelnen Treffer bis zur Glockenkurve. Nach dem Thüringer Lehrplan Gymnasium 2026 und den Bildungsstandards für das Abitur.",
+    "sections": [
+      {
+        "label": "🗺️ Lernpfad",
+        "text": "Neun Lektionen mit Diagrammen und Zufallsversuchen zum Ausprobieren. Jede endet mit einem Check. Einen Stern gibt es für die richtige Lösung im ersten Versuch ohne Tipp, bis zu drei je Lektion."
+      },
+      {
+        "label": "gA und eA",
+        "text": "Oben rechts stellt man das Anforderungsniveau ein. Prognose, Wurzeltrichter, Konfidenzintervall und Glockenkurve gehören zu eA."
+      },
+      {
+        "label": "Kein Hypothesentest",
+        "text": "Der Thüringer Lehrplan verlangt keine Hypothesentests. Das Schließen von der Stichprobe auf den Anteil läuft über Konfidenzintervalle, deren Grenzen wie in der gemeinsamen Formelsammlung bestimmt werden."
+      },
+      {
+        "label": "🎰 Galton-Wette",
+        "text": "Chips auf die Fächer eines Nagelbretts legen, bevor 200 Kugeln fallen. Wer die Verteilung ausrechnet, gewinnt."
+      },
+      {
+        "label": "🎣 Intervall-Angler und 🕵️ Würfel-Detektiv",
+        "text": "Als Angler spannt man das schmalste Netz, das mindestens 95 % fängt. Als Detektiv entscheidet man mit möglichst wenigen Würfen, ob ein Würfel gezinkt ist."
+      }
+    ]
+  }
+}

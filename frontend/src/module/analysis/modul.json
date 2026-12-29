@@ -1,0 +1,64 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "analysis",
+  "titel": "Analysis",
+  "icon": "🎢",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/analysis",
+  "beschreibung": "Differenzial- und Integralrechnung für Klasse 11 und 12, von der Änderungsrate bis zum Rotationskörper: elf Lektionen mit Bildern zum Ziehen, Aufgaben in drei Stufen und drei Spiele.",
+  "farbe": "#e11d48",
+  "reihenfolge": 352,
+  "faecher": [
+    "Mathematik"
+  ],
+  "komponente": "@/components/analysis/Analysis",
+  "ansicht": "@/lib/analysis/sitzung#analysisAnsicht",
+  "braucht": [
+    "rechenzeichen"
+  ],
+  "speicher": {
+    "maxKB": 4
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "rate|ableitung|graph|regeln|euler|kurve|anwenden|integral|hauptsatz|flaeche|rotation|ueben|pilot|staudamm|paare"
+    },
+    "objekt": "computer"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Von der ersten Sekante bis zum Volumen einer Vase. Nach dem Thüringer Lehrplan Gymnasium 2026 und den Bildungsstandards für das Abitur.",
+    "sections": [
+      {
+        "label": "🗺️ Lernpfad",
+        "text": "Elf Lektionen. Jede beginnt mit einem Bild zum Ziehen und endet mit einem Check. Einen Stern gibt es, wenn die Aufgabe im ersten Versuch und ohne Tipp stimmt, bis zu drei je Lektion. Aus den Sternen wird der Rang von Zero bis Hero."
+      },
+      {
+        "label": "gA und eA",
+        "text": "Oben rechts stellt man das Anforderungsniveau ein. Bei eA kommen Kettenregel, ln, Normalen, Scharen, die Begründung des Hauptsatzes und Rotationskörper dazu."
+      },
+      {
+        "label": "✍️ Üben",
+        "text": "Aufgaben quer durch den Stoff. Themen und Stufe sind wählbar, Zahlen und Funktionen werden jedes Mal neu gewürfelt. Terme darf man in jeder gleichwertigen Form eintippen."
+      },
+      {
+        "label": "✈️ Ableitungs-Pilot",
+        "text": "Der Steuerknüppel ist f′: Wer durch die Ringe auf dem Graphen von f fliegen will, muss in jedem Moment die richtige Steigung einstellen. Auf der dritten Strecke steuert man f″."
+      },
+      {
+        "label": "🌊 Staudamm und 🃏 Paare",
+        "text": "Beim Staudamm schätzt man aus der Zuflussrate, wann die bestellte Menge dazugekommen ist. Bei Paare sucht man 60 Sekunden lang den Graphen von f′."
+      },
+      {
+        "label": "📱 Mitmachen",
+        "text": "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR. Im Dashboard sieht die Lehrkraft, wer welche Lektion geschafft hat."
+      }
+    ]
+  }
+}
