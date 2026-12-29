@@ -663,12 +663,11 @@
   },
   "ton": {
    "datei": "/musik/gitarre.mp3",
-   "titel": "Romanza española",
-   "urheber": "Alisa Gladyseva",
-   "lizenz": "CC0",
-   "lizenzUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "seite": "https://commons.wikimedia.org/wiki/File:Romanza_espa%C3%B1ola.ogg",
-   "text": "Spanische Romanze",
+   "titel": "Enrique Granados - danza espanola, op. 37, h. 142 - xii. arabesca",
+   "urheber": "William Riley (Musopen)",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Enrique_Granados_-_danza_espanola,_op._37,_h._142_-_xii._arabesca.ogg",
+   "text": "Enrique Granados: »Arabesca« aus den Spanischen Tänzen",
    "ausschnitt": true
   }
  },
@@ -896,12 +895,11 @@
   },
   "ton": {
    "datei": "/musik/zither.mp3",
-   "titel": "Zither solo from G'schichten aus dem Wienerwald Op.325",
-   "urheber": "Wikimedia-Nutzer Morn",
-   "lizenz": "CC0",
-   "lizenzUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "seite": "https://commons.wikimedia.org/wiki/File:Zither_solo_from_G%27schichten_aus_dem_Wienerwald_Op.325.ogg",
-   "text": "Zithersolo aus »G’schichten aus dem Wienerwald« von Johann Strauss",
+   "titel": "Heimweh (Edison 8303)",
+   "urheber": "D. Wormser",
+   "lizenz": "gemeinfrei",
+   "seite": "https://www.library.ucsb.edu/OBJID/Cylinder4173",
+   "text": "»Heimweh«, Zithersolo auf einer Wachswalze von 1903",
    "ausschnitt": true
   }
  },
@@ -1105,12 +1103,12 @@
   },
   "ton": {
    "datei": "/musik/blockfloete.mp3",
-   "titel": "Antonio Vivaldi - La tempesta di mare - 1",
-   "urheber": "Jmfayard",
+   "titel": "Adagio sonate rem Finger",
+   "urheber": "Labé",
    "lizenz": "CC BY-SA 3.0",
-   "lizenzUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "seite": "https://commons.wikimedia.org/wiki/File:Antonio_Vivaldi_-_La_tempesta_di_mare_-_1.ogg",
-   "text": "Antonio Vivaldi: Flötenkonzert C-Dur, RV 443",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Adagio_sonate_rem_Finger.ogg",
+   "text": "Gottfried Finger: Adagio für Altblockflöte, das Cembalo ist elektronisch",
    "ausschnitt": true
   }
  },
@@ -1262,7 +1260,8 @@
    "datei": "/musik/oboe.mp3",
    "titel": "Ferling Oboe Study No 28 Aaron Hill",
    "urheber": "Aaron Hill",
-   "lizenz": "gemeinfrei",
+   "lizenz": "CC BY 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/3.0/",
    "seite": "https://commons.wikimedia.org/wiki/File:Ferling_Oboe_Study_No_28_Aaron_Hill.ogg",
    "text": "Wilhelm Ferling: Übungsstück für Oboe",
    "ausschnitt": true
@@ -1921,12 +1920,12 @@
   },
   "ton": {
    "datei": "/musik/orgel.mp3",
-   "titel": "Noël no10 Daquin",
-   "urheber": "Ashtar Moïra",
-   "lizenz": "CC BY 2.5",
-   "lizenzUrl": "https://creativecommons.org/licenses/by/2.5",
-   "seite": "https://commons.wikimedia.org/wiki/File:No%C3%ABl_no10_Daquin.ogg",
-   "text": "Louis-Claude Daquin: Weihnachtslied für Orgel, Nr. 10",
+   "titel": "Mendelssohn organ sonata C minor op. 65 no. 2 Wolfram Syré",
+   "urheber": "Wolfram Syré",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "seite": "https://commons.wikimedia.org/wiki/File:Mendelssohn_organ_sonata_C_minor_op._65_no._2_Wolfram_Syr%C3%A9.mp3",
+   "text": "Felix Mendelssohn Bartholdy: Orgelsonate Nr. 2, auf einer digitalen Orgel mit den Klängen der Orgel von Poblet",
    "ausschnitt": true
   }
  },
@@ -2420,7 +2419,8 @@
    "datei": "/musik/kastagnetten.mp3",
    "titel": "Legend (Leyenda) performed by Michael Laucke",
    "urheber": "Michael Laucke",
-   "lizenz": "gemeinfrei",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
    "seite": "https://commons.wikimedia.org/wiki/File:Legend_(Leyenda)_performed_by_Michael_Laucke.flac",
    "text": "Isaac Albéniz: »Leyenda«, bearbeitet für Kastagnetten, Bass und Gitarre",
    "ausschnitt": true
@@ -2632,11 +2632,12 @@
   },
   "ton": {
    "datei": "/musik/oud.mp3",
-   "titel": "Samaii Hijaz Kar Kurdi (c. 1926)",
-   "urheber": "Chahadé Saadé (Oud), Odeon",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Samaii_Hijaz_Kar_Kurdi_(c._1926).ogg",
-   "text": "Samai, gespielt von Chahadé Saadé im Libanon um 1926",
+   "titel": "Oud music by Andy R. Jordan 1V2 long",
+   "urheber": "Andy R. Jordan",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Oud_music_by_Andy_R._Jordan_1V2_long.mp3",
+   "text": "Freies Spiel auf der Oud",
    "ausschnitt": true
   }
  },
@@ -2682,12 +2683,12 @@
   },
   "ton": {
    "datei": "/musik/qanun.mp3",
-   "titel": "ArabicQanunSample",
-   "urheber": "Ariel Qassis",
-   "lizenz": "CC BY-SA 2.5",
-   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-   "seite": "https://commons.wikimedia.org/wiki/File:ArabicQanunSample.ogg",
-   "text": "Freies Spiel auf dem Qanun",
+   "titel": "sufi-5",
+   "urheber": "Ruhi Ayangil und Gruppe, aufgenommen von Xavier Serra",
+   "lizenz": "CC BY 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "seite": "https://freesound.org/people/xserra/sounds/162204/",
+   "text": "Ruhi Ayangil spielt mit einer Gruppe Sufi-Musik, Istanbul 2012",
    "ausschnitt": true
   }
  },
@@ -3070,11 +3071,12 @@
   },
   "ton": {
    "datei": "/musik/tar.mp3",
-   "titel": "Эшхамет (Саят-Нова). Армянская ашугская мелодия. Семен Каспаров (соло на таре)",
-   "urheber": "Semjon Kasparow",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:%D0%AD%D1%88%D1%85%D0%B0%D0%BC%D0%B5%D1%82_(%D0%A1%D0%B0%D1%8F%D1%82-%D0%9D%D0%BE%D0%B2%D0%B0)._%D0%90%D1%80%D0%BC%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%88%D1%83%D0%B3%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D0%BB%D0%BE%D0%B4%D0%B8%D1%8F._%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD_%D0%9A%D0%B0%D1%81%D0%BF%D0%B0%D1%80%D0%BE%D0%B2_(%D1%81%D0%BE%D0%BB%D0%BE_%D0%BD%D0%B0_%D1%82%D0%B0%D1%80%D0%B5).ogg",
-   "text": "Melodie des Dichters Sayat Nova, auf der Tar gespielt von Semjon Kasparow, 1937",
+   "titel": "Embellishments on Tar - Right most string pair",
+   "urheber": "Emre Eryılmaz, aufgenommen von gopalkoduri",
+   "lizenz": "CC BY 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "seite": "https://freesound.org/people/gopalkoduri/sounds/196998/",
+   "text": "Emre Eryılmaz zeigt eine Verzierung auf der Tar",
    "ausschnitt": true
   }
  },
@@ -3268,15 +3270,6 @@
    "lizenz": "CC BY-SA 4.0",
    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "seite": "https://commons.wikimedia.org/wiki/File:BOUTKA2.jpg"
-  },
-  "ton": {
-   "datei": "/musik/zurna.mp3",
-   "titel": "Hale Makame (1930)",
-   "urheber": "Emin Efendi, Polydor",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Hale_Makame_(1930).ogg",
-   "text": "Emin Efendi spielt Zurna in einer Aufnahme von 1930",
-   "ausschnitt": true
   }
  },
  {
@@ -5986,15 +5979,6 @@
    "seite": "https://commons.wikimedia.org/wiki/File:Komuso_Buddhist_monk_beggar_Kita-kamakura.jpg",
    "text": "Komusō, ein bettelnder Mönch mit Korbhut, in Kita-Kamakura",
    "hoch": true
-  },
-  "ton": {
-   "datei": "/musik/shakuhachi.mp3",
-   "titel": "Shikanotoone new",
-   "urheber": "Araki Kodō III. (1879–1935), Bearbeitung: Torsodog",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Shikanotoone_new.ogg",
-   "text": "»Shika no Tōne« (Rufe der Hirsche), gespielt von Araki Kodō III.",
-   "ausschnitt": true
   }
  },
  {
@@ -6415,15 +6399,6 @@
    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.0/uk/deed.en",
    "seite": "https://commons.wikimedia.org/wiki/File:Gamelan_gender_wayang,_Puri_Lumbung_Jan_2012_Made_Terip_and_Ketut_Mostal.JPG",
    "text": "Gendèr wayang auf Bali, 2012"
-  },
-  "ton": {
-   "datei": "/musik/gender.mp3",
-   "titel": "Gender Wajang Selendero (1931)",
-   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Gender_Wajang_Selendero_(1931).ogg",
-   "text": "Gendèr für das Schattenspiel auf Bali, vor 1931 aufgenommen",
-   "ausschnitt": true
   }
  },
  {

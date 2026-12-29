@@ -4,11 +4,14 @@ import { useEffect, useId, useRef, useState } from "react";
 import { STILL, stille } from "@/lib/musik/klang";
 import type { Medium } from "@/lib/musik/typen";
 
+const ARCHIVE: Record<string, string> = { "commons.wikimedia.org": "Wikimedia Commons", "www.library.ucsb.edu": "UCSB Cylinder Audio Archive", "freesound.org": "Freesound" };
+export const fundstelle = (seite: string) => ARCHIVE[new URL(seite).host];
+
 export function Nachweis({ m, was }: { m: Medium; was: string }) {
   return (
     <span>
       {was}: {m.urheber} · {m.lizenzUrl ? <a href={m.lizenzUrl} target="_blank" rel="noreferrer" className="underline">{m.lizenz}</a> : m.lizenz} ·{" "}
-      <a href={m.seite} target="_blank" rel="noreferrer" className="underline">Wikimedia Commons</a>{m.ausschnitt && " · gekürzt"}
+      <a href={m.seite} target="_blank" rel="noreferrer" className="underline">{fundstelle(m.seite)}</a>{m.ausschnitt && " · gekürzt"}
     </span>
   );
 }

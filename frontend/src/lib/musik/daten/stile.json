@@ -56,12 +56,12 @@
   },
   "ton": {
    "datei": "/musik/gregorianik.mp3",
-   "titel": "Alma Redemptoris Mater",
-   "urheber": "Rick Dechance",
+   "titel": "Schola Gregoriana-Kyrie eleison",
+   "urheber": "Schola Gregoriana, Ołtarzew",
    "lizenz": "CC BY-SA 3.0",
-   "lizenzUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "seite": "https://commons.wikimedia.org/wiki/File:Alma_Redemptoris_Mater.ogg",
-   "text": "Marienlied »Alma Redemptoris Mater«",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Schola_Gregoriana-Kyrie_eleison.ogg",
+   "text": "Kyrie eleison aus einer Vesper",
    "ausschnitt": true
   }
  },
@@ -312,7 +312,7 @@
     "wer": "Schrieb neun Sinfonien"
    }
   ],
-  "hoer": "Achte darauf, wie der langsame zweite Satz ganz anders wirkt als der schnelle Anfang.",
+  "hoer": "Achte auf das kurze Motiv vom Anfang: drei kurze Töne und ein langer. Es kehrt sofort immer wieder.",
   "verwandt": [
    "oper",
    "kunstlied"
@@ -334,10 +334,11 @@
   },
   "ton": {
    "datei": "/musik/sinfonie.mp3",
-   "titel": "Ludwig van Beethoven - symphony no. 5 in c minor, op. 67 - i. allegro con brio",
-   "urheber": "Skidmore College Orchestra, Musopen",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg",
+   "titel": "Ludwig van Beethoven - Symphonie 5 c-moll - 1. Allegro con brio",
+   "urheber": "Fulda Symphonic Orchestra, Leitung Simon Schindler",
+   "lizenz": "EFF Open Audio License 1.0",
+   "lizenzUrl": "https://web.archive.org/web/20070208085151/http://www.eff.org/IP/Open_licenses/20010421_eff_oal_1.0.html",
+   "seite": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_Symphonie_5_c-moll_-_1._Allegro_con_brio.ogg",
    "text": "Ludwig van Beethoven: 5. Sinfonie, Anfang",
    "ausschnitt": true
   }
@@ -470,12 +471,11 @@
   },
   "ton": {
    "datei": "/musik/walzer.mp3",
-   "titel": "Strauss, An der schönen blauen Donau",
-   "urheber": "European Archive",
-   "lizenz": "CC0",
-   "lizenzUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "seite": "https://commons.wikimedia.org/wiki/File:Strauss,_An_der_sch%C3%B6nen_blauen_Donau.ogg",
-   "text": "Johann Strauss: »An der schönen blauen Donau«",
+   "titel": "USAF Band Strauss Waltz Medley",
+   "urheber": "US Air Force Strings",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:USAF_Band_Strauss_Waltz_Medley.ogg",
+   "text": "Walzer von Johann Strauss (Sohn), hintereinander gespielt",
    "ausschnitt": true
   }
  },
@@ -1290,7 +1290,7 @@
     "wer": "Sängerin aus dem Libanon, eine der bekanntesten Stimmen der arabischen Welt"
    }
   ],
-  "hoer": "Achte darauf, wie frei die Sängerin eine Zeile dehnt, während der feste Rhythmus im Hintergrund weiterläuft.",
+  "hoer": "Achte darauf, wie frei die Stimme eine Zeile dehnt und verziert.",
   "verwandt": [
    "andalusi",
    "osmanische-kunstmusik",
@@ -1316,11 +1316,11 @@
   },
   "ton": {
    "datei": "/musik/arabische-kunstmusik.mp3",
-   "titel": "Art-song Maqam Sika (1931)",
-   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
+   "titel": "Nahavend (Walze aus dem Nahen Osten)",
+   "urheber": "unbekannt",
    "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Art-song_Maqam_Sika_(1931).ogg",
-   "text": "Lied im Maqam Sika aus Ägypten, vor 1931 aufgenommen",
+   "seite": "https://www.library.ucsb.edu/OBJID/Cylinder6060",
+   "text": "Gesang mit Saiteninstrument, Wachswalze »Nahavend« aus dem Nahen Osten, um 1900",
    "ausschnitt": true
   }
  },
@@ -1384,11 +1384,12 @@
   },
   "ton": {
    "datei": "/musik/andalusi.mp3",
-   "titel": "Istikhbar zidan",
-   "urheber": "Mahieddine Bachtarzi",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Istikhbar_zidan.ogg",
-   "text": "Mahieddine Bachtarzi singt einen Istikhbar im Modus Zidan",
+   "titel": "Orchestra-Tetouan-Asmir-11",
+   "urheber": "Orchester Tetouan-Asmir, aufgenommen von Xavier Serra",
+   "lizenz": "CC BY 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "seite": "https://freesound.org/people/xserra/sounds/182735/",
+   "text": "Orchester Tetouan-Asmir, Konzert in Tétouan (Marokko), 2013",
    "ausschnitt": true
   }
  },
@@ -1547,11 +1548,12 @@
   },
   "ton": {
    "datei": "/musik/persische-kunstmusik.mp3",
-   "titel": "Popular song (1931)",
-   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Popular_song_(1931).ogg",
-   "text": "Lied aus Persien, vor 1931 aufgenommen",
+   "titel": "Santur",
+   "urheber": "Peyman Heydarian, aufgenommen von Xavier Serra",
+   "lizenz": "CC BY 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "seite": "https://freesound.org/people/xserra/sounds/125654/",
+   "text": "Peyman Heydarian spielt Santur, London 2011",
    "ausschnitt": true
   }
  },
@@ -1807,15 +1809,6 @@
    "lizenz": "gemeinfrei",
    "seite": "https://commons.wikimedia.org/wiki/File:GriotsSambala.jpg",
    "text": "Griots am Hof von Sambala, König von Médine. Französischer Stich, 19. Jahrhundert"
-  },
-  "ton": {
-   "datei": "/musik/jeliya.mp3",
-   "titel": "Mako Diara, chanson laudative - Amenata Sako, chant solo",
-   "urheber": "Amenata Sako",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Mako_Diara,_chanson_laudative_-_Amenata_Sako,_chant_solo.ogg",
-   "text": "Preislied, gesungen von Amenata Sako. Aufgenommen 1931 bei der Kolonialausstellung in Paris, wo Menschen aus den Kolonien vorgeführt wurden",
-   "ausschnitt": true
   }
  },
  {
@@ -2613,7 +2606,7 @@
     "wer": "ordnete die Ragas in Gruppen und standardisierte die Notation"
    }
   ],
-  "hoer": "Achte darauf, wie der Alap langsam beginnt und die Melodie Schritt für Schritt wächst, bevor die Trommel einsetzt.",
+  "hoer": "Achte auf den Dauerton im Hintergrund, über dem sich die Melodie bewegt.",
   "verwandt": [
    "karnatisch",
    "qawwali",
@@ -2635,11 +2628,12 @@
   },
   "ton": {
    "datei": "/musik/hindustani.mp3",
-   "titel": "Ustad Abdul Karim Khan- Jamuna Ke Teer - Thumri in Raag Bhairvi",
-   "urheber": "Abdul Karim Khan (1872–1937)",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Ustad_Abdul_Karim_Khan-_Jamuna_Ke_Teer_-_Thumri_in_Raag_Bhairvi.wav",
-   "text": "Abdul Karim Khan singt einen Thumri im Raga Bhairavi",
+   "titel": "Rag Des - NCERT",
+   "urheber": "NCERT",
+   "lizenz": "CC BY 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Rag_Des_-_NCERT.ogg",
+   "text": "Raga Des aus einer indischen Lehrsendung",
    "ausschnitt": true
   }
  },
@@ -2718,12 +2712,12 @@
   },
   "ton": {
    "datei": "/musik/karnatisch.mp3",
-   "titel": "Evvare Ramayya Nee Sari-Gangeyabhushani-Adi-Tyagaraja~Ramakrishnan Murthy-R K Shriramkumar-K Arun Prakash",
-   "urheber": "Ramakrishnan Murthy, R. K. Shriramkumar, K. Arun Prakash",
-   "lizenz": "CC BY-SA 4.0",
-   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "seite": "https://commons.wikimedia.org/wiki/File:Evvare_Ramayya_Nee_Sari-Gangeyabhushani-Adi-Tyagaraja~Ramakrishnan_Murthy-R_K_Shriramkumar-K_Arun_Prakash.wav",
-   "text": "Ramakrishnan Murthy singt ein Stück von Tyagaraja",
+   "titel": "Vignesh-and-Akshay-1",
+   "urheber": "Vignesh Ishwar und Akshay Anantapadmanabhan, aufgenommen von Xavier Serra",
+   "lizenz": "CC BY 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "seite": "https://freesound.org/people/xserra/sounds/180616/",
+   "text": "Vignesh Ishwar singt in einem Konzert in Chennai, 2012",
    "ausschnitt": true
   }
  },
@@ -3080,15 +3074,6 @@
    "lizenzUrl": "https://creativecommons.org/licenses/by/2.0",
    "seite": "https://commons.wikimedia.org/wiki/File:IMGP0739_(19415725842).jpg",
    "text": "Kriegerische Rolle in der Pekingoper"
-  },
-  "ton": {
-   "datei": "/musik/pekingoper.mp3",
-   "titel": "Hsi-pi Tso fang Tsao (1931)",
-   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Hsi-pi_Tso_fang_Tsao_(1931).ogg",
-   "text": "Szene im Stil Xipi, vor 1931 aufgenommen",
-   "ausschnitt": true
   }
  },
  {
@@ -3153,15 +3138,6 @@
    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "seite": "https://commons.wikimedia.org/wiki/File:Okurayama_Gagaku_Jul08-2.jpg",
    "text": "Gagaku an einem Shintō-Schrein in Yokohama"
-  },
-  "ton": {
-   "datei": "/musik/gagaku.mp3",
-   "titel": "Koromogo-e (c. 1930)",
-   "urheber": "Hofmusikabteilung des Kaiserhauses, Victor",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Koromogo-e_(c._1930).ogg",
-   "text": "»Koromogae«, gespielt von der Hofmusikabteilung in Tokio, um 1930",
-   "ausschnitt": true
   }
  },
  {
@@ -3223,15 +3199,6 @@
    "lizenz": "gemeinfrei",
    "seite": "https://commons.wikimedia.org/wiki/File:Kabuki-Play-Yoshitsune-Senbon-Zakura-1847.png",
    "text": "Kabuki auf einem Holzschnitt von Utagawa Kuniyoshi, 1847"
-  },
-  "ton": {
-   "datei": "/musik/kabuki-musik.mp3",
-   "titel": "Naga-uta Urashima (1931)",
-   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Naga-uta_Urashima_(1931).oga",
-   "text": "Nagauta »Urashima«, vor 1931 aufgenommen",
-   "ausschnitt": true
   }
  },
  {
@@ -3291,15 +3258,6 @@
    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "seite": "https://commons.wikimedia.org/wiki/File:Korea-Busan_3404-06_Pansori.JPG",
    "text": "Sängerin und Trommler in Busan"
-  },
-  "ton": {
-   "datei": "/musik/pansori.mp3",
-   "titel": "Song Mangab - Jingukmyeongsan",
-   "urheber": "Song Mangab",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Song_Mangab_-_Jingukmyeongsan.ogg",
-   "text": "Song Mangab singt 1934 »Jinguk Myeongsan«",
-   "ausschnitt": true
   }
  },
  {
@@ -3568,15 +3526,6 @@
    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "seite": "https://commons.wikimedia.org/wiki/File:Gamelan_Player_1.JPG",
    "text": "Bonangspieler bei einer Hochzeitsfeier in Jakarta"
-  },
-  "ton": {
-   "datei": "/musik/gamelan-java.mp3",
-   "titel": "Gamelan Pelog Kinanti madumurti (1931)",
-   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Gamelan_Pelog_Kinanti_madumurti_(1931).ogg",
-   "text": "Javanisches Gamelan in Pelog, vor 1931 aufgenommen",
-   "ausschnitt": true
   }
  },
  {
@@ -3638,15 +3587,6 @@
    "lizenzUrl": "https://creativecommons.org/licenses/by/2.0",
    "seite": "https://commons.wikimedia.org/wiki/File:Women%27s_Gamelan_Gong_Kebyar_Exhibition.jpg",
    "text": "Zwei Frauen-Gamelane treten gegeneinander an"
-  },
-  "ton": {
-   "datei": "/musik/gamelan-bali.mp3",
-   "titel": "Gamelan Gong Lagu Kebiar (1931)",
-   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Gamelan_Gong_Lagu_Kebiar_(1931).ogg",
-   "text": "Gong Kebyar auf Bali, vor 1931 aufgenommen",
-   "ausschnitt": true
   }
  },
  {
@@ -3705,15 +3645,6 @@
    "lizenz": "gemeinfrei",
    "seite": "https://commons.wikimedia.org/wiki/File:Khrueang_Mahori_Piphat_(1930,_p._40).jpg",
    "text": "Musiker mit Instrumenten des Piphat, Thailand, Buch von 1930"
-  },
-  "ton": {
-   "datei": "/musik/piphat.mp3",
-   "titel": "Kham Hom - Sweet Words",
-   "urheber": "Siamesisches Theaterensemble, Aufnahme: Carl Stumpf",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Kham_Hom_-_Sweet_Words.ogg",
-   "text": "»Kham Hom«: ein siamesisches Theaterensemble in Berlin, 1900 auf Wachs aufgenommen",
-   "ausschnitt": true
   }
  },
  {
@@ -4304,7 +4235,7 @@
     "wer": "Pianistin, Bandleaderin und Komponistin"
    }
   ],
-  "hoer": "Achte darauf, wie die Solisten nacheinander spielen und die Band sie begleitet.",
+  "hoer": "Achte auf die Klarinette, die absichtlich rutscht und quietscht, während die Band gleichzeitig weiterspielt.",
   "verwandt": [
    "blues",
    "soul-funk",
@@ -4330,11 +4261,11 @@
   },
   "ton": {
    "datei": "/musik/jazz.mp3",
-   "titel": "Jelly Roll Morton and His Red Hot Peppers - Jungle Blues",
-   "urheber": "Jelly Roll Morton and His Red Hot Peppers",
+   "titel": "Clarinet Squawk (Edison Blue Amberol 3896)",
+   "urheber": "Louisiana Five",
    "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Jelly_Roll_Morton_and_His_Red_Hot_Peppers_-_Jungle_Blues.oga",
-   "text": "Jelly Roll Morton und seine Band: »Jungle Blues«, 1927",
+   "seite": "https://www.library.ucsb.edu/OBJID/Cylinder0008",
+   "text": "Louisiana Five: »Clarinet Squawk«, 1920",
    "ausschnitt": true
   }
  },
@@ -4388,7 +4319,7 @@
     "wer": "Crossover in den Pop, Hit »Here You Come Again« von 1977"
    }
   ],
-  "hoer": "Achte darauf, ob ein Banjo oder eine Steel Guitar zu hören ist, denn beide klingen sofort nach Country.",
+  "hoer": "Achte auf die schnellen, kurzen Töne der Fiddle, die zum Tanzen antreiben. In späterem Country hörst du oft auch Banjo und Steel Guitar.",
   "verwandt": [
    "rock-n-roll",
    "blues",
@@ -4415,11 +4346,11 @@
   },
   "ton": {
    "datei": "/musik/country.mp3",
-   "titel": "SallieJohnson&BillyInTheLowground",
-   "urheber": "Eck Robertson",
+   "titel": "Sailor's Hornpipe (Edison Blue Amberol 1964)",
+   "urheber": "Charles D'Almaine",
    "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:SallieJohnson%26BillyInTheLowground.ogg",
-   "text": "Eck Robertson spielt zwei alte Tänze auf der Fiddle, 1922",
+   "seite": "https://www.library.ucsb.edu/OBJID/Cylinder0807",
+   "text": "Charles D’Almaine spielt Tänze auf der Fiddle, 1913. Aus solcher Musik entstand später Country",
    "ausschnitt": true
   }
  },
@@ -5578,7 +5509,7 @@
   ],
   "hintergrund": "Versklavte Afrikaner entwickelten die Capoeira in Brasilien. Die Trommeln stammen aus afrikanischen Traditionen und wurden auch im Candomblé genutzt. Ab 1890 stand Capoeira unter Strafe, die Praxis ging in den Untergrund. Erst 1937 hob Getúlio Vargas das Verbot auf. Die UNESCO nahm die Roda 2014 in ihre Liste des immateriellen Kulturerbes auf.",
   "personen": [],
-  "hoer": "Achte darauf, wie der Berimbau-Spieler das Tempo vorgibt und die Spieler im Kreis darauf reagieren.",
+  "hoer": "Achte darauf, wie viele verschiedene Klänge der Berimbau mit nur einer Saite hervorbringt.",
   "verwandt": [
    "samba",
    "bossa-nova",
@@ -5605,12 +5536,12 @@
   },
   "ton": {
    "datei": "/musik/capoeira-musik.mp3",
-   "titel": "Santa maria",
-   "urheber": "Djino",
-   "lizenz": "CC BY-SA 3.0",
-   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "seite": "https://commons.wikimedia.org/wiki/File:Santa_maria.ogg",
-   "text": "Rhythmus »Santa Maria« auf drei Berimbaus",
+   "titel": "Calango1berimbau",
+   "urheber": "Mestre Calango, aufgenommen von brfindla",
+   "lizenz": "CC0",
+   "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "seite": "https://freesound.org/people/brfindla/sounds/26393/",
+   "text": "Mestre Calango spielt den Berimbau",
    "ausschnitt": true
   }
  },
@@ -5863,12 +5794,11 @@
   },
   "ton": {
    "datei": "/musik/huayno.mp3",
-   "titel": "04 Peras peras",
-   "urheber": "WBDelgadoL",
-   "lizenz": "CC BY-SA 4.0",
-   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "seite": "https://commons.wikimedia.org/wiki/File:04_Peras_peras.wav",
-   "text": "Alejandro Huaman Quispe spielt die Harfe aus Cusco",
+   "titel": "La Ñusta - Huaynito - Velarde y Medina - Lima 23 Septiembre 1913",
+   "urheber": "Rafael Velarde und Ángel Medina, Gitarre Emilio Sirvas",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:La_%C3%91usta_-_Huaynito_-_Velarde_y_Medina_-_Lima_23_Septiembre_1913.ogg",
+   "text": "»La Ñusta«, aufgenommen 1913 in Lima",
    "ausschnitt": true
   }
  },

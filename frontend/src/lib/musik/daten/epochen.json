@@ -637,7 +637,8 @@
    "datei": "/musik/moderne.mp3",
    "titel": "Debussy - Syrinx",
    "urheber": "Sarah Bassingthwaighte",
-   "lizenz": "gemeinfrei",
+   "lizenz": "CC BY-SA 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
    "seite": "https://commons.wikimedia.org/wiki/File:Debussy_-_Syrinx.ogg",
    "text": "Claude Debussy: »Syrinx« für Flöte allein, 1913",
    "ausschnitt": true
@@ -1655,15 +1656,6 @@
    "lizenz": "gemeinfrei",
    "seite": "https://commons.wikimedia.org/wiki/File:Armstrong-Mensahinvitation.jpg",
    "text": "Einladung zu einem Abend mit E. T. Mensah und Louis Armstrong in Accra, 1956"
-  },
-  "ton": {
-   "datei": "/musik/kolonialzeit-afrika.mp3",
-   "titel": "Munguenya, chant de travail - choeur des soldats landins, accompagnement de marimba",
-   "urheber": "Unbekannte Musiker aus Mosambik",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Munguenya,_chant_de_travail_-_choeur_des_soldats_landins,_accompagnement_de_marimba.ogg",
-   "text": "Arbeitslied mit Xylofonen. Gesungen von Soldaten aus Mosambik, aufgenommen 1931 bei der Kolonialausstellung in Paris",
-   "ausschnitt": true
   }
  },
  {
@@ -2847,11 +2839,11 @@
   },
   "ton": {
    "datei": "/musik/edo.mp3",
-   "titel": "Shinnai Sekitori Senryonobori (1931)",
-   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
+   "titel": "Kappore (Edison 12826)",
+   "urheber": "Sokichi Kudzuoka",
    "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Shinnai_Sekitori_Senryonobori_(1931).ogg",
-   "text": "Erzählgesang im Shinnai-Stil mit Shamisen, vor 1931 aufgenommen",
+   "seite": "https://www.library.ucsb.edu/OBJID/Cylinder16059",
+   "text": "Tanzlied »Kappore« mit Shamisen, aufgenommen 1903 oder 1904",
    "ausschnitt": true
   }
  },
@@ -3200,15 +3192,6 @@
    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "seite": "https://commons.wikimedia.org/wiki/File:165_Museu_de_la_M%C3%BAsica,_gamelan.jpg",
    "text": "Javanisches Gamelan im Musikmuseum von Barcelona"
-  },
-  "ton": {
-   "datei": "/musik/java-hoefe.mp3",
-   "titel": "Gamelan Slendro Sekar gadung (1931)",
-   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Gamelan_Slendro_Sekar_gadung_(1931).oga",
-   "text": "Javanisches Gamelan in Slendro, vor 1931 aufgenommen",
-   "ausschnitt": true
   }
  },
  {
@@ -3290,15 +3273,6 @@
    "lizenz": "gemeinfrei",
    "seite": "https://commons.wikimedia.org/wiki/File:Lief_Java_keroncong_division.jpg",
    "text": "Die Kroncong-Gruppe des Orchesters Lief Java"
-  },
-  "ton": {
-   "datei": "/musik/suedostasien-neuzeit.mp3",
-   "titel": "Udan mas (1931)",
-   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Udan_mas_(1931).ogg",
-   "text": "»Udan Mas« (Goldregen), vor 1931 aufgenommen",
-   "ausschnitt": true
   }
  },
  {
@@ -3514,11 +3488,11 @@
   },
   "ton": {
    "datei": "/musik/jazz-zeit.mp3",
-   "titel": "Jelly Roll Kansas City Stomps",
-   "urheber": "Jelly Roll Morton’s Red Hot Peppers",
+   "titel": "Bluin' the Blues (Edison Blue Amberol 4044)",
+   "urheber": "Lopez and Hamilton's Kings of Harmony Orchestra",
    "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Jelly_Roll_Kansas_City_Stomps.oga",
-   "text": "Jelly Roll Morton: »Kansas City Stomps«, 1928",
+   "seite": "https://www.library.ucsb.edu/OBJID/Cylinder9065",
+   "text": "»Bluin’ the Blues«, 1920",
    "ausschnitt": true
   }
  },

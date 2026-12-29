@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fundstelle, Nachweis } from "@/components/musik/Hoerprobe";
 import Musik from "@/components/musik/Musik";
 import { ALLE, eintrag, EPOCHEN, INSTRUMENTE, STILE } from "@/lib/musik/daten";
 import { linkZiele } from "@/lib/musik/text";
@@ -8,7 +9,7 @@ import { KLASSEN, REGIONEN, SPIELARTEN, type Medium } from "@/lib/musik/typen";
 
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ auth: null, ready: true }) }));
 
-const FREI = /^(gemeinfrei|CC0|CC BY(-SA)? \d)/;
+const FREI = /^(gemeinfrei|CC0|CC BY(-SA)? \d|EFF Open Audio License)/;
 const medien = ALLE.flatMap(e => ("bild" in e || "ton" in e ? [(e as { bild?: Medium }).bild, (e as { ton?: Medium }).ton] : [])).filter((m): m is Medium => !!m);
 
 describe("Daten", () => {
@@ -50,7 +51,8 @@ describe("Daten", () => {
       if (m.datei.endsWith(".webp")) expect(existsSync("public" + m.datei.replace(".webp", "-k.webp")), m.datei).toBe(true);
       expect(m.urheber.trim(), m.datei).not.toBe("");
       expect(m.lizenz, m.datei).toMatch(FREI);
-      expect(m.seite, m.datei).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+      expect(m.seite, m.datei).toMatch(/^https:\/\/(commons\.wikimedia\.org|www\.library\.ucsb\.edu|freesound\.org)\//);
+      expect(fundstelle(m.seite), m.datei).toBeTruthy();
     }
   });
 });
@@ -63,6 +65,18 @@ describe("Oberfläche", () => {
     vi.spyOn(HTMLMediaElement.prototype, "pause").mockReturnValue(undefined);
   });
   const fenster = () => screen.getByRole("dialog");
+
+  it("nennt die Lizenz der Aufnahme, auch wenn das Stück selbst gemeinfrei ist", () => {
+    const lizenz = Object.fromEntries(ALLE.flatMap(e => ("ton" in e && e.ton ? [[e.id, e.ton.lizenz]] : [])));
+    expect(lizenz).toMatchObject({ orgel: "CC BY-SA 4.0", kastagnetten: "CC BY-SA 4.0", moderne: "CC BY-SA 2.0", oboe: "CC BY 3.0", sinfonie: "EFF Open Audio License 1.0" });
+  });
+  it("nennt das Archiv, aus dem eine Aufnahme wirklich stammt", () => {
+    for (const [id, archiv] of [["zither", "UCSB Cylinder Audio Archive"], ["tar", "Freesound"], ["cello", "Wikimedia Commons"]] as const) {
+      const m = INSTRUMENTE.find(i => i.id === id)!.ton!, { unmount } = render(<Nachweis m={m} was="Ton" />);
+      expect(screen.getByRole("link", { name: archiv })).toHaveAttribute("href", m.seite);
+      unmount();
+    }
+  });
 
   it("filtert nach Klang, Region und Suche", () => {
     render(<Musik />);

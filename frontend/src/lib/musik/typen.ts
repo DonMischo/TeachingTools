@@ -2,7 +2,7 @@
 export type Klasse = "idio" | "membrano" | "chordo" | "aero" | "elektro";
 export type Region = "europa" | "nahost" | "afrika" | "zentralasien" | "suedasien" | "ostasien" | "suedostasien" | "nordamerika" | "lateinamerika" | "ozeanien";
 export type Quelle = { titel: string; url: string };
-/** Nachweis für Bild oder Ton von Wikimedia Commons */
+/** Nachweis für Bild oder Ton */
 export type Medium = { datei: string; titel: string; urheber: string; lizenz: string; lizenzUrl?: string; seite: string; text?: string; /** Ton: gekürzt */ ausschnitt?: boolean; /** Bild: schmal und hoch, nicht beschneiden */ hoch?: boolean };
 type Basis = { id: string; name: string; auch?: string[]; regionen: Region[]; ort: string; kurz: string; was: string; hoer?: string; quellen: Quelle[]; bild?: Medium; ton?: Medium };
 export type Instrument = Basis & {

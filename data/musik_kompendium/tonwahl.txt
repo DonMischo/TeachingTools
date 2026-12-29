@@ -6,13 +6,12 @@ kontrabass|Jazz walking bass on double bass.oga|2.4|18|Gehender Bass, wie er im 
 gambe|Captaine Tobias Hume - Tobacco, No.3 The First Part of Ayres - The Musicall Humours1605.ogg|0|22|Tobias Hume: »Tobacco« von 1605|
 drehleier|HurdySample.ogg|0|20|Freies Spiel auf der Drehleier|
 nyckelharpa|August Bohlins polska - SMV - MMF7 0674 03.wav|5|20|Polska aus Schweden, gespielt für eine Forschungssammlung von Jan Ling|Svenskt visarkiv
-gitarre|Romanza española.ogg|0|22|Spanische Romanze|Alisa Gladyseva
+gitarre|Enrique Granados - danza espanola, op. 37, h. 142 - xii. arabesca.ogg|31.6|20|Enrique Granados: »Arabesca« aus den Spanischen Tänzen|William Riley (Musopen)
 mandoline|MandolinenDemo.ogg|0|20|Mandoline, die übrigen Instrumente kommen aus dem Computer|
 kantele|DIY kantele sample raw.ogg|0|20|Selbst gebaute Kantele mit fünf Saiten|
-zither|Zither solo from G'schichten aus dem Wienerwald Op.325.ogg|0|20|Zithersolo aus »G’schichten aus dem Wienerwald« von Johann Strauss|
 cembalo|Domenico Scarlatti - Allegretto - D minor.ogg|0|20|Domenico Scarlatti: Sonate in d-Moll|
 klavier|Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 01 Prelude No. 1 in C major, BWV 846.ogg|0|20|Johann Sebastian Bach: Präludium C-Dur|Kimiko Ishizaka
-blockfloete|Antonio Vivaldi - La tempesta di mare - 1.ogg|0|22|Antonio Vivaldi: Flötenkonzert C-Dur, RV 443|Jmfayard
+blockfloete|Adagio sonate rem Finger.ogg|3.7|20|Gottfried Finger: Adagio für Altblockflöte, das Cembalo ist elektronisch|
 querfloete|Bach - Partita For Solo Flute - Modern Flute - 1. Allemande.ogg|0|20|Johann Sebastian Bach: Allemande für Flöte allein|Scott Goff
 oboe|Ferling Oboe Study No 28 Aaron Hill.ogg|0|20|Wilhelm Ferling: Übungsstück für Oboe|Aaron Hill
 klarinette|B-Klarinette, Beeth 8.III.ogg|0|17|Ludwig van Beethoven: Stelle aus der 8. Sinfonie|
@@ -21,7 +20,7 @@ saxophon|CarelessLove-Julien Grandgagnage-tenorsax.oga|0|22|»Careless Love« au
 dudelsack|Skye Boat Song.ogg|0|20|»Skye Boat Song« auf schottischen Dudelsäcken|Clan Stewart Pipe Band
 trompete|Hejnal-Warszawski.ogg|0|20|Trompetenruf vom Schlossplatz in Warschau|
 tuba|Tuba-range-C-low.ogg|0|7|Tiefe Tonleiter auf der Tuba|
-orgel|Noël no10 Daquin.ogg|0|22|Louis-Claude Daquin: Weihnachtslied für Orgel, Nr. 10|Ashtar Moïra
+orgel|Mendelssohn organ sonata C minor op. 65 no. 2 Wolfram Syré.mp3|5|22|Felix Mendelssohn Bartholdy: Orgelsonate Nr. 2, auf einer digitalen Orgel mit den Klängen der Orgel von Poblet|Wolfram Syré
 akkordeon|Accordion registers.ogg|0|20|Dieselbe Oktave in fünf Registern des Akkordeons|
 mundharmonika|Wiener Tremolo Mundharmonika.ogg|0|18|Tremolo-Mundharmonika: Je zwei Zungen sind leicht verschieden gestimmt|Matthias Gruber
 pauke|Timpani F major triad.ogg|0|10|Dreiklang auf Pauken|
@@ -34,13 +33,11 @@ kastagnetten|Legend (Leyenda) performed by Michael Laucke.flac|0|22|Isaac Albén
 glasharmonika|Stars-GlassArmonica.ogg|2|20|»The Fixed Stars« auf der Glasharmonika|
 maultrommel|Lied - O du lieber Augustin - Wechselspieltechnik auf den Tönen A und E.wav|0|20|»O du lieber Augustin«, im Wechsel auf zwei Maultrommeln|Roland Bades
 harfe|Glissando Imprecision for 2 Harps.ogg|0|20|Kurzes Stück für zwei Harfen|
-oud|Samaii Hijaz Kar Kurdi (c. 1926).ogg|3|22|Samai, gespielt von Chahadé Saadé im Libanon um 1926|Chahadé Saadé (Oud), Odeon
-qanun|ArabicQanunSample.ogg|0|20|Freies Spiel auf dem Qanun|
+oud|Oud music by Andy R. Jordan 1V2 long.mp3|12.4|20|Freies Spiel auf der Oud|Andy R. Jordan
 darbuka|Darbuka.ogg|0|17|Darbuka aus Ägypten|
 saz|Saz (sonido del instrumento).ogg|0|20|Saz|
 kamantsche|Dokhtaran-e Quchan- دختران قوچان.ogg|0|22|»Dokhtaran-e Quchan«, Gesang und Kamantsche von einer Person|
 duduk|SERGO.TEL - April - duduk-improvisation2.ogg|0|22|Improvisation auf der Duduk|
-zurna|Hale Makame (1930).ogg|3|20|Emin Efendi spielt Zurna in einer Aufnahme von 1930|Emin Efendi, Polydor
 davul|Davul demo.ogg|0|18|Davul|
 becken|Cymbal sounds.ogg|0|18|Verschiedene Becken nacheinander|
 djembe|Djembe accompaniment.ogg|0|13|Begleitrhythmus auf der Djembe|
@@ -63,10 +60,8 @@ dizi|DiZi Chinese Flute Sample.ogg|0|17|Dizi|
 suona|Suona.ogg|0|20|Suona|
 koto|Koto performance.ogg|0|20|Koto mit 13 Saiten|
 shamisen|Shamisenwithvocals 2006.ogg|0|20|Shamisen mit Gesang|
-shakuhachi|Shikanotoone new.ogg|3|22|»Shika no Tōne« (Rufe der Hirsche), gespielt von Araki Kodō III.|Araki Kodō III. (1879–1935), Bearbeitung: Torsodog
 gayageum|Traditional gayageum play.ogg|0|20|Volkslied auf dem Gayageum|
 janggu|삼채.ogg|0|16|Rhythmus Samchae auf der Janggu|
-gender|Gender Wajang Selendero (1931).ogg|3|22|Gendèr für das Schattenspiel auf Bali, vor 1931 aufgenommen|Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)
 sasando|Sasando player from Kupang, East Nusa Tenggara.webm|10|20|Sasando-Spieler aus Oebelo bei Kupang|
 kulintang|Sinulog a Kamamatuan Ver. 1.ogg|0|20|»Sinulog a Kamamatuan«, ein Stück der Maguindanao, auf dem Kulintang|Philip Dominguez Mercurio
 ranat-ek|Thai classical music scale.ogg|0|7|Die sieben Stufen der thailändischen Leiter auf dem Ranat ek|
@@ -93,43 +88,28 @@ guiro|Guiro.ogg|0|6.5|Moderner Guiro aus Kunststoff|
 bongos|Bongo sound.wav|0|6|Bongos im Cumbia-Rhythmus|
 berimbau|Toque-de-angola.ogg|0|18|Rhythmus »Angola« auf dem Berimbau|
 bandoneon|Bandoneón.ogg|0|18|Bandoneon|
-gregorianik|Alma Redemptoris Mater.ogg|0|22|Marienlied »Alma Redemptoris Mater«|Rick Dechance
+gregorianik|Schola Gregoriana-Kyrie eleison.ogg|0|17.4|Kyrie eleison aus einer Vesper|Schola Gregoriana, Ołtarzew
 minnesang|A Chantar2.ogg|0|22|»A chantar« von der Comtessa de Dia (12. Jahrhundert)|
 oper|La Donna E Mobile Rigoletto.ogg|3|22|Enrico Caruso singt »La donna è mobile« von Giuseppe Verdi|Enrico Caruso
-sinfonie|Ludwig van Beethoven - symphony no. 5 in c minor, op. 67 - i. allegro con brio.ogg|0|22|Ludwig van Beethoven: 5. Sinfonie, Anfang|Skidmore College Orchestra, Musopen
+sinfonie|Ludwig van Beethoven - Symphonie 5 c-moll - 1. Allegro con brio.ogg|0|17.6|Ludwig van Beethoven: 5. Sinfonie, Anfang|Fulda Symphonic Orchestra, Leitung Simon Schindler
 kunstlied|InDerFremde.opus39.1.ogg|0|22|Robert Schumann: »In der Fremde«|
-walzer|Strauss, An der schönen blauen Donau.ogg|40|22|Johann Strauss: »An der schönen blauen Donau«|
+walzer|USAF Band Strauss Waltz Medley.ogg|10.2|20|Walzer von Johann Strauss (Sohn), hintereinander gespielt|US Air Force Strings
 polka|JennyLind.ogg|3|20|»Jenny Lind Polka«, gespielt von John Selleck in Kalifornien, 1939|John Selleck (Geige), Sidney Robertson Cowell (Aufnahme)
 flamenco|"La Farruca" interpretada por El Mochuelo - restaurado.wav|10|22|»La Farruca«, gesungen von El Mochuelo, von einem Wachszylinder|El Mochuelo
 rembetiko|1918SmyrnaMinore.ogg|3|22|Marika Papagika singt »Smyrneiko Minore«, 1918|Marika Papagika
 irish-trad|GalwaySession1.ogg|20|20|Session in einem Pub in Galway|
-arabische-kunstmusik|Art-song Maqam Sika (1931).ogg|3|22|Lied im Maqam Sika aus Ägypten, vor 1931 aufgenommen|Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)
-andalusi|Istikhbar zidan.ogg|3|22|Mahieddine Bachtarzi singt einen Istikhbar im Modus Zidan|Mahieddine Bachtarzi
 osmanische-kunstmusik|ملا عثمان الموصلي - غزل اصفهان Isfahan Gazel - Uthman al-Mosuli.ogg|3|22|Mulla Uthman al-Mawsili singt einen Gazel, begleitet von Tanburi Cemil Bey|Mulla Uthman al-Mawsili (1854–1923), Tanburi Cemil Bey
-persische-kunstmusik|Popular song (1931).ogg|3|22|Lied aus Persien, vor 1931 aufgenommen|Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)
-jeliya|Mako Diara, chanson laudative - Amenata Sako, chant solo.ogg|5|22|Preislied, gesungen von Amenata Sako. Aufgenommen 1931 bei der Kolonialausstellung in Paris, wo Menschen aus den Kolonien vorgeführt wurden|Amenata Sako
-hindustani|Ustad Abdul Karim Khan- Jamuna Ke Teer - Thumri in Raag Bhairvi.wav|5|22|Abdul Karim Khan singt einen Thumri im Raga Bhairavi|Abdul Karim Khan (1872–1937)
-karnatisch|Evvare Ramayya Nee Sari-Gangeyabhushani-Adi-Tyagaraja~Ramakrishnan Murthy-R K Shriramkumar-K Arun Prakash.wav|20|22|Ramakrishnan Murthy singt ein Stück von Tyagaraja|Ramakrishnan Murthy, R. K. Shriramkumar, K. Arun Prakash
+hindustani|Rag Des - NCERT.ogg|194.8|20|Raga Des aus einer indischen Lehrsendung|NCERT
 khoomei|Overtone singing sample.oga|0|20|Nur die Obertöne, gesungen von einem Wikimedia-Nutzer. Keine Aufnahme aus Tuwa|Kku
-pekingoper|Hsi-pi Tso fang Tsao (1931).ogg|3|22|Szene im Stil Xipi, vor 1931 aufgenommen|Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)
-gagaku|Koromogo-e (c. 1930).ogg|3|22|»Koromogae«, gespielt von der Hofmusikabteilung in Tokio, um 1930|Hofmusikabteilung des Kaiserhauses, Victor
-kabuki-musik|Naga-uta Urashima (1931).oga|3|22|Nagauta »Urashima«, vor 1931 aufgenommen|Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)
-pansori|Song Mangab - Jingukmyeongsan.ogg|3|22|Song Mangab singt 1934 »Jinguk Myeongsan«|Song Mangab
-gamelan-java|Gamelan Pelog Kinanti madumurti (1931).ogg|3|22|Javanisches Gamelan in Pelog, vor 1931 aufgenommen|Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)
-gamelan-bali|Gamelan Gong Lagu Kebiar (1931).ogg|3|22|Gong Kebyar auf Bali, vor 1931 aufgenommen|Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)
-piphat|Kham Hom - Sweet Words.ogg|3|22|»Kham Hom«: ein siamesisches Theaterensemble in Berlin, 1900 auf Wachs aufgenommen|Siamesisches Theaterensemble, Aufnahme: Carl Stumpf
 hula|Madam Alapai, Henry N. Clark - Aloha Oe.ogg|3|22|Madam Alapai und Henry Clark singen »Aloha ʻOe« von Königin Liliʻuokalani|Madam Alapai, Henry N. Clark
 spiritual-gospel|Swing Low, Sweet Chariot - Fisk Jubilee Singers (1909).mp3|3|22|Fisk Jubilee Singers: »Swing Low, Sweet Chariot«, 1909|Fisk Jubilee Singers
 blues|Blues No1 by Michael Huber.ogg|0|22|Blues für Klavier, Bass und Schlagzeug|
-jazz|Jelly Roll Morton and His Red Hot Peppers - Jungle Blues.oga|3|22|Jelly Roll Morton und seine Band: »Jungle Blues«, 1927|Jelly Roll Morton and His Red Hot Peppers
-country|SallieJohnson&BillyInTheLowground.ogg|3|22|Eck Robertson spielt zwei alte Tänze auf der Fiddle, 1922|Eck Robertson
 metal|Heavy rythmic pattern audio.ogg|0|7|Riff im Stil des Heavy Metal|
 soul-funk|Room reverb effect in a mix - longer funk example.ogg|0|20|Funk-Beispiel, erst trocken, dann mit Hall|
 disco-house|909 house pattern.ogg|0|9|House-Rhythmus aus der Roland TR-909|
 hip-hop|Cloud rap beat.ogg|0|10|Vier Takte Begleitung für Rap, ohne Stimme|
 reggae|LIVE DRUMS Reggae One-drop-half-time-pattern.ogg|0|20|Nur das Schlagzeug: Der Rhythmus heißt One Drop|
-capoeira-musik|Santa maria.ogg|0|20|Rhythmus »Santa Maria« auf drei Berimbaus|
-huayno|04 Peras peras.wav|0|20|Alejandro Huaman Quispe spielt die Harfe aus Cusco|
+huayno|La Ñusta - Huaynito - Velarde y Medina - Lima 23 Septiembre 1913.ogg|15.4|20|»La Ñusta«, aufgenommen 1913 in Lima|Rafael Velarde und Ángel Medina, Gitarre Emilio Sirvas
 reggaeton|Dembow Perreo, Classic Dembow, and Rich Dembow Beats.ogg|0|20|Drei Spielarten des Dembow-Rhythmus|
 bossa-nova|Bossa nova - tempo 80 à 160.ogg|5|20|Begleitung im Stil des Bossa nova|
 powwow|AUDIO First Nations Pow-Wow Drums and singers stereo.ogg|5|20|Trommel und Gesang bei einem öffentlichen Powwow in Wendake (Québec), 2022|
@@ -140,15 +120,9 @@ mittelalter|Breves dies hominis.ogg|0|22|»Breves dies hominis«, zugeschrieben 
 klassik|Divertimento in E-flat major - KV 113 - 2nd movement.oga|0|22|Wolfgang Amadeus Mozart: Divertimento KV 113|Tsumugi Orchestra, Leitung: Takashi Inoue
 romantik|Frederic Chopin - Opus 25 - Twelve Grand Etudes - c minor.ogg|0|20|Frédéric Chopin: Etüde in c-Moll|Martha Goldstein
 moderne|Debussy - Syrinx.ogg|0|22|Claude Debussy: »Syrinx« für Flöte allein, 1913|Sarah Bassingthwaighte
-jazz-zeit|Jelly Roll Kansas City Stomps.oga|3|22|Jelly Roll Morton: »Kansas City Stomps«, 1928|Jelly Roll Morton’s Red Hot Peppers
 al-andalus|Añafil.ogg|0|15|Añafil, eine lange gerade Trompete|
 kairo|Aldahre Kata Awsali (c. 1914).ogg|3|22|Munira al-Mahdiyya, um 1914|Munira al-Mahdiyya
 delhi-moguln|Gokul Gaav Ke Choriwa (1904).ogg|3|22|Fazal Hussain Khan in Lahore, 1904. Aus der Mogulzeit selbst gibt es keine Aufnahmen|Fazal Hussain Khan
-java-hoefe|Gamelan Slendro Sekar gadung (1931).oga|3|22|Javanisches Gamelan in Slendro, vor 1931 aufgenommen|Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)
-suedostasien-neuzeit|Udan mas (1931).ogg|3|22|»Udan Mas« (Goldregen), vor 1931 aufgenommen|Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)
-kolonialzeit-afrika|Munguenya, chant de travail - choeur des soldats landins, accompagnement de marimba.ogg|5|22|Arbeitslied mit Xylofonen. Gesungen von Soldaten aus Mosambik, aufgenommen 1931 bei der Kolonialausstellung in Paris|Unbekannte Musiker aus Mosambik
 tang|Guqin-Yangguan Sandie.ogg|0|22|»Yangguan Sandie«: Das Lied vertont ein Abschiedsgedicht der Tang-Zeit|
-edo|Shinnai Sekitori Senryonobori (1931).ogg|3|22|Erzählgesang im Shinnai-Stil mit Shamisen, vor 1931 aufgenommen|Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)
 posaune|Gustav Mahler - Trombone Solo from 3rd Symphony, 1st movement.ogg|0|22|Gustav Mahler: Posaunensolo aus der 3. Sinfonie, mit Orgel|Dennis Smith (Posaune), Martha Goldstein (Orgel)
 tama|The sound of the talking drum when its been played.ogg|0|20|Sprechende Trommel aus Nigeria|Bamidele S. Ajayi
-tar|Эшхамет (Саят-Нова). Армянская ашугская мелодия. Семен Каспаров (соло на таре).ogg|3|22|Melodie des Dichters Sayat Nova, auf der Tar gespielt von Semjon Kasparow, 1937|Semjon Kasparow

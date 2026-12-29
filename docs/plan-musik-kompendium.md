@@ -27,7 +27,7 @@ Eine Aufnahme oder ein Bild austauschen: Zeile in der Wahldatei ändern, `medien
 - Klassen: Selbstklinger, Fellklinger, Saitenklinger, Luftklinger, Stromklinger (`idio`, `membrano`, `chordo`, `aero`, `elektro`), darunter die Spielart (`art`).
 - Regionen: europa, nahost (»Nordafrika und Westasien«), afrika (»Afrika südlich der Sahara«), zentralasien, suedasien, ostasien, suedostasien, nordamerika, lateinamerika, ozeanien.
 - Rund 25 Begriffe (Schwebung, Maqam, Slendro und Pelog …, Liste am Ende von `ids.txt`) schreibt das Hauptmodell.
-- Ziel: `frontend/src/lib/musik/daten/*.json`; Medien in `frontend/public/musik/`, zusammen rund 34 MB (325 Bilder, 153 Aufnahmen).
+- Ziel: `frontend/src/lib/musik/daten/*.json`; Medien in `frontend/public/musik/`, zusammen rund 34 MB (325 Bilder, 139 Aufnahmen).
 
 - Belege zum Harmonie-Labor: Slendro- und Pelog-Mittelwerte bei Sethares, »Tuning, Timbre, Spectrum, Scale«, Kap. 10.4 (nach Surjodiningrat u. a.); Garlandias Einteilung der Zusammenklänge im lateinischen Text (fenyx.me, GARDMM).
 
@@ -43,7 +43,7 @@ Eine Aufnahme oder ein Bild austauschen: Zeile in der Wahldatei ändern, `medien
 ## Medien
 
 - Nur gemeinfrei, CC0, CC BY, CC BY-SA. Beim Ton Aufnahme und Komposition prüfen. Urheber, Lizenz und Quelle stehen am Eintrag, Kürzungen als »Ausschnitt«.
-- Weggelassen, weil die Freigabe der Aufnahme oder des Stücks nicht belegt ist: Marimba, Rubab, georgischer Gesang, Hymne der Qing, Laute, Cuíca, Veena, Harmonium. Ohne passendes freies Bild: Rubab, Gesang der Aka.
+- Weggelassen, weil die Freigabe der Aufnahme oder des Stücks nicht belegt ist: Marimba, Rubab, georgischer Gesang, Hymne der Qing, Laute, Cuíca, Veena, Harmonium. Seit 30.12.2026 auch: Zurna, Shakuhachi, Jeliya, Gendèr, Peking-Oper, Gamelan aus Zentraljava, Höfe auf Java, Gong Kebyar, Kolonialzeit, Gagaku, Pansori, Kabuki, Kroncong, Piphat. 21 weitere Aufnahmen wurden ersetzt; Belege in `musik-lizenzpruefung.md`. Alte Schallplatten nur, wenn sie vor 1923 erschienen sind: »PD-traditional« bei Commons gilt für die Melodie, nicht für die Aufnahme. Ohne passendes freies Bild: Rubab, Gesang der Aka.
 - Ton: MP3, meist 10 bis 22 Sekunden. ffmpeg fehlt auf dem Rechner; es lief in einem Wegwerf-Container (`python:3.12-slim-bookworm` plus `apt-get install ffmpeg`).
 - Wikimedia drosselt Einzelabfragen stark: bis 50 Titel je Abfrage bündeln und `retry-after` beachten. Texte lesen die Recherche-Agenten per WebFetch. User-Agent ohne Namen und Projekt; das vorhandene `commons-galerie.mjs` nennt das Projekt und passt deshalb nicht unverändert.
 
