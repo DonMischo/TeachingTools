@@ -1,0 +1,938 @@
+{
+ "hindustani": {
+  "auch": [
+   "Nordindische klassische Musik"
+  ],
+  "zeit": "seit etwa dem 12. Jahrhundert",
+  "kurz": "Die klassische Musik Nordindiens, die auf Ragas und Talas beruht und viel Raum für Improvisation lässt.",
+  "was": "Sie wird vor allem im Norden Indiens, in Pakistan und in Bangladesch gespielt. Ein Musiker entfaltet einen Raga, eine Melodie mit festen Regeln, und wird von einer Trommel im Rhythmus eines Talas begleitet. Wichtige Instrumente sind die [[sitar|Sitar]] und die [[tabla|Tabla]].",
+  "merkmale": [
+   "Ein Raga legt fest, welche Töne man auf- und absteigend spielen darf und welche besonders wichtig sind.",
+   "Ein Tala ist ein fester Rhythmuszyklus, der immer wieder von vorn beginnt.",
+   "Der Alap ist ein langsamer Anfang ohne festen Takt, in dem der Raga Schritt für Schritt entsteht.",
+   "Danach folgt ein festes Lied, das die [[tabla|Tabla]] oder die Pakhawaj-Trommel begleitet."
+  ],
+  "hintergrund": "Die Musik trennte sich im Mittelalter von der südindischen [[karnatisch|Karnatischen Musik]]. Im Mittelalter kamen persische Einflüsse durch Sufi-Komponisten dazu, etwa durch Amir Khusrau, dessen genaue Rolle Forschende noch streiten. Am Hof der Mogulherrscher, etwa bei Tansen, blühte die Musik auf. Vishnu Narayan Bhatkhande ordnete im frühen 20. Jahrhundert die Ragas in Gruppen und standardisierte die Notation. Die Grundlagen finden sich schon im alten Lehrbuch [[natyashastra|Natya Shastra]].",
+  "personen": [
+   {
+    "name": "Amir Khusrau",
+    "wer": "Dichter und Komponist (1253 bis 1325), Brückenfigur zwischen persischer und indischer Musik"
+   },
+   {
+    "name": "Tansen",
+    "wer": "Sänger am Hof des Mogulherrschers Akbar, im Dhrupad-Stil"
+   },
+   {
+    "name": "Vishnu Narayan Bhatkhande",
+    "wer": "ordnete die Ragas in Gruppen und standardisierte die Notation"
+   }
+  ],
+  "hoer": "Achte darauf, wie der Alap langsam beginnt und die Melodie Schritt für Schritt wächst, bevor die Trommel einsetzt.",
+  "verwandt": [
+   "karnatisch",
+   "qawwali",
+   "filmi"
+  ],
+  "quellen": [
+   {
+    "titel": "Hindustani classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hindustani_classical_music"
+   }
+  ]
+ },
+ "karnatisch": {
+  "auch": [
+   "Karnatik",
+   "Südindische klassische Musik"
+  ],
+  "zeit": "seit dem 16. Jahrhundert deutlich getrennt",
+  "kurz": "Die klassische Musik Südindiens, die vor allem auf dem Gesang aufbaut und feste Lieder namens Kriti kennt.",
+  "was": "Sie erklingt vor allem in Tamil Nadu, Karnataka, Kerala und Andhra Pradesh, oft in Konzerten gegen Eintritt. Der Gesang steht im Mittelpunkt, und die Instrumente ahmen ihn nach. Typisch sind eine Geige als Melodieinstrument, die [[mridangam|Mridangam]] als Trommel und die [[tanpura|Tambura]] als Dauerton.",
+  "merkmale": [
+   "Ein Raga legt fest, wie die Melodie steigt und fällt und welche Töne besonders betont werden.",
+   "Ein Tala ist ein fester Rhythmuszyklus, und die Musik kennt 108 davon.",
+   "Eine Kriti ist ein meist dreiteiliges Lied mit Pallavi, Anupallavi und Charana.",
+   "Bei der freien Improvisation verziert der Musiker die Melodie mit Gamakas, kleinen Schwingungen des Tons."
+  ],
+  "hintergrund": "Die Musik gilt als Erbe alter Hindu-Traditionen und wurde über Jahrhunderte vom Lehrer an den Schüler weitergegeben. Um 1660 legte Venkatamakhin das Melakarta-System fest, mit dem sich alle Ragas ordnen lassen. Königshöfe in Mysore, Travancore und Tanjore förderten die Musik im 18. und 19. Jahrhundert. Nach 1947 wurde sie zur Kunst für ein breites Publikum in großen Konzertsälen, im Gegensatz zur [[hindustani|Hindustanischen Musik]] im Norden.",
+  "personen": [
+   {
+    "name": "Purandara Dasa",
+    "wer": "gilt als Vater der Karnatischen Musik (1484 bis 1564) und führte das Lehrsystem ein"
+   },
+   {
+    "name": "Tyagaraja",
+    "wer": "Komponist (1767 bis 1847) aus der Dreieinigkeit der großen Meister"
+   },
+   {
+    "name": "Muthuswami Dikshitar",
+    "wer": "Komponist (1776 bis 1835) aus der Dreieinigkeit der großen Meister"
+   },
+   {
+    "name": "Syama Sastri",
+    "wer": "Komponist (1762 bis 1827) aus der Dreieinigkeit der großen Meister"
+   }
+  ],
+  "hoer": "Achte auf den Gesang, der die Melodie mit kleinen Verzierungen ausschmückt, während die Trommel den Rhythmus hält.",
+  "verwandt": [
+   "hindustani",
+   "qawwali"
+  ],
+  "quellen": [
+   {
+    "titel": "Carnatic music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Carnatic_music"
+   },
+   {
+    "titel": "Karnatische Musik (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Karnatische_Musik"
+   }
+  ]
+ },
+ "qawwali": {
+  "auch": [
+   "Sufi-Gesang"
+  ],
+  "zeit": "seit dem 13. Jahrhundert belegt",
+  "kurz": "Der Gesang der Sufi-Muslime in Pakistan und Nordindien, der mit Händeklatschen und Trommeln in religiöse Verzückung führen soll.",
+  "was": "Eine Gruppe aus acht bis neun Männern singt, ein Vorsänger führt, und ein Chor wiederholt die zentralen Verse. Ein Harmonium und die Trommeln [[tabla|Tabla]] und Dholak begleiten. Gespielt wird meist an den Schreinen sufischer Heiliger, besonders an deren Todestagen.",
+  "merkmale": [
+   "Der Vorsänger singt, der Chor antwortet mit den wichtigen Versen.",
+   "Alle klatschen den Rhythmus, und die Trommeln geben das Tempo vor.",
+   "Das Stück steigert sich langsam, oft mit Silbengesang (Sargam), und wird immer schneller.",
+   "Am Ende bricht das Stück meist abrupt ab."
+  ],
+  "hintergrund": "Qawwali ist im Sufismus verwurzelt, der islamischen Mystik, die Gott durch Gesang, Gebet und Ekstase nahe kommen will. Der Name leitet sich vom arabischen Wort für Äußerung ab. Im 13. Jahrhundert gilt Amir Khusrau als Begründer, der sich am Hof von Delhi auf indische [[hindustani|Ragas]] stützte. Anfangs war Instrumentalmusik untersagt, später kamen Instrumente wie das Harmonium hinzu.",
+  "personen": [
+   {
+    "name": "Amir Khusrau",
+    "wer": "Dichter und Musiker im 13. Jahrhundert, gilt als Begründer der Form"
+   },
+   {
+    "name": "Nusrat Fateh Ali Khan",
+    "wer": "bekanntester Qawwali-Sänger, machte die Musik international bekannt"
+   },
+   {
+    "name": "Abida Parveen",
+    "wer": "Sängerin und eine der bekanntesten Qawwali-Künstlerinnen"
+   },
+   {
+    "name": "Aziz Mian",
+    "wer": "Sänger, dessen Aufnahme eines Stücks über 115 Minuten dauert"
+   }
+  ],
+  "hoer": "Achte auf den Wechsel zwischen Vorsänger und Chor und darauf, wie das Tempo gegen Ende immer schneller wird.",
+  "verwandt": [
+   "hindustani",
+   "filmi"
+  ],
+  "quellen": [
+   {
+    "titel": "Qawwali (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Qawwali"
+   },
+   {
+    "titel": "Qawwali (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Qawwali"
+   }
+  ]
+ },
+ "bhangra": {
+  "auch": [
+   "Punjabi-Tanzmusik"
+  ],
+  "zeit": "seit den 1960er-Jahren",
+  "kurz": "Tanzmusik aus dem Punjab, die in Großbritannien zu einer eigenen Popmusik mit Dhol und Synthesizern wurde.",
+  "was": "Bhangra stammt aus dem Punjab im Nordwesten Indiens und Pakistans. Der [[dhol|Dhol]], eine große doppelseitige Trommel, gibt den Takt an, und die Tänzer hüpfen und schwingen die Arme. Heute mischen Bands Gesang auf Punjabi mit Gitarre, Schlagzeug und [[synthesizer|Synthesizern]].",
+  "merkmale": [
+   "Der Dhol hat zwei Felle: das dicke klingt tief, das dünne hoch.",
+   "Die Texte sind auf Punjabi und meist einfach gehalten, oft geht es um Liebe oder das Leben im Dorf.",
+   "Ein Lied hat meist vier Strophen, einen Refrain und instrumentale Zwischenteile.",
+   "Die Tänzer haben keine festen Schritte und bewegen sich locker."
+  ],
+  "hintergrund": "In den 1970er-Jahren experimentierten Einwanderer aus dem Punjab in Birmingham, Bradford und Leicester mit Folk und westlichen Instrumenten. Die Band Bhujhangy Group gründete sich 1971 in Birmingham. In den 1990er-Jahren mischten Künstler wie Apache Indian [[reggae|Reggae]] dazu, andere brachten [[hip-hop|Hip-Hop]] und Sampling ins Spiel. Ab 1989 lief die Musik auch im Radio des Asian Network.",
+  "personen": [
+   {
+    "name": "Bhujhangy Group",
+    "wer": "Band aus Birmingham, gegründet 1971, mit einem frühen großen Hit"
+   },
+   {
+    "name": "Alaap",
+    "wer": "gilt als erste große Bhangra-Band Großbritanniens, gegründet 1977"
+   },
+   {
+    "name": "Malkit Singh",
+    "wer": "einer der großen Stars des Genres mit seiner Band Golden Star"
+   },
+   {
+    "name": "Apache Indian",
+    "wer": "verband Bhangra in den 1990er-Jahren mit Dancehall-Reggae"
+   }
+  ],
+  "hoer": "Achte auf den Dhol, dessen schnelle Schläge das Tempo vorgeben und die Tänzer mitreißen.",
+  "verwandt": [
+   "filmi",
+   "hindustani"
+  ],
+  "quellen": [
+   {
+    "titel": "Bhangra (music) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bhangra_(music)"
+   },
+   {
+    "titel": "Bhangra (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Bhangra"
+   }
+  ]
+ },
+ "filmi": {
+  "auch": [
+   "Bollywood-Musik",
+   "Hindi-Filmmusik"
+  ],
+  "zeit": "seit dem Tonfilm 1931",
+  "kurz": "Die Lieder der indischen Hindi-Filme, die zum Film gehören wie die Handlung und der Tanz.",
+  "was": "Die Filme sind keine Musicals im westlichen Sinn, aber die Lieder sind fest eingebaut und gehören zur Geschichte. Professionelle Sänger nehmen die Lieder auf, und die Darsteller bewegen nur die Lippen dazu. Zur Besetzung gehören oft [[geige|Geigen]], [[tabla|Tabla]] und [[sitar|Sitar]], dazu kommen ausländische Instrumente.",
+  "merkmale": [
+   "Playback-Sänger nehmen die Lieder auf, die Schauspieler synchronisieren die Lippen.",
+   "Die Lieder gehören zum Film wie Dialog und Tanz.",
+   "Die Musik mischt klassische indische Ideen, Ghasel-Lyrik, Theatermusik und westlichen Pop.",
+   "Viele Stücke greifen bestehende Lieder auf und bearbeiten sie neu."
+  ],
+  "hintergrund": "Der erste Hindi-Tonfilm mit Liedern war Alam Ara aus dem Jahr 1931. Die Musik schöpft aus Urdu-Dichtung und Theatertraditionen. Später wurde sie stark von Disco beeinflusst, etwa durch R. D. Burman, und von [[qawwali|Qawwali]] geprägt. Die Sänger Mohammed Rafi, Asha Bhosle und Kishore Kumar prägten jahrzehntelang den Klang.",
+  "personen": [
+   {
+    "name": "Mohammed Rafi",
+    "wer": "Playback-Sänger, etwa im Film Gumnaam (1965)"
+   },
+   {
+    "name": "Asha Bhosle",
+    "wer": "Sängerin, unter anderem mit Dum Maro Dum (1971)"
+   },
+   {
+    "name": "Kishore Kumar",
+    "wer": "Sänger, unter anderem mit O Saathi Re (1978)"
+   },
+   {
+    "name": "R. D. Burman",
+    "wer": "Komponist, der Disco-Stücke in die Filmmusik brachte, etwa 1977"
+   }
+  ],
+  "hoer": "Achte darauf, wie ein Lied im Film mit einem Tanz verbunden ist und wie viele Stile darin zusammenkommen.",
+  "verwandt": [
+   "hindustani",
+   "qawwali",
+   "bhangra"
+  ],
+  "quellen": [
+   {
+    "titel": "Filmi (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Filmi"
+   }
+  ]
+ },
+ "khoomei": {
+  "auch": [
+   "Obertongesang"
+  ],
+  "zeit": "seit alter Zeit, UNESCO-Erbe seit 2009",
+  "kurz": "Ein Sänger summt einen tiefen Ton und formt dazu einen hohen Ton aus den Obertönen.",
+  "was": "Der Kehlgesang stammt aus Tuwa, einer Region in Zentralasien, und wird auch in der Mongolei und im Altai gesungen. Ein Sänger singt einen tiefen Grundton und bringt gleichzeitig [[oberton|Obertöne]] zum Klingen, sodass man zwei Töne hört. Die Tradition hängt eng mit dem Leben der Hirten in der Steppe zusammen.",
+  "merkmale": [
+   "Der Grundton bleibt als tiefer [[bordun|Bordun]] hörbar, darüber singt der Sänger eine Melodie.",
+   "Es gibt drei Stile: Khoomei klingt weich, Sygyt pfeift, Kargyraa klingt tief und fast knurrend.",
+   "Der Sänger formt Mund und Kehle, um einzelne Obertöne hervorzuheben.",
+   "Frauen durften lange nicht öffentlich singen, heute gibt es auch Frauenensembles."
+  ],
+  "hintergrund": "Der Kehlgesang ist sehr alt und hängt eng mit dem Leben der Hirten und ihrer Achtung vor der Natur zusammen. Sänger suchen oft Flüsse oder Steppen auf, wo der Klang weit trägt. Lange galt die Vorstellung, Frauen könnten unfruchtbar werden, wenn sie so singen, was ihnen das öffentliche Singen erschwerte. Der Gesang kommt ganz ohne Instrumente aus, nur mit der [[stimme|Stimme]]. 2009 kam er auf die UNESCO-Liste des immateriellen Kulturerbes.",
+  "personen": [
+   {
+    "name": "Valentina Salchak",
+    "wer": "trat 1979 öffentlich mit Kehlgesang auf"
+   },
+   {
+    "name": "Huun-Huur-Tu",
+    "wer": "Gruppe aus Tuwa, gegründet 1992, bekannt für Kehlgesang"
+   },
+   {
+    "name": "Kaigal-ool",
+    "wer": "Sänger des Kargyraa-Stils"
+   }
+  ],
+  "hoer": "Achte auf den tiefen, brummenden Grundton, über dem plötzlich eine hohe, pfeifende Melodie erklingt.",
+  "verwandt": [
+   "qawwali",
+   "pansori"
+  ],
+  "quellen": [
+   {
+    "titel": "Tuvan throat singing (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tuvan_throat_singing"
+   },
+   {
+    "titel": "Obertongesang (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Obertongesang"
+   }
+  ]
+ },
+ "pekingoper": {
+  "auch": [
+   "Jingju"
+  ],
+  "zeit": "seit etwa 1790 belegt",
+  "kurz": "Chinesisches Musiktheater, in dem Gesang, Sprechen, Tanz und Kampfkunst zu einer Geschichte zusammenkommen.",
+  "was": "Die Oper entstand in den Provinzen Anhui, Hubei und Shaanxi und ist nach der Hauptstadt Peking benannt. Ein kleines Orchester mit [[erhu|Erhu]], Suona und vielen Gongs und Becken begleitet die Darsteller. Die Melodien beruhen meist auf der [[pentatonik|Pentatonik]]. Oft führt die Jinghu, eine kleine hohe Verwandte der Erhu.",
+  "merkmale": [
+   "Es gibt vier Hauptrollen: Sheng (Männer), Dan (Frauen), Jing (Männer mit bemaltem Gesicht) und Chou (Clowns).",
+   "Gesang und gesprochene Erzählung wechseln sich ab, im Gesang zeigen sich die Gefühle.",
+   "Die [[becken|Becken]] erzeugen an- und abschwellende Klangbögen.",
+   "Die Bewegungen sind rund und stilisiert, und Requisiten gibt es nur wenige."
+  ],
+  "hintergrund": "1790 holten kaiserliche Beamte junge Darsteller aus den Dörfern nach Peking, zum 80. Geburtstag des Kaisers Qianlong. Die Oper blühte im 19. Jahrhundert, und Mei Lanfang belebte sie in den 1920er-Jahren neu. Während der Kulturrevolution von 1966 bis 1976 waren traditionelle Opern verboten, nur acht neue Stücke durften gespielt werden. Die Musik ist eng mit der [[qing|Qing-Zeit]] verbunden, in der sie entstand.",
+  "personen": [
+   {
+    "name": "Mei Lanfang",
+    "wer": "Darsteller der Dan-Rollen (1894 bis 1961), belebte die Oper in den 1920er-Jahren neu"
+   },
+   {
+    "name": "Cheng Changgeng",
+    "wer": "Darsteller aus Anhui (1811 bis 1880), bekannt für die Rolle des Wu Zixu"
+   },
+   {
+    "name": "Cheng Yanqiu",
+    "wer": "Darsteller der Dan-Rollen mit eigenem Gesangsstil"
+   }
+  ],
+  "hoer": "Achte auf das scharfe Zusammenspiel von Becken und Gongs, das die Szene vorantreibt.",
+  "verwandt": [
+   "gagaku",
+   "kabuki-musik"
+  ],
+  "quellen": [
+   {
+    "titel": "Peking opera (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Peking_opera"
+   },
+   {
+    "titel": "Peking-Oper (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Peking-Oper"
+   }
+  ]
+ },
+ "gagaku": {
+  "auch": [
+   "Hofmusik Japans"
+  ],
+  "zeit": "seit dem Jahr 701 belegt",
+  "kurz": "Die alte Hofmusik Japans, die aus China und Korea stammt und bis heute gespielt wird.",
+  "was": "Gagaku ist die Hofmusik des japanischen Kaiserhauses und wird sehr langsam gespielt. Die Melodie tragen Blasinstrumente wie die Hichiriki, darüber schweben die Klänge der [[sho|Shō]]. Die [[biwa]] und das [[koto]] spielen Muster, die den Takt gliedern, und die [[taiko|Taiko]] betont große Abschnitte.",
+  "merkmale": [
+   "Alle Stücke sind langsam, die Melodie tragen Blasinstrumente oder Stimmen.",
+   "Die Yo-Skala ist eine Fünftonleiter mit besonderen Abständen.",
+   "Oft wird aus dem Gedächtnis gespielt, Noten spielen eine kleinere Rolle.",
+   "Die Tänze des Bugaku werden ohne Saiteninstrumente begleitet."
+  ],
+  "hintergrund": "Das Wort Gagaku heißt übersetzt ungefähr »elegante Musik« und taucht 701 auf, als der Kaiserhof ein Musikamt gründete. Die Musik stammt aus der [[tang|Tang-Zeit]] in China, und Musik aus Korea floss ebenfalls ein. In der [[heian|Heian-Zeit]] um das 10. Jahrhundert entstand die Form, die heute bekannt ist. Nach 1873 durfte jeder Musikunterricht nehmen, und 2009 wurde Gagaku in die UNESCO-Liste aufgenommen.",
+  "personen": [
+   {
+    "name": "Toyotomi Hideyoshi",
+    "wer": "verbesserte im späten 16. Jahrhundert die Lage der Musikersippen durch Lehen"
+   },
+   {
+    "name": "Kaiserliche Musiker aus drei Sippen",
+    "wer": "stammen aus Osaka, Kyoto und Nara und spielen heute im Musikensemble des Kaiserpalasts"
+   }
+  ],
+  "hoer": "Achte auf die langsamen Töne der Shō, die wie eine Orgel über der Melodie schweben.",
+  "verwandt": [
+   "pekingoper",
+   "kabuki-musik"
+  ],
+  "quellen": [
+   {
+    "titel": "Gagaku (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gagaku"
+   },
+   {
+    "titel": "Gagaku (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Gagaku"
+   }
+  ]
+ },
+ "kabuki-musik": {
+  "auch": [
+   "Kabuki-Musik"
+  ],
+  "zeit": "seit dem Jahr 1603 belegt",
+  "kurz": "Die Musik des japanischen Kabuki-Theaters, die mit Shamisen, Trommeln und Gesang die Stimmung macht.",
+  "was": "Kabuki ist japanisches Theater, das in Kyoto begann und in Edo (Tokio) besonders beliebt wurde. Die Musik sitzt hinter einem Bambusvorhang und begleitet die Bühne mit gesungenen Stücken und Erzählung. Das wichtigste Instrument ist das [[shamisen|Shamisen]], dazu kommen [[taiko|Taiko]]-Trommeln und Flöten.",
+  "merkmale": [
+   "Nagauta ist ein Gesang mit Shamisen, der für Tanzstücke entwickelt wurde.",
+   "Die Narimono-Instrumente, also Trommeln und Flöte, bauen die Stimmung einer Szene auf.",
+   "Manche Stücke verlangen, dass die Schauspieler selbst ein Instrument spielen.",
+   "Edo-Kabuki gilt als prunkvoll, der Kamigata-Stil aus Kyoto und Osaka als natürlicher."
+  ],
+  "hintergrund": "Die Geschichte des Kabuki begann 1603, als Izumo no Okuni mit einer Tanztruppe in Kyoto auftrat. 1629 verbot die Regierung den Frauen die Bühne, danach spielten nur noch Männer. Männer, die Frauenrollen spielen, heißen Onnagata. Zum Vergleich: Die alte Hofmusik war das [[gagaku|Gagaku]], das davon getrennt blieb.",
+  "personen": [
+   {
+    "name": "Izumo no Okuni",
+    "wer": "frühere Schreinjungfrau, die das Kabuki 1603 in Kyoto begründete"
+   },
+   {
+    "name": "Ichikawa Danjūrō",
+    "wer": "Name einer bekannten Schauspielerfamilie des Kabuki"
+   }
+  ],
+  "hoer": "Achte darauf, wie das Shamisen die Stimmung einer Szene wechselt, etwa wenn ein Tanzstück beginnt.",
+  "verwandt": [
+   "gagaku",
+   "pekingoper"
+  ],
+  "quellen": [
+   {
+    "titel": "Kabuki (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kabuki"
+   },
+   {
+    "titel": "Kabuki (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Kabuki"
+   }
+  ]
+ },
+ "pansori": {
+  "auch": [
+   "Pansori-Erzählgesang"
+  ],
+  "zeit": "seit dem späten 17. Jahrhundert",
+  "kurz": "Ein Erzählgesang aus Korea, bei dem ein Sänger allein eine lange Geschichte vorträgt und ein Trommler begleitet.",
+  "was": "Pansori stammt vermutlich aus der Region Jeolla im Süden Koreas. Ein einzelner Sänger, der Gwangdae, steht mit einem Fächer und erzählt manchmal fünf bis sechs Stunden lang. Der Trommler, der Gosu, sitzt am Boden und spielt die Fasstrommel Buk, die den Verlauf der Geschichte bestimmt.",
+  "merkmale": [
+   "Gesang (Sori) wechselt mit gesprochener Erzählung (Aniri).",
+   "Der Trommler deutet die Rhythmen an, und das Publikum ruft lobende Zurufe (Chuimsae).",
+   "Es gibt zwei Stile: das schnelle Dongpyeonje und das getragene Seopyeonje.",
+   "Fünf Geschichten sind überliefert, darunter Chunhyangga."
+  ],
+  "hintergrund": "Pansori entstand vermutlich im späten 17. Jahrhundert, der früheste sichere Beleg ist ein Text von 1754. Im 20. Jahrhundert ging die Beliebtheit zurück, unter anderem wegen der japanischen Zensur und des Koreakriegs. Missionare veranlassten, derbe Passagen zu streichen. Seit 2003 zählt die UNESCO Pansori zu den Meisterwerken des mündlichen und immateriellen Erbes.",
+  "personen": [
+   {
+    "name": "Park Dong-jin",
+    "wer": "Meistersänger, trug ab 1968 ganze Stücke in voller Länge vor"
+   },
+   {
+    "name": "Song Man-gap",
+    "wer": "berühmter Sänger der Zeit um 1900, von ihm gibt es frühe Aufnahmen"
+   }
+  ],
+  "hoer": "Achte darauf, wie der Sänger zwischen Singen und Erzählen wechselt und wie das Publikum mit Rufen antwortet.",
+  "verwandt": [
+   "khoomei",
+   "qawwali"
+  ],
+  "quellen": [
+   {
+    "titel": "Pansori (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Pansori"
+   },
+   {
+    "titel": "Pansori (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Pansori"
+   }
+  ]
+ },
+ "samulnori": {
+  "auch": [
+   "Samul nori",
+   "Pungmul und Samulnori"
+  ],
+  "zeit": "seit 1978",
+  "kurz": "Ein Quartett mit vier Schlaginstrumenten, das die Bauernmusik Pungmul für die Bühne neu gestaltet.",
+  "was": "Samulnori stammt aus Korea, und der Name bezieht sich auf die vier Instrumente. Vier Musiker sitzen und spielen zwei Gongs, eine Sanduhrtrommel [[janggu|Janggu]] und die große Fasstrommel Buk. Anders als beim Pungmul wird nicht getanzt, und die Musiker stehen im Mittelpunkt.",
+  "merkmale": [
+   "Der kleine Gong Kkwaenggwari führt oft und steht für den Blitz.",
+   "Die Janggu-Trommel gibt den Ton an, und ihr Spieler bestimmt den Rhythmus.",
+   "Der große Gong Jing klingt dumpf und steht für den Wind, die Buk-Trommel bildet das Fundament.",
+   "Das Stück Samdo Seolchanggo beginnt langsam und wird zum Ende hin immer schneller."
+  ],
+  "hintergrund": "Die Gruppe wurde im Februar 1978 unter der Leitung von Kim Duk-soo in Seoul gegründet, nach dem Vorbild des Pungmul, der traditionellen Bauernmusik. Nach Kim Duk-soos späterer Aussage hing die Bühne im Innenraum mit den politischen Verhältnissen unter Park Chung Hee zusammen, weil große öffentliche Versammlungen eingeschränkt waren. Die Gruppe wurde weltweit bekannt.",
+  "personen": [
+   {
+    "name": "Kim Duk-soo",
+    "wer": "Gründer und künstlerischer Leiter von Samulnori"
+   },
+   {
+    "name": "Kim Yong-bae",
+    "wer": "Mitglied des ursprünglichen Quartetts"
+   },
+   {
+    "name": "Wolfgang Puschnig",
+    "wer": "Musiker, der Samulnori mit Jazz verbindet"
+   }
+  ],
+  "hoer": "Achte darauf, wie die vier Instrumente sich abwechseln und einander antworten.",
+  "verwandt": [
+   "gamelan-java",
+   "bhangra"
+  ],
+  "quellen": [
+   {
+    "titel": "Samul nori (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Samul_nori"
+   },
+   {
+    "titel": "Samulnori (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Samulnori"
+   }
+  ]
+ },
+ "city-pop": {
+  "auch": [
+   "City Pop"
+  ],
+  "zeit": "seit Mitte der 1970er-Jahre",
+  "kurz": "Japanischer Pop der 1970er und 1980er, der städtisch klingen soll und viele Stile aus den USA aufgreift.",
+  "was": "City Pop entstand Mitte der 1970er-Jahre in Japan und erreichte seinen Höhepunkt in den 1980er-Jahren. Die Musik klingt mal nach Funk, mal nach Disco oder Softrock. Viele Künstler orientierten sich eher an amerikanischer Musik als an japanischer Tradition, und typisch sind [[synthesizer|Synthesizer]].",
+  "merkmale": [
+   "Funk, Disco und Softrock mischen sich, dazu kommen Jazz-Akkorde.",
+   "Manche Songs haben karibische, Latin- oder tropische Klänge.",
+   "Synthesizer wie der Yamaha CS-80 und die Drum-Maschine Roland TR-808 prägen den Klang.",
+   "Der Stil wurde später über Musik-Blogs und YouTube neu entdeckt."
+  ],
+  "hintergrund": "Der Begriff wurde Ende der 1970er-Jahre von Plattenfirmen und Musikmagazinen verwendet, die genaue Abgrenzung ist umstritten. Die Musik nahm viel von [[disco-house|Disco]] und Funk auf. Anders als City Pop bezeichnet J-Pop seit den 1990er-Jahren fast die gesamte Popmusik Japans. Im 21. Jahrhundert wurde City Pop über Vaporwave und Future Funk wiederentdeckt.",
+  "personen": [
+   {
+    "name": "Tatsuro Yamashita",
+    "wer": "einer der erfolgreichsten Künstler des Genres, oft als König des City Pop bezeichnet"
+   },
+   {
+    "name": "Mariya Takeuchi",
+    "wer": "Sängerin, bekannt durch Plastic Love (1984)"
+   },
+   {
+    "name": "Taeko Ohnuki",
+    "wer": "Sängerin, zuvor Mitglied der Gruppe Sugar Babe (1973 bis 1976)"
+   }
+  ],
+  "hoer": "Achte auf die weichen Synthesizer-Klänge, die den Stil so unverwechselbar machen.",
+  "verwandt": [
+   "k-pop",
+   "soul-funk"
+  ],
+  "quellen": [
+   {
+    "titel": "City pop (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/City_pop"
+   },
+   {
+    "titel": "J-Pop (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/J-Pop"
+   }
+  ]
+ },
+ "k-pop": {
+  "auch": [
+   "Koreanischer Pop"
+  ],
+  "zeit": "seit den frühen 1990er-Jahren",
+  "kurz": "Popmusik aus Südkorea mit synchronen Tänzen, Idol-Gruppen und Songs in mehreren Sprachen.",
+  "was": "K-Pop kommt aus Südkorea und mischt Pop, Rock, Hip-Hop, R&B und elektronische Musik. Die Gruppen tanzen synchron, und ihre Mitglieder heißen Idole. Viele Songs entstehen mit westlichen Songwritern, und typisch sind [[synthesizer|Synthesizer]] und [[drumcomputer|Drumcomputer]].",
+  "merkmale": [
+   "Synchrone Choreografien, Formationswechsel und Point-Tanz gehören dazu.",
+   "Mehrsprachige Songs sind verbreitet, englische Titel und Künstlernamen sind häufig.",
+   "Synthesizer, Hip-Hop und Rock werden zu einem Klang gemischt.",
+   "Die Mitglieder der Gruppen werden über Jahre trainiert, bevor sie auftreten."
+  ],
+  "hintergrund": "Die Musik entstand in den 1990er-Jahren als Jugendkultur. Seo Taiji and Boys, mit dem Debüt 1992, gelten als Wendepunkt, weil sie [[hip-hop|Hip-Hop]], [[techno|Techno]] und Rock mischten. Ab Mitte der 1990er-Jahre bildete sich das Idol-System, bei dem große Agenturen Kinder früh unter Vertrag nehmen. Kritiker sprechen von strengen Verträgen, hohem Druck und Kommerzialisierung.",
+  "personen": [
+   {
+    "name": "Seo Taiji and Boys",
+    "wer": "Debüt 1992, gelten als Wendepunkt des K-Pop"
+   },
+   {
+    "name": "BTS",
+    "wer": "eine der bekanntesten Gruppen, Erfolge 2019"
+   },
+   {
+    "name": "Blackpink",
+    "wer": "eine der bekanntesten Gruppen, Erfolge 2019"
+   },
+   {
+    "name": "Girls' Generation",
+    "wer": "eine der Gruppen der 2000er und 2010er"
+   }
+  ],
+  "hoer": "Achte auf die Tänze, bei denen sich alle Mitglieder im gleichen Moment bewegen.",
+  "verwandt": [
+   "city-pop",
+   "hip-hop",
+   "soul-funk"
+  ],
+  "quellen": [
+   {
+    "titel": "K-pop (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/K-pop"
+   },
+   {
+    "titel": "K-Pop (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/K-Pop"
+   }
+  ]
+ },
+ "gamelan-java": {
+  "auch": [
+   "Gamelan",
+   "Javanisches Gamelan"
+  ],
+  "zeit": "älteste Ensembles aus dem 12. Jahrhundert",
+  "kurz": "Ein Orchester aus Gongs, Metallophonen und Trommeln, das am Hof von Java zu Tanz und Theater gehört.",
+  "was": "Gamelan ist die Ensemblemusik der Javaner, Sundanesen und Balinesen in Indonesien und besteht vor allem aus Schlaginstrumenten. Ein Ensemble hat Gongs, Metallophone wie den [[saron|Saron]] und die [[gender|Gendèr]], dazu die Trommel [[kendang|Kendang]] und die [[suling|Suling]]-Flöte. Es begleitet Hoftänze, Schattenspiele und Rituale.",
+  "merkmale": [
+   "Slendro hat fünf Töne in der Oktave mit großen Abständen.",
+   "Pelog hat sieben Töne mit ungleichen Abständen.",
+   "Jedes Ensemble ist anders gestimmt, daher klingt jedes Gamelan eigen.",
+   "Die Gongs gliedern die Musik in Abschnitte, das nennt man Colotomy."
+  ],
+  "hintergrund": "Der Name kommt vom javanischen Wort gamel für das Anschlagen mit einem Schlegel. Das älteste Bild eines Ensembles ist ein Relief des Borobudur aus dem 8. Jahrhundert. Im Majapahit-Reich wurden die Instrumente weiterentwickelt, und das Nagarakretagama von 1365 erwähnt Gamelan. Auf Bali entstand später der [[gamelan-bali|Gamelan Gong Kebyar]].",
+  "personen": [
+   {
+    "name": "Sang Hyang Guru",
+    "wer": "nach der Mythologie der Erfinder des Gongs"
+   },
+   {
+    "name": "Thomas Stamford Raffles",
+    "wer": "britischer Kolonialbeamter, beschrieb das Gamelan 1817 in »The History of Java«"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Gongs das Stück in Abschnitte teilen und die Melodie sich zwischen ihnen entfaltet.",
+  "verwandt": [
+   "gamelan-bali",
+   "samulnori"
+  ],
+  "quellen": [
+   {
+    "titel": "Gamelan (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gamelan"
+   }
+  ]
+ },
+ "gamelan-bali": {
+  "auch": [
+   "Kebyar-Gamelan"
+  ],
+  "zeit": "seit dem frühen 20. Jahrhundert",
+  "kurz": "Ein balinesisches Gamelan-Orchester, dessen Musik für plötzliche Wechsel von Tempo und Lautstärke bekannt ist.",
+  "was": "Gamelan Gong Kebyar stammt aus Bali in Indonesien und begleitet hinduistische Zeremonien, etwa die jährlichen Tempelfeste. Der Klang kommt von vielen Metallophonen, Gongs und Kesselgongs. Dazu spielen Trommeln wie die [[kendang|Kendang]] und die Bambusflöte [[suling|Suling]].",
+  "merkmale": [
+   "Der Name heißt sinngemäß aufflammen oder aufbrechen und meint die plötzlichen Wechsel.",
+   "Die Musik nutzt die Fünf-Ton-Skala pelog selisir und ist voller Synkopen.",
+   "Mehrere Spieler verschränken die Melodie in sogenannten Kotekan-Mustern.",
+   "Paarweise gestimmte Instrumente klingen leicht verschoben, so entsteht ein Schwebungsklang."
+  ],
+  "hintergrund": "Das Ensemble ist im Norden Balis im frühen 20. Jahrhundert belegt. Die erste öffentliche Aufführung fand im Dezember 1915 bei einem Wettbewerb in Jagaraga statt. Die niederländischen Kolonialherren förderten solche Wettbewerbe bis zum Zweiten Weltkrieg. Das javanische Gamelan kennt man [[gamelan-java|aus Zentraljava]].",
+  "personen": [
+   {
+    "name": "I Nyoman Windha",
+    "wer": "balinesischer Musiker und Komponist"
+   },
+   {
+    "name": "Michael Tenzer",
+    "wer": "Komponist und Forscher, schrieb ein Standardwerk über Gong Kebyar"
+   }
+  ],
+  "hoer": "Achte auf die plötzlichen Wechsel von schnell zu langsam und von laut zu leise, die das Stück antreiben.",
+  "verwandt": [
+   "gamelan-java",
+   "samulnori"
+  ],
+  "quellen": [
+   {
+    "titel": "Gamelan gong kebyar (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gamelan_gong_kebyar"
+   }
+  ]
+ },
+ "piphat": {
+  "auch": [
+   "Pi Phat",
+   "Phinphat"
+  ],
+  "zeit": "Herkunft nicht genau datiert",
+  "kurz": "Das bekannteste Ensemble der klassischen thailändischen Musik, das vor allem aus Schlaginstrumenten besteht.",
+  "was": "Ein Piphat-Ensemble hat mindestens sechs Instrumente und spielt vor allem auf Perkussion. Die Standardbesetzung umfasst eine Kegeloboe, das Xylophon [[ranat-ek|Ranat Ek]] und einen Buckelgongkreis. Dazu kommen Becken und zwei Fasstrommeln, die den Takt halten.",
+  "merkmale": [
+   "Die kleine Besetzung hat sechs Instrumente, die großen Ensembles bis zu 14 Musiker.",
+   "Das Ranat Thum klingt tiefer als das Ranat Ek, der Khong Wong Lek heller als der große Gongkreis.",
+   "Das Becken Ching gibt den Hauptpuls an, die Trommel Taphon den Nebenpuls.",
+   "Die Mon-Variante nutzt einen eigenen Gongkreis, den Khong Mon."
+  ],
+  "hintergrund": "Früher hieß das Ensemble Phinphat. Die Musik begleitet höfische und religiöse Zeremonien sowie Tänze wie das Maskenspiel Khon. 1900 nahm der Forscher Carl Stumpf ein Ensemble einer Gastgruppe in Berlin auf. Die königliche Variante für Trauerfeiern wurde 1995 nach jahrelanger Pause wieder eingeführt. Ähnliche Ensembles mit Buckelgongs gibt es auch in Laos und Myanmar, [[gamelan-java|etwa das Gamelan aus Zentraljava]] in Indonesien.",
+  "personen": [
+   {
+    "name": "Carl Stumpf",
+    "wer": "Forscher, der das Ensemble 1900 in Berlin auf Phonogramme aufnahm"
+   }
+  ],
+  "hoer": "Achte auf den hellen Klang des Gongkreises und das tiefere Xylophon, das darunter liegt.",
+  "verwandt": [
+   "gamelan-java",
+   "gamelan-bali"
+  ],
+  "quellen": [
+   {
+    "titel": "Piphat (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Piphat"
+   },
+   {
+    "titel": "Pi Phat (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Piphat"
+   }
+  ]
+ },
+ "mor-lam": {
+  "auch": [
+   "Lam-Gesang"
+  ],
+  "zeit": "Herkunft nicht genau datiert",
+  "kurz": "Ein schneller Gesangsstil aus Laos und dem Isan in Nordostthailand, begleitet von der Mundorgel Khaen.",
+  "was": "Mor Lam ist eine Gesangsform aus Laos, die auch im Isan, dem Nordosten Thailands, beliebt ist. Ein Sänger singt schnell und oft humorvoll, begleitet vom [[khaen|Khaen]], einer Mundorgel aus Bambus, und der kleinen Laute Phin. Aufgeführt wird bei Festen, Tempelfesten, Beerdigungen und Hochzeiten.",
+  "merkmale": [
+   "Die Melodie passt sich an die Tonhöhe der Wörter an, der Gesang ist schnell und stakkatoartig.",
+   "Die Khaen spielt die Melodie und kann durch Zirkularatmung einen [[bordun|Bordun]] halten.",
+   "Die Phin ist eine kleine gezupfte Laute.",
+   "Typische Themen sind unerwiderte Liebe, oft mit Humor, und das harte Leben auf dem Land."
+  ],
+  "hintergrund": "Mo bedeutet Meister, Lam ist eine Gesangsweise: Mor Lam ist also auch der Ehrentitel der Sängerinnen und Sänger. Bei großen Shows treten mehrere Sänger, eine Tanzgruppe und Komiker auf, und die Dialoge mit dem Publikum folgen dem Prinzip [[ruf-antwort|Ruf und Antwort]]. Das Fernsehen machte Mor Lam in den späten 1970er-Jahren national bekannt.",
+  "personen": [],
+  "hoer": "Achte auf das schnelle, fast gesprochene Singen und die Khaen, die im Hintergrund einen gleichbleibenden Ton hält.",
+  "verwandt": [
+   "dangdut",
+   "kroncong"
+  ],
+  "quellen": [
+   {
+    "titel": "Mor lam (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Mor_lam"
+   }
+  ]
+ },
+ "kroncong": {
+  "auch": [
+   "Keroncong"
+  ],
+  "zeit": "seit dem 16. Jahrhundert, als Genre um 1880",
+  "kurz": "Ein Musikstil aus Indonesien mit portugiesischen Wurzeln, bei dem Ukulelen und Cello beschwingt zusammenspielen.",
+  "was": "Kroncong stammt aus Indonesien und hat portugiesische Wurzeln, die bis ins 16. Jahrhundert reichen. Zwei kleine Ukulelen, Cello, Gitarre und Geige bilden meist die Begleitung. Die Melodie trägt eine Singstimme, die langsam singt und lange Töne hält.",
+  "merkmale": [
+   "Zwei Ukulelen, Cak und Cuk, spielen Akkorde und Läufe, die ineinandergreifen.",
+   "Die Begleitung steht überwiegend in Dur und klingt beschwingt.",
+   "Cello und Kontrabass spielen meist gezupft.",
+   "Vorläufer ist das portugiesische Cavaquinho, aus dem sich die Ukulelen entwickelten."
+  ],
+  "hintergrund": "Der Stil entstand im 16. Jahrhundert auf Java und in Ostindonesien, als portugiesische Seefahrer Instrumente und Lieder mitbrachten. Oft hört man eine Ähnlichkeit mit dem portugiesischen [[fado|Fado]] heraus. Als eigenständiges Genre etablierte er sich um 1880, zuerst bei den unteren Schichten. Später übernahm ihn die Oberschicht. Die Theatergruppe Komedie Stamboel nutzte zwischen 1891 und 1903 kroncongartige Zwischenspiele.",
+  "personen": [
+   {
+    "name": "Gesang",
+    "wer": "schrieb 1940 das berühmte Lied »Bengawan Solo«"
+   },
+   {
+    "name": "Waldjinah",
+    "wer": "bekannte Sängerin des Kroncong"
+   },
+   {
+    "name": "Ismail Marzuki",
+    "wer": "Komponist vieler bekannter Lieder aus der Zeit der Unabhängigkeit"
+   }
+  ],
+  "hoer": "Achte auf die beiden Ukulelen, deren ineinandergreifendes Spiel an ein Gamelan erinnert.",
+  "verwandt": [
+   "dangdut",
+   "gamelan-java"
+  ],
+  "quellen": [
+   {
+    "titel": "Kroncong (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kroncong"
+   },
+   {
+    "titel": "Kroncong (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Kroncong"
+   }
+  ]
+ },
+ "dangdut": {
+  "auch": [
+   "Dangdut-Musik"
+  ],
+  "zeit": "seit Ende der 1960er-Jahre",
+  "kurz": "Die beliebteste Tanzmusik Indonesiens, die indische Filmmusik, malaiische Musik und Rock verbindet.",
+  "was": "Dangdut entstand auf Java in Indonesien und gilt heute als dessen beliebteste Musikrichtung. Der Name ahmt den Klang der Trommel nach, die [[tabla|Tabla]] oder Gendang heißt. Eine Gruppe besteht aus einem Leadsänger und vier bis acht Musikern, dazu kommen [[suling|Suling]]-Flöte, E-Gitarre und Synthesizer.",
+  "merkmale": [
+   "Der Vierertakt betont den ersten Schlag leicht und den vierten stark.",
+   "Die Texte handeln meist von Liebe, Leid und Alltag, daneben gibt es religiösen Dangdut.",
+   "Indische Einflüsse prägen Harmonie und Beat, moderne Varianten mischen House und R&B dazu.",
+   "Wegen moralischer Fragen im islamischen Indonesien ist die Musik umstritten."
+  ],
+  "hintergrund": "Die Wurzeln reichen in die Kolonialzeit, denn der Stil nahm den [[kroncong|Kroncong]], arabische Gambus-Musik und niederländische Marschmelodien auf. In den 1950er-Jahren übernahmen Bands in Jakarta viel aus Bollywood-Filmen. In den 1960er-Jahren prägten M. Mashabi und Munif Bahasuan den Stil. Heute werden Einflüsse wie [[hip-hop|Hip-Hop]] aufgenommen.",
+  "personen": [
+   {
+    "name": "Rhoma Irama",
+    "wer": "Raja Dangdut, Pionier des Stils und des spirituellen Dangdut"
+   },
+   {
+    "name": "Elvy Sukaesih",
+    "wer": "eine der bekanntesten Sängerinnen des Genres"
+   },
+   {
+    "name": "Ellya Khadam",
+    "wer": "wechselte in den 1970er-Jahren vom Orkes Melayu zum Dangdut"
+   },
+   {
+    "name": "Inul Daratista",
+    "wer": "Sängerin, deren Tanz 2003 öffentlich umstritten war"
+   }
+  ],
+  "hoer": "Achte auf den schwingenden Vierertakt, bei dem der vierte Schlag stark betont wird.",
+  "verwandt": [
+   "kroncong",
+   "filmi"
+  ],
+  "quellen": [
+   {
+    "titel": "Dangdut (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dangdut"
+   },
+   {
+    "titel": "Dangdut (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Dangdut"
+   }
+  ]
+ },
+ "manikay": {
+  "auch": [
+   "Clan-Lieder der Yolŋu"
+  ],
+  "zeit": "Alter nicht genau datiert",
+  "kurz": "Heilige Gesänge der Yolŋu in Arnhemland, die bei öffentlichen Zeremonien Clan- und Ahnengeschichten erzählen.",
+  "was": "Manikay sind Lieder einiger Yolŋu-Gruppen im Nordosten Arnhemlands in Australien. Sie gehören zu öffentlichen Zeremonien und erzählen von Clan- und Familiengeschichte, Mythen und Liebe. Begleitet werden sie von [[klanghoelzer|Klanghölzern]] und dem [[didgeridoo|Didgeridoo]].",
+  "merkmale": [
+   "Ein Vorsänger, der Songman, führt die Lieder an.",
+   "Zu Beginn spielt oft das Didgeridoo, danach folgen Klanghölzer und Gesang.",
+   "Beim Tanz Bunggul werden die Texte innerhalb fester Strukturen oft frei gestaltet.",
+   "Manche Lieder nehmen auch neue Erlebnisse auf."
+  ],
+  "hintergrund": "Manikay gehört zu den heiligen Liedtraditionen der Yolŋu, mit denen Abstammung und Besitz an Land belegt werden. Ein [[songlines|Songline]] ist ein Pfad über Land oder Himmel, den die Schöpferwesen in der Schöpfungszeit gingen. Die früheste Aufzeichnung stammt von Edward Jones, veröffentlicht 1811. Ethnomusikologen erforschen die Musik seit den 1950er-Jahren.",
+  "personen": [
+   {
+    "name": "Geoffrey Gurrumul Yunupingu",
+    "wer": "Sänger, der in der Sprache Yolŋu Matha singt"
+   },
+   {
+    "name": "Djalu Gurruwiwi",
+    "wer": "Didgeridoo-Spieler"
+   },
+   {
+    "name": "Yothu Yindi",
+    "wer": "Band, deren Gründungsmitglied Mandawuy Yunupingu war"
+   }
+  ],
+  "hoer": "Achte darauf, wie das Didgeridoo den Gesang trägt und die Klanghölzer den Takt schlagen.",
+  "verwandt": [
+   "songlines",
+   "haka-waiata"
+  ],
+  "quellen": [
+   {
+    "titel": "Manikay (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Manikay"
+   }
+  ]
+ },
+ "haka-waiata": {
+  "auch": [
+   "Waiata",
+   "Haka"
+  ],
+  "zeit": "alter Gesang, seit dem 19. Jahrhundert verändert",
+  "kurz": "Gesänge und Tänze der Māori aus Neuseeland, zu denen die Lieder Waiata und der Tanz Haka gehören.",
+  "was": "Die Māori in Aotearoa, dem heutigen Neuseeland, singen Waiata und tanzen den Haka. Waiata werden solo, unisono oder im Oktavabstand gesungen. Der Haka ist ein Tanz mit Stampfen und ausdrucksstarkem Gesicht, der bei Begrüßungen und anderen Anlässen aufgeführt wird.",
+  "merkmale": [
+   "Waiata gibt es als Schlaflieder (oriori), Liebeslieder (waiata aroha) und Klagelieder (waiata tangi).",
+   "Der Poi, ein Ball aus Raupō an einer Schnur, begleitet manche Lieder im Rhythmus.",
+   "Der Haka wird mit Stampfen und Schenkelschlägen getanzt, Frauen singen oft harmonisch im Hintergrund.",
+   "Der Karanga ist ein Ruf-und-Antwort-Gesang zur Begrüßung auf dem Marae, den fast nur Frauen singen."
+  ],
+  "hintergrund": "Nach der europäischen Kolonisierung im 19. Jahrhundert übernahmen die Māori westliche Musikstile und interpretierten sie neu. Anfang des 20. Jahrhunderts erfand Āpirana Ngata das Aktionslied Waiata-a-ringa als Teil einer Wiederbelebungskampagne. Seit Mitte des 20. Jahrhunderts begleitet die [[gitarre|Gitarre]] fast alle Auftritte. In den 1980er-Jahren wurden Lieder in Te Reo, der Māori-Sprache, zu großen Hits.",
+  "personen": [
+   {
+    "name": "Āpirana Ngata",
+    "wer": "sammelte die alten Gesänge und erfand das Aktionslied Waiata-a-ringa"
+   },
+   {
+    "name": "Howard Morrison Quartet",
+    "wer": "Gruppe der Kapa-Haka-Szene, eine der bekannten Show-Acts"
+   },
+   {
+    "name": "Stan Walker",
+    "wer": "Sänger, der Pop mit Te Reo verbindet"
+   },
+   {
+    "name": "Alien Weaponry",
+    "wer": "Metal-Band, die in Te Reo singt"
+   }
+  ],
+  "hoer": "Achte auf den Wechsel zwischen Gesang und Stampfen beim Haka und auf die Antwort der Frauen im Hintergrund.",
+  "verwandt": [
+   "manikay",
+   "hula"
+  ],
+  "quellen": [
+   {
+    "titel": "Māori music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/M%C4%81ori_music"
+   },
+   {
+    "titel": "Haka (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Haka"
+   }
+  ]
+ },
+ "hula": {
+  "auch": [
+   "Hula-Tanz"
+  ],
+  "zeit": "alter Tanz, vor dem Kontakt mit dem Westen",
+  "kurz": "Hawaiianischer Tanz, der die Worte eines Gesangs mit Händen und Körper sichtbar macht.",
+  "was": "Hula ist der hawaiianische Tanz zu einem Gesang (Mele), der die Worte des Liedes zeigt. Der alte Hula kahiko wird mit Chant und traditionellen Instrumenten begleitet, der neuere Hula ʻauana mit Gitarre, Ukulele und Kontrabass. Typische Instrumente sind die [[pahu|Pahu]]-Trommel und die [[ukulele|Ukulele]].",
+  "merkmale": [
+   "Im Hula kahiko begleiten die Kürbistrommel Ipu und Holzstäbe den Chant.",
+   "Die Pahu ist eine Trommel mit Haifischhaut, die als heilig gilt.",
+   "Im Stil ʻauana wird der Gesang eher wie Popmusik vorgetragen.",
+   "Hula ist Chant mit Tanz, Oli ist Chant ohne Tanz."
+  ],
+  "hintergrund": "Ab 1820 kritisierten protestantische Missionare den Hula als heidnisch. 1830 verbot Königin Kaʻahumanu öffentliche Aufführungen. Unter König Kalākaua (1874 bis 1891) blühten die alten Künste, bis Touristenshows und Hollywood-Filme den Tanz im frühen 20. Jahrhundert veränderten. Mehr zu diesem Kontakt steht bei [[kontakt-ozeanien|Mission, Kolonien und neue Klänge]].",
+  "personen": [
+   {
+    "name": "Königin Kaʻahumanu",
+    "wer": "verbot 1830 öffentliche Hula-Aufführungen"
+   },
+   {
+    "name": "König Kalākaua",
+    "wer": "förderte von 1874 bis 1891 die traditionellen Künste"
+   },
+   {
+    "name": "Hinaleimoana Wong-Kalu",
+    "wer": "Kumu Hula, zeitgenössische Hula-Lehrerin"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Hände die Worte des Liedes sichtbar machen, während die Trommel den Puls hält.",
+  "verwandt": [
+   "haka-waiata",
+   "songlines"
+  ],
+  "quellen": [
+   {
+    "titel": "Hula (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hula"
+   }
+  ]
+ }
+}

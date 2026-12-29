@@ -1,0 +1,368 @@
+{
+ "cajon": {
+  "auch": [
+   "Kistentrommel"
+  ],
+  "jahr": 1850,
+  "seit": "im 19. Jahrhundert in Peru belegt",
+  "kurz": "Eine Holzkiste, auf der man sitzt und mit den Händen gegen die vordere Platte schlägt.",
+  "was": "Das Cajón besteht aus fünf Holzwänden und einer dünnen Sperrholzplatte als Schlagfläche, die Tapa heißt. Auf der Rückseite gibt es ein Schallloch. Man setzt sich darauf, kippt es leicht und schlägt mit Händen und Fingerspitzen auf die Vorderseite. Anders als die [[congas|Congas]] hat es keine Fellbespannung.",
+  "klang": "Die dünne Vorderplatte schwingt, und der Holzkasten verstärkt den Ton. Große Kisten klingen unterhalb ihrer ersten Resonanzfrequenz tief, weil der ganze Hohlkörper mitschwingt. Bei der peruanischen Bauform bleibt ein Spalt zwischen Platte und Korpus, der ein Klappern erzeugt. Schlägt man in die Mitte, klingt es tief, am oberen Rand klingt es hell und knackig.",
+  "geschichte": "Versklavte Menschen afrikanischer Herkunft an der Küste Perus bauten das Cajón, oft aus Transportkisten, nachdem man ihnen ihre Trommeln genommen hatte. Ab dem späten 19. Jahrhundert wurde es das am weitesten verbreitete afro-peruanische Instrument. Ende der 1970er-Jahre kam es über Paco de Lucía in den Flamenco. Er hatte es in Peru bei dem Musiker Caitro Soto kennengelernt.",
+  "hoer": "Achte auf das knackige Schlagen auf der dünnen Platte und das tiefe Brummen, wenn der Kasten mitschwingt.",
+  "verwandt": [
+   "congas"
+  ],
+  "quellen": [
+   {
+    "titel": "Cajón (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Cajón"
+   },
+   {
+    "titel": "Cajón (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Cajón"
+   }
+  ]
+ },
+ "okarina": {
+  "auch": [
+   "Gefäßflöte",
+   "Potato Flute"
+  ],
+  "jahr": 1853,
+  "seit": "seit 1853 in dieser Form belegt",
+  "kurz": "Eine eiförmige Gefäßflöte aus Ton, die man über mehrere Grifflöcher spielt.",
+  "was": "Die Okarina ist meist eiförmig und hat vier bis zwölf Grifflöcher und ein seitlich abstehendes Mundstück. Traditionell ist sie aus Ton oder Keramik, es gibt sie aber auch aus Kunststoff, Holz, Glas oder Metall. Sie passt in eine Hand. Man bläst hinein und deckt die Löcher mit den Fingern ab.",
+  "klang": "Der Luftstrom trifft auf eine scharfe Kante, die Labium heißt, und bringt die Luft im Hohlraum zum Schwingen. Der Hohlraum wirkt wie ein Resonator mit fester Tonhöhe. Wird ein Loch zugedeckt, sinkt der Ton, wird es geöffnet, steigt er. Sanftes Blasen senkt den Ton, stärkeres Blasen hebt ihn. Wie die [[blockfloete|Blockflöte]] gehört sie zu den Kernspaltflöten.",
+  "geschichte": "Gefäßflöten gab es schon in der Vorzeit in vielen Regionen der Welt. Der Italiener Giuseppe Donati baute 1853 in Budrio bei Bologna die moderne Okarina aus Ton mit zehn Löchern und gab ihr den Namen. Der Name bedeutet auf Italienisch »kleine Gans«. 1928 entstand die Version mit zwölf Löchern. Bekannt wurde das Instrument auch durch Videospiele wie The Legend of Zelda: Ocarina of Time aus dem Jahr 1998.",
+  "hoer": "Achte darauf, wie der Ton höher wird, wenn man stärker bläst oder Löcher öffnet.",
+  "verwandt": [
+   "blockfloete"
+  ],
+  "quellen": [
+   {
+    "titel": "Ocarina (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ocarina"
+   },
+   {
+    "titel": "Okarina (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Okarina"
+   }
+  ]
+ },
+ "teponaztli": {
+  "auch": [
+   "Schlitztrommel"
+  ],
+  "jahr": 1500,
+  "seit": "zur Zeit der Azteken belegt",
+  "kurz": "Eine Schlitztrommel aus Hartholz mit zwei Zungen, die man mit Schlägeln spielt.",
+  "was": "Der Teponaztli ist ein ausgehöhlter Holzklotz, oft aus hartem, am Feuer gehärtetem Holz. Oben sind zwei Schlitze eingeschnitten, die eine H-Form ergeben und zwei Zungen bilden. Je nach Größe ist er etwa 30 Zentimeter bis 1,20 Meter lang, manche sind wie Tiere oder Menschen geschnitzt.",
+  "klang": "Die beiden Zungen sind unterschiedlich lang oder dick, deshalb klingt jede mit einem eigenen Ton. Meist liegen die beiden Töne etwa eine Terz oder Quarte auseinander. Man schlägt die Zungen mit Schlägeln, deren Köpfe mit Kautschuk umwickelt sind, an.",
+  "geschichte": "Der Teponaztli begleitete Tänze und Gedichte, erklang bei Festen und diente im Krieg zur Verständigung. Der Franziskaner Motolinia beschrieb ihn nach der spanischen Eroberung. Einige verzierte Stücke stehen heute im Nationalmuseum in Mexiko-Stadt.",
+  "hoer": "Achte auf den Zweiklang, weil jede Zunge einen eigenen Ton hat.",
+  "verwandt": [
+   "schlitztrommel"
+  ],
+  "quellen": [
+   {
+    "titel": "Teponaztli (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Teponaztli"
+   }
+  ]
+ },
+ "marimba": {
+  "auch": [],
+  "jahr": 1545,
+  "seit": "seit dem 16. Jahrhundert belegt",
+  "kurz": "Ein großes Xylophon mit Holzstäben und Resonanzröhren, das in Guatemala Nationalinstrument ist.",
+  "was": "Die Holzstäbe liegen wie die Tasten eines Klaviers in zwei Reihen. Sie sind meist aus Hartholz wie Palisander. Gespielt wird mit ein oder zwei Schlägeln pro Hand, deren Köpfe mit Wolle oder Garn umwickelt sind.",
+  "klang": "Unter jedem Stab hängt ein Resonanzrohr, früher aus einer Kalebasse, heute oft aus Aluminium. Es verstärkt den Ton des Stabs. Die Stäbe werden zum Stimmen abgeschliffen. Die breiteren, dünner geschliffenen Stäbe klingen dunkler und voller als ein [[xylophon|europäisches Xylophon]].",
+  "geschichte": "Die Marimba stammt aus Afrika, wo es solche Holzspiele seit Jahrhunderten gibt. Wahrscheinlich brachten versklavte Menschen die Idee nach Mittelamerika, wo auch Maya-Gemeinschaften die Marimba übernahmen und weiterentwickelten. Ab 1680 ist sie in Guatemala belegt. Heute ist sie dort Nationalinstrument. Ähnliche Holzspiele gibt es in Afrika, etwa das [[balafon|Balafon]].",
+  "hoer": "Achte auf den weichen, dunklen Klang der Stäbe und das leise Summen der Röhren darunter.",
+  "verwandt": [
+   "xylophon",
+   "balafon"
+  ],
+  "quellen": [
+   {
+    "titel": "Marimba (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Marimba"
+   },
+   {
+    "titel": "Marimba (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Marimba"
+   }
+  ]
+ },
+ "maracas": {
+  "auch": [
+   "Gefäßrassel"
+  ],
+  "jahr": 1700,
+  "seit": "seit dem 18. Jahrhundert belegt",
+  "kurz": "Eine hohle Rassel mit Griff, die man paarweise schüttelt, früher meist aus einem Kürbis.",
+  "was": "Eine Maraca besteht aus einem hohlen Körper und einem Handgriff. Früher war der Körper eine Kalebasse, heute gibt es ihn auch aus Holz, Leder oder Kunststoff. Man spielt sie fast immer paarweise. Innen liegen getrocknete Samen, Schrot oder kleine Steine.",
+  "klang": "Beim Schütteln schlagen die Füllkörner innen gegen die Schale, daraus entsteht das Rasseln. Feine Füllung klingt leise und erlaubt schnelles, genaues Spiel. Grobe Füllung klingt lauter und passt zu treibenden Rhythmen. Die Maraca betont vor allem den Beat, etwa im [[son-salsa|Son und in der Salsa]].",
+  "geschichte": "Die Maraca hat präkolumbische Wurzeln. Indigenen Gruppen in Südamerika und der Karibik diente sie für Zeremonien und zur Verständigung. Ethnografische Quellen schreiben die Erfindung den Arawak und Taíno zu. Der Name stammt vom Guaraní-Wort mbaraka. Im 18. Jahrhundert beschrieb der Jesuit José Gumilla ihren Gebrauch im Orinoco-Becken. Heute gehört sie zu [[cumbia|Cumbia]], Salsa und Calypso.",
+  "hoer": "Achte auf das trockene Rasseln, das im Takt den Beat der Band trägt.",
+  "verwandt": [
+   "shekere"
+  ],
+  "quellen": [
+   {
+    "titel": "Maraca (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Maraca"
+   },
+   {
+    "titel": "Maracas (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Maracas"
+   }
+  ]
+ },
+ "claves": {
+  "auch": [],
+  "jahr": 1900,
+  "seit": "vermutlich seit dem frühen 20. Jahrhundert",
+  "kurz": "Zwei harte Holzstäbe, die man aufeinanderschlägt und so einen hellen, klickenden Ton macht.",
+  "was": "Die beiden Stäbe sind etwa 20 bis 25 Zentimeter lang und meist aus Hartholz wie Palisander oder Ebenholz. Ein Stab liegt auf Daumen und Fingern der einen Hand, die Handfläche zeigt nach oben. Mit dem anderen Stab schlägt man auf die Mitte des liegenden Stabs.",
+  "klang": "Der Klang ist trocken und durchdringend, fast ohne Nachhall. Die Hand wirkt als kleiner Resonanzraum, weil sie den Schall zurückwirft. Deshalb hört man die Claves auch in großen Tanzbands gut heraus. Sie geben das Grundmuster vor, das man in der [[rumba|kubanischen Rumba]] hört.",
+  "geschichte": "Die Claves stammen aus Kuba, wo sie vor allem im [[son-salsa|Son]] und im Guaguancó gespielt werden. Ihr Name kommt vom spanischen Wort clave, das den Grundrhythmus eines Stücks meint. Heute spielt man sie auch im Samba und in der Salsa. Ähnliche Instrumente gibt es weltweit.",
+  "hoer": "Achte auf das klare Klicken, das im gleichen Muster zwischen den anderen Instrumenten erklingt.",
+  "verwandt": [
+   "guiro",
+   "bongos"
+  ],
+  "quellen": [
+   {
+    "titel": "Claves (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Claves"
+   },
+   {
+    "titel": "Claves (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Claves"
+   }
+  ]
+ },
+ "guiro": {
+  "auch": [],
+  "jahr": 1500,
+  "seit": "zur Zeit der Taíno belegt",
+  "kurz": "Ein ausgehöhlter Kürbis oder Holzkörper mit Kerben, über die man einen Stab reibt.",
+  "was": "Der Güiro ist etwa 30 bis 40 Zentimeter lang und hat einen langen Schlitz mit Kerben auf der Oberseite. Früher war er ein ausgehöhlter Kürbis, heute ist er meist aus Holz oder Fiberglas. Man spielt ihn mit einem etwa 12 bis 15 Zentimeter langen, verjüngten Holzstab.",
+  "klang": "Der Stab wird über die Kerben gerieben, und es entsteht ein ratschendes, reißverschlussartiges Geräusch. Lange und kurze Striche verändern die Betonung. Führt man den Stab vom dicken zum dünnen Ende oder umgekehrt, ändert sich die Klangfarbe. Typisch ist der Güiro im [[son-salsa|Son und in der Salsa]].",
+  "geschichte": "Die Taíno auf Kuba, Puerto Rico und in der Dominikanischen Republik bauten einen Vorläufer namens güajey. Daraus entwickelte sich der heutige Güiro, der in Kuba und Puerto Rico in der Tanzmusik vorkommt. Auch der Komponist Igor Strawinsky setzte ihn im Werk Le Sacre du printemps ein.",
+  "hoer": "Achte darauf, wie sich das Ratschen ändert, wenn der Spieler den Stab langsam oder schnell führt.",
+  "verwandt": [
+   "maracas",
+   "claves"
+  ],
+  "quellen": [
+   {
+    "titel": "Güiro (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/G%C3%BCiro"
+   },
+   {
+    "titel": "Güiro (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/G%C3%BCiro"
+   }
+  ]
+ },
+ "congas": {
+  "auch": [
+   "Tumbadora"
+  ],
+  "jahr": 1900,
+  "seit": "seit dem späten 19. Jahrhundert auf Kuba",
+  "kurz": "Eine hohe, schmale Trommel aus Kuba, die man mit den Händen spielt.",
+  "was": "Eine Conga ist 70 bis 90 Zentimeter hoch und fassförmig, mit einem Fell oben und offener Unterseite. Früher war sie aus Holzdauben gebaut, heute gibt es sie auch aus Fiberglas. Mit einem Spannreifen und Schrauben wird das Fell gestimmt. Man spielt sie meist mit den Händen, im Sitzen oder im Stehen.",
+  "klang": "Größere Trommeln klingen tiefer, kleinere höher. Man unterscheidet die hohe Quinto, die mittlere Tres Dos und die tiefe Tumba. Die Hände schlagen mit offenem Ton, Bass, Slap oder Tip. Die nicht führende Hand spielt oft wippend auf dem Fell. Congas spielt man oft in Sets von zwei bis fünf Trommeln, etwa in der [[son-salsa|Salsa]].",
+  "geschichte": "Kubaner afrikanischer Abstammung entwickelten die Conga aus älteren Trommeln, unter anderem aus der westafrikanischen Bougarabou. Um 1940 gehörte sie zu den festen Instrumenten der Mambo-Bands. In den frühen 1950er-Jahren kam die Schraubspannung auf, mit der man das Fell genau stimmen kann. Seitdem spielt man oft zwei bis vier Trommeln. Die [[bongos|Bongos]] stammen ebenfalls aus Kuba.",
+  "hoer": "Achte darauf, wie tief die größte Trommel klingt und wie hoch die kleinste im Vergleich dazu.",
+  "verwandt": [
+   "bongos",
+   "bata"
+  ],
+  "quellen": [
+   {
+    "titel": "Conga (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Conga"
+   },
+   {
+    "titel": "Conga (Trommel) (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Conga_(Trommel)"
+   }
+  ]
+ },
+ "bongos": {
+  "auch": [],
+  "jahr": 1900,
+  "seit": "seit dem Ende des 19. Jahrhunderts belegt",
+  "kurz": "Zwei kleine, verbundene Trommeln aus Kuba, die man mit den Fingern und Handflächen spielt.",
+  "was": "Die beiden Trommeln sind etwa 14 bis 17 Zentimeter hoch und durch einen Holzblock verbunden. Die größere heißt hembra, die kleinere macho. Man hält sie zwischen den Beinen und schlägt mit der flachen Hand, den Fingern oder mit Stöcken. Die Felle bestehen meist aus Tierhaut oder Kunststoff.",
+  "klang": "Die Bongos sind hoch gestimmt und klingen durchdringend. Oft spielen sie Solostimmen, während die [[congas|Congas]] eher begleiten. Typisch ist das durchgehende Achtelmuster namens martillo.",
+  "geschichte": "Die Bongo entstand Ende des 19. Jahrhunderts im Osten Kubas, besonders um Santiago de Cuba. 1929 verbot die kubanische Regierung Bongos und andere Trommeln. Trotzdem kamen die Bongos über Musiker in New York in die lateinamerikanischen Bands. In den 1960er-Jahren wurden sie in der Dominikanischen Republik wichtig für die Bachata.",
+  "hoer": "Achte auf das schnelle Achtelmuster der beiden hohen Trommeln, das oft den Grundrhythmus bildet.",
+  "verwandt": [
+   "congas"
+  ],
+  "quellen": [
+   {
+    "titel": "Bongo drum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bongo_drum"
+   },
+   {
+    "titel": "Bongos (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Bongos"
+   }
+  ]
+ },
+ "bata": {
+  "auch": [],
+  "jahr": 1830,
+  "seit": "um 1830 auf Kuba belegt",
+  "kurz": "Drei doppelfellige Sanduhr-Trommeln aus Westafrika, die in Kuba bei religiösen Feiern gespielt werden.",
+  "was": "Jede Batá ist eine doppelfellige Trommel in Sanduhr-Form, aus einem massiven Holzstamm gefertigt. Die Felle sind aus Ziegenfell, die Spannriemen aus Rindsleder. Auf Kuba gehören drei Trommeln zusammen: die große Iyá, die mittlere Itótele und die kleine Okónkolo. Gespielt wird mit den Händen.",
+  "klang": "Die größere Fellseite heißt Enu, die kleinere Chacha. Eine schwarze Paste auf dem Fell verändert die Tonhöhe. Die drei Trommeln spielen zusammen und ergeben Muster, die Toques heißen. Oft begleitet eine Rassel den Rhythmus.",
+  "geschichte": "Die Batá stammt von den Yoruba im westlichen Nigeria, wo sie bei traditionellen und religiösen Anlässen erklingt. Mit dem Sklavenhandel kam sie nach Kuba. Um 1830 entstand dort die erste heilige Batá. Die Santería nutzt die Trommeln auf Kuba seit dem 19. Jahrhundert. 1935 erklang die Batá erstmals im kubanischen Radio.",
+  "hoer": "Achte darauf, wie die drei Trommeln ineinandergreifen und gemeinsam ein Muster ergeben.",
+  "verwandt": [
+   "congas"
+  ],
+  "quellen": [
+   {
+    "titel": "Batá drum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bat%C3%A1_drum"
+   }
+  ]
+ },
+ "steelpan": {
+  "auch": [
+   "Steel Pan"
+  ],
+  "jahr": 1939,
+  "seit": "in den 1930er-Jahren entstanden",
+  "kurz": "Ein Schlaginstrument aus einem Ölfass mit eingetriebenen Klangfeldern, das aus Trinidad stammt.",
+  "was": "Das Pan entsteht aus einem 200-Liter-Industriefass. Der Mantel des Fasses heißt skirt, und seine Länge bestimmt, ob die Stimme hoch oder tief klingt. Die Töne liegen als ovale Klangfelder auf der Oberfläche. Man spielt mit zwei geraden Schlägeln, deren Spitzen aus Gummi sind.",
+  "klang": "Je größer das Oval, desto tiefer der Ton. Beim Stimmen ordnet man die Obertöne so, dass der Klang funkelt. Manche Pans klingen lange nach und klingen glockenartig, andere klingen kurz und perkussiv. Das Pan gehört zu den Idiophonen, bei denen der Klangkörper selbst schwingt und keine Membran hat.",
+  "geschichte": "Das Pan entstand in Trinidad in den 1930er- und 1940er-Jahren aus dem Karneval. Vorläufer waren stimmbare Bambusstäbe, das Tamboo Bamboo. Ab etwa 1947 nutzte man 55-Gallonen-Ölfässer. 1951 trat die Band TASPO beim Festival of Britain auf, deren Instrumente alle aus Ölfässern waren. 1992 wurde das Pan Nationalinstrument. Die Bands spielen auch [[calypso|Calypso]].",
+  "hoer": "Achte darauf, wie lange die Töne nachklingen, denn manche Pans klingen glockenartig und andere kurz.",
+  "verwandt": [
+   "glocke"
+  ],
+  "quellen": [
+   {
+    "titel": "Steelpan (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Steelpan"
+   },
+   {
+    "titel": "Steel Pan (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Steel_Pan"
+   }
+  ]
+ },
+ "cuica": {
+  "auch": [],
+  "jahr": 1940,
+  "seit": "vor 1942 belegt (Museumsstücke)",
+  "kurz": "Eine Reibetrommel aus Brasilien, die beim Samba quietschende und singende Töne macht.",
+  "was": "Im Inneren ist ein Stab mittig und senkrecht am Fell befestigt. Der Körper besteht meist aus Metall, Kürbis oder Kunststoff, das Fell aus Tierhaut mit etwa 15 bis 25 Zentimetern Durchmesser. Man hält die Cuíca unter dem Arm, oft mit einem Schulterriemen.",
+  "klang": "Der Stab wird mit einem feuchten Tuch auf und ab gerieben, meist nachdem man ihn mit Kolophonium eingerieben hat. Das Reiben erzeugt die quietschenden Töne. Drückt man mit den Fingern der anderen Hand von außen auf das Fell nahe dem Stab, ändern sich Tonhöhe und Klang.",
+  "geschichte": "Die Cuíca stammt aus Brasilien. Ihre Herkunft ist umstritten, manche Quellen führen sie auf versklavte Bantu-Gruppen zurück. Heute gehört sie zu den Karnevalsgruppen in Rio de Janeiro, wo ganze Abteilungen von Spielern mitlaufen. Der Name bedeutet auf Portugiesisch etwa graues Vierauge-Opossum, wegen des hohen Schreis des Tieres.",
+  "hoer": "Achte auf das quietschende, hohe Singen, das sich verändert, sobald der Finger das Fell drückt.",
+  "verwandt": [
+   "surdo"
+  ],
+  "quellen": [
+   {
+    "titel": "Cuíca (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Cu%C3%ADca"
+   },
+   {
+    "titel": "Cuíca (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Cu%C3%ADca"
+   }
+  ]
+ },
+ "guitarron": {
+  "auch": [
+   "Guitarrón mexicano"
+  ],
+  "jahr": 1550,
+  "seit": "Vorläufer seit dem 16. Jahrhundert",
+  "kurz": "Ein sehr großes, bundloses Bassinstrument aus Mexiko mit sechs schweren Saiten.",
+  "was": "Der Guitarrón ist sehr groß und tief gebaut. Der Rücken besteht aus zwei schräg zueinander stehenden Holzteilen und bildet eine flache V-Form. Zargen und Rücken sind aus Zedernholz, die Decke aus Tacote-Holz. Die drei tiefen Saiten sind aus umsponnenem Metall, die drei hohen aus Nylon.",
+  "klang": "Der große Korpus gibt einen tiefen, kräftigen Ton, der auch ohne Verstärkung in kleinen Räumen trägt. Man zupft mit Zeige- und Mittelfinger sowie dem Daumen, meist zwei Saiten zugleich, sodass die Basslinie oktaviert klingt. Die linke Hand muss die schweren Saiten kräftig niederdrücken.",
+  "geschichte": "Das Instrument entstand aus dem spanischen bajo de uña, einem Bass, der mit dem Fingernagel gezupft wird. In Mexiko entwickelte es sich eigenständig weiter und ist kein Ableger der [[gitarre|Gitarre]]. Im Mariachi ist der Guitarrón das wichtigste Rhythmusinstrument und zugleich der Bass der Gruppe. 1972 brachte Ernie Ball eine moderne akustische Bassgitarre auf den Markt, die vom Guitarrón inspiriert war.",
+  "hoer": "Achte auf den tiefen Bass, der im Mariachi die Akkorde der anderen Instrumente zusammenhält.",
+  "verwandt": [
+   "gitarre"
+  ],
+  "quellen": [
+   {
+    "titel": "Guitarrón mexicano (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Guitarr%C3%B3n_mexicano"
+   }
+  ]
+ },
+ "surdo": {
+  "auch": [],
+  "jahr": 1930,
+  "seit": "in den 1920er- und 1930er-Jahren entwickelt",
+  "kurz": "Eine große Bass-Trommel aus Brasilien, die in den Samba-Schulen von Rio die tiefen Stimmen spielt.",
+  "was": "Der Kessel besteht aus Holz oder Metall, die Felle aus Ziegenhaut oder Kunststoff. Ein Surdo hat meist einen Durchmesser von 40 bis 65 Zentimetern. Er hängt an einem Gürtel oder Schultergurt, und man schlägt mit harten oder weichen Schlägeln auf das obere Fell.",
+  "klang": "Der Surdo ist eine tiefe Basstrommel. Im Samba gibt es drei Stimmen: Die größte, Primeira, setzt den Takt, die Segunda antwortet darauf. Die kleinste, Terceira, spielt Fills und Synkopen und ist die einzige mit etwas Raum für Improvisation. So tragen die Trommeln den [[samba|Samba]]-Rhythmus.",
+  "geschichte": "Alcebíades Barcelos entwickelte den Surdo in den 1920er- und 1930er-Jahren für die erste Samba-Schule Rios, Deixa Falar. Im Nordosten Brasiliens spielt man ihn heute auch im Samba-Reggae und im Axé.",
+  "hoer": "Achte auf den tiefen Schlag der großen Trommel, der den Takt für die ganze Gruppe setzt.",
+  "verwandt": [
+   "congas"
+  ],
+  "quellen": [
+   {
+    "titel": "Surdo (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Surdo"
+   }
+  ]
+ },
+ "berimbau": {
+  "auch": [
+   "Urucungo"
+  ],
+  "jahr": 1826,
+  "seit": "seit 1826 belegt",
+  "kurz": "Ein Musikbogen aus Holz mit einer Stahlsaite und einer Kürbisfrucht als Resonator, der die Capoeira begleitet.",
+  "was": "Der Bogen ist etwa 1,2 bis 1,5 Meter lang und aus Holz. Eine Stahlsaite ist über den Bogen gespannt. Am unteren Ende hängt eine ausgehöhlte, getrocknete Kürbisfrucht als Resonator. Zum Spielen gehören ein Stock, ein Stein oder eine Münze und oft eine kleine Rassel.",
+  "klang": "Man schlägt die Saite mit einem Stock an und drückt die Kürbisfrucht an den Bauch, was den Klang verändert. Ein Stein oder eine Münze, die an der Saite entlanggleitet, ändert die Tonhöhe. Gespielt werden der offene Saitenton, ein hoher Ton und ein gedämpfter, summender Ton. Das Instrument ist nicht fest gestimmt.",
+  "geschichte": "Der Berimbau geht auf einen angolanischen Musikbogen zurück, dessen Name aus der Sprache Kimbundu stammt. Im 19. Jahrhundert begleitete er in Brasilien Gesänge und Erzählungen. Anfang des 20. Jahrhunderts wurde er in Bahia zum Begleitinstrument der [[capoeira-musik|Capoeira]]. Eine Darstellung von 1826 zeigt einen solchen Spieler.",
+  "hoer": "Achte auf den Wechsel zwischen dem offenen Saitenton und dem summenden, gedämpften Ton.",
+  "verwandt": [
+   "musikbogen"
+  ],
+  "quellen": [
+   {
+    "titel": "Berimbau (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Berimbau"
+   }
+  ]
+ },
+ "bandoneon": {
+  "auch": [],
+  "jahr": 1850,
+  "seit": "um die Mitte des 19. Jahrhunderts entstanden",
+  "kurz": "Ein Handzuginstrument mit Blasebalg, Knöpfen und Metallzungen, das vor allem im Tango gespielt wird.",
+  "was": "Das Bandoneon hat einen Blasbalg, den man zieht und drückt, und Knöpfe auf beiden Seiten. Auf der linken Seite sitzt ein Holzkasten, der dem Klang einen gedämpften, nasalen Ton gibt. Die Töne entstehen an Metallzungen.",
+  "klang": "Beim Ziehen und Drücken des Balgs strömt Luft durch die Metallzungen und bringt sie zum Schwingen. Der gedrückte Knopf wählt die Zunge aus. Ein Knopf spielt je nach Zugrichtung einen anderen Ton. Es gibt Bauarten, bei denen derselbe Knopf in beiden Richtungen den gleichen Ton erzeugt.",
+  "geschichte": "Das Bandoneon ist nach dem deutschen Instrumentenhändler Heinrich Band benannt, der von 1821 bis 1860 lebte. Es entstand Mitte des 19. Jahrhunderts in Deutschland und war für religiöse und populäre Musik gedacht. Um 1870 sollen Auswanderer und Seeleute es nach Argentinien gebracht haben. Dort wurde es in den [[tango|Tango]] aufgenommen. Um 1930 gingen allein nach Argentinien 25.000 Instrumente.",
+  "hoer": "Achte auf den gedämpften, nasalen Klang, der aus dem Holzkasten auf der linken Seite kommt.",
+  "verwandt": [
+   "akkordeon",
+   "mundharmonika"
+  ],
+  "quellen": [
+   {
+    "titel": "Bandoneon (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bandoneon"
+   }
+  ]
+ }
+}

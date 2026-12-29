@@ -173,6 +173,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 **Musik**
 
 - **Play-Along** — Klassenmusizieren im gemeinsamen Takt: Beamer mit Neon-Spuren und Ton, jedes Gerät zeigt die eigene Stimme; Editor für eigene Arrangements
+- **Musik-Kompendium** — Instrumente, Richtungen und Epochen aus der ganzen Welt mit Hörproben, Zeitstrahl und verlinkten Pop-ups; dazu ein Harmonie-Labor zu Reibung, Obertönen, Akkorden und Stimmungen
 
 ### 🔨 Tools für Lehrkräfte
 

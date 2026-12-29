@@ -249,6 +249,19 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "musik", name: "🪕 Musik-Kompendium",
+    eintraege: [
+      { quelle: "Wikimedia Commons", urheber: "verschiedene (Nachweis an jedem Bild und jeder Aufnahme)", lizenz: "gemeinfrei, CC0, CC BY, CC BY-SA", url: "https://commons.wikimedia.org/", verwendung: "325 Bilder (verkleinert) und 153 Aufnahmen (gekürzt, Mono, in der Lautstärke angeglichen); Urheber, Lizenz und Fundstelle in data/musik_kompendium/medien.json und in jedem Eintrag" },
+      { quelle: "Natural Earth, Landflächen", lizenz: "Gemeinfrei (Public Domain)", url: "https://www.naturalearthdata.com/", verwendung: "Umrisse der Weltkarte (vereinfacht)" },
+    ],
+    literatur: [
+      "Hornbostel, E. M. von & Sachs, C. (1914): Systematik der Musikinstrumente. Zeitschrift für Ethnologie 46, 553–590.",
+      "Plomp, R. & Levelt, W. J. M. (1965): Tonal consonance and critical bandwidth. Journal of the Acoustical Society of America 38, 548–560.",
+      "Sethares, W. A. (1993): Local consonance and the relationship between timbre and scale. Journal of the Acoustical Society of America 94, 1218–1228.",
+      "McDermott, J. H. et al. (2016): Indifference to dissonance in native Amazonians reveals cultural variation in music perception. Nature 535, 547–550.",
+    ],
+  },
+  {
     slug: "medien", name: "📜 Geschichte der Medien",
     eintraege: [
       { quelle: "Wikimedia Commons", urheber: "verschiedene (Nachweis an jedem Bild)", lizenz: "gemeinfrei, CC0, CC BY, CC BY-SA", url: "https://commons.wikimedia.org/", verwendung: "113 Fotos der Galerie, verkleinert; Urheber und Lizenz in src/lib/medien/bilder.json und unter jedem Bild" },

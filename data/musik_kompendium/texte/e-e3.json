@@ -1,0 +1,873 @@
+{
+ "dong-son": {
+  "zeit": "etwa 600 v. Chr. bis 200 n. Chr.",
+  "kurz": "Eine frühe Kultur im heutigen Nordvietnam, bekannt für große Bronzetrommeln.",
+  "was": "Die Menschen lebten im Roten-Fluss-Delta, bauten Reis an und hielten Wasserbüffel und Schweine. Sie gossen Trommeln aus [[bronzetrommel|Bronze]], manche bis einen Meter hoch und rund 100 Kilogramm schwer. Auf den Trommeln sieht man Boote, Vögel, Krieger und Szenen aus der Landwirtschaft.",
+  "merkmale": [
+   "Bronzetrommeln, im Wachsausschmelzverfahren gegossen",
+   "Trommeln für Feste, Regengebete, Hochzeiten und Beerdigungen",
+   "Über 200 gefundene Trommeln, von Ostindonesien bis Vietnam",
+   "Trommeln dienten auch als Machtsymbole und Grabbeigaben"
+  ],
+  "stationen": [
+   {
+    "jahr": -600,
+    "text": "Im Roten-Fluss-Delta entstehen die ersten großen Bronzetrommeln, Schätzungen beginnen um 600 v. Chr."
+   },
+   {
+    "jahr": 200,
+    "text": "Nach der Niederlage der Trưng-Schwestern übernimmt die Han-Kultur aus China, die Trommeln verschwinden aus den Funden."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon vor allem durch Bronzetrommeln, die man 1924 bei Thanh Hóa ausgegraben hat, und durch die Bilder auf ihnen.",
+  "quellen": [
+   {
+    "titel": "Dong Son drum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dong_Son_drum"
+   },
+   {
+    "titel": "Dong Son culture (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dong_Son_culture"
+   }
+  ]
+ },
+ "angkor": {
+  "zeit": "802 bis 1431 n. Chr.",
+  "kurz": "Die Hauptstadt des Khmer-Reiches in Kambodscha, mit riesigen Tempeln wie Angkor Wat.",
+  "was": "Angkor war vom 9. bis 15. Jahrhundert die Hauptstadt des Khmer-Reiches im heutigen Kambodscha. Angkor Wat wurde zwischen 1113 und 1150 gebaut und gilt als größter Tempel der Region. Am Königshof spielten Ensembles aus Harfen, Trommeln und Gongs. Aus dieser Tradition stammt das heutige Pinpeat, ein Verwandter des thailändischen [[piphat|Piphat]].",
+  "merkmale": [
+   "Das Pinpeat-Ensemble hat rund neun bis zehn Instrumente, vor allem Gongs und Xylophone",
+   "Die Harfe Pin war früher das Leitinstrument, später übernahmen Gongs diese Rolle",
+   "2014 entdeckte man in Angkor Wat verborgene Bilder eines Pinpeat-Ensembles"
+  ],
+  "stationen": [
+   {
+    "jahr": 802,
+    "text": "Jayavarman II erklärt sich zum Gottkönig, die Angkor-Zeit beginnt."
+   },
+   {
+    "jahr": 1113,
+    "text": "Der Bau von Angkor Wat beginnt unter Suryavarman II, er dauert bis etwa 1150."
+   },
+   {
+    "jahr": 1351,
+    "text": "Angkor steht unter der Oberhoheit des Reiches Ayutthaya."
+   },
+   {
+    "jahr": 1431,
+    "text": "Ayutthaya plündert Angkor, viele Menschen ziehen nach Longvek im Süden."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen über Angkor vor allem aus den Ruinen der Tempel und Städte, dazu aus Bildern an den Wänden wie dem 2014 entdeckten Pinpeat-Ensemble.",
+  "quellen": [
+   {
+    "titel": "Angkor (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Angkor"
+   },
+   {
+    "titel": "Pinpeat (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Pinpeat"
+   }
+  ]
+ },
+ "java-hoefe": {
+  "zeit": "1293 bis 1900 n. Chr.",
+  "kurz": "Die Hofmusik auf Java, bei der Gamelan-Ensembles Zeremonien begleiteten.",
+  "was": "Im Reich Majapahit und später im Sultanat Mataram spielte man [[gamelan-java|Gamelan aus Zentraljava]] an den Höfen. Ein Gamelan besteht vor allem aus Metallophonen, Gongs und Trommeln wie der [[kendang|Kendang]]. Manche Gamelan-Sätze durften nur der Hof besitzen, und die Musik begleitete Krönungen und Hochzeiten.",
+  "merkmale": [
+   "Metallophone wie Saron und Gender werden mit Schlägeln gespielt",
+   "Kendang-Trommeln geben Tempo und Rhythmus vor",
+   "Gongs gliedern das Stück in Abschnitte",
+   "Sléndro hat fünf Töne pro Oktave, Pelog sieben ungleich große Abstände"
+  ],
+  "stationen": [
+   {
+    "jahr": 1293,
+    "text": "Raden Wijaya gründet das Reich Majapahit, seine Krönung ist am 10. November 1293."
+   },
+   {
+    "jahr": 1389,
+    "text": "Der König Hayam Wuruk stirbt, danach beginnt der Niedergang des Reiches."
+   },
+   {
+    "jahr": 1527,
+    "text": "Eine Invasion des Sultanats Demak beendet das Reich Majapahit."
+   },
+   {
+    "jahr": 1755,
+    "text": "Der Vertrag von Giyanti teilt das Reich Mataram in Yogyakarta und Surakarta."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Tribhuwana Wijayatunggadewi",
+    "wer": "Königin von Majapahit, unter ihr und Hayam Wuruk erreicht das Reich seine Blüte"
+   },
+   {
+    "name": "Hayam Wuruk",
+    "wer": "König von Majapahit um die Mitte des 14. Jahrhunderts"
+   },
+   {
+    "name": "Gajah Mada",
+    "wer": "Premierminister (Mahapatih) des Reiches Majapahit"
+   }
+  ],
+  "woher": "Wir wissen davon vor allem aus alten Schriften wie der Nagarakretagama von 1365, die den Hof beschreibt.",
+  "quellen": [
+   {
+    "titel": "Gamelan (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gamelan"
+   },
+   {
+    "titel": "Majapahit (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Majapahit"
+   },
+   {
+    "titel": "Mataram Sultanate (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Mataram_Sultanate"
+   }
+  ]
+ },
+ "suedostasien-neuzeit": {
+  "zeit": "ab 1900 bis heute",
+  "kurz": "Neue Musik auf Bali und in Indonesien: Kebyar-Gamelan, Kroncong und Dangdut.",
+  "was": "Auf Bali entstand der [[gamelan-bali|Gamelan Gong Kebyar]] mit plötzlichen Wechseln von Tempo und Lautstärke. Das [[kroncong|Kroncong]] war eine Musik mit Ukulele-artigen Instrumenten, die in den Hafenstädten beliebt war. Ab den 1970er-Jahren hörte man vor allem den [[dangdut|Dangdut]] bei Familienfeiern und im Fernsehen.",
+  "merkmale": [
+   "Kebyar: plötzliche Wechsel von Tempo und Dynamik, basiert auf der fünftönigen Skala Pelog Selisir",
+   "Gangsa-Metallophone bilden mit 13 bis 14 Spielern die größte Gruppe",
+   "Kroncong: die Instrumente Cak und Cuk prägen den Klang",
+   "Dangdut: Tabla- und Gendang-Trommeln, Gesang meist über Liebe"
+  ],
+  "stationen": [
+   {
+    "jahr": 1915,
+    "text": "Die erste öffentliche Aufführung des Gong Kebyar findet bei einem Wettbewerb in Jagaraga auf Nord-Bali statt."
+   },
+   {
+    "jahr": 1945,
+    "text": "Der Zweite Weltkrieg endet. Bis dahin hatten die niederländischen Kolonialherren die Gamelan-Wettbewerbe gefördert."
+   },
+   {
+    "jahr": 1964,
+    "text": "Der Auftritt des Kroncong-Musikers Rudy Pirngadie auf der Weltausstellung in New York macht die Musik international bekannt."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Rhoma Irama",
+    "wer": "Sänger, gilt als König des Dangdut"
+   },
+   {
+    "name": "Waljinah",
+    "wer": "Sängerin, die einen Gesangswettbewerb im Radio in Surakarta gewann"
+   },
+   {
+    "name": "Inul Daratista",
+    "wer": "Dangdut-Sängerin, deren Auftritte ab 2003 landesweit diskutiert wurden"
+   }
+  ],
+  "woher": "Wir wissen davon durch Berichte über Wettbewerbe, Schallplatten und Radioaufnahmen.",
+  "quellen": [
+   {
+    "titel": "Gamelan gong kebyar (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gamelan_gong_kebyar"
+   },
+   {
+    "titel": "Kroncong (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kroncong"
+   },
+   {
+    "titel": "Dangdut (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dangdut"
+   }
+  ]
+ },
+ "fruehe-nordamerika": {
+  "zeit": "700 bis 1600 n. Chr.",
+  "kurz": "Musik der indigenen Völker Nordamerikas mit Gesang, Trommeln und Flöten.",
+  "was": "Gesang und Trommeln bildeten die Grundlage der Musik, Rasseln und [[native-flute|Flöten]] kamen dazu. Lieder gehörten zu Zeremonien, zur Ernte und zur Liebe, manche waren nur für bestimmte Feiern bestimmt. Hunderte Völker lebten auf dem Kontinent, deshalb gab es nicht eine Musik, sondern sehr viele.",
+  "merkmale": [
+   "Gesang in der eigenen Sprache oder mit Silben ohne Wortbedeutung",
+   "Melodien oft mit drei bis fünf verschiedenen Tönen",
+   "Jedes Volk hat eigene Lieder, Tänze und Regeln dafür",
+   "Trommeln, Rasseln aus Schildkrötenpanzern, Flöten und Musikbogen"
+  ],
+  "stationen": [
+   {
+    "jahr": 769,
+    "text": "Aus dieser Zeit etwa stammen Holzflöten aus der Broken Flute Cave in Arizona, gemessen wurden 599 bis 769 n. Chr."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon durch Funde wie die Holzflöten aus Arizona und durch Berichte über Zeremonien.",
+  "quellen": [
+   {
+    "titel": "Indigenous music of North America (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Indigenous_music_of_North_America"
+   },
+   {
+    "titel": "Anasazi flute (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Anasazi_flute"
+   }
+  ]
+ },
+ "afroamerika": {
+  "zeit": "Versklavung bis um 1890",
+  "kurz": "Lieder und Musik, die versklavte Menschen in den USA entwickelten, etwa Work Songs und Spirituals.",
+  "was": "Aus den Traditionen Westafrikas, woher die meisten Versklavten stammten, und aus europäischer Harmonik entstanden neue Formen. Work Songs halfen beim Ertragen der Arbeit und dienten der heimlichen Verständigung. [[spiritual-gospel|Spirituals]] erzählten vom Leid der Versklavung und von der Hoffnung auf Freiheit.",
+  "merkmale": [
+   "Call and Response: ein Vorsänger und ein Chor antworten einander",
+   "Versklavte Menschen durften oft keine Trommeln spielen, deshalb entstand das Patting Juba mit Klatschen und Schlagen auf den Körper",
+   "Off-Beat-Phrasierung und Polyrhythmen",
+   "Spirituals deuteten das Christentum auf eigene Weise, Gottesdienste fanden heimlich statt"
+  ],
+  "stationen": [
+   {
+    "jahr": 1739,
+    "text": "Nach dem Stono-Aufstand in South Carolina werden Herstellung und Gebrauch von Trommeln verboten."
+   },
+   {
+    "jahr": 1790,
+    "text": "Spirituals entstehen unter versklavten Menschen im Süden, Ende des 18. Jahrhunderts."
+   },
+   {
+    "jahr": 1867,
+    "text": "Die Sammlung »Slave Songs of the United States« erscheint und hält Lieder der Gullah-Geechee fest."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Lucy McKim Garrison",
+    "wer": "Mitherausgeberin der Sammlung »Slave Songs of the United States«"
+   },
+   {
+    "name": "Bessie Smith",
+    "wer": "Blues-Sängerin, deren erste Aufnahme 1923 erschien"
+   }
+  ],
+  "woher": "Wir wissen davon vor allem durch Lieder, die mündlich weitergegeben und erst spät aufgeschrieben wurden, etwa 1867 durch Abolitionisten aus dem Norden.",
+  "quellen": [
+   {
+    "titel": "African-American music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/African-American_music"
+   },
+   {
+    "titel": "Slave Songs of the United States (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Slave_Songs_of_the_United_States"
+   },
+   {
+    "titel": "Banjo (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Banjo"
+   }
+  ]
+ },
+ "jazz-zeit": {
+  "zeit": "1890 bis 1945, Höhepunkt 1920 bis 1930",
+  "kurz": "Die Zeit der Speakeasy-Clubs, des Jazz und der ersten Schallplatten für ein schwarzes Publikum.",
+  "was": "In den 1920er-Jahren spielte man [[jazz|Jazz]] in Tanzlokalen und Speakeasies, den illegalen Bars der Prohibition. Die Bands kamen aus New Orleans, Chicago und New York, und Duke Ellington spielte im Cotton Club. Der Charleston, ein Tanz, den Afroamerikaner entwickelten, wurde bei Jugendlichen beliebt.",
+  "merkmale": [
+   "Tanzmusik mit Klavier, Klarinette, Posaune und Banjo",
+   "Race Records: Schallplatten für ein schwarzes Publikum, die getrennt verkauft wurden",
+   "Die Weltwirtschaftskrise zerstörte den Markt für diese Platten",
+   "Radio machte Jazz ab 1932 landesweit bekannt"
+  ],
+  "stationen": [
+   {
+    "jahr": 1920,
+    "text": "Mamie Smith nimmt »Crazy Blues« auf, der Titel verkauft sich im ersten Monat 75.000 Mal."
+   },
+   {
+    "jahr": 1922,
+    "text": "Die Firma Okeh prägt den Begriff »race records« für Platten, die an schwarze Käufer verkauft werden."
+   },
+   {
+    "jahr": 1927,
+    "text": "Duke Ellington erhält im Cotton Club in New York eine feste Residenz."
+   },
+   {
+    "jahr": 1932,
+    "text": "Großflächige Radioübertragungen verbreiten Jazz landesweit in den USA."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Mamie Smith",
+    "wer": "Sängerin, die 1920 als erste Afroamerikanerin Blues aufnahm"
+   },
+   {
+    "name": "Bessie Smith",
+    "wer": "Blues-Sängerin, deren erste Aufnahme 1923 erschien"
+   },
+   {
+    "name": "Duke Ellington",
+    "wer": "Bandleader und Komponist, spielte im Cotton Club in New York"
+   }
+  ],
+  "woher": "Wir wissen davon durch Schallplatten, Radioaufnahmen und Berichte über Clubs und Musiker.",
+  "quellen": [
+   {
+    "titel": "Jazz Age (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Jazz_Age"
+   },
+   {
+    "titel": "Race record (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Race_record"
+   },
+   {
+    "titel": "Blues (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Blues"
+   }
+  ]
+ },
+ "rock-zeit": {
+  "zeit": "Rock ’n’ Roll ab den 1950ern, Soul ab 1960",
+  "kurz": "Die Zeit, in der E-Gitarre, Soul und Protestlieder die Radios und Jugendlichen eroberten.",
+  "was": "Aus Rhythm and Blues, Gospel und Country entstand der [[rock-n-roll|Rock ’n’ Roll]], angeführt von der [[e-gitarre|E-Gitarre]]. In Detroit und Memphis klang der [[soul-funk|Soul]] mit Bläsern, Gospel-Gesang und Labels wie Motown und Stax. Die Bürgerrechtsbewegung in den USA gab der Musik politische Kraft.",
+  "merkmale": [
+   "Betonter Backbeat, meist von der Snare-Drum",
+   "Klassische Band: E-Gitarren, E-Bass und Schlagzeug",
+   "Soul: Call and Response zwischen Vorsänger und Backgroundsängern",
+   "Motown in Detroit mit Vibrafon und Streichern, Stax in Memphis mit Bläsern"
+  ],
+  "stationen": [
+   {
+    "jahr": 1951,
+    "text": "Der DJ Alan Freed spielt die Musik im Radio und verbreitet den Begriff Rock ’n’ Roll in Cleveland."
+   },
+   {
+    "jahr": 1953,
+    "text": "Todd Storz führt das Radioformat Top 40 ein."
+   },
+   {
+    "jahr": 1954,
+    "text": "In Memphis nimmt Elvis Presley »That’s All Right« auf."
+   },
+   {
+    "jahr": 1960,
+    "text": "In afroamerikanischen Gemeinden entsteht der Soul, mit Wurzeln im Gospel und im Rhythm and Blues."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Chuck Berry",
+    "wer": "Gitarrist, der die E-Gitarre ins Zentrum des Rock ’n’ Roll stellte"
+   },
+   {
+    "name": "Aretha Franklin",
+    "wer": "Soul-Sängerin, eine der bekanntesten Stimmen des Soul"
+   }
+  ],
+  "woher": "Wir wissen davon durch Schallplatten, Radiosendungen und Berichte über die Jugendkultur der Zeit.",
+  "quellen": [
+   {
+    "titel": "Rock and roll (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Rock_and_roll"
+   },
+   {
+    "titel": "Soul music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Soul_music"
+   }
+  ]
+ },
+ "sampling-zeit": {
+  "zeit": "ab 1973 bis heute",
+  "kurz": "Hip-Hop entsteht in der Bronx, und Sampler verändern die Musik.",
+  "was": "[[hip-hop|Hip-Hop]] entstand 1973 in der Bronx in New York: DJs spielten Breaks von Schallplatten bei Partys auf der Straße, und Rapper sprachen dazu. Mit einem Sampler kann man kurze Klänge aufnehmen und neu zusammensetzen. Heute werden Samples meist in Computerprogrammen bearbeitet.",
+  "merkmale": [
+   "Breakbeats: Instrumentalpausen werden verlängert, indem man zwei Platten überblendet",
+   "Vier Elemente: DJing, MCing, Breakdance und Graffiti",
+   "Sampling: Wiederverwendung eines Teils einer Aufnahme",
+   "Für erkennbare Samples braucht man in Europa seit 2019 meist eine Erlaubnis"
+  ],
+  "stationen": [
+   {
+    "jahr": 1973,
+    "text": "Am 11. August beginnt DJ Kool Herc auf einer Party in der Bronx, Breaks zu verlängern."
+   },
+   {
+    "jahr": 1979,
+    "text": "Die Sugarhill Gang veröffentlicht »Rapper’s Delight«."
+   },
+   {
+    "jahr": 1988,
+    "text": "Der Sampler Akai MPC erscheint und wird zum Werkzeug vieler Produzenten."
+   },
+   {
+    "jahr": 1996,
+    "text": "Das Album »Endtroducing« von DJ Shadow besteht vollständig aus Samples."
+   }
+  ],
+  "personen": [
+   {
+    "name": "DJ Kool Herc",
+    "wer": "DJ aus der Bronx, der die Breaks verlängerte"
+   },
+   {
+    "name": "Grandmaster Flash and the Furious Five",
+    "wer": "Gruppe, die 1982 mit »The Message« bekannt wurde"
+   }
+  ],
+  "woher": "Wir wissen davon vor allem durch die Schallplatten selbst und durch Aufzeichnungen über Partys in der Bronx.",
+  "quellen": [
+   {
+    "titel": "Hip hop music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hip_hop_music"
+   },
+   {
+    "titel": "Sampling (music) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sampling_(music)"
+   }
+  ]
+ },
+ "caral": {
+  "zeit": "etwa 2600 bis 1800 v. Chr.",
+  "kurz": "Eine frühe Stadt im heutigen Peru, in der man Flöten aus Vogelknochen fand.",
+  "was": "Die Stadt Caral lag im Supe-Tal in Peru, etwa 23 Kilometer von der Küste entfernt. Es gab Pyramiden, Plätze und ein Amphitheater. In einem Tempel fand man 32 [[knochenfloete|Flöten]] aus Kondor- und Pelikanknochen, dazu Zinken aus Hirsch- und Lamaknochen.",
+  "merkmale": [
+   "Flöten aus Kondor- und Pelikanknochen",
+   "Zinken aus Hirsch- und Lamaknochen",
+   "Die Flöten werden in der Mitte angeblasen, einige sind mit Vögeln und Affen verziert",
+   "Wozu die Instrumente genau dienten, ist unsicher"
+  ],
+  "stationen": [
+   {
+    "jahr": -2600,
+    "text": "Um diese Zeit entstehen die großen Pyramiden und Plätze von Caral."
+   },
+   {
+    "jahr": -2000,
+    "text": "Bis etwa zu dieser Zeit ist die Stadt dicht bewohnt."
+   },
+   {
+    "jahr": -1800,
+    "text": "Die Caral-Kultur geht zu Ende. Warum die Menschen fortzogen, ist nicht sicher."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon durch die Ausgrabungen der Stadt und die Instrumente, die man in einem Tempel gefunden hat.",
+  "quellen": [
+   {
+    "titel": "Caral (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Caral"
+   }
+  ]
+ },
+ "maya": {
+  "zeit": "250 bis 900 n. Chr.",
+  "kurz": "Die klassische Zeit der Maya, mit Trommeln, Trompeten und Okarinas bei Festen und Ritualen.",
+  "was": "Die Maya spielten Trommeln, Trompeten aus Ton und Holz, Rasseln und [[okarina|Okarinas]]. Musik begleitete Beerdigungen, Feiern und Rituale, und ohne Musik waren Theater und Tanz kaum denkbar. In Bonampak in Chiapas, Mexiko, zeigt eine Wandmalerei Musiker mit Rasseln, Trommeln und Trompeten.",
+  "merkmale": [
+   "Trompeten aus Ton (kurz) und aus Holz (deutlich länger)",
+   "Tonpfeifen und Okarinas mit bis zu fünf Tonhöhen",
+   "[[schlitztrommel|Schlitztrommeln]] und Trommeln aus Schildkrötenpanzern",
+   "Saiteninstrumente gab es in der Region nicht"
+  ],
+  "stationen": [
+   {
+    "jahr": 775,
+    "text": "Eine Wandmalerei in Bonampak zeigt ein Orchester aus zwölf Männern, darunter zwei Trompeter."
+   },
+   {
+    "jahr": 790,
+    "text": "Der König von Yaxchilan lässt in Bonampak Wandmalereien zur Einsetzung eines neuen Herrschers anfertigen."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon vor allem durch Wandmalereien, Gefäßbilder und Tonpfeifen aus Gräbern, zum Beispiel in Jaina.",
+  "quellen": [
+   {
+    "titel": "Maya music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Maya_music"
+   },
+   {
+    "titel": "Bonampak (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bonampak"
+   }
+  ]
+ },
+ "azteken-inka": {
+  "zeit": "1300 bis 1533 n. Chr.",
+  "kurz": "Musik am Hof und in den Tempeln der Mexica (Azteken) und der Inka in den Anden.",
+  "was": "Bei den Mexica begleitete Musik fast alle Rituale, vom Tempelfest bis zum Krieg. Die beiden wichtigsten Trommeln waren das [[teponaztli|Teponaztli]], eine Schlitztrommel aus Holz, und das Huehuetl, eine Trommel, die man mit der Hand spielte. In den Anden spielte man Panflöten wie die [[siku|Siku]] und die [[quena|Quena]].",
+  "merkmale": [
+   "Keine Saiteninstrumente, dafür Trommeln, Rasseln, Muscheltrompeten und Pfeifen",
+   "Auf rituelle Klagen folgten Gesang, Instrumentenspiel und Tanz, Tempo und Tonhöhe stiegen allmählich",
+   "Im Heer hatte jedes Regiment eine Kapelle, Trommeln und Muscheln gaben Signale",
+   "In den Anden nutzt man oft Tonleitern mit drei oder fünf Tönen"
+  ],
+  "stationen": [
+   {
+    "jahr": 1500,
+    "text": "Im 16. Jahrhundert entstehen Codices mit Liedtexten der Mexica, etwa die Cantares Mexicanos."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Bernal Díaz",
+    "wer": "spanischer Chronist, der die Trommelmusik der Mexica abfällig beschrieb"
+   }
+  ],
+  "woher": "Wir wissen davon durch Instrumente aus Ausgrabungen, Codices mit Liedtexten und Berichte spanischer Chronisten.",
+  "quellen": [
+   {
+    "titel": "Aztec music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Aztec_music"
+   },
+   {
+    "titel": "Teponaztli (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Teponaztli"
+   },
+   {
+    "titel": "Music of Peru (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Peru"
+   }
+  ]
+ },
+ "kolonialbarock": {
+  "zeit": "1521 bis 1810 n. Chr.",
+  "kurz": "Die Kolonialzeit in Lateinamerika, in der Kathedralenchöre und Missionsmusik entstanden.",
+  "was": "Spanische Missionare brachten den Choralgesang und die Mehrstimmigkeit nach Mexiko, und indigene Musiker lernten das schnell. Bis Ende des 16. Jahrhunderts hatten große Kathedralen wie in Mexiko-Stadt und Puebla eigene Chöre und Orchester. In den Jesuitenmissionen von Chiquitos in Bolivien stellte man sogar [[orgel|Orgeln]] und [[harfe|Harfen]] selbst her.",
+  "merkmale": [
+   "Geistliche Musik: Messen, Motetten, Psalmen und Villancicos",
+   "Villancicos auf Nahuatl und in anderen indigenen Sprachen",
+   "In Chiquitos baute man Violinen, Harfen, Flöten und Orgeln selbst",
+   "Eine sechsregistrige Orgel wurde aus Potosí rund 1000 Kilometer weit nach Santa Ana gebracht"
+  ],
+  "stationen": [
+   {
+    "jahr": 1568,
+    "text": "Jesuiten kommen in das Vizekönigreich Peru."
+   },
+   {
+    "jahr": 1691,
+    "text": "Mit San Xavier entsteht die erste Mission der Chiquitania, bis 1760 folgen elf weitere."
+   },
+   {
+    "jahr": 1767,
+    "text": "Der Jesuitenorden wird aus den spanischen Gebieten vertrieben, danach geht die Bevölkerung stark zurück."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Martin Schmid",
+    "wer": "Schweizer Priester und Komponist, der in Chiquitos Chöre und Orchester aufbaute"
+   },
+   {
+    "name": "Juan Pérez Bocanegra",
+    "wer": "Priester, druckte 1631 das Lied »Hanacpachap cussicuinin«. Wer es komponierte, ist unsicher"
+   },
+   {
+    "name": "Manuel de Sumaya",
+    "wer": "erster in Mexiko geborener Maestro de capilla, schrieb 1711 die Oper »La Partenope«"
+   }
+  ],
+  "woher": "Wir wissen davon durch erhaltene Noten, Kirchen und Instrumente sowie Berichte von Reisenden wie Alcide d'Orbigny von 1831.",
+  "quellen": [
+   {
+    "titel": "Music in Colonial Mexico (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_in_Colonial_Mexico"
+   },
+   {
+    "titel": "Jesuit Missions of Chiquitos (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Jesuit_Missions_of_Chiquitos"
+   }
+  ]
+ },
+ "radio-latein": {
+  "zeit": "1880 bis 1960 n. Chr.",
+  "kurz": "Tanz- und Radiomusik aus Argentinien, Brasilien und Kuba: Tango, Samba und Son.",
+  "was": "Der [[tango|Tango]] entstand bei europäischen Einwanderern in Buenos Aires und Montevideo, mit Bandoneón und Geige. Der [[samba|Samba]] wurde in Rio de Janeiro zum Karnevalsrhythmus mit Surdo und Cuíca, und der [[son-salsa|Son]] entstand im Osten Kubas aus spanischen und afrikanischen Wurzeln. Das Radio half dem Samba und dem Son, sich in den 1920er- und 1930er-Jahren weit zu verbreiten.",
+  "merkmale": [
+   "Tango: meist 2/4 oder 4/4, das Ensemble heißt orquesta típica",
+   "Samba: Pandeiro, Cuíca, Tamborim, Ganzá und Surdo",
+   "Son: Clave-Rhythmus und Call and Response",
+   "1929 fand der erste Wettbewerb der Samba-Schulen statt, danach waren Blasinstrumente bei den Umzügen verboten"
+  ],
+  "stationen": [
+   {
+    "jahr": 1917,
+    "text": "Das Lied »Pelo Telefone« entsteht in Rio de Janeiro und gilt als Gründungswerk des Sambas."
+   },
+   {
+    "jahr": 1922,
+    "text": "Mit dem Radio wächst die Beliebtheit des Son in Kuba."
+   },
+   {
+    "jahr": 1929,
+    "text": "In Rio de Janeiro findet der erste Wettbewerb zwischen Samba-Schulen statt."
+   },
+   {
+    "jahr": 1932,
+    "text": "Ein Dekret der Regierung Vargas erlaubt Werbung im Radio, der Samba wird Hauptattraktion des Programms."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Carlos Gardel",
+    "wer": "Tangosänger, der in den 1920er-Jahren den tango canción mitprägte und durch Filme bekannt wurde"
+   },
+   {
+    "name": "Ismael Silva",
+    "wer": "Mitgründer der Samba-Schulen im Viertel Estácio in Rio de Janeiro"
+   },
+   {
+    "name": "María Teresa Vera",
+    "wer": "Musikerin im Sexteto Occidente auf Kuba"
+   }
+  ],
+  "woher": "Wir wissen davon durch Schallplatten, Radioprogramme und Berichte über Karneval und Tanzlokale.",
+  "quellen": [
+   {
+    "titel": "Tango music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tango_music"
+   },
+   {
+    "titel": "Samba (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Samba"
+   },
+   {
+    "titel": "Son cubano (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Son_cubano"
+   }
+  ]
+ },
+ "latein-heute": {
+  "zeit": "ab 1958 bis heute",
+  "kurz": "Moderne Musik Lateinamerikas: Bossa Nova, Protestlieder der Nueva Canción und Reggaetón.",
+  "was": "Der [[bossa-nova|Bossa Nova]] entstand Ende der 1950er-Jahre in Rio de Janeiro, mit leiser Gitarre und zurückhaltendem Gesang. Die Nueva Canción war eine linke Bewegung, die von Armut, Ungerechtigkeit und Menschenrechten sang. Der [[reggaeton|Reggaetón]] entstand Ende der 1980er-Jahre in Panama und wurde in Puerto Rico zu einem eigenen Genre.",
+  "merkmale": [
+   "Bossa Nova: Nylonsaiten-Gitarre, mit den Fingern gespielt, Samba-Rhythmus ohne Swing",
+   "Nueva Canción: Gitarre, Charango, Quena und Cajón",
+   "Reggaetón: der Dembow-Rhythmus stammt aus dem jamaikanischen Dancehall",
+   "Nach dem Putsch 1973 in Chile wurden Aufnahmen der Nueva Canción beschlagnahmt und verboten"
+  ],
+  "stationen": [
+   {
+    "jahr": 1958,
+    "text": "Der Bossa Nova entsteht im Stadtteil Zona Sul von Rio de Janeiro, mit dem Gitarrenstil von João Gilberto."
+   },
+   {
+    "jahr": 1962,
+    "text": "Der Bossa Nova wird in der Carnegie Hall in New York vorgestellt."
+   },
+   {
+    "jahr": 1973,
+    "text": "Nach dem Militärputsch unter Pinochet werden Aufnahmen der Nueva Canción beschlagnahmt, viele Künstler gehen ins Exil."
+   },
+   {
+    "jahr": 2004,
+    "text": "Mit »Gasolina« von Daddy Yankee gelingt dem Reggaetón der internationale Durchbruch."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Violeta Parra",
+    "wer": "Chilenin, die ab 1952 rund 3.000 Lieder bäuerlichen Ursprungs sammelte"
+   },
+   {
+    "name": "Mercedes Sosa",
+    "wer": "argentinische Sängerin, eine der frühen Stimmen der Nueva Canción"
+   },
+   {
+    "name": "Antônio Carlos Jobim",
+    "wer": "Komponist, der die Harmonien des Bossa Nova prägte"
+   }
+  ],
+  "woher": "Wir wissen davon durch Schallplatten, Konzertberichte und die Liedtexte der Künstler selbst.",
+  "quellen": [
+   {
+    "titel": "Bossa nova (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bossa_nova"
+   },
+   {
+    "titel": "Nueva canción (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Nueva_canción"
+   },
+   {
+    "titel": "Reggaeton (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Reggaeton"
+   }
+  ]
+ },
+ "songlines": {
+  "zeit": "seit alter Zeit bis heute",
+  "kurz": "Lieder, die Wege durch das Land beschreiben und von Generation zu Generation weitergegeben werden.",
+  "was": "Songlines sind Pfade durch das Land, manchmal auch durch den Himmel, die Schöpferwesen in der Schöpfungszeit gegangen sind, die oft Traumzeit genannt wird. Die Wege stecken in Liedern, Geschichten, Tänzen und Bildern. Wer die Lieder kennt, findet mit ihrer Hilfe Landmarken, Wasserstellen und Orte für Zeremonien, etwa bei den [[manikay|Manikay]]-Liedern der Yolŋu.",
+  "merkmale": [
+   "Die Lieder beschreiben Landmarken, Wasserstellen und natürliche Erscheinungen",
+   "Eine Route kann wenige Kilometer lang sein oder über 3.500 Kilometer reichen",
+   "Melodie und Rhythmus zählen mehr als die Sprache, weil eine Route mehrere Sprachgruppen durchquert",
+   "Manche Lieder müssen ständig gesungen werden, damit das Land lebendig bleibt"
+  ],
+  "stationen": [
+   {
+    "jahr": 1788,
+    "text": "Mit der Kolonisierung ab 1788 verändert sich die Musik der Aborigines, bald darauf werden Lieder aufgeschrieben."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Margo Neale",
+    "wer": "Autorin, die Songlines als Pfade des Wissens beschreibt"
+   }
+  ],
+  "woher": "Wir wissen davon durch Lieder und Geschichten, die in Familien weitergegeben werden, und durch Transkriptionen, deren erste 1793 in London erschien.",
+  "quellen": [
+   {
+    "titel": "Songline (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Songline"
+   },
+   {
+    "titel": "Indigenous music of Australia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Indigenous_music_of_Australia"
+   }
+  ]
+ },
+ "polynesien": {
+  "zeit": "um 1000 v. Chr. bis 1770",
+  "kurz": "Die Besiedlung der Inseln im Pazifik, bei der Wissen oft in Liedern weitergegeben wurde.",
+  "was": "Die Seefahrer, die Polynesien besiedelten, navigierten ohne Instrumente nach Sternen, Dünung und Vogelflügen. Ihr Wissen gaben Meister oft als Lied an Lehrlinge weiter. Musik war eng mit Tanz und mündlicher Überlieferung verbunden, und auf Tonga spielte man die [[nasenfloete|Nasenflöte]].",
+  "merkmale": [
+   "Orientierung nach Sternen, Dünung, Seeschwalben und Lichtreflexen am Himmel",
+   "Gesang als Lernmittel, Navigationswissen wurde oft als Lied weitergegeben",
+   "Jede Insel hatte eine Navigatorengilde mit hohem Ansehen",
+   "Holztrommeln, Nasenflöten und Muschelhörner begleiten Tänze und Feste"
+  ],
+  "stationen": [
+   {
+    "jahr": -1000,
+    "text": "Die Lapita-Kultur hat sich um 1000 v. Chr. bis nach Tonga und Samoa ausgebreitet."
+   },
+   {
+    "jahr": 1000,
+    "text": "Um diese Zeit besiedeln Seefahrer die Cook-Inseln, später auch Hawaii, Rapa Nui und Aotearoa."
+   },
+   {
+    "jahr": 1500,
+    "text": "Fast alle bewohnbaren Inseln Polynesiens sind besiedelt, jede mit eigenen Tänzen und Gesängen."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon durch Keramik und Gräber, durch Sprachvergleiche und durch mündlich überlieferte Navigationslieder.",
+  "quellen": [
+   {
+    "titel": "Lapita culture (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Lapita_culture"
+   },
+   {
+    "titel": "Music of Polynesia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Polynesia"
+   },
+   {
+    "titel": "Polynesian navigation (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Polynesian_navigation"
+   }
+  ]
+ },
+ "kontakt-ozeanien": {
+  "zeit": "1770 bis 1970 n. Chr.",
+  "kurz": "Missionare und Einwanderer brachten Hymnen, Gitarren und Ukulelen in den Pazifik.",
+  "was": "Ab 1778 kamen europäische Einflüsse nach Hawaii, und Missionare brachten Hymnen in die Gesänge. Viehhirten aus Mexiko brachten vermutlich die Gitarre, und portugiesische Einwanderer die Vorläuferin der [[ukulele|Ukulele]] mit. Um 1889 erfand Joseph Kekuku die [[steel-guitar|Steel Guitar]], indem er eine Stahlklinge über die Saiten gleiten ließ.",
+  "merkmale": [
+   "Himene auf Tahiti: Frauen singen die Melodie, Männer eine tiefe, rhythmische Gegenstimme",
+   "Die Hymnen der Missionare wurden mit Blaskapellen zu einem Teil der Musikkultur",
+   "Einheimische Musikgenres wurden zurückgedrängt und teils verboten",
+   "Die Steel Guitar kam später auch in die Country-Musik"
+  ],
+  "stationen": [
+   {
+    "jahr": 1778,
+    "text": "Europäische Einflüsse erreichen Hawaii, die Musik verändert sich."
+   },
+   {
+    "jahr": 1790,
+    "text": "Christliche Missionare kommen erstmals nach Polynesien und führen Hymnen und Kirchenmusik ein."
+   },
+   {
+    "jahr": 1879,
+    "text": "Portugiesische Einwanderer aus Madeira kommen mit der Ravenscrag nach Hawaii."
+   },
+   {
+    "jahr": 1889,
+    "text": "Joseph Kekuku beginnt, mit einer Stahlklinge auf der Gitarre zu spielen, und erfindet die Steel Guitar."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Joseph Kekuku",
+    "wer": "Musiker aus Hawaii, der die Steel Guitar erfand"
+   },
+   {
+    "name": "Augusto Dias",
+    "wer": "portugiesischer Einwanderer und Pionier der Ukulele in Hawaii"
+   }
+  ],
+  "woher": "Wir wissen davon durch Berichte über Missionare und über die Einwanderer, die Instrumente mitbrachten.",
+  "quellen": [
+   {
+    "titel": "Music of Hawaii (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Hawaii"
+   },
+   {
+    "titel": "Himene (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Himene"
+   },
+   {
+    "titel": "Music of Polynesia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Polynesia"
+   }
+  ]
+ },
+ "ozeanien-heute": {
+  "zeit": "ab 1970 bis heute",
+  "kurz": "Die Musik der indigenen Völker Ozeaniens kehrt zurück, mit Didgeridoo, Pūtōrino und Hula.",
+  "was": "In Australien verbindet die Band Yothu Yindi Gesang der Yolŋu mit Rock und Pop, und das [[didgeridoo|Didgeridoo]] steht neben Gitarren. Die Māori spielen wieder die [[putorino|Pūtōrino]] und andere Taonga Pūoro. Auf Hawaii erlebte der [[hula|Hula]] in den 1970er-Jahren eine Blüte, zusammen mit neuem Interesse an Slack-Key-Gitarre.",
+  "merkmale": [
+   "Yolŋu-Lieder werden mit Rock, Pop und Didgeridoo verbunden",
+   "Taonga Pūoro: Flöten wie Kōauau und Nguru, Muschelhorn und Schwirrinstrument",
+   "Hawaii: Slack-Key-Gitarre und die Gruppe Olomana",
+   "Der Hula kennt die ältere Form Kahiko und die moderne Form ʻAuana"
+  ],
+  "stationen": [
+   {
+    "jahr": 1975,
+    "text": "Die Polynesian Voyaging Society baut die Hōkūleʻa, einen Nachbau eines antiken Auslegerkanus."
+   },
+   {
+    "jahr": 1986,
+    "text": "Die Band Yothu Yindi entsteht aus einer Rockband und einer Folkgruppe aus Yirrkala in Arnhem Land."
+   },
+   {
+    "jahr": 1991,
+    "text": "Das Lied »Treaty« erreicht Platz 11 der australischen Singlecharts."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Mandawuy Yunupingu",
+    "wer": "langjähriger Leadsänger von Yothu Yindi, starb 2013"
+   },
+   {
+    "name": "Ben Finney",
+    "wer": "Erbauer und erster Navigator der Hōkūleʻa"
+   }
+  ],
+  "woher": "Wir wissen davon durch Schallplatten wie »Tribal Voice« von 1991 und durch Berichte über das Merrie Monarch Festival, das 1964 gegründet wurde.",
+  "quellen": [
+   {
+    "titel": "Yothu Yindi (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Yothu_Yindi"
+   },
+   {
+    "titel": "Taonga pūoro (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Taonga_pūoro"
+   },
+   {
+    "titel": "Hawaiian Renaissance (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hawaiian_Renaissance"
+   }
+  ]
+ }
+}

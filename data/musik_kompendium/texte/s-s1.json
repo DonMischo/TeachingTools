@@ -1,0 +1,712 @@
+{
+ "gregorianik": {
+  "auch": [
+   "Cantus Romanus"
+  ],
+  "zeit": "seit dem 8. Jahrhundert",
+  "kurz": "Einstimmiger lateinischer Gesang der abendländischen Kirche, der ohne Begleitung gesungen wird.",
+  "was": "Mönche und Kleriker sangen die Gottesdienste ohne Instrumente, oft viele Stunden am Tag. Die Texte stammen fast nur aus der Bibel, vor allem aus den Psalmen. Die Melodien lernte man zuerst mündlich, später half die Schrift mit Neumen.",
+  "merkmale": [
+   "Die Melodien beruhen auf acht Kirchentonarten, besonderen Tonleitern des Mittelalters.",
+   "Ein festes Taktmaß gibt es nicht. Der Rhythmus richtet sich nach dem Text.",
+   "Man unterscheidet Gesang mit einem Ton pro Silbe und Gesang mit vielen Tönen auf einer Silbe."
+  ],
+  "hintergrund": "Der Choral wuchs in Rom über Jahrhunderte. Unter Karl dem Großen verdrängte die römische Form die anderen Gesangstraditionen im Frankenreich. Im Gegensatz zum weltlichen [[minnesang|Minnesang]] diente er allein der Liturgie. Der Name geht auf Papst Gregor I. zurück, der den Choral vermutlich nicht geschaffen hat.",
+  "personen": [
+   {
+    "name": "Papst Gregor I. (540–604)",
+    "wer": "Dem Choral zugeschrieben, nach heutigem Stand aber nicht sein Schöpfer"
+   },
+   {
+    "name": "Chrodegang von Metz",
+    "wer": "Bischof, der vermutlich an der Form nördlich der Alpen beteiligt war"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Stimmen ohne Takt und ohne Begleitung ineinander fließen.",
+  "verwandt": [
+   "minnesang",
+   "madrigal"
+  ],
+  "quellen": [
+   {
+    "titel": "Gregorianischer Choral (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Gregorianischer_Choral"
+   }
+  ]
+ },
+ "minnesang": {
+  "auch": [
+   "Höfische Liebeslyrik"
+  ],
+  "zeit": "um 1150 bis ins 14. Jahrhundert",
+  "kurz": "Gesungene Liebeslyrik des Adels im deutschsprachigen Mittelalter, in mittelhochdeutscher Sprache.",
+  "was": "Ritter und Adlige ließen ihre Liebeslieder vortragen, oft von Sängern, die die Texte nicht selbst gedichtet hatten. Die Lieder kreisen um unerfüllte Liebe zu einer unerreichbaren Dame. Auf alten Bildern begleiten Saiten-, Streich- und Blasinstrumente den Gesang.",
+  "merkmale": [
+   "Die Lieder sind Strophenlieder, in denen der Mann der Dame demütig dient.",
+   "Die Hohe Minne zeigt den Verzicht des Mannes und die Ferne der Angebeteten.",
+   "Neben der Liebe gibt es Tagelied, Pastourelle und Kreuzlied als eigene Formen.",
+   "Die meisten Handschriften überliefern nur den Text, nur wenige auch die Melodien."
+  ],
+  "hintergrund": "Der Minnesang entstand am Hof des Adels und war eine Kunst der Oberschicht. Vorbilder waren die südfranzösischen Trobadors und die nordfranzösischen Trouvères. Im 14. Jahrhundert löste der Meistergesang aus den Städten ihn ab. Anders als die [[gregorianik|Gregorianik]] ist er weltlich.",
+  "personen": [
+   {
+    "name": "Walther von der Vogelweide",
+    "wer": "Einer der bekanntesten Minnesänger des 13. Jahrhunderts"
+   },
+   {
+    "name": "Neidhart",
+    "wer": "Dichter, der auch derbe und lustige Lieder schrieb"
+   },
+   {
+    "name": "Oswald von Wolkenstein",
+    "wer": "Späterer Dichter und Sänger, der das Lied bis ins 15. Jahrhundert trug"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Stimme das Leiden in der Liebe mit langen, schweren Tönen ausdrückt.",
+  "verwandt": [
+   "gregorianik",
+   "madrigal"
+  ],
+  "quellen": [
+   {
+    "titel": "Minnesang (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Minnesang"
+   }
+  ]
+ },
+ "madrigal": {
+  "auch": [
+   "Vokalmadrigal"
+  ],
+  "zeit": "seit den 1520er-Jahren, Blüte im 16. Jahrhundert",
+  "kurz": "Weltliches Chorlied für vier bis sechs Stimmen, das in Italien und England sehr beliebt war.",
+  "was": "Madrigale sind meist weltliche Stücke für vier bis sechs Stimmen, im kleinen Kreis gesungen. Der Text wird musikalisch ausgedeutet. Auch eine Fassung für die [[laute|Laute]] gab es.",
+  "merkmale": [
+   "Der Text bestimmt die Musik, etwa durch lautmalerische Effekte.",
+   "Alle Stimmen singen gleichberechtigt zusammen.",
+   "Oft malt die Musik den Text nach: Ein Seufzer fällt, ein Lauf rennt.",
+   "Carlo Gesualdo fiel durch besonders kühne Chromatik auf."
+  ],
+  "hintergrund": "Das Madrigal entstand in den 1520er-Jahren zuerst in Florenz, dann in Rom. Flämische Meister wie Adrian Willaert wirkten in Italien und prägten den Stil mit. In England begann die Blüte erst 1588, angeregt durch Komponisten wie Thomas Morley.",
+  "personen": [
+   {
+    "name": "Claudio Monteverdi",
+    "wer": "Italienischer Komponist, der das Madrigal auf einen Höhepunkt führte"
+   },
+   {
+    "name": "Thomas Morley",
+    "wer": "Englischer Komponist, der das Madrigal in England bekannt machte"
+   },
+   {
+    "name": "Carlo Gesualdo",
+    "wer": "Italienischer Adliger, berühmt für kühne Harmonik"
+   }
+  ],
+  "hoer": "Achte darauf, wie sich die Musik bei jedem neuen Bild im Text verändert.",
+  "verwandt": [
+   "oper",
+   "minnesang"
+  ],
+  "quellen": [
+   {
+    "titel": "Madrigal (Musik) (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Madrigal_(Musik)"
+   }
+  ]
+ },
+ "oper": {
+  "auch": [
+   "Opera"
+  ],
+  "zeit": "seit etwa 1600",
+  "kurz": "Ein Bühnenstück, in dem Figuren fast alles singen und ein Orchester sie begleitet.",
+  "was": "In der Oper singen Solisten und Chöre eine ganze Geschichte, begleitet vom Orchester. Das Orchester spielt Zwischenspiele und Tänze. Die frühen Stücke erzählten Mythen und Schäfergeschichten, mit viel Bühnenzauber.",
+  "merkmale": [
+   "Ein Solist singt mit Begleitung, statt viele Stimmen gleichzeitig.",
+   "Im Rezitativ wird der Text sprechnah gesungen, begleitet vom Generalbass.",
+   "Die Arie ist ein ausgearbeitetes Solo, später oft als Da-capo-Form.",
+   "Chöre und Tänze kommen als eigene Bausteine hinzu."
+  ],
+  "hintergrund": "Die Oper entstand Ende des 16. Jahrhunderts in Florenz, wo die Camerata das antike Drama wiederbeleben wollte. Als erstes Werk gilt »La Dafne« von Jacopo Peri. Im Jahr 1637 öffnete in Venedig das erste öffentliche Opernhaus, das die Oper zu einer Sache für viele Menschen machte.",
+  "personen": [
+   {
+    "name": "Jacopo Peri",
+    "wer": "Florentiner Komponist, der mit »La Dafne« eines der ersten Werke der Gattung schrieb"
+   }
+  ],
+  "hoer": "Achte darauf, wann die Figuren sprechnah singen und wann eine Arie ihre Gefühle ausbreitet.",
+  "verwandt": [
+   "madrigal",
+   "minnesang"
+  ],
+  "quellen": [
+   {
+    "titel": "Oper (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Oper"
+   }
+  ]
+ },
+ "sinfonie": {
+  "auch": [
+   "Symphonie"
+  ],
+  "zeit": "seit dem 18. Jahrhundert",
+  "kurz": "Ein großes Orchesterstück, meist in vier Sätzen, das oft im Konzertsaal erklingt.",
+  "was": "Ein Sinfonieorchester hat Streicher, Holzbläser, Blechbläser und Pauken. Die [[geige|Geige]] und die anderen Streicher bilden das Zentrum. Die Sätze wechseln zwischen schnell, langsam, tänzerisch und wieder schnell.",
+  "merkmale": [
+   "Früher hatte die Sinfonie drei Sätze: schnell, langsam, schnell.",
+   "Ein Menuett kam als vierter Satz hinzu.",
+   "Die Melodie steht im Vordergrund, nicht der Generalbass.",
+   "Typisch sind Kontraste zwischen laut und leise, wie bei den Mannheimern."
+  ],
+  "hintergrund": "Die Sinfonie wuchs aus dem Vorspiel der [[oper|Oper]] heraus. Ab etwa 1730 wurde sie als eigenes Konzertstück gespielt. Mannheim und Wien wurden zu den Zentren der frühen Sinfonie, und Joseph Haydn gilt als Schöpfer der klassischen Sinfonie.",
+  "personen": [
+   {
+    "name": "Johann Stamitz",
+    "wer": "Führender Komponist der Mannheimer Schule"
+   },
+   {
+    "name": "Joseph Haydn",
+    "wer": "Gilt als Schöpfer der klassischen Sinfonie"
+   },
+   {
+    "name": "Ludwig van Beethoven",
+    "wer": "Schrieb neun Sinfonien"
+   }
+  ],
+  "hoer": "Achte darauf, wie der langsame zweite Satz ganz anders wirkt als der schnelle Anfang.",
+  "verwandt": [
+   "oper",
+   "kunstlied"
+  ],
+  "quellen": [
+   {
+    "titel": "Sinfonie (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Sinfonie"
+   }
+  ]
+ },
+ "kunstlied": {
+  "auch": [
+   "Lied für Singstimme und Klavier"
+  ],
+  "zeit": "seit etwa 1810",
+  "kurz": "Ein kunstvoll komponiertes Lied, bei dem ein bekannter Komponist ein Gedicht vertont.",
+  "was": "Eine Singstimme trägt einen Gedichttext vor. Das [[klavier|Klavier]] ist dabei kein bloßer Begleiter, sondern hat eigene Melodien. Viele Lieder bilden Zyklen, die in mehreren Liedern eine Geschichte erzählen.",
+  "merkmale": [
+   "Eine Singstimme singt einen Gedichttext.",
+   "Das Klavier spielt eigene Stimmen, nicht nur Akkorde.",
+   "Der Text bestimmt Stimmung und Form des Lieds.",
+   "Liederzyklen wie »Winterreise« erzählen eine Geschichte in vielen Liedern."
+  ],
+  "hintergrund": "Das Kunstlied hat seine Wurzeln im 18. Jahrhundert, etwa in der Berliner Liederschule und im Wiener Klavierlied. Anders als das mündlich überlieferte Volkslied hat das Kunstlied einen bekannten Komponisten. Johann Wolfgang von Goethe lieferte viele Gedichte dafür.",
+  "personen": [
+   {
+    "name": "Franz Schubert",
+    "wer": "Schrieb »Erlkönig« und die Zyklen »Winterreise« und »Die schöne Müllerin«"
+   },
+   {
+    "name": "Robert Schumann",
+    "wer": "Machte das Klavier zum gleichberechtigten Partner, etwa in »Dichterliebe«"
+   },
+   {
+    "name": "Hugo Wolf",
+    "wer": "Komponierte sehr eng am Text entlang"
+   }
+  ],
+  "hoer": "Achte darauf, wie das Klavier die Singstimme kommentiert, wenn sie eine Pause macht.",
+  "verwandt": [
+   "oper",
+   "chanson"
+  ],
+  "quellen": [
+   {
+    "titel": "Kunstlied (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Kunstlied"
+   }
+  ]
+ },
+ "walzer": {
+  "auch": [
+   "Wiener Walzer"
+  ],
+  "zeit": "seit etwa 1770",
+  "kurz": "Ein schneller Paartanz im Dreivierteltakt, der in Wien berühmt wurde.",
+  "was": "Ein Paar dreht sich im Kreis und zieht dabei über die Tanzfläche. Die Musik hat drei Schläge im Takt. Heute wird der Walzer auf Bällen getanzt, etwa beim Wiener Opernball und beim Neujahrskonzert der Wiener Philharmoniker.",
+  "merkmale": [
+   "Der Takt ist ein Dreivierteltakt mit eins, zwei, drei.",
+   "Das Tempo liegt bei etwa 60 Takten pro Minute.",
+   "Ein Grundschritt dauert zwei Takte und umfasst sechs Schritte.",
+   "Die Musik wurde mit der Zeit von schnell zu »schwebend« und ruhiger."
+  ],
+  "hintergrund": "Der Walzer ist ein alter Gesellschaftstanz, dessen Wiener Form um 1800 bekannt wurde. Josef Lanner und die Familie Strauss machten ihn in ganz Europa beliebt. Der Linkswalzer galt zuerst als unschicklich, bis der Wiener Kongress 1814/15 ihn populär machte. Auch die [[polka|Polka]] kam aus einer ähnlichen Tanzwelt.",
+  "personen": [
+   {
+    "name": "Josef Lanner",
+    "wer": "Früher Komponist von Wiener Walzern"
+   },
+   {
+    "name": "Johann Strauss (Vater und Sohn)",
+    "wer": "Machten den Walzer zu einer europaweit geschätzten Musik"
+   }
+  ],
+  "hoer": "Achte auf die drei Schläge im Takt, die den Tanz wie ein Kreisen erscheinen lassen.",
+  "verwandt": [
+   "polka"
+  ],
+  "quellen": [
+   {
+    "titel": "Wiener Walzer (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Wiener_Walzer"
+   }
+  ]
+ },
+ "polka": {
+  "auch": [
+   "Böhmische Polka"
+  ],
+  "zeit": "seit etwa 1830",
+  "kurz": "Ein schneller Tanz im Zweivierteltakt, der um 1830 in Böhmen bekannt wurde.",
+  "was": "Die Polka ist ein schneller Rundtanz im Zweivierteltakt. Das Paar tanzt einen Wechselschritt, der mit einem Hüpfer beginnt oder endet. Von Böhmen aus verbreitete sich der Tanz in viele Länder Europas.",
+  "merkmale": [
+   "Der Zweivierteltakt ist schnell und munter.",
+   "Der Wechselschritt folgt dem Muster kurz, kurz, lang.",
+   "Die Betonung liegt auf dem ersten kurzen Schritt.",
+   "In Böhmen begann man mit einem Hüpfer, in deutschen Gegenden endete man damit."
+  ],
+  "hintergrund": "Der Tanz soll um 1830 in Kostelec nad Labem entstanden sein, als eine Magd ihn zu einem Volkslied tanzte. Der junge Lehrer Josef Neruda notierte Tanz und Melodie und verbreitete sie. Im Jahr 1835 wurde der Name in Prag von »půlka« zu Polka geändert. Der [[walzer|Walzer]] war zur gleichen Zeit ebenfalls ein beliebter Tanz.",
+  "personen": [
+   {
+    "name": "Josef Neruda",
+    "wer": "Lehrer, der Tanz und Melodie aufschrieb und verbreitete"
+   },
+   {
+    "name": "Johann Strauss (Sohn)",
+    "wer": "Schrieb die »Tritsch-Tratsch-Polka« (1858)"
+   }
+  ],
+  "hoer": "Achte auf den schnellen Zweiertakt und das »kurz, kurz, lang« der Schritte.",
+  "verwandt": [
+   "walzer"
+  ],
+  "quellen": [
+   {
+    "titel": "Polka (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Polka"
+   }
+  ]
+ },
+ "flamenco": {
+  "auch": [
+   "Cante, Toque und Baile"
+  ],
+  "zeit": "seit dem frühen 19. Jahrhundert",
+  "kurz": "Gesang, Gitarrenspiel und Tanz aus Andalusien im Süden Spaniens.",
+  "was": "Beim Flamenco gibt es drei Teile: den Gesang (Cante), das Gitarrenspiel (Toque) und den Tanz (Baile). Die [[gitarre|Gitarre]] begleitet oder spielt allein, und der Tanz zeigt Fußarbeit und Armbewegungen. Dazu klatschen die Zuhörer (Palmas) und rufen Anfeuerungen (Jaleo). Seit 2010 gehört er zum Immateriellen Kulturerbe.",
+  "merkmale": [
+   "Der Gesang verziert die Töne stark, mit vielen Melismen.",
+   "Die Gitarre spielt Begleitung und später auch Solo, mit schnellen Anschlägen.",
+   "Klatschen und Anfeuerungsrufe gehören zu jeder Aufführung.",
+   "Das [[cajon|Cajón]] wurde ab den späten 1970er-Jahren durch Paco de Lucía bekannt."
+  ],
+  "hintergrund": "Der Flamenco entwickelte sich im frühen 19. Jahrhundert in den Städten Andalusiens. Die Gitanos, die Roma dieser Region, prägten ihn stark. Die Forschung lehnt heute die alte Vorstellung ab, sie hätten ihn allein geschaffen. Einflüsse kamen auch aus der arabisch-andalusischen und der jüdischen Musik.",
+  "personen": [
+   {
+    "name": "Paco de Lucía",
+    "wer": "Gitarrist, der den Flamenco weltweit bekannt machte"
+   },
+   {
+    "name": "Die Gitanos",
+    "wer": "Roma, die als Künstler das Genre prägten und oft ausgegrenzt wurden"
+   }
+  ],
+  "hoer": "Achte auf den Wechsel zwischen Gesang, Gitarre und Klatschen.",
+  "verwandt": [
+   "fado"
+  ],
+  "quellen": [
+   {
+    "titel": "Flamenco (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Flamenco"
+   }
+  ]
+ },
+ "fado": {
+  "auch": [],
+  "zeit": "seit dem 19. Jahrhundert",
+  "kurz": "Portugiesisches Lied über Sehnsucht und Schicksal, meist mit Gitarren begleitet.",
+  "was": "Eine Sängerin oder ein Sänger trägt das Lied vor, begleitet von der Portugiesischen Gitarre und einer [[gitarre|Gitarre]]. Die Lieder handeln von unglücklicher Liebe, sozialen Missständen und Sehnsucht. Das Lied gehört vor allem nach Lissabon.",
+  "merkmale": [
+   "Mollmelodien und große Tonsprünge prägen den Klang.",
+   "Arabisch geprägte Töne kommen vor.",
+   "Die Saudade, eine Sehnsucht nach etwas Verlorenem, ist das zentrale Gefühl.",
+   "Begleitet wird der Gesang von der Portugiesischen Gitarre (guitarra portuguesa)."
+  ],
+  "hintergrund": "Der Fado entstand in den Armenvierteln Lissabons, zunächst in einfachen Kneipen der Mouraria. Ob er aus Seemannsliedern oder brasilianischen Formen kam, ist ungeklärt. Im 19. Jahrhundert fand er auch Eingang in bürgerliche Salons. Seit 2011 steht er auf der UNESCO-Liste des immateriellen Kulturerbes.",
+  "personen": [
+   {
+    "name": "Amália Rodrigues",
+    "wer": "Sängerin (1920–1999), die den Fado weltweit bekannt machte"
+   }
+  ],
+  "hoer": "Achte auf die Sehnsucht im Gesang, die sich in langen, ruhigen Tönen zeigt.",
+  "verwandt": [
+   "flamenco"
+  ],
+  "quellen": [
+   {
+    "titel": "Fado (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Fado"
+   }
+  ]
+ },
+ "klezmer": {
+  "auch": [
+   "Jüdische Tanzmusik"
+  ],
+  "zeit": "seit dem 15. Jahrhundert belegt",
+  "kurz": "Tanz- und Festmusik der jüdischen Gemeinden in Osteuropa, oft mit Klarinette und Geige.",
+  "was": "Jüdische Musiker, die Klezmorim, spielten für Hochzeiten und andere Feste, meist zum Tanzen. Die [[klarinette|Klarinette]] übernahm später die Solorolle. Dazu kamen [[geige|Geige]], Bass und das [[hackbrett|Hackbrett]]. In den USA kamen Klavier, Akkordeon und Saxophon hinzu.",
+  "merkmale": [
+   "Die Melodien ahmen den Kantorengesang nach, mit Schluchzen und Trillern.",
+   "Dur- und Mollabschnitte wechseln oft im selben Stück.",
+   "Typische Tänze sind Freylekhs, Bulgar und Hora.",
+   "Die Doina ist ein frei improvisiertes Klagelied."
+  ],
+  "hintergrund": "Die Klezmorim entwickelten um das 15. Jahrhundert eine weltliche Instrumentalmusik. Im Russischen Reich wurden sie von Behörden schikaniert, und Auftritte waren oft eingeschränkt. Die Shoah unterbrach die Traditionen stark. In den USA erlebte der Klezmer in den 1920er-Jahren eine kurze Blüte.",
+  "personen": [
+   {
+    "name": "Dave Tarras",
+    "wer": "Klarinettist, der in den USA den Klezmer in den 1920er-Jahren prägte"
+   },
+   {
+    "name": "Giora Feidman",
+    "wer": "Klarinettist, der ab den 1970er-Jahren das Revival vorantrieb"
+   }
+  ],
+  "hoer": "Achte auf die Klarinette, die Seufzer und Triller wie ein Sänger ausführt.",
+  "verwandt": [
+   "balkan-brass"
+  ],
+  "quellen": [
+   {
+    "titel": "Klezmer (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Klezmer"
+   }
+  ]
+ },
+ "rembetiko": {
+  "auch": [
+   "Rebetiko"
+  ],
+  "zeit": "um 1900 bis in die 1950er-Jahre",
+  "kurz": "Griechische Stadtmusik aus den Hafenvierteln, die Armut, Liebe und Exil besingt.",
+  "was": "Ein Sänger trägt improvisierte Lieder vor, begleitet von der [[bouzouki|Bouzouki]] und einer Gitarre. Die Texte erzählen von Armut, Gefängnis und Liebe. Die Musik entstand in Piräus, wo viele Flüchtlinge aus Kleinasien lebten.",
+  "merkmale": [
+   "Die Bouzouki ist das wichtigste Instrument, dazu kommen Baglamas und Gitarre.",
+   "Aus Smyrna stammt der Amanés, ein frei verzierter Klagegesang.",
+   "Frühe Lieder entstanden, indem mehrere Sänger nacheinander Strophen hinzufügten.",
+   "Ab 1937 verschlüsselte man Kritik in Liebesliedern, wegen der Zensur."
+  ],
+  "hintergrund": "Der Stil entstand im frühen 20. Jahrhundert, als Musiker und Familien aus Smyrna und anderen Orten Kleinasiens nach der Vertreibung von 1922 in die Hafenstädte kamen. Die griechische Volksmusik verband sich mit der osmanischen Musiktradition. Die Blütezeit lag zwischen den 1930er- und 1950er-Jahren.",
+  "personen": [
+   {
+    "name": "Markos Vamvakaris",
+    "wer": "Bouzouki-Spieler und Sänger aus Piräus, der den Rembetiko über Jahrzehnte prägte"
+   },
+   {
+    "name": "Roza Eskenazi",
+    "wer": "Sängerin aus Thessaloniki, die den Rembetiko in der Popularmusik etablierte"
+   }
+  ],
+  "hoer": "Achte auf die scharf klingende Bouzouki und den Sänger, der die Töne frei verziert.",
+  "verwandt": [
+   "fado"
+  ],
+  "quellen": [
+   {
+    "titel": "Rembetiko (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Rembetiko"
+   }
+  ]
+ },
+ "irish-trad": {
+  "auch": [
+   "Irische Folkmusik"
+  ],
+  "zeit": "seit dem 18. Jahrhundert",
+  "kurz": "Tanzmusik und Lieder aus Irland, meist mit Geige, Flöte und Dudelsack gespielt.",
+  "was": "Musiker spielen in Sets aus zwei bis vier Stücken, vor allem Reels, Jigs und Hornpipes. Die wichtigste Form des Zusammenspiels ist die Session, ein gemeinsames Musizieren in Pubs. Die Lieder reichen vom verzierten Sean-nós-Gesang bis zu Klagegesängen.",
+  "merkmale": [
+   "Die [[geige|Geige]] spielt in regionalen Stilen, etwa aus Donegal oder Clare.",
+   "Die Uilleann Pipes sind ein Dudelsack mit Blasebalg.",
+   "Die [[bodhran|Bodhrán]] ist eine Rahmentrommel.",
+   "Tin Whistle und Akkordeon sind häufige Begleiter."
+  ],
+  "hintergrund": "Harfner galten in der gälischen Adelsordnung als angesehen. Der blinde Harfner Turlough Ó Carolan aus dem 18. Jahrhundert gilt als inoffizieller Nationalkomponist. Nach dem Niedergang des Adels starb die Harfentradition aus, die Melodien überlebten durch Sammlungen. Die [[harfe|Harfe]] ist bis heute das Wappenzeichen Irlands.",
+  "personen": [
+   {
+    "name": "Turlough Ó Carolan",
+    "wer": "Blinder Harfner des 18. Jahrhunderts, gilt als Nationalkomponist"
+   },
+   {
+    "name": "The Chieftains",
+    "wer": "Gruppe, die in den 1960er-Jahren zum Revival beitrug"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Stücke im Set ohne Pause ineinander übergehen.",
+  "verwandt": [
+   "polka"
+  ],
+  "quellen": [
+   {
+    "titel": "Irish traditional music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Irish_traditional_music"
+   }
+  ]
+ },
+ "balkan-brass": {
+  "auch": [
+   "Brass-Musik",
+   "Trubači-Musik"
+  ],
+  "zeit": "seit dem 19. Jahrhundert",
+  "kurz": "Schnelle Blasmusik aus Südosteuropa, die vor allem zu Hochzeiten und Festen spielt.",
+  "was": "Eine Band mit sechs bis vierzehn Musikern spielt [[trompete|Trompeten]], Flügelhorn, Tenorhorn und [[tuba|Tuba]]. Die Musik ist schnell und oft improvisiert. Sie wird meist ohne Verstärker gespielt, und dazu wird getanzt, etwa der Kolo.",
+  "merkmale": [
+   "Die Trompeten spielen die Melodie, hoch und schnell.",
+   "Der Rhythmus kommt von der Trommel Tupan.",
+   "Oft wird improvisiert und unverstärkt gespielt.",
+   "Tänze sind Kolo und Čoček."
+  ],
+  "hintergrund": "Die Brassbands entstanden im 19. Jahrhundert. Davor prägten Instrumente wie Zurla, Gajda und Gusle die Volksmusik. Roma waren als Berufsmusiker besonders wichtig. Emir Kusturica und Musiker wie Boban Marković machten die Musik international bekannt.",
+  "personen": [
+   {
+    "name": "Boban Marković",
+    "wer": "Trompeter, der den Balkan-Brass weltweit bekannt machte"
+   },
+   {
+    "name": "Fanfare Ciocărlia",
+    "wer": "Roma-Blaskapelle, die international bekannt wurde"
+   }
+  ],
+  "hoer": "Achte auf die schnellen Trompetenläufe über dem dröhnenden Rhythmus der Trommel.",
+  "verwandt": [
+   "klezmer"
+  ],
+  "quellen": [
+   {
+    "titel": "Balkan Brass (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Balkan_Brass"
+   }
+  ]
+ },
+ "georgische-polyphonie": {
+  "auch": [
+   "Georgische Mehrstimmigkeit"
+  ],
+  "zeit": "im 11. oder 12. Jahrhundert beschrieben, wohl älter",
+  "kurz": "Mehrstimmiger Gesang aus Georgien, bei dem Stimmen dissonant über einem Bordun liegen.",
+  "was": "Im Osten des Landes singen zwei Solisten zwei Oberstimmen über einem langen Basston. Im Westen singen drei bis vier Stimmen mit eigenen Melodien. Man singt bei Festen, Hochzeiten und bei der Arbeit. Kirchengesänge folgen ähnlichen Regeln, nutzen aber den langen Bordun nicht.",
+  "merkmale": [
+   "Ein Bordun, also ein Dauerton, bleibt unter der Melodie liegen.",
+   "Scharfe Dissonanzen wie Sekunden und Septimen klingen bewusst rau.",
+   "Die Stimmung weicht von der gleichstufigen Stimmung ab.",
+   "Im Westen singt man Krimanuli, eine westgeorgische Variante des [[jodeln|Jodelns]]."
+  ],
+  "hintergrund": "In der Sowjetzeit wurde Volksmusik gefördert, geistliche Gesänge aber waren verboten. Große Chöre mit einer Gruppe pro Stimme schwächten die Improvisation. Ab den 1950er- und 1960er-Jahren belebten kleine Ensembles die alte Form wieder.",
+  "personen": [
+   {
+    "name": "Anzor Erkomaishvili",
+    "wer": "Gab alte Grammophonaufnahmen neu heraus, die vielen Ensembles als Vorbild dienen"
+   }
+  ],
+  "hoer": "Achte auf die rauen Reibungen zwischen den Stimmen, die sich nur langsam auflösen.",
+  "verwandt": [
+   "bulgarischer-frauengesang",
+   "jodeln"
+  ],
+  "quellen": [
+   {
+    "titel": "Music of Georgia (country) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Georgia_(country)"
+   }
+  ]
+ },
+ "bulgarischer-frauengesang": {
+  "auch": [
+   "Angelite",
+   "Le Mystère des Voix Bulgares"
+  ],
+  "zeit": "Chor seit 1952",
+  "kurz": "Chor bulgarischer Sängerinnen mit eigenwilliger Mehrstimmigkeit, der seit den 1980ern weltbekannt ist.",
+  "was": "Sängerinnen aus bulgarischen Dörfern singen in einem jahrhundertealten Stil mit hellen und zugleich kehligen Stimmen. Der Chor entstand beim Rundfunk und wurde später auch vom Fernsehen getragen. Seine Schallplatten machten ihn im Westen bekannt.",
+  "merkmale": [
+   "Diaphone Mehrstimmigkeit gibt dem Klang einen eigenen Charakter.",
+   "Modale Tonleitern und ungewöhnliche Taktarten.",
+   "Viele Sekund-, Septim- und None-Dissonanzen.",
+   "Das Repertoire reicht von alten Dorfliedern bis zu Autorenkompositionen."
+  ],
+  "hintergrund": "1952 gründete Georgi Boyadjiev ein Volksliedensemble beim bulgarischen Rundfunk. Der Schweizer Ethnomusikologe Marcel Cellier brachte die Aufnahmen auf Schallplatten, die 1986 und 1988 erschienen. Später schrieb Phil Collins ein Stück für den Chor.",
+  "personen": [
+   {
+    "name": "Marcel Cellier",
+    "wer": "Schweizer Ethnomusikologe, der den Chor mit Schallplatten bekannt machte"
+   },
+   {
+    "name": "Dora Hristova",
+    "wer": "Leitet den Chor heute"
+   }
+  ],
+  "hoer": "Achte auf die Reibungen zwischen den Stimmen, die zugleich zart und rau klingen.",
+  "verwandt": [
+   "georgische-polyphonie"
+  ],
+  "quellen": [
+   {
+    "titel": "Bulgarian State Television Female Vocal Choir (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bulgarian_State_Television_Female_Vocal_Choir"
+   }
+  ]
+ },
+ "joik": {
+  "auch": [
+   "Jojk"
+  ],
+  "zeit": "eine der ältesten Formen Europas",
+  "kurz": "Traditioneller Gesang der Sámi, der Menschen, Tiere und Orte besingt.",
+  "was": "Ein Joik ist weniger ein Lied zur Unterhaltung als ein Gefühl. Man singt damit einem Menschen, einem Rentier oder einem Ort nahe zu sein. Früher sang man Joiks allein ohne Begleitung, und etwa die Hälfte wird improvisiert.",
+  "merkmale": [
+   "Der Gesang bewegt sich in wenigen Tönen und klingt kehlig.",
+   "Kurze Formeln werden oft wiederholt und leicht verändert.",
+   "Er wechselt zwischen Brust- und Kopfstimme, ähnlich dem [[jodeln|Jodeln]].",
+   "Er kann Text oder Silben ohne Wortbedeutung enthalten, oft kommt die Musik vor den Worten."
+  ],
+  "hintergrund": "Vom 18. bis ins 20. Jahrhundert war das Joiken verboten, weil es als Ausdruck der alten Religion galt. Viele Pfarrer bestraften es danach als Sünde. Heute gibt es moderne Interpretationen, etwa von Nils-Aslak Valkeapää, der 1994 bei den Olympischen Winterspielen in Lillehammer sang.",
+  "personen": [
+   {
+    "name": "Nils-Aslak Valkeapää",
+    "wer": "Sámi-Künstler, der 1994 in Lillehammer sang"
+   },
+   {
+    "name": "Mari Boine",
+    "wer": "Sängerin, oft als wichtigste Vertreterin genannt"
+   }
+  ],
+  "hoer": "Achte darauf, wie der Gesang zwischen Brust- und Kopfstimme wechselt, ähnlich wie beim Jodeln.",
+  "verwandt": [
+   "jodeln",
+   "bulgarischer-frauengesang"
+  ],
+  "quellen": [
+   {
+    "titel": "Joik (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Joik"
+   }
+  ]
+ },
+ "jodeln": {
+  "auch": [
+   "Jodler"
+  ],
+  "zeit": "seit dem 17. Jahrhundert belegt",
+  "kurz": "Singen mit schnellem Wechsel zwischen Brust- und Kopfstimme, typisch für den Alpenraum.",
+  "was": "Beim Jodeln springt die Stimme schnell zwischen Brust- und Falsettstimme, meist auf Silben und mit großen Tonsprüngen. Man nutzte es, um sich über weite Entfernungen zu verständigen, etwa zwischen Hirten und Almen. Im Westen Georgiens gibt es eine eigene Variante, den Krimanuli aus der [[georgische-polyphonie|georgischen Mehrstimmigkeit]].",
+  "merkmale": [
+   "Ein schneller Wechsel zwischen Brust- und Kopfstimme.",
+   "Oft wird auf Silben gesungen, ohne festen Text.",
+   "Der Ruf trägt über Berge, Wälder und weites Flachland.",
+   "Auch der [[joik|Joik]] der Sámi wechselt zwischen den Stimmlagen."
+  ],
+  "hintergrund": "Vermutlich entstand das Jodeln als Hirtenruf im Gebirge, doch die genaue Entstehung ist unklar. Um 1800 kam das Jodeln in Wien in Mode, und man hielt Tirol für seine Heimat. Die ältesten überlieferten Jodelmelodien stammen aus dem 18. bis 20. Jahrhundert.",
+  "personen": [
+   {
+    "name": "Emanuel Schikaneder",
+    "wer": "Erwähnte das Jodeln 1796 in einem Tiroler Lokalstück"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Stimme blitzschnell zwischen Brust- und Kopfstimme springt.",
+  "verwandt": [
+   "joik",
+   "georgische-polyphonie"
+  ],
+  "quellen": [
+   {
+    "titel": "Jodeln (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Jodeln"
+   }
+  ]
+ },
+ "zwoelftonmusik": {
+  "auch": [
+   "Zwölftontechnik",
+   "Dodekaphonie"
+  ],
+  "zeit": "seit etwa 1920",
+  "kurz": "Kompositionsweise, bei der alle zwölf Töne der Oktave in fester Reihenfolge erscheinen, bevor einer wiederkehrt.",
+  "was": "Ein Stück beginnt mit einer Reihe aus zwölf Tönen, in der jeder genau einmal vorkommt. Die Reihe kann man umkehren, rückwärts spielen oder versetzen. So entstehen insgesamt 48 Reihenformen, aus denen die Musik gebaut wird.",
+  "merkmale": [
+   "Alle zwölf Töne der Oktave sind gleich wichtig, keiner ist Grundton.",
+   "Eine Reihe kann umgekehrt, rückwärts oder versetzt werden.",
+   "Insgesamt ergeben sich 48 Reihenformen.",
+   "Die Technik wurde in den 1950er-Jahren auf Rhythmus und Lautstärke ausgedehnt."
+  ],
+  "hintergrund": "Arnold Schönberg und die Wiener Schule entwickelten die Technik um 1920. Schönberg schrieb sich die Erfindung allein zu, obwohl Josef Matthias Hauer schon 1919 mit zwölf Tönen komponierte. Schönberg suchte eine neue Ordnung für Musik, die ohne Grundton auskommt.",
+  "personen": [
+   {
+    "name": "Arnold Schönberg",
+    "wer": "Wiener Komponist, der die Zwölftontechnik entwickelte"
+   },
+   {
+    "name": "Josef Matthias Hauer",
+    "wer": "Komponierte 1919 bereits mit zwölf Tönen (»Nomos«, op. 19)"
+   }
+  ],
+  "hoer": "Achte darauf, dass keiner der zwölf Töne bevorzugt wird und die Musik ohne feste Mitte klingt.",
+  "verwandt": [
+   "kunstlied",
+   "sinfonie"
+  ],
+  "quellen": [
+   {
+    "titel": "Zwölftontechnik (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Zw%C3%B6lftontechnik"
+   }
+  ]
+ },
+ "chanson": {
+  "auch": [
+   "Französisches Lied"
+  ],
+  "zeit": "seit dem Mittelalter, modern seit 1880",
+  "kurz": "Französisches Lied, bei dem ein Sänger den Text in den Mittelpunkt stellt, oft mit Gitarre oder Klavier.",
+  "was": "Der Text steht im Mittelpunkt, und Sprechgesang wechselt sich oft mit gesungenen Passagen ab. Die Besetzung ist klein, meist mit Gitarre, Klavier und Kontrabass. Anders als beim [[kunstlied|Kunstlied]] stehen hier oft Ironie und Satire im Vordergrund.",
+  "merkmale": [
+   "Sprechgesang wechselt sich mit gesungenen Stellen ab.",
+   "Der Text steht im Mittelpunkt, oft mit Ironie und Satire.",
+   "Typisch ist eine kleine Besetzung mit Gitarre, Klavier oder Kontrabass.",
+   "Das »Chanson réaliste« erzählte von gesellschaftlich Randständigen."
+  ],
+  "hintergrund": "Das Wort Chanson heißt auf Deutsch »Lied« und bezeichnete schon im Mittelalter eine populäre Gattung. Das moderne Chanson wuchs ab 1880 in Pariser Kabaretts wie dem Chat Noir am Montmartre und wurde im 20. Jahrhundert weltbekannt.",
+  "personen": [
+   {
+    "name": "Édith Piaf",
+    "wer": "Sang über Liebe, Enttäuschung und Tod"
+   },
+   {
+    "name": "Georges Brassens",
+    "wer": "Trat meist nur mit Gitarre auf"
+   }
+  ],
+  "hoer": "Achte darauf, wie der Text im Vordergrund steht und die Begleitung ihn nur trägt.",
+  "verwandt": [
+   "kunstlied"
+  ],
+  "quellen": [
+   {
+    "titel": "Chanson (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Chanson"
+   }
+  ]
+ }
+}

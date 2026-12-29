@@ -1,0 +1,362 @@
+{
+ "tuba": {
+  "auch": [
+   "Basstuba"
+  ],
+  "jahr": 1835,
+  "seit": "seit 1835 in Berlin gebaut",
+  "kurz": "Das tiefste Blechblasinstrument, das mit Ventilen den Bass in Orchestern und Blaskapellen übernimmt.",
+  "was": "Die Tuba ist meist aus Messing und hat einen nach oben gerichteten Schallbecher. Sie hat drei bis sieben Ventile und ist bei der Bass-Tuba fast vier Meter lang, wenn man die Röhre ausrollt. Im Orchester spielt meist eine Tuba den Bass der Blechbläser, in Blasorchestern sind es zwei bis vier.",
+  "klang": "Man bläst mit den Lippen in ein kesselförmiges Mundstück, und die Lippen schwingen wie bei der [[horn|Hornfamilie]]. Die Luftsäule in der Röhre bildet dabei eine stehende Welle, die der Atem kräftig stützt. Drückt man ein Ventil, wird die Röhre länger und der Ton tiefer.",
+  "geschichte": "Die Tuba entstand 1835 in Berlin, kurz nachdem man Ventile erfunden hatte. Sie ersetzte in den Orchestern ältere tiefe Instrumente wie die Ophikleide. Im Jazz hielt die Tuba den Bass bis etwa 1925, dann übernahm der [[kontrabass]].",
+  "hoer": "Achte auf den tiefen, runden Grundton, der bei der Tuba oft das Fundament der ganzen Blechbläsergruppe bildet.",
+  "verwandt": [
+   "posaune",
+   "horn"
+  ],
+  "quellen": [
+   {
+    "titel": "Tuba (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Tuba"
+   },
+   {
+    "titel": "Tuba (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tuba"
+   }
+  ]
+ },
+ "alphorn": {
+  "auch": [],
+  "jahr": 1527,
+  "seit": "seit 1527 schriftlich belegt",
+  "kurz": "Ein langes, am Ende nach oben gebogenes Holzrohr aus den Alpen, das nur Naturtöne spielt.",
+  "was": "Das Alphorn ist drei bis vier Meter lang und meist aus Fichten- oder Kiefernholz gebaut. Am dünnen Ende sitzt ein Holzmundstück, am dicken, gebogenen Ende der Schallbecher. Anders als das [[horn]] aus dem Orchester hat es weder Ventile noch Klappen.",
+  "klang": "Die Lippen des Spielers schwingen am Mundstück und bringen die Luftsäule im Rohr zum Klingen, ähnlich wie bei der [[tuba]]. Der Alphornbläser kann die Tonhöhe nur über Lippenspannung und Atem wechseln, und so erklingen die Töne der Naturtonreihe. Einige dieser Töne liegen zwischen den Halbtönen unserer heutigen Stimmung.",
+  "geschichte": "Hirten nutzten das Alphorn in den Alpen früher, um über weite Strecken Signale zu geben und Herden zu sammeln. Im 17. Jahrhundert wurde es als »Bettelhorn« verspottet, und im 18. Jahrhundert geriet es fast in Vergessenheit. Heute spielt man es bei Konzerten und Festivals, und in der Schweiz gilt es als Nationalsymbol.",
+  "hoer": "Achte darauf, wie weit der Klang in den Bergen trägt und wie sich der Ton mit jedem Atemstoß verändert.",
+  "verwandt": [
+   "tuba",
+   "horn",
+   "trompete"
+  ],
+  "quellen": [
+   {
+    "titel": "Alphorn (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Alphorn"
+   },
+   {
+    "titel": "Alphorn (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Alphorn"
+   }
+  ]
+ },
+ "orgel": {
+  "auch": [
+   "Pfeifenorgel"
+  ],
+  "jahr": -246,
+  "seit": "seit etwa 246 v. Chr. (Hydraulis)",
+  "kurz": "Ein großes Tasteninstrument, dessen Pfeifen von einem Gebläse mit Luft versorgt werden.",
+  "was": "Die Orgel besteht aus Pfeifenwerk, Windwerk und Spieltisch. Mit den Händen spielt man auf den Manualen, mit den Füßen auf dem Pedal. Kleine Orgeln haben ein oder zwei Manuale, große drei bis fünf.",
+  "klang": "Luft strömt aus dem Gebläse in die Pfeifen, und jede Pfeife gibt genau einen Ton ab. Lange Pfeifen klingen tiefer als kurze. Mit den Registern schaltet man Pfeifenreihen mit eigener Klangfarbe ein und aus, bei den Lippenpfeifen funktioniert es ähnlich wie bei der [[blockfloete]].",
+  "geschichte": "Der Ingenieur Ktesibios aus Alexandria baute um 246 v. Chr. die Hydraulis, eine Orgel, deren Wind mit Wasserdruck entstand. Im Byzantinischen Reich wurde die Orgel bei Hofzeremonien beliebt, und im 8. Jahrhundert kamen die ersten Orgeln als Geschenke nach Westeuropa. Im [[barock]] erlebte der Orgelbau in vielen Ländern eine Blütezeit.",
+  "hoer": "Achte darauf, wie sich die Klangfarbe ändert, wenn der Organist andere Register zieht.",
+  "verwandt": [
+   "harmonium",
+   "klavier",
+   "blockfloete"
+  ],
+  "quellen": [
+   {
+    "titel": "Orgel (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Orgel"
+   },
+   {
+    "titel": "Pipe organ (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Pipe_organ"
+   }
+  ]
+ },
+ "akkordeon": {
+  "auch": [],
+  "jahr": 1829,
+  "seit": "seit 1829 in Wien patentiert",
+  "kurz": "Ein Balginstrument mit Tasten oder Knöpfen, mit dem man Melodie und Begleitung zugleich spielt.",
+  "was": "Das Akkordeon hat zwei Seiten: rechts die Diskantseite mit Tasten für die Melodie, links die Bassseite mit Knöpfen für die Begleitung. Beide sind durch einen Balg verbunden, den man auseinanderzieht und zusammendrückt. Große Konzertinstrumente haben auf der Diskantseite bis zu 15 Register.",
+  "klang": "Der Balg erzeugt Druck oder Unterdruck und treibt Luft über Stimmzungen aus Metall. Diese schwingen frei in einem Rahmen und unterbrechen den Luftstrom immer wieder, so entsteht der Ton. Das Prinzip gleicht dem der [[mundharmonika]], und mit mehr Druck im Balg wird der Ton lauter.",
+  "geschichte": "Der Wiener Cyrill Demian ließ 1829 ein Instrument mit dem Namen »Accordion« patentieren. Vermutlich wurde die Grundform schon 1822 in Berlin gebaut, gesichert ist aber das Wiener Patent. Bald gab es Werkstätten in Wien, Berlin und Tula, und mit Auswanderern kam das Akkordeon nach Amerika, wo es wie die [[mundharmonika]] zum Volksinstrument wurde.",
+  "hoer": "Achte darauf, wie der Balg die Töne weich verbindet, während die Begleitung auf der Bassseite wechselt.",
+  "verwandt": [
+   "mundharmonika",
+   "bandoneon",
+   "harmonium"
+  ],
+  "quellen": [
+   {
+    "titel": "Akkordeon (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Akkordeon"
+   },
+   {
+    "titel": "Accordion (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Accordion"
+   }
+  ]
+ },
+ "mundharmonika": {
+  "auch": [
+   "Harmonika",
+   "Blues Harp"
+  ],
+  "jahr": 1821,
+  "seit": "seit den frühen 1820er-Jahren",
+  "kurz": "Ein kleines Blasinstrument mit vielen Metallzungen, das man durch Blasen und Ziehen spielt.",
+  "was": "Die Mundharmonika hat einen Kanzellenkörper, meist aus Holz, Kunststoff oder Metall. Darin schwingen Metallzungen frei durch Tonlöcher, und jede Kanzelle hat eine Zunge zum Blasen und eine zum Ziehen. Man spielt sie mit den Lippen, indem man hineinbläst oder einzieht.",
+  "klang": "Beim Blasen schwingt die Druckzunge, beim Ziehen die Sogzunge, die jeweils andere bleibt stumm. Längere Zungen klingen tiefer. Durch das sogenannte Bending, also das Biegen des Tons mit Zunge und Mundform, entstehen Zwischentöne. Das gleiche Prinzip nutzt das [[akkordeon]].",
+  "geschichte": "Einen eindeutig belegten Erfinder gibt es nicht. Um 1820 waren Instrumente dieser Art in Europa bekannt, und 1827 galten sie in Wien schon als Modeartikel. Christian Messner aus Trossingen baute 1830 ein Instrument aus Wien nach, und ab 1857 stellte Matthias Hohner dort Mundharmonikas in Serie her. Im [[blues]] wurde das Instrument zur »Blues Harp«.",
+  "hoer": "Achte auf das Bending, bei dem sich der Ton durch eine veränderte Mundform zu einem Zwischenton biegt.",
+  "verwandt": [
+   "akkordeon",
+   "harmonium"
+  ],
+  "quellen": [
+   {
+    "titel": "Mundharmonika (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Mundharmonika"
+   },
+   {
+    "titel": "Harmonica (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Harmonica"
+   }
+  ]
+ },
+ "pauke": {
+  "auch": [
+   "Kesseltrommel"
+  ],
+  "jahr": 1200,
+  "seit": "seit dem 12. Jahrhundert belegt",
+  "kurz": "Eine große Kesseltrommel mit Fell, deren Tonhöhe man durch das Nachspannen des Fells verändert.",
+  "was": "Die Pauke hat meist einen fast halbkugelförmigen Kupferkessel, der mit Fell bespannt ist. Die Fellspannung stellt man mit Flügelmuttern oder einem Pedal ein. Im Orchester spielt man meist zwei bis vier Pauken nebeneinander.",
+  "klang": "Der Schlägel trifft das Fell, und die Luft im Kessel verstärkt den Ton. Straff gespanntes Fell gibt höhere Töne, locker gespanntes tiefere. Schlägel aus Filz klingen weich, harte Köpfe klingen scharf. Zum Schlagwerk gehört auch das [[becken]].",
+  "geschichte": "Die älteste bekannte Kesseltrommel stammt aus dem alten [[mesopotamien]]. Über Persien und die Türkei kamen Kesseltrommeln ins Abendland, wo sie zuerst bei berittenen Truppen gespielt wurden. Im [[barock]] blühte die Paukenkunst am Hof, und 1836 wurde die erste Maschinenpauke gebaut.",
+  "hoer": "Achte darauf, wie der Ton nach dem Anschlag im Kessel nachklingt und sich dabei langsam verändert.",
+  "verwandt": [
+   "becken",
+   "schlagzeug"
+  ],
+  "quellen": [
+   {
+    "titel": "Pauke (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Pauke"
+   },
+   {
+    "titel": "Timpani (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Timpani"
+   }
+  ]
+ },
+ "kleine-trommel": {
+  "auch": [
+   "Snare Drum"
+  ],
+  "jahr": 1450,
+  "seit": "seit dem 15. Jahrhundert belegt",
+  "kurz": "Eine zylindrische Trommel mit Schnarrsaiten am unteren Fell, die einen scharfen, knackigen Klang hat.",
+  "was": "Die Trommel ist auf beiden Seiten mit Fell bespannt, und das obere Schlagfell spielt man mit Stöcken. Unter dem dünnen Resonanzfell liegen Metallspiralen oder Nylonsaiten, der sogenannte Snare-Teppich. Der Durchmesser liegt meist bei 30 bis 38 Zentimetern.",
+  "klang": "Der Schlag auf das Schlagfell überträgt sich auf das Resonanzfell, das den Snare-Teppich zum Rasseln bringt. Mit einem Hebel lässt sich der Teppich abschalten, dann klingt die Trommel dumpfer. Straffe Spannung ergibt einen trockenen, kurzen Klang.",
+  "geschichte": "Die Bauform stammt von den Trommeln der Militärmusik ab und lässt sich auf die mittelalterliche Tabor zurückführen. Im 15. und 16. Jahrhundert war sie bei Schweizer Söldnern beliebt. Ab der Mitte des 19. Jahrhunderts kam sie ins Orchester, und aus den Marching Bands entstanden die ersten [[jazz]]-Bands.",
+  "hoer": "Achte auf das feine Schnarren der Metallspiralen, das nach jedem Schlag mitklingt.",
+  "verwandt": [
+   "schlagzeug",
+   "pauke"
+  ],
+  "quellen": [
+   {
+    "titel": "Kleine Trommel (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Kleine_Trommel"
+   },
+   {
+    "titel": "Snare drum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Snare_drum"
+   }
+  ]
+ },
+ "bodhran": {
+  "auch": [
+   "Bodhran"
+  ],
+  "jahr": 1920,
+  "seit": "in den 1920er-Jahren gebaut",
+  "kurz": "Eine irische Rahmentrommel, die man sitzend auf dem Oberschenkel spielt und mit Ziegenfell bespannt ist.",
+  "was": "Die Trommel hat einen Rahmen von etwa 35 bis 45 Zentimetern Durchmesser, auf den ein Ziegenfell gespannt ist. Auf der offenen Seite kann die Hand ins Innere greifen. Oft liegt im Rahmen ein Kreuzstab, der ursprünglich verhindern sollte, dass der Rahmen unter der Spannung nachgibt.",
+  "klang": "Die linke Hand drückt auf die Innenseite des Fells und verändert so Tonhöhe und Klang. Mit einem Holzschläger, dem sogenannten Tipper, schlägt die rechte Hand auf das Fell, abwechselnd von oben und unten. Das Fell wird mit einem Sechskantschlüssel nachgespannt, je nach Luftfeuchtigkeit.",
+  "geschichte": "Der Name kommt vom irischen Wort für »taub« oder »dumpf«. Die früheste bekannte Aufnahme stammt von 1927, und in den 1950er- und 1960er-Jahren wurde die Trommel durch Gruppen wie The Chieftains beliebt. Wie alt sie in [[irish-trad]] wirklich ist, ist umstritten, Forschende sind sich da nicht einig.",
+  "hoer": "Achte auf die schnellen Schläge mit dem Tipper, mit denen die Trommel den Rhythmus der Tanzstücke treibt.",
+  "verwandt": [
+   "daf",
+   "riq"
+  ],
+  "quellen": [
+   {
+    "titel": "Bodhrán (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bodhrán"
+   },
+   {
+    "titel": "Bodhrán (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Bodhrán"
+   }
+  ]
+ },
+ "glocke": {
+  "auch": [],
+  "jahr": -2100,
+  "seit": "seit etwa 2100 v. Chr. in China",
+  "kurz": "Ein hohler, becherförmiger Klangkörper aus Bronze, der mit einem Klöppel oder Hammer angeschlagen wird.",
+  "was": "Große Glocken werden fast immer aus Bronze gegossen, einer Legierung aus Kupfer und etwa einem Fünftel Zinn. Ihre Form bestimmt den Klang, und Kirchenglocken hängen meist im Turm. Kleine Glocken gibt es auch aus Glas oder Keramik.",
+  "klang": "Ein Klöppel oder Hammer schlägt an, und die Glocke schwingt in vielen [[oberton|Teiltönen]] gleichzeitig. Diese liegen anders als bei einer Saite, deshalb klingt eine Glocke eigen und etwas schwebend. Die hohen Teiltöne verklingen schnell, der tiefe Summton bleibt am längsten.",
+  "geschichte": "China gilt als Ursprungsland der Glocken, und die ältesten Bronzeglöckchen werden auf etwa 2100 v. Chr. datiert. Große Ritualglocken kamen dort im 15. Jahrhundert v. Chr. in Gebrauch. Frühchristliche Mönche und irische Missionare trugen Handglocken durch Europa, und im [[mittelalter]] gossen Klöster ihre Kirchenglocken selbst.",
+  "hoer": "Achte darauf, wie der Ton nach dem Anschlag lange nachschwingt und sich die Klänge übereinanderlegen.",
+  "verwandt": [
+   "gong",
+   "triangel"
+  ],
+  "quellen": [
+   {
+    "titel": "Glocke (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Glocke"
+   },
+   {
+    "titel": "Bell (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bell"
+   }
+  ]
+ },
+ "triangel": {
+  "auch": [
+   "Stegreif"
+  ],
+  "jahr": 1390,
+  "seit": "Darstellungen seit etwa 1390",
+  "kurz": "Ein gebogener Stahlstab in Dreiecksform, der an einer Ecke offen ist und mit einem Stab angeschlagen wird.",
+  "was": "Die Triangel ist ein Stahlstab, der zu einem gleichseitigen Dreieck gebogen ist. Eine Ecke bleibt offen, und oben hängt eine Schlaufe, an der man sie hält. Angeschlagen wird mit einem Schlägel aus Stahl.",
+  "klang": "Der Stab schwingt frei und klingt hell und durchdringend, ohne eine feste Tonhöhe zu haben. Mit der Hand, die die Triangel hält, kann man den Klang dämpfen. Schläge auf den unteren Schenkel klingen laut, Schläge auf den rechten Schenkel im oberen Drittel leise.",
+  "geschichte": "Die früheste Erwähnung steht in einem Manuskript aus dem 10. Jahrhundert, und Darstellungen stammen etwa aus der Zeit um 1390. Früher hatten Triangeln oft Klirrringe am unteren Schenkel. Im 18. Jahrhundert kam sie in die Kunstmusik und wurde auch in der [[oper]] eingesetzt.",
+  "hoer": "Achte darauf, wie der Wirbel im oberen Winkel die Triangel zu einem gleichmäßigen Klang macht.",
+  "verwandt": [
+   "glocke",
+   "becken",
+   "schlagzeug"
+  ],
+  "quellen": [
+   {
+    "titel": "Triangel (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Triangel"
+   },
+   {
+    "titel": "Triangle (musical instrument) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Triangle_(musical_instrument)"
+   }
+  ]
+ },
+ "xylophon": {
+  "auch": [],
+  "jahr": 1511,
+  "seit": "seit 1511 in Europa erwähnt",
+  "kurz": "Ein Schlaginstrument mit Holzstäben, die man mit Schlägeln anschlägt, und deren Länge die Tonhöhe bestimmt.",
+  "was": "Die Stäbe sind meist aus Hartholz oder Bambus und liegen auf weichen Auflagen. Darunter hängen oft Resonanzröhren aus Metall oder ein Holzkasten, der den Klang verstärkt. Konzertxylophone umfassen etwa dreieinhalb bis vier Oktaven.",
+  "klang": "Der Schlägel trifft den Stab, und der Ton ist kurz und trocken. Längere und dünnere Stäbe klingen tiefer, kürzere und dickere höher. Die Resonanzröhren darunter verstärken den Klang, und harte Schlägel klingen heller als weiche.",
+  "geschichte": "Forschende streiten, ob das Xylophon in Südostasien oder in Afrika entstand. In Südostasien ist es seit dem 9. Jahrhundert belegt, und in Europa wird es 1511 zum ersten Mal erwähnt. Eng verwandt ist die [[marimba]], die in Guatemala als Nationalinstrument gilt. Im frühen [[jazz]] und im Varieté spielte man es oft.",
+  "hoer": "Achte darauf, wie kurz jeder Ton klingt und wie sich die Tonhöhe mit der Länge der Stäbe ändert.",
+  "verwandt": [
+   "marimba",
+   "vibraphon",
+   "balafon"
+  ],
+  "quellen": [
+   {
+    "titel": "Xylophon (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Xylophon"
+   },
+   {
+    "titel": "Xylophone (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Xylophone"
+   }
+  ]
+ },
+ "kastagnetten": {
+  "auch": [
+   "Castañuelas"
+  ],
+  "jahr": -100,
+  "seit": "seit dem 1. Jahrhundert v. Chr. in Spanien belegt",
+  "kurz": "Zwei muschelförmige Holzschalen, die man am Daumen befestigt und mit den Fingern gegeneinanderschlägt.",
+  "was": "Kastagnetten sind zwei schalenförmig ausgehöhlte Holzmuscheln, heute oft auch aus Kunststoff. Ein Band verbindet sie und wird meist am Daumen befestigt. Paarweise gespielt gibt es eine tiefere und eine höhere Kastagnette.",
+  "klang": "Die übrigen Finger schlagen die Schalen rhythmisch gegeneinander, so entsteht ein klappernder, fast tremolierender Klang. Die tiefere Schale heißt macho, die höhere hembra. Verschiedene Anschlagtechniken ergeben unterschiedliche Klangfarben.",
+  "geschichte": "Die Herkunft ist unklar, vermutlich liegt sie im östlichen Mittelmeerraum. Die Phönizier verbreiteten das Instrument wohl rund um das Mittelmeer. Die Römer sahen es um 200 v. Chr. bei den Iberern in Spanien, und später kamen Kastagnetten in den [[flamenco]] und in die [[oper]], etwa in Bizets »Carmen«.",
+  "hoer": "Achte darauf, wie die schnellen Klicks den Rhythmus eines Tanzes vorgeben.",
+  "verwandt": [
+   "claves",
+   "cajon"
+  ],
+  "quellen": [
+   {
+    "titel": "Kastagnetten (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Kastagnetten"
+   },
+   {
+    "titel": "Castanets (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Castanets"
+   }
+  ]
+ },
+ "glasharmonika": {
+  "auch": [
+   "Armonica"
+  ],
+  "jahr": 1761,
+  "seit": "seit 1761 (Benjamin Franklin)",
+  "kurz": "Ein Instrument aus ineinandergeschobenen Glasschalen, deren Ränder man mit nassen Fingern reibt.",
+  "was": "Ineinandergeschobene Glasschalen sitzen auf einer waagerechten Eisenachse. Ein Pedal dreht die Achse, und man berührt die Schalen mit feuchten Fingerspitzen. Der Tonumfang reicht je nach Instrument über zweieinhalb bis vier Oktaven.",
+  "klang": "Reibt man den Rand einer drehenden Schale, entsteht ein Ton, und der Fingerdruck macht ihn lauter oder leiser. Die Schalen sind nach Größe gestaffelt, und die größeren klingen tiefer. Der Ton hält so lange an, wie man reibt, ähnlich wie bei der [[klangschale]].",
+  "geschichte": "Benjamin Franklin erfand die Glasharmonika 1761, angeregt durch Gläserkonzerte von Edward Delaval. Die Uraufführung spielte 1762 Marianne Davies in London. Mozart schrieb 1791 ein Stück für die Spielerin Marianne Kirchgeßner, und auch Donizetti und Richard Strauss setzten das Instrument ein. Nach 1830 geriet es in Vergessenheit, und Gerüchte über schädliche Wirkungen auf Nerven und Gesundheit wurden bestritten.",
+  "hoer": "Achte darauf, wie der Ton allein durch das Reiben entsteht und sich mit dem Fingerdruck verändert.",
+  "verwandt": [
+   "klangschale",
+   "glocke"
+  ],
+  "quellen": [
+   {
+    "titel": "Glasharmonika (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Glasharmonika"
+   },
+   {
+    "titel": "Glass harmonica (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Glass_harmonica"
+   }
+  ]
+ },
+ "maultrommel": {
+  "auch": [],
+  "jahr": 1300,
+  "seit": "seit dem 13. Jahrhundert in Europa belegt",
+  "kurz": "Ein kleines Instrument, das man mit den Zähnen hält und dessen Metallzunge man mit dem Finger zupft.",
+  "was": "Eine Maultrommel hat einen Rahmen und eine dünne Zunge aus Metall oder Bambus, die an einem Ende befestigt ist. Der Rahmen wird vor die Zähne gehalten, und die Lippen liegen außen an. Die Zunge zupft man mit dem Finger, und der Ton hängt von Länge, Dicke und Form der Zunge ab.",
+  "klang": "Die Zunge schwingt nach dem Zupfen und erzeugt einen Grundton. Der Mund wirkt als Resonanzraum, und seine Form verändert die [[oberton|Obertöne]], so entsteht eine Melodie. Beim Ein- und Ausatmen wird der Ton geformt und verstärkt.",
+  "geschichte": "Die ältesten Formen stammen vermutlich aus Asien, wo man sie aus Bambus baute. In Europa ist sie seit dem 13. Jahrhundert belegt und gehörte im Alpenraum zur Volksmusik. Um 1900 verdrängte in Mitteleuropa die [[mundharmonika]] das Instrument, und in der Sowjetunion wurde es unter Stalin verboten.",
+  "hoer": "Achte darauf, wie sich der Klang verändert, wenn man beim Spielen die Mundform wechselt.",
+  "verwandt": [
+   "mundharmonika",
+   "sheng"
+  ],
+  "quellen": [
+   {
+    "titel": "Maultrommel (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Maultrommel"
+   },
+   {
+    "titel": "Jew's harp (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Jew's_harp"
+   }
+  ]
+ }
+}

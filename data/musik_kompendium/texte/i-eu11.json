@@ -1,0 +1,511 @@
+{
+ "knochenfloete": {
+  "auch": [
+   "Hohle-Fels-Flöte"
+  ],
+  "jahr": -40000,
+  "seit": "vor etwa 35.000 bis 43.000 Jahren belegt",
+  "kurz": "Eine rund 35.000 Jahre alte Flöte, die aus dem Unterarmknochen eines Gänsegeiers gebaut wurde.",
+  "was": "Die Flöte ist knapp 22 Zentimeter lang und fast vollständig erhalten. Sie hat fünf Fingerlöcher, ähnlich wie eine [[blockfloete|Blockflöte]]. Gefunden wurde sie 2008 in der Höhle Hohle Fels auf der Schwäbischen Alb.",
+  "klang": "Wer über die Öffnung bläst, bringt die Luft in der Röhre zum Schwingen. Mit den Fingern deckt man die Löcher ab, dann entstehen verschiedene Töne. Das Prinzip ist ähnlich wie bei der [[querfloete|Querflöte]], nur dass die Flöte aus Knochen besteht.",
+  "geschichte": "Die Flöte stammt aus der Zeit der Aurignacien-Kultur der Eiszeit und lag in der Schicht Va der Höhle. Zusammen mit Funden aus dem Geißenklösterle gehört sie zu den ältesten bekannten Musikinstrumenten. Mehr dazu steht bei [[eiszeit|den ersten Flöten der Eiszeit]].",
+  "hoer": "Achte darauf, wie der Ton höher oder tiefer wird, wenn ein Fingerloch geöffnet wird.",
+  "verwandt": [
+   "blockfloete",
+   "querfloete"
+  ],
+  "quellen": [
+   {
+    "titel": "Hohle Fels (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Hohle_Fels"
+   },
+   {
+    "titel": "Paleolithic flute (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Paleolithic_flute"
+   }
+  ]
+ },
+ "lyra": {
+  "auch": [
+   "Leier",
+   "Lyre"
+  ],
+  "jahr": -750,
+  "seit": "seit dem 8. Jahrhundert v. Chr. belegt",
+  "kurz": "Ein griechisches Saiteninstrument, dessen Klangkörper früher aus einem Schildkrötenpanzer bestand.",
+  "was": "Die Lyra hat einen hohlen Klangkörper und zwei geschwungene Arme, die oben durch ein Querjoch verbunden sind. Je nach Zeit hatte sie drei bis zehn Darmsaiten. Man spielte sie in der [[antike|Antike]] vor allem zum Gesang und zu Gedichten.",
+  "klang": "Die Darmsaiten sind zwischen Klangkörper und Joch gespannt und schwingen, wenn man sie anschlägt. Der hohle Klangkörper verstärkt den Ton, und man stimmt die Saiten über Wirbel oder durch Verschieben der Befestigung am Joch. Anders als bei der [[harfe|Harfe]] schlägt man die Saiten mit einem Plektrum an.",
+  "geschichte": "Die Lyre stammt aus dem Nahen Osten, die ältesten Funde aus Mesopotamien sind um 2700 v. Chr. datiert. In Griechenland ist sie seit der Bronzezeit auf Bildern zu sehen. Die Griechen erzählten, Hermes habe sie erfunden.",
+  "hoer": "Achte darauf, wie die Saiten nach dem Anschlag ausklingen, während die linke Hand die übrigen Saiten stumm hält.",
+  "verwandt": [
+   "krar",
+   "harfe"
+  ],
+  "quellen": [
+   {
+    "titel": "Lyre (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Lyre"
+   },
+   {
+    "titel": "Lyra (Zupfinstrument) (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Lyra_(Zupfinstrument)"
+   }
+  ]
+ },
+ "geige": {
+  "auch": [
+   "Violine"
+  ],
+  "jahr": 1508,
+  "seit": "seit dem frühen 16. Jahrhundert belegt",
+  "kurz": "Das höchste Instrument der Streichfamilie, das man mit einem Bogen spielt.",
+  "was": "Die Geige hat einen hölzernen Hohlkörper von etwa 36 Zentimetern Länge und vier Saiten. Die Decke besteht aus Fichte, der Boden meist aus Ahorn, und das Griffbrett aus Ebenholz hat keine Bünde. Sie gehört zur selben Familie wie das [[cello|Cello]].",
+  "klang": "Die Saiten werden gestrichen und setzen den Steg in Schwingung. Der Steg überträgt die Schwingungen auf den Korpus, der den Ton verstärkt und an die Luft abgibt. Bei der [[bratsche|Bratsche]] ist der Korpus größer und der Ton tiefer.",
+  "geschichte": "Die Violine entstand im 16. Jahrhundert im Norden Italiens. Andrea Amati in Cremona gilt als Begründer des italienischen Geigenbaus, und seit Amati hat sich die Form kaum verändert. Im 18. Jahrhundert verdrängte sie die [[gambe|Viola da gamba]] aus den großen Konzertsälen.",
+  "hoer": "Achte darauf, wie lang oder kurz der Ton klingt, je nach Strich des Bogens.",
+  "verwandt": [
+   "bratsche",
+   "cello",
+   "gambe"
+  ],
+  "quellen": [
+   {
+    "titel": "Violine (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Violine"
+   },
+   {
+    "titel": "Violin (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Violin"
+   }
+  ]
+ },
+ "bratsche": {
+  "auch": [
+   "Viola"
+  ],
+  "jahr": 1535,
+  "seit": "seit der ersten Hälfte des 16. Jahrhunderts",
+  "kurz": "Die Mittelstimme der Streicher, etwas größer als die Geige und mit tieferem Klang.",
+  "was": "Die Bratsche ist etwa 38 bis 46 Zentimeter lang, im Durchschnitt 41 Zentimeter. Sie hat vier Saiten in Quinten gestimmt, C, G, D und A. Drei davon hat sie mit der [[geige|Geige]] gemeinsam.",
+  "klang": "Dickere Saiten klingen tiefer, reagieren aber langsamer auf den Bogen. Der Bogen ist schwerer als der der [[geige|Geige]]. Die Bratsche liegt eine Quinte unter der Geige und eine Oktave über dem [[cello|Cello]].",
+  "geschichte": "Die Bratsche entstand im 16. Jahrhundert in Norditalien, zur gleichen Zeit wie die übrige Geigenfamilie. Seit dem 18. Jahrhundert ist sie die Mittelstimme zwischen Geige und Cello. Oft spielt sie die inneren Stimmen in Streichquartetten.",
+  "hoer": "Achte auf die Mittelstimme, die zwischen den hohen Geigen und dem tiefen Cello liegt.",
+  "verwandt": [
+   "geige",
+   "cello"
+  ],
+  "quellen": [
+   {
+    "titel": "Viola (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Viola"
+   }
+  ]
+ },
+ "cello": {
+  "auch": [
+   "Violoncello"
+  ],
+  "jahr": 1535,
+  "seit": "um 1535 in Norditalien belegt",
+  "kurz": "Ein großes Streichinstrument, das man im Sitzen spielt und das oft Bass- und Tenorstimmen übernimmt.",
+  "was": "Das Cello ist etwa doppelt so lang wie eine Geige, sein Korpus misst rund 75 Zentimeter. Es hat vier Saiten, gestimmt in C, G, d und a, also eine Oktave unter der Bratsche. Im Orchester spielt es oft zusammen mit dem [[kontrabass|Kontrabass]].",
+  "klang": "Die Saiten werden mit dem Bogen gestrichen und bringen den Steg zum Schwingen. Der Korpus verstärkt den Klang, und die Tonhöhe bestimmt man, indem man die Saite mit den Fingern der linken Hand auf dem Griffbrett verkürzt. Im Vergleich zur [[bratsche|Bratsche]] klingt es eine Oktave tiefer.",
+  "geschichte": "Die Geigenfamilie entstand um 1500, ihr Bassinstrument wurde im 17. Jahrhundert kleiner und handlicher und heißt seitdem Violoncello. Seit etwa 1750 hat es seine heutige Größe. Im 18. Jahrhundert verdrängte das Cello die [[gambe|Viola da gamba]] aus dem Gebrauch.",
+  "hoer": "Achte auf die tiefste Saite, deren warmer Ton im Orchester die Bassstimme trägt.",
+  "verwandt": [
+   "kontrabass",
+   "bratsche",
+   "geige"
+  ],
+  "quellen": [
+   {
+    "titel": "Violoncello (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Violoncello"
+   },
+   {
+    "titel": "Cello (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Cello"
+   }
+  ]
+ },
+ "kontrabass": {
+  "auch": [
+   "Double Bass"
+  ],
+  "jahr": 1619,
+  "seit": "seit dem frühen 17. Jahrhundert belegt",
+  "kurz": "Das tiefste und größte gebräuchliche Streichinstrument, das im Orchester und im Jazz steht.",
+  "was": "Der Kontrabass ist das größte gebräuchliche Streichinstrument, die schwingende Saitenlänge misst etwa 104 bis 110 Zentimeter. Meist hat er vier Saiten in Quarten, E, A, D und G, und er klingt eine Oktave tiefer, als er notiert wird. Im Sinfonieorchester hat er oft fünf Saiten, um den Tonumfang nach unten zu erweitern. Er verdoppelt oft die Linie des [[cello|Cellos]] eine Oktave tiefer.",
+  "klang": "Die Saiten schwingen, wenn man sie mit dem Bogen streicht oder mit den Fingern zupft. Der große Korpus mit den F-Löchern verstärkt vor allem die tiefen Töne. Im [[jazz|Jazz]] wird der Bass oft gezupft, im Rock und Rockabilly oft geslappt.",
+  "geschichte": "Ob der Kontrabass zur Geigen- oder zur Gambenfamilie gehört, ist umstritten. Bei Praetorius (1619) taucht ein Contrabasso da gamba auf, also ein Vorläufer mit Bünden, wie sie die [[gambe|Viola da gamba]] hat. Die Slaptechnik kam ab den 1910er-Jahren auf und ist heute vor allem im [[rock-n-roll|Rock ’n’ Roll]] zu hören.",
+  "hoer": "Achte auf den tiefen Grundton, den man bei großen Orchesterstellen mehr spürt als hört.",
+  "verwandt": [
+   "cello",
+   "gambe",
+   "bratsche"
+  ],
+  "quellen": [
+   {
+    "titel": "Kontrabass (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Kontrabass"
+   }
+  ]
+ },
+ "gambe": {
+  "auch": [
+   "Viole",
+   "Gambe"
+  ],
+  "jahr": 1490,
+  "seit": "seit den 1490er-Jahren nachweisbar",
+  "kurz": "Ein Streichinstrument mit Bünden und meist sechs Saiten, das man aufrecht zwischen den Beinen hält.",
+  "was": "Die Gambe hat einen flachen Rücken und abfallende Schultern. Meist hat sie sechs Saiten in Quarten mit einer Terz in der Mitte, und ihre Bünde aus Darm sind beweglich. Man hält den Bogen im Untergriff, und die linke Hand setzt die Töne auf den Bünden. Die Spielweise ist von der [[laute|Laute]] beeinflusst.",
+  "klang": "Die Saiten sind aus Darm und schwächer gespannt als bei der Geige, das gibt einen leiseren Ton. Die Tonhöhe ändert man, indem man die Saite hinter einem Bund auf das Griffbrett drückt. Dadurch klingt sie anders als die [[geige|Geige]].",
+  "geschichte": "Die Gambe entstand Ende des 15. Jahrhunderts in Norditalien, Forschende streiten allerdings, ob ihre Wurzeln in Spanien oder Venedig liegen. Im 16. und 17. Jahrhundert war sie das wichtigste Instrument der Kammermusik in Akademien und adligen Häusern. Im 18. Jahrhundert wurde sie vom [[cello|Cello]] und vom [[kontrabass|Kontrabass]] verdrängt, und erst im 20. Jahrhundert wurde sie wiederbelebt.",
+  "hoer": "Achte auf den leisen Klang, der sich vom lauten Ton der Geigenfamilie abhebt.",
+  "verwandt": [
+   "cello",
+   "kontrabass",
+   "laute"
+  ],
+  "quellen": [
+   {
+    "titel": "Viola da gamba (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Viola_da_gamba"
+   },
+   {
+    "titel": "Viol (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Viol"
+   }
+  ]
+ },
+ "drehleier": {
+  "auch": [
+   "Radleier",
+   "Bettelleier"
+  ],
+  "jahr": 1100,
+  "seit": "seit dem 10. Jahrhundert in Texten belegt",
+  "kurz": "Eine Leier, deren Saiten ein gekurbeltes Rad streicht, während man mit Tasten die Melodie spielt.",
+  "was": "Ein Rad wird mit einer Kurbel gedreht und reibt an den Saiten. Auf einer oder mehreren Melodiesaiten spielt man mit Tasten, die Bordunsaiten klingen als Dauerton mit. Ein Schnarrsteg erzeugt zusätzlich rhythmische Schnarrlaute.",
+  "klang": "Das Rad wirkt ähnlich wie ein Geigenbogen und bringt die Saiten zum Schwingen. Die Tasten, sogenannte Tangenten, verkürzen die Melodiesaiten und ändern so die Tonhöhe. Weil die Bordunsaiten einen Dauerton liefern, klingt das Instrument ähnlich wie ein [[dudelsack|Dudelsack]].",
+  "geschichte": "Die Drehleier ist seit dem Mittelalter bekannt, ihr ältester Vorläufer war das Organistrum, das in Kirchen den Gesang begleitete. In der Renaissance war sie zusammen mit dem [[dudelsack|Dudelsack]] sehr beliebt. Heute ist sie als Volksinstrument in Zentralfrankreich, Nordwestspanien und Ungarn verbreitet.",
+  "hoer": "Achte auf das rhythmische Schnarren, das neben der Melodie zu hören ist.",
+  "verwandt": [
+   "lyra",
+   "dudelsack"
+  ],
+  "quellen": [
+   {
+    "titel": "Drehleier (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Drehleier"
+   },
+   {
+    "titel": "Hurdy-gurdy (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hurdy-gurdy"
+   }
+  ]
+ },
+ "nyckelharpa": {
+  "auch": [
+   "Schlüsselfiedel"
+  ],
+  "jahr": 1350,
+  "seit": "seit etwa 1350 auf einem Steinrelief belegt",
+  "kurz": "Eine schwedische Streichfiedel, bei der Tasten die Saiten verkürzen und viele Resonanzsaiten mitschwingen.",
+  "was": "Die moderne Nyckelharpa hat meist vier Spielsaiten, die man mit einem kurzen Bogen streicht. Dazu kommen meist zwölf Resonanzsaiten, die nicht gestrichen werden. Ähnlich wie bei der [[hardangerfiedel|Hardangerfiedel]] schwingen sie mit.",
+  "klang": "Ein kurzer Bogen bringt die Spielsaiten zum Schwingen. Drückt man eine Taste, verkürzt sie die Saite und ändert die Tonhöhe, ähnlich wie bei der [[drehleier|Drehleier]]. Die Resonanzsaiten klingen mit, weil gespielte Töne ihre Obertöne anregen.",
+  "geschichte": "Vorläufer gibt es seit dem Mittelalter, die meisten Belege stammen aus Schweden. Die Mora-Harpa trägt die Jahreszahl 1526, doch das Baujahr ist umstritten. Im 20. Jahrhundert entwickelte August Bohlin 1929 eine chromatische Form, und Eric Sahlström prägte das Repertoire mit eigenen Stücken.",
+  "hoer": "Achte auf die Resonanzsaiten, die bei manchen Tönen als feiner Nachklang hörbar sind.",
+  "verwandt": [
+   "hardangerfiedel",
+   "drehleier"
+  ],
+  "quellen": [
+   {
+    "titel": "Nyckelharpa (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Nyckelharpa"
+   }
+  ]
+ },
+ "hardangerfiedel": {
+  "auch": [
+   "Hardingfele"
+  ],
+  "jahr": 1651,
+  "seit": "seit 1651 als ältestes bekanntes Exemplar belegt",
+  "kurz": "Das norwegische Nationalinstrument mit vier Spielsaiten und zusätzlichen Resonanzsaiten darunter.",
+  "was": "Sie ähnelt der [[geige|Geige]], hat aber acht oder neun Saiten statt vier. Die Resonanzsaiten laufen durch ein hohles Griffbrett und werden über zusätzliche Wirbel am Kopf gestimmt. Oft sind geschnitzte Drachen, Perlmutt-Einlagen oder Malereien am Instrument zu sehen.",
+  "klang": "Die vier Spielsaiten werden gestrichen, und die Resonanzsaiten schwingen mit. Der Bogenstrich ist weicher als bei der Violine, und meist werden zwei obere Saiten zugleich gespielt. Wie bei der [[nyckelharpa|Nyckelharpa]] klingen die Resonanzsaiten im Hintergrund mit.",
+  "geschichte": "Das früheste bekannte Exemplar stammt von 1651 und wurde in Hardanger in Norwegen gebaut. Um 1850 setzte sich eine Form durch, die der [[geige|Geige]] gleicht. Traditionell spielte man sie zum Tanz, und bei Hochzeiten führte der Spielmann den Brautzug zur Kirche an.",
+  "hoer": "Achte auf die Resonanzsaiten, die als feiner, mitschwingender Klang unter der Melodie liegen.",
+  "verwandt": [
+   "geige",
+   "nyckelharpa"
+  ],
+  "quellen": [
+   {
+    "titel": "Hardanger fiddle (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hardanger_fiddle"
+   }
+  ]
+ },
+ "harfe": {
+  "auch": [
+   "Pedalharfe"
+  ],
+  "jahr": 1810,
+  "seit": "seit dem frühen 19. Jahrhundert mit Pedalen belegt",
+  "kurz": "Ein großes Zupfinstrument mit 45 bis 47 Saiten und sieben Pedalen, mit denen man die Tonart wechselt.",
+  "was": "Die Konzertharfe ist 175 bis 190 Zentimeter hoch und wiegt meist 33 bis 42 Kilogramm. Ihre Saiten sind diatonisch gestimmt, also in Stufen der Tonleiter, und sie hat einen Umfang von etwa sechseinhalb Oktaven. Im Orchester steht sie meist neben den Streichern.",
+  "klang": "Die Saiten werden mit den Fingerkuppen angerissen, und die Lautstärke hängt davon ab, wie stark man zupft. Die Pedale drehen kleine Gabelscheiben, die die schwingende Saitenlänge verkürzen, so entstehen die Halbtöne. Anders als bei der [[lyra|Lyra]] schlägt man die Saiten nicht mit einem Plektrum an.",
+  "geschichte": "Abbildungen von Harfen gibt es seit etwa 3000 v. Chr. aus Mesopotamien und Ägypten. Die erste Pedalharfe entstand 1720 in Bayern, die heutige Doppelpedal-Mechanik verbesserte Sébastien Érard um 1800 entscheidend. Im [[romantik|romantischen Zeitalter]] wurde die Harfe in Orchestern und Balletten beliebt.",
+  "hoer": "Achte darauf, wie laut der Ton wird, wenn man stärker oder sanfter anreißt.",
+  "verwandt": [
+   "lyra",
+   "gitarre"
+  ],
+  "quellen": [
+   {
+    "titel": "Harfe (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Harfe"
+   },
+   {
+    "titel": "Pedal harp (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Pedal_harp"
+   }
+  ]
+ },
+ "laute": {
+  "auch": [
+   "Lute"
+  ],
+  "jahr": 1500,
+  "seit": "um 1500 in Europa in der Renaissance belegt",
+  "kurz": "Ein Zupfinstrument mit tropfenförmigem Korpus und Saiten, die in Paaren, sogenannten Chören, angeordnet sind.",
+  "was": "Die Laute hat einen Korpus aus dünnen Holzstreifen, der tropfenförmig gewölbt ist. Auf der Decke sitzt eine Rosette, und die Wirbel sind einfache Holzstifte. Früher hatte sie vier oder fünf Chöre, im Barock bis zu 14, und in der Renaissance war sie das wichtigste Soloinstrument. Ihr arabischer Vorläufer ist die [[oud|Oud]].",
+  "klang": "Eine Hand zupft die Saiten, die andere drückt sie am Griffbrett nieder, sodass verschiedene Tonhöhen entstehen. Die Decke aus dünnem Fichtenholz schwingt mit und verstärkt den Ton. Früher zupfte man mit einem Federkiel, ab etwa 1500 setzte sich das Zupfen mit den Fingern durch, ähnlich wie bei der [[gitarre|Gitarre]].",
+  "geschichte": "Der Name kommt vom arabischen al-ʿūd, das sinngemäß »das Holz« bedeutet. Die Mauren brachten die Oud im Jahr 711 nach Andalusien, und über Sizilien kam das Instrument nach Europa. Im 17. und 18. Jahrhundert verdrängten dann Tasteninstrumente wie das [[cembalo|Cembalo]] die Laute.",
+  "hoer": "Achte darauf, wie die eine Hand die Saiten zupft, während die andere die Töne auf dem Griffbrett setzt.",
+  "verwandt": [
+   "oud",
+   "gitarre"
+  ],
+  "quellen": [
+   {
+    "titel": "Laute (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Laute"
+   },
+   {
+    "titel": "Lute (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Lute"
+   }
+  ]
+ },
+ "gitarre": {
+  "auch": [
+   "Guitar",
+   "Spanische Gitarre"
+  ],
+  "jahr": 1850,
+  "seit": "seit etwa 1850 in heutiger Form",
+  "kurz": "Ein Saiteninstrument mit Holzkorpus, Hals und meist sechs Saiten, das man mit den Fingern oder einem Plektrum spielt.",
+  "was": "Die Gitarre hat einen tailliert geformten Korpus aus Decke, Zargen und Boden. Ihr Hals trägt Bünde, die im Allgemeinen je einen Halbtonschritt festlegen. Standard sind sechs Saiten in E, A, d, g, h und e. Sie gehört wie die [[laute|Laute]] zu den Halslauten.",
+  "klang": "Die Saiten übertragen ihre Schwingung über Steg und Sattel auf die Decke, meist aus Fichte oder Zeder. Die Luft im Korpus schwingt durch das Schallloch mit. Anders als bei der [[harfe|Harfe]] verkürzt man die Saiten hier mit den Fingern auf einem Bund, um die Tonhöhe zu ändern.",
+  "geschichte": "Der Name stammt aus dem Spanischen. Antonio de Torres Jurado (1817 bis 1892) vergrößerte um 1850 den Korpus und prägte die fächerförmigen Leisten unter der Decke, die bis heute üblich sind. Heute wird sie in fast allen Stilen gespielt, vom [[blues|Blues]] bis zum [[flamenco|Flamenco]].",
+  "hoer": "Achte auf den Unterschied im Anschlag, denn Finger und Plektrum klingen verschieden.",
+  "verwandt": [
+   "laute",
+   "mandoline"
+  ],
+  "quellen": [
+   {
+    "titel": "Gitarre (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Gitarre"
+   },
+   {
+    "titel": "Guitar (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Guitar"
+   }
+  ]
+ },
+ "mandoline": {
+  "auch": [],
+  "jahr": 1620,
+  "seit": "seit dem frühen 17. Jahrhundert erwähnt",
+  "kurz": "Ein kleines Zupfinstrument mit mandelförmigem Korpus, das man meist mit einem Plektrum spielt.",
+  "was": "Die klassische Mandoline hat einen gewölbten, mandelförmigen Korpus ohne Zarge, die Flachmandoline hat einen flachen Boden. Sie hat meist acht Saiten, die als vier Tonpaare gestimmt sind, G, D, A und E. Ihre Vorläufer sind kleine Lauten wie die Mandola, sie ist also eng mit der [[laute|Laute]] verwandt.",
+  "klang": "Die Saiten werden mit einem Plektrum aus Kunststoff oder Horn angeschlagen. Ein Tremolo, also schnelles Anschlagen eines Tons, ist schon im 18. Jahrhundert belegt. Mit der linken Hand verkürzt man die Saiten auf dem Griffbrett, wie bei der [[gitarre|Gitarre]].",
+  "geschichte": "Die Mandoline stammt aus Italien, und die ersten Erwähnungen kommen aus dem frühen 17. Jahrhundert. Um 1700 erschien vermutlich die erste Mandolinenschule, und um 1750 wurde Paris ein Zentrum des Instruments. Heute spielt man sie auch im [[jazz|Jazz]] und im [[country|Bluegrass]].",
+  "hoer": "Achte auf das Tremolo, bei dem das Plektrum einen Ton schnell hintereinander anschlägt.",
+  "verwandt": [
+   "gitarre",
+   "bouzouki"
+  ],
+  "quellen": [
+   {
+    "titel": "Mandoline (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Mandoline"
+   }
+  ]
+ },
+ "balalaika": {
+  "auch": [],
+  "jahr": 1688,
+  "seit": "seit 1688 erstmals erwähnt",
+  "kurz": "Ein russisches Zupfinstrument mit dreieckigem Korpus und meist drei Saiten.",
+  "was": "Der Korpus ist dreieckig, die Rückseite leicht gewölbt, und das Schallloch ist sehr klein. Konzertinstrumente haben mindestens 24 Bünde auf einem langen Hals. Es gibt sechs Größen, von der kleinen Piccolo bis zum Kontrabass, und jede hat eine eigene Stimmung. Gespielt wird sie wie eine [[gitarre|Gitarre]], für Akkorde und Melodien.",
+  "klang": "Die Saiten werden mit dem Zeigefinger angerissen, oft in schnellem Wechsel auf und ab. So entsteht das typische Flirren. Der dreieckige Korpus verstärkt den Ton. Als Langhalslaute gehört sie wie die [[laute|Laute]] zu den Lauten, und die größten Modelle schlägt man mit einem Plektrum aus Leder an.",
+  "geschichte": "Woher die Balalaika kommt, ist nicht geklärt. Vermutlich ist sie mit Langhalslauten aus Zentralasien wie der [[dombra|Dombra]] verwandt. Schon 1715 gehörte die Balalaika zum Hoforchester von Peter dem Großen, doch Gaukler, die über Zar und Kirche spotteten, spielten sie oft, und man verbot sie wiederholt. Im späten 19. Jahrhundert machte Wassili Andrejew sie zu einem Orchesterinstrument mit festen Größen und Stimmungen.",
+  "hoer": "Achte darauf, wie die Begleitstimme die Melodie eine Terz tiefer untermalt.",
+  "verwandt": [
+   "dombra",
+   "gitarre"
+  ],
+  "quellen": [
+   {
+    "titel": "Balalaika (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Balalaika"
+   }
+  ]
+ },
+ "bouzouki": {
+  "auch": [],
+  "jahr": 1910,
+  "seit": "in heutiger Bauweise seit etwa 1910 belegt",
+  "kurz": "Ein griechisches Zupfinstrument mit birnenförmigem Korpus, das im Rebetiko die wichtigste Solostimme hat.",
+  "was": "Die Bouzouki hat einen birnenförmigen Korpus mit gewölbtem Rücken. Sie hat drei oder vier Chöre aus Doppelsaiten aus Metall, wobei die dreichörige Form die ältere ist. Man begleitet damit griechische Volkslieder und Tänze, und eine Verwandte aus der Türkei ist die [[saz|Saz]].",
+  "klang": "Die Doppelsaiten werden mit einem Plektrum angeschlagen. Bei der älteren dreichörigen Form zupfte man die Bassaiten leer als Bordun, also als Dauerton unter der Melodie. Ähnlich wie die [[mandoline|Mandoline]] ist der Korpus aus Holzstreifen gebaut.",
+  "geschichte": "Die Bouzouki ist aus den Langhalslauten des östlichen Mittelmeerraums hervorgegangen und gilt heute als griechisches Instrument. Ihre ersten Aufnahmen entstanden 1917 in einem Gefangenenlager in Görlitz und um 1931 in Griechenland. Ab den 1940er-Jahren verbreitete sich unter westlichem Einfluss das Akkordspiel auf der viersaitigen Form.",
+  "hoer": "Achte darauf, ob ein Bordun als Dauerton unter der Melodie liegt.",
+  "verwandt": [
+   "saz",
+   "mandoline"
+  ],
+  "quellen": [
+   {
+    "titel": "Bouzouki (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Bouzouki"
+   }
+  ]
+ },
+ "kantele": {
+  "auch": [],
+  "jahr": null,
+  "seit": "genaues Alter unbekannt",
+  "kurz": "Eine finnische Kastenzither ohne Bünde, deren Saiten man mit den Fingern zupft.",
+  "was": "Die alte Form hatte fünf Saiten und einen flügelförmigen Holzkörper, der aus einem Birkenstamm ausgehöhlt war. Moderne Kanteles haben bis zu 46 Stahlsaiten. Man spielt sie auf dem Schoß oder auf einem kleinen Tisch, und wie bei der [[zither|Zither]] werden die Saiten gezupft.",
+  "klang": "Die fünf Saiten der alten Form sind auf die ersten fünf Töne einer Dur- oder Molltonleiter gestimmt. Bei großen Konzertkantelen verändert man mit Hebeln einzelne Töne um einen Halbton. Die Saiten schwingen über einem Holzkörper, der den Ton verstärkt.",
+  "geschichte": "Das Instrument ist vor allem in Finnland, Estland und Karelien verbreitet. Im Nationalepos Kalevala macht der alte Sänger Väinämöinen die erste Kantele aus einem Hechtkiefer, mit Pferdehaar als Saiten. Die Gedichtsammlung Kanteletar trägt den Namen des Instruments.",
+  "hoer": "Achte darauf, wie der Dämpfer alle Saiten auf einmal verstummen lässt.",
+  "verwandt": [
+   "zither",
+   "hackbrett"
+  ],
+  "quellen": [
+   {
+    "titel": "Kantele (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Kantele"
+   }
+  ]
+ },
+ "zither": {
+  "auch": [
+   "Alpenländische Zither",
+   "Konzertzither"
+  ],
+  "jahr": 1830,
+  "seit": "im 19. Jahrhundert in den Alpen entstanden",
+  "kurz": "Ein flacher Kasten mit Melodie- und Begleitsaiten, den man mit Fingerring und Fingern spielt.",
+  "was": "Die Konzertzither ist ein flacher Kasten mit fünf Griffbrettsaiten für die Melodie und 27 bis 37 Freisaiten für die Begleitung. Das Griffbrett ist mit Bünden unterteilt, die auf Halbtöne führen. Auch die [[kantele|Kantele]] aus Finnland ist eine Kastenzither.",
+  "klang": "Die linke Hand greift die Melodiesaiten. Die rechte Hand reißt sie mit einem Zitherring am Daumen an, und die Freisaiten zupft sie mit den Fingern. Anders als die [[gitarre|Gitarre]] hat die Zither keinen Hals, und ihre Saiten liegen flach auf dem Kasten.",
+  "geschichte": "Der Name geht auf das griechische Wort kithara zurück, im 17. Jahrhundert bezeichnete »Zither« zunächst eine Gruppe von Lauteninstrumenten. Die Alpenländische Zither entstand im 19. Jahrhundert aus einfachen Vorläufern der bäuerlichen Tanzmusik, etwa dem Scheitholt, und Johann Petzmayer prägte ihre Erfolgsgeschichte. Im 19. Jahrhundert nannte man sie »Das [[klavier|Klavier]] des kleinen Mannes«.",
+  "hoer": "Achte darauf, wie die Melodie mit dem Daumenring über den Begleitsaiten klingt.",
+  "verwandt": [
+   "kantele",
+   "hackbrett"
+  ],
+  "quellen": [
+   {
+    "titel": "Zither (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Zither"
+   }
+  ]
+ },
+ "hackbrett": {
+  "auch": [
+   "Salterio",
+   "Hammered Dulcimer"
+  ],
+  "jahr": 1140,
+  "seit": "seit etwa 1140 auf einem Bild belegt",
+  "kurz": "Eine Kastenzither mit Metallsaiten, die man mit kleinen Schlägeln anschlägt.",
+  "was": "Das Hackbrett ist meist trapezförmig, und seine Metallsaiten laufen über zwei Stege. Pro Ton sind meist zwei, drei oder mehr Saiten zu einem Chor zusammengefasst. Man spielt mit Holzschlägeln, die mit Leder oder Filz überzogen sein können. Man spielt es also wie ein [[xylophon|Xylophon]], doch hier schwingen Saiten.",
+  "klang": "Die Schlägel schlagen die Saiten an, und Bauart sowie Schlägel prägen die Klangfarbe stark. Die Saiten lassen sich auch zupfen, was besondere Effekte ergibt. Im Unterschied zur [[zither|Zither]], die gezupft wird, wird das Hackbrett geschlagen.",
+  "geschichte": "Das älteste sichere Bild zeigt König David mit zwei Stöckchen, im Melisende-Psalter um 1140. Vorbild und Vorläufer waren das persische [[santur|Santur]] und das gezupfte Psalterium, der Name Hackbrett ist 1447 belegt. Im 18. Jahrhundert war es in Kärnten, im Salzkammergut, in Osttirol und in der Steiermark sehr beliebt.",
+  "hoer": "Achte auf die Doppelsaiten, die zusammen einen Ton ergeben.",
+  "verwandt": [
+   "santur",
+   "zither"
+  ],
+  "quellen": [
+   {
+    "titel": "Hackbrett (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Hackbrett"
+   },
+   {
+    "titel": "Hammered dulcimer (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hammered_dulcimer"
+   }
+  ]
+ },
+ "cembalo": {
+  "auch": [
+   "Harpsichord"
+  ],
+  "jahr": 1400,
+  "seit": "seit dem späten 14. Jahrhundert vermutlich erfunden",
+  "kurz": "Ein Tasteninstrument, dessen Saiten mit kleinen Kielen gezupft werden und das im Barock die Hauptrolle spielte.",
+  "was": "Im Cembalo sitzen Metallsaiten, die tiefen aus Messing und die höheren aus Eisen oder Stahl. Beim Drücken einer Taste hebt sich ein Springer, dessen Kiel die Saite zupft. Mit Registern wählt man andere Saitenchöre, meist 8 oder 4 Fuß, und mit dem [[klavier|Klavier]] hat es nur die Tastatur gemeinsam.",
+  "klang": "Die Saite wird gezupft, nicht angeschlagen. Der Anschlag beeinflusst die Lautstärke kaum, und ein Filzdämpfer stoppt die Saite, wenn man die Taste loslässt. Das ist ein zentraler Unterschied zum [[klavier|Klavier]].",
+  "geschichte": "Der Bau begann vermutlich im späten 14. Jahrhundert, und im 16. und 17. Jahrhundert war Italien das Zentrum. Seit der zweiten Hälfte des 16. Jahrhunderts wurde auch Flandern mit Antwerpen wichtig, geprägt von der Familie Ruckers. Im späten 18. Jahrhundert verdrängte das [[klavier|Klavier]] das Cembalo weitgehend.",
+  "hoer": "Achte darauf, dass die Lautstärke sich nicht mit dem Anschlag ändert, sondern nur mit den Registern.",
+  "verwandt": [
+   "klavier",
+   "orgel"
+  ],
+  "quellen": [
+   {
+    "titel": "Cembalo (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Cembalo"
+   },
+   {
+    "titel": "Harpsichord (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Harpsichord"
+   }
+  ]
+ },
+ "klavier": {
+  "auch": [
+   "Piano",
+   "Pianoforte"
+  ],
+  "jahr": 1700,
+  "seit": "seit etwa 1700 in Florenz belegt",
+  "kurz": "Ein Tasteninstrument, bei dem Hämmer die Saiten anschlagen, sodass man leise und laut spielen kann.",
+  "was": "Das Klavier hat meist 88 Tasten, 52 weiße und 36 schwarze. Es gibt den Flügel mit waagerechten Saiten und das Pianino mit senkrechten Saiten, das an der Wand wenig Platz braucht. Die Saiten sind meist in Chören aus zwei oder drei gleichen Saiten gespannt.",
+  "klang": "Anders als beim [[cembalo|Cembalo]] schleudert auf Tastendruck ein Hammer gegen die Saite, und ein Dämpfer legt sich beim Loslassen wieder auf. Das rechte Pedal hebt alle Dämpfer ab, sodass die Saiten nachklingen. Die Lautstärke steuert man über die Stärke des Anschlags, daher der Name Pianoforte.",
+  "geschichte": "Bartolomeo Cristofori aus Padua baute die ersten Hammerklaviere am Hof der Medici in Florenz, zu einer Zeit, als das [[cembalo|Cembalo]] die Tastenmusik noch bestimmte. Ein Inventar von 1700 nennt ein solches Instrument, ein Prototyp soll schon 1694 entstanden sein. Im 19. Jahrhundert wurde das Klavier in Konzerten und bürgerlichen Wohnungen beliebt.",
+  "hoer": "Achte darauf, wie leise und laut derselbe Ton klingen kann, je nachdem wie fest die Taste angeschlagen wird.",
+  "verwandt": [
+   "cembalo",
+   "hackbrett"
+  ],
+  "quellen": [
+   {
+    "titel": "Klavier (Wikipedia, Deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Klavier"
+   }
+  ]
+ }
+}

@@ -1,0 +1,459 @@
+{
+ "kora": {
+  "auch": [
+   "Harfenlaute"
+  ],
+  "jahr": 1400,
+  "seit": "vermutlich seit dem 14. Jahrhundert",
+  "kurz": "Eine westafrikanische Harfenlaute mit einem Kalebassen-Körper und 21 Saiten.",
+  "was": "Der Körper ist ein halbierter Kalebassen-Kürbis, den eine Rinderhaut bedeckt. Ein langer Hals aus Hartholz hält die Saiten, heute meist aus Nylon. Gespielt wird sie mit beiden Händen, und traditionell kommt sie von den Griots, die damit Lieder begleiten. Verwandt ist sie mit der [[ngoni|Ngoni]].",
+  "klang": "Die Finger zupfen die Saiten, und der Kürbis verstärkt den Ton wie ein Resonanzkasten. Die Tonhöhen ändert man traditionell, indem man Lederringe am Hals verschiebt, sodass vier verschiedene Tonleitern entstehen. Heute gibt es oft Mechaniken, die das Stimmen erleichtern.",
+  "geschichte": "Die Kora wird vermutlich seit dem 14. Jahrhundert im Gebiet des Mandinka-Reiches gespielt. Die früheste europäische Erwähnung stammt von Mungo Park aus dem Jahr 1799. Heute spielt man sie vor allem in Gambia, im Senegal, in Guinea-Bissau und in Mali.",
+  "hoer": "Achte darauf, wie zwei Hände gleichzeitig eine Bassstimme und eine Melodie zupfen.",
+  "verwandt": [
+   "ngoni",
+   "harfe"
+  ],
+  "quellen": [
+   {
+    "titel": "Kora (Instrument), Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Kora_(instrument)"
+   },
+   {
+    "titel": "Kora (Musikinstrument), Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Kora_(Musikinstrument)"
+   }
+  ]
+ },
+ "ngoni": {
+  "auch": [
+   "Donso-Ngoni",
+   "Kamale-Ngoni"
+  ],
+  "jahr": 1352,
+  "seit": "seit 1352 schriftlich belegt",
+  "kurz": "Eine Langhalslaute aus Mali mit einem bootsförmigen Körper und meist vier Saiten.",
+  "was": "Der schmale Körper aus Holz ist mit Kuhhaut bespannt, und der Hals läuft durch ihn hindurch. Früher waren die Saiten aus Pferdeschwanzhaaren, heute meist aus Angelschnur. Traditionell begleitet die Ngoni Griots bei Liedern und Geschichten. Sie ist mit der [[kora|Kora]] verwandt.",
+  "klang": "Die beiden kurzen äußeren Saiten zupft man leer an, die beiden langen verkürzt die linke Hand. Klopfen auf den Körper setzt rhythmische Akzente. Die Melodien sind meist pentatonisch gestimmt und werden stark verziert.",
+  "geschichte": "Belegt ist die Ngoni seit 1352, als der Reisende Ibn Battuta sie erwähnte. Vermutlich entwickelte sich aus ihr nach der Verschleppung versklavter Menschen nach Nordamerika das [[banjo|Banjo]]. Der kleinere Kamale-Ngoni entstand wohl erst in den 1950er- oder 1960er-Jahren in Mali.",
+  "hoer": "Achte auf das Klopfen auf den Körper, das den Rhythmus in die Melodie bringt.",
+  "verwandt": [
+   "kora",
+   "banjo"
+  ],
+  "quellen": [
+   {
+    "titel": "Ngoni (Instrument), Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Ngoni_(instrument)"
+   },
+   {
+    "titel": "Ngoni, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Ngoni"
+   }
+  ]
+ },
+ "balafon": {
+  "auch": [
+   "Holzxylophon"
+  ],
+  "jahr": 1352,
+  "seit": "1352 schriftlich belegt",
+  "kurz": "Ein westafrikanisches Holzxylophon, unter dessen Stäben Kalebassen hängen.",
+  "was": "Holzstäbe aus hartem Holz liegen auf einem Rahmen, meist sind es 17 bis 21 Stäbe. Darunter hängen Kalebassen als Resonatoren, deren Öffnungen mit dünner Haut oder Papier bespannt sind. Gespielt wird es mit zwei Schlägeln, meist im Sitzen. Ein ähnliches Prinzip hat die [[marimba|Marimba]] aus Afrika und Lateinamerika.",
+  "klang": "Der Holzstab schwingt, wenn der Schlägel ihn trifft. Die Kalebasse darunter verstärkt den Ton, und die Membran an ihrer Öffnung fängt an zu schwirren. Dadurch klingt das Balafon summend und näselnd.",
+  "geschichte": "Ibn Battuta beschrieb ein solches Instrument 1352 am Hof des Malireichs. Heute ist das Balafon vor allem in Guinea und Mali zu Hause, wo die Griots es weitergeben. In Guinea gilt die Familie Kouyaté als Hüterin des Instruments.",
+  "hoer": "Achte auf das summende Schnarren, das die Membranen dem Ton geben.",
+  "verwandt": [
+   "marimba",
+   "xylophon"
+  ],
+  "quellen": [
+   {
+    "titel": "Balafon, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Balafon"
+   },
+   {
+    "titel": "Balafon, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Balafon"
+   }
+  ]
+ },
+ "djembe": {
+  "auch": [
+   "Bechertrommel"
+  ],
+  "jahr": 1200,
+  "seit": "um 1200 vermutlich, genau unklar",
+  "kurz": "Eine einfellige Bechertrommel aus Westafrika, die man mit bloßen Händen spielt.",
+  "was": "Der kelchförmige Körper ist traditionell aus einem Stück Hartholz geschnitzt. Ein Fell aus Ziegenhaut ist über Ringe und Schnüre gespannt, und die Trommel wird etwa 60 cm hoch. Sie wird im Stehen, Sitzen oder mit einem Riemen um den Hals gespielt. Wie die [[tama|Sprechtrommel]] gehört sie zu den Trommeln Westafrikas.",
+  "klang": "Mit der flachen Hand in der Fellmitte entsteht ein tiefer Bass. Ein offener Schlag am Rand gibt einen mittleren Ton, und ein scharfer Schlag mit der Handkante nahe dem Rand erzeugt den hohen Slap.",
+  "geschichte": "Die Djembé wurde traditionell vom Schmiedekasten der Malinke gebaut. Vor den 1950er-Jahren war sie außerhalb Westafrikas kaum bekannt. Das Ensemble Les Ballets Africains aus Guinea machte sie ab 1952 auf Tourneen in Europa beliebt.",
+  "hoer": "Höre auf die drei Klänge Bass, Ton und Slap, die dicht nacheinander kommen.",
+  "verwandt": [
+   "sabar",
+   "tama"
+  ],
+  "quellen": [
+   {
+    "titel": "Djembe, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Djembe"
+   },
+   {
+    "titel": "Djembé, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Djemb%C3%A9"
+   }
+  ]
+ },
+ "tama": {
+  "auch": [
+   "Tama",
+   "Dùndún"
+  ],
+  "jahr": 1730,
+  "seit": "erste Berichte aus dem 18. Jahrhundert",
+  "kurz": "Eine Trommel in Sanduhrform, deren Tonhöhe man mit dem Arm verändern kann.",
+  "was": "Die Trommel hat zwei Felle, die durch Lederschnüre verbunden sind. Man hält sie unter dem Arm und schlägt mit einem Schlägel auf das Fell. Wie die [[djembe|Djembé]] gehört sie zur Trommelkultur Westafrikas.",
+  "klang": "Drückt man die Schnüre zwischen Arm und Körper zusammen, spannt sich das Fell und der Ton steigt. So lassen sich die Tonhöhe und der Rhythmus einer Sprache nachahmen, aber keine einzelnen Vokale oder Konsonanten.",
+  "geschichte": "Europäer beobachteten schon in der ersten Hälfte des 18. Jahrhunderts, dass man mit der Trommel Nachrichten übermittelte. Je nach Sprache heißt sie Dondo bei den Akan, Dùndún bei den Yoruba oder Tama bei den Wolof. Ältere Wurzeln werden vermutet, sind aber nicht sicher belegt.",
+  "hoer": "Achte darauf, wie die Tonhöhe mitten in einem Schlag wandert.",
+  "verwandt": [
+   "djembe",
+   "sabar"
+  ],
+  "quellen": [
+   {
+    "titel": "Talking drum, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Talking_drum"
+   },
+   {
+    "titel": "Sprechtrommel, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Sprechtrommel"
+   }
+  ]
+ },
+ "sabar": {
+  "auch": [
+   "Sabar-Trommel"
+  ],
+  "jahr": null,
+  "seit": "Alter nicht sicher belegt",
+  "kurz": "Eine Trommel aus dem Senegal, die vor allem bei Festen und Hochzeiten gespielt wird.",
+  "was": "Das Holz stammt vom Dimb-Baum, und Ziegenfell wird mit Pflöcken und Schnur über den Körper gespannt. Man spielt sie meist mit einem Schlegel aus Tamarindenholz, während die andere Hand die Trommel hält. Ihre Rhythmen gehören zur Musik der Wolof, ähnlich wie die [[djembe|Djembé]] zur Musik Westafrikas.",
+  "klang": "Der Klang entsteht, wenn der Schlegel das gespannte Ziegenfell trifft. Die Spannung stellt man über die Pflöcke und Schnüre ein. Jede Sorte klingt anders und hat im Ensemble eine eigene Rolle.",
+  "geschichte": "Die Trommel geht wohl auf die Serer im Königreich Sine zurück und kam von dort in die Region Saloum. Dort übernahmen Wolof-Zuwanderer sie. Ein bekannter Musiker war Doudou N'Diaye Rose.",
+  "hoer": "Achte auf das Zusammenspiel der verschiedenen Trommeln im Ensemble und darauf, wie die Tänzerinnen den Takt aufnehmen.",
+  "verwandt": [
+   "djembe",
+   "tama"
+  ],
+  "quellen": [
+   {
+    "titel": "Sabar, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Sabar"
+   }
+  ]
+ },
+ "gankogui": {
+  "auch": [],
+  "jahr": null,
+  "seit": "Alter unklar, vermutlich mehrere Jahrhunderte",
+  "kurz": "Eine Doppelglocke aus Eisen, die bei den Ewe in Ghana und Togo gespielt wird.",
+  "was": "Zwei Glocken aus geschmiedetem Eisen sind durch einen Bügel verbunden. Die größere, tiefere heißt Elternglocke, die kleinere, höhere Kinderglocke. Man hält das Instrument in einer Hand und schlägt mit einem Holzstab gegen die Glocken.",
+  "klang": "Es gibt keinen Klöppel, die Glocken werden von außen angeschlagen. Längere Glocken klingen tiefer, kürzere höher. Dickwandige Glocken schwingen weniger als dünne.",
+  "geschichte": "Die Gankogui ist das Gerüst der traditionellen Ewe-Musik, eine Art [[glocke|Glocke]] mit zwei Klangkörpern. Mit ihrem Grundmuster, dem 12-Puls-Rhythmus, gibt sie Tempo und Takt vor. Wie alt sie ist, weiß man nicht genau. Versklavte Menschen aus Westafrika brachten solche Doppelglocken nach Amerika, dort lebt sie als Agogô weiter.",
+  "hoer": "Achte auf den gleichmäßigen Glockenschlag, der das Tempo des ganzen Ensembles hält.",
+  "verwandt": [
+   "glocke"
+  ],
+  "quellen": [
+   {
+    "titel": "Ewe drumming, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Ewe_drumming"
+   },
+   {
+    "titel": "Agogô, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Agog%C3%B4"
+   }
+  ]
+ },
+ "shekere": {
+  "auch": [
+   "Agbe",
+   "Xequerê"
+  ],
+  "jahr": 1852,
+  "seit": "1852 im Yoruba-Wörterbuch belegt",
+  "kurz": "Ein geschütteltes Instrument aus einem getrockneten Flaschenkürbis mit einem Perlennetz.",
+  "was": "Der getrocknete Kürbis ist von einem Netz aus Perlen oder Kaurimuscheln umhüllt. Vor dem Verzieren wird er mehrere Monate getrocknet und vom Fruchtfleisch befreit. Ähnlich wie die [[maracas|Maracas]] wird sie geschüttelt, und heute kennt man sie in vielen Volksmusiken Westafrikas und Lateinamerikas.",
+  "klang": "Man kann sie schütteln oder gegen die Hand schlagen. Dreht man das Handgelenk, wandert der Kürbis, während die Perlen an ihrem Platz bleiben, und die Reibung macht einen anderen Klang. Die Form des Kürbisses bestimmt den Ton.",
+  "geschichte": "Das Instrument stammt aus dem Gebiet der Yoruba und verbreitete sich später im Reich Oyo. Der Name steht im Yoruba-Wörterbuch von Samuel Ajayi Crowther aus dem Jahr 1852. Heute heißt sie in Kuba Chekeré und in Brasilien Xequerê.",
+  "hoer": "Achte auf das raue Rascheln der Perlen, wenn man das Handgelenk dreht.",
+  "verwandt": [
+   "maracas",
+   "guiro"
+  ],
+  "quellen": [
+   {
+    "titel": "Shekere, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Shekere"
+   },
+   {
+    "titel": "Shekere, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Shekere"
+   }
+  ]
+ },
+ "udu": {
+  "auch": [
+   "Igbo-Tontopf"
+  ],
+  "jahr": null,
+  "seit": "Alter unbekannt",
+  "kurz": "Ein Tongefäß aus Nigeria, das man mit der einen Hand schlägt und mit der anderen Hand im Ton verändert.",
+  "was": "Die Udu besteht meist aus Ton, heute auch aus Kunststoff oder Glas. Sie hat eine große Öffnung zum Anschlagen und eine kleinere obere Öffnung, über die man die Tonhöhe verändert. Man spielt sie auf dem Schoß oder stellt sie auf einen Ständer.",
+  "klang": "Schnelles Anschlagen der großen Öffnung erzeugt den tiefen Bass. Die Luft im Gefäß schwingt und gibt den Ton. Die Hand über der kleinen Öffnung verändert die Tonhöhe.",
+  "geschichte": "Die Udu stammt von den Igbo in Nigeria, und das Igbo-Wort ùdù bedeutet Gefäß oder Topf. Frühe Krüge dieser Art spielten Igbo-Frauen bei Zeremonien. Sie gehört wie die [[shekere|Shekere]] zur Musik Nigerias.",
+  "hoer": "Achte auf den dumpfen Bass aus der großen Öffnung und den hellen Ton, wenn die Hand die kleine Öffnung abdeckt.",
+  "verwandt": [
+   "shekere"
+  ],
+  "quellen": [
+   {
+    "titel": "Udu, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Udu"
+   }
+  ]
+ },
+ "kakaki": {
+  "auch": [
+   "Malakat"
+  ],
+  "jahr": 1500,
+  "seit": "seit dem Ende des 15. Jahrhunderts",
+  "kurz": "Eine meterlange Metalltrompete der Hausa in Nordnigeria, die nur Männer spielen.",
+  "was": "Das dünne, gerade Rohr ist aus Messing oder Kupfer, heute oft aus Blech von Petroleumkanistern. Am Ende erweitert es sich zu einem Schalltrichter. Meist spielen mehrere Kakaki zusammen, oft paarweise, mit einer Trommel und einem Doppelrohrblattinstrument namens Algaita.",
+  "klang": "Wie bei einer [[trompete|Trompete]] bläst der Spieler mit den Lippen in das Mundstück, und die Luft im langen Rohr schwingt. Die Kakaki erzeugt zwei tiefe Töne im Quintabstand. Eine tiefer gestimmte Trompete gibt den Ruf vor, und die anderen antworten im Chor.",
+  "geschichte": "Die Kakaki gilt als Zeichen der Herrscherwürde und erklingt bei Anlässen im Palast. Die Hausa spielten sie zum Lob des Sultans vor dem Palast. Die früheste Nennung des Namens stammt aus einem Bericht über die Eroberung von Aïr im 16. Jahrhundert.",
+  "hoer": "Achte auf die zwei tiefen Töne im Quintabstand, die sich im Chor der Trompeten abwechseln.",
+  "verwandt": [
+   "trompete",
+   "horn"
+  ],
+  "quellen": [
+   {
+    "titel": "Kakaki, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Kakaki"
+   },
+   {
+    "titel": "Kakaki, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Kakaki"
+   }
+  ]
+ },
+ "imzad": {
+  "auch": [
+   "Tuareg-Fiedel"
+  ],
+  "jahr": null,
+  "seit": "Alter unbekannt",
+  "kurz": "Eine einsaitige Fiedel der Tuareg, die traditionell nur Frauen spielen.",
+  "was": "Der Resonator ist eine halbe Kalebasse, bespannt mit Ziegenhaut und rot-grün bemalt. Ein Holzstab läuft über den Körper hinaus, weshalb man sie Spießlaute nennt. Die eine Saite besteht aus etwa 40 Pferdehaaren, und der Bogen ist wie bei der [[geige|Geige]] mit Pferdehaar bespannt.",
+  "klang": "Der Bogen ist mit Harz eingerieben und streicht die Saite an. Die linke Hand drückt die Saite am Hals, und so legt sie die Tonhöhe fest, ohne sie auf ein Griffbrett zu pressen. Der Klang ist weich und obertonreich.",
+  "geschichte": "Die Frauen spielen die Imzad, und Männer singen dazu von Heldentaten und Liebe, oft bei der abendlichen Zeremonie takket. Seit 2013 zählt die Imzad-Musik zum immateriellen Kulturerbe der UNESCO.",
+  "hoer": "Achte auf den weichen Klang, den eine einzige Saite mit dem Bogen erzeugt.",
+  "verwandt": [
+   "masinko",
+   "geige"
+  ],
+  "quellen": [
+   {
+    "titel": "Imzad, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Imzad"
+   },
+   {
+    "titel": "Imzad, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Imzad"
+   }
+  ]
+ },
+ "krar": {
+  "auch": [
+   "Äthiopische Leier"
+  ],
+  "jahr": null,
+  "seit": "Alter unbekannt",
+  "kurz": "Eine fünf- oder sechssaitige Leier aus Äthiopien und Eritrea mit einem Resonator aus Haut.",
+  "was": "Die Krar hat fünf oder sechs Saiten aus Darm, Nylon oder Metall. Ihr Resonator ist mit Schaf- oder Ziegenhaut bespannt und besteht aus Holz oder heute oft aus einer Emailleschüssel. Gespielt wird sie meist im Sitzen, seitlich aufs Knie gestellt, und sie begleitet weltliche Lieder und Liebeslieder.",
+  "klang": "Gezupft klingt sie weich, geschlagen entsteht ein harmonisches Pulsieren. Beim Schlagen streicht die rechte Hand mit einem Plektrum über alle Saiten, und die Finger der linken Hand dämpfen die Saiten, die nicht klingen sollen. Die Stimmung ist pentatonisch und richtet sich nach der Stimme der Sängerin oder des Sängers.",
+  "geschichte": "Die Krar war bei den Azmari und Wata beliebt, fahrenden Poeten-Musikern. Wie die [[masinko|Masinko]] gehörte sie zu den verbreitetsten Instrumenten im Norden Äthiopiens und Eritreas. Unter dem Derg-Regime wurde das Spielen verboten, und Musiker wurden verhaftet.",
+  "hoer": "Achte darauf, wie weich die gezupften Saiten klingen, wenn sie leiser begleiten.",
+  "verwandt": [
+   "begena",
+   "masinko"
+  ],
+  "quellen": [
+   {
+    "titel": "Krar, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Krar"
+   },
+   {
+    "titel": "Krar, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Krar"
+   }
+  ]
+ },
+ "begena": {
+  "auch": [
+   "Äthiopische Kastenleier"
+  ],
+  "jahr": 1400,
+  "seit": "in Handschriften um 1400 abgebildet",
+  "kurz": "Eine große äthiopische Leier mit acht bis zehn Darmsaiten, die vor allem Gesang begleitet.",
+  "was": "Der Korpus ist aus Holz und mit Leder oder Pergament aus Ochsenhaut bespannt. Die Saiten sind aus Darm und paarweise gestimmt, sodass der Klang tief und groß wirkt. Anders als die [[krar|Krar]] galt sie früher als Instrument der Adligen und Geistlichen.",
+  "klang": "Die linke Hand zupft meist die Melodie, oft eine Oktave unter der Singstimme. Zwischen jeder Saite und dem Steg liegen U-förmige Lederstücke, die einen summenden Klang geben. Die Stimmung ist pentatonisch, also mit fünf Tönen.",
+  "geschichte": "Lokale Handschriften zeigen die Begena schon um 1400. Ihre wahre Herkunft ist unklar, und die mündliche Überlieferung verbindet sie mit der Kinnor aus der Bibel. Nach einer Zeit der Seltenheit unter dem Derg-Regime erlebt sie seit Mitte der 1990er-Jahre eine Renaissance.",
+  "hoer": "Achte auf den summenden Klang, den die Lederstücke zwischen Saiten und Steg erzeugen.",
+  "verwandt": [
+   "krar",
+   "lyra"
+  ],
+  "quellen": [
+   {
+    "titel": "Begena, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Begena"
+   },
+   {
+    "titel": "Begena, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Begena"
+   }
+  ]
+ },
+ "masinko": {
+  "auch": [
+   "Masenqo"
+  ],
+  "jahr": 1550,
+  "seit": "seit dem 16. Jahrhundert belegt",
+  "kurz": "Eine einsaitige Fiedel aus Äthiopien, zu der die Azmari-Sänger ihre Lieder singen.",
+  "was": "Die Saite besteht meist aus Rosshaar und ist über einen langen Wirbel gespannt. Den Resonator bildet ein Holzrahmen, bespannt mit Kuh- oder Ziegenhaut. Gespielt wird sie senkrecht zwischen den Knien oder im Stehen am Gurt, und wie die [[krar|Krar]] ist sie im Norden Äthiopiens verbreitet.",
+  "klang": "Mit einem Bogen streicht man die Saite schnell, und der Klang gilt als warm und voll. Die linke Hand berührt die Saite nur leicht von der Seite, denn es gibt kein Griffbrett. Der Rahmen mit seiner Haut dient als Resonanzkörper.",
+  "geschichte": "Die Azmari, fahrende Balladensänger, spielen die Masinko vor allem bei Festen, in einfachen Gaststätten und bei religiösen Feiern. Der Reisende James Bruce erwähnte sie 1774. Früher hatten die Azmari einen niedrigen sozialen Status, obwohl sie kulturell wichtig waren.",
+  "hoer": "Achte auf die schnellen Bogenstriche, mit denen der Spieler die Melodie des Sängers begleitet.",
+  "verwandt": [
+   "imzad",
+   "geige"
+  ],
+  "quellen": [
+   {
+    "titel": "Masenqo, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Masenqo"
+   },
+   {
+    "titel": "Masinko, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Masinko"
+   }
+  ]
+ },
+ "mbira": {
+  "auch": [
+   "Mbira dza vadzimu"
+  ],
+  "jahr": 1586,
+  "seit": "1586 von einem Missionar beschrieben",
+  "kurz": "Ein Lamellophon der Shona in Simbabwe, dessen Metallzungen man mit den Daumen zupft.",
+  "was": "Auf einem Holzbrett sitzen meist 22 bis 28 Metallzungen, bei der Mbira dza vadzimu verteilt auf drei Register. Oft setzt man das Instrument in eine Kalebasse als Resonator. Kronkorken oder Muscheln am Brett erzeugen ein Schnarren, das als wichtig gilt.",
+  "klang": "Man hält das Instrument in den Händen und zupft die Zungen mit Daumen und Fingern. Die Töne klingen rasch ab, und benachbarte Zungen schwingen mit und machen den Klang reicher. Es ist ein gezupftes Lamellophon, anders als ein [[xylophon|Xylophon]], das man schlägt.",
+  "geschichte": "Die Mbira gehört zum Volk der Shona in Simbabwe und begleitet Zeremonien für die Ahnen, Hochzeiten und andere Feste. Die Mbira dza vadzimu gilt als Nationalinstrument Simbabwes. Die UNESCO nahm sie 2020 in ihre Listen des immateriellen Kulturerbes auf.",
+  "hoer": "Achte auf das Schnarren, das neben den gezupften Tönen mitklingt.",
+  "verwandt": [
+   "xylophon",
+   "balafon"
+  ],
+  "quellen": [
+   {
+    "titel": "Mbira, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Mbira"
+   },
+   {
+    "titel": "Mbira, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Mbira"
+   }
+  ]
+ },
+ "ngoma": {
+  "auch": [
+   "Ingoma"
+  ],
+  "jahr": null,
+  "seit": "Alter nicht sicher belegt",
+  "kurz": "Eine königliche Trommel aus Burundi, die mit Tanz und Gesang zum UNESCO-Kulturerbe gehört.",
+  "was": "Die Trommeln sind aus Baumstämmen geschnitzt und mit Tierhaut bespannt, geschlagen werden sie mit zwei Stöcken. Ein Dutzend oder mehr stehen im Halbkreis um eine zentrale Trommel, und ihre Anzahl ist immer ungerade. Zwei oder drei Tänzer bewegen sich im Rhythmus, dazu kommen heroische Dichtung und Lieder.",
+  "klang": "Mehrere Trommeln spielen einen durchgehenden Rhythmus. Die übrigen folgen dem Takt der Zentraltrommel, sodass ein synchrones Zusammenspiel entsteht.",
+  "geschichte": "Die Trommler werden aus Heiligtümern im ganzen Land ausgewählt, und viele sind Nachfahren der Hüter dieser Heiligtümer. Der Tanz begleitet nationale und lokale Feste und den Empfang wichtiger Gäste, und man sagt ihm nach, die Ahnengeister zu wecken. Die UNESCO nahm ihn 2014 in ihre Repräsentative Liste auf.",
+  "hoer": "Achte darauf, wie eine Trommel den Takt vorgibt und die anderen im Rhythmus folgen.",
+  "verwandt": [
+   "tama",
+   "djembe"
+  ],
+  "quellen": [
+   {
+    "titel": "UNESCO, Ritualtanz der königlichen Trommel in Burundi",
+    "url": "https://ich.unesco.org/en/RL/ritual-dance-of-the-royal-drum-in-burundi-00989"
+   },
+   {
+    "titel": "Ngoma drums, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Ngoma_drums"
+   }
+  ]
+ },
+ "musikbogen": {
+  "auch": [
+   "Mundbogen"
+  ],
+  "jahr": 1596,
+  "seit": "1596 abgebildet, wohl viel älter",
+  "kurz": "Ein biegsamer Holzstab mit einer gespannten Saite, den man zupft und dessen Klang der Mund formt.",
+  "was": "Ein meist dünner, biegsamer Stab von etwa einem halben bis drei Metern Länge hält eine straffe Saite, oft aus Metall. Als Resonator dient häufig eine Kalebasse, die am Stab befestigt ist, oder der Mund des Spielers. Der brasilianische [[berimbau|Berimbau]] gehört zu dieser Familie.",
+  "klang": "Die Saite wird gezupft oder mit einem Stäbchen geschlagen, und sie liefert den Grundton. Ein Stimmfaden verkürzt die Saite, und durch Formen des Mundes verändert man die Obertöne, sodass eine Melodie entsteht.",
+  "geschichte": "Der Reisende Jan Huygen van Linschoten zeigte 1596 einen Mundbogenspieler von der Küste Mosambiks. Peter Kolb beschrieb am Anfang des 18. Jahrhunderts den südafrikanischen Mundbogen gora ausführlich. Ein sicheres Alter des Instruments gibt es nicht.",
+  "hoer": "Achte auf die zwei Grundtöne, die sich durch den Mund verändern lassen.",
+  "verwandt": [
+   "berimbau"
+  ],
+  "quellen": [
+   {
+    "titel": "Musical bow, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Musical_bow"
+   },
+   {
+    "titel": "Musikbogen, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Musikbogen"
+   }
+  ]
+ },
+ "valiha": {
+  "auch": [
+   "Röhrenzither"
+  ],
+  "jahr": null,
+  "seit": "alt, seit dem 19. Jahrhundert beschrieben",
+  "kurz": "Eine Röhrenzither aus Bambus, deren Saiten aus dem Rohr selbst geschnitten sind.",
+  "was": "Ein Bambusrohr mit etwa fünf bis zehn Zentimetern Durchmesser trägt meist 21 bis 24 Saiten. Die Saiten sind längs aus der Rohrwand geschnitten und an den Enden stehen geblieben, Holzklötzchen spannen sie. Die Valiha gilt als Nationalinstrument Madagaskars, und sie ist eine Form der [[zither|Zither]].",
+  "klang": "Man zupft die Saiten meist mit den Fingernägeln, mit beiden Händen. Das Bambusrohr dient als Klangkörper, und lange Fingernägel gelten als ideal.",
+  "geschichte": "Während der Merina-Herrschaft waren lange Fingernägel ein Zeichen der Adligen, die nicht mit den Händen arbeiteten. Die Valiha begleitet Familienfeste und religiöse Zeremonien. Mit Seefahrern aus Südostasien kamen solche Bambuszithern vermutlich nach Madagaskar.",
+  "hoer": "Achte auf das helle Klingen der vielen Saiten, die mit den Fingernägeln angeschlagen werden.",
+  "verwandt": [
+   "zither"
+  ],
+  "quellen": [
+   {
+    "titel": "Valiha, Wikipedia englisch",
+    "url": "https://en.wikipedia.org/wiki/Valiha"
+   },
+   {
+    "titel": "Valiha, Wikipedia deutsch",
+    "url": "https://de.wikipedia.org/wiki/Valiha"
+   }
+  ]
+ }
+}

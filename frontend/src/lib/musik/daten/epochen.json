@@ -1,0 +1,4391 @@
+[
+ {
+  "art": "epoche",
+  "id": "eiszeit",
+  "name": "Erste Flöten der Eiszeit",
+  "regionen": [
+   "europa"
+  ],
+  "ort": "",
+  "von": -43000,
+  "bis": -10000,
+  "instrumente": [
+   "knochenfloete",
+   "schwirrholz"
+  ],
+  "stile": [],
+  "zeit": "vor etwa 43.000 bis 10.000 Jahren",
+  "kurz": "Die ältesten bekannten Flöten, aus Knochen und Elfenbein gebohrt, fand man in Höhlen der Schwäbischen Alb.",
+  "was": "Die Flöten sind aus Geierknochen, Schwanenknochen oder Mammutelfenbein gemacht. Sie haben Löcher, mit denen man verschiedene Töne greifen kann. Die bekannteste Form ist die [[knochenfloete|Knochenflöte]]. Forschende vermuten, dass gemeinsames Musizieren Gruppen zusammengehalten hat, das ist aber nicht sicher.",
+  "merkmale": [
+   "Gebaut aus Knochen oder Elfenbein, die man durchbohrt hat.",
+   "Die Flöte aus dem Hohle Fels hat fünf Fingerlöcher.",
+   "Wie man sie gespielt hat, ist nicht überliefert.",
+   "Auch [[schwirrholz|Schwirrhölzer]] sind aus der Altsteinzeit bekannt, ihre Funktion ist aber nicht eindeutig."
+  ],
+  "stationen": [
+   {
+    "jahr": -43000,
+    "text": "Divje Babe in Slowenien: umstrittene Flöte aus einem Bärenknochen, 43.000 bis 60.000 Jahre alt."
+   },
+   {
+    "jahr": -42000,
+    "text": "Geißenklösterle auf der Schwäbischen Alb: Flöten aus Schwanenknochen, neu datiert auf rund 42.000 bis 43.000 Jahre."
+   },
+   {
+    "jahr": -42000,
+    "text": "Hohle Fels bei Ulm: fünflöchrige Flöte aus einem Geierknochen, je nach Angabe 35.000 bis 42.000 Jahre alt."
+   }
+  ],
+  "personen": [],
+  "woher": "Die Flöten wurden in Höhlen ausgegraben und mit der Radiokarbon-Methode datiert, die das Alter über den Zerfall von Kohlenstoff bestimmt. Ob manche Knochen wirklich Instrumente sind, ist umstritten.",
+  "quellen": [
+   {
+    "titel": "Paleolithic flute (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Paleolithic_flute"
+   },
+   {
+    "titel": "Prehistoric music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Prehistoric_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/eiszeit.webp",
+   "titel": "Super alte Flöte",
+   "urheber": "Marco Ciaramella",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Super_alte_Fl%C3%B6te.jpg",
+   "text": "Flöte, etwa 35 000 bis 40 000 Jahre alt",
+   "hoch": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "antike",
+  "name": "Griechische und römische Antike",
+  "regionen": [
+   "europa"
+  ],
+  "ort": "",
+  "von": -750,
+  "bis": 476,
+  "instrumente": [
+   "lyra",
+   "aulos",
+   "orgel"
+  ],
+  "stile": [],
+  "zeit": "um 750 v. Chr. bis 476 n. Chr.",
+  "kurz": "In Griechenland und Rom spielte man Lyra, Aulos und Trompete bei Festen, im Krieg und im Theater.",
+  "was": "Die [[lyra|Lyra]] war ein Saiteninstrument mit einem Rahmen aus Schildkrötenpanzer. Der [[aulos]] war ein Doppelinstrument aus zwei Rohren mit Rohrblatt, das bei Opfern und Festen erklang. In Rom gab es die [[orgel|Wasserorgel]] Hydraulis, die in der Arena spielte. Musik gehörte zur Erziehung und begleitete Hochzeiten, Begräbnisse und Trankopfer.",
+  "merkmale": [
+   "Die Lyra hatte meist sieben oder mehr Saiten, die man zupfte oder schlug.",
+   "Rekonstruktionen zeigen, dass der Aulos tief und klarinettenartig klang.",
+   "Die römische [[tuba|Tuba]] war etwa 1,3 Meter lang und hatte keine Ventile.",
+   "Trompetensignale gaben im Heer Befehle, Hornstöße eröffneten Gladiatorenkämpfe."
+  ],
+  "stationen": [
+   {
+    "jahr": -560,
+    "text": "Auf griechischen Vasen sieht man immer öfter Aulos-Spieler und Sänger mit Lyra."
+   },
+   {
+    "jahr": -430,
+    "text": "Eine Vase aus Capua zeigt tanzende Mädchen und eine Lehrerin mit Musik."
+   },
+   {
+    "jahr": -404,
+    "text": "Athen verliert den Krieg gegen Sparta. Später klagt Platon über eine neue Musik, die nur auf Effekte setzt."
+   },
+   {
+    "jahr": -58,
+    "text": "Cicero spottet über Politiker, die sich von Musikern unterhalten lassen."
+   },
+   {
+    "jahr": -17,
+    "text": "Horaz' Festlied Carmen Saeculare wird bei den Säkularspielen von einem gemischten Kinderchor gesungen."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Platon",
+    "wer": "griechischer Philosoph, der die Musik seiner Zeit kritisierte"
+   }
+  ],
+  "woher": "Wir wissen davon vor allem aus Vasenbildern, Mosaiken und Texten griechischer und römischer Schreiber. Erhalten sind auch einige Stücke in griechischer Notenschrift, etwa in den Delphischen Hymnen.",
+  "quellen": [
+   {
+    "titel": "Music of ancient Greece (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_ancient_Greece"
+   },
+   {
+    "titel": "Music of ancient Rome (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_ancient_Rome"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/antike.webp",
+   "titel": "Scena di commedia, musici ambulanti, da villa di cecerone a pompei, 9985, 03",
+   "urheber": "Sailko",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Scena_di_commedia,_musici_ambulanti,_da_villa_di_cecerone_a_pompei,_9985,_03.JPG",
+   "text": "Straßenmusiker auf einem Mosaik aus Pompeji"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "mittelalter",
+  "name": "Mittelalter",
+  "regionen": [
+   "europa"
+  ],
+  "ort": "",
+  "von": 476,
+  "bis": 1400,
+  "instrumente": [
+   "drehleier",
+   "orgel",
+   "harfe",
+   "dudelsack"
+  ],
+  "stile": [
+   "gregorianik",
+   "minnesang"
+  ],
+  "zeit": "etwa 476 bis 1400",
+  "kurz": "In Klöstern, Burgen und auf Straßen erklangen Choräle, Minnelieder und Klänge von Drehleier und Harfe.",
+  "was": "Die Kirche bestimmte vieles, vor allem den einstimmigen [[gregorianik|gregorianischen Gesang]]. Am Hof sangen Troubadours in Frankreich, oft auf Okzitanisch, über Liebe und Ritterlichkeit. Die [[drehleier|Drehleier]] war ein Instrument, bei dem ein geharztes Rad die Saiten anstreicht.",
+  "merkmale": [
+   "Der [[gregorianik|gregorianische Gesang]] war einstimmig und gehörte zur Messe.",
+   "Guido von Arezzo beschrieb um 1026 das Vierliniensystem für Noten.",
+   "Die früheste Mehrstimmigkeit, das Organum, ist in der Musica enchiriadis aus dem 9. Jahrhundert beschrieben.",
+   "Die [[harfe|Harfe]] ist seit dem späten 8. Jahrhundert in Bildern zu sehen."
+  ],
+  "stationen": [
+   {
+    "jahr": 757,
+    "text": "Der byzantinische Kaiser Konstantin V. schickt eine Orgel an den Frankenkönig Pippin."
+   },
+   {
+    "jahr": 826,
+    "text": "In Aachen wird eine Orgel aufgestellt."
+   },
+   {
+    "jahr": 1026,
+    "text": "Guido von Arezzo beschreibt das Vierliniensystem für Noten im Micrologus."
+   },
+   {
+    "jahr": 1145,
+    "text": "Der Codex Calixtinus entsteht, eine wichtige Handschrift mit Musik."
+   },
+   {
+    "jahr": 1260,
+    "text": "Der mehrstimmige Kanon Sumer is icumen in entsteht, ein Lied auf Mittelenglisch."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Guido von Arezzo",
+    "wer": "Mönch, der um 1026 das Notensystem mit vier Linien beschrieb"
+   },
+   {
+    "name": "Wilhelm IX. von Aquitanien",
+    "wer": "frühester bekannter Troubadour, 1071 bis 1126"
+   }
+  ],
+  "woher": "Wir wissen davon aus Handschriften wie dem Winchester Troper um 1000 und aus Darstellungen in Bildern. Ob Papst Gregor der Große den Gesang selbst schrieb, ist unsicher.",
+  "quellen": [
+   {
+    "titel": "Medieval music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Medieval_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/mittelalter.webp",
+   "titel": "Andrea di bonaiuto, apoteosi di san tommaso d'aquino, scienze ed arti 11 Musica e Tubalcain 3",
+   "urheber": "Sailko",
+   "lizenz": "CC BY 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Andrea_di_bonaiuto,_apoteosi_di_san_tommaso_d%27aquino,_scienze_ed_arti_11_Musica_e_Tubalcain_3.jpg",
+   "text": "Ein Schmied am Amboss steht für die Erfindung der Musik. Fresko in Florenz, 14. Jahrhundert",
+   "hoch": true
+  },
+  "ton": {
+   "datei": "/musik/mittelalter.mp3",
+   "titel": "Breves dies hominis",
+   "urheber": "Makemi",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Breves_dies_hominis.ogg",
+   "text": "»Breves dies hominis«, zugeschrieben Léonin oder Pérotin in Paris",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "renaissance",
+  "name": "Renaissance",
+  "regionen": [
+   "europa"
+  ],
+  "ort": "",
+  "von": 1400,
+  "bis": 1600,
+  "instrumente": [
+   "laute",
+   "gambe",
+   "zink",
+   "blockfloete",
+   "posaune"
+  ],
+  "stile": [
+   "madrigal"
+  ],
+  "zeit": "etwa 1400 bis 1600",
+  "kurz": "Im 15. und 16. Jahrhundert klangen Laute, Gambe und Zink an Höfen, in Kirchen und in Städten.",
+  "was": "Die [[laute|Laute]] und die [[gambe|Viola da gamba]] waren beliebte Saiteninstrumente. Der [[zink]] hat Grifflöcher wie eine Blockflöte und ein Mundstück wie eine Trompete. Komponisten schrieben Musik für Kirchen, Höfe und Städte, und Venedig und Rom wurden wichtige Zentren.",
+  "merkmale": [
+   "Die Viole hat meist sechs Saiten, wird mit dem Bogen gespielt und zwischen den Beinen gehalten.",
+   "Die [[blockfloete|Blockflöte]] hat ein Pfeifenmundstück, sieben Grifflöcher und ein Daumenloch.",
+   "Die [[posaune|Posaune]], damals Sackbut genannt, ersetzte um 1450 die Zugtrompete."
+  ],
+  "stationen": [
+   {
+    "jahr": 1439,
+    "text": "Um diese Zeit erfindet Gutenberg den Buchdruck mit beweglichen Lettern. Gedruckte Noten folgen ab 1501 in Venedig."
+   },
+   {
+    "jahr": 1519,
+    "text": "Der Humanist Erasmus findet die mehrstimmige Kirchenmusik zu verziert, man verstehe den Text nicht."
+   },
+   {
+    "jahr": 1530,
+    "text": "In San Marco in Venedig klingt Mehrchörigkeit, bis etwa 1600."
+   },
+   {
+    "jahr": 1550,
+    "text": "Um diese Zeit wird Palestrina in Rom zum berühmtesten Komponisten der Kirchenmusik."
+   },
+   {
+    "jahr": 1588,
+    "text": "Die englische Madrigalschule erlebt ihre Blütezeit bis 1627."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Binchois",
+    "wer": "Komponist am Hof der Herzöge von Burgund"
+   }
+  ],
+  "woher": "Wir kennen die Musik aus gedruckten Noten, Briefen und Berichten. Viele Instrumente sind nur über Bilder und Listen belegt, ihr genaues Aussehen ist deshalb nicht immer sicher.",
+  "quellen": [
+   {
+    "titel": "Renaissance music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Renaissance_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/renaissance.webp",
+   "titel": "The Concert A22894",
+   "urheber": "Gerard van Honthorst",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:The_Concert_A22894.jpg",
+   "text": "Gerard van Honthorst: Das Konzert, 1623"
+  },
+  "ton": {
+   "datei": "/musik/renaissance.mp3",
+   "titel": "Alfonso Ferrabosco the Elder (1543-1588) - Fantasia 'Di Sei Bassi’ NYp, Drexel 4302, p.255, no.45",
+   "urheber": "Phillipwserna",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Alfonso_Ferrabosco_the_Elder_(1543-1588)_-_Fantasia_%27Di_Sei_Bassi%E2%80%99_NYp,_Drexel_4302,_p.255,_no.45.ogg",
+   "text": "Alfonso Ferrabosco: Fantasie für sechs Gamben",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "barock",
+  "name": "Barock",
+  "regionen": [
+   "europa"
+  ],
+  "ort": "",
+  "von": 1600,
+  "bis": 1750,
+  "instrumente": [
+   "cembalo",
+   "orgel",
+   "geige",
+   "gambe",
+   "oboe"
+  ],
+  "stile": [
+   "oper"
+  ],
+  "zeit": "etwa 1600 bis 1750",
+  "kurz": "Im Barock entstanden Oper und Kantate, begleitet von Geige, Cembalo, Orgel und Oboe.",
+  "was": "In Italien entstanden um 1600 die ersten Opern, und ihr Stil erreichte den Norden oft erst bis zu 20 Jahre später. Im Generalbass spielte ein Akkordinstrument wie das [[cembalo|Cembalo]] zu einer Bassstimme, deren Akkorde man aus einer Bezifferung las. In Deutschland schrieb Bach noch bis etwa 1750 im Barockstil.",
+  "merkmale": [
+   "Die [[geige|Geige]] steht im Zentrum des Orchesters, das aus der italienischen Oper wuchs.",
+   "Die [[oboe|Oboe]] ersetzt bis etwa 1700 die Schalmei als wichtigstes Holzblasinstrument.",
+   "Die [[orgel|Orgel]] wird in Kirchen größer und aufwendiger, besonders in Norddeutschland.",
+   "Im bezifferten Bass ergänzt ein Akkordinstrument die tiefe Bassstimme."
+  ],
+  "stationen": [
+   {
+    "jahr": 1630,
+    "text": "Kantate und Oratorium entstehen in den 1630er-Jahren."
+   },
+   {
+    "jahr": 1680,
+    "text": "Die Da-capo-Arie wird ab etwa 1680 die wichtigste Arienform."
+   },
+   {
+    "jahr": 1700,
+    "text": "Cristofori entwickelt um 1700 das Fortepiano, das nach 1750 weit verbreitet ist."
+   },
+   {
+    "jahr": 1750,
+    "text": "Bach schreibt noch bis etwa 1750 im Barockstil."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Heinrich Schütz",
+    "wer": "übernahm in Deutschland den venezianischen Stil"
+   },
+   {
+    "name": "Georg Friedrich Händel",
+    "wer": "schrieb Opern und Oratorien in England"
+   }
+  ],
+  "woher": "Gedruckte Noten und Handschriften zeigen, was gespielt wurde. Die Grenzen der Epoche sind umstritten, weil Forschende sie verschieden ziehen.",
+  "quellen": [
+   {
+    "titel": "Baroque music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Baroque_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/barock.webp",
+   "titel": "Pannini, Giovanni Paolo - Musical Fête - 1747",
+   "urheber": "Giovanni Paolo Panini",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Pannini,_Giovanni_Paolo_-_Musical_F%C3%AAte_-_1747.png",
+   "text": "Giovanni Paolo Panini: Musikfest in Rom, 1747"
+  },
+  "ton": {
+   "datei": "/musik/barock.mp3",
+   "titel": "Claudia Francesca Rusca (1583-1676) - Canzone Prima à4 La Borromea (1630)",
+   "urheber": "Phillipwserna",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Claudia_Francesca_Rusca_(1583-1676)_-_Canzone_Prima_%C3%A04_La_Borromea_(1630).ogg",
+   "text": "Claudia Francesca Rusca: Canzone von 1630, auf Gamben gespielt",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "klassik",
+  "name": "Klassik",
+  "regionen": [
+   "europa"
+  ],
+  "ort": "",
+  "von": 1750,
+  "bis": 1820,
+  "instrumente": [
+   "klavier",
+   "klarinette",
+   "geige",
+   "horn"
+  ],
+  "stile": [
+   "sinfonie",
+   "oper"
+  ],
+  "zeit": "etwa 1750 bis 1820",
+  "kurz": "In der Klassik wurden Sinfonie und Klaviersonate zu wichtigen Formen, die Adel und Bürger hörten.",
+  "was": "Das [[klavier|Klavier]] löste das Cembalo als wichtigstes Tasteninstrument ab. Joseph Haydn schrieb über hundert Sinfonien. Das Bürgertum bevorzugte oft leichtere, komische Opern.",
+  "merkmale": [
+   "Die Streicher bilden den Kern des Orchesters: Geigen, Bratschen, Celli und Kontrabässe.",
+   "Die [[klarinette|Klarinette]] gehört zum eigenständigen Holzbläserteil des Orchesters.",
+   "Die [[sinfonie|Sinfonie]] und die Klaviersonate sind die wichtigsten Großformen dieser Zeit."
+  ],
+  "stationen": [
+   {
+    "jahr": 1761,
+    "text": "Haydn komponiert die Sinfonien Nr. 6 bis 8, die Tageszeiten Morgen, Mittag und Abend."
+   },
+   {
+    "jahr": 1780,
+    "text": "In den 1780er-Jahren schreibt Mozart seine späten Sinfonien."
+   },
+   {
+    "jahr": 1790,
+    "text": "Um diese Zeit reist Haydn nach London, wo ihn das Publikum in großen Konzerten feiert."
+   },
+   {
+    "jahr": 1791,
+    "text": "Mozarts »Zauberflöte« wird in Wien uraufgeführt. Im selben Jahr stirbt Mozart."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Joseph Haydn",
+    "wer": "Hofkomponist eines Fürsten, schrieb über hundert Sinfonien"
+   },
+   {
+    "name": "Wolfgang Amadeus Mozart",
+    "wer": "schrieb in den 1780er-Jahren späte Sinfonien und berühmte Opern"
+   }
+  ],
+  "woher": "Wir wissen von der Musik aus gedruckten Noten, die sich nun international verbreiteten, und aus Berichten über Konzerte. Auch Briefe, etwa von Mozart, erzählen viel vom Musikleben.",
+  "quellen": [
+   {
+    "titel": "Classical period (music) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Classical_period_(music)"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/klassik.webp",
+   "titel": "Mozart family crop",
+   "urheber": "Louis Carrogis Carmontelle",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Mozart_family_crop.jpg",
+   "text": "Leopold Mozart mit seinen Kindern Wolfgang und Maria Anna, 1763/64"
+  },
+  "ton": {
+   "datei": "/musik/klassik.mp3",
+   "titel": "Divertimento in E-flat major - KV 113 - 2nd movement",
+   "urheber": "Tsumugi Orchestra, Leitung: Takashi Inoue",
+   "lizenz": "CC BY 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Divertimento_in_E-flat_major_-_KV_113_-_2nd_movement.oga",
+   "text": "Wolfgang Amadeus Mozart: Divertimento KV 113",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "romantik",
+  "name": "Romantik",
+  "regionen": [
+   "europa"
+  ],
+  "ort": "",
+  "von": 1800,
+  "bis": 1910,
+  "instrumente": [
+   "klavier",
+   "harfe",
+   "tuba",
+   "horn"
+  ],
+  "stile": [
+   "kunstlied",
+   "sinfonie",
+   "oper",
+   "walzer"
+  ],
+  "zeit": "etwa 1800 bis 1910",
+  "kurz": "Konzerte und Lieder für das Bürgertum wurden wichtig, und die Dynamik der Musik wuchs.",
+  "was": "Große Orchester spielten jetzt von ganz leise bis sehr laut, und Virtuosen wie Clara Schumann, Chopin und Liszt machten das Klavier berühmt. Komponisten wie Weber und Wagner schrieben große [[oper|Opern]], Wagner sogar Musikdramen mit wiederkehrenden Motiven. Viele Komponisten spielten für zahlende Bürger in öffentlichen Konzerten.",
+  "merkmale": [
+   "Das Lied ist Gesang mit Klavierbegleitung, oft nach romantischen Gedichten.",
+   "Gustav Mahler setzt in seinen Sinfonien oft die menschliche Stimme ein.",
+   "Johann Strauss II. schrieb [[walzer|Walzer]], Polkas und Wiener Operetten.",
+   "Verbesserte Ventile und Klappen machten Blasinstrumente leichter spielbar."
+  ],
+  "stationen": [
+   {
+    "jahr": 1805,
+    "text": "Beethoven bringt seine Oper »Fidelio« heraus."
+   },
+   {
+    "jahr": 1810,
+    "text": "Der Dichter E. T. A. Hoffmann schreibt eine Kritik zu Beethovens 5. Sinfonie."
+   },
+   {
+    "jahr": 1821,
+    "text": "Webers »Der Freischütz« gilt als erste deutsche romantische Oper."
+   },
+   {
+    "jahr": 1827,
+    "text": "Chopin schreibt zwischen 1827 und 1846 21 Nocturnes für Klavier."
+   },
+   {
+    "jahr": 1902,
+    "text": "Debussy bringt »Pelléas et Mélisande« heraus, das schon über die Romantik hinausweist."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Frédéric Chopin",
+    "wer": "Klaviervirtuose, schrieb 21 Nocturnes"
+   },
+   {
+    "name": "Franz Schubert",
+    "wer": "schrieb Lieder wie »Erlkönig«"
+   }
+  ],
+  "woher": "Wir wissen davon aus Noten und Kritiken, etwa der Besprechung von Beethovens 5. Sinfonie aus dem Jahr 1810.",
+  "quellen": [
+   {
+    "titel": "Romantic music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Romantic_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/romantik.webp",
+   "titel": "Danhauser, Josef - Franz Liszt am Flügel phantasierend",
+   "urheber": "Josef Danhauser",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Danhauser,_Josef_-_Franz_Liszt_am_Fl%C3%BCgel_phantasierend.jpg",
+   "text": "Josef Danhauser: Franz Liszt am Flügel, 1840"
+  },
+  "ton": {
+   "datei": "/musik/romantik.mp3",
+   "titel": "Frederic Chopin - Opus 25 - Twelve Grand Etudes - c minor",
+   "urheber": "Martha Goldstein",
+   "lizenz": "CC BY-SA 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_25_-_Twelve_Grand_Etudes_-_c_minor.ogg",
+   "text": "Frédéric Chopin: Etüde in c-Moll",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "moderne",
+  "name": "Moderne",
+  "regionen": [
+   "europa"
+  ],
+  "ort": "",
+  "von": 1890,
+  "bis": 1950,
+  "instrumente": [
+   "theremin",
+   "saxophon",
+   "xylophon"
+  ],
+  "stile": [
+   "zwoelftonmusik",
+   "chanson"
+  ],
+  "zeit": "etwa 1890 bis 1950",
+  "kurz": "Komponisten wie Schönberg schrieben Zwölftonmusik, und Geräusche wurden zu Musik.",
+  "was": "Arnold Schönberg entwickelte die [[zwoelftonmusik|Zwölftontechnik]], bei der alle zwölf Töne der Oktave gleich wichtig sind. Die Futuristen um Luigi Russolo wollten Maschinen- und Alltagsgeräusche als Musik verwenden. Im Lauf des Jahrhunderts kamen Tonbandgeräte, Computer und [[synthesizer|Synthesizer]] dazu.",
+  "merkmale": [
+   "Die Zwölftontechnik verhindert, dass ein Ton die anderen beherrscht.",
+   "Geräusche und Maschinenlärm werden als Musik behandelt.",
+   "Präpariertes Klavier und Mikrotöne erweitern die Klangwelt.",
+   "Tonbandgeräte erlauben, Klänge zu schneiden und neu zusammenzusetzen."
+  ],
+  "stationen": [
+   {
+    "jahr": 1899,
+    "text": "Schönberg komponiert »Verklärte Nacht«."
+   },
+   {
+    "jahr": 1912,
+    "text": "Schönberg komponiert »Pierrot lunaire«."
+   },
+   {
+    "jahr": 1913,
+    "text": "Russolo veröffentlicht das Manifest »L'arte dei rumori« über die Geräuschkunst."
+   },
+   {
+    "jahr": 1921,
+    "text": "Schönberg beginnt, die Zwölftontechnik zu erforschen und zu entwickeln."
+   },
+   {
+    "jahr": 1923,
+    "text": "Sein erstes großes Werk in Zwölftontechnik ist das Bläserquintett op. 26 (1923 bis 1924)."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Arnold Schönberg",
+    "wer": "entwickelte die Zwölftontechnik"
+   },
+   {
+    "name": "Luigi Russolo",
+    "wer": "Futurist, der Geräusche als Musik forderte"
+   }
+  ],
+  "woher": "Wir kennen diese Musik aus Partituren, Manifesten wie dem von Russolo und ersten Tonbandaufnahmen.",
+  "quellen": [
+   {
+    "titel": "20th-century classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/20th-century_classical_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/moderne.webp",
+   "titel": "Igor Stravinsky LOC 32392u",
+   "urheber": "George Grantham Bain Collection",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Igor_Stravinsky_LOC_32392u.jpg",
+   "text": "Igor Strawinsky"
+  },
+  "ton": {
+   "datei": "/musik/moderne.mp3",
+   "titel": "Debussy - Syrinx",
+   "urheber": "Sarah Bassingthwaighte",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Debussy_-_Syrinx.ogg",
+   "text": "Claude Debussy: »Syrinx« für Flöte allein, 1913",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "gegenwart-europa",
+  "name": "Neue Musik, Studio und Pop",
+  "regionen": [
+   "europa"
+  ],
+  "ort": "",
+  "von": 1945,
+  "bis": null,
+  "instrumente": [
+   "synthesizer",
+   "e-gitarre"
+  ],
+  "stile": [
+   "minimal-music",
+   "rock",
+   "punk",
+   "metal",
+   "techno"
+  ],
+  "zeit": "seit 1945 bis heute",
+  "kurz": "Seit 1945 entstehen Neue Musik, elektronische Klänge und Pop, die sich gegenseitig beeinflussen.",
+  "was": "Nach 1945 trennen sich europäische und amerikanische Traditionen, und Komponisten suchen neue Wege mit Tonband und Computer. Steve Reich und Philip Glass entwickeln die [[minimal-music|Minimal Music]], die kurze Motive immer wieder wiederholt. Elektronische Musik entsteht im Studio, etwa ab 1953 in Köln.",
+  "merkmale": [
+   "Die [[minimal-music|Minimal Music]] wiederholt kurze Muster, die sich nur langsam verändern.",
+   "Tonbandschleifen und Wiederholungen gehören zu den Wurzeln dieser Musik.",
+   "Der [[synthesizer|Synthesizer]] erzeugt Klänge, die man formen kann.",
+   "Ab 1975 verdrängt der Computer bis etwa 1990 die analogen Synthesizer."
+  ],
+  "stationen": [
+   {
+    "jahr": 1948,
+    "text": "Pierre Schaeffer nimmt die »Étude aux chemins de fer« auf, der Beginn der Musique concrète."
+   },
+   {
+    "jahr": 1953,
+    "text": "In Köln eröffnet ein Studio für elektronische Musik, in dem Stockhausen arbeitet."
+   },
+   {
+    "jahr": 1957,
+    "text": "Max Mathews entwickelt bei den Bell Labs das Programm MUSIC I für Computermusik."
+   },
+   {
+    "jahr": 1967,
+    "text": "Steve Reich komponiert »Piano Phase«."
+   },
+   {
+    "jahr": 1968,
+    "text": "Wendy Carlos veröffentlicht »Switched-On Bach« mit einem Moog-Synthesizer."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Steve Reich",
+    "wer": "amerikanischer Komponist der Minimal Music"
+   },
+   {
+    "name": "Wendy Carlos",
+    "wer": "machte mit dem Moog-Synthesizer »Switched-On Bach« bekannt"
+   }
+  ],
+  "woher": "Viele Werke sind als Tonbandaufnahmen und Partituren erhalten, etwa aus den Studios in Paris und Köln.",
+  "quellen": [
+   {
+    "titel": "Contemporary classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Contemporary_classical_music"
+   },
+   {
+    "titel": "Electronic music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Electronic_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/gegenwart-europa.webp",
+   "titel": "Josef Tal - LeCaine Creative",
+   "urheber": "Isaac Goren - Israel",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Josef_Tal_-_LeCaine_Creative.jpg",
+   "text": "Josef Tal an einem Tonbandgerät von Hugh Le Caine im Studio in Jerusalem"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "mesopotamien",
+  "name": "Mesopotamien",
+  "regionen": [
+   "nahost"
+  ],
+  "ort": "",
+  "von": -2600,
+  "bis": -500,
+  "instrumente": [
+   "lyra"
+  ],
+  "stile": [],
+  "zeit": "etwa 2600 bis 500 v. Chr.",
+  "kurz": "Im Zweistromland erklangen Leiern, Harfen und Flöten in Tempeln, bei Festen und bei Begräbnissen.",
+  "was": "Die [[lyra|Leier]], auf Sumerisch zami genannt, hatte oft einen Körper in Tiergestalt, etwa eines Stiers oder einer Kuh. Harfen, Trommeln und Flöten gehörten zu Festen, Banketten und Begräbnissen. In Tempeln sangen Priester Gebete auf Emesal, einem sumerischen Dialekt.",
+  "merkmale": [
+   "Die Leier war oft als Tier gestaltet, etwa als Stier, Kuh oder Kalb.",
+   "Die Puabi-Harfe aus Ur war mit einem goldenen Stierkopf und Lapislazuli verziert.",
+   "Schilfrohr-Flöten wurden vor allem bei traurigen Anlässen wie Begräbnissen gespielt.",
+   "Trommeln gab es in mindestens vier Formen, mit Bullenhaut oder aus Metall."
+  ],
+  "stationen": [
+   {
+    "jahr": -2500,
+    "text": "Im Königsfriedhof von Ur liegen elf Saiteninstrumente, darunter die Puabi-Harfe."
+   },
+   {
+    "jahr": -2100,
+    "text": "Ein sumerisches Relief zeigt eine riesige Trommel, die zwei Menschen spielen."
+   },
+   {
+    "jahr": -1400,
+    "text": "In Ugarit entstehen hurritische Hymnen, die als ältestes fast vollständig notiertes Musikstück gelten."
+   },
+   {
+    "jahr": -645,
+    "text": "Ein Relief aus Ninive zeigt Musiker mit einer Flöte."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Enheduanna",
+    "wer": "akkadische Priesterin um 2300 v. Chr., von ihr sind nur die Texte erhalten"
+   },
+   {
+    "name": "Dada",
+    "wer": "bekannter Hofmusiker unter König Schulgi"
+   }
+  ],
+  "woher": "Wir kennen die Musik vor allem aus Reliefs und Siegeln, denn kaum ein Instrument ist erhalten. Keilschrifttafeln mit Liedtexten helfen, sind aber schwer zu deuten.",
+  "quellen": [
+   {
+    "titel": "Music of Mesopotamia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Mesopotamia"
+   },
+   {
+    "titel": "Hurrian songs (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hurrian_songs"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/mesopotamien.webp",
+   "titel": "Ur lyre",
+   "urheber": "Wikimedia-Nutzer Iazyges",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Ur_lyre.jpg",
+   "text": "Leierspieler auf der Standarte von Ur, um 2500 v. Chr."
+  },
+  "ton": {
+   "datei": "/musik/mesopotamien.mp3",
+   "titel": "Hurrian Song H6",
+   "urheber": "Kapoios2026",
+   "lizenz": "CC0",
+   "lizenzUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "seite": "https://commons.wikimedia.org/wiki/File:Hurrian_Song_H6.ogg",
+   "text": "Ein moderner Versuch, die Tontafel H6 aus Ugarit zu deuten. Wie es damals klang, weiß niemand",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "altaegypten",
+  "name": "Altes Ägypten",
+  "regionen": [
+   "nahost"
+  ],
+  "ort": "",
+  "von": -3000,
+  "bis": -30,
+  "instrumente": [
+   "sistrum",
+   "harfe",
+   "ney"
+  ],
+  "stile": [],
+  "zeit": "etwa 3000 bis 30 v. Chr.",
+  "kurz": "Im alten Ägypten klangen Sistrum, Harfe und Flöte im Kult, bei Festen und bei Totenriten.",
+  "was": "Das [[sistrum]] ist ein Rasselinstrument, das vor allem im Kult der Göttin Hathor gespielt wurde. Die [[harfe|Bogenharfe]] erscheint in Wandmalereien in Gräbern im Niltal. Auch Flöten und Doppelklarinetten sind belegt, Lauten kamen erst im Mittleren Reich hinzu.",
+  "merkmale": [
+   "Das Sistrum hat einen U-förmigen Rahmen aus Messing oder Bronze, an dem Metallstäbe klappern.",
+   "Meist spielten Frauen oder Musikpriesterinnen das Sistrum bei Kulthandlungen.",
+   "Im Grab des Nebamun in Theben sieht man Lauten- und Doppelpfeifenspieler mit Tänzerinnen.",
+   "Im Alten Reich begleiten [[becken|Becken]] Musik und Tanz."
+  ],
+  "stationen": [
+   {
+    "jahr": -2500,
+    "text": "Wandmalereien in Gräbern im Niltal zeigen die Bogenharfe, um die Mitte des 3. Jahrtausends v. Chr."
+   },
+   {
+    "jahr": -1350,
+    "text": "Im Grab des Nebamun in Theben entsteht eine Wandmalerei mit Musikern und Tänzerinnen, um 1350 v. Chr."
+   },
+   {
+    "jahr": -550,
+    "text": "Ein Naos-Sistrum der 26. Dynastie, etwa 580 bis 525 v. Chr., ist erhalten."
+   },
+   {
+    "jahr": -315,
+    "text": "Ein ägyptisches Sistrum aus der Zeit von 380 bis 250 v. Chr. liegt im Walters Art Museum."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon vor allem aus Wandmalereien, Reliefs und erhaltenen Instrumenten wie dem Sistrum. Viele Datierungen zur Harfe und zum Alten Reich sind nur ungefähr angegeben.",
+  "quellen": [
+   {
+    "titel": "Music of Egypt (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Egypt"
+   },
+   {
+    "titel": "Sistrum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sistrum"
+   },
+   {
+    "titel": "Harp (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Harp"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/altaegypten.webp",
+   "titel": "Ancient Egyptians playing music",
+   "urheber": "Brenda Williams",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Ancient_Egyptians_playing_music.png",
+   "text": "Musiker auf einer ägyptischen Grabmalerei"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "abbasiden",
+  "name": "Bagdad unter den Abbasiden",
+  "regionen": [
+   "nahost"
+  ],
+  "ort": "",
+  "von": 750,
+  "bis": 1258,
+  "instrumente": [
+   "oud",
+   "ney",
+   "qanun",
+   "rabab"
+  ],
+  "stile": [],
+  "zeit": "etwa 750 bis 1258",
+  "kurz": "In Bagdad musizierten Hofmusiker wie Ibrahim al-Mawsili, und Schüler wie Ziryab lernten dort.",
+  "was": "Ibrahim al-Mawsili (742 bis 804) war der führende Musiker seiner Zeit und diente unter drei Kalifen, besonders eng unter Harun al-Raschid. Sein Sohn Ishaq führte die Tradition fort und war in Bagdad ein wichtiger Lehrer, bis er 850 starb. Ziryab lernte bei ihm, bevor er nach al-Andalus ging, und ihm wird die fünfte Saite der [[oud|Oud]] zugeschrieben, was unsicher ist.",
+  "merkmale": [
+   "Der Hof der Kalifen war der Mittelpunkt des Musiklebens und förderte Musiker.",
+   "Die [[oud|Oud]] ist eine birnenförmige Laute ohne Bünde mit meist elf Saiten in sechs Chören.",
+   "Das Plektrum, risha genannt, war früher aus einer Adlerfeder gemacht.",
+   "Das Buch »Kitab al-Aghani« sammelt im 10. Jahrhundert arabische Lieder und Gedichte in über 20 Bänden."
+  ],
+  "stationen": [
+   {
+    "jahr": 804,
+    "text": "Ibrahim al-Mawsili stirbt in Bagdad."
+   },
+   {
+    "jahr": 813,
+    "text": "Nach dem Tod von al-Amin verlässt Ziryab Bagdad."
+   },
+   {
+    "jahr": 850,
+    "text": "Ishaq al-Mawsili, Sohn Ibrahims und Lehrer Ziryabs, stirbt in Bagdad."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Ibrahim al-Mawsili",
+    "wer": "Sänger am Hof in Bagdad, 742 bis 804, eng mit Harun al-Raschid verbunden"
+   },
+   {
+    "name": "Ziryab",
+    "wer": "Schüler Ishaqs, um 789 bis 857, später Musiker in Córdoba"
+   }
+  ],
+  "woher": "Wir wissen von den Musikern vor allem durch spätere Erzählungen, zum Beispiel im Kitab al-Aghani aus dem 10. Jahrhundert. Solche Berichte sind oft ausgeschmückt.",
+  "quellen": [
+   {
+    "titel": "Ibrahim al-Mawsili (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ibrahim_al-Mawsili"
+   },
+   {
+    "titel": "Kitab al-Aghani (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kitab_al-Aghani"
+   },
+   {
+    "titel": "Oud (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Oud"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/abbasiden.webp",
+   "titel": "Alpharabius in Liber Chronicarum 1493 AD",
+   "urheber": "Mr.Nostalgic",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Alpharabius_in_Liber_Chronicarum_1493_AD.png",
+   "text": "So stellte man sich al-Farabi 1493 in Nürnberg vor"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "al-andalus",
+  "name": "Al-Andalus",
+  "regionen": [
+   "nahost"
+  ],
+  "ort": "",
+  "von": 822,
+  "bis": 1492,
+  "instrumente": [
+   "oud",
+   "rabab"
+  ],
+  "stile": [
+   "andalusi"
+  ],
+  "zeit": "etwa 822 bis 1492",
+  "kurz": "In Spanien unter muslimischer Herrschaft wuchs eine Kunstmusik mit Oud, Rabab und Gesang, die heute im Maghreb lebt.",
+  "was": "Die [[oud|Oud]] und die [[rabab|Rabab]] begleiteten den Gesang der Nuba, einer Suite aus mehreren Teilen mit festem Modus. Am Hof von Córdoba wirkte der Musiker Ziryab, dem man oft die Erfindung der Oud-Form zuschreibt, was aber unsicher ist. Nach der christlichen Rückeroberung (Reconquista) wurde die Musik in Algerien, Tunesien und Marokko weitergepflegt.",
+  "merkmale": [
+   "Jede Nuba ist von einem Modus geprägt, also einer festen Tonordnung.",
+   "Marokkanische Nubas gliedern sich in fünf Teile mit festen Rhythmen.",
+   "Der Gesang nutzt Strophenformen wie das Muwaššaḥ und den Zajal.",
+   "Dazu kommen [[darbuka|Darbuka]], der Qanun als Zither und die Kamanja als Violine."
+  ],
+  "stationen": [
+   {
+    "jahr": 822,
+    "text": "Ziryab kommt ab etwa 822 an den Umayyaden-Hof in Córdoba."
+   },
+   {
+    "jahr": 857,
+    "text": "Ziryab stirbt in Córdoba."
+   },
+   {
+    "jahr": 1139,
+    "text": "Ibn Bajja stirbt, ihm wird eine Verbindung christlicher und muslimischer Musik zugeschrieben."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Ziryab",
+    "wer": "Musiker aus dem Irak, der um 822 in Córdoba wirkte und eine Musikschule gründete"
+   }
+  ],
+  "woher": "Wir wissen davon durch Berichte späterer Gelehrter wie Ibn Hayyan und al-Ṭifāšī. Ob die heutigen Nubas wirklich so in Córdoba klangen, weiß niemand.",
+  "quellen": [
+   {
+    "titel": "Ziryab (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ziryab"
+   },
+   {
+    "titel": "Andalusi classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Andalusi_classical_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/al-andalus.webp",
+   "titel": "Anafil players, Cantigas de Santa Maria, Bl-2 286R cropped with music",
+   "urheber": "Hof von Alfons X. (1221–1284)",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Anafil_players,_Cantigas_de_Santa_Maria,_Bl-2_286R_cropped_with_music.jpg",
+   "text": "Zwei Spieler mit langen Trompeten in den Cantigas de Santa Maria, 13. Jahrhundert",
+   "hoch": true
+  },
+  "ton": {
+   "datei": "/musik/al-andalus.mp3",
+   "titel": "Añafil",
+   "urheber": "Poniol60",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:A%C3%B1afil.ogg",
+   "text": "Añafil, eine lange gerade Trompete",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "osmanisch",
+  "name": "Osmanische Hofmusik",
+  "regionen": [
+   "nahost"
+  ],
+  "ort": "",
+  "von": 1450,
+  "bis": 1920,
+  "instrumente": [
+   "ney",
+   "qanun",
+   "oud",
+   "davul",
+   "zurna",
+   "becken"
+  ],
+  "stile": [
+   "osmanische-kunstmusik"
+  ],
+  "zeit": "etwa 1450 bis 1920",
+  "kurz": "Am Hof spielte man Kunstmusik mit Ney, Qanun und Oud, die Militärkapelle mit Trommeln und Zurna.",
+  "was": "Die osmanische Kunstmusik beruht auf dem Makam-System, einer Tonordnung, und auf Rhythmen, die man Usul nennt. Das Ensemble hatte etwa die Größe eines Kammerorchesters und spielte mit [[ney|Ney]], [[qanun|Qanun]] und [[oud|Oud]]. Die Militärkapelle, die Mehterhane, spielte mit [[davul|Davul]], [[zurna|Zurna]] und [[becken|Becken]] bei Feldzügen und Zeremonien.",
+  "merkmale": [
+   "Es gibt über 600 verwendete Makams, also Tonarten mit festem Verlauf.",
+   "Ein Fasıl beginnt meist mit einem Taksim, einer frei gespielten Improvisation.",
+   "Der Rhythmus Aksak Semai hat den Takt 10/8.",
+   "Die [[zurna|Zurna]] ist ein Holzblasinstrument mit sehr durchdringendem Klang."
+  ],
+  "stationen": [
+   {
+    "jahr": 1826,
+    "text": "Das Janitscharenkorps wird aufgelöst, und die Militärkapelle verliert an Bedeutung."
+   },
+   {
+    "jahr": 1831,
+    "text": "Die Muzıka-i Humayun wird gegründet."
+   },
+   {
+    "jahr": 1911,
+    "text": "Die Militärkapelle wird wiederbelebt."
+   },
+   {
+    "jahr": 1926,
+    "text": "Die Tekken, Sufi-Logen mit Musik, werden geschlossen."
+   },
+   {
+    "jahr": 1935,
+    "text": "Traditionelle Musik darf im Radio nicht mehr gespielt werden."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Mustafa Itri",
+    "wer": "Komponist des 17. Jahrhunderts, von dem bekannte Semai stammen"
+   },
+   {
+    "name": "Dimitrie Cantemir",
+    "wer": "Gelehrter, der die Musiktheorie beschrieb, Werk »Edvâr«"
+   }
+  ],
+  "woher": "Viele Werke sind in Notenhandschriften erhalten, deren Datierung oft unsicher ist. Die Militärmusik kennen wir auch aus Berichten, etwa des Reisenden Evliya Çelebi aus der Mitte des 17. Jahrhunderts.",
+  "quellen": [
+   {
+    "titel": "Ottoman classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ottoman_classical_music"
+   },
+   {
+    "titel": "Ottoman military band (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ottoman_military_band"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/osmanisch.webp",
+   "titel": "Mehter 1917",
+   "urheber": "unbekannt, hochgeladen von Gonzosft",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Mehter_1917.jpg",
+   "text": "Mehterkapelle in Istanbul, 1917"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "persien-kadscharen",
+  "name": "Persien unter den Kadscharen",
+  "regionen": [
+   "nahost"
+  ],
+  "ort": "",
+  "von": 1789,
+  "bis": 1925,
+  "instrumente": [
+   "tar",
+   "setar",
+   "santur",
+   "kamantsche"
+  ],
+  "stile": [
+   "persische-kunstmusik"
+  ],
+  "zeit": "etwa 1789 bis 1925",
+  "kurz": "Unter den Kadscharen entstanden das Radif und die klassischen Melodien, gespielt auf Tar und Setar.",
+  "was": "Die [[tar|Tar]] ist das wichtigste Saiteninstrument in einer Aufführung und hat einen Körper aus Maulbeerholz. Die [[setar|Setar]] ist besonders bei Sufi-Musikern verbreitet. Die [[kamantsche|Kamantsche]] ist ein Streichinstrument mit einem Bogen, dessen Körper aus einer Kürbisschale oder aus Holz besteht.",
+  "merkmale": [
+   "Ein Dastgah umfasst etwa 10 bis 30 Melodiebausteine, die Gushehs heißen.",
+   "Die Meister gaben das Radif mündlich weiter, und die Schüler lernten es auswendig.",
+   "Beim [[santur|Santur]] schlägt man die Saiten mit zwei leichten Klöppeln.",
+   "Die Tar hat drei Doppelchöre, zwei aus Stahl und einer aus umsponnenem Kupfer."
+  ],
+  "stationen": [
+   {
+    "jahr": 1820,
+    "text": "Bilder vom Hof zeigen Musikerinnen und Musiker mit Kamantsche, Tar und Trommel."
+   },
+   {
+    "jahr": 1869,
+    "text": "Am Hof von Naser al-Din Schah prägt die Familie Farahani das Spiel auf Tar und Setar."
+   },
+   {
+    "jahr": 1880,
+    "text": "Frühe Fotografien zeigen die Hofmusiker mit ihren Instrumenten."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Mirza Abdollah",
+    "wer": "Sohn Farahanis und einer der wichtigsten Tar-Spieler der Qajar-Zeit"
+   },
+   {
+    "name": "Ali-Akbar Farahani",
+    "wer": "Hofmusiker unter Naser al-Din Schah, dem man die Entstehung des Radifs zuschreibt"
+   }
+  ],
+  "woher": "Das Radif wurde mündlich überliefert und erst später aufgeschrieben, etwa von Jean During in den 1970er-Jahren. Wann und wie es entstand, ist in der Forschung stark umstritten.",
+  "quellen": [
+   {
+    "titel": "Radif (music) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Radif_(music)"
+   },
+   {
+    "titel": "Persian traditional music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Persian_traditional_music"
+   },
+   {
+    "titel": "Kamancheh (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kamancheh"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/persien-kadscharen.webp",
+   "titel": "Setar or dutar in a Qajar Iran harem",
+   "urheber": "unbekannt, hochgeladen von Jacqke",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Setar_or_dutar_in_a_Qajar_Iran_harem.jpg",
+   "text": "Musikerin mit Langhalslaute, 19. Jahrhundert",
+   "hoch": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "kairo",
+  "name": "Kairo: Schallplatte, Radio und Film",
+  "regionen": [
+   "nahost"
+  ],
+  "ort": "",
+  "von": 1904,
+  "bis": 1975,
+  "instrumente": [
+   "oud",
+   "qanun",
+   "geige",
+   "ney"
+  ],
+  "stile": [
+   "arabische-kunstmusik"
+  ],
+  "zeit": "etwa 1904 bis 1975",
+  "kurz": "In Kairo machten Schallplatte, Radio und Film die Sängerin Umm Kulthum weit über Ägypten bekannt.",
+  "was": "Umm Kulthum war eine Altstimme, die in langen Liedern improvisierte und das Publikum in einen Zustand der Verzückung führen wollte. Sie nahm ab 1924 Schallplatten auf und gab ab 1934 rund vierzig Jahre lang jeden Monat ein Radiokonzert. Begleitet wurde sie von [[oud|Oud]], [[qanun|Qanun]] und Violinen.",
+  "merkmale": [
+   "Die Lieder waren oft sehr lang und lebten von der Improvisation.",
+   "Das Ensemble, takht genannt, bestand meist aus Oud, Qanun, Ney und Violine.",
+   "Umm Kulthum lernte selbst, die Oud zu spielen.",
+   "Ihre Lieder schrieben Dichter wie Ahmed Rami und Komponisten wie Riad Al Sunbati."
+  ],
+  "stationen": [
+   {
+    "jahr": 1924,
+    "text": "Umm Kulthum beginnt in Kairo, Schallplatten aufzunehmen."
+   },
+   {
+    "jahr": 1934,
+    "text": "Ein monatliches Radiokonzert mit Umm Kulthum beginnt und läuft rund vierzig Jahre."
+   },
+   {
+    "jahr": 1936,
+    "text": "Sie spielt in sechs Filmen zwischen 1936 und 1947, der erste ist »Weddad«."
+   },
+   {
+    "jahr": 1960,
+    "text": "Ihr Lied »Wallāhi Zamān, Yā Silāḥī« ist von 1960 bis 1979 Nationalhymne."
+   },
+   {
+    "jahr": 1975,
+    "text": "Umm Kulthum stirbt am 3. Februar in Kairo, zu ihrer Beerdigung kommen rund 4 Millionen Menschen."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Umm Kulthum",
+    "wer": "Sängerin und Schauspielerin aus Ägypten, 1904 bis 1975"
+   },
+   {
+    "name": "Mohammed Abdel Wahab",
+    "wer": "Komponist, der später mit ihr zusammenarbeitete"
+   }
+  ],
+  "woher": "Ihre Lieder sind als Schallplatten und Radioaufnahmen überliefert. Auch ihre Filme sind erhalten.",
+  "quellen": [
+   {
+    "titel": "Umm Kulthum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Umm_Kulthum"
+   },
+   {
+    "titel": "Music of Egypt (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Egypt"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/kairo.webp",
+   "titel": "Om kathom",
+   "urheber": "جريدة الاهرام",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Om_kathom.jpg",
+   "text": "Umm Kulthum, vor 1940"
+  },
+  "ton": {
+   "datei": "/musik/kairo.mp3",
+   "titel": "Aldahre Kata Awsali (c. 1914)",
+   "urheber": "Munira al-Mahdiyya",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Aldahre_Kata_Awsali_(c._1914).ogg",
+   "text": "Munira al-Mahdiyya, um 1914",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "nahost-heute",
+  "name": "Popmusik von Casablanca bis Teheran",
+  "regionen": [
+   "nahost"
+  ],
+  "ort": "",
+  "von": 1975,
+  "bis": null,
+  "instrumente": [
+   "synthesizer",
+   "darbuka"
+  ],
+  "stile": [
+   "rai",
+   "gnawa"
+  ],
+  "zeit": "seit 1975 bis heute",
+  "kurz": "Seit den 1970er-Jahren wird in Kairo und Beirut arabischer Pop gemacht, mit Synthesizer, Darbuka und Oud.",
+  "was": "Die Zentren der arabischen Popmusik sind Kairo und Beirut, und seit etwa 2000 entstehen auch im Golf eigene Formen wie der Khaleeji-Pop. Musiker mischen westliche Instrumente wie E-Gitarre und [[synthesizer|Synthesizer]] mit der [[oud|Oud]] und der [[darbuka|Darbuka]]. Der ägyptische Mahraganat ist eine elektronische Tanzmusik, die aus dem Sha'bi der Arbeiterviertel entstand.",
+  "merkmale": [
+   "Westliche Instrumente wie E-Gitarre, Bassgitarre und Turntables stehen neben der Oud.",
+   "Im Mahraganat wird viel Autotune eingesetzt, und die Musik ist zum Tanzen gemacht.",
+   "Der Mahraganat entstand in Nachbarschaften und auf Straßen und lief zunächst nicht im Radio.",
+   "Ab Ende der 1970er verbreiten Musikvideos die Popmusik weit über die Länder hinaus."
+  ],
+  "stationen": [
+   {
+    "jahr": 1980,
+    "text": "In den frühen 1980er-Jahren werden Aziza Jalal, Mohamed Mounir und Samira Said bekannt."
+   },
+   {
+    "jahr": 1995,
+    "text": "Mitte der 1990er-Jahre prägen Amr Diab und Nancy Ajram das Genre."
+   },
+   {
+    "jahr": 2004,
+    "text": "Underground-Künstler sollen Mahraganat um 2004 als MP3 und per Handy verbreitet haben."
+   },
+   {
+    "jahr": 2011,
+    "text": "DJ Figo landet mit »Ana Baba, Y'lla« den Durchbruch, mitten in der Revolution."
+   },
+   {
+    "jahr": 2014,
+    "text": "Der Mahraganat erreicht landesweite Popularität in Ägypten."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Amr Diab",
+    "wer": "ägyptischer Popsänger, der Mitte der 1990er-Jahre das Genre prägte"
+   },
+   {
+    "name": "DJ Figo",
+    "wer": "Mahraganat-DJ, Durchbruch 2011 mit »Ana Baba, Y'lla«"
+   }
+  ],
+  "woher": "Die Musik selbst ist auf Kassetten, CDs, in Videos und im Netz erhalten. Wer den Mahraganat genau erfunden hat, ist umstritten, denn die ersten Stücke wurden von Handy zu Handy weitergegeben.",
+  "quellen": [
+   {
+    "titel": "Arabic pop music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Arabic_pop_music"
+   },
+   {
+    "titel": "Mahraganat (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Mahraganat"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/nahost-heute.webp",
+   "titel": "Libanesiska indiegruppen Mashrou’ Leila",
+   "urheber": "Anteger11",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Libanesiska_indiegruppen_Mashrou%E2%80%99_Leila.jpg",
+   "text": "Die Band Mashrouʼ Leila aus Beirut in Malmö, 2017"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "aethiopien-zema",
+  "name": "Äthiopischer Kirchengesang",
+  "regionen": [
+   "afrika"
+  ],
+  "ort": "",
+  "von": 550,
+  "bis": 1700,
+  "instrumente": [
+   "sistrum",
+   "begena"
+  ],
+  "stile": [],
+  "zeit": "ab dem 6. Jahrhundert",
+  "kurz": "Zema ist der Kirchengesang der äthiopisch-orthodoxen Kirche, den die Überlieferung dem Heiligen Yared zuschreibt.",
+  "was": "Der Name Zema meint auf Ge'ez etwa »angenehmer Klang« oder Melodie. Yared soll drei Singweisen geschaffen haben, die man je nach Anlass wählt. Zur Liturgie gehört das [[sistrum]], während die [[begena]] meist nur außerhalb der Kirche erklingt. Die Gesänge werden bis heute gesungen.",
+  "merkmale": [
+   "Geeze ist die häufigste Weise, Ararai gilt an gewöhnlichen Tagen.",
+   "Ezil klingt langsamer und wird an Festtagen, bei Totenwachen und am Karfreitag gesungen.",
+   "Zu den typischen Instrumenten gehören große Kebero-Trommeln, Gebetsstäbe und das Sistrum.",
+   "Die Noten (Melekket) sind nach den meisten Studien seit dem 16. Jahrhundert sehr einheitlich."
+  ],
+  "stationen": [
+   {
+    "jahr": 571,
+    "text": "Yared stirbt in den Semien-Bergen. Ihm wird die Zema zugeschrieben."
+   },
+   {
+    "jahr": 1500,
+    "text": "Die Notation der Zema bleibt seit den 1500er-Jahren sehr gleichmäßig überliefert."
+   },
+   {
+    "jahr": 1575,
+    "text": "In der zweiten Hälfte des 16. Jahrhunderts entstehen die Antiphonen des Buches Deggua."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Yared",
+    "wer": "Heiliger des 6. Jahrhunderts, dem die Zema zugeschrieben wird (505 bis 571)"
+   }
+  ],
+  "woher": "Die Überlieferung stammt vor allem aus der Kirche selbst. Aus der frühen Zeit selbst gibt es kaum schriftliche Zeugnisse.",
+  "quellen": [
+   {
+    "titel": "Ethiopian chant (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ethiopian_chant"
+   },
+   {
+    "titel": "Yared (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Yared"
+   },
+   {
+    "titel": "Begena (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Begena"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/aethiopien-zema.webp",
+   "titel": "\"Yared An (sic) His Disciples Singing A Song In Front Of King Gebreme Skel . . .\" (3171512810)",
+   "urheber": "A. Davey from Where I Live Now: Pacific Northwest",
+   "lizenz": "CC BY 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/2.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:%22Yared_An_(sic)_His_Disciples_Singing_A_Song_In_Front_Of_King_Gebreme_Skel_._._.%22_(3171512810).jpg",
+   "text": "Yared und seine Schüler singen vor dem König. Modernes Gemälde aus Aksum"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "mali-reich",
+  "name": "Das Reich Mali und seine Griots",
+  "regionen": [
+   "afrika"
+  ],
+  "ort": "",
+  "von": 1235,
+  "bis": 1600,
+  "instrumente": [
+   "balafon",
+   "ngoni",
+   "kora"
+  ],
+  "stile": [
+   "jeliya"
+  ],
+  "zeit": "um 1235 bis um 1610",
+  "kurz": "Ein westafrikanisches Großreich, in dem Griots die Geschichte, Familien und Lieder mündlich bewahrten.",
+  "was": "Das Reich Mali entstand um 1235, als Sundiata Keita das Heer von Sosso bei Kirina besiegte. Sundiata wurde als Herrscher über zwölf Königreiche ausgerufen. Bis um 1600 bestand das Reich. Die Griots waren Geschichtenerzähler, Lobsänger und Ratgeber der Herrscher, und männliche Griots spielten dazu die [[kora]], das [[balafon]] und die [[ngoni]].",
+  "merkmale": [
+   "Familiengeschichte und Heldenlieder werden mündlich weitergegeben, nicht aufgeschrieben.",
+   "Die Griots erzählen jede Geschichte neu und passen sie dem Publikum an.",
+   "Frauen sind oft auf Gesang und Lobgesang beschränkt.",
+   "Das Epos über Sundiata erzählen Griots bis heute.",
+   "Gelernt wird in der Familie, durch Zuhören und Nachspielen kurzer Stücke."
+  ],
+  "stationen": [
+   {
+    "jahr": 1235,
+    "text": "Sundiata Keita besiegt das Heer von Sosso bei Kirina. Danach gilt er als Gründer des Reiches."
+   },
+   {
+    "jahr": 1324,
+    "text": "Mansa Musa pilgert mit großem Gefolge nach Mekka. Timbuktu wird danach zu einem Zentrum der Gelehrsamkeit."
+   },
+   {
+    "jahr": 1433,
+    "text": "Die Keita-Herrscher verlieren Timbuktu an die Tuareg, bis 1434."
+   },
+   {
+    "jahr": 1599,
+    "text": "Eine Niederlage bei Djenné leitet das Ende des Reiches Mali ein."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Sundiata Keita",
+    "wer": "Gründer des Reiches Mali, um 1214 bis um 1255"
+   },
+   {
+    "name": "Mansa Musa",
+    "wer": "Herrscher von 1312 bis 1337, bekannt durch seine Pilgerreise nach Mekka"
+   }
+  ],
+  "woher": "Die Griots geben ihr Wissen mündlich weiter, und ihre Epen sind bis heute lebendig. Über ihre Musik wissen wir deshalb vor allem aus späteren Beschreibungen.",
+  "quellen": [
+   {
+    "titel": "Griot (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Griot"
+   },
+   {
+    "titel": "Mali Empire (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Mali_Empire"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/mali-reich.webp",
+   "titel": "Catalan Atlas BNF Sheet 6 Mansa Musa (cropped)",
+   "urheber": "attributed to Abraham Cresques",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg",
+   "text": "Mansa Musa auf dem Katalanischen Weltatlas von 1375"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "benin-yoruba",
+  "name": "Höfe von Benin, Oyo und Asante",
+  "regionen": [
+   "afrika"
+  ],
+  "ort": "",
+  "von": 1400,
+  "bis": 1897,
+  "instrumente": [
+   "tama",
+   "gankogui",
+   "bata"
+  ],
+  "stile": [],
+  "zeit": "etwa 1400 bis 1897",
+  "kurz": "Am Hof von Benin entstanden Bronzeplatten, und in den Yoruba-Reichen gaben Trommeln den Ton an.",
+  "was": "Die Edo-Künstler in Benin gossen seit dem 14. Jahrhundert Bronzeplatten und Figuren für den Königspalast. Auf einer Platte ist ein Musiker zu sehen. Im Reich Oyo stand der Alaafin an der Spitze und wurde von sieben Ratgebern begleitet. Bei den Yoruba spielen die [[tama|Dundun]], eine sprechende Trommel, und die [[bata]] eine große Rolle.",
+  "merkmale": [
+   "Die Bronzen wurden vor allem im 15. und 16. Jahrhundert gegossen.",
+   "Die Dundun ist ein Ensemble aus Spannungstrommeln, das vom Oniyalu geleitet wird.",
+   "Die Bata ist eine reich verzierte Trommel mit vielen Tönen, eng verbunden mit dem Gott Shango.",
+   "Der Agogô, eine Eisenglocke, gibt das Grundmuster des Yoruba-Trommelns vor."
+  ],
+  "stationen": [
+   {
+    "jahr": 1400,
+    "text": "In Benin gießen Edo-Künstler Figuren und später auch Platten aus Bronze und Messing."
+   },
+   {
+    "jahr": 1550,
+    "text": "Unter König Esigie erlebt die Bronzekunst von Benin eine Blütezeit."
+   },
+   {
+    "jahr": 1608,
+    "text": "Im Reich Oyo beginnt eine Zeit, in der das Reich stark wächst."
+   },
+   {
+    "jahr": 1897,
+    "text": "Eine britische Strafexpedition plündert Benin-Stadt, Glocken und Platten gehen nach Europa."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Esigie",
+    "wer": "König von Benin, unter dem um 1550 eine Blütezeit der Bronzekunst herrschte"
+   }
+  ],
+  "woher": "Die Bronzen und die Berichte über die Plünderung von 1897 sind gut belegt. Holz und Fell alter Trommeln sind dagegen kaum erhalten.",
+  "quellen": [
+   {
+    "titel": "Benin Bronzes (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Benin_Bronzes"
+   },
+   {
+    "titel": "Yoruba music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Yoruba_music"
+   },
+   {
+    "titel": "Oyo Empire (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Oyo_Empire"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/benin-yoruba.webp",
+   "titel": "Benin brass plaque 03 (cropped)",
+   "urheber": "Wikimedia-Nutzer Tillman",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Benin_brass_plaque_03_(cropped).jpg",
+   "text": "Messingplatte aus dem Königreich Benin. Heute im British Museum, Nigeria fordert solche Werke zurück"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "kolonialzeit-afrika",
+  "name": "Kolonialzeit und Hafenstädte",
+  "regionen": [
+   "afrika"
+  ],
+  "ort": "",
+  "von": 1880,
+  "bis": 1960,
+  "instrumente": [
+   "gitarre",
+   "trompete"
+  ],
+  "stile": [
+   "highlife",
+   "taarab",
+   "isicathamiya"
+  ],
+  "zeit": "etwa 1880 bis 1960",
+  "kurz": "In den Hafenstädten Afrikas mischten sich europäische Instrumente mit eigenen Rhythmen zu neuen Musikstilen.",
+  "was": "Unter europäischer Herrschaft kamen Gitarren, Blasinstrumente und Trompeten nach Afrika. Musikerinnen und Musiker verbanden sie mit eigenen Rhythmen und Gesang. In Ghana entstand der [[highlife]], in Léopoldville und Brazzaville die kongolesische Rumba. Die Musik wurde bald auf Schallplatten verbreitet.",
+  "merkmale": [
+   "Gitarren werden oft mit einem Zupfmuster aus zwei Fingern gespielt.",
+   "Highlife-Bands setzen auf Bläser und Gitarren, dazu kommen Trommeln und Gesang.",
+   "Die kongolesische Rumba spielt elektrische Gitarre und Saxofon, mit Ideen aus dem kubanischen Son.",
+   "Der Gesang »Mbube« aus Südafrika ist mehrstimmig und vom Jazz und von Kirchenliedern beeinflusst."
+  ],
+  "stationen": [
+   {
+    "jahr": 1938,
+    "text": "In Brazzaville gründet Jean Réal das Ensemble Congo Rumba, das dem Stil seinen Namen gibt."
+   },
+   {
+    "jahr": 1939,
+    "text": "Solomon Linda nimmt »Mbube« auf, der erste afrikanische Schallplattenhit mit über 100.000 Verkäufen."
+   },
+   {
+    "jahr": 1956,
+    "text": "E.T. Mensah spielt in Accra mit Louis Armstrong. Danach wird der Highlife bekannter."
+   }
+  ],
+  "personen": [
+   {
+    "name": "E.T. Mensah",
+    "wer": "Bandleader der Tempos aus Ghana, »König des Highlife«"
+   },
+   {
+    "name": "Franco Luambo",
+    "wer": "Sänger und Gitarrist, machte die kongolesische Rumba berühmt"
+   },
+   {
+    "name": "Miriam Makeba",
+    "wer": "Sängerin aus Südafrika, begann in den 1950er-Jahren mit Mbube"
+   },
+   {
+    "name": "Solomon Linda",
+    "wer": "Gründer der Gruppe, die 1939 »Mbube« aufnahm"
+   }
+  ],
+  "woher": "Schallplatten aus den 1920er- und 1930er-Jahren belegen die Musik, etwa die Aufnahme »Yaa Amponsah« aus London von 1928. Dazu kommen Berichte über Bands wie Congo Rumba.",
+  "quellen": [
+   {
+    "titel": "Highlife (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Highlife"
+   },
+   {
+    "titel": "Congolese rumba (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Congolese_rumba"
+   },
+   {
+    "titel": "Music of Africa (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Africa"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/kolonialzeit-afrika.webp",
+   "titel": "Armstrong-Mensahinvitation",
+   "urheber": "E.T. Mensah's Paramount / David Hagen (Georgetown University Library)",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Armstrong-Mensahinvitation.jpg",
+   "text": "Einladung zu einem Abend mit E. T. Mensah und Louis Armstrong in Accra, 1956"
+  },
+  "ton": {
+   "datei": "/musik/kolonialzeit-afrika.mp3",
+   "titel": "Munguenya, chant de travail - choeur des soldats landins, accompagnement de marimba",
+   "urheber": "Unbekannte Musiker aus Mosambik",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Munguenya,_chant_de_travail_-_choeur_des_soldats_landins,_accompagnement_de_marimba.ogg",
+   "text": "Arbeitslied mit Xylofonen. Gesungen von Soldaten aus Mosambik, aufgenommen 1931 bei der Kolonialausstellung in Paris",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "unabhaengigkeit-afrika",
+  "name": "Musik der Unabhängigkeit",
+  "regionen": [
+   "afrika"
+  ],
+  "ort": "",
+  "von": 1957,
+  "bis": 1990,
+  "instrumente": [
+   "e-gitarre",
+   "saxophon"
+  ],
+  "stile": [
+   "afrobeat",
+   "soukous",
+   "mbalax",
+   "ethio-jazz"
+  ],
+  "zeit": "1957 bis 1990",
+  "kurz": "Viele Musikerinnen und Musiker machten ihre Lieder zur Stimme gegen Militärherrschaft und Apartheid.",
+  "was": "Fela Kuti verband in Lagos Highlife-Elemente mit Funk und Jazz zum [[afrobeat]]. Seine Band Africa 70 spielte mit zwei Baritonsaxofonen und mehreren Gitarren. Die kongolesische Rumba mit ihrem Stil [[soukous]] wurde in dieser Zeit weltweit bekannt. Miriam Makeba sang in Xhosa, Sotho und Zulu und ging nach 1960 ins Exil.",
+  "merkmale": [
+   "Der Afrobeat hat lange Stücke mit Bläsern, Gitarren und kräftigem Schlagzeug.",
+   "Politische Texte kritisieren Militärregierungen, Korruption und Kolonialismus.",
+   "Makeba baute Klicklaute der Xhosa in ihre Lieder ein, was das westliche Publikum staunen ließ.",
+   "Die kongolesische Rumba spielt elektrische Gitarre und Saxofon."
+  ],
+  "stationen": [
+   {
+    "jahr": 1962,
+    "text": "Miriam Makeba spricht vor den Vereinten Nationen gegen die Apartheid."
+   },
+   {
+    "jahr": 1965,
+    "text": "Makeba gewinnt mit Harry Belafonte einen Grammy für ihr gemeinsames Album."
+   },
+   {
+    "jahr": 1977,
+    "text": "Eine Armee-Razzia zerstört Fela Kutis Kalakuta-Republik. Seine Mutter wird dabei tödlich verletzt."
+   },
+   {
+    "jahr": 1984,
+    "text": "Die Regierung Buhari sperrt Fela Kuti 20 Monate lang ins Gefängnis."
+   },
+   {
+    "jahr": 1990,
+    "text": "Miriam Makeba kann nach fast 30 Jahren im Exil nach Südafrika zurückkehren."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Fela Kuti",
+    "wer": "Begründer des Afrobeat aus Lagos, 1938 bis 1997"
+   },
+   {
+    "name": "Miriam Makeba",
+    "wer": "Sängerin aus Südafrika, »Mama Africa«, im Exil bis 1990"
+   },
+   {
+    "name": "Tony Allen",
+    "wer": "Schlagzeuger und musikalischer Leiter von Africa 70"
+   }
+  ],
+  "woher": "Schallplatten, Zeugenaussagen vor den Vereinten Nationen und Berichte von Amnesty International belegen diese Zeit. Sie zeigen, wie politisch die Musik damals wurde.",
+  "quellen": [
+   {
+    "titel": "Fela Kuti (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Fela_Kuti"
+   },
+   {
+    "titel": "Miriam Makeba (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Miriam_Makeba"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/unabhaengigkeit-afrika.webp",
+   "titel": "Miriam makeba 01",
+   "urheber": "Paul Weinberg",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Miriam_makeba_01.jpg",
+   "text": "Miriam Makeba"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "afrika-digital",
+  "name": "Digitale Studios",
+  "regionen": [
+   "afrika"
+  ],
+  "ort": "",
+  "von": 1990,
+  "bis": null,
+  "instrumente": [
+   "drumcomputer",
+   "synthesizer"
+  ],
+  "stile": [
+   "afrobeats",
+   "amapiano",
+   "wuestenblues"
+  ],
+  "zeit": "seit 1990",
+  "kurz": "Heute entstehen Afrobeats und Amapiano in Studios aus Lagos, Accra, London und Johannesburg, oft mit Synthesizern.",
+  "was": "Afrobeats ist ein Sammelbegriff für Pop aus Westafrika und seiner Diaspora. Er entstand vor allem in Nigeria, Ghana und Großbritannien in den 2000er- und 2010er-Jahren. [[amapiano]] kommt aus den Townships von Johannesburg und ist eine Spielart der House-Musik mit Klavier und Synthesizern. Amapiano mischt Kwaito, Deep House, Jazz und Soul.",
+  "merkmale": [
+   "Ein kräftiger Trommelbeat übernimmt oft die Hauptrolle im Lied.",
+   "Der Gesang mischt englische Wörter mit Pidgin und lokalen Sprachen.",
+   "Der »Log Drum« ist ein tiefer, elektronischer Bass, der an ein westafrikanisches Instrument erinnert.",
+   "Ein Viervierteltakt mit Clave-Rhythmus, ähnlich wie beim House."
+  ],
+  "stationen": [
+   {
+    "jahr": 2011,
+    "text": "DJ Abrantee startet seine Sendung bei Choice FM. Ihm wird der Name »Afrobeats« zugeschrieben."
+   },
+   {
+    "jahr": 2016,
+    "text": "Beat FM wird der erste britische Radiosender, der nur Afrobeats spielt."
+   },
+   {
+    "jahr": 2019,
+    "text": "Amapiano wird auf dem ganzen afrikanischen Kontinent beliebt."
+   },
+   {
+    "jahr": 2021,
+    "text": "»Big Flexa« von Costa Titch ist der erste Amapiano-Track mit über zehn Millionen YouTube-Aufrufen."
+   },
+   {
+    "jahr": 2023,
+    "text": "Tyla erreicht mit »Water« die US-Hitparade Billboard Hot 100."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Burna Boy",
+    "wer": "nigerianischer Afrobeats-Star, 2023 Nummer eins in Großbritannien"
+   },
+   {
+    "name": "Tems",
+    "wer": "nigerianische Sängerin, mit Wizkid im Hit »Essence« (2021)"
+   },
+   {
+    "name": "M'du (Mdu Masilela)",
+    "wer": "Produzent aus Südafrika, entwickelte die elektronische Form des Log Drum"
+   }
+  ],
+  "woher": "Die Entwicklung belegen Streaming-Zahlen, Hitparaden und Musikplattformen wie YouTube oder Beatport. Über den Ursprung von Amapiano ist man sich nicht einig: Manche nennen Pretoria, der Großteil Johannesburg.",
+  "quellen": [
+   {
+    "titel": "Afrobeats (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Afrobeats"
+   },
+   {
+    "titel": "Amapiano (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Amapiano"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/afrika-digital.webp",
+   "titel": "Fuse ODG",
+   "urheber": "Ameyaw Debrah",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Fuse_ODG.jpg",
+   "text": "Der Sänger Fuse ODG"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "veden",
+  "name": "Gesang der Veden",
+  "regionen": [
+   "suedasien"
+  ],
+  "ort": "",
+  "von": -1500,
+  "bis": -500,
+  "instrumente": [
+   "veena"
+  ],
+  "stile": [],
+  "zeit": "1500 bis 500 v. Chr.",
+  "kurz": "Die Veden wurden über Jahrhunderte mündlich weitergegeben, mit genau geregelten Singweisen.",
+  "was": "Die Veden sind Sammlungen von Versen in altem Sanskrit, die Priester auswendig lernten. Der Samaveda ist die Sammlung der Melodien, die man zu Versen aus dem Rigveda sang. Für das Auswendiglernen gab es elf Lernweisen, die Aussprache und [[stimme|Stimme]] genau festlegten. Der Gesang nutzte vier Töne, die man mit Zeichen markierte.",
+  "merkmale": [
+   "Die Lehrer beginnen mit einfachen Lernweisen, dann folgen die schweren.",
+   "Die vier Tonstufen heißen udatta, anudatta, svarita und dirgha svarita.",
+   "Der Samaveda legt Melodien, Sāman genannt, auf Verse aus dem Rigveda.",
+   "Beim Singen werden Silben gedehnt oder eingefügt, damit sie zur Melodie passen."
+  ],
+  "stationen": [
+   {
+    "jahr": -1500,
+    "text": "Der Rigveda wird auf etwa 1500 v. Chr. datiert."
+   },
+   {
+    "jahr": -1200,
+    "text": "Die Verse des Samaveda entstehen, nach Schätzung zwischen 1200 und 1000 v. Chr."
+   },
+   {
+    "jahr": -800,
+    "text": "Die Textsammlungen, die Samhitas, werden um 800 v. Chr. festgelegt."
+   }
+  ],
+  "personen": [],
+  "woher": "Die Veden wurden von Priestern mündlich überliefert und bis heute gepflegt. Die Datierungen sind Schätzungen, weil es keine festen Jahreszahlen gibt.",
+  "quellen": [
+   {
+    "titel": "Vedic chant (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Vedic_chant"
+   },
+   {
+    "titel": "Samaveda (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Samaveda"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/veden.webp",
+   "titel": "1636 CE Samaveda, Sadvimsha Brahmana, Varanasi Sanskrit college, Edward Cowell collection, sample iii, Sanskrit, Devanagari",
+   "urheber": "Ms Sarah Welch",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:1636_CE_Samaveda,_Sadvimsha_Brahmana,_Varanasi_Sanskrit_college,_Edward_Cowell_collection,_sample_iii,_Sanskrit,_Devanagari.jpg",
+   "text": "Handschrift zum Samaveda aus Varanasi, 1636"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "natyashastra",
+  "name": "Natya Shastra: die erste große Lehre",
+  "regionen": [
+   "suedasien"
+  ],
+  "ort": "",
+  "von": -200,
+  "bis": 600,
+  "instrumente": [
+   "veena",
+   "mridangam",
+   "bansuri"
+  ],
+  "stile": [],
+  "zeit": "um 200 v. Chr. bis 200 n. Chr.",
+  "kurz": "Das Natya Shastra ist ein altes Sanskrit-Lehrbuch über Theater, Tanz und Musik, das dem Weisen Bharata zugeschrieben wird.",
+  "was": "Der Text erklärt, wie man Schauspiel, Tanz und Musik zusammen aufführt, mit Bühne, Kostümen und Schminke. Die Kapitel 28 bis 34 behandeln Musiktheorie, Gesang und Instrumente, etwa die [[tonleiter|Tonleiter]]. Wer den Text geschrieben hat, ist unbekannt.",
+  "merkmale": [
+   "Die meisten Ausgaben haben 36 Kapitel mit rund 6000 Versen.",
+   "Kapitel 4 beschreibt 108 Grundbewegungen des Tanzes, die Karanas.",
+   "Musik gehört zur Aufführung und wird mit Tanz und Bühne zusammen geplant.",
+   "Eine Überarbeitung im Kaschmir des 9. Jahrhunderts hat einige Teile verändert."
+  ],
+  "stationen": [
+   {
+    "jahr": -200,
+    "text": "Die erste vollständige Fassung entsteht, nach Schätzung zwischen 200 v. Chr. und 200 n. Chr."
+   },
+   {
+    "jahr": 200,
+    "text": "Nach Schätzung ist die Fassung spätestens um 200 n. Chr. abgeschlossen."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Bharata",
+    "wer": "legendärer Weiser, dem das Werk zugeschrieben wird"
+   }
+  ],
+  "woher": "Das Werk ist als Sanskrit-Handschrift überliefert. Über Autor und Entstehungszeit gibt es nur Schätzungen, denn eine Jahreszahl steht nicht darin.",
+  "quellen": [
+   {
+    "titel": "Natya Shastra (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Natya_Shastra"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/natyashastra.webp",
+   "titel": "Shiva as the Lord of Dance LACMA edit",
+   "urheber": "Foto: Los Angeles County Museum of Art",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Shiva_as_the_Lord_of_Dance_LACMA_edit.jpg",
+   "text": "Shiva als Herr des Tanzes, Bronze der Chola-Zeit"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "delhi-moguln",
+  "name": "Sultanat von Delhi und Moguln",
+  "regionen": [
+   "suedasien"
+  ],
+  "ort": "",
+  "von": 1206,
+  "bis": 1800,
+  "instrumente": [
+   "tanpura",
+   "sarangi",
+   "tabla",
+   "sitar"
+  ],
+  "stile": [
+   "hindustani",
+   "qawwali"
+  ],
+  "zeit": "1206 bis 1800",
+  "kurz": "Am Hof von Delhi und unter den Moguln wuchs die Hindustani-Musik mit Sitar, Tabla und Sarangi.",
+  "was": "Die Sultane von Delhi und später die Mogulkaiser förderten Musiker und Dichter an ihren Höfen. Aus dem Austausch zwischen persischen und indischen Ideen entstanden Formen wie die [[qawwali]]. Im Ensemble gibt die [[tanpura]] einen Dauerton vor, dazu kommen Sarangi, Tabla und Sitar. Tansen, ein Musiker am Hof von Akbar, war vor allem für den Dhrupad bekannt.",
+  "merkmale": [
+   "Ein Dauerton der Tanpura bildet die Grundlage, auf der die anderen Instrumente spielen.",
+   "Ein Raga gibt die Form der Melodie vor, ein Tala den Rhythmus.",
+   "Viele Stücke beginnen mit freier Improvisation, dem Alap, und münden in eine feste Komposition.",
+   "Der Dhrupad ist alt und feierlich und wurde meist von Männern gesungen."
+  ],
+  "stationen": [
+   {
+    "jahr": 1325,
+    "text": "Amir Khusrau, Hofdichter mehrerer Sultane, stirbt in Delhi. Die Qawwali wird ihm zugeschrieben, doch ist das umstritten."
+   },
+   {
+    "jahr": 1562,
+    "text": "Tansen tritt in den Dienst von Kaiser Akbar. Akbar zählt ihn zu den neun Edelsteinen seines Hofes."
+   },
+   {
+    "jahr": 1589,
+    "text": "Tansen stirbt in Gwalior. Heute erinnert dort das Tansen-Festival an ihn."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Amir Khusrau",
+    "wer": "Hofdichter der Sultane von Delhi, wird als Wegbereiter der Qawwali genannt"
+   },
+   {
+    "name": "Tansen",
+    "wer": "Sänger am Hof von Akbar, Meister des Dhrupad"
+   }
+  ],
+  "woher": "Wir wissen von diesen Musikern aus Chroniken der Höfe, aus Dichtungen und aus späteren Lehrtexten. Manche Geschichten über Tansen, etwa über Regen oder Lampen, sind Legenden.",
+  "quellen": [
+   {
+    "titel": "Amir Khusrau (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Amir_Khusrau"
+   },
+   {
+    "titel": "Tansen (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tansen"
+   },
+   {
+    "titel": "Hindustani classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hindustani_classical_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/delhi-moguln.webp",
+   "titel": "Amir Khusro",
+   "urheber": "unbekannt, hochgeladen von Gallus Gallicus",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Amir_Khusro.jpg",
+   "text": "Der Dichter Amir Khusrau zwischen Zuhörern, Buchmalerei"
+  },
+  "ton": {
+   "datei": "/musik/delhi-moguln.mp3",
+   "titel": "Gokul Gaav Ke Choriwa (1904)",
+   "urheber": "Fazal Hussain Khan",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Gokul_Gaav_Ke_Choriwa_(1904).ogg",
+   "text": "Fazal Hussain Khan in Lahore, 1904. Aus der Mogulzeit selbst gibt es keine Aufnahmen",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "thanjavur",
+  "name": "Karnatische Meister in Thanjavur",
+  "regionen": [
+   "suedasien"
+  ],
+  "ort": "",
+  "von": 1700,
+  "bis": 1850,
+  "instrumente": [
+   "veena",
+   "mridangam",
+   "geige"
+  ],
+  "stile": [
+   "karnatisch"
+  ],
+  "zeit": "1700 bis 1850",
+  "kurz": "In Thanjavur im Süden Indiens förderten die Maratha-Herrscher die Karnatische Musik.",
+  "was": "Die [[karnatisch|Karnatische Musik]] kommt aus Südindien und wird vor allem auf Telugu und Sanskrit gesungen. Ein Ensemble hat meist eine Hauptstimme, eine Geige, eine [[mridangam]]-Trommel und eine Tambura für den Dauerton. Die Maratha-Herrscher von Tanjore unterstützten die Musik im 18. und 19. Jahrhundert. In dieser Zeit wirkten drei große Komponisten, die man als Trinität bezeichnet.",
+  "merkmale": [
+   "Das Ensemble hat eine Hauptstimme, eine Geige, eine Mridangam-Trommel und eine Tambura.",
+   "Ein Raga legt die Tonfolge fest, ein Tala den Rhythmus.",
+   "Die meisten Lieder sind auf Telugu oder Sanskrit."
+  ],
+  "stationen": [
+   {
+    "jahr": 1827,
+    "text": "Syama Sastri, einer der drei Komponisten der Trinität, stirbt."
+   },
+   {
+    "jahr": 1835,
+    "text": "Muthuswami Dikshitar, ebenfalls aus der Trinität, stirbt."
+   },
+   {
+    "jahr": 1847,
+    "text": "Tyagaraja, der dritte Komponist der Trinität, stirbt."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Tyagaraja",
+    "wer": "Komponist der Karnatischen Trinität, 1767 bis 1847"
+   },
+   {
+    "name": "Muthuswami Dikshitar",
+    "wer": "Komponist der Karnatischen Trinität, 1776 bis 1835"
+   },
+   {
+    "name": "Syama Sastri",
+    "wer": "Komponist der Karnatischen Trinität, 1762 bis 1827"
+   }
+  ],
+  "woher": "Wir kennen die Komponisten vor allem über ihre überlieferten Werke und Lebensdaten. Ihre Lieder gaben Schülerinnen und Schüler mündlich weiter, viele werden bis heute gesungen.",
+  "quellen": [
+   {
+    "titel": "Trinity of Carnatic music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Trinity_of_Carnatic_music"
+   },
+   {
+    "titel": "Carnatic music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Carnatic_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/thanjavur.webp",
+   "titel": "Saraswati",
+   "urheber": "Raja Ravi Varma",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Saraswati.jpg",
+   "text": "Raja Ravi Varma: Die Göttin Sarasvati mit Vina, 1896",
+   "hoch": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "indien-tonfilm",
+  "name": "Tonfilm, Radio und Weltbühne",
+  "regionen": [
+   "suedasien"
+  ],
+  "ort": "",
+  "von": 1931,
+  "bis": null,
+  "instrumente": [
+   "sitar",
+   "harmonium",
+   "synthesizer"
+  ],
+  "stile": [
+   "filmi",
+   "bhangra"
+  ],
+  "zeit": "seit 1931",
+  "kurz": "Mit dem ersten Tonfilm und dem Radio wurde indische Filmmusik zur Musik für ein Massenpublikum.",
+  "was": "»Alam Ara« von 1931 war der erste indische Tonfilm mit sieben Liedern. Ab 1934 gab es Filmlieder auf Schallplatte und im Radio, so erreichten sie viele Menschen. In den 1980er-Jahren kamen [[synthesizer]] dazu, etwa im Disco-Stil. Bis heute mischt die [[filmi|Bollywood-Filmmusik]] viele Stile.",
+  "merkmale": [
+   "Ein Film kann viele Liedszenen haben. »Shirheen Farhad« (1931) hatte bis zu 42.",
+   "Ghasel-Lieder prägten die Filmmusik von den 1930er- bis in die 1960er-Jahre.",
+   "Disco-Filmmusik der 1980er-Jahre nutzt Synthesizer und Drumcomputer wie die TR-808.",
+   "In den 1990er-Jahren kamen viele neue Hits von Komponisten wie Jatin-Lalit und Raamlaxman."
+  ],
+  "stationen": [
+   {
+    "jahr": 1931,
+    "text": "»Alam Ara« von Ardeshir Irani ist der erste indische Tonfilm mit sieben Liedern."
+   },
+   {
+    "jahr": 1934,
+    "text": "Filmlieder werden auf Schallplatte gepresst und im Radio gespielt."
+   },
+   {
+    "jahr": 1982,
+    "text": "Charanjit Singh nimmt »Synthesizing« mit einer TR-808 und einem Jupiter-8 auf."
+   },
+   {
+    "jahr": 1990,
+    "text": "»Aashiqui« belebt den Ghasel-Stil in der Filmmusik neu."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Ardeshir Irani",
+    "wer": "Regisseur von »Alam Ara«, dem ersten indischen Tonfilm (1931)"
+   },
+   {
+    "name": "R.D. Burman",
+    "wer": "Komponist, setzte Synthesizer im Lied aus »Kitaab« (1977) ein"
+   },
+   {
+    "name": "Madan Mohan",
+    "wer": "Komponist, schrieb in den 1960er- und 1970er-Jahren Filmghasele"
+   }
+  ],
+  "woher": "Die Filmlieder sind über Schallplatten und die Filmproduktion belegt. Der Film »Alam Ara« selbst ist verloren, man kennt nur Fotos und Berichte.",
+  "quellen": [
+   {
+    "titel": "Hindi film music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hindi_film_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/indien-tonfilm.webp",
+   "titel": "Ravi Shankar",
+   "urheber": "Markgoff2972",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Ravi_Shankar.jpg",
+   "text": "Ravi Shankar beim Woodstock-Festival, 1969"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "seidenstrasse",
+  "name": "Musik an der Seidenstraße",
+  "regionen": [
+   "zentralasien"
+  ],
+  "ort": "",
+  "von": 100,
+  "bis": 900,
+  "instrumente": [
+   "pipa",
+   "rubab"
+  ],
+  "stile": [],
+  "zeit": "100 bis 900 n. Chr.",
+  "kurz": "An der Seidenstraße tauschte die Oasenstadt Kucha ihre Musik mit China und Indien aus.",
+  "was": "Kucha war ein buddhistisches Königreich am nördlichen Rand der Taklamakan-Wüste. Seine Menschen sprachen Tocharisch. Ihre Musik mit Lauten wie der [[pipa]] und mit Flöten war in der Tang-Zeit in China beliebt. Wandmalereien in den Kizil-Höhlen zeigen Musiker und Tänzer.",
+  "merkmale": [
+   "Die Musik nutzt Lauten und Flöten, also Zupf- und Blasinstrumente.",
+   "Sieben Tonarten der Lautenmusik sind nach indischen Ragas benannt.",
+   "Einige dieser Instrumente leben bis heute in der japanischen Hofmusik [[gagaku|Gagaku]] weiter."
+  ],
+  "stationen": [
+   {
+    "jahr": 300,
+    "text": "In der Kizil-Höhle 118 sind Mönche und Stifter abgebildet, um 300 n. Chr."
+   },
+   {
+    "jahr": 400,
+    "text": "Die Pfauenhöhle in Kizil entsteht um 400 n. Chr."
+   },
+   {
+    "jahr": 630,
+    "text": "Der Mönch Xuanzang lobt in den 630er-Jahren das Können der Menschen von Kucha auf Laute und Pfeife."
+   },
+   {
+    "jahr": 648,
+    "text": "Die Tang-Dynastie erobert Kucha."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Xuanzang",
+    "wer": "chinesischer Mönch und Reisender, besuchte Kucha in den 630er-Jahren"
+   }
+  ],
+  "woher": "Wir wissen von dieser Musik vor allem aus Wandmalereien in den Kizil-Höhlen und aus den Berichten des Mönchs Xuanzang.",
+  "quellen": [
+   {
+    "titel": "Kucha (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kucha"
+   },
+   {
+    "titel": "Music of Central Asia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Central_Asia"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/seidenstrasse.webp",
+   "titel": "Cave of the Hippocampi. Monks and kneeling devotees in caftan",
+   "urheber": "Zeichnung: Albert Grünwedel (1856–1935)",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Cave_of_the_Hippocampi._Monks_and_kneeling_devotees_in_caftan.jpg",
+   "text": "Wandmalerei aus den Höhlen von Kizil, nachgezeichnet"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "buchara",
+  "name": "Schaschmakom in Buchara",
+  "regionen": [
+   "zentralasien"
+  ],
+  "ort": "",
+  "von": 1500,
+  "bis": 1920,
+  "instrumente": [
+   "rubab",
+   "dombra"
+  ],
+  "stile": [],
+  "zeit": "1500 bis 1920",
+  "kurz": "Buchara war Hauptstadt eines zentralasiatischen Reiches, in dem die Schaschmakom-Musik entstanden sein könnte.",
+  "was": "Die Stadt Buchara war im 16. Jahrhundert Hauptstadt des usbekischen Khanats und ab 1785 eines Emirats. Dort entstand vermutlich die Schaschmakom, eine Musik mit sechs Maqams, deren Texte aus der Sufi-Dichtung stammen. Begleitet wird sie meist von einem Paar langhalsiger Lauten, etwa der [[rubab]], und einer Rahmentrommel mit Schellen.",
+  "merkmale": [
+   "Ein Stück gehört zu einem von sechs Maqams, also festen Tonarten.",
+   "Die Texte sind Sufi-Gedichte über die göttliche Liebe.",
+   "Ein Paar langhalsiger Lauten begleitet den Gesang, dazu die Dayra.",
+   "Die Musik gilt als verfeinerte Kunstmusik."
+  ],
+  "stationen": [
+   {
+    "jahr": 1535,
+    "text": "Die Medrese Mir-i-Arab wird in Buchara gebaut, eine islamische Hochschule."
+   },
+   {
+    "jahr": 1785,
+    "text": "Schah Murad macht das Khanat zum Emirat der Manghit-Dynastie."
+   },
+   {
+    "jahr": 1868,
+    "text": "Das Emirat verliert einen Krieg gegen Russland und steht danach unter russischer Oberhoheit."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Schah Murad",
+    "wer": "Herrscher, der 1785 das Emirat der Manghit gründete"
+   }
+  ],
+  "woher": "Die Musik wurde vom Meister an die Schüler weitergegeben. Erst um 1920 schrieb man die ganze Sammlung in Noten auf.",
+  "quellen": [
+   {
+    "titel": "Bukhara (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bukhara"
+   },
+   {
+    "titel": "Emirate of Bukhara (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Emirate_of_Bukhara"
+   },
+   {
+    "titel": "Shashmaqam (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Shashmaqam"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/buchara.webp",
+   "titel": "Народная мелодия в исполнении Насибы Омонбоевой и Камолиддина Хамдамова",
+   "urheber": "Шухрат Саъдиев",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%BC%D0%B5%D0%BB%D0%BE%D0%B4%D0%B8%D1%8F_%D0%B2_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D0%B8_%D0%9D%D0%B0%D1%81%D0%B8%D0%B1%D1%8B_%D0%9E%D0%BC%D0%BE%D0%BD%D0%B1%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9_%D0%B8_%D0%9A%D0%B0%D0%BC%D0%BE%D0%BB%D0%B8%D0%B4%D0%B4%D0%B8%D0%BD%D0%B0_%D0%A5%D0%B0%D0%BC%D0%B4%D0%B0%D0%BC%D0%BE%D0%B2%D0%B0.jpg",
+   "text": "Schaschmakom in Chudschand, Tadschikistan, 2015: Rahmentrommel Doira und Langhalslaute Tanbur"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "steppe-heute",
+  "name": "Steppe im 20. und 21. Jahrhundert",
+  "regionen": [
+   "zentralasien"
+  ],
+  "ort": "",
+  "von": 1920,
+  "bis": null,
+  "instrumente": [
+   "dombra",
+   "komuz",
+   "morin-khuur"
+  ],
+  "stile": [
+   "khoomei"
+  ],
+  "zeit": "seit 1920",
+  "kurz": "Dombra und Morin Chuur wandern vom Hirtenlager auf die Konzertbühne.",
+  "was": "Die [[dombra]] ist in Kasachstan das älteste und beliebteste Volksinstrument, eine Laute mit zwei Saiten. In der Mongolei gilt die Pferdekopfgeige als Symbol des Landes, und man singt dort den [[khoomei|Kehlgesang]]. Im Sowjet-Staat mussten Musiker vor allem im Orchesterstil spielen.",
+  "merkmale": [
+   "Küy sind Instrumentalstücke, oft mit einer Geschichte im Hintergrund.",
+   "Aitys ist ein gesungener Wettstreit zweier oder mehrerer Sänger in Dialogform.",
+   "Die Morin Chuur hat zwei Saiten und einen geschnitzten Pferdekopf am Wirbelkasten.",
+   "Beim Kehlgesang erklingen zwei Töne gleichzeitig, ein pfeifender Oberton über einem Brummton."
+  ],
+  "stationen": [
+   {
+    "jahr": 1920,
+    "text": "Der russische Musiker Zatayevich sammelt kasachische Lieder und schreibt Werke über kasachische Melodien."
+   },
+   {
+    "jahr": 1933,
+    "text": "Das Orchester der kasachischen Volksinstrumente wird gegründet."
+   },
+   {
+    "jahr": 2000,
+    "text": "Die Aga-Khan-Stiftung gründet die Initiative AKMICA, die die Musik Zentralasiens bewahren soll."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Kurmangazy Sagyrbayuly",
+    "wer": "kasachischer Komponist und Dombra-Spieler im 19. Jahrhundert"
+   },
+   {
+    "name": "Aleksandr Zatayevich",
+    "wer": "russischer Musiker, sammelte ab 1920 kasachische Volkslieder"
+   }
+  ],
+  "woher": "Ab dem 19. Jahrhundert schrieben Forschende Volkslieder auf, daher sind Melodien aus dieser Zeit gut belegt. Seit dem 20. Jahrhundert gibt es auch Tonaufnahmen.",
+  "quellen": [
+   {
+    "titel": "Kazakh music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kazakh_music"
+   },
+   {
+    "titel": "Music of Mongolia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Mongolia"
+   },
+   {
+    "titel": "Music of Central Asia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Central_Asia"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/steppe-heute.webp",
+   "titel": "Playtime Festival 2024",
+   "urheber": "Chongkian",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Playtime_Festival_2024.jpg",
+   "text": "Playtime-Festival bei Ulaanbaatar, 2024"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "jiahu",
+  "name": "Knochenflöten von Jiahu",
+  "regionen": [
+   "ostasien"
+  ],
+  "ort": "",
+  "von": -7000,
+  "bis": -5700,
+  "instrumente": [
+   "knochenfloete"
+  ],
+  "stile": [],
+  "zeit": "um 7000 bis 5700 v. Chr.",
+  "kurz": "Im chinesischen Jiahu wurden Flöten aus Kranichknochen gefunden, die ältesten bekannten Musikinstrumente Chinas.",
+  "was": "In einer Siedlung in der Provinz Henan bliesen Menschen schon um 7000 v. Chr. [[knochenfloete|Knochenflöten]]. Sie waren aus Flügelknochen des Rotkronenkranichs gefertigt. Insgesamt wurden 33 Flöten gefunden, rund 20 davon sind ganz. Ob sie für Zeremonien oder zur Unterhaltung dienten, ist nicht sicher.",
+  "merkmale": [
+   "Die Flöten sind offen und haben ein bis acht Grifflöcher.",
+   "Die ersten Flöten sind vier- und fünftönig, die späteren sechs- und siebentönig.",
+   "Auf einer gut erhaltenen Flöte kann man noch heute Melodien spielen.",
+   "Jede Flöte ist 18 bis 25 Zentimeter lang und wurde geschliffen und gebohrt."
+  ],
+  "stationen": [
+   {
+    "jahr": -7000,
+    "text": "Die Siedlung Jiahu entsteht um 7000 v. Chr."
+   },
+   {
+    "jahr": -6600,
+    "text": "In der zweiten Phase kommen sechstönige Flöten dazu."
+   },
+   {
+    "jahr": -5700,
+    "text": "Nach einer schweren Überschwemmung wird Jiahu um 5700 v. Chr. verlassen."
+   }
+  ],
+  "personen": [],
+  "woher": "Die Flöten wurden ab 1984 in Gräbern gefunden und ab 1999 im Westen beschrieben. Nachbauten, etwa aus dem Jahr 2016, zeigen, dass sie spielbar sind.",
+  "quellen": [
+   {
+    "titel": "Jiahu (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Jiahu"
+   },
+   {
+    "titel": "Gudi (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gudi_(instrument)"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/jiahu.webp",
+   "titel": "Bone Flute",
+   "urheber": "Cangminzho",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Bone_Flute.jpg",
+   "text": "Knochenflöte aus Jiahu"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "zhou",
+  "name": "Zhou-Zeit: Glocken und Riten",
+  "regionen": [
+   "ostasien"
+  ],
+  "ort": "",
+  "von": -1046,
+  "bis": -221,
+  "instrumente": [
+   "bianzhong",
+   "guqin",
+   "sheng"
+  ],
+  "stile": [],
+  "zeit": "1046 bis 221 v. Chr.",
+  "kurz": "In der Zhou-Zeit erklangen Glockenspiele und Lieder bei Opfern, Festen und Staatsakten am Königshof.",
+  "was": "Die Yayue war die höfische Musik und der Tanz der Zhou-Könige und Adligen. Sie begleitete Opfer an Himmel, Erde und die Ahnen, dazu Gesandtschaften, Bogenschießen und Siegesfeiern. Zu den Instrumenten gehörten die [[bianzhong|Glockenreihe]] aus Bronze, die [[guqin]] und die [[sheng]]. Konfuzius schätzte diese Musik sehr.",
+  "merkmale": [
+   "Die Instrumente sind nach den acht traditionellen Materialien geordnet, etwa Seide, Bambus und Bronze.",
+   "Eine Bianzhong-Glocke klingt je nachdem, wo man sie anschlägt, auf zwei Tonhöhen.",
+   "Eine Glockenreihe hatte 13 bis 64 Glocken.",
+   "Musik zeigte die Macht und Ordnung des Staates, neben Gesetz und Ritual."
+  ],
+  "stationen": [
+   {
+    "jahr": -1046,
+    "text": "Nach dem Sieg über die Shang soll der Herzog von Zhou die Yayue begründet haben."
+   },
+   {
+    "jahr": -430,
+    "text": "Markgraf Yi von Zeng stirbt um 430 v. Chr. Mit ihm wird ein Satz von 65 Glocken begraben."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Herzog von Zhou",
+    "wer": "soll die Yayue nach dem Sieg über die Shang begründet haben"
+   }
+  ],
+  "woher": "Die Glocken aus dem Grab des Markgrafen Yi sind erhalten und im Museum der Provinz Hubei ausgestellt. Über die frühe Musik gibt es vor allem Berichte aus späteren Texten.",
+  "quellen": [
+   {
+    "titel": "Bianzhong (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bianzhong"
+   },
+   {
+    "titel": "Yayue (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Yayue"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/zhou.webp",
+   "titel": "湖北博物館曾侯乙編鐘",
+   "urheber": "YouTable",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8C%97%E5%8D%9A%E7%89%A9%E9%A4%A8%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%B7%A8%E9%90%98.jpg",
+   "text": "Glockenspiel des Markgrafen Yi von Zeng, um 433 v. Chr."
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "tang",
+  "name": "Tang-Zeit",
+  "regionen": [
+   "ostasien"
+  ],
+  "ort": "",
+  "von": 618,
+  "bis": 907,
+  "instrumente": [
+   "pipa",
+   "guqin",
+   "sheng",
+   "dizi"
+  ],
+  "stile": [],
+  "zeit": "618 bis 907",
+  "kurz": "In der Tang-Zeit spielten Hof und Hauptstadt Chang'an Bankettmusik, Tanz und Theater mit Musik aus Zentralasien.",
+  "was": "Die Hauptstadt Chang'an war lange Zeit die größte Stadt der Welt. Am Hof wurde Bankettmusik gespielt, und die [[pipa]] war besonders beliebt. Gesandte aus dem Ausland wurden mit Musik, Akrobatik und Theater unterhalten. Zentralasiatische Künstler, etwa Sogdier, traten ebenfalls auf.",
+  "merkmale": [
+   "Bankettmusik, das Yanyue, hatte bis zu zehn Orchester, die je eigene Musik spielten.",
+   "Die Pipa gilt als beliebtes Instrument am Hof.",
+   "Populäre Musik drang in die höfische Yayue ein.",
+   "Ein sogdischer Tanz, der Huteng, ist auf einer Abbildung aus Anyang überliefert."
+  ],
+  "stationen": [
+   {
+    "jahr": 648,
+    "text": "Die Tang erobern Kucha, dessen Musik in China beliebt ist."
+   },
+   {
+    "jahr": 650,
+    "text": "Ein sogdischer Tänzer im Huteng-Stil wird um 650 auf einer Pagode in Anyang abgebildet."
+   },
+   {
+    "jahr": 712,
+    "text": "Kaiser Xuanzong beginnt eine lange Regierungszeit, die als Blütezeit gilt."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Kaiser Xuanzong",
+    "wer": "Kaiser von 712 bis 756, Zeit des Hoftheaters und der Blüte"
+   }
+  ],
+  "woher": "Wir kennen die Tang-Musik vor allem aus Abbildungen, etwa Wandmalereien in Afrasiab bei Samarkand, und aus Berichten. Genaue Musikstücke sind nur teilweise überliefert.",
+  "quellen": [
+   {
+    "titel": "Tang dynasty (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tang_dynasty"
+   },
+   {
+    "titel": "Music of China (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_China"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/tang.webp",
+   "titel": "CapitalMuseum18",
+   "urheber": "gongfu_king",
+   "lizenz": "CC BY-SA 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:CapitalMuseum18.jpg",
+   "text": "Musikerinnen auf einem Relief, 10. Jahrhundert"
+  },
+  "ton": {
+   "datei": "/musik/tang.mp3",
+   "titel": "Guqin-Yangguan Sandie",
+   "urheber": "CharlieHuang",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Guqin-Yangguan_Sandie.ogg",
+   "text": "»Yangguan Sandie«: Das Lied vertont ein Abschiedsgedicht der Tang-Zeit",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "heian",
+  "name": "Heian-Zeit am Hof in Kyoto",
+  "regionen": [
+   "ostasien"
+  ],
+  "ort": "",
+  "von": 794,
+  "bis": 1185,
+  "instrumente": [
+   "sho",
+   "biwa",
+   "koto"
+  ],
+  "stile": [
+   "gagaku"
+  ],
+  "zeit": "794 bis 1185",
+  "kurz": "Am Kaiserhof von Kyōto entstand in der Heian-Zeit die Hofmusik Gagaku in ihrer heutigen Form.",
+  "was": "Die Hofmusik [[gagaku|Gagaku]] erhielt in der Heian-Zeit ihre heutige Form. Sie verbindet Musik aus der Tang-Zeit in China und aus Korea mit altjapanischer Musik. Zu den Hauptinstrumenten gehören die [[sho]] und die [[biwa]].",
+  "merkmale": [
+   "Jedes Stück beruht auf einer Hauptmelodie, die jedes Instrument auf seine Weise spielt.",
+   "Zu den Instrumenten gehören die Mundorgel shō, die Laute gakubiwa und die Zither gakusō.",
+   "Schlaginstrumente sind kakko, shōko und taiko.",
+   "Bugaku ist eine Tanzmusik ohne Saiteninstrumente."
+  ],
+  "stationen": [
+   {
+    "jahr": 794,
+    "text": "Die Heian-Zeit beginnt, der Kaiserhof sitzt in Heian-kyō, dem heutigen Kyōto."
+   },
+   {
+    "jahr": 1185,
+    "text": "Die Heian-Zeit endet. In der folgenden Kamakura-Zeit verliert die Hofmusik an Bedeutung."
+   }
+  ],
+  "personen": [],
+  "woher": "Gagaku wird bis heute im Kaiserpalast in Tokio gespielt, deshalb können wir es hören. Wie genau die Musik in der Heian-Zeit klang, weiß man nur teilweise.",
+  "quellen": [
+   {
+    "titel": "Gagaku (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gagaku"
+   },
+   {
+    "titel": "Heian period (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Heian_period"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/heian.webp",
+   "titel": "Byodo-in Uji01pbs2640",
+   "urheber": "663highland",
+   "lizenz": "CC BY 2.5",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/2.5",
+   "seite": "https://commons.wikimedia.org/wiki/File:Byodo-in_Uji01pbs2640.jpg",
+   "text": "Phönixhalle des Byōdō-in in Uji, 11. Jahrhundert"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "song-yuan",
+  "name": "Song und Yuan: Theater und Lied",
+  "regionen": [
+   "ostasien"
+  ],
+  "ort": "",
+  "von": 960,
+  "bis": 1368,
+  "instrumente": [
+   "dizi",
+   "pipa"
+  ],
+  "stile": [],
+  "zeit": "960 bis 1368",
+  "kurz": "Im Song- und Yuan-Reich wurde das Zaju, ein Theater mit Liedern, Tanz und Pantomime, beliebt.",
+  "was": "Das Zaju war ein Theaterstück aus der Zeit der Song und vor allem der Yuan. Es verband gesprochene Verse, Gesang, Tanz und Pantomime, oft mit Komödie und gutem Ende. Die Lieder folgten festen Tonarten. Ein späterer chinesischer Verwandter ist die [[pekingoper|Peking-Oper]].",
+  "merkmale": [
+   "Ein Stück hat vier Akte, und jeder Akt folgt einer festen Tonart.",
+   "Kurze Zwischenspiele, sogenannte Keile, lockern die Handlung auf.",
+   "Die Lieder nutzen Melodien aus den Steppen des Nordens.",
+   "Es gibt keine Noten, der Text nennt oft ein bekanntes Lied mit passender Melodie."
+  ],
+  "stationen": [
+   {
+    "jahr": 1200,
+    "text": "In der Jin-Zeit prägt Dong Jieyuans Erzählgesang, der Zhu Gongdiao, die spätere Form des Stücks."
+   },
+   {
+    "jahr": 1250,
+    "text": "Im 13. Jahrhundert erscheint Wang Shifus »Romanze der Westkammer«, das bis heute gespielt wird."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Guan Hanqing",
+    "wer": "Dramatiker, schrieb »Das Unrecht an Dou E« (um 1241 bis 1320)"
+   },
+   {
+    "name": "Wang Shifu",
+    "wer": "Dramatiker, schrieb »Romanze der Westkammer«"
+   }
+  ],
+  "woher": "Wir kennen die Stücke aus erhaltenen Textbüchern. Die Melodien sind nicht überliefert, deshalb ist die Musik nur aus Beschreibungen erschlossen.",
+  "quellen": [
+   {
+    "titel": "Zaju (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Zaju"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/song-yuan.webp",
+   "titel": "CaiWenji-return150dpi90 percent",
+   "urheber": "unbekannt, hochgeladen von Deadstar",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:CaiWenji-return150dpi90_percent.jpg",
+   "text": "Cai Wenji kehrt heim, Malerei der Südlichen Song"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "joseon",
+  "name": "Korea unter den Joseon",
+  "regionen": [
+   "ostasien"
+  ],
+  "ort": "",
+  "von": 1392,
+  "bis": 1897,
+  "instrumente": [
+   "gayageum",
+   "haegeum",
+   "janggu",
+   "bianzhong"
+  ],
+  "stile": [
+   "pansori"
+  ],
+  "zeit": "1392 bis 1897",
+  "kurz": "Unter König Sejong wurde die aus China stammende Ritualmusik Aak am Hof der Joseon wiederbelebt.",
+  "was": "Die Joseon-Könige ließen die Ritualmusik Aak wiederbeleben, die ursprünglich aus China stammte. Daneben stand die eigene Hofmusik Hyangak. Im Ensemble spielten die [[gayageum]], eine Zither, die [[haegeum]], eine Fidel mit zwei Saiten, und die [[janggu]], eine Sanduhrtrommel.",
+  "merkmale": [
+   "Die Aak-Musik ist sehr langsam, jeder Ton wird etwa vier Sekunden gehalten.",
+   "Von der Aak sind nur zwei Melodien erhalten, jede etwa vier Minuten lang.",
+   "Die Instrumente sind nach den acht traditionellen Materialien geordnet, etwa Bambus, Holz und Metall."
+  ],
+  "stationen": [
+   {
+    "jahr": 1430,
+    "text": "König Sejong belebt die Aak-Musik neu, gestützt auf chinesische Schriften und die Annalen."
+   },
+   {
+    "jahr": 1434,
+    "text": "Um 1434 gibt es rund 80 Stücke der eigenen Hofmusik Hyangak."
+   }
+  ],
+  "personen": [
+   {
+    "name": "König Sejong",
+    "wer": "König der Joseon, der die Aak-Musik um 1430 wiederbelebte"
+   }
+  ],
+  "woher": "Die Hofmusik ist durch Aufzeichnungen aus der Zeit König Sejongs belegt. Von den alten Melodien der Aak sind nur zwei erhalten.",
+  "quellen": [
+   {
+    "titel": "Korean court music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Korean_court_music"
+   },
+   {
+    "titel": "Aak (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Aak"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/joseon.webp",
+   "titel": "Korean Royal Ancestral Ritual Music-Jongmyo Jeryeak-01",
+   "urheber": "by joonghijung at Flickr",
+   "lizenz": "CC BY 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/2.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Korean_Royal_Ancestral_Ritual_Music-Jongmyo_Jeryeak-01.jpg",
+   "text": "Jongmyo Jeryeak, die Musik für die Ahnen der Könige, in Seoul"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "edo",
+  "name": "Edo-Zeit",
+  "regionen": [
+   "ostasien"
+  ],
+  "ort": "",
+  "von": 1603,
+  "bis": 1868,
+  "instrumente": [
+   "shamisen",
+   "koto",
+   "shakuhachi"
+  ],
+  "stile": [
+   "kabuki-musik"
+  ],
+  "zeit": "1603 bis 1868",
+  "kurz": "In der Edo-Zeit bildeten sich in den Städten Kabuki und Puppentheater mit der Shamisen heraus.",
+  "was": "Während der Edo-Zeit lebten die Menschen in den Städten Edo, Ōsaka und Kyōto, wo Kabuki und Holzschnitte blühten. Die [[shamisen]] begleitete das Puppentheater Bunraku und das Kabuki. Die Oberschicht pflegte dagegen das Nō-Theater und die Teezeremonie.",
+  "merkmale": [
+   "Die Shamisen hat drei Saiten und wird mit einem Plektrum, dem Bachi, gespielt.",
+   "Die Gidayū-Shamisen ist die größte ihrer Familie.",
+   "Im 19. Jahrhundert führten Frauen den Konzertstil weiter, die sogenannten onna-jōruri."
+  ],
+  "stationen": [
+   {
+    "jahr": 1651,
+    "text": "Takemoto Gidayū wird geboren. Der nach ihm benannte Gidayū-Stil prägt später das Bunraku in Ōsaka."
+   },
+   {
+    "jahr": 1868,
+    "text": "Die Meiji-Restauration beendet die Edo-Zeit."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Takemoto Gidayū",
+    "wer": "Erzähler und Bunraku-Meister in Ōsaka, 1651 bis 1714"
+   }
+  ],
+  "woher": "Viele Holzschnitte zeigen Theater, Musikerinnen und Instrumente, etwa die von Utamaro um 1800. Kabuki und Bunraku werden außerdem bis heute gespielt.",
+  "quellen": [
+   {
+    "titel": "Edo period (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Edo_period"
+   },
+   {
+    "titel": "Shamisen (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Shamisen"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/edo.webp",
+   "titel": "Shamisen crafter with a customer",
+   "urheber": "Wolcott, Katherine",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Shamisen_crafter_with_a_customer.jpg",
+   "text": "Shamisenbauer mit Kundin, um 1909"
+  },
+  "ton": {
+   "datei": "/musik/edo.mp3",
+   "titel": "Shinnai Sekitori Senryonobori (1931)",
+   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Shinnai_Sekitori_Senryonobori_(1931).ogg",
+   "text": "Erzählgesang im Shinnai-Stil mit Shamisen, vor 1931 aufgenommen",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "qing",
+  "name": "Qing-Zeit",
+  "regionen": [
+   "ostasien"
+  ],
+  "ort": "",
+  "von": 1644,
+  "bis": 1912,
+  "instrumente": [
+   "erhu",
+   "yangqin",
+   "suona"
+  ],
+  "stile": [
+   "pekingoper"
+  ],
+  "zeit": "1644 bis 1912",
+  "kurz": "In der Qing-Zeit entwickelte sich in Peking die Peking-Oper aus Theatertruppen aus Anhui und Hubei.",
+  "was": "Die Qing kamen 1644 nach Peking an die Macht, sie waren Mandschu-Herrscher aus dem Nordosten. Im Jahr 1790 spielte eine Theatertruppe aus Anhui zum 80. Geburtstag des Kaisers Qianlong in der Hauptstadt. Aus dieser Mischung entstand die [[pekingoper|Peking-Oper]], deren Melodien bis 1845 fest geworden waren. Die Jinghu, eine kleine Stachelfiedel, führt dabei die Melodie.",
+  "merkmale": [
+   "Die Jinghu ist eine kleine, hohe, zweisaitige Stachelfiedel, die den Gesang begleitet.",
+   "Die Yueqin ist eine Laute mit rundem Korpus.",
+   "Die Trommel gu und das Klapperbrett ban führen das Ensemble und geben das Tempo vor.",
+   "Der Kaiser verbot 1772 allen Frauen in Peking das Auftreten, das Verbot fiel 1912."
+  ],
+  "stationen": [
+   {
+    "jahr": 1790,
+    "text": "Anhui-Truppen bringen zum 80. Geburtstag des Kaisers Qianlong die Hui-Oper nach Peking."
+   },
+   {
+    "jahr": 1828,
+    "text": "Mehrere Truppen aus Hubei spielen in Peking neben den Anhui-Truppen, ihre Mischung formt die Melodien."
+   },
+   {
+    "jahr": 1845,
+    "text": "Die Peking-Oper gilt als voll ausgeprägt."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Kaiser Qianlong",
+    "wer": "Kaiser der Qing von 1735 bis 1796, zu dessen 80. Geburtstag 1790 gespielt wurde"
+   }
+  ],
+  "woher": "Die Entwicklung der Peking-Oper ist durch Berichte über Truppen und Aufführungen belegt. Wie die Melodien der ersten Jahre klangen, weiß man nicht genau.",
+  "quellen": [
+   {
+    "titel": "Qing dynasty (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Qing_dynasty"
+   },
+   {
+    "titel": "Peking opera (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Peking_opera"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/qing.webp",
+   "titel": "Beijing opera02",
+   "urheber": "user:smartneddy",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Beijing_opera02.jpg",
+   "text": "Szene aus einer Pekingoper"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "ostasien-heute",
+  "name": "Pop aus Tokio, Hongkong und Seoul",
+  "regionen": [
+   "ostasien"
+  ],
+  "ort": "",
+  "von": 1945,
+  "bis": null,
+  "instrumente": [
+   "synthesizer",
+   "drumcomputer"
+  ],
+  "stile": [
+   "city-pop",
+   "k-pop",
+   "samulnori"
+  ],
+  "zeit": "seit 1945",
+  "kurz": "Seit den 1960er-Jahren wird in Tokio, Hongkong und Seoul Pop gemacht, oft mit Synthesizern.",
+  "was": "In Tokio wurde 1963 Kyu Sakamoto mit »Sukiyaki« in den USA erfolgreich, und die [[city-pop|City Pop]] der 1980er-Jahre erzählte vom Großstadtleben. Die Band Yellow Magic Orchestra spielte ab 1978 Technopop mit [[synthesizer]]n. Seit den 1990er-Jahren prägt der [[k-pop|K-Pop]] aus Seoul die Charts in Asien.",
+  "merkmale": [
+   "City Pop kam Anfang der 1980er-Jahre auf, als Autoradios verbreitet waren.",
+   "K-Pop mischt Pop, Rock, Hip-Hop, R&B und elektronische Musik.",
+   "Cantopop aus Hongkong nutzt Klavier, Synthesizer, Schlagzeug und Gitarre in Balladen.",
+   "Nachwuchstalente in Seoul trainieren oft mehrere Jahre, bevor sie auftreten."
+  ],
+  "stationen": [
+   {
+    "jahr": 1963,
+    "text": "Kyu Sakamoto erreicht mit »Ue wo Muite Arukō« (»Sukiyaki«) als erster Künstler aus Asien Platz eins in den USA."
+   },
+   {
+    "jahr": 1978,
+    "text": "Das Yellow Magic Orchestra debütiert und entwickelt den Technopop."
+   },
+   {
+    "jahr": 1992,
+    "text": "Seo Taiji and Boys debütieren am 11. April 1992 im Fernsehen mit »I Know«."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Kyu Sakamoto",
+    "wer": "japanischer Sänger, 1963 mit »Sukiyaki« in den USA erfolgreich"
+   },
+   {
+    "name": "Seo Taiji",
+    "wer": "Gründer von Seo Taiji and Boys, gilt als Wegbereiter des K-Pop"
+   }
+  ],
+  "woher": "Chartdaten, Verkaufszahlen und Fernsehauftritte belegen die Entwicklung. Der Begriff K-Pop taucht im Magazin Billboard erstmals 1999 auf.",
+  "quellen": [
+   {
+    "titel": "J-pop (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/J-pop"
+   },
+   {
+    "titel": "K-pop (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/K-pop"
+   },
+   {
+    "titel": "Cantopop (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Cantopop"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/ostasien-heute.webp",
+   "titel": "(24K(투포케이)) 4집 날라리(Superfly) 안무 영상 (사복ver.)",
+   "urheber": "1theK",
+   "lizenz": "CC BY 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:(24K(%ED%88%AC%ED%8F%AC%EC%BC%80%EC%9D%B4))_4%EC%A7%91_%EB%82%A0%EB%9D%BC%EB%A6%AC(Superfly)_%EC%95%88%EB%AC%B4_%EC%98%81%EC%83%81_(%EC%82%AC%EB%B3%B5ver.).jpg",
+   "text": "Die Gruppe 24K probt eine Choreografie"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "dong-son",
+  "name": "Đông-Sơn-Kultur",
+  "regionen": [
+   "suedostasien"
+  ],
+  "ort": "",
+  "von": -600,
+  "bis": 200,
+  "instrumente": [
+   "bronzetrommel",
+   "khaen"
+  ],
+  "stile": [],
+  "zeit": "etwa 600 v. Chr. bis 200 n. Chr.",
+  "kurz": "Eine frühe Kultur im heutigen Nordvietnam, bekannt für große Bronzetrommeln.",
+  "was": "Die Menschen lebten im Roten-Fluss-Delta, bauten Reis an und hielten Wasserbüffel und Schweine. Sie gossen Trommeln aus [[bronzetrommel|Bronze]], manche bis einen Meter hoch und rund 100 Kilogramm schwer. Auf den Trommeln sieht man Boote, Vögel, Krieger und Szenen aus der Landwirtschaft.",
+  "merkmale": [
+   "Bronzetrommeln, im Wachsausschmelzverfahren gegossen",
+   "Trommeln für Feste, Regengebete, Hochzeiten und Beerdigungen",
+   "Über 200 gefundene Trommeln, von Ostindonesien bis Vietnam",
+   "Trommeln dienten auch als Machtsymbole und Grabbeigaben"
+  ],
+  "stationen": [
+   {
+    "jahr": -600,
+    "text": "Im Roten-Fluss-Delta entstehen die ersten großen Bronzetrommeln, Schätzungen beginnen um 600 v. Chr."
+   },
+   {
+    "jahr": 200,
+    "text": "Nach der Niederlage der Trưng-Schwestern übernimmt die Han-Kultur aus China, die Trommeln verschwinden aus den Funden."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon vor allem durch Bronzetrommeln, die man 1924 bei Thanh Hóa ausgegraben hat, und durch die Bilder auf ihnen.",
+  "quellen": [
+   {
+    "titel": "Dong Son drum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dong_Son_drum"
+   },
+   {
+    "titel": "Dong Son culture (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dong_Son_culture"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/dong-son.webp",
+   "titel": "Tambour-song-da2",
+   "urheber": "unbekannt, hochgeladen von Spanish Castle Magic",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Tambour-song-da2.jpg",
+   "text": "Bronzetrommel vom Song Da in Vietnam"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "angkor",
+  "name": "Angkor",
+  "regionen": [
+   "suedostasien"
+  ],
+  "ort": "",
+  "von": 802,
+  "bis": 1431,
+  "instrumente": [
+   "gong"
+  ],
+  "stile": [],
+  "zeit": "802 bis 1431 n. Chr.",
+  "kurz": "Die Hauptstadt des Khmer-Reiches in Kambodscha, mit riesigen Tempeln wie Angkor Wat.",
+  "was": "Angkor war vom 9. bis 15. Jahrhundert die Hauptstadt des Khmer-Reiches im heutigen Kambodscha. Angkor Wat wurde zwischen 1113 und 1150 gebaut und gilt als größter Tempel der Region. Am Königshof spielten Ensembles aus Harfen, Trommeln und Gongs. Aus dieser Tradition stammt das heutige Pinpeat, ein Verwandter des thailändischen [[piphat|Piphat]].",
+  "merkmale": [
+   "Das Pinpeat-Ensemble hat rund neun bis zehn Instrumente, vor allem Gongs und Xylophone",
+   "Die Harfe Pin war früher das Leitinstrument, später übernahmen Gongs diese Rolle",
+   "2014 entdeckte man in Angkor Wat verborgene Bilder eines Pinpeat-Ensembles"
+  ],
+  "stationen": [
+   {
+    "jahr": 802,
+    "text": "Jayavarman II erklärt sich zum Gottkönig, die Angkor-Zeit beginnt."
+   },
+   {
+    "jahr": 1113,
+    "text": "Der Bau von Angkor Wat beginnt unter Suryavarman II, er dauert bis etwa 1150."
+   },
+   {
+    "jahr": 1351,
+    "text": "Angkor steht unter der Oberhoheit des Reiches Ayutthaya."
+   },
+   {
+    "jahr": 1431,
+    "text": "Ayutthaya plündert Angkor, viele Menschen ziehen nach Longvek im Süden."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen über Angkor vor allem aus den Ruinen der Tempel und Städte, dazu aus Bildern an den Wänden wie dem 2014 entdeckten Pinpeat-Ensemble.",
+  "quellen": [
+   {
+    "titel": "Angkor (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Angkor"
+   },
+   {
+    "titel": "Pinpeat (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Pinpeat"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/angkor.webp",
+   "titel": "Kongpeat from Angkor Wat",
+   "urheber": "Gary Todd",
+   "lizenz": "CC0",
+   "lizenzUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "seite": "https://commons.wikimedia.org/wiki/File:Kongpeat_from_Angkor_Wat.jpg",
+   "text": "Gongkreis auf einem Relief in Angkor Wat, 16. Jahrhundert"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "java-hoefe",
+  "name": "Höfe auf Java",
+  "regionen": [
+   "suedostasien"
+  ],
+  "ort": "",
+  "von": 1293,
+  "bis": 1900,
+  "instrumente": [
+   "gong-ageng",
+   "saron",
+   "gender",
+   "kendang"
+  ],
+  "stile": [
+   "gamelan-java"
+  ],
+  "zeit": "1293 bis 1900 n. Chr.",
+  "kurz": "Die Hofmusik auf Java, bei der Gamelan-Ensembles Zeremonien begleiteten.",
+  "was": "Im Reich Majapahit und später im Sultanat Mataram spielte man [[gamelan-java|Gamelan aus Zentraljava]] an den Höfen. Ein Gamelan besteht vor allem aus Metallophonen, Gongs und Trommeln wie der [[kendang|Kendang]]. Manche Gamelan-Sätze durften nur der Hof besitzen, und die Musik begleitete Krönungen und Hochzeiten.",
+  "merkmale": [
+   "Metallophone wie Saron und Gender werden mit Schlägeln gespielt",
+   "Kendang-Trommeln geben Tempo und Rhythmus vor",
+   "Gongs gliedern das Stück in Abschnitte",
+   "Sléndro hat fünf Töne pro Oktave, Pelog sieben ungleich große Abstände"
+  ],
+  "stationen": [
+   {
+    "jahr": 1293,
+    "text": "Raden Wijaya gründet das Reich Majapahit, seine Krönung ist am 10. November 1293."
+   },
+   {
+    "jahr": 1389,
+    "text": "Der König Hayam Wuruk stirbt, danach beginnt der Niedergang des Reiches."
+   },
+   {
+    "jahr": 1527,
+    "text": "Eine Invasion des Sultanats Demak beendet das Reich Majapahit."
+   },
+   {
+    "jahr": 1755,
+    "text": "Der Vertrag von Giyanti teilt das Reich Mataram in Yogyakarta und Surakarta."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Tribhuwana Wijayatunggadewi",
+    "wer": "Königin von Majapahit, unter ihr und Hayam Wuruk erreicht das Reich seine Blüte"
+   },
+   {
+    "name": "Hayam Wuruk",
+    "wer": "König von Majapahit um die Mitte des 14. Jahrhunderts"
+   },
+   {
+    "name": "Gajah Mada",
+    "wer": "Premierminister (Mahapatih) des Reiches Majapahit"
+   }
+  ],
+  "woher": "Wir wissen davon vor allem aus alten Schriften wie der Nagarakretagama von 1365, die den Hof beschreibt.",
+  "quellen": [
+   {
+    "titel": "Gamelan (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gamelan"
+   },
+   {
+    "titel": "Majapahit (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Majapahit"
+   },
+   {
+    "titel": "Mataram Sultanate (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Mataram_Sultanate"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/java-hoefe.webp",
+   "titel": "165 Museu de la Música, gamelan",
+   "urheber": "Enfo",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:165_Museu_de_la_M%C3%BAsica,_gamelan.jpg",
+   "text": "Javanisches Gamelan im Musikmuseum von Barcelona"
+  },
+  "ton": {
+   "datei": "/musik/java-hoefe.mp3",
+   "titel": "Gamelan Slendro Sekar gadung (1931)",
+   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Gamelan_Slendro_Sekar_gadung_(1931).oga",
+   "text": "Javanisches Gamelan in Slendro, vor 1931 aufgenommen",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "suedostasien-neuzeit",
+  "name": "Kebyar, Kroncong und Radio",
+  "regionen": [
+   "suedostasien"
+  ],
+  "ort": "",
+  "von": 1900,
+  "bis": null,
+  "instrumente": [
+   "ukulele",
+   "gitarre"
+  ],
+  "stile": [
+   "gamelan-bali",
+   "kroncong",
+   "dangdut",
+   "mor-lam"
+  ],
+  "zeit": "ab 1900 bis heute",
+  "kurz": "Neue Musik auf Bali und in Indonesien: Kebyar-Gamelan, Kroncong und Dangdut.",
+  "was": "Auf Bali entstand der [[gamelan-bali|Gamelan Gong Kebyar]] mit plötzlichen Wechseln von Tempo und Lautstärke. Das [[kroncong|Kroncong]] war eine Musik mit Ukulele-artigen Instrumenten, die in den Hafenstädten beliebt war. Ab den 1970er-Jahren hörte man vor allem den [[dangdut|Dangdut]] bei Familienfeiern und im Fernsehen.",
+  "merkmale": [
+   "Kebyar: plötzliche Wechsel von Tempo und Dynamik, basiert auf der fünftönigen Skala Pelog Selisir",
+   "Gangsa-Metallophone bilden mit 13 bis 14 Spielern die größte Gruppe",
+   "Kroncong: die Instrumente Cak und Cuk prägen den Klang",
+   "Dangdut: Tabla- und Gendang-Trommeln, Gesang meist über Liebe"
+  ],
+  "stationen": [
+   {
+    "jahr": 1915,
+    "text": "Die erste öffentliche Aufführung des Gong Kebyar findet bei einem Wettbewerb in Jagaraga auf Nord-Bali statt."
+   },
+   {
+    "jahr": 1945,
+    "text": "Der Zweite Weltkrieg endet. Bis dahin hatten die niederländischen Kolonialherren die Gamelan-Wettbewerbe gefördert."
+   },
+   {
+    "jahr": 1964,
+    "text": "Der Auftritt des Kroncong-Musikers Rudy Pirngadie auf der Weltausstellung in New York macht die Musik international bekannt."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Rhoma Irama",
+    "wer": "Sänger, gilt als König des Dangdut"
+   },
+   {
+    "name": "Waljinah",
+    "wer": "Sängerin, die einen Gesangswettbewerb im Radio in Surakarta gewann"
+   },
+   {
+    "name": "Inul Daratista",
+    "wer": "Dangdut-Sängerin, deren Auftritte ab 2003 landesweit diskutiert wurden"
+   }
+  ],
+  "woher": "Wir wissen davon durch Berichte über Wettbewerbe, Schallplatten und Radioaufnahmen.",
+  "quellen": [
+   {
+    "titel": "Gamelan gong kebyar (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gamelan_gong_kebyar"
+   },
+   {
+    "titel": "Kroncong (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kroncong"
+   },
+   {
+    "titel": "Dangdut (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dangdut"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/suedostasien-neuzeit.webp",
+   "titel": "Lief Java keroncong division",
+   "urheber": "Uncredited",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Lief_Java_keroncong_division.jpg",
+   "text": "Die Kroncong-Gruppe des Orchesters Lief Java"
+  },
+  "ton": {
+   "datei": "/musik/suedostasien-neuzeit.mp3",
+   "titel": "Udan mas (1931)",
+   "urheber": "Unbekannte Musiker, Sammlung »Musik des Orients« (E. M. von Hornbostel)",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Udan_mas_(1931).ogg",
+   "text": "»Udan Mas« (Goldregen), vor 1931 aufgenommen",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "fruehe-nordamerika",
+  "name": "Musik der ersten Nationen",
+  "regionen": [
+   "nordamerika"
+  ],
+  "ort": "",
+  "von": 700,
+  "bis": 1600,
+  "instrumente": [
+   "native-flute",
+   "qilaut",
+   "schwirrholz"
+  ],
+  "stile": [],
+  "zeit": "700 bis 1600 n. Chr.",
+  "kurz": "Musik der indigenen Völker Nordamerikas mit Gesang, Trommeln und Flöten.",
+  "was": "Gesang und Trommeln bildeten die Grundlage der Musik, Rasseln und [[native-flute|Flöten]] kamen dazu. Lieder gehörten zu Zeremonien, zur Ernte und zur Liebe, manche waren nur für bestimmte Feiern bestimmt. Hunderte Völker lebten auf dem Kontinent, deshalb gab es nicht eine Musik, sondern sehr viele.",
+  "merkmale": [
+   "Gesang in der eigenen Sprache oder mit Silben ohne Wortbedeutung",
+   "Melodien oft mit drei bis fünf verschiedenen Tönen",
+   "Jedes Volk hat eigene Lieder, Tänze und Regeln dafür",
+   "Trommeln, Rasseln aus Schildkrötenpanzern, Flöten und Musikbogen"
+  ],
+  "stationen": [
+   {
+    "jahr": 769,
+    "text": "Aus dieser Zeit etwa stammen Holzflöten aus der Broken Flute Cave in Arizona, gemessen wurden 599 bis 769 n. Chr."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon durch Funde wie die Holzflöten aus Arizona und durch Berichte über Zeremonien.",
+  "quellen": [
+   {
+    "titel": "Indigenous music of North America (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Indigenous_music_of_North_America"
+   },
+   {
+    "titel": "Anasazi flute (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Anasazi_flute"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/fruehe-nordamerika.webp",
+   "titel": "Cwy turtleshell rattle",
+   "urheber": "Uyvsdi",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Cwy_turtleshell_rattle.jpg",
+   "text": "Rassel aus einem Schildkrötenpanzer, gebaut von Tommy Wildcat (Cherokee)"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "afroamerika",
+  "name": "Versklavung und Widerstand",
+  "regionen": [
+   "nordamerika"
+  ],
+  "ort": "",
+  "von": 1619,
+  "bis": 1890,
+  "instrumente": [
+   "banjo"
+  ],
+  "stile": [
+   "spiritual-gospel"
+  ],
+  "zeit": "Versklavung bis um 1890",
+  "kurz": "Lieder und Musik, die versklavte Menschen in den USA entwickelten, etwa Work Songs und Spirituals.",
+  "was": "Aus den Traditionen Westafrikas, woher die meisten Versklavten stammten, und aus europäischer Harmonik entstanden neue Formen. Work Songs halfen beim Ertragen der Arbeit und dienten der heimlichen Verständigung. [[spiritual-gospel|Spirituals]] erzählten vom Leid der Versklavung und von der Hoffnung auf Freiheit.",
+  "merkmale": [
+   "Call and Response: ein Vorsänger und ein Chor antworten einander",
+   "Versklavte Menschen durften oft keine Trommeln spielen, deshalb entstand das Patting Juba mit Klatschen und Schlagen auf den Körper",
+   "Off-Beat-Phrasierung und Polyrhythmen",
+   "Spirituals deuteten das Christentum auf eigene Weise, Gottesdienste fanden heimlich statt"
+  ],
+  "stationen": [
+   {
+    "jahr": 1739,
+    "text": "Nach dem Stono-Aufstand in South Carolina werden Herstellung und Gebrauch von Trommeln verboten."
+   },
+   {
+    "jahr": 1790,
+    "text": "Spirituals entstehen unter versklavten Menschen im Süden, Ende des 18. Jahrhunderts."
+   },
+   {
+    "jahr": 1867,
+    "text": "Die Sammlung »Slave Songs of the United States« erscheint und hält Lieder der Gullah-Geechee fest."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Lucy McKim Garrison",
+    "wer": "Mitherausgeberin der Sammlung »Slave Songs of the United States«"
+   },
+   {
+    "name": "Bessie Smith",
+    "wer": "Blues-Sängerin, deren erste Aufnahme 1923 erschien"
+   }
+  ],
+  "woher": "Wir wissen davon vor allem durch Lieder, die mündlich weitergegeben und erst spät aufgeschrieben wurden, etwa 1867 durch Abolitionisten aus dem Norden.",
+  "quellen": [
+   {
+    "titel": "African-American music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/African-American_music"
+   },
+   {
+    "titel": "Slave Songs of the United States (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Slave_Songs_of_the_United_States"
+   },
+   {
+    "titel": "Banjo (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Banjo"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/afroamerika.webp",
+   "titel": "Slave Songs of the United States (1867) title page",
+   "urheber": "William Francis Allen, Lucy McKim Garrison, Charles Pickard Ware",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Slave_Songs_of_the_United_States_(1867)_title_page.jpg",
+   "text": "»Slave Songs of the United States«, 1867: die erste gedruckte Sammlung solcher Lieder",
+   "hoch": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "jazz-zeit",
+  "name": "Blues, Jazz und Schallplatte",
+  "regionen": [
+   "nordamerika"
+  ],
+  "ort": "",
+  "von": 1890,
+  "bis": 1945,
+  "instrumente": [
+   "trompete",
+   "saxophon",
+   "klavier",
+   "schlagzeug"
+  ],
+  "stile": [
+   "blues",
+   "jazz",
+   "country"
+  ],
+  "zeit": "1890 bis 1945, Höhepunkt 1920 bis 1930",
+  "kurz": "Die Zeit der Speakeasy-Clubs, des Jazz und der ersten Schallplatten für ein schwarzes Publikum.",
+  "was": "In den 1920er-Jahren spielte man [[jazz|Jazz]] in Tanzlokalen und Speakeasies, den illegalen Bars der Prohibition. Die Bands kamen aus New Orleans, Chicago und New York, und Duke Ellington spielte im Cotton Club. Der Charleston, ein Tanz, den Afroamerikaner entwickelten, wurde bei Jugendlichen beliebt.",
+  "merkmale": [
+   "Tanzmusik mit Klavier, Klarinette, Posaune und Banjo",
+   "Race Records: Schallplatten für ein schwarzes Publikum, die getrennt verkauft wurden",
+   "Die Weltwirtschaftskrise zerstörte den Markt für diese Platten",
+   "Radio machte Jazz ab 1932 landesweit bekannt"
+  ],
+  "stationen": [
+   {
+    "jahr": 1920,
+    "text": "Mamie Smith nimmt »Crazy Blues« auf, der Titel verkauft sich im ersten Monat 75.000 Mal."
+   },
+   {
+    "jahr": 1922,
+    "text": "Die Firma Okeh prägt den Begriff »race records« für Platten, die an schwarze Käufer verkauft werden."
+   },
+   {
+    "jahr": 1927,
+    "text": "Duke Ellington erhält im Cotton Club in New York eine feste Residenz."
+   },
+   {
+    "jahr": 1932,
+    "text": "Großflächige Radioübertragungen verbreiten Jazz landesweit in den USA."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Mamie Smith",
+    "wer": "Sängerin, die 1920 als erste Afroamerikanerin Blues aufnahm"
+   },
+   {
+    "name": "Bessie Smith",
+    "wer": "Blues-Sängerin, deren erste Aufnahme 1923 erschien"
+   },
+   {
+    "name": "Duke Ellington",
+    "wer": "Bandleader und Komponist, spielte im Cotton Club in New York"
+   }
+  ],
+  "woher": "Wir wissen davon durch Schallplatten, Radioaufnahmen und Berichte über Clubs und Musiker.",
+  "quellen": [
+   {
+    "titel": "Jazz Age (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Jazz_Age"
+   },
+   {
+    "titel": "Race record (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Race_record"
+   },
+   {
+    "titel": "Blues (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Blues"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/jazz-zeit.webp",
+   "titel": "CarterAndKingJazzingOrchestra",
+   "urheber": "unbekannt, hochgeladen von OsvátA",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:CarterAndKingJazzingOrchestra.jpg",
+   "text": "Carter and King Jazzing Orchestra, um 1921"
+  },
+  "ton": {
+   "datei": "/musik/jazz-zeit.mp3",
+   "titel": "Jelly Roll Kansas City Stomps",
+   "urheber": "Jelly Roll Morton’s Red Hot Peppers",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Jelly_Roll_Kansas_City_Stomps.oga",
+   "text": "Jelly Roll Morton: »Kansas City Stomps«, 1928",
+   "ausschnitt": true
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "rock-zeit",
+  "name": "Rock, Soul und Bürgerrechte",
+  "regionen": [
+   "nordamerika"
+  ],
+  "ort": "",
+  "von": 1945,
+  "bis": 1980,
+  "instrumente": [
+   "e-gitarre",
+   "hammondorgel",
+   "synthesizer"
+  ],
+  "stile": [
+   "rock-n-roll",
+   "rock",
+   "soul-funk",
+   "minimal-music"
+  ],
+  "zeit": "Rock ’n’ Roll ab den 1950ern, Soul ab 1960",
+  "kurz": "Die Zeit, in der E-Gitarre, Soul und Protestlieder die Radios und Jugendlichen eroberten.",
+  "was": "Aus Rhythm and Blues, Gospel und Country entstand der [[rock-n-roll|Rock ’n’ Roll]], angeführt von der [[e-gitarre|E-Gitarre]]. In Detroit und Memphis klang der [[soul-funk|Soul]] mit Bläsern, Gospel-Gesang und Labels wie Motown und Stax. Die Bürgerrechtsbewegung in den USA gab der Musik politische Kraft.",
+  "merkmale": [
+   "Betonter Backbeat, meist von der Snare-Drum",
+   "Klassische Band: E-Gitarren, E-Bass und Schlagzeug",
+   "Soul: Call and Response zwischen Vorsänger und Backgroundsängern",
+   "Motown in Detroit mit Vibrafon und Streichern, Stax in Memphis mit Bläsern"
+  ],
+  "stationen": [
+   {
+    "jahr": 1951,
+    "text": "Der DJ Alan Freed spielt die Musik im Radio und verbreitet den Begriff Rock ’n’ Roll in Cleveland."
+   },
+   {
+    "jahr": 1953,
+    "text": "Todd Storz führt das Radioformat Top 40 ein."
+   },
+   {
+    "jahr": 1954,
+    "text": "In Memphis nimmt Elvis Presley »That’s All Right« auf."
+   },
+   {
+    "jahr": 1960,
+    "text": "In afroamerikanischen Gemeinden entsteht der Soul, mit Wurzeln im Gospel und im Rhythm and Blues."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Chuck Berry",
+    "wer": "Gitarrist, der die E-Gitarre ins Zentrum des Rock ’n’ Roll stellte"
+   },
+   {
+    "name": "Aretha Franklin",
+    "wer": "Soul-Sängerin, eine der bekanntesten Stimmen des Soul"
+   }
+  ],
+  "woher": "Wir wissen davon durch Schallplatten, Radiosendungen und Berichte über die Jugendkultur der Zeit.",
+  "quellen": [
+   {
+    "titel": "Rock and roll (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Rock_and_roll"
+   },
+   {
+    "titel": "Soul music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Soul_music"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/rock-zeit.webp",
+   "titel": "Stones members montage2",
+   "urheber": "Larry Rogers (1972 Jagger photo from File:Jagger-early Stones.jpg ); Machocarioca (1995 Keith Richards photo from File:KeithR2.JPG ); Catharine Anderson (October 1981 photo from File:Ron-Wood in CA.jpg ); Patrick Baumbach (2006 photo from File:Charlie Watts Hannover 19-07-2006.jpg )",
+   "lizenz": "CC BY 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Stones_members_montage2.jpg",
+   "text": "Vier Mitglieder der Rolling Stones"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "sampling-zeit",
+  "name": "Hip-Hop und Computer",
+  "regionen": [
+   "nordamerika"
+  ],
+  "ort": "",
+  "von": 1973,
+  "bis": null,
+  "instrumente": [
+   "plattenspieler",
+   "drumcomputer"
+  ],
+  "stile": [
+   "hip-hop",
+   "disco-house",
+   "techno"
+  ],
+  "zeit": "ab 1973 bis heute",
+  "kurz": "Hip-Hop entsteht in der Bronx, und Sampler verändern die Musik.",
+  "was": "[[hip-hop|Hip-Hop]] entstand 1973 in der Bronx in New York: DJs spielten Breaks von Schallplatten bei Partys auf der Straße, und Rapper sprachen dazu. Mit einem Sampler kann man kurze Klänge aufnehmen und neu zusammensetzen. Heute werden Samples meist in Computerprogrammen bearbeitet.",
+  "merkmale": [
+   "Breakbeats: Instrumentalpausen werden verlängert, indem man zwei Platten überblendet",
+   "Vier Elemente: DJing, MCing, Breakdance und Graffiti",
+   "Sampling: Wiederverwendung eines Teils einer Aufnahme",
+   "Für erkennbare Samples braucht man in Europa seit 2019 meist eine Erlaubnis"
+  ],
+  "stationen": [
+   {
+    "jahr": 1973,
+    "text": "Am 11. August beginnt DJ Kool Herc auf einer Party in der Bronx, Breaks zu verlängern."
+   },
+   {
+    "jahr": 1979,
+    "text": "Die Sugarhill Gang veröffentlicht »Rapper’s Delight«."
+   },
+   {
+    "jahr": 1988,
+    "text": "Der Sampler Akai MPC erscheint und wird zum Werkzeug vieler Produzenten."
+   },
+   {
+    "jahr": 1996,
+    "text": "Das Album »Endtroducing« von DJ Shadow besteht vollständig aus Samples."
+   }
+  ],
+  "personen": [
+   {
+    "name": "DJ Kool Herc",
+    "wer": "DJ aus der Bronx, der die Breaks verlängerte"
+   },
+   {
+    "name": "Grandmaster Flash and the Furious Five",
+    "wer": "Gruppe, die 1982 mit »The Message« bekannt wurde"
+   }
+  ],
+  "woher": "Wir wissen davon vor allem durch die Schallplatten selbst und durch Aufzeichnungen über Partys in der Bronx.",
+  "quellen": [
+   {
+    "titel": "Hip hop music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hip_hop_music"
+   },
+   {
+    "titel": "Sampling (music) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sampling_(music)"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/sampling-zeit.webp",
+   "titel": "1520 Sedwick Ave., Bronx, New York1",
+   "urheber": "Bigtimepeace",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:1520_Sedwick_Ave.,_Bronx,_New_York1.JPG",
+   "text": "1520 Sedgwick Avenue in der Bronx. Hier legte DJ Kool Herc 1973 auf"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "caral",
+  "name": "Flöten von Caral",
+  "regionen": [
+   "lateinamerika"
+  ],
+  "ort": "",
+  "von": -2600,
+  "bis": -1800,
+  "instrumente": [
+   "knochenfloete",
+   "quena"
+  ],
+  "stile": [],
+  "zeit": "etwa 2600 bis 1800 v. Chr.",
+  "kurz": "Eine frühe Stadt im heutigen Peru, in der man Flöten aus Vogelknochen fand.",
+  "was": "Die Stadt Caral lag im Supe-Tal in Peru, etwa 23 Kilometer von der Küste entfernt. Es gab Pyramiden, Plätze und ein Amphitheater. In einem Tempel fand man 32 [[knochenfloete|Flöten]] aus Kondor- und Pelikanknochen, dazu Zinken aus Hirsch- und Lamaknochen.",
+  "merkmale": [
+   "Flöten aus Kondor- und Pelikanknochen",
+   "Zinken aus Hirsch- und Lamaknochen",
+   "Die Flöten werden in der Mitte angeblasen, einige sind mit Vögeln und Affen verziert",
+   "Wozu die Instrumente genau dienten, ist unsicher"
+  ],
+  "stationen": [
+   {
+    "jahr": -2600,
+    "text": "Um diese Zeit entstehen die großen Pyramiden und Plätze von Caral."
+   },
+   {
+    "jahr": -2000,
+    "text": "Bis etwa zu dieser Zeit ist die Stadt dicht bewohnt."
+   },
+   {
+    "jahr": -1800,
+    "text": "Die Caral-Kultur geht zu Ende. Warum die Menschen fortzogen, ist nicht sicher."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon durch die Ausgrabungen der Stadt und die Instrumente, die man in einem Tempel gefunden hat.",
+  "quellen": [
+   {
+    "titel": "Caral (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Caral"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/caral.webp",
+   "titel": "Mayor Pyramid and circular enclosure. Caral, Peru",
+   "urheber": "Jon Gudorf Photography",
+   "lizenz": "CC BY-SA 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Mayor_Pyramid_and_circular_enclosure._Caral,_Peru.jpg",
+   "text": "Pyramide und runder Platz in Caral, Peru"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "maya",
+  "name": "Klassische Maya-Zeit",
+  "regionen": [
+   "lateinamerika"
+  ],
+  "ort": "",
+  "von": 250,
+  "bis": 900,
+  "instrumente": [
+   "okarina",
+   "muschelhorn",
+   "maracas"
+  ],
+  "stile": [],
+  "zeit": "250 bis 900 n. Chr.",
+  "kurz": "Die klassische Zeit der Maya, mit Trommeln, Trompeten und Okarinas bei Festen und Ritualen.",
+  "was": "Die Maya spielten Trommeln, Trompeten aus Ton und Holz, Rasseln und [[okarina|Okarinas]]. Musik begleitete Beerdigungen, Feiern und Rituale, und ohne Musik waren Theater und Tanz kaum denkbar. In Bonampak in Chiapas, Mexiko, zeigt eine Wandmalerei Musiker mit Rasseln, Trommeln und Trompeten.",
+  "merkmale": [
+   "Trompeten aus Ton (kurz) und aus Holz (deutlich länger)",
+   "Tonpfeifen und Okarinas mit bis zu fünf Tonhöhen",
+   "[[schlitztrommel|Schlitztrommeln]] und Trommeln aus Schildkrötenpanzern",
+   "Saiteninstrumente gab es in der Region nicht"
+  ],
+  "stationen": [
+   {
+    "jahr": 775,
+    "text": "Eine Wandmalerei in Bonampak zeigt ein Orchester aus zwölf Männern, darunter zwei Trompeter."
+   },
+   {
+    "jahr": 790,
+    "text": "Der König von Yaxchilan lässt in Bonampak Wandmalereien zur Einsetzung eines neuen Herrschers anfertigen."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon vor allem durch Wandmalereien, Gefäßbilder und Tonpfeifen aus Gräbern, zum Beispiel in Jaina.",
+  "quellen": [
+   {
+    "titel": "Maya music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Maya_music"
+   },
+   {
+    "titel": "Bonampak (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bonampak"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/maya.webp",
+   "titel": "Bonampak painting+contrast",
+   "urheber": "Jacob Rus",
+   "lizenz": "CC BY-SA 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Bonampak_painting%2Bcontrast.jpg",
+   "text": "Trompeter auf einer Wandmalerei in Bonampak, um 790"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "azteken-inka",
+  "name": "Mexica und Inka",
+  "regionen": [
+   "lateinamerika"
+  ],
+  "ort": "",
+  "von": 1300,
+  "bis": 1533,
+  "instrumente": [
+   "teponaztli",
+   "siku",
+   "quena",
+   "muschelhorn"
+  ],
+  "stile": [],
+  "zeit": "1300 bis 1533 n. Chr.",
+  "kurz": "Musik am Hof und in den Tempeln der Mexica (Azteken) und der Inka in den Anden.",
+  "was": "Bei den Mexica begleitete Musik fast alle Rituale, vom Tempelfest bis zum Krieg. Die beiden wichtigsten Trommeln waren das [[teponaztli|Teponaztli]], eine Schlitztrommel aus Holz, und das Huehuetl, eine Trommel, die man mit der Hand spielte. In den Anden spielte man Panflöten wie die [[siku|Siku]] und die [[quena|Quena]].",
+  "merkmale": [
+   "Keine Saiteninstrumente, dafür Trommeln, Rasseln, Muscheltrompeten und Pfeifen",
+   "Auf rituelle Klagen folgten Gesang, Instrumentenspiel und Tanz, Tempo und Tonhöhe stiegen allmählich",
+   "Im Heer hatte jedes Regiment eine Kapelle, Trommeln und Muscheln gaben Signale",
+   "In den Anden nutzt man oft Tonleitern mit drei oder fünf Tönen"
+  ],
+  "stationen": [
+   {
+    "jahr": 1500,
+    "text": "Im 16. Jahrhundert entstehen Codices mit Liedtexten der Mexica, etwa die Cantares Mexicanos."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Bernal Díaz",
+    "wer": "spanischer Chronist, der die Trommelmusik der Mexica abfällig beschrieb"
+   }
+  ],
+  "woher": "Wir wissen davon durch Instrumente aus Ausgrabungen, Codices mit Liedtexten und Berichte spanischer Chronisten.",
+  "quellen": [
+   {
+    "titel": "Aztec music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Aztec_music"
+   },
+   {
+    "titel": "Teponaztli (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Teponaztli"
+   },
+   {
+    "titel": "Music of Peru (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Peru"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/azteken-inka.webp",
+   "titel": "Aztec drums, Florentine Codex.",
+   "urheber": "unbekannt, hochgeladen von Madman2001",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Aztec_drums,_Florentine_Codex..jpg",
+   "text": "Trommler im Codex Florentinus, 16. Jahrhundert"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "kolonialbarock",
+  "name": "Kolonialzeit: Kathedralen und Mission",
+  "regionen": [
+   "lateinamerika"
+  ],
+  "ort": "",
+  "von": 1521,
+  "bis": 1810,
+  "instrumente": [
+   "orgel",
+   "harfe",
+   "charango",
+   "marimba"
+  ],
+  "stile": [
+   "huayno"
+  ],
+  "zeit": "1521 bis 1810 n. Chr.",
+  "kurz": "Die Kolonialzeit in Lateinamerika, in der Kathedralenchöre und Missionsmusik entstanden.",
+  "was": "Spanische Missionare brachten den Choralgesang und die Mehrstimmigkeit nach Mexiko, und indigene Musiker lernten das schnell. Bis Ende des 16. Jahrhunderts hatten große Kathedralen wie in Mexiko-Stadt und Puebla eigene Chöre und Orchester. In den Jesuitenmissionen von Chiquitos in Bolivien stellte man sogar [[orgel|Orgeln]] und [[harfe|Harfen]] selbst her.",
+  "merkmale": [
+   "Geistliche Musik: Messen, Motetten, Psalmen und Villancicos",
+   "Villancicos auf Nahuatl und in anderen indigenen Sprachen",
+   "In Chiquitos baute man Violinen, Harfen, Flöten und Orgeln selbst",
+   "Eine sechsregistrige Orgel wurde aus Potosí rund 1000 Kilometer weit nach Santa Ana gebracht"
+  ],
+  "stationen": [
+   {
+    "jahr": 1568,
+    "text": "Jesuiten kommen in das Vizekönigreich Peru."
+   },
+   {
+    "jahr": 1691,
+    "text": "Mit San Xavier entsteht die erste Mission der Chiquitania, bis 1760 folgen elf weitere."
+   },
+   {
+    "jahr": 1767,
+    "text": "Der Jesuitenorden wird aus den spanischen Gebieten vertrieben, danach geht die Bevölkerung stark zurück."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Martin Schmid",
+    "wer": "Schweizer Priester und Komponist, der in Chiquitos Chöre und Orchester aufbaute"
+   },
+   {
+    "name": "Juan Pérez Bocanegra",
+    "wer": "Priester, druckte 1631 das Lied »Hanacpachap cussicuinin«. Wer es komponierte, ist unsicher"
+   },
+   {
+    "name": "Manuel de Sumaya",
+    "wer": "erster in Mexiko geborener Maestro de capilla, schrieb 1711 die Oper »La Partenope«"
+   }
+  ],
+  "woher": "Wir wissen davon durch erhaltene Noten, Kirchen und Instrumente sowie Berichte von Reisenden wie Alcide d'Orbigny von 1831.",
+  "quellen": [
+   {
+    "titel": "Music in Colonial Mexico (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_in_Colonial_Mexico"
+   },
+   {
+    "titel": "Jesuit Missions of Chiquitos (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Jesuit_Missions_of_Chiquitos"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/kolonialbarock.webp",
+   "titel": "Concepcion church",
+   "urheber": "Bamse",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Concepcion_church.JPG",
+   "text": "Jesuitenkirche in Concepción, Bolivien"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "radio-latein",
+  "name": "Tango, Samba, Son: Tanz und Radio",
+  "regionen": [
+   "lateinamerika"
+  ],
+  "ort": "",
+  "von": 1880,
+  "bis": 1960,
+  "instrumente": [
+   "bandoneon",
+   "claves",
+   "bongos",
+   "surdo"
+  ],
+  "stile": [
+   "tango",
+   "samba",
+   "son-salsa",
+   "rumba",
+   "mariachi"
+  ],
+  "zeit": "1880 bis 1960 n. Chr.",
+  "kurz": "Tanz- und Radiomusik aus Argentinien, Brasilien und Kuba: Tango, Samba und Son.",
+  "was": "Der [[tango|Tango]] entstand bei europäischen Einwanderern in Buenos Aires und Montevideo, mit Bandoneón und Geige. Der [[samba|Samba]] wurde in Rio de Janeiro zum Karnevalsrhythmus mit Surdo und Cuíca, und der [[son-salsa|Son]] entstand im Osten Kubas aus spanischen und afrikanischen Wurzeln. Das Radio half dem Samba und dem Son, sich in den 1920er- und 1930er-Jahren weit zu verbreiten.",
+  "merkmale": [
+   "Tango: meist 2/4 oder 4/4, das Ensemble heißt orquesta típica",
+   "Samba: Pandeiro, Cuíca, Tamborim, Ganzá und Surdo",
+   "Son: Clave-Rhythmus und Call and Response",
+   "1929 fand der erste Wettbewerb der Samba-Schulen statt, danach waren Blasinstrumente bei den Umzügen verboten"
+  ],
+  "stationen": [
+   {
+    "jahr": 1917,
+    "text": "Das Lied »Pelo Telefone« entsteht in Rio de Janeiro und gilt als Gründungswerk des Sambas."
+   },
+   {
+    "jahr": 1922,
+    "text": "Mit dem Radio wächst die Beliebtheit des Son in Kuba."
+   },
+   {
+    "jahr": 1929,
+    "text": "In Rio de Janeiro findet der erste Wettbewerb zwischen Samba-Schulen statt."
+   },
+   {
+    "jahr": 1932,
+    "text": "Ein Dekret der Regierung Vargas erlaubt Werbung im Radio, der Samba wird Hauptattraktion des Programms."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Carlos Gardel",
+    "wer": "Tangosänger, der in den 1920er-Jahren den tango canción mitprägte und durch Filme bekannt wurde"
+   },
+   {
+    "name": "Ismael Silva",
+    "wer": "Mitgründer der Samba-Schulen im Viertel Estácio in Rio de Janeiro"
+   },
+   {
+    "name": "María Teresa Vera",
+    "wer": "Musikerin im Sexteto Occidente auf Kuba"
+   }
+  ],
+  "woher": "Wir wissen davon durch Schallplatten, Radioprogramme und Berichte über Karneval und Tanzlokale.",
+  "quellen": [
+   {
+    "titel": "Tango music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tango_music"
+   },
+   {
+    "titel": "Samba (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Samba"
+   },
+   {
+    "titel": "Son cubano (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Son_cubano"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/radio-latein.webp",
+   "titel": "Carlos Balpreda tocando la batería en la orquesta típica de Tango De Genaro, 1938",
+   "urheber": "Loli2007",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Carlos_Balpreda_tocando_la_bater%C3%ADa_en_la_orquesta_t%C3%ADpica_de_Tango_De_Genaro,_1938.jpg",
+   "text": "Tango-Orchester in Buenos Aires, 1938"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "latein-heute",
+  "name": "Von Bossa Nova bis Reggaetón",
+  "regionen": [
+   "lateinamerika"
+  ],
+  "ort": "",
+  "von": 1958,
+  "bis": null,
+  "instrumente": [
+   "steelpan",
+   "charango"
+  ],
+  "stile": [
+   "bossa-nova",
+   "reggae",
+   "reggaeton",
+   "cumbia"
+  ],
+  "zeit": "ab 1958 bis heute",
+  "kurz": "Moderne Musik Lateinamerikas: Bossa Nova, Protestlieder der Nueva Canción und Reggaetón.",
+  "was": "Der [[bossa-nova|Bossa Nova]] entstand Ende der 1950er-Jahre in Rio de Janeiro, mit leiser Gitarre und zurückhaltendem Gesang. Die Nueva Canción war eine linke Bewegung, die von Armut, Ungerechtigkeit und Menschenrechten sang. Der [[reggaeton|Reggaetón]] entstand Ende der 1980er-Jahre in Panama und wurde in Puerto Rico zu einem eigenen Genre.",
+  "merkmale": [
+   "Bossa Nova: Nylonsaiten-Gitarre, mit den Fingern gespielt, Samba-Rhythmus ohne Swing",
+   "Nueva Canción: Gitarre, Charango, Quena und Cajón",
+   "Reggaetón: der Dembow-Rhythmus stammt aus dem jamaikanischen Dancehall",
+   "Nach dem Putsch 1973 in Chile wurden Aufnahmen der Nueva Canción beschlagnahmt und verboten"
+  ],
+  "stationen": [
+   {
+    "jahr": 1958,
+    "text": "Der Bossa Nova entsteht im Stadtteil Zona Sul von Rio de Janeiro, mit dem Gitarrenstil von João Gilberto."
+   },
+   {
+    "jahr": 1962,
+    "text": "Der Bossa Nova wird in der Carnegie Hall in New York vorgestellt."
+   },
+   {
+    "jahr": 1973,
+    "text": "Nach dem Militärputsch unter Pinochet werden Aufnahmen der Nueva Canción beschlagnahmt, viele Künstler gehen ins Exil."
+   },
+   {
+    "jahr": 2004,
+    "text": "Mit »Gasolina« von Daddy Yankee gelingt dem Reggaetón der internationale Durchbruch."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Violeta Parra",
+    "wer": "Chilenin, die ab 1952 rund 3.000 Lieder bäuerlichen Ursprungs sammelte"
+   },
+   {
+    "name": "Mercedes Sosa",
+    "wer": "argentinische Sängerin, eine der frühen Stimmen der Nueva Canción"
+   },
+   {
+    "name": "Antônio Carlos Jobim",
+    "wer": "Komponist, der die Harmonien des Bossa Nova prägte"
+   }
+  ],
+  "woher": "Wir wissen davon durch Schallplatten, Konzertberichte und die Liedtexte der Künstler selbst.",
+  "quellen": [
+   {
+    "titel": "Bossa nova (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bossa_nova"
+   },
+   {
+    "titel": "Nueva canción (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Nueva_canción"
+   },
+   {
+    "titel": "Reggaeton (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Reggaeton"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/latein-heute.webp",
+   "titel": "J Balvin - Ay Vamos - Festival de Viña del Mar 2017 (4)",
+   "urheber": "festivaldevinachile",
+   "lizenz": "CC BY 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:J_Balvin_-_Ay_Vamos_-_Festival_de_Vi%C3%B1a_del_Mar_2017_(4).jpg",
+   "text": "J Balvin beim Festival in Viña del Mar, 2017"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "songlines",
+  "name": "Gesänge des Landes",
+  "regionen": [
+   "ozeanien"
+  ],
+  "ort": "",
+  "von": -3000,
+  "bis": 1788,
+  "instrumente": [
+   "klanghoelzer",
+   "didgeridoo",
+   "schwirrholz"
+  ],
+  "stile": [
+   "manikay"
+  ],
+  "zeit": "seit alter Zeit bis heute",
+  "kurz": "Lieder, die Wege durch das Land beschreiben und von Generation zu Generation weitergegeben werden.",
+  "was": "Songlines sind Pfade durch das Land, manchmal auch durch den Himmel, die Schöpferwesen in der Schöpfungszeit gegangen sind, die oft Traumzeit genannt wird. Die Wege stecken in Liedern, Geschichten, Tänzen und Bildern. Wer die Lieder kennt, findet mit ihrer Hilfe Landmarken, Wasserstellen und Orte für Zeremonien, etwa bei den [[manikay|Manikay]]-Liedern der Yolŋu.",
+  "merkmale": [
+   "Die Lieder beschreiben Landmarken, Wasserstellen und natürliche Erscheinungen",
+   "Eine Route kann wenige Kilometer lang sein oder über 3.500 Kilometer reichen",
+   "Melodie und Rhythmus zählen mehr als die Sprache, weil eine Route mehrere Sprachgruppen durchquert",
+   "Manche Lieder müssen ständig gesungen werden, damit das Land lebendig bleibt"
+  ],
+  "stationen": [
+   {
+    "jahr": 1788,
+    "text": "Mit der Kolonisierung ab 1788 verändert sich die Musik der Aborigines, bald darauf werden Lieder aufgeschrieben."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Margo Neale",
+    "wer": "Autorin, die Songlines als Pfade des Wissens beschreibt"
+   }
+  ],
+  "woher": "Wir wissen davon durch Lieder und Geschichten, die in Familien weitergegeben werden, und durch Transkriptionen, deren erste 1793 in London erschien.",
+  "quellen": [
+   {
+    "titel": "Songline (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Songline"
+   },
+   {
+    "titel": "Indigenous music of Australia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Indigenous_music_of_Australia"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/songlines.webp",
+   "titel": "Didgeridu and clap sticks",
+   "urheber": "Owen65",
+   "lizenz": "CC BY-SA 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Didgeridu_and_clap_sticks.jpg",
+   "text": "Tanzgruppe One Mob Different Country mit Didgeridoo und Klanghölzern, 2013"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "polynesien",
+  "name": "Besiedlung Polynesiens",
+  "regionen": [
+   "ozeanien"
+  ],
+  "ort": "",
+  "von": -1000,
+  "bis": 1770,
+  "instrumente": [
+   "pahu",
+   "nasenfloete",
+   "muschelhorn",
+   "schlitztrommel"
+  ],
+  "stile": [
+   "hula",
+   "haka-waiata"
+  ],
+  "zeit": "um 1000 v. Chr. bis 1770",
+  "kurz": "Die Besiedlung der Inseln im Pazifik, bei der Wissen oft in Liedern weitergegeben wurde.",
+  "was": "Die Seefahrer, die Polynesien besiedelten, navigierten ohne Instrumente nach Sternen, Dünung und Vogelflügen. Ihr Wissen gaben Meister oft als Lied an Lehrlinge weiter. Musik war eng mit Tanz und mündlicher Überlieferung verbunden, und auf Tonga spielte man die [[nasenfloete|Nasenflöte]].",
+  "merkmale": [
+   "Orientierung nach Sternen, Dünung, Seeschwalben und Lichtreflexen am Himmel",
+   "Gesang als Lernmittel, Navigationswissen wurde oft als Lied weitergegeben",
+   "Jede Insel hatte eine Navigatorengilde mit hohem Ansehen",
+   "Holztrommeln, Nasenflöten und Muschelhörner begleiten Tänze und Feste"
+  ],
+  "stationen": [
+   {
+    "jahr": -1000,
+    "text": "Die Lapita-Kultur hat sich um 1000 v. Chr. bis nach Tonga und Samoa ausgebreitet."
+   },
+   {
+    "jahr": 1000,
+    "text": "Um diese Zeit besiedeln Seefahrer die Cook-Inseln, später auch Hawaii, Rapa Nui und Aotearoa."
+   },
+   {
+    "jahr": 1500,
+    "text": "Fast alle bewohnbaren Inseln Polynesiens sind besiedelt, jede mit eigenen Tänzen und Gesängen."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon durch Keramik und Gräber, durch Sprachvergleiche und durch mündlich überlieferte Navigationslieder.",
+  "quellen": [
+   {
+    "titel": "Lapita culture (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Lapita_culture"
+   },
+   {
+    "titel": "Music of Polynesia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Polynesia"
+   },
+   {
+    "titel": "Polynesian navigation (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Polynesian_navigation"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/polynesien.webp",
+   "titel": "Hokule'aSailing2009",
+   "urheber": "HongKongHuey",
+   "lizenz": "CC BY 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/2.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:Hokule%27aSailing2009.jpg",
+   "text": "Das Doppelrumpfkanu Hōkūleʻa vor Honolulu, gebaut nach alten Vorbildern"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "kontakt-ozeanien",
+  "name": "Mission, Kolonien und neue Klänge",
+  "regionen": [
+   "ozeanien"
+  ],
+  "ort": "",
+  "von": 1770,
+  "bis": 1970,
+  "instrumente": [
+   "ukulele",
+   "steel-guitar"
+  ],
+  "stile": [
+   "hula"
+  ],
+  "zeit": "1770 bis 1970 n. Chr.",
+  "kurz": "Missionare und Einwanderer brachten Hymnen, Gitarren und Ukulelen in den Pazifik.",
+  "was": "Ab 1778 kamen europäische Einflüsse nach Hawaii, und Missionare brachten Hymnen in die Gesänge. Viehhirten aus Mexiko brachten vermutlich die Gitarre, und portugiesische Einwanderer die Vorläuferin der [[ukulele|Ukulele]] mit. Um 1889 erfand Joseph Kekuku die [[steel-guitar|Steel Guitar]], indem er eine Stahlklinge über die Saiten gleiten ließ.",
+  "merkmale": [
+   "Himene auf Tahiti: Frauen singen die Melodie, Männer eine tiefe, rhythmische Gegenstimme",
+   "Die Hymnen der Missionare wurden mit Blaskapellen zu einem Teil der Musikkultur",
+   "Einheimische Musikgenres wurden zurückgedrängt und teils verboten",
+   "Die Steel Guitar kam später auch in die Country-Musik"
+  ],
+  "stationen": [
+   {
+    "jahr": 1778,
+    "text": "Europäische Einflüsse erreichen Hawaii, die Musik verändert sich."
+   },
+   {
+    "jahr": 1790,
+    "text": "Christliche Missionare kommen erstmals nach Polynesien und führen Hymnen und Kirchenmusik ein."
+   },
+   {
+    "jahr": 1879,
+    "text": "Portugiesische Einwanderer aus Madeira kommen mit der Ravenscrag nach Hawaii."
+   },
+   {
+    "jahr": 1889,
+    "text": "Joseph Kekuku beginnt, mit einer Stahlklinge auf der Gitarre zu spielen, und erfindet die Steel Guitar."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Joseph Kekuku",
+    "wer": "Musiker aus Hawaii, der die Steel Guitar erfand"
+   },
+   {
+    "name": "Augusto Dias",
+    "wer": "portugiesischer Einwanderer und Pionier der Ukulele in Hawaii"
+   }
+  ],
+  "woher": "Wir wissen davon durch Berichte über Missionare und über die Einwanderer, die Instrumente mitbrachten.",
+  "quellen": [
+   {
+    "titel": "Music of Hawaii (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Hawaii"
+   },
+   {
+    "titel": "Himene (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Himene"
+   },
+   {
+    "titel": "Music of Polynesia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Polynesia"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/kontakt-ozeanien.webp",
+   "titel": "Bird of Paradise Ad",
+   "urheber": "Goodwin's Weekly : a thinking paper for thinking people, December 30, 1916",
+   "lizenz": "gemeinfrei",
+   "seite": "https://commons.wikimedia.org/wiki/File:Bird_of_Paradise_Ad.jpg",
+   "text": "Werbung für »The Bird of Paradise«. Das Stück machte ab 1912 hawaiische Musik in den USA bekannt"
+  }
+ },
+ {
+  "art": "epoche",
+  "id": "ozeanien-heute",
+  "name": "Rückkehr der Stimmen",
+  "regionen": [
+   "ozeanien"
+  ],
+  "ort": "",
+  "von": 1970,
+  "bis": null,
+  "instrumente": [
+   "didgeridoo",
+   "putorino"
+  ],
+  "stile": [
+   "manikay",
+   "haka-waiata",
+   "hula"
+  ],
+  "zeit": "ab 1970 bis heute",
+  "kurz": "Die Musik der indigenen Völker Ozeaniens kehrt zurück, mit Didgeridoo, Pūtōrino und Hula.",
+  "was": "In Australien verbindet die Band Yothu Yindi Gesang der Yolŋu mit Rock und Pop, und das [[didgeridoo|Didgeridoo]] steht neben Gitarren. Die Māori spielen wieder die [[putorino|Pūtōrino]] und andere Taonga Pūoro. Auf Hawaii erlebte der [[hula|Hula]] in den 1970er-Jahren eine Blüte, zusammen mit neuem Interesse an Slack-Key-Gitarre.",
+  "merkmale": [
+   "Yolŋu-Lieder werden mit Rock, Pop und Didgeridoo verbunden",
+   "Taonga Pūoro: Flöten wie Kōauau und Nguru, Muschelhorn und Schwirrinstrument",
+   "Hawaii: Slack-Key-Gitarre und die Gruppe Olomana",
+   "Der Hula kennt die ältere Form Kahiko und die moderne Form ʻAuana"
+  ],
+  "stationen": [
+   {
+    "jahr": 1975,
+    "text": "Die Polynesian Voyaging Society baut die Hōkūleʻa, einen Nachbau eines antiken Auslegerkanus."
+   },
+   {
+    "jahr": 1986,
+    "text": "Die Band Yothu Yindi entsteht aus einer Rockband und einer Folkgruppe aus Yirrkala in Arnhem Land."
+   },
+   {
+    "jahr": 1991,
+    "text": "Das Lied »Treaty« erreicht Platz 11 der australischen Singlecharts."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Mandawuy Yunupingu",
+    "wer": "langjähriger Leadsänger von Yothu Yindi, starb 2013"
+   },
+   {
+    "name": "Ben Finney",
+    "wer": "Erbauer und erster Navigator der Hōkūleʻa"
+   }
+  ],
+  "woher": "Wir wissen davon durch Schallplatten wie »Tribal Voice« von 1991 und durch Berichte über das Merrie Monarch Festival, das 1964 gegründet wurde.",
+  "quellen": [
+   {
+    "titel": "Yothu Yindi (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Yothu_Yindi"
+   },
+   {
+    "titel": "Taonga pūoro (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Taonga_pūoro"
+   },
+   {
+    "titel": "Hawaiian Renaissance (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hawaiian_Renaissance"
+   }
+  ],
+  "bild": {
+   "datei": "/musik/ozeanien-heute.webp",
+   "titel": "201000 - Opening Ceremony Yothu Yindi perform 3 - 3b - 2000 Sydney opening ceremony photo",
+   "urheber": "Sport the library",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "seite": "https://commons.wikimedia.org/wiki/File:201000_-_Opening_Ceremony_Yothu_Yindi_perform_3_-_3b_-_2000_Sydney_opening_ceremony_photo.jpg",
+   "text": "Yothu Yindi bei der Eröffnung der Paralympics in Sydney, 2000"
+  }
+ }
+]

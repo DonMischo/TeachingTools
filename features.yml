@@ -408,6 +408,14 @@ simulationen:
       - 'Blatt »SQL«: acht Aufgaben und ein freies Feld; eigene Abfragemaschine (lib/akte/sql) mit deutschen Fehlermeldungen samt Stelle, nichts Getipptes wird als Code ausgeführt'
       - 'Blatt »Anonym?«: sich mit sechs harmlosen Angaben in einer Liste ohne Namen wiederfinden, danach die Liste schützen (gröber, weglassen, k-Anonymität ab 5); die Angaben bleiben im Browser und werden weder gespeichert noch gemeldet'
       - 'Mit Maus, Finger und Tastatur, auch auf dem Handy; der Stand wandert mit dem Konto; Lexi-Rundgang je Blatt; Sitzungsstand fürs Dashboard; läuft offline in der Datei zum Mitnehmen'
+  - id: musik
+    name: "Musik-Kompendium"
+    kann:
+      - 180 Instrumente, 88 Musikrichtungen und 59 Epochen aus zehn Weltregionen mit Bildern und freien Aufnahmen (Urheber, Lizenz und Fundstelle an jedem Medium)
+      - Instrumente filtern - »Was schwingt?« (Hornbostel-Sachs in Alltagssprache), Spielart, Region, Suche, nur mit Aufnahme; Weltkarte und Bildwand zeigen dieselbe Auswahl
+      - Richtungen nach Region, Suche und Instrument filtern; Zeitstrahl der Epochen je Region mit Jahresregler »Was war zugleich?«
+      - Querverweise öffnen Einträge im Pop-up, auch ineinander, mit Rückweg (auch Zurück-Taste) und teilbarer Adresse (#kora)
+      - Harmonie-Labor - zwei Töne mit Rauheitskurve und Schwebung, Obertöne mischen, Akkorde und Spannung, Leitern und Stimmungen der Welt (Slendro, Pelog, Rast, Thai), eigenes Hörurteil gegen Lehrbücher von 1250 und 1850
   - id: tippfehler
     name: "Tippfehler"
     kann:

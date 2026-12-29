@@ -1,0 +1,354 @@
+{
+ "blockfloete": {
+  "auch": [
+   "Schnabelflöte",
+   "Recorder"
+  ],
+  "jahr": 1320,
+  "seit": "seit dem frühen 14. Jahrhundert belegt",
+  "kurz": "Eine Flöte mit Schnabel, die man vorn anbläst, mit sieben Grifflöchern vorn und einem Daumenloch hinten.",
+  "was": "Die Blockflöte hat vorn sieben Grifflöcher und hinten ein Daumenloch. Früher war sie meist aus Holz wie Buchsbaum, heute gibt es auch Kunststoff. Es gibt sie vom winzigen Sopranino bis zur großen Bassflöte, und viele Kinder lernen mit ihr das erste Musizieren.",
+  "klang": "Ein Luftstrom aus dem Windkanal trifft auf die scharfe Anblaskante und bringt die Luft im Inneren zum Schwingen. Offene Löcher machen den Ton höher, geschlossene tiefer. Wer das Mittelstück herauszieht, stimmt tiefer, siehe [[stimmung|Stimmung]].",
+  "geschichte": "Die Blockflöte war im Mittelalter schon bekannt, der englische Name »recorder« ist 1388 belegt. Im 16. Jahrhundert gab es erste Lehrbücher, etwa von Agricola (1529). Um 1750 verdrängte die [[querfloete|Querflöte]] sie weitgehend, bis sie im 20. Jahrhundert wiederentdeckt wurde.",
+  "hoer": "Achte auf den weichen, luftigen Klang, der entsteht, wenn der Luftstrom an der Kante bricht.",
+  "verwandt": [
+   "querfloete"
+  ],
+  "quellen": [
+   {
+    "titel": "Recorder (musical instrument) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Recorder_(musical_instrument)"
+   },
+   {
+    "titel": "Blockflöte (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Blockflöte"
+   }
+  ]
+ },
+ "querfloete": {
+  "auch": [
+   "Traversflöte"
+  ],
+  "jahr": 1847,
+  "seit": "seit 1847 in der heutigen Bauform",
+  "kurz": "Eine Flöte aus Metall, die man seitlich anbläst und die mit Klappen gespielt wird.",
+  "was": "Die Querflöte wird waagerecht gehalten und seitlich am Kopfstück angeblasen. Ihre Tonlöcher öffnet und schließt man mit Klappen, je nach Bauart sind es etwa 13 bis 16. Meist besteht sie aus Silber oder Neusilber, früher oft aus Holz wie Grenadill. Im Orchester sitzt sie mit der [[oboe|Oboe]] und dem [[fagott|Fagott]] in der Holzbläser-Gruppe.",
+  "klang": "Der Spieler bläst einen Luftstrom über das Anblasloch, und die Lippenplatte lenkt ihn. Richtung und Stärke des Luftstroms bestimmen Tonhöhe und Klangfarbe. Die Klappen verändern die Länge der schwingenden Luftsäule. Anders als bei der [[blockfloete|Blockflöte]] gibt es hier keinen Schnabel.",
+  "geschichte": "Im 2. oder 1. Jahrhundert v. Chr. zeigten etruskische Reliefs schon querhaltende Flöten. Im Mittelalter war sie in Europa zeitweise kaum gebräuchlich, ab etwa 1470 spielte sie vor allem beim Militär. Im Barock wurde sie zum Soloinstrument. Um 1750 verdrängte sie die [[blockfloete|Blockflöte]] weitgehend, und 1847 setzte Theobald Böhm sein Klappensystem durch, auf dem fast alle modernen Querflöten beruhen.",
+  "hoer": "Achte darauf, wie sich der Klang ändert, wenn der Spieler die Luft oder den Ansatz der Lippen anders führt.",
+  "verwandt": [
+   "blockfloete"
+  ],
+  "quellen": [
+   {
+    "titel": "Western concert flute (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Western_concert_flute"
+   },
+   {
+    "titel": "Querflöte (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Querflöte"
+   }
+  ]
+ },
+ "aulos": {
+  "auch": [
+   "Tibia (bei den Römern)"
+  ],
+  "jahr": -700,
+  "seit": "ab dem 7. Jahrhundert v. Chr. belegt",
+  "kurz": "Ein antikes griechisches Blasinstrument mit meist zwei Rohren, die mit einem Doppelrohrblatt angeblasen werden.",
+  "was": "Der Aulos bestand meist aus zwei getrennten Melodierohren, die man V-förmig hielt. Die Rohre waren etwa 30 bis 55 Zentimeter lang und hatten anfangs fünf Grifflöcher, später bis zu 16 oder 18. Ein Riemengeschirr, die Phorbeia, stützte die Wangen. Er klang ähnlich wie eine [[oboe|Oboe]] und begleitete Feste, Theater und Opfer.",
+  "klang": "Das Doppelrohrblatt schwingt zwischen den Lippen, und die Grifflöcher machen die schwingende Luftsäule kürzer oder länger. So ändert sich die Tonhöhe. Antike Quellen beschreiben den Klang als eindringlich und drängend. Mit seinem Bordun ähnelte er einem [[dudelsack|Dudelsack]].",
+  "geschichte": "Die ältesten Funde sind Figuren aus der Kykladenkultur um 2600 v. Chr. Ab dem späten 5. Jahrhundert v. Chr. waren Aulos-Spieler in Griechenland meist Berufsmusiker, oft auch versklavte Menschen. Die Römer nannten ihn tibia. Im [[altaegypten|Alten Ägypten]] hieß ein verwandtes Instrument memet.",
+  "hoer": "Achte auf den durchdringenden, drängenden Klang der beiden Rohre, die zusammen spielen.",
+  "verwandt": [
+   "oboe",
+   "dudelsack"
+  ],
+  "quellen": [
+   {
+    "titel": "Aulos (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Aulos"
+   },
+   {
+    "titel": "Aulos (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Aulos"
+   }
+  ]
+ },
+ "oboe": {
+  "auch": [
+   "Hautbois"
+  ],
+  "jahr": 1660,
+  "seit": "seit etwa 1660 belegt",
+  "kurz": "Ein Holzblasinstrument mit einem Doppelrohrblatt, das einen hellen und durchdringenden Ton hat.",
+  "was": "Die Oboe ist etwa 65 Zentimeter lang und hat eine konische Bohrung und einen ausgestellten Schalltrichter. Sie ist meist aus Grenadilla oder Buchsbaum gefertigt, die Klappen aus Neusilber. Der Oboist stellt sein Rohrblatt oft selbst aus Pfahlrohr her. Im Orchester ist sie neben der [[querfloete|Querflöte]] und dem Fagott die erste Holzbläserin.",
+  "klang": "Zwei dünne Rohrblätter schwingen gegeneinander, wenn der Spieler mit genug Druck bläst. Die Luftsäule im Körper bildet dann eine stehende Welle. Anders als die [[klarinette|Klarinette]] überbläst die Oboe in die Oktave. Feinere Korrekturen der Tonhöhe nimmt der Oboist am Rohrblatt vor.",
+  "geschichte": "Die Oboe entstand im 17. Jahrhundert aus der mittelalterlichen Schalmei. Ihr Name kommt vom französischen Wort hautbois, das so viel wie »hohes Holz« heißt. Seit dem [[barock|Barock]] gehört sie fest zum Orchester, und der Oboist gibt den Stimmton a' vor.",
+  "hoer": "Achte darauf, wie der Oboist mit seinem Ton das ganze Orchester auf den Stimmton a' einstimmt.",
+  "verwandt": [
+   "klarinette",
+   "fagott",
+   "aulos"
+  ],
+  "quellen": [
+   {
+    "titel": "Oboe (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Oboe"
+   },
+   {
+    "titel": "Oboe (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Oboe"
+   }
+  ]
+ },
+ "klarinette": {
+  "auch": [],
+  "jahr": 1700,
+  "seit": "um 1700 entwickelt",
+  "kurz": "Ein Holzblasinstrument mit einfachem Rohrblatt, dessen Ton sich in drei Register teilt, tief, mittel und hoch.",
+  "was": "Die Klarinette hat ein einfaches Rohrblatt, das mit einer Schraube am Mundstück befestigt ist. Die B-Klarinette ist etwa 66 Zentimeter lang, besteht aus fünf Teilen und hat meist einen Korpus aus Grenadillholz. Mit dem Rohrblatt ähnelt sie dem [[saxophon|Saxofon]]. Mozart schrieb 1789 und 1791 ein Klarinettenquintett und ein Klarinettenkonzert.",
+  "klang": "Das Blatt schwingt gegen das Mundstück, und die Druckwellen laufen in der Röhre hin und her. Grifflöcher und Klappen verändern die schwingende Luftsäule. Eine Registerklappe wechselt vom tiefen Chalumeau- ins hohe Clarion-Register. Im Unterschied zur [[oboe|Oboe]] überbläst die Klarinette in die Duodezime.",
+  "geschichte": "Johann Christoph Denner aus Nürnberg ergänzte um 1700 ein älteres Instrument, das Chalumeau, um Klappen und machte daraus die Klarinette. Um 1750 setzte sie sich im Orchester durch. Zwischen 1839 und 1843 übertrugen Klosé und Buffet das Böhm-System auf sie. Das Instrument gehört zur Epoche der [[klassik|Klassik]].",
+  "hoer": "Achte auf die dunklen, tiefen Töne im Chalumeau-Register, die sich deutlich vom hellen Klang der hohen Lagen unterscheiden.",
+  "verwandt": [
+   "saxophon",
+   "oboe"
+  ],
+  "quellen": [
+   {
+    "titel": "Clarinet (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Clarinet"
+   },
+   {
+    "titel": "Klarinette (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Klarinette"
+   }
+  ]
+ },
+ "fagott": {
+  "auch": [
+   "Bassoon"
+  ],
+  "jahr": 1650,
+  "seit": "um 1650 als Instrument aus mehreren Teilen",
+  "kurz": "Ein tiefes Holzblasinstrument mit Doppelrohrblatt, dessen lange Röhre zweimal gefaltet ist.",
+  "was": "Das Fagott ist etwa 1,35 Meter hoch, doch seine Röhre ist rund 2,55 Meter lang, weil sie im Stiefel zurückgeführt wird. Es besteht aus mehreren Teilen, meist aus Ahornholz, und die Klappen bedient man mit Fingern und Daumen. Wie bei der [[oboe|Oboe]] schwingt ein Doppelrohrblatt. Es spielt im Orchester die tiefen Stimmen und reicht über etwa drei Oktaven.",
+  "klang": "Das Doppelrohrblatt aus Pfahlrohr schwingt zwischen den Lippen, und die Luft läuft durch die lange Röhre. Anders als bei der [[klarinette|Klarinette]], die ein einfaches Rohrblatt hat, schwingen hier zwei Blätter gegeneinander. Der Spieler fertigt das Blatt oft selbst, und es hält je nach Nutzung drei bis zehn Wochen.",
+  "geschichte": "Vorläufer war der Dulzian mit konischer Bohrung im 16. Jahrhundert. Um die Mitte des 17. Jahrhunderts baute man das Fagott aus mehreren Teilen. Johann Adam Heckel formte die Bauweise im 19. Jahrhundert neu, und sein Heckel-System ist heute weltweit am verbreitetsten. Mit Mozart und Beethoven wurde das Fagott zum Melodieinstrument der [[klassik|Klassik]].",
+  "hoer": "Achte auf die tiefen, brummenden Töne, mit denen das Fagott oft den Bass unter die anderen Stimmen legt.",
+  "verwandt": [
+   "oboe",
+   "klarinette"
+  ],
+  "quellen": [
+   {
+    "titel": "Bassoon (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bassoon"
+   },
+   {
+    "titel": "Fagott (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Fagott"
+   }
+  ]
+ },
+ "saxophon": {
+  "auch": [
+   "Saxophon"
+  ],
+  "jahr": 1846,
+  "seit": "seit 1846 patentiert",
+  "kurz": "Ein Blasinstrument aus Messing mit einem einzelnen Rohrblatt und einem gebogenen Hals.",
+  "was": "Das Saxofon besteht meist aus Messing, ist aber ein Holzblasinstrument, weil ein einzelnes Rohrblatt schwingt. Es gibt viele Größen, vom Sopranino bis zum Subkontrabass. Man spielt es im Jazz, in Big Bands, Blasorchestern und in Pop und Rock. Ein Quartett aus Sopran, Alt, Tenor und Bariton ist in Militärkapellen üblich.",
+  "klang": "Ein einzelnes Rohrblatt schwingt am Mundstück und erzeugt eine Schallwelle im Körper. Klappen mit Lederpolstern verschließen die Löcher und ändern so die wirksame Rohrlänge. Ähnlich wie bei der [[klarinette|Klarinette]] bestimmt das Rohrblatt den Ton.",
+  "geschichte": "Der Belgier Adolphe Sax entwickelte das Instrument um 1840 in Dinant und Brüssel und zog 1842 nach Paris. 1846 erhielt er das Patent. Ab 1856 setzte die Garde Républicaine acht Saxofone ein. In den 1920er-Jahren wurde es im [[jazz|Jazz]] zum Soloinstrument.",
+  "hoer": "Achte darauf, wie das Saxofon im Jazz als Solostimme aus der Band herausragt.",
+  "verwandt": [
+   "klarinette"
+  ],
+  "quellen": [
+   {
+    "titel": "Saxophone (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Saxophone"
+   },
+   {
+    "titel": "Saxophon (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Saxophon"
+   }
+  ]
+ },
+ "dudelsack": {
+  "auch": [
+   "Sackpfeife"
+  ],
+  "jahr": 1250,
+  "seit": "ab dem 13. Jahrhundert bildlich belegt",
+  "kurz": "Ein Blasinstrument mit Luftsack, aus dem Luft durch eine Melodiepfeife und Dauertonpfeifen strömt.",
+  "was": "Der Luftsack war früher aus Leder oder Ziegenfell, heute gibt es auch Kunststoff. Der Spieler füllt ihn mit dem Mund oder einem Blasebalg. Die Melodiepfeife, der Chanter, hat Grifflöcher, die Bordunpfeifen geben Dauertöne. In Schottland ist die Great Highland Bagpipe ein Nationalinstrument.",
+  "klang": "Der Spieler drückt den Sack mit dem Arm zusammen, sodass Luft in die Pfeifen strömt. Ein Rohrblatt aus Schilf erzeugt den Ton. Die Bordunpfeifen liefern einen gleichbleibenden Grundton, dazu kommt die Melodie. Ähnlich wie beim [[aulos|Aulos]] spielen Chanter und Bordun zusammen.",
+  "geschichte": "Woher der Dudelsack kommt, ist ungeklärt, sicher belegt ist er in Europa seit dem Mittelalter. Die Rostocker Spielpfeife aus dem 15. Jahrhundert gehört zu den ältesten erhaltenen Teilen. Im 19. Jahrhundert verlor der Dudelsack in Mitteleuropa stark an Bedeutung, weil [[akkordeon|Akkordeon]] und [[klarinette|Klarinette]] ihn verdrängten. Seit den 1970er-Jahren erlebt er eine Wiederbelebung.",
+  "hoer": "Achte auf den Dauerton unter der Melodie, der der Musik einen gleichbleibenden Grund gibt.",
+  "verwandt": [
+   "aulos",
+   "launeddas"
+  ],
+  "quellen": [
+   {
+    "titel": "Bagpipes (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bagpipes"
+   },
+   {
+    "titel": "Sackpfeife (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Sackpfeife"
+   }
+  ]
+ },
+ "launeddas": {
+  "auch": [],
+  "jahr": -800,
+  "seit": "seit mindestens dem 8. Jahrhundert v. Chr.",
+  "kurz": "Ein sardisches Rohrblattinstrument aus drei Rohren, das mit Zirkularatmung gespielt wird.",
+  "was": "Die Launeddas bestehen aus drei Rohren aus Pfahlrohr. Zwei Spielrohre haben je fünf Grifflöcher, das dritte Rohr ist das Bordunrohr ohne Grifflöcher. Sie werden auf Sardinien gespielt, oft bei Tänzen und Prozessionen.",
+  "klang": "Die beiden Spielrohre spielen zusammen in Terzen und Sexten, das Bordunrohr liefert einen Dauerton, den [[bordun|Bordun]]. Jedes Rohr hat ein einfaches Rohrblatt aus Schilf. Mit Wachs am Rohrblatt stimmt man den Ton, und der Spieler atmet durch die Nase weiter.",
+  "geschichte": "Eine bronzene Figur aus Sardinien, um 1000 v. Chr. datiert, zeigt eine frühe Form mit drei Rohren. Die Launeddas sind seit etwa 2900 Jahren auf Sardinien in Gebrauch und älter als der griechisch-römische [[aulos|Aulos]]. In den 1930er-Jahren erlebten sie mit Spielern wie Efisio Melis eine Blütezeit.",
+  "hoer": "Achte auf den gleichmäßigen Dauerton im Hintergrund, während sich die beiden Melodierohre in Terzen bewegen.",
+  "verwandt": [
+   "dudelsack",
+   "aulos"
+  ],
+  "quellen": [
+   {
+    "titel": "Launeddas (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Launeddas"
+   },
+   {
+    "titel": "Launeddas (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Launeddas"
+   }
+  ]
+ },
+ "lure": {
+  "auch": [
+   "Lur"
+  ],
+  "jahr": -1000,
+  "seit": "vermutlich in der Bronzezeit gebaut",
+  "kurz": "Ein bis zu zwei Meter langes Bronzehorn aus der Bronzezeit, das man mit den Lippen blies.",
+  "was": "Die Lure ist eine lange Röhre aus Bronze, etwa 1,5 bis 2 Meter lang, ohne Grifflöcher. Sie war gerade oder gebogen, und die Biegungen machten das Tragen leichter. Gespielt wurde sie mit einem Ansatz wie bei einer [[trompete|Trompete]].",
+  "klang": "Die Lippen des Spielers schwingen im Mundstück und bringen die Luftsäule im Rohr zum Schwingen. Ohne Grifflöcher ändert man die Tonhöhe über Lippen und Luftdruck, ähnlich wie beim [[horn|Horn]]. Wie die Musik der Bronzezeit klang, weiß man nicht.",
+  "geschichte": "Die Lure stammt aus der Bronzezeit. Man fand 56 Stück, die meisten in Dänemark, außerdem in Schweden, Norwegen und Norddeutschland. Oft legte man sie paarweise in Mooren nieder. Deshalb nimmt man an, dass sie zu religiösen Feiern gehörten.",
+  "hoer": "Achte auf den tiefen, lauten Ton, der allein durch die Lippen entsteht, ohne Grifflöcher.",
+  "verwandt": [
+   "trompete",
+   "horn"
+  ],
+  "quellen": [
+   {
+    "titel": "Lur (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Lur"
+   }
+  ]
+ },
+ "zink": {
+  "auch": [
+   "Cornett"
+  ],
+  "jahr": 1500,
+  "seit": "um 1500 entwickelt",
+  "kurz": "Ein Instrument mit Holzkorpus und Kesselmundstück, das laut wie eine Trompete und leise wie eine Blockflöte klingen kann.",
+  "was": "Der Zink hat einen achteckigen Holzkörper, der meist mit schwarzem Leder überzogen ist, und ist oft gebogen wie ein altes Horn. Er hat sechs Grifflöcher vorn und ein Daumenloch hinten. Er spielte in Kirchen- und Festmusik, vor allem in Deutschland. In Venedig begleiteten zwei Zinken zusammen mit drei [[posaune|Posaunen]] den Chor im Markusdom.",
+  "klang": "Ein kleines, becherförmiges Kesselmundstück bringt die Lippen zum Schwingen, wie bei Blechblasinstrumenten. Die Grifflöcher und die Lippenspannung bestimmen die Tonhöhe. Anders als die [[trompete|Trompete]] hat er Grifflöcher. Der Ton galt als dem menschlichen Stimmklang nahe.",
+  "geschichte": "Der Zink entstand um 1500 und blühte etwa von 1550 bis 1650, in der [[renaissance|Renaissance]] und im [[barock|Barock]]. Giovanni Bassano war in Venedig ein virtuoser Spieler, für den Giovanni Gabrieli schrieb. Im 19. Jahrhundert war der Zink ausgestorben, heute wird er wieder gebaut und gespielt.",
+  "hoer": "Achte darauf, wie der Zink im Chor den Gesang verstärkt.",
+  "verwandt": [
+   "posaune",
+   "trompete"
+  ],
+  "quellen": [
+   {
+    "titel": "Cornett (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Cornett"
+   }
+  ]
+ },
+ "trompete": {
+  "auch": [
+   "Trumpet"
+  ],
+  "jahr": 1400,
+  "seit": "ab dem späten 14. Jahrhundert als Musikinstrument",
+  "kurz": "Ein Blechblasinstrument mit Ventilen, das meist aus Messing gebaut ist und hell und kräftig klingt.",
+  "was": "Die B-Trompete ist etwa 1,30 Meter lang, ihr Rohr ist mehrfach gebogen und endet in einem Schalltrichter. Meist hat sie drei Ventile, die den Ton um einen Ganzton, einen Halbton und eineinhalb Töne senken. Anders als die [[posaune|Posaune]] wechselt sie die Tonhöhe mit Ventilen statt mit einem Zug. Seit 1828 gehört die B-Trompete zur preußischen Militärmusik.",
+  "klang": "Die Lippen schwingen im Kesselmundstück und erzeugen eine stehende Welle in der Luftsäule. Mit der Lippenspannung wählt der Spieler Töne aus der Obertonreihe. Mit dem Stimmzug stellt man die [[stimmung|Stimmung]] ein, und ein breiter, tiefer Kessel macht den Klang dunkler.",
+  "geschichte": "Schon vor rund 3500 Jahren gab es in Ägypten trompetenartige Metallinstrumente. Die einfach gewundene [[barock|Barocktrompete]] blieb bis Ende des 18. Jahrhunderts kaum verändert. Um 1813 erfanden Stölzel und Blühmel das Drehventil, um 1830 setzte sich die dreiventilige Bauform durch. 2009 wurde die Trompete zum Instrument des Jahres gewählt.",
+  "hoer": "Achte darauf, wie der Spieler mit den Lippen verschiedene Töne der Reihe wählt.",
+  "verwandt": [
+   "posaune",
+   "horn"
+  ],
+  "quellen": [
+   {
+    "titel": "Trumpet (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Trumpet"
+   },
+   {
+    "titel": "Trompete (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Trompete"
+   }
+  ]
+ },
+ "posaune": {
+  "auch": [
+   "Trombone",
+   "Sackbut"
+  ],
+  "jahr": 1495,
+  "seit": "älteste Belege um 1495",
+  "kurz": "Ein Blechblasinstrument mit Zug, mit dem man die Tonhöhe stufenlos verändern kann.",
+  "was": "Die Posaune ist ein S-förmig gebogenes Messingrohr, das sich zum Schallbecher öffnet. Ihr Mundstück ist eng mit dem der [[trompete|Trompete]] verwandt. Sie spielt in Orchestern, in der Blasmusik, im Jazz und in der Salsa. Im Sinfonieorchester sind meist zwei Tenor- und eine Bassposaune besetzt.",
+  "klang": "Die Lippen schwingen am Mundstück und regen die Resonanzen der Luftsäule an. Mit dem Zug verlängert man das Rohr, meist liegen sieben Zugpositionen einen Halbton auseinander. Anders als die Ventile der [[trompete|Trompete]] wirkt der Zug stufenlos und erlaubt ein echtes Gleiten.",
+  "geschichte": "Ihr Name bedeutet wörtlich »große Trompete«. Die Renaissanceposaune hieß Sackbut und spielte bis etwa 1700 in Stadtpfeifer-Ensembles. Mozart schrieb noch für sie, etwa im Requiem. In der [[romantik|Romantik]] wurde sie fester Teil des Sinfonieorchesters.",
+  "hoer": "Achte auf das gleitende Glissando, das nur mit dem Zug möglich ist.",
+  "verwandt": [
+   "trompete"
+  ],
+  "quellen": [
+   {
+    "titel": "Trombone (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Trombone"
+   },
+   {
+    "titel": "Posaune (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Posaune"
+   }
+  ]
+ },
+ "horn": {
+  "auch": [
+   "Waldhorn",
+   "French horn"
+  ],
+  "jahr": 1681,
+  "seit": "seit dem späten 17. Jahrhundert in der Kunstmusik",
+  "kurz": "Ein Blechblasinstrument mit einer kreisrund gewundenen Röhre und einem weit ausladenden Schallstück.",
+  "was": "Das Horn hat eine kreisrund gewundene Röhre und einen Schallbecher von etwa 30 Zentimetern Durchmesser. Das Naturhorn hat keine Ventile, moderne Hörner haben meist drei Ventile. Schon in der Bronzezeit gab es lange Blechröhren ohne Ventile, etwa die [[lure|Lure]]. Ein Doppelhorn hat ein viertes Ventil, mit dem man zwischen F- und B-Stimmung umschaltet.",
+  "klang": "Die Tonhöhe entsteht durch Luftgeschwindigkeit und Lippenspannung. Ein Naturhorn spielt nur die Töne der [[oberton|Obertonreihe]]. Mit der Hand im Schallstück verändert man die Tonhöhe zusätzlich, und die linke Hand bedient die Ventile.",
+  "geschichte": "Die Vorläufer waren Jagdhörner ohne Ventile. Im späten 17. Jahrhundert kam das Horn in die [[barock|Barock]]-Musik, und Ludwig XIV. hatte 14 Parforce-Hornisten. Um 1753 entwickelte Anton Joseph Hampel die Stopftechnik weiter. Um 1850 setzten sich Ventilhörner in den meisten Orchestern durch.",
+  "hoer": "Achte darauf, wie die Hand im Schallstück die Töne zwischen den Naturtönen verändert.",
+  "verwandt": [
+   "trompete",
+   "lure"
+  ],
+  "quellen": [
+   {
+    "titel": "French horn (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/French_horn"
+   },
+   {
+    "titel": "Waldhorn (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Waldhorn"
+   }
+  ]
+ }
+}

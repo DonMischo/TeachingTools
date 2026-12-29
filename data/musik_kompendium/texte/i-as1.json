@@ -1,0 +1,453 @@
+{
+ "sitar": {
+  "auch": [],
+  "jahr": 1739,
+  "seit": "seit 1739 belegt",
+  "kurz": "Eine Langhalslaute aus Nordindien mit einem Kalebassen-Korpus und bis zu 21 Saiten, die über Bünde und unter ihnen schwingen.",
+  "was": "Der lange, hohle Hals trägt verschiebbare Bünde, der Korpus besteht aus einer getrockneten Kalebasse mit Holzdecke. Über die Bünde laufen die Spielsaiten, darunter schwingen die Resonanzsaiten mit, die man nicht anschlägt. Insgesamt sind es meist 18 bis 21 Saiten, und das Instrument gehört zur klassischen Musik Nordindiens, oft zusammen mit der [[tanpura]].",
+  "klang": "Die Kalebasse dient als Resonanzkörper und verstärkt den Ton. Mit einem Metallplektrum am Zeigefinger zupft man die Spielsaiten, und die Resonanzsaiten schwingen mit. Der breite, gekrümmte Steg lässt die Saiten über seinen Rücken streifen, was den summenden Klang erzeugt, und durch seitliches Ziehen an der Saite lässt sich der Ton um bis zu eine Sexte anheben.",
+  "geschichte": "Das früheste Zeugnis ist ein Werk aus dem Jahr 1739 vom Mogulhof in Delhi. Der Name stammt vom persischen Wort setār, was »der Dreisaitige« heißt, und das Instrument geht auf die persische Setar zurück. Ravi Shankar machte es ab Ende der 1950er-Jahre im Westen bekannt, und Popbands wie die Beatles spielten es später ebenfalls.",
+  "hoer": "Achte auf das Summen, das die Saiten nach jedem Zupfen über den breiten Steg erzeugen.",
+  "verwandt": [
+   "sarod",
+   "tanpura"
+  ],
+  "quellen": [
+   {
+    "titel": "Sitar (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sitar"
+   },
+   {
+    "titel": "Sitar (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Sitar"
+   }
+  ]
+ },
+ "sarod": {
+  "auch": [],
+  "jahr": 1860,
+  "seit": "seit den 1860er-Jahren",
+  "kurz": "Eine bundlose Laute der nordindischen Musik mit Metallsaiten und einem Korpus aus Holz, der mit Ziegenfell bespannt ist.",
+  "was": "Das Instrument hat bis zu 25 Metallsaiten, die auf zwei Ebenen angeordnet sind. Der Korpus ist aus Holz geschnitzt und mit Ziegenfell bespannt, das Griffbrett aus Metall hat keine Bünde. Zusammen mit der [[sitar]] gilt es als eines der bekanntesten Instrumente Indiens.",
+  "klang": "Die Melodie- und Rhythmussaiten werden mit einem Plektrum aus Kokosnussschale angeschlagen. Die linke Hand drückt die Saiten nicht mit den Fingerkuppen nieder, sondern mit speziell zugefeilten Fingernägeln. So gleitet der Ton von einer Stelle zur nächsten, was man Meend nennt.",
+  "geschichte": "Die Herkunft ist umstritten. Man führt das Sarod auf die afghanische [[rubab]] zurück, aus der es in Lucknow ab etwa 1860 weiterentwickelt wurde. Im 20. Jahrhundert war Ali Akbar Khan der bekannteste Spieler.",
+  "hoer": "Achte darauf, wie die Töne sanft ineinander übergehen, und auf die Resonanzsaiten, die dunkel mitklingen.",
+  "verwandt": [
+   "sitar",
+   "rubab"
+  ],
+  "quellen": [
+   {
+    "titel": "Sarod (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sarod"
+   },
+   {
+    "titel": "Sarod (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Sarod"
+   }
+  ]
+ },
+ "veena": {
+  "auch": [
+   "Tanjore-Vina",
+   "Raghunatha-Vina"
+  ],
+  "jahr": 1600,
+  "seit": "seit dem 17. Jahrhundert, in Thanjavur",
+  "kurz": "Eine große Vina aus Südindien mit 24 festen Messingbünden und einem Drachenkopf am Ende des Halses.",
+  "was": "Sie ist etwa vier Fuß lang, also gut einen Meter zwanzig, und wird aus einem ausgehöhlten Holzstamm gebaut. An der Seite sitzt ein kleiner Kürbis, der auf dem linken Oberschenkel des Spielers ruht. Sie hat vier Hauptsaiten und drei Bordunsaiten, alle aus Stahl, und die Vina ist nach der Göttin Saraswati benannt. Im Norden Indiens spielt man dagegen die [[sitar]].",
+  "klang": "Die rechte Hand zupft die Saiten mit Zeige- und Mittelfinger, die Bordunsaiten schlägt der kleine Finger an. Die linke Hand greift die Bünde und zieht am Saitenende, so entstehen Höhen, Glissandi und Verzierungen, die man Gamaka nennt. Der Holzkörper und der Kürbis wirken als Resonanzkörper und tragen den Ton.",
+  "geschichte": "Das Wort Vina steht schon in sehr alten indischen Texten, meinte dort aber verschiedene Saiteninstrumente. Die heutige Form mit festen Bünden entstand in Thanjavur in Tamil Nadu unter Raghunatha Nayak und entwickelte sich aus der Kinnari-Veena. Sie gehört vor allem zur karnatischen Musik Südindiens.",
+  "hoer": "Achte auf die Bordunsaiten, die der kleine Finger zupft, während die Melodie darüber gleitet.",
+  "verwandt": [
+   "sitar",
+   "tanpura"
+  ],
+  "quellen": [
+   {
+    "titel": "Saraswati veena (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Saraswati_veena"
+   }
+  ]
+ },
+ "tanpura": {
+  "auch": [
+   "Tambura",
+   "Tanpuri"
+  ],
+  "jahr": 1600,
+  "seit": "seit dem 16. oder 17. Jahrhundert belegt",
+  "kurz": "Ein bundloses Zupfinstrument, das einen gleichbleibenden Dauerton für Sänger und Melodieinstrumente liefert.",
+  "was": "Die Tanpura sieht einer [[sitar]] ähnlich, hat aber keine Bünde. Sie hat meist vier Saiten, und eine männliche Tanpura ist etwa einen Meter lang, die weibliche etwa drei Viertel davon. Der Korpus besteht traditionell aus einem getrockneten Flaschenkürbis.",
+  "klang": "Man zupft die vier leeren Saiten nacheinander, und sie klingen lange nach. Gestimmt wird meist auf Grundton und Quinte, die man in der indischen Musik Sa und Pa nennt. So entsteht ein obertonreicher Dauerklang, der die Melodie stützt.",
+  "geschichte": "Erste Vorläufer werden auf etwa 300 v. Chr. datiert, als engster Vorläufer gilt die Tritantri-Vina. Die Tanpura begleitet bis heute Gesang und Melodieinstrumente, indem sie einen Bordun spielt.",
+  "hoer": "Höre auf den gleichbleibenden Summton im Hintergrund, auf dem die Melodie aufbaut.",
+  "verwandt": [
+   "sitar",
+   "veena"
+  ],
+  "quellen": [
+   {
+    "titel": "Tanpura (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tanpura"
+   },
+   {
+    "titel": "Tanpura (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Tanpura"
+   }
+  ]
+ },
+ "sarangi": {
+  "auch": [],
+  "jahr": 1588,
+  "seit": "um 1588 belegt",
+  "kurz": "Eine gestrichene Fiedel aus Nordindien mit drei Darmsaiten und rund 35 Resonanzsaiten aus Metall.",
+  "was": "Der kastenförmige Korpus ist aus einem Holzblock gefertigt, mit Ziegenpergament bespannt und etwa 62 bis 68 Zentimeter lang. Drei dicke Darmsaiten streicht man mit einem schweren Rosshaarbogen. Darunter schwingen etwa 35 Resonanzsaiten aus Metall mit, und das Instrument begleitet oft den Gesang.",
+  "klang": "Die linke Hand drückt die Saiten nicht mit den Fingerkuppen nieder, sondern berührt sie seitlich mit den Nägeln. So sind Gleittöne (Meend) und starkes Zittern (Gamak) möglich. Der Klang ahmt Verzierungen des Gesangs nach.",
+  "geschichte": "Die Vorläufer stammen vermutlich aus dem persisch-zentralasiatischen Raum, entwickelt wurde das Instrument in Indien. Die heutige Form entstand wohl Mitte des 19. Jahrhunderts, vermutlich in Delhi. Im 20. Jahrhundert wurde es vom [[harmonium]] verdrängt, das die Rolle der Sarangi beim Gesang übernahm.",
+  "hoer": "Achte auf die gleitenden Töne, die wie ein Gesang klingen.",
+  "verwandt": [
+   "harmonium",
+   "sarod"
+  ],
+  "quellen": [
+   {
+    "titel": "Sarangi (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sarangi"
+   },
+   {
+    "titel": "Sarangi (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Sarangi"
+   }
+  ]
+ },
+ "tabla": {
+  "auch": [],
+  "jahr": 1745,
+  "seit": "ab etwa 1745 belegt",
+  "kurz": "Ein Paar Trommeln aus Nordindien, die man mit den Händen spielt; die kleinere ist aus Holz, die größere meist aus Metall.",
+  "was": "Die kleinere Dayan ist aus Holz, meist Teak oder Palisander, und etwa 12 bis 15 Zentimeter breit. Die größere Bayan ist kesselförmig und besteht meist aus Messing, Kupfer oder Lehm. Gespielt wird im Sitzen mit den Fingerspitzen und Handflächen, und die Schläge tragen Namen aus Sprechsilben, die Bols heißen.",
+  "klang": "Auf dem Fell der Trommel liegt ein schwarzer Fleck aus Paste, die Syahi heißt, und er erzeugt Obertöne und den glockenartigen Klang. Die Dayan stimmt man durch Verschieben von Holzklötzen unter den Spannriemen. Mit dem Handballen auf der Bayan verändert man die Tonhöhe, was Glissandi erzeugt.",
+  "geschichte": "Das Wort stammt aus dem Arabischen, und die Tabla entwickelte sich vermutlich im 18. Jahrhundert in Nordindien aus paarweisen Kesseltrommeln. Heute ist sie das wichtigste Schlaginstrument der nordindischen klassischen Musik, im Süden spielt man dafür die [[mridangam]].",
+  "hoer": "Achte darauf, wie sich der Klang der tiefen Trommel beim Druck des Handballens verändert.",
+  "verwandt": [
+   "mridangam",
+   "dhol"
+  ],
+  "quellen": [
+   {
+    "titel": "Tabla (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tabla"
+   },
+   {
+    "titel": "Tabla (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Tabla"
+   }
+  ]
+ },
+ "mridangam": {
+  "auch": [],
+  "jahr": null,
+  "seit": "schon in der alten tamilischen Sangam-Literatur erwähnt",
+  "kurz": "Eine doppelfellige Trommel aus Südindien, die in der karnatischen Musik den Rhythmus angibt.",
+  "was": "Der Korpus hat einen charakteristischen Knick in der Mitte und ist meist aus Jackfruchtholz gefertigt. Beide Öffnungen sind mit Ziegenfellen bespannt, die über Lederriemen gespannt werden. Die kleinere rechte Seite klingt hoch und metallisch, die größere linke tief, und der Musiker legt die Trommel auf Fuß und Bein ab.",
+  "klang": "Auf die kleinere Seite wird eine schwarze Paste aus Reismehl, Eisenoxid und Stärke aufgetragen, die den metallischen Klang und die Obertöne verstärkt. Die Spannung der Riemen verändert man zum Stimmen. Durch unterschiedliche Anschlagtechniken auf der rechten Seite entstehen mehrere Tonhöhen.",
+  "geschichte": "Der Name kommt von Sanskrit-Wörtern für Erde und Körper, weil frühe Trommeln aus gebranntem Ton bestanden. Heute spielt man sie in der karnatischen Musik und begleitet damit den Tempeltanz Bharata Natyam. Oft wird sie zusammen mit dem [[ghatam]] gespielt.",
+  "hoer": "Achte auf den Unterschied zwischen dem hohen, metallischen Ton der kleinen und dem tiefen Ton der großen Seite.",
+  "verwandt": [
+   "tabla",
+   "ghatam"
+  ],
+  "quellen": [
+   {
+    "titel": "Mridangam (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Mridangam"
+   },
+   {
+    "titel": "Mridangam (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Mridangam"
+   }
+  ]
+ },
+ "dhol": {
+  "auch": [],
+  "jahr": 1400,
+  "seit": "in Assam seit dem 14. Jahrhundert belegt",
+  "kurz": "Eine Fasstrommel aus Holz, die man mit zwei Stöcken spielt und die bei Festen und Hochzeiten laut klingt.",
+  "was": "Die Trommel ist aus einem bauchigen Stück Hartholz gefertigt und etwa 30 bis 70 Zentimeter lang. Man trägt sie an einem Gurt über der Schulter oder am Nacken. Traditionell bestehen die beiden Felle aus Ziegenhaut, das dickere Fell gibt den tiefen Ton, das dünnere den höheren.",
+  "klang": "Gespielt wird mit zwei Stöcken: der stärkere, am Ende gebogene Stock schlägt das tiefe Fell, der dünne, biegsame das hohe. Der Klang ist laut und hat einen betonten Bass. Durch Nachspannen des Fells lässt sich die Tonhöhe leicht verändern.",
+  "geschichte": "Der Name stammt vom persischen Wort für Trommel, und im Mogulreich unter Akbar ist die Trommel erwähnt. Im Punjab begleitet sie den Tanz Bhangra, während die [[tabla]] vor allem die klassische nordindische Musik begleitet. Heute spielt man sie auch bei Hochzeitsprozessionen und bei Festen wie Ganesh Chaturthi.",
+  "hoer": "Achte darauf, wie die beiden Felle mit ihren unterschiedlichen Tönen zusammen einen Rhythmus bilden.",
+  "verwandt": [
+   "tabla"
+  ],
+  "quellen": [
+   {
+    "titel": "Dhol (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dhol"
+   },
+   {
+    "titel": "Dhol (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Dhol"
+   }
+  ]
+ },
+ "ghatam": {
+  "auch": [],
+  "jahr": -200,
+  "seit": "schon im Natyashastra als Tontopf erwähnt",
+  "kurz": "Ein gebrannter Tontopf aus Südindien, den der Spieler mit Fingern und Handballen anschlägt.",
+  "was": "Der Ghatam ist ein Tonkrug mit engem Hals und einem Wulst am Rand, aus rotem Ton gebrannt. Der Spieler sitzt im Schneidersitz und hält den Krug auf dem Schoß, mit der Öffnung zum Bauch. Er spielt meist in der karnatischen Musik, oft zusammen mit der [[mridangam]].",
+  "klang": "Der Handballen auf der geraden Fläche unterhalb des Halses erzeugt einen warmen Bass, den man Gumki nennt. Mit den Fingerkuppen in der Mitte entstehen helle Töne. Durch Öffnen und Schließen des Lochs am Bauch verändert sich der Klang.",
+  "geschichte": "Tontöpfe als Instrumente stehen schon im Natyashastra, dort als »bhanda vadyam« bezeichnet. Die Hauptproduktion liegt heute in Manamadurai bei Madurai in Tamil Nadu. Typisch ist das Zwiegespräch mit der Mridangam, das man sawal-jawab nennt.",
+  "hoer": "Achte auf die wechselnden Töne, je nachdem wo der Spieler den Krug anschlägt.",
+  "verwandt": [
+   "mridangam"
+  ],
+  "quellen": [
+   {
+    "titel": "Ghatam (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ghatam"
+   },
+   {
+    "titel": "Ghatam (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Ghatam"
+   }
+  ]
+ },
+ "bansuri": {
+  "auch": [
+   "Vamsha"
+  ],
+  "jahr": -200,
+  "seit": "seit der Antike, im Natyashastra erwähnt",
+  "kurz": "Eine Querflöte aus Bambus mit sechs oder sieben Grifflöchern, die in Nordindien gespielt wird.",
+  "was": "Sie ist meist 30 bis 75 Zentimeter lang und so dick wie ein Daumen, aus einem hohlen Bambusrohr gefertigt. Ein Ende ist geschlossen, das andere offen, und ein Mundstück fehlt. Sie ist eine Verwandte der [[querfloete]].",
+  "klang": "Man bläst seitlich über die Öffnung, und der Ton entsteht durch die Luftsäule im Inneren. Die Tonhöhe ändert man durch Öffnen und Schließen der Grifflöcher, Halbtöne erzeugt man durch Halbabdecken oder einen veränderten Anblaswinkel. Typische Verzierungen sind Glissandi und Shruti.",
+  "geschichte": "Im 20. Jahrhundert machte Pannalal Ghosh die Bansuri als Soloinstrument der klassischen nordindischen Musik bekannt. Vorher war sie eher ein Instrument der Volksmusik und Begleitung. Querflöten sind schon an Reliefs des Stupas von Sanchi aus dem 1. Jahrhundert n. Chr. zu sehen.",
+  "hoer": "Achte auf die Glissandi, mit denen der Spieler zwischen den Tönen gleitet.",
+  "verwandt": [
+   "querfloete",
+   "shehnai"
+  ],
+  "quellen": [
+   {
+    "titel": "Bansuri (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bansuri"
+   },
+   {
+    "titel": "Bansuri (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Bansuri"
+   }
+  ]
+ },
+ "shehnai": {
+  "auch": [],
+  "jahr": 1550,
+  "seit": "im 16. Jahrhundert am Mogulhof belegt",
+  "kurz": "Ein Doppelrohrblatt-Instrument aus Nordindien mit Holzrohr und Messingtrichter, das bei Festen und Hochzeiten spielt.",
+  "was": "Das etwa 45 bis 50 Zentimeter lange Spielrohr aus Teakholz hat sechs bis neun Grifflöcher und endet in einem Messingtrichter. Das abnehmbare Mundstück trägt ein Doppelrohrblatt aus einer Wildgrasart. Anders als die [[bansuri]] wird die Shehnai über ein Mundstück geblasen und hat etwa zwei Oktaven Umfang.",
+  "klang": "Zwei aneinanderliegende Rohrblätter schwingen im Mundstück und erzeugen den Ton. Die Tonhöhe entsteht durch Abdecken der Grifflöcher. Der Spieler nutzt die Zirkularatmung, bei der man ohne Pause weiterbläst.",
+  "geschichte": "Das Instrument stammt vom persischen Surnai ab, und der Name verbindet das persische »Schah« (König) mit »nai« (Rohr). Es kam mit der Mogul-Herrschaft nach Indien. Im Jahr 1937 brachte Bismillah Khan es auf große Konzertbühnen.",
+  "hoer": "Achte auf den scharfen, durchdringenden Ton, den zwei Rohrblätter zusammen erzeugen.",
+  "verwandt": [
+   "bansuri"
+  ],
+  "quellen": [
+   {
+    "titel": "Shehnai (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Shehnai"
+   },
+   {
+    "titel": "Shehnai (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Shehnai"
+   }
+  ]
+ },
+ "harmonium": {
+  "auch": [
+   "Missionarsorgel"
+  ],
+  "jahr": 1840,
+  "seit": "um 1840 in Paris patentiert",
+  "kurz": "Ein Tasteninstrument mit Durchschlagzungen, das in Indien vor allem den Gesang begleitet.",
+  "was": "Die Luft kommt aus Bälgen: Das westliche Modell wird mit dem Fuß getreten, das indische mit der Hand gepumpt. Tasten öffnen Ventile, Register wählen die Klangfarbe. Der Klang ist orgelähnlich, aber einfacher.",
+  "klang": "Dünne Metallzungen schwingen, sobald Luft über sie strömt, und so entsteht der Ton. Die Töne liegen fest, Gleittöne wie Meend und Gamaka lassen sich darauf kaum spielen. Musiker gleichen das durch Auslassungen und Verzierungen aus.",
+  "geschichte": "Gabriel-Joseph Grenié stellte 1810 einen Vorläufer vor, Alexandre Debain baute daraus das Harmonium. Englische Missionare brachten es nach Indien, und 1875 entwickelte Dwarkanath Ghose in Kalkutta eine handbetriebene Version. Von 1940 bis 1971 war es beim indischen Rundfunk verboten, und es ersetzte oft die [[sarangi]] beim Gesang.",
+  "hoer": "Achte auf den orgelähnlichen Klang und darauf, dass die Töne fest stehen, ohne zu gleiten.",
+  "verwandt": [
+   "orgel",
+   "sarangi"
+  ],
+  "quellen": [
+   {
+    "titel": "Pump organ (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Pump_organ"
+   },
+   {
+    "titel": "Harmonium (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Harmonium"
+   }
+  ]
+ },
+ "rubab": {
+  "auch": [
+   "Kabuli rubāb"
+  ],
+  "jahr": 1700,
+  "seit": "vermutlich seit dem 18. Jahrhundert",
+  "kurz": "Eine Schalenhalslaute aus Afghanistan mit Holzkorpus, Ziegenfell und drei Melodiesaiten, die als Nationalinstrument gilt.",
+  "was": "Der bootsförmige Korpus ist aus Maulbeerholz geschnitzt und unten mit Ziegenfell bespannt. Drei Melodiesaiten laufen über den Hals, dazu kommen zwei oder drei Bordunsaiten und meist 15 Resonanzsaiten. Aus der Rubab entwickelte sich das [[sarod]].",
+  "klang": "Die Saiten werden mit einem kleinen Holzplektrum gezupft. Der Anschlag ist stark, und das zusätzliche Streichen über die Fellbespannung macht den Ton perkussiv.",
+  "geschichte": "Die frühesten Belege für ein Instrument namens rabab stammen aus arabischen Texten des 10. Jahrhunderts. Die heutige Form entstand vermutlich im 18. Jahrhundert in Städten wie Kabul, Kandahar oder Peschawar. In Zentralasien spielt man eher Lauten mit langem Hals, etwa die [[dombra]] in Kasachstan.",
+  "hoer": "Achte auf den harten, perkussiven Anschlag, der jeden Ton kurz und kräftig beginnen lässt.",
+  "verwandt": [
+   "sarod",
+   "dombra"
+  ],
+  "quellen": [
+   {
+    "titel": "Rubab (instrument) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Rubab_(instrument)"
+   },
+   {
+    "titel": "Rubab (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Rubab"
+   }
+  ]
+ },
+ "dombra": {
+  "auch": [
+   "Dombyra"
+  ],
+  "jahr": 950,
+  "seit": "schon im Mittelalter belegt",
+  "kurz": "Eine zweisaitige Langhalslaute aus Zentralasien, die in Kasachstan als nationales Symbol gilt.",
+  "was": "Der birnenförmige Korpus ist meist aus Zedernholz, die Decke aus Nadelholz, und das Instrument wird 100 bis 130 Zentimeter lang. Auf dem langen Hals sitzen Bünde. Die beiden Saiten waren früher aus Darm und bestehen heute meist aus Nylon.",
+  "klang": "Man zupft die Saiten einzeln oder schlägt sie mit der Hand an, und gelegentlich klopft man zusätzlich auf die Decke. Meist liegt die Melodie auf der hohen Saite, während die tiefe mitschwingt.",
+  "geschichte": "In Kasachstan gilt die Dombra als nationales Symbol, und der Dichter Abay wird oft mit ihr dargestellt. Die Dombra-Kuy-Musik steht seit 2014 auf der UNESCO-Liste, und seit 2018 wird am ersten Sonntag im Juli der Nationale Dombra-Tag begangen. In Kirgisistan spielt man dagegen die [[komuz]].",
+  "hoer": "Achte darauf, dass die Melodie meist auf der hohen Saite liegt, während die tiefe mitschwingt.",
+  "verwandt": [
+   "rubab",
+   "komuz"
+  ],
+  "quellen": [
+   {
+    "titel": "Dombra (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dombra"
+   },
+   {
+    "titel": "Dombra (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Dombra"
+   }
+  ]
+ },
+ "komuz": {
+  "auch": [
+   "Kopuz"
+  ],
+  "jahr": 400,
+  "seit": "älteste Spuren aus dem 4. Jahrhundert",
+  "kurz": "Eine Langhalslaute aus Kirgisistan mit meist drei Saiten, die Epen und Sängerwettstreite begleitet.",
+  "was": "Das Komuz wird meist aus einem einzigen Holzstück gefertigt, traditionell aus Aprikosen- oder Wacholderholz. Es hat meist drei Saiten, früher aus Darm, heute oft aus Angelschnur. Es ist das bekannteste Nationalinstrument Kirgisistans und auf der Rückseite der 1-Som-Banknote abgebildet.",
+  "klang": "Meist spielt man es sitzend und waagerecht gehalten, und die Saiten werden gezupft oder angeschlagen. Virtuosen spielen es auch über der Schulter, zwischen den Knien oder kopfüber.",
+  "geschichte": "Ein Bild aus dem 9. Jahrhundert von einem buddhistischen Tempel in Yar-khoto wird vorsichtig der Komuz-Familie zugeordnet. Nach einer Legende führte der Jäger Kambar das Instrument ein. Heute begleitet es Epensänger und den Aitysch, einen Sängerwettstreit, und ähnliche Langhalslauten gibt es in Kasachstan, etwa die [[dombra]].",
+  "hoer": "Achte auf die schlichte Begleitung, die den Gesang der Epensänger stützt.",
+  "verwandt": [
+   "dombra",
+   "rubab"
+  ],
+  "quellen": [
+   {
+    "titel": "Komuz (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Komuz"
+   },
+   {
+    "titel": "Komuz (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Komuz"
+   }
+  ]
+ },
+ "morin-khuur": {
+  "auch": [
+   "Pferdekopf-Fiedel",
+   "Ikil",
+   "Shoor"
+  ],
+  "jahr": 1900,
+  "seit": "Pferdekopf erst seit dem 20. Jahrhundert belegt",
+  "kurz": "Eine mongolische Fiedel mit zwei Saiten, einem geschnitzten Pferdekopf am Wirbelkasten und einem Bogen aus Pferdehaar.",
+  "was": "Der trapezförmige Holzkorpus steht meist aufrecht zwischen den Beinen und ist etwa 1,15 Meter hoch. Traditionell ist er mit Leder bespannt, seit den 1970er-Jahren gibt es auch Holzdecken mit f-Löchern. Die beiden Saiten waren früher aus Pferdeschweifhaaren, heute meist aus Nylon, und das Instrument ist ungefähr so groß wie eine [[gambe]].",
+  "klang": "Die Saiten werden mit einem Bogen gestrichen, der locker bespannt und von unten gehalten wird. Da es kein Griffbrett gibt, drücken die Finger die Saiten seitlich, und Akzente sowie Vibrato sind übliche Ausdrucksmittel.",
+  "geschichte": "Viele Legenden erzählen, dass aus einem toten Pferd die Fiedel entstand, etwa bei dem Hirten Namjil. Das Instrument gilt in der Mongolei als Nationalsymbol und wird beim Naadam-Fest für Pferde und Sieger gespielt. Die UNESCO erkannte es 2008 als Meisterwerk des immateriellen Kulturerbes an.",
+  "hoer": "Achte auf den weichen Ton, der sich mit Akzenten und Vibrato verändert.",
+  "verwandt": [
+   "gambe",
+   "geige"
+  ],
+  "quellen": [
+   {
+    "titel": "Morin khuur (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Morin_khuur"
+   },
+   {
+    "titel": "Morin Chuur (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Morin_Chuur"
+   }
+  ]
+ },
+ "dungchen": {
+  "auch": [
+   "Tibetische Langtrompete",
+   "Dun dmar"
+  ],
+  "jahr": 1400,
+  "seit": "aus der Ming-Zeit (1368 bis 1644) belegt",
+  "kurz": "Eine tibetische Langtrompete aus Kupfer, die bei buddhistischen Zeremonien im Freien erklingt.",
+  "was": "Sie kann etwa 0,9 bis 4,5 Meter lang sein, große Exemplare lassen sich in drei Teile ineinanderschieben. Sie besteht aus Kupfer oder einer Kupferlegierung und hat ein Mundstück, das dem einer Tuba ähnelt. Sie gehört zu den Blechblasinstrumenten wie die [[tuba]].",
+  "klang": "Die Trompete erzeugt drei Töne der Naturtonreihe im Oktavabstand, die man dor (tief), gyang (mittel) und ti (hoch) nennt. Der Klang ist tief und voluminös, und wegen des starken Atemdrucks spielen Schüler erst ab etwa 13 Jahren darauf.",
+  "geschichte": "Das Instrument gehört zur tibetischen Kultur, auch im mongolischen Buddhismus wird es gespielt. Bei Zeremonien im Freien und in Versammlungshallen spielen meist mindestens zwei Musiker, die auf dieselbe Tonhöhe gestimmt sind.",
+  "hoer": "Achte auf den tiefen, langen Ton, der an ein Muhen erinnert.",
+  "verwandt": [
+   "tuba",
+   "horn"
+  ],
+  "quellen": [
+   {
+    "titel": "Tibetan horn (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tibetan_horn"
+   },
+   {
+    "titel": "Dungchen (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Dungchen"
+   }
+  ]
+ },
+ "klangschale": {
+  "auch": [
+   "Singing Bowl",
+   "Prayer Bowl"
+  ],
+  "jahr": 1960,
+  "seit": "im Westen seit den 1960er- und 1970er-Jahren",
+  "kurz": "Eine Metallschale aus Glockenbronze, die man anschlägt oder am Rand reibt, damit sie einen langen Ton singt.",
+  "was": "Sie steht mit dem Rand nach oben und misst von wenigen Zentimetern bis über 50 Zentimeter im Durchmesser. Meist besteht sie aus Bronze, einer Kupfer-Zinn-Legierung, heute oft auch aus Messing oder Quarz. Ihre älteste Vorform ist die chinesische [[glocke]] Nao aus der Shang-Dynastie.",
+  "klang": "Man schlägt sie mit einem Klöppel knapp unterhalb des Randes an, dann klingt ein Glockenton. Reibt man den Rand mit einem hölzernen Klöppel, singt die Schale länger, und reibt man angebrachte Messingbügel mit nassen Fingern, entsteht ein anhaltender Ton.",
+  "geschichte": "In China dienten Schalen und Glocken beim Gebet, in Japan spielt man sie in Tempeln und im Kabuki-Theater. Die sogenannten tibetischen Schalen stammen wohl eher aus Nordindien oder Nepal, und im Westen benutzt man sie heute vor allem zur Meditation und Klangtherapie, wofür wissenschaftliche Belege fehlen.",
+  "hoer": "Achte darauf, wie der Ton nach dem Anschlagen langsam ausklingt und sich beim Reiben verändert.",
+  "verwandt": [
+   "glocke",
+   "gong"
+  ],
+  "quellen": [
+   {
+    "titel": "Standing bell (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Standing_bell"
+   },
+   {
+    "titel": "Klangschale (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Klangschale"
+   }
+  ]
+ }
+}

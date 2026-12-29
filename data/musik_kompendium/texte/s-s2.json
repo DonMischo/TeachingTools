@@ -1,0 +1,832 @@
+{
+ "arabische-kunstmusik": {
+  "auch": [
+   "Tarab"
+  ],
+  "zeit": "seit dem späten 19. Jahrhundert",
+  "kurz": "Gesangsmusik aus Kairo und anderen Städten des Nahen Ostens, die beim Zuhören ein Gefühl der Verzauberung auslösen soll.",
+  "was": "Eine Sängerin oder ein Sänger steht im Mittelpunkt, begleitet von [[oud|Oud]], [[qanun|Qanun]] und [[ney|Ney]]. Umm Kulthum gab Konzerte, die teils bis zu fünf Stunden dauerten, und sang dabei verschiedene Tonarten, die Maqamat, durch.",
+  "merkmale": [
+   "Der Gesang steht im Mittelpunkt, die Instrumente antworten und verzieren",
+   "Die Tonleiter ([[maqam|Maqam]]) hat Stufen zwischen den Tasten unseres Klaviers",
+   "Feste Rhythmen (Iqa'a) geben den Takt vor, die [[improvisation|Improvisation]] darf frei wandern",
+   "Das Publikum reagiert bestärkend und gehört zum Erlebnis dazu"
+  ],
+  "hintergrund": "Tarab ist arabisch und heißt Verzauberung. Die Musik wuchs in den Städten Kairo, Beirut, Aleppo und Damaskus, oft mit Musikern, die dort lange gewirkt hatten. Nach dem Zweiten Weltkrieg machten Massenmedien den Kairoer Stil in der ganzen arabischen Welt bekannt. Dabei wurden Sängerinnen wie Umm Kulthum zu großen Stars, die [[maqam|Maqamat]] immer neu erkundeten.",
+  "personen": [
+   {
+    "name": "Umm Kulthum",
+    "wer": "Sängerin aus Ägypten, die Frauen einen festen Platz auf der Bühne verschaffte"
+   },
+   {
+    "name": "Mohammed Abdel Wahab",
+    "wer": "Sänger und Komponist aus Ägypten, dessen frühe Lieder viel Tarab enthielten"
+   },
+   {
+    "name": "Fairuz",
+    "wer": "Sängerin aus dem Libanon, eine der bekanntesten Stimmen der arabischen Welt"
+   }
+  ],
+  "hoer": "Achte darauf, wie frei die Sängerin eine Zeile dehnt, während der feste Rhythmus im Hintergrund weiterläuft.",
+  "verwandt": [
+   "andalusi",
+   "osmanische-kunstmusik",
+   "persische-kunstmusik"
+  ],
+  "quellen": [
+   {
+    "titel": "Tarab (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tarab"
+   },
+   {
+    "titel": "Arabische Musik (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Arabische_Musik"
+   }
+  ]
+ },
+ "andalusi": {
+  "auch": [
+   "Andalusische Musik"
+  ],
+  "zeit": "seit dem 9. Jahrhundert belegt",
+  "kurz": "Feine Suiten aus Marokko, Algerien und Tunesien, die auf die Musik des muslimischen Spaniens zurückgehen.",
+  "was": "Ein Ensemble spielt Suiten, die Nuba heißen. Im Kern stehen [[oud|Oud]], [[rabab|Rabab]] und [[qanun|Qanun]], dazu die [[darbuka|Darbuka]] als Trommel. Neuere Gruppen nutzen auch Klavier, Kontrabass und Cello.",
+  "merkmale": [
+   "Nuba: eine Suite, in der ein [[maqam|Modus]] herrscht und mehrere Teile aufeinander folgen",
+   "In Marokko hat jede Nuba fünf Teile mit festen Rhythmen, vom Takt 6/4 bis zu 3/4 oder 6/8",
+   "Ursprünglich soll es 24 Nuba gegeben haben, eine für jede Stunde des Tages",
+   "Heute sind noch 16 Nuba in Algerien, 12 in Tunesien und 11 in Marokko erhalten"
+  ],
+  "hintergrund": "Die Musik entstand in [[al-andalus|al-Andalus]], dem muslimisch regierten Teil Spaniens, zwischen dem 9. und 15. Jahrhundert. Der Musiker Ziryab, der aus dem Irak kam und am Hof in Córdoba diente, gilt manchmal als ihr Erfinder. Nach der Reconquista, der Rückeroberung durch christliche Reiche, zogen Vertriebene nach Nordafrika und brachten die Musik mit. Die ältesten der genannten Texte stammen von etwa 1253.",
+  "personen": [
+   {
+    "name": "Ziryab",
+    "wer": "Hofmusiker aus dem Irak, der im 9. Jahrhundert am Hof in Córdoba wirkte"
+   },
+   {
+    "name": "Ibn Bajja",
+    "wer": "Gelehrter aus Saragossa († 1139), dem man eine Stilverbindung zuschreibt"
+   }
+  ],
+  "hoer": "Achte darauf, wie der Rhythmus innerhalb einer Nuba von Teil zu Teil wechselt.",
+  "verwandt": [
+   "arabische-kunstmusik",
+   "osmanische-kunstmusik"
+  ],
+  "quellen": [
+   {
+    "titel": "Andalusi classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Andalusi_classical_music"
+   }
+  ]
+ },
+ "osmanische-kunstmusik": {
+  "auch": [
+   "Türkische Kunstmusik",
+   "Klassische osmanische Musik"
+  ],
+  "zeit": "vom 15. bis ins 19. Jahrhundert",
+  "kurz": "Verfeinerte Kunstmusik der Hofmusiker und Sufis im Osmanischen Reich, gespielt am Hof und in den großen Städten.",
+  "was": "Ein Ensemble mit [[ney|Ney]], [[qanun|Qanun]], [[oud|Oud]] und Violine spielt wie ein kleines Kammerorchester. Gesungen und gespielt wird in festen Makamen, das sind Tonarten mit eigenem Melodieverlauf. Die Musik wurde lange mündlich weitergegeben, weil es bis ins 19. Jahrhundert keine feste Notenschrift gab.",
+  "merkmale": [
+   "Über 600 [[maqam|Makame]] gibt es, etwa 120 davon sind gebräuchlich und fest definiert",
+   "Die Oktave ist in 53 Töne geteilt, viel feiner als die zwölf Halbtöne",
+   "Usul nennt man die Rhythmuszyklen, die sich immer wieder mit Betonungen wiederholen",
+   "Die Besetzung gleicht einem kleinen Kammerorchester"
+  ],
+  "hintergrund": "Im 15. Jahrhundert orientierte sich der Hof an der Musik der Timuriden. Im 17. Jahrhundert prägten die Mevlevi-Derwische mit ihren Zeremonien die Erneuerung der Musik, und auch nichtmuslimische Musiker wirkten mit. Im 19. Jahrhundert verdrängte die [[klassik|westliche Klassik]] die Tradition am Hof, denn Abdülmecid I. und Abdülhamid II. förderten vor allem westliche Musik.",
+  "personen": [
+   {
+    "name": "Kasımpaşalı Osman Effendi",
+    "wer": "Erneuerte die Rhythmuszyklen (Usul) und bildete Schüler wie Itri aus"
+   },
+   {
+    "name": "Dimitrie Cantemir",
+    "wer": "Musiktheoretiker, der im 17. Jahrhundert ein eigenes Notensystem entwickelte"
+   },
+   {
+    "name": "Müzeyyen Senar",
+    "wer": "Sängerin, geboren 1918, die als »Diva der Republik« galt"
+   },
+   {
+    "name": "Zeki Müren",
+    "wer": "Sänger des 20. Jahrhunderts, der die Tradition interpretierte und erforschte"
+   }
+  ],
+  "hoer": "Achte darauf, wie der Rhythmus immer wieder dieselbe Schleife durchläuft, während die Melodie frei verziert wird.",
+  "verwandt": [
+   "arabische-kunstmusik",
+   "persische-kunstmusik"
+  ],
+  "quellen": [
+   {
+    "titel": "Ottoman classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ottoman_classical_music"
+   },
+   {
+    "titel": "Türkische Kunstmusik (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/T%C3%BCrkische_Kunstmusik"
+   }
+  ]
+ },
+ "persische-kunstmusik": {
+  "auch": [
+   "Iranische Kunstmusik"
+  ],
+  "zeit": "vor allem im 19. Jahrhundert geformt",
+  "kurz": "Die klassische Musik Irans, die auf dem Radif beruht, einer Sammlung aus über 200 kurzen Melodiebausteinen.",
+  "was": "Spielende entwickeln eine Melodie frei aus dem Radif, dem Grundgerüst aus kurzen Melodiebausteinen. Gespielt wird auf [[tar|Tar]], [[setar|Setar]], [[santur|Santur]] oder [[ney|Ney]], dazu singt oft eine Stimme klassische Gedichte. Der Begriff Hal beschreibt die gefühlvolle Verbindung zwischen Musizierenden und Publikum.",
+  "merkmale": [
+   "Radif: über 200 kurze Melodiebausteine, die jeder Lehrer etwas anders weitergibt",
+   "Die Oktave hat 22 oder 24 Töne statt unserer zwölf Halbtöne",
+   "Der Gesang trägt klassische Gedichte vor, begleitet von Saiten- und Blasinstrumenten",
+   "Spielende bauen die Melodie in [[improvisation|Improvisation]] aus den Bausteinen, Stück für Stück neu"
+  ],
+  "hintergrund": "Im 19. Jahrhundert war die Musik vor allem am Hof der Kadscharen-Herrscher zu Hause, besonders unter Nāser ad-Din Schāh. Ali Akbar Farahani und sein Sohn Mirza Abdollah belebten sie neu und machten sie in allen Schichten bekannt. Nach der Revolution von 1979 war Musik zunächst stark eingeschränkt, dann erlebte die klassische Musik einen Aufschwung. Frauen dürfen seitdem öffentlich nicht allein vor Männern singen. 2009 erkannte die UNESCO das Radif als immaterielles Kulturerbe an.",
+  "personen": [
+   {
+    "name": "Mirza Abdollah",
+    "wer": "Tar- und Setar-Meister im 19. Jahrhundert, prägt den Unterricht bis heute"
+   },
+   {
+    "name": "Dawud Pirnia",
+    "wer": "Im 20. Jahrhundert maßgeblich am Rundfunkformat der Rosen-Programme beteiligt"
+   },
+   {
+    "name": "Kayhan Kalhor",
+    "wer": "Musiker, nach 1979 bekannt, spielt die Kamantsche"
+   },
+   {
+    "name": "Shahram Nazeri",
+    "wer": "Sänger, nach 1979 eine bekannte Stimme der klassischen Musik"
+   }
+  ],
+  "hoer": "Achte darauf, wie der Spielende eine kurze Melodie immer weiter ausbaut, bis sie ganz anders klingt.",
+  "verwandt": [
+   "osmanische-kunstmusik",
+   "mugham"
+  ],
+  "quellen": [
+   {
+    "titel": "Persian traditional music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Persian_traditional_music"
+   },
+   {
+    "titel": "Persische Musik (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Persische_Musik"
+   }
+  ]
+ },
+ "mugham": {
+  "auch": [
+   "Muğam"
+  ],
+  "zeit": "seit dem Mittelalter überliefert",
+  "kurz": "Traditionelle Musikform Aserbaidschans, in der gesungene und frei gespielte Abschnitte in einem langen Zyklus wechseln.",
+  "was": "Ein Trio aus einem Sänger und zwei Musikern spielt meist auf der [[tar|Tar]] und der [[kamantsche|Kamantsche]] einen mehrteiligen Zyklus. Dazwischen stehen ein begleitetes Lied (Tasnif) und ein Tanzstück ohne Gesang (Rjang).",
+  "merkmale": [
+   "Der [[maqam|Melodietyp]] legt Intervalle, Rhythmus und Vortrag fest, notiert wird er kaum",
+   "Abschnitte sind teils komponiert, teils frei improvisiert und wechseln einander ab",
+   "Die Form reicht ins Mittelalter zurück, ihre Wurzeln liegen in persischer und arabischer Musik",
+   "Die Musik wird von einer Generation an die nächste weitergegeben"
+  ],
+  "hintergrund": "Mugham hat seine Wurzeln in persischer und arabischer Musik und reicht ins Mittelalter zurück. Er mischt komponierte Teile mit [[improvisation|Improvisation]]. Im Jahr 1908 brachte der Komponist Üzeyir Hacıbəyov den Mugham erstmals in die Oper. Die UNESCO zählt ihn heute zum immateriellen Kulturerbe.",
+  "personen": [
+   {
+    "name": "Üzeyir Hacıbəyov",
+    "wer": "Komponist, der den Mugham erstmals in die Oper brachte"
+   },
+   {
+    "name": "Fikrət Əmirov",
+    "wer": "Komponist, der den Mugham mit sinfonischer Musik verband"
+   },
+   {
+    "name": "Vaqif Mustafazadə",
+    "wer": "Musiker, der den Mugham mit Jazz verband, zusammen mit seiner Tochter Aziza"
+   }
+  ],
+  "hoer": "Achte darauf, wie der Mugham lange Abschnitte frei improvisiert und dann in ein festes Lied übergeht.",
+  "verwandt": [
+   "persische-kunstmusik",
+   "osmanische-kunstmusik"
+  ],
+  "quellen": [
+   {
+    "titel": "Mugham (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Mugham"
+   }
+  ]
+ },
+ "gnawa": {
+  "auch": [],
+  "zeit": "bis heute in Marokko gepflegt",
+  "kurz": "Musik und Heilrituale der Nachfahren versklavter Menschen aus Westafrika, die heute in Marokko leben.",
+  "was": "Bei einer nächtlichen Zeremonie, der Lila, singen und tanzen die Gnawa bis zu zwölf Stunden lang. Gespielt werden die [[gimbri|Gimbri]], eine dreisaitige Langhalslaute, und die [[qarqaba|Qarqaba]], eine metallene Gefäßklapper. Dazu kommt eine Fasstrommel, die mit Stöcken geschlagen wird.",
+  "merkmale": [
+   "Der [[polyrhythmik|Rhythmus]] steht im Vordergrund und treibt die Musik voran",
+   "Die [[gimbri|Gimbri]] hat einen rechteckigen Holzkorpus und drei Saiten",
+   "Geistwesen (al-mluk) bekommen je eigene Farben, Düfte und Tänze zugeordnet",
+   "Die nächtliche Lila soll heilen und die Teilnehmenden mit den Geistern versöhnen"
+  ],
+  "hintergrund": "Die Gnawa sind eine ethnische Minderheit in Marokko. Sie gelten als Nachfahren von versklavten Menschen aus dem westlichen Afrika südlich der Sahara. Ihr Glaube verbindet den Islam mit älteren Vorstellungen, besonders aus dem [[mali-reich|Reich Mali]]. Seit 2019 gehören Musik und Rituale zum UNESCO-Kulturerbe.",
+  "personen": [
+   {
+    "name": "Jimi Hendrix",
+    "wer": "Gitarrist aus den USA, der sich von der Gnawa-Musik inspirieren ließ"
+   },
+   {
+    "name": "Mahmoud Ghania",
+    "wer": "Gnawa-Musiker, mit dem Randy Weston und Pharoah Sanders aufnahmen"
+   },
+   {
+    "name": "Gnawa Diffusion",
+    "wer": "Band aus Grenoble, die Gnawa mit Rock und Reggae mischt"
+   }
+  ],
+  "hoer": "Achte auf den Rhythmus, den die Trommel mit Stöcken vorgibt, und auf das Klappern der Qarqaba.",
+  "verwandt": [
+   "andalusi",
+   "rai"
+  ],
+  "quellen": [
+   {
+    "titel": "Gnawa (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Gnawa"
+   }
+  ]
+ },
+ "rai": {
+  "auch": [],
+  "zeit": "seit den 1920er-Jahren",
+  "kurz": "Lebhafte Volksmusik aus Oran in Algerien, die von Alltag, Liebe und Armut erzählt.",
+  "was": "Die Lieder erzählen vom Alltag in Oran, von Liebe, Armut, Krankheit und Polizeiwillkür, oft begleitet von der [[darbuka|Darbuka]]. Die Musik war lange umstritten, weil die Regierung gemischte Tänze und manche Themen unterdrückte.",
+  "merkmale": [
+   "Traditionell spielt man die Rohrflöte Gasba und die [[darbuka|Darbuka]]",
+   "Später ersetzten Violine und [[akkordeon|Akkordeon]] einen Teil der alten Instrumente",
+   "Ab den 1970er-Jahren kommen E-Gitarre, [[synthesizer|Synthesizer]] und Drumcomputer hinzu",
+   "Später kamen Themen wie Alkohol, Konsum und sexuelle Freiheit hinzu"
+  ],
+  "hintergrund": "Die Musik entstand in Oran im frühen 20. Jahrhundert, nach manchen Angaben schon in den 1920er-Jahren, begleitet von Gasba und [[darbuka|Darbuka]]. Der Staat verbot zeitweise den Import von Leerkassetten und entzog Musikern die Pässe. Nach 1985 erlaubte er Aufnahmen und Auftritte, allerdings unter staatlicher Kontrolle. In den 1990er-Jahren bedrohten islamistische Extremisten Künstler, Cheb Hasni wurde 1994 in Oran ermordet.",
+  "personen": [
+   {
+    "name": "Cheikha Rimitti",
+    "wer": "Sängerin, die den Raï stark prägte und als eine seiner wichtigsten Stimmen gilt"
+   },
+   {
+    "name": "Cheb Khaled",
+    "wer": "Der international erfolgreichste Künstler des Raï"
+   },
+   {
+    "name": "Cheb Hasni",
+    "wer": "Sänger, der 1994 in Oran ermordet wurde"
+   },
+   {
+    "name": "Sting",
+    "wer": "Sänger aus Großbritannien, nahm 2000 mit Cheb Mami »Desert Rose« auf"
+   }
+  ],
+  "hoer": "Achte darauf, wie sich die Musik vom alten Klang mit Gasba und Darbuka zum Pop mit Synthesizer wandelt.",
+  "verwandt": [
+   "gnawa",
+   "arabische-kunstmusik"
+  ],
+  "quellen": [
+   {
+    "titel": "Raï (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ra%C3%AF"
+   }
+  ]
+ },
+ "jeliya": {
+  "auch": [
+   "Griots",
+   "Jeli"
+  ],
+  "zeit": "seit der Zeit des Reichs Mali",
+  "kurz": "Familien von Hütern der mündlichen Überlieferung, die Geschichte erzählen, singen und Musik machen.",
+  "was": "Griots erzählen Geschichte und Abstammung, oft mit Musik begleitet, bei Hochzeiten, Geburten und Todesfällen. Sie spielen [[kora|Kora]], [[balafon|Balafon]] und [[ngoni|Ngoni]]. Ihr bekanntestes Epos erzählt vom Sieg Sundiatas über Sumanguru Kanté, der ein magisches Balafon besaß.",
+  "merkmale": [
+   "Die Ausbildung läuft in der Familie durch Nachahmung und Wiederholung, nicht in Schulen",
+   "Der Beruf ist erblich, Fachleute halten den Begriff »Kaste« für vereinfachend",
+   "Frauen, die Griottes, singen Loblieder und begleiten Bräute",
+   "Instrumente sind [[kora|Kora]], Xalam, [[ngoni|Ngoni]], Kontigi, Goje und [[balafon|Balafon]]"
+  ],
+  "hintergrund": "Griots sind Historiker, Erzähler, Lobsänger und Musiker in einem. Früher berieten sie Herrscherfamilien und vermittelten in Konflikten, schon im [[mali-reich|Reich Mali]]. Im Senegal wurden die Griots der Wolof in der Kolonialzeit reguliert, etwa durch Regeln für Hochzeiten in Saint-Louis (1930).",
+  "personen": [
+   {
+    "name": "Sundiata Keita",
+    "wer": "Gründer des Reichs Mali, dessen Geschichte als Epos überliefert ist"
+   },
+   {
+    "name": "Toumani Diabaté",
+    "wer": "Kora-Spieler aus Mali, der »Prinz der Kora« genannt wird"
+   },
+   {
+    "name": "Youssou N'Dour",
+    "wer": "Sänger aus dem Senegal, der zu den bekanntesten Griot-Musikern zählt"
+   },
+   {
+    "name": "Sona Jobarteh",
+    "wer": "Musikerin aus Gambia, die zu den bekannten Griots zählt"
+   }
+  ],
+  "hoer": "Achte darauf, ob der Gesang eine Geschichte erzählt, während die Instrumente sie begleiten.",
+  "verwandt": [
+   "mbalax",
+   "gnawa"
+  ],
+  "quellen": [
+   {
+    "titel": "Griot (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Griot"
+   }
+  ]
+ },
+ "mbalax": {
+  "auch": [],
+  "zeit": "seit den frühen 1970er-Jahren",
+  "kurz": "Tanzmusik aus dem Senegal, die aus der Sabar-Tradition der Wolof entstand und mit E-Gitarre und Synthesizer spielt.",
+  "was": "Die [[sabar|Sabar]]-Trommeln und die [[tama|Tama]], eine Sprechtrommel, geben den Takt an. Dazu kommen [[e-gitarre|E-Gitarre]], Keyboards, Synthesizer, Flöte und Trompete, die in den 1970er-Jahren hinzukamen.",
+  "merkmale": [
+   "Die Nder, eine Lead-Trommel, übernimmt die Führung im Ensemble",
+   "Die [[tama|Tama]] kann wie eine Sprechtrommel Worte nachahmen",
+   "Westliche Instrumente kamen in den 1970ern zu den traditionellen Trommeln dazu",
+   "Die Texte handeln von Familie, Religion und Moral sowie sozialen Fragen"
+  ],
+  "hintergrund": "Mbalax entstand Anfang der 1970er-Jahre in den Städten des Senegal und wurzelt in der Sabar-Tradition der Wolof. Früher durften nur [[jeliya|Griots]] musizieren, die mündliche Geschichte und Abstammung weitergaben. Heute begleiten sie noch Namensfeiern, Hochzeiten und Beerdigungen.",
+  "personen": [
+   {
+    "name": "Youssou N'Dour",
+    "wer": "Sänger und Bandleader von Étoile de Dakar, eine der bekanntesten Mbalax-Stimmen"
+   },
+   {
+    "name": "Thione Seck",
+    "wer": "Musiker mit der Band Raam Daan"
+   },
+   {
+    "name": "Viviane N'Dour",
+    "wer": "Sängerin, die ebenfalls zu den bekannten Mbalax-Stimmen zählt"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Tama-Trommel den Gesang beantwortet, als würde sie sprechen.",
+  "verwandt": [
+   "jeliya",
+   "afrobeat"
+  ],
+  "quellen": [
+   {
+    "titel": "Mbalax (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Mbalax"
+   }
+  ]
+ },
+ "wuestenblues": {
+  "auch": [
+   "Tishoumaren",
+   "Assouf",
+   "Desert Blues"
+  ],
+  "zeit": "seit den späten 1970er-Jahren",
+  "kurz": "Stil aus der Sahara, der Elemente von Blues und Rock mit der Musik der Tuareg verbindet, oft mit E-Gitarre gespielt.",
+  "was": "Die Musik verbindet Blues und Rock mit Tuareg-Musik und setzt meist auf [[e-gitarre|E-Gitarre]] und E-Bass. Themen sind Rebellion, Krieg, Heimweh und die Sahara selbst.",
+  "merkmale": [
+   "[[e-gitarre|E-Gitarre]] und E-Bass tragen die Musik, dazu die Teherdent, eine dreisaitige Laute",
+   "Eine Trommel namens Tende und das Schlagzeug geben den Takt an",
+   "Eine Kalebasse ergänzt den Klang als Rassel",
+   "Die Musik entstand in Lagern und verbreitete sich über Audiokassetten"
+  ],
+  "hintergrund": "Dürre und Aufstände vertrieben die Tuareg aus ihrer Heimat, die Dürre von 1973 gilt als Auslöser. Die Band Tinariwen gründete sich 1979 in Lagern, die von Gaddafi unterstützt wurden, und gilt als Wegbereiter des Stils, mit [[e-gitarre|E-Gitarre]]. Heute spielen Musiker aus Mali, Niger und Algerien den Stil weiter, auch Sahrawi-Künstler in der Westsahara.",
+  "personen": [
+   {
+    "name": "Ali Farka Touré",
+    "wer": "Musiker aus Mali, der den Stil mitprägte und außerhalb Afrikas bekannt machte"
+   },
+   {
+    "name": "Tinariwen",
+    "wer": "Band, die 1979 in den Lagern gegründet wurde und als Wegbereiter des Stils gilt"
+   },
+   {
+    "name": "Mdou Moctar",
+    "wer": "Gitarrist, der die Tradition fortsetzt und international Erfolg hat"
+   },
+   {
+    "name": "Bombino",
+    "wer": "Gitarrist, der die Tradition fortsetzt und international Erfolg hat"
+   }
+  ],
+  "hoer": "Achte darauf, wie die E-Gitarre den Gesang begleitet und die Trommel den Takt hält.",
+  "verwandt": [
+   "highlife",
+   "afrobeat"
+  ],
+  "quellen": [
+   {
+    "titel": "Tishoumaren (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tishoumaren"
+   }
+  ]
+ },
+ "highlife": {
+  "auch": [],
+  "zeit": "seit dem frühen 20. Jahrhundert",
+  "kurz": "Tanzmusik aus Ghana und Nigeria, die jazzige Bläser mit Gitarren und afrikanischen Rhythmen verbindet.",
+  "was": "Eine Band spielt zum Tanz, angeführt von Gitarren und jazzigen Bläsern wie der [[trompete|Trompete]]. In der Kolonialzeit galt Highlife als Musik der afrikanischen Oberschicht, gespielt von Tanzorchestern in Clubs an der Küste.",
+  "merkmale": [
+   "Jazzige Bläser wie die [[trompete|Trompete]] führen die Melodien",
+   "[[gitarre|Gitarren]] mit der Zweifinger-Zupftechnik bilden das Gerüst",
+   "Die Blasinstrumente stammen auch aus der Brass-Band-Tradition der Kolonialtruppen",
+   "Nach dem Zweiten Weltkrieg spaltete sich der Stil in Dance-Band- und Guitar-Band-Highlife"
+  ],
+  "hintergrund": "Der Stil entstand im 19. Jahrhundert an der Küste des heutigen Ghana, in der [[kolonialzeit-afrika|Kolonialzeit]] der Goldküste. Der Name tauchte erst in den 1920er-Jahren auf. Ghanaische Arbeiter brachten den Stil ab den 1930er-Jahren nach Nigeria, wo der Igbo-Highlife in den 1960ern die populärste Musik wurde.",
+  "personen": [
+   {
+    "name": "E. T. Mensah",
+    "wer": "Bandleader der Tempos, »King of Highlife«, trat 1956 mit Louis Armstrong auf"
+   },
+   {
+    "name": "E. K. Nyame",
+    "wer": "Gitarrist der Akan Trio, der den Guitar-Band-Highlife prägte"
+   },
+   {
+    "name": "Rex Lawson",
+    "wer": "Pionier des Igbo-Highlife in Nigeria"
+   },
+   {
+    "name": "Guy Warren",
+    "wer": "Musiker bei den Tempos, der Highlife in die USA brachte"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Bläser die Melodie führen, während die Gitarren im Hintergrund zupfen.",
+  "verwandt": [
+   "afrobeat",
+   "soukous"
+  ],
+  "quellen": [
+   {
+    "titel": "Highlife (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Highlife"
+   }
+  ]
+ },
+ "afrobeat": {
+  "auch": [],
+  "zeit": "seit Ende der 1960er-Jahre",
+  "kurz": "Tanzmusik aus Lagos in Nigeria, die Funk, Jazz und Highlife mit scharf politischen Texten verbindet.",
+  "was": "Eine große Band spielt mit Bläsern, Schlagzeug, Gitarre und [[hammondorgel|Hammondorgel]]. Fela Kuti schrieb die Texte, die soziale Kritik üben und als konfrontativ galten.",
+  "merkmale": [
+   "Komplexe, sich überlagernde Rhythmen mit viel Perkussion und [[polyrhythmik|Polyrhythmik]]",
+   "Skandierter Gesang, also rhythmisches Rufen, steht im Vordergrund",
+   "Das [[saxophon|Saxofon]] und die [[shekere|Shekere]] setzen Akzente",
+   "Einflüsse kommen aus [[highlife|Highlife]], Jùjú, Yoruba-Gesang sowie Funk, Jazz und Soul"
+  ],
+  "hintergrund": "Fela Kuti entwickelte den Afrobeat Ende der 1960er-Jahre in Nigeria, zusammen mit dem Schlagzeuger Tony Allen. Das Genre wurzelt auch in [[highlife|Highlife]]. Politik ist im Afrobeat zentral, Kuti nutzte dafür scharfe soziale Kritik. In den 1970ern hatten viele afrikanische Länder mit politischer Ungerechtigkeit und Militärkorruption zu kämpfen.",
+  "personen": [
+   {
+    "name": "Fela Kuti",
+    "wer": "Begründer des Afrobeat, dessen Texte als konfrontativ und kontrovers gelten"
+   },
+   {
+    "name": "Tony Allen",
+    "wer": "Schlagzeuger, der den Afrobeat mit Fela Kuti entwickelte"
+   },
+   {
+    "name": "Sandra Smith",
+    "wer": "Sängerin und frühere Black Panther, beeinflusste Kutis politische Haltung"
+   },
+   {
+    "name": "Femi Kuti",
+    "wer": "Sohn von Fela Kuti, ebenfalls Afrobeat-Musiker"
+   }
+  ],
+  "hoer": "Achte darauf, wie sich mehrere Rhythmen übereinander legen und der Gesang dazu skandiert.",
+  "verwandt": [
+   "highlife",
+   "afrobeats"
+  ],
+  "quellen": [
+   {
+    "titel": "Afrobeat (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Afrobeat"
+   }
+  ]
+ },
+ "afrobeats": {
+  "auch": [],
+  "zeit": "seit Anfang der 2000er-Jahre",
+  "kurz": "Tanzpop aus Lagos und Accra, der Hiphop, Dancehall und Highlife mischt und auf treibende Drum-Beats setzt.",
+  "was": "Der Beat ist oft so wichtig wie die Melodie, meist im 4/4-Takt mit einem typischen [[polyrhythmik|Clave-Rhythmus]]. Produziert wird vor allem in Lagos, Accra und London, der Durchbruch gelang in den 2010er-Jahren über Großbritannien.",
+  "merkmale": [
+   "Treibende Drum-Beats, elektronisch oder live gespielt",
+   "[[synthesizer|Synthesizer]] prägen vor allem das Subgenre Pon Pon",
+   "Hiplife, Dancehall, R&B, Soca und House fließen mit ein",
+   "Ein fester Stil fehlt, Afrobeats ist eine Mischung vieler Genres"
+  ],
+  "hintergrund": "Der Begriff wurde in Großbritannien geprägt, DJ Abrantee gilt als Namensgeber. Der Stil knüpft an [[highlife|Highlife]] und Jùjú an. Drakes »One Dance« mit Wizkid zählt zu den meistgestreamten Liedern auf Spotify.",
+  "personen": [
+   {
+    "name": "Wizkid",
+    "wer": "Sänger aus Nigeria, einer der bekanntesten Afrobeats-Künstler"
+   },
+   {
+    "name": "Burna Boy",
+    "wer": "Sänger aus Nigeria, der zu den bekanntesten Künstlern des Genres zählt"
+   },
+   {
+    "name": "Tems",
+    "wer": "Sängerin aus Nigeria, die zu den bekanntesten Stimmen des Genres zählt"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Drums den Song antreiben, während der Gesang mit seiner Melodie darüber schwebt.",
+  "verwandt": [
+   "highlife",
+   "afrobeat"
+  ],
+  "quellen": [
+   {
+    "titel": "Afrobeats (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Afrobeats"
+   }
+  ]
+ },
+ "soukous": {
+  "auch": [
+   "Kongolesische Rumba",
+   "Congo Rumba"
+  ],
+  "zeit": "seit Ende der 1930er-Jahre",
+  "kurz": "Tanzmusik aus Kinshasa und Brazzaville, die kubanische Rhythmen mit hohen Gitarrenmelodien verbindet.",
+  "was": "Eine Band mit [[e-gitarre|E-Gitarre]], Bass, Schlagzeug und Bläsern spielt Tanzmusik. Im Sebene, dem instrumentalen Zwischenteil, spielen die Gitarristen ineinandergreifende Muster. In den 1960er- und 1970er-Jahren wurde daraus der Soukous mit lebhafteren Rhythmen.",
+  "merkmale": [
+   "Die Gitarren sind oft in offener hawaiianischer Stimmung gestimmt, mit Capo",
+   "Eine Lead-, eine Mittel- und eine Rhythmusgitarre bilden das Gerüst",
+   "Kubanische Klavier- und Trompetenmuster werden auf [[saxophon|Saxofon]] und E-Gitarre übertragen",
+   "Der Soukous hat größere Bläser- und Perkussionssektionen als die frühe Rumba"
+  ],
+  "hintergrund": "Der Stil entstand Ende der 1930er-Jahre in Kinshasa und Brazzaville, mit Wurzeln im Tanzstil maringa der Bakongo und starkem Einfluss des kubanischen Sons, siehe [[rumba|Kubanische Rumba]]. Der Name »Congo Rumba« geht auf Jean Réal zurück, der ihn 1938 für sein Ensemble in Brazzaville wählte. Schon 1951 waren kongolesische Platten bei den Hörern beliebter als europäische. Der Sänger Adou Elenga wurde wegen eines politisch aufgeladenen Liedes inhaftiert.",
+  "personen": [
+   {
+    "name": "Franco Luambo",
+    "wer": "Gitarrist und Bandleader, der als »rumba king« das Genre prägte"
+   },
+   {
+    "name": "Papa Wemba",
+    "wer": "Sänger, der das Genre weiterentwickelte"
+   },
+   {
+    "name": "Tabu Ley",
+    "wer": "Musiker, der das Genre weiterentwickelte"
+   },
+   {
+    "name": "Adou Elenga",
+    "wer": "Sänger, der wegen eines politisch aufgeladenen Liedes inhaftiert wurde"
+   }
+  ],
+  "hoer": "Achte darauf, wie sich die Gitarren im Sebene-Zwischenteil gegenseitig antworten.",
+  "verwandt": [
+   "rumba",
+   "highlife"
+  ],
+  "quellen": [
+   {
+    "titel": "Congolese rumba (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Congolese_rumba"
+   }
+  ]
+ },
+ "gesang-der-aka": {
+  "auch": [],
+  "zeit": "bis heute im Alltag gepflegt",
+  "kurz": "Mehrstimmiger Gesang der Aka aus Zentralafrika, bei dem bis zu vier Stimmen gemeinsam ein dichtes Stück weben.",
+  "was": "Die Aka singen gemeinsam und improvisieren dicht [[polyphonie|mehrstimmig]] ineinander. Ihre Musik begleitet viele Ereignisse des Tages, oft beiläufig. Der Gesang erzählt auch spirituelle Geschichten, die likanos heißen.",
+  "merkmale": [
+   "Bis zu vier Stimmen singen zusammen, jede mit eigenen [[polyrhythmik|polyrhythmischen]] Figuren",
+   "Das zugrunde liegende Grundmuster wird nie gehört, nur die Stimmen selbst",
+   "Die Musik lernen die Aka durch Aufwachsen, nicht durch Theorie",
+   "Seit 2008 steht der Gesang auf der UNESCO-Liste des immateriellen Kulturerbes"
+  ],
+  "hintergrund": "Der Gesang ist eine dichte, gemeinsame [[polyphonie|Mehrstimmigkeit]], die der Musikethnologe Simha Arom mit europäischer Musik des 14. Jahrhunderts vergleicht. Geforscht und aufgenommen haben unter anderem Simha Arom, Louis Sarno und Colin Turnbull. 2003 verband der Pianist Pierre-Laurent Aimard Aka-Aufnahmen mit Werken von Ligeti und Reich. Die Aka leben in den Wäldern des Kongobeckens. Weil Wälder abgeholzt werden, ist auch ihre Lebensweise bedroht.",
+  "personen": [
+   {
+    "name": "Simha Arom",
+    "wer": "Musikethnologe, der die Aka-Musik erforschte und aufnahm"
+   },
+   {
+    "name": "Louis Sarno",
+    "wer": "Forscher, der ebenfalls Aka-Musik aufnahm"
+   }
+  ],
+  "hoer": "Achte darauf, wie sich die Stimmen überlagern, ohne dass man ein gemeinsames Grundmuster hört.",
+  "verwandt": [
+   "mbira-musik",
+   "isicathamiya"
+  ],
+  "quellen": [
+   {
+    "titel": "Pygmy music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Pygmy_music"
+   }
+  ]
+ },
+ "mbira-musik": {
+  "auch": [
+   "Mbira dzavadzimu"
+  ],
+  "zeit": "Revival seit den 1960er-Jahren",
+  "kurz": "Musik der Shona in Simbabwe, bei der ein Lamellophon auch die Verbindung zu den Ahnen herstellt.",
+  "was": "Die [[mbira|Mbira]] hat Metalllamellen auf einem Holzbrett, die man zupft. Oft sitzt sie in einer Kalebasse, die den Klang verstärkt, und eine Rassel namens Hosho begleitet sie. Die Mbira ist zentral in der Bira-Zeremonie, mit der Ahnengeister angerufen werden.",
+  "merkmale": [
+   "Muscheln oder Kronkorken am Brett schwirren mit und färben den Klang, siehe [[klangfarbe|Klangfarbe]]",
+   "Die Hosho, eine Rassel, hält den Takt dazu",
+   "Bei Dürre soll die Mbira um Regen bitten, bei Überschwemmung um das Ende des Regens",
+   "Die Mbira gilt als »Telefon zu den Geistern«"
+  ],
+  "hintergrund": "Der Musikologe Hugh Tracey hielt die Mbira in den 1930er-Jahren für nahezu ausgestorben. Seit den 1960er- und 1970er-Jahren erlebte sie ein Revival und fand über die Weltmusik internationale Anhänger. Thomas Mapfumo übertrug Mbira-Linien auf die [[e-gitarre|E-Gitarre]], Chris Berry verband sie mit Hip-Hop und Dancehall.",
+  "personen": [
+   {
+    "name": "Dumisani Maraire",
+    "wer": "Mbira-Musiker, dessen Sohn Tendai die Mbira in die Musik einer US-Band brachte"
+   },
+   {
+    "name": "Stella Chiweshe",
+    "wer": "Mbira-Spielerin, die zu den bekanntesten Musikerinnen der Mbira zählt"
+   },
+   {
+    "name": "Chiwoniso Maraire",
+    "wer": "Musikerin, die zu den bekannten Mbira-Musikern zählt"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Lamellen ein Muster zupfen, während die Rassel im Hintergrund den Takt hält.",
+  "verwandt": [
+   "gesang-der-aka",
+   "mbalax"
+  ],
+  "quellen": [
+   {
+    "titel": "Music of Zimbabwe (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Zimbabwe"
+   }
+  ]
+ },
+ "isicathamiya": {
+  "auch": [
+   "Mbube"
+  ],
+  "zeit": "seit den 1920er-Jahren",
+  "kurz": "Männerchöre ohne Instrumente aus KwaZulu-Natal, die sich leise und im Takt über die Bühne bewegen.",
+  "was": "Die Sänger stehen zuerst still im Halbkreis und singen ohne Instrumente, im Stil des [[polyphonie|mehrstimmigen Gesangs]]. Danach folgen synchronisierte Beintänze, die i-steps heißen. Der Name stammt vom Zulu-Verb cathama, das »leise gehen« bedeutet.",
+  "merkmale": [
+   "Ein Tenor führt, ein Falsett-Sopran singt darüber, die übrigen Stimmen bilden den Bass",
+   "Typisch sind [[ruf-antwort|Ruf und Antwort]] sowie mehrstimmige Klänge",
+   "Viele Lieder entstehen aus Träumen, die als Quelle gelten",
+   "Der Halbkreis vor dem Auftritt erinnert an das Viehgehege eines Zulu-Dorfes"
+  ],
+  "hintergrund": "Der Stil entstand im 20. Jahrhundert, besonders in den 1920er- und 1930er-Jahren, mit viel [[polyphonie|Mehrstimmigkeit]]. Manche Forschende sehen Wurzeln schon Ende des 19. Jahrhunderts, etwa bei amerikanischen Minstrel-Truppen, die ab den 1860er-Jahren durch Südafrika tourten. Wanderarbeiter trugen den Stil in die Städte. Weltbekannt wurde er 1986 durch Paul Simons Album »Graceland«.",
+  "personen": [
+   {
+    "name": "Solomon Linda",
+    "wer": "Schrieb 1939 »Mbube«, später bekannt als »The Lion Sleeps Tonight«"
+   },
+   {
+    "name": "Joseph Shabalala",
+    "wer": "Gründer von Ladysmith Black Mambazo, die 1986 auf »Graceland« mitsangen"
+   }
+  ],
+  "hoer": "Achte darauf, wie der Chor einander antwortet, während die Tänzer im Gleichschritt die Beine bewegen.",
+  "verwandt": [
+   "gesang-der-aka",
+   "mbira-musik"
+  ],
+  "quellen": [
+   {
+    "titel": "Isicathamiya (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Isicathamiya"
+   }
+  ]
+ },
+ "amapiano": {
+  "auch": [],
+  "zeit": "seit Mitte der 2010er-Jahre",
+  "kurz": "Tanzmusik aus Südafrika mit hohen Klaviermelodien, breiten Bassfiguren und der elektronischen Log Drum.",
+  "was": "Klavier, Trommeln und Synthesizer bilden den Sound, typisch ist die [[schlitztrommel|Log Drum]] als elektronischer Bass. Verbreitet wurde der Stil vor allem über TikTok und YouTube.",
+  "merkmale": [
+   "Hohe Klaviermelodien über einer breiten, perkussiven Basslinie",
+   "Die [[schlitztrommel|Log Drum]] ist nach der Schlitztrommel benannt, klingt hier aber elektronisch",
+   "Das Tempo ist gemütlich, meist um 110 Schläge pro Minute",
+   "Tanzvideos und Challenges spielen eine große Rolle"
+  ],
+  "hintergrund": "Die Entstehung ist umstritten, die Ursprünge in den Townships von Johannesburg sind unklar, manche nennen Pretoria. Der Musiker MDU gilt als wahrscheinlicher Entwickler der Bassline mit der [[schlitztrommel|Schlitztrommel]]. Costa Titch erreichte mit »Big Flexa« in unter drei Wochen zehn Millionen Aufrufe auf YouTube.",
+  "personen": [
+   {
+    "name": "Kabza De Small",
+    "wer": "Amapiano-Pionier"
+   },
+   {
+    "name": "MDU (Mdu Masilela)",
+    "wer": "Gilt als wahrscheinlicher Entwickler der perkussiven Basslinie"
+   },
+   {
+    "name": "Tyla",
+    "wer": "Sängerin, zu deren Lied »Water« 2023 eine Tanz-Challenge entstand"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Log Drum den Bass prägt und die hohen Klavierakkorde darüber schweben.",
+  "verwandt": [
+   "afrobeats",
+   "mbalax"
+  ],
+  "quellen": [
+   {
+    "titel": "Amapiano (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Amapiano"
+   },
+   {
+    "titel": "Amapiano (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Amapiano"
+   }
+  ]
+ },
+ "ethio-jazz": {
+  "auch": [],
+  "zeit": "seit den 1960er-Jahren",
+  "kurz": "Mischung aus äthiopischer Volksmusik und westlichem Jazz, die in Addis Abeba entstand.",
+  "was": "Ein Orchester mit [[vibraphon|Vibraphon]], [[saxophon|Saxofon]] und Schlagzeug spielt Melodien, die auf der amharischen Tonleiter beruhen. Die Musik klingt westlich und zugleich äthiopisch, weil Volksmusik und westliche Instrumentierung zusammenkommen.",
+  "merkmale": [
+   "Melodien mit [[pentatonik|Pentatonik]] aus der amharischen Musik",
+   "Dazu kommen Harmonien und Instrumente des Jazz",
+   "Vibraphon, Saxofon und Schlagzeug gehören zur Besetzung",
+   "Am Nationaltheater verband der Musiker Nerses Nalbandian äthiopische und westliche Musik"
+  ],
+  "hintergrund": "Erste Ansätze gab es in den 1950er-Jahren, in den 1960er-Jahren prägte Mulatu Astatke den Stil. Er studierte ab 1963 am Berklee College of Music in Boston und verband dabei äthiopische Musik mit [[jazz|Jazz]]. Weitere Musiker des Genres sind unter anderem Hailu Mergia und Getatchew Mekurya.",
+  "personen": [
+   {
+    "name": "Mulatu Astatke",
+    "wer": "Gilt als »Vater« des Ethio-Jazz, geboren 1943 in Jimma"
+   },
+   {
+    "name": "Nerses Nalbandian",
+    "wer": "Musiker, der am Nationaltheater äthiopische und westliche Musik verband"
+   },
+   {
+    "name": "Aster Aweke",
+    "wer": "Sängerin, die zu den bekannten Musikern des Genres zählt"
+   }
+  ],
+  "hoer": "Achte darauf, wie die Melodie äthiopisch klingt, während Vibraphon und Saxofon sie westlich färben.",
+  "verwandt": [
+   "afrobeat",
+   "taarab"
+  ],
+  "quellen": [
+   {
+    "titel": "Ethio-jazz (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ethio-jazz"
+   }
+  ]
+ },
+ "taarab": {
+  "auch": [],
+  "zeit": "seit dem späten 19. Jahrhundert",
+  "kurz": "Festmusik der Swahili-Gesellschaft auf Sansibar, die arabische, indische und afrikanische Elemente mischt.",
+  "was": "Ein Orchester aus Geigen, Cello, Akkordeon oder Harmonium spielt mit der Zither [[qanun|Kanun]] und der [[oud|Oud]]. Taarab wird vor allem auf Hochzeiten und anderen Feiern gespielt.",
+  "merkmale": [
+   "Der Text ist zentral: »Swahili love songs« behandeln aber viele Lebensbereiche",
+   "Ein Solosänger wird oft von einem Chor aus Frauenstimmen begleitet",
+   "Das indische Taarab verbindet Swahili-Texte mit Melodien aus [[filmi|Hindi-Filmen]]",
+   "Die kleineren Kidumbak-Ensembles spielen mit Geigen"
+  ],
+  "hintergrund": "Der Stil entstand bei der Swahili-Gesellschaft auf Sansibar aus arabischen, indischen und afrikanischen Elementen. Laut einer lokalen Legende holte Sultan Barghash ein ägyptisches Ensemble in seinen Palast, dessen Musiker Mohamed Ibrahim die [[qanun|Kanun]] in Ägypten gelernt hatte. Die Orchester Ikhwani Safaa (gegründet 1905) und Culture Musical Club (1958) gelten als führend.",
+  "personen": [
+   {
+    "name": "Siti binti Saad",
+    "wer": "Erste bekannte Sängerin des Genres, nahm 1928 in Bombay auf"
+   },
+   {
+    "name": "Bi Kidude",
+    "wer": "Sängerin aus Sansibar, eine der beiden großen Persönlichkeiten des Taarab"
+   },
+   {
+    "name": "Shakila",
+    "wer": "Sängerin aus Tanga in den 1960er-Jahren"
+   },
+   {
+    "name": "Culture Musical Club",
+    "wer": "Bekanntes Orchester auf Sansibar, gegründet 1958"
+   }
+  ],
+  "hoer": "Achte darauf, wie der Solosänger vom Frauenchor begleitet wird und wie wichtig der Text dabei ist.",
+  "verwandt": [
+   "arabische-kunstmusik",
+   "andalusi"
+  ],
+  "quellen": [
+   {
+    "titel": "Taarab (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Taarab"
+   },
+   {
+    "titel": "Taarab (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Taarab"
+   }
+  ]
+ }
+}
