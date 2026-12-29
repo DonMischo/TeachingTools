@@ -37,7 +37,8 @@ function fenster(): THREE.CanvasTexture {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.NearestFilter; return t;
 }
 
-type Schild = { el: HTMLDivElement; pos: THREE.Vector3 };
+/** b: Breite in Pixeln, 0 bei den kleinen Achsenzahlen */
+type Schild = { el: HTMLDivElement; pos: THREE.Vector3; b: number };
 /** Was sich zusammen austauscht: die ruhende und die bewegte Schicht */
 type Schicht = { g: THREE.Group; einmal: THREE.BufferGeometry[]; schilder: Schild[]; rotoren: THREE.Object3D[] };
 const neueSchicht = (): Schicht => ({ g: new THREE.Group(), einmal: [], schilder: [], rotoren: [] });
@@ -178,7 +179,7 @@ export class RaumSzene {
     Object.assign(el.style, { position: "absolute", transform: klein ? "translate(4px,2px)" : "translate(-50%,-140%)", whiteSpace: "nowrap", font: `${klein ? 500 : 700} ${klein ? 11 : 13}px system-ui,sans-serif`,
       color: klein ? (d ? "#cbd5e1" : "#475569") : d ? "#f8fafc" : "#0f172a", ...(klein ? {} : { background: d ? "rgba(15,23,42,.78)" : "rgba(255,255,255,.88)", padding: "0 6px", borderRadius: "6px", border: `1.5px solid ${farbe}` }) });
     this.ebene.appendChild(el);
-    liste.push({ el, pos: v3(p) });
+    liste.push({ el, pos: v3(p), b: klein ? 0 : el.offsetWidth });
   }
 
   private netz(g: THREE.BufferGeometry, stoff: THREE.Material) { this.s.einmal.push(g); const m = new THREE.Mesh(g, stoff); this.s.g.add(m); return m; }
@@ -281,10 +282,14 @@ export class RaumSzene {
 
   bild() {
     this.renderer.render(this.szene, this.kamera);
-    const b = this.halter.clientWidth, h = this.halter.clientHeight, p = new THREE.Vector3();
+    const b = this.halter.clientWidth, h = this.halter.clientHeight, p = new THREE.Vector3(), belegt: [number, number, number][] = [];
     for (const s of [...this.festSchilder, ...this.schichten.flatMap(x => x.schilder)]) {
       p.copy(s.pos).project(this.kamera);
-      s.el.style.display = p.z > 1 ? "none" : ""; s.el.style.left = `${((p.x + 1) / 2) * b}px`; s.el.style.top = `${((1 - p.y) / 2) * h}px`;
+      s.el.style.display = p.z > 1 ? "none" : ""; if (p.z > 1) continue;
+      let x = ((p.x + 1) / 2) * b, y = ((1 - p.y) / 2) * h;
+      // Namen am Rand hereinrücken und übereinander stapeln, statt sich zu verdecken
+      if (s.b && x > 0 && x < b) { x = Math.max(s.b / 2 + 4, Math.min(b - s.b / 2 - 4, x)); for (const [u, v, w] of belegt) if (Math.abs(x - u) < (s.b + w) / 2 && Math.abs(y - v) < 24) y = v - 24; belegt.push([x, y, s.b]); }
+      s.el.style.left = `${x}px`; s.el.style.top = `${y}px`;
     }
   }
   private schleife = () => {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Plot, { FARBE } from "@/components/bausteine/oberstufe/Plot";
 import { usePfad } from "@/components/bausteine/oberstufe/Lernpfad";
 import { Wuerfel } from "@/lib/bausteine/oberstufe/aufgabe";
-import { detektivPunkte, fall, PACK, PACKS, RUNDEN, type Fall } from "@/lib/stochastik-sek2/spiele";
+import { detektivPunkte, fall, FALSCH, PACK, PACKS, RUNDEN, type Fall } from "@/lib/stochastik-sek2/spiele";
 import { konfidenz, ziehe } from "@/lib/stochastik-sek2/verteilung";
 import { z } from "@/lib/bausteine/zahlen";
 
@@ -14,9 +14,9 @@ const neu = () => fall(new Wuerfel(Math.floor(Math.random() * 1e9)));
 export default function Detektiv() {
   const { spielEnde, best } = usePfad();
   const [f, setF] = useState<Fall | null>(null), [nr, setNr] = useState(0), [stand, setStand] = useState<number[]>([]), [urteil, setUrteil] = useState<boolean | null>(null), [punkte, setPunkte] = useState(0);
-  if (!f) return <div className="flex flex-col items-start gap-3"><p className="text-sm">Fünf Würfel, etwa die Hälfte ist gezinkt: Bei ihnen kommt die Sechs zu oft oder zu selten. Du darfst in Päckchen zu {PACK} würfeln. Ein richtiges Urteil bringt 20 Punkte, ab dem zweiten Päckchen kostet jedes einen davon. Ein falsches Urteil bringt nichts.</p><button type="button" className="btn-primary" onClick={() => { setF(neu()); setNr(0); setStand([]); setUrteil(null); setPunkte(0); }}>Fall übernehmen</button></div>;
+  if (!f) return <div className="flex flex-col items-start gap-3"><p className="text-sm">Fünf Würfel, etwa die Hälfte ist gezinkt: Bei ihnen kommt die Sechs zu oft oder zu selten. Du darfst in Päckchen zu {PACK} würfeln. Ein richtiges Urteil bringt 20 Punkte, ab dem zweiten Päckchen kostet jedes einen davon. Ein falsches Urteil kostet {FALSCH} Punkte.</p><button type="button" className="btn-primary" onClick={() => { setF(neu()); setNr(0); setStand([]); setUrteil(null); setPunkte(0); }}>Fall übernehmen</button></div>;
   const m = stand.length, n = m * PACK, k = stand[m - 1] ?? 0, h = n ? k / n : 0, iv = n ? konfidenz(h, n) : null, offen = urteil === null;
-  const sag = (g: boolean) => { const p = punkte + detektivPunkte(f, g, m); setUrteil(g); setPunkte(p); if (nr === RUNDEN - 1) spielEnde("detektiv", p, `Würfel-Detektiv: ${p} Punkte`); };
+  const sag = (g: boolean) => { const p = Math.max(0, punkte + detektivPunkte(f, g, m)); setUrteil(g); setPunkte(p); if (nr === RUNDEN - 1) spielEnde("detektiv", p, `Würfel-Detektiv: ${p} Punkte`); };
   return <div className="flex flex-col gap-3">
     <div className="flex flex-wrap gap-x-5 font-bold"><span>Fall {nr + 1} von {RUNDEN}: {NAMEN[nr]}</span><span>{punkte} Punkte</span>{offen && <span className="text-muted">Richtig wäre jetzt {detektivPunkte(f, f.gezinkt, m)} Punkte wert</span>}</div>
     <div className="grid items-center gap-4 lg:grid-cols-[15rem_1fr]">
@@ -34,7 +34,7 @@ export default function Detektiv() {
     </div>
     <p className="text-center font-bold" aria-live="polite">{iv ? <>{k} Sechsen in {n} Würfen, h = {z(h, 3)}. 95-%-Konfidenzintervall [{z(iv[0], 3)}; {z(iv[1], 3)}]</> : "Noch nicht gewürfelt. Fair heißt: p = 1/6 ≈ 0,167."}</p>
     {offen ? <div className="flex flex-wrap justify-center gap-2"><button type="button" className="btn-secondary" disabled={m >= PACKS} onClick={() => setStand([...stand, k + ziehe(PACK, f.p)])}>🎲 {PACK}-mal würfeln</button><button type="button" className="btn-primary" disabled={!m} onClick={() => sag(false)}>Fair!</button><button type="button" className="btn-primary" disabled={!m} onClick={() => sag(true)}>Gezinkt!</button></div>
-      : <div role="status" className="flex flex-wrap items-center gap-3"><p><b className={urteil === f.gezinkt ? "text-ok" : "text-bad"}>{urteil === f.gezinkt ? `Fall gelöst: ${detektivPunkte(f, urteil, m)} Punkte.` : "Leider falsch."}</b> {f.gezinkt ? `Der Würfel war gezinkt, p = ${z(f.p)}.` : "Der Würfel war fair."} {iv && (urteil === f.gezinkt ? "" : f.gezinkt ? "1/6 lag noch im Intervall oder du hast ihm zu früh geglaubt. »Verträglich mit 1/6« heißt nicht »bewiesen fair«." : "Auch ein fairer Würfel verlässt manchmal das Intervall, bei 95 % Sicherheit in etwa 5 von 100 Fällen. Und wer nach jedem Päckchen neu hinschaut, erwischt so einen Ausreißer noch öfter.")}</p>
+      : <div role="status" className="flex flex-wrap items-center gap-3"><p><b className={urteil === f.gezinkt ? "text-ok" : "text-bad"}>{urteil === f.gezinkt ? `Fall gelöst: ${detektivPunkte(f, urteil, m)} Punkte.` : `Leider falsch, minus ${FALSCH} Punkte.`}</b> {f.gezinkt ? `Der Würfel war gezinkt, p = ${z(f.p)}.` : "Der Würfel war fair."} {iv && (urteil === f.gezinkt ? "" : f.gezinkt ? "1/6 lag noch im Intervall oder du hast ihm zu früh geglaubt. »Verträglich mit 1/6« heißt nicht »bewiesen fair«." : "Auch ein fairer Würfel verlässt manchmal das Intervall, bei 95 % Sicherheit in etwa 5 von 100 Fällen. Und wer nach jedem Päckchen neu hinschaut, erwischt so einen Ausreißer noch öfter.")}</p>
         {nr < RUNDEN - 1 ? <button type="button" className="btn-primary" onClick={() => { setF(neu()); setNr(nr + 1); setStand([]); setUrteil(null); }}>Nächster Fall</button> : <><b className="text-accent">{punkte} von 100. Bestwert: {best.detektiv ?? punkte}</b><button type="button" className="btn-primary" onClick={() => { setF(neu()); setNr(0); setStand([]); setUrteil(null); setPunkte(0); }}>Neue Akten</button></>}</div>}
   </div>;
 }

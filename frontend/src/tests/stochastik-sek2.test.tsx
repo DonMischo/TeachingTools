@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/react";
 import StochastikSek2 from "@/components/stochastik-sek2/StochastikSek2";
 import { LEKTIONEN } from "@/lib/stochastik-sek2/lektionen";
-import { BRETTER, anglerPunkte, CHIPS, deckung, fall, fang, galtonPunkte, KUGELN, see, spieleDetektiv } from "@/lib/stochastik-sek2/spiele";
+import { BRETTER, anglerPunkte, CHIPS, deckung, detektivPunkte, fall, fang, galtonPunkte, KUGELN, see, spieleDetektiv } from "@/lib/stochastik-sek2/spiele";
 import { dichte, konfidenz, phi, pmf, quantil, ziehe } from "@/lib/stochastik-sek2/verteilung";
 import { stimmt, Wuerfel, type Aufgabe, type Stufe } from "@/lib/bausteine/oberstufe/aufgabe";
 
@@ -87,8 +87,9 @@ describe("Spiele sind geeicht", () => {
     }
   });
   it("Würfel-Detektiv: Wer auf das Intervall wartet, holt den Stern, wer sofort rät, nicht", () => {
-    const w = new Wuerfel(9), klug = 5 * mittel(() => spieleDetektiv(fall(w), w.zufall), 1500), raten = 5 * mittel(() => (fall(w).gezinkt ? 20 : 0), 1500);
-    expect(klug).toBeGreaterThan(65); expect(raten).toBeLessThan(56);
+    const w = new Wuerfel(9), sterne = (fallPunkte: () => number) => mittel(() => { let s = 0; for (let i = 0; i < 5; i++) s = Math.max(0, s + fallPunkte()); return s >= 60 ? 1 : 0; }, 1500);
+    const klug = sterne(() => spieleDetektiv(fall(w), w.zufall)), raten = sterne(() => detektivPunkte(fall(w), true, 1));
+    expect(klug).toBeGreaterThan(0.6); expect(raten).toBeLessThan(0.25);
   });
 });
 

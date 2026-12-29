@@ -31,11 +31,12 @@ export function anglerPunkte(s: See, a: number, b: number): number {
 export type Fall = { p: number; gezinkt: boolean };
 /** Die Hälfte ist fair; gezinkte Würfel zeigen die Sechs deutlich zu oft oder zu selten. */
 export function fall(w: Wuerfel): Fall { const gezinkt = w.zufall() < 0.5; return { gezinkt, p: gezinkt ? w.aus([0.07, 0.09, 0.24, 0.27, 0.3]) : 1 / 6 }; }
-export const PACK = 50, PACKS = 16;
-export const detektivPunkte = (f: Fall, sagtGezinkt: boolean, packs: number) => (sagtGezinkt === f.gezinkt ? Math.max(4, 20 - Math.max(0, packs - 1)) : 0);
+/** Ein falsches Urteil kostet, sonst holt sich blindes Raten in jeder zweiten Partie den Stern. */
+export const PACK = 50, PACKS = 16, FALSCH = 10;
+export const detektivPunkte = (f: Fall, sagtGezinkt: boolean, packs: number) => (sagtGezinkt === f.gezinkt ? Math.max(4, 20 - Math.max(0, packs - 1)) : -FALSCH);
 /** Strategie zum Eichen: weiterwürfeln, bis das Intervall 1/6 ausschließt oder schmal genug ist */
 export function spieleDetektiv(f: Fall, zufall: () => number, bis = 7): number {
   let k = 0;
   for (let i = 1; i <= PACKS; i++) { k += ziehe(PACK, f.p, zufall); const [a, b] = konfidenz(k / (i * PACK), i * PACK); if (a > 1 / 6 || b < 1 / 6) return detektivPunkte(f, true, i); if (i >= bis) return detektivPunkte(f, false, i); }
-  return 0;
+  return -FALSCH;
 }
