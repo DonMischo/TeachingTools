@@ -24,7 +24,7 @@ export const BEGRIFFE: Begriff[] = [
     "Zum Teil liegt das am Ohr: Fallen die [[oberton|Obertöne]] zweier Klänge zusammen, reibt sich wenig. Zum Teil liegt es an der Gewohnheit. In Europa galt im frühen Mittelalter die Terz als rau, heute ist sie der Kern jedes Dur-Akkords. In einer Studie von 2016 fanden Tsimane in Bolivien, die kaum westliche Musik kannten, [[konsonanz|konsonante]] und [[dissonanz|dissonante]] Akkorde gleich angenehm. Starkes Schwirren mochten auch sie nicht.",
     ["dissonanz", "intervall", "schwebung", "akkord"], { labor: "ohr" }),
   b("dissonanz", "Dissonanz", "Töne, die sich reiben.",
-    "Liegen Töne oder ihre [[oberton|Obertöne]] dicht beieinander, klingt es rau. Ob das stört, hängt von der Musik ab. In der Klassik ist Dissonanz Spannung, die sich lösen soll. Im [[jazz|Jazz]] bleibt sie als Farbe stehen, und in Dörfern im Westen Bulgariens singen Frauen Sekunden, die wie Glocken klingen sollen.",
+    "Liegen Töne oder ihre [[oberton|Obertöne]] dicht beieinander, klingt es rau. Ob das stört, hängt von der Musik ab. In der Klassik ist Dissonanz Spannung, die sich lösen soll. Im [[jazz|Jazz]] bleibt sie als Farbe stehen, und in Dörfern im Westen Bulgariens singen Frauen absichtlich Sekunden.",
     ["konsonanz", "kadenz", "bulgarischer-frauengesang"], { labor: "zwei" }),
   b("akkord", "Akkord", "Mindestens drei verschiedene Töne zugleich.",
     "Die einfachsten Akkorde bestehen aus übereinandergestellten Terzen. Liegt die große Terz unten, heißt der Dreiklang Dur, liegt die kleine unten, heißt er Moll. Dass Dur fröhlich und Moll traurig klingt, ist eine Gewohnheit aus Europa und kein Naturgesetz.",

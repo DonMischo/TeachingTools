@@ -42,7 +42,7 @@
    "lizenz": "CC BY-SA 2.5",
    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.5",
    "seite": "https://commons.wikimedia.org/wiki/File:Flauta_paleol%C3%ADtica.jpg",
-   "text": "Flöte aus der Geißenklösterle-Höhle auf der Schwäbischen Alb"
+   "text": "Nachbildung der Flöte aus der Geißenklösterle-Höhle auf der Schwäbischen Alb"
   }
  },
  {
@@ -614,16 +614,6 @@
    "lizenz": "gemeinfrei",
    "seite": "https://commons.wikimedia.org/wiki/File:Bernardo_Strozzi_-_Lute_Player_-_WGA21926.jpg",
    "text": "Bernardo Strozzi: Lautenspieler, 17. Jahrhundert"
-  },
-  "ton": {
-   "datei": "/musik/laute.mp3",
-   "titel": "Ludwig Senfl -- Ach Elslein",
-   "urheber": "Collegium Vocale",
-   "lizenz": "CC BY 3.0",
-   "lizenzUrl": "https://creativecommons.org/licenses/by/3.0",
-   "seite": "https://commons.wikimedia.org/wiki/File:Ludwig_Senfl_--_Ach_Elslein.opus",
-   "text": "Ludwig Senfl: »Ach Elslein« (16. Jahrhundert)",
-   "ausschnitt": true
   }
  },
  {
@@ -2670,7 +2660,7 @@
   "kurz": "Eine große Zither mit einem flachen, trapezförmigen Klangkasten und über zwanzig Saitenchören.",
   "was": "Das Instrument ist etwa einen Meter lang und wird auf dem Schoß oder auf einem Ständer gespielt. Eine türkische Kanun hat meist 26 Chöre mit je drei Saiten, die mit Plektren oder Fingernägeln gezupft werden. Sie gehört zu den [[zither|Zithern]] und wird in der Türkei, in arabischen Ländern, im Iran und in Nordafrika gespielt.",
   "klang": "Eine gezupfte Saite schwingt und überträgt die Schwingung auf den dünnen Klangkasten, dessen Schallöcher den Klang prägen. Kleine Metallhebel, auf Türkisch Mandal, liegen unter jedem Chor. Die Spielenden heben oder senken sie während des Spiels und verändern so die Tonhöhe ein wenig.",
-  "geschichte": "Der Name stammt von einem griechischen Wort für »Regel« oder »Gesetz«. Ein Vorläufer soll schon im alten Mesopotamien gespielt worden sein, das ist aber nicht sicher. Das Hebelsystem beschrieb der türkische Musikforscher Rauf Yekta in den frühen 1890er-Jahren.",
+  "geschichte": "Der Name stammt von einem griechischen Wort für »Regel« oder »Gesetz«. Ein Vorläufer soll schon im alten Mesopotamien gespielt worden sein, das ist aber nicht sicher. Die kleinen Hebel zum Umstimmen kamen erst spät dazu, vermutlich um 1890.",
   "hoer": "Achte auf die schnellen Hebelbewegungen, die einzelne Töne leicht nach oben oder unten ziehen.",
   "verwandt": [
    "zither",
@@ -4038,7 +4028,7 @@
    "lizenz": "CC0",
    "lizenzUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "seite": "https://commons.wikimedia.org/wiki/File:Kakaki_Sound.ogg",
-   "text": "Kakaki aus Nordnigeria",
+   "text": "Kakaki aus Nigeria",
    "ausschnitt": true
   }
  },
@@ -4581,15 +4571,6 @@
    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "seite": "https://commons.wikimedia.org/wiki/File:Saraswati_veena_(Indian_long-necked_lute).png",
    "text": "Sarasvati-Vina aus Chennai"
-  },
-  "ton": {
-   "datei": "/musik/veena.mp3",
-   "titel": "Veena Kinhal, song Haratanaya Sree, from the album '\"Tribute to Veena Raja Rao\"",
-   "urheber": "Veena Kinhal",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:Veena_Kinhal,_song_Haratanaya_Sree,_from_the_album_%27%22Tribute_to_Veena_Raja_Rao%22.ogg",
-   "text": "Veena Kinhal spielt »Haratanaya Sree«",
-   "ausschnitt": true
   }
  },
  {
@@ -5015,16 +4996,7 @@
    "lizenz": "CC BY-SA 3.0",
    "lizenzUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
    "seite": "https://commons.wikimedia.org/wiki/File:Harmonium2.jpg",
-   "text": "Harmonium mit Pedalen, wie es in Europa gebaut wurde. In Indien steht ein kleiner Kasten mit Handbalg auf dem Boden"
-  },
-  "ton": {
-   "datei": "/musik/harmonium.mp3",
-   "titel": "César Franck-Harmonium-5e pièce en do",
-   "urheber": "César Franck",
-   "lizenz": "gemeinfrei",
-   "seite": "https://commons.wikimedia.org/wiki/File:C%C3%A9sar_Franck-Harmonium-5e_pi%C3%A8ce_en_do.ogg",
-   "text": "César Franck: Stück für Harmonium, auf einem französischen Instrument von 1878",
-   "ausschnitt": true
+   "text": "Harmonium mit Pedalen, gebaut in Woodstock, Kanada. In Indien steht ein kleiner Kasten mit Handbalg auf dem Boden"
   }
  },
  {
@@ -5512,7 +5484,7 @@
   "ton": {
    "datei": "/musik/erhu.mp3",
    "titel": "二泉映月",
-   "urheber": "David290 (Aufnahme), Komposition: Abing (1893–1950)",
+   "urheber": "Zhang Peijian (Erhu), David290 (Aufnahme)",
    "lizenz": "CC BY-SA 4.0",
    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "seite": "https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E6%B3%89%E6%98%A0%E6%9C%88.ogg",
@@ -7467,7 +7439,7 @@
    "urheber": "Vess L. Ossman",
    "lizenz": "gemeinfrei",
    "seite": "https://commons.wikimedia.org/wiki/File:Tom_Turpin_-_Vess_L._Ossman_-_The_Buffalo_Rag.ogg",
-   "text": "Vess Ossman spielt »The Buffalo Rag« von Tom Turpin, um 1904",
+   "text": "Vess Ossman spielt »The Buffalo Rag« von Tom Turpin, 1906",
    "ausschnitt": true
   }
  },
@@ -8856,16 +8828,6 @@
    "lizenzUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
    "seite": "https://commons.wikimedia.org/wiki/File:Cuica-fond.JPG",
    "text": "Von unten sieht man den Stab, der am Fell befestigt ist"
-  },
-  "ton": {
-   "datei": "/musik/cuica.mp3",
-   "titel": "Cuica.Cuica",
-   "urheber": "Pearl Drums",
-   "lizenz": "CC BY-SA 4.0",
-   "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "seite": "https://commons.wikimedia.org/wiki/File:Cuica.Cuica.wav",
-   "text": "Cuíca",
-   "ausschnitt": true
   }
  },
  {

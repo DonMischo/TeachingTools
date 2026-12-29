@@ -1,5 +1,5 @@
 # Kennung|Datei auf Commons|Bildunterschrift (leer: zeigt einfach den Eintrag)|Urheber, wo Commons ihn unklar angibt
-knochenfloete|Flauta paleolítica.jpg|Flöte aus der Geißenklösterle-Höhle auf der Schwäbischen Alb
+knochenfloete|Flauta paleolítica.jpg|Nachbildung der Flöte aus der Geißenklösterle-Höhle auf der Schwäbischen Alb
 lyra|Mousai Helikon Staatliche Antikensammlungen Schoen80 n1.jpg|Eine Muse spielt die Lyra. Griechisches Ölgefäß, 5. Jahrhundert v. Chr.
 geige|Violin VL100.png|
 bratsche|Playing viola.jpg|Die Bratsche wird wie die Geige unter dem Kinn gehalten
@@ -97,7 +97,7 @@ dhol|2 dhols.jpg|
 ghatam|Ghatam.jpg|
 bansuri|A bansuri player Sachdev, transverse flute, an ancient classical Indian music instrument.jpg|Der Flötist G. S. Sachdev
 shehnai|Shehnai.jpg|
-harmonium|Harmonium2.jpg|Harmonium mit Pedalen, wie es in Europa gebaut wurde. In Indien steht ein kleiner Kasten mit Handbalg auf dem Boden
+harmonium|Harmonium2.jpg|Harmonium mit Pedalen, gebaut in Woodstock, Kanada. In Indien steht ein kleiner Kasten mit Handbalg auf dem Boden
 dombra|Celebration of Nowruz shared by several countries, Afghanistan, Azerbaijan, Russian Federation, Kazakhstan, Uzbekistan, Pakistan and Turkey. 1.jpg|Dombraspieler bei einem Nouruz-Fest
 komuz|Girl komuz.JPG|Mädchen mit Komuz in Kirgisistan
 morin-khuur|Mongolian Musician.jpg|Sambuugiin Pürevjav aus der Mongolei
@@ -237,18 +237,18 @@ mor-lam|Lao morlam musiciens.jpg|Molam aus Laos mit Khaenspieler
 kroncong|Waldjinah met Orkes Keroncong Bintang Surakarta Tong Tong Fair.jpg|Waldjinah, die »Königin des Kroncong«, bei einem Fest in Den Haag
 dangdut|Dangdut Cowboys Hadir di Indonesia Meriahkan Peringatan 70 Tahun Hubungan AS-RI (32597920877).jpg|Dangdut Cowboys, eine Dangdutband aus Pittsburgh, zu Besuch in Indonesien
 manikay|Buskers Fremantle Markets.jpg|Straßenmusiker mit Didgeridoos in Fremantle, Westaustralien
-haka-waiata|MaoriWardanceKahuroa.jpg|Haka, gemalt von Joseph Jenner Merrett, vor 1854
+haka-waiata|MaoriWardanceKahuroa.jpg|Haka, gemalt von Joseph Jenner Merrett, um 1845
 hula|Hula0080200.jpg|Hula ʻauana beim Merrie-Monarch-Festival in Hilo, 2003|Thomas Tunsch
 spiritual-gospel|The Story of the Jubilee Singers (cropped).jpg|Fisk Jubilee Singers, 19. Jahrhundert
 blues|Bessie Smith (1936) by Carl Van Vechten.jpg|Bessie Smith, 1936 fotografiert von Carl Van Vechten
 jazz|Louis Armstrong restored.jpg|Louis Armstrong, 1953
 country|Ana Cristina Cash Christmas 2020 Opry Performance.jpg|Ana Cristina Cash in der Grand Ole Opry, 2020
-powwow|Grand Entry Omaha.jpg|Grand Entry, der Einzug der Tanzenden
+powwow|Grand Entry Omaha.jpg|Grand Entry, der Einzug der Tanzenden, beim Powwow der Omaha 1983
 rock-n-roll|Birthplace of Rock 'N' Roll.jpg|Gedenktafel »Geburtsort des Rock ’n’ Roll« in Ohio
 rock|Stones members montage2.jpg|Vier Mitglieder der Rolling Stones
 metal|Girlschool enid and lemmy-2.jpg|Enid Williams (Girlschool) und Lemmy (Motörhead), 2009|Gastr0naut, bearbeitet von Lewismaster
 punk|Bad brains 1983.jpg|Bad Brains in Washington, 1983
-soul-funk|BLACK SOUL SINGER ISAAC HAYES PERFORMS AT THE INTERNATIONAL AMPHITHEATER IN CHICAGO AS PART OF THE ANNUAL PUSH 'BLACK... - NARA - 556307.jpg|Isaac Hayes in Chicago, 1970er-Jahre
+soul-funk|BLACK SOUL SINGER ISAAC HAYES PERFORMS AT THE INTERNATIONAL AMPHITHEATER IN CHICAGO AS PART OF THE ANNUAL PUSH 'BLACK... - NARA - 556307.jpg|Isaac Hayes in Chicago, 1973
 disco-house|Frankie Knuckles at The Mighty (SF), 2012 -1.jpg|Frankie Knuckles, der »Godfather of House«
 techno|Robert Hood Live @ Kennedys, Dublin, Ireland 2009.JPG|Robert Hood aus Detroit, 2009
 hip-hop|Dj Kool Herc-03.jpg|DJ Kool Herc mit einer Platte von James Brown
@@ -294,7 +294,7 @@ delhi-moguln|Amir Khusro.jpg|Der Dichter Amir Khusrau zwischen Zuhörern, Buchma
 thanjavur|Saraswati.jpg|Raja Ravi Varma: Die Göttin Sarasvati mit Vina, 1896
 indien-tonfilm|Ravi Shankar.jpg|Ravi Shankar beim Woodstock-Festival, 1969
 seidenstrasse|Cave of the Hippocampi. Monks and kneeling devotees in caftan.jpg|Wandmalerei aus den Höhlen von Kizil, nachgezeichnet|Zeichnung: Albert Grünwedel (1856–1935)
-buchara|Народная мелодия в исполнении Насибы Омонбоевой и Камолиддина Хамдамова.jpg|Musiker aus Usbekistan mit Rahmentrommel und Spießgeige
+buchara|Народная мелодия в исполнении Насибы Омонбоевой и Камолиддина Хамдамова.jpg|Schaschmakom in Chudschand, Tadschikistan, 2015: Rahmentrommel Doira und Langhalslaute Tanbur
 steppe-heute|Playtime Festival 2024.jpg|Playtime-Festival bei Ulaanbaatar, 2024
 jiahu|Bone Flute.jpg|Knochenflöte aus Jiahu
 zhou|湖北博物館曾侯乙編鐘.jpg|Glockenspiel des Markgrafen Yi von Zeng, um 433 v. Chr.

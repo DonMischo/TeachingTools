@@ -217,7 +217,7 @@ export const REGISTER: WerkzeugQuellen[] = [
   {
     slug: "musik", name: "🪕 Musik-Kompendium",
     eintraege: [
-      { quelle: "Wikimedia Commons", urheber: "verschiedene (Nachweis an jedem Bild und jeder Aufnahme)", lizenz: "gemeinfrei, CC0, CC BY, CC BY-SA", url: "https://commons.wikimedia.org/", verwendung: "325 Bilder (verkleinert) und 157 Aufnahmen (gekürzt, Mono, in der Lautstärke angeglichen); Urheber, Lizenz und Fundstelle in data/musik_kompendium/medien.json und in jedem Eintrag" },
+      { quelle: "Wikimedia Commons", urheber: "verschiedene (Nachweis an jedem Bild und jeder Aufnahme)", lizenz: "gemeinfrei, CC0, CC BY, CC BY-SA", url: "https://commons.wikimedia.org/", verwendung: "325 Bilder (verkleinert) und 153 Aufnahmen (gekürzt, Mono, in der Lautstärke angeglichen); Urheber, Lizenz und Fundstelle in data/musik_kompendium/medien.json und in jedem Eintrag" },
       { quelle: "Natural Earth, Landflächen", lizenz: "Gemeinfrei (Public Domain)", url: "https://www.naturalearthdata.com/", verwendung: "Umrisse der Weltkarte (vereinfacht)" },
     ],
     literatur: [

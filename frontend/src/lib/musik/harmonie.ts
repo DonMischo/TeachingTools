@@ -78,9 +78,9 @@ export const LEITERN: Leiter[] = [
   { id: "penta", name: "Fünftonleiter aus Quinten", ort: "China und viele andere Länder", cent: [0, 204, 408, 702, 906, 1200], farbe: "saite",
     text: "Fünf Töne aus aufeinanderfolgenden Quinten. In China ist diese Rechnung seit über 2000 Jahren aufgeschrieben.", genau: "aus Verhältnissen gerechnet und gerundet" },
   { id: "slendro", name: "Slendro", ort: "Java, Indonesien", cent: [0, 231, 474, 717, 955, 1208], farbe: "stab",
-    text: "Fünf fast gleich große Schritte. Jedes Gamelan ist in sich gestimmt und klingt anders als das im Nachbardorf.", genau: "Mittelwert aus Messungen an javanischen Gamelans" },
+    text: "Fünf fast gleich große Schritte. Jedes Gamelan ist in sich gestimmt und klingt anders als das im Nachbardorf.", genau: "Mittelwert aus vielen javanischen Gamelans, gemessen von Surjodiningrat und anderen; jedes einzelne weicht ab" },
   { id: "pelog", name: "Pelog", ort: "Java, Indonesien", cent: [0, 120, 258, 539, 675, 785, 943, 1206], farbe: "stab",
-    text: "Sieben sehr ungleiche Schritte, von denen ein Stück meist fünf benutzt. Die Oktave ist oft etwas weiter als 1200 Cent.", genau: "Mittelwert aus Messungen an javanischen Gamelans" },
+    text: "Sieben sehr ungleiche Schritte, von denen ein Stück meist fünf benutzt. Die Oktave ist oft etwas weiter als 1200 Cent.", genau: "Mittelwert aus vielen javanischen Gamelans, gemessen von Surjodiningrat und anderen; jedes einzelne weicht ab" },
   { id: "thai", name: "Siebenstufig aus Thailand", ort: "Thailand", cent: [0, 171, 343, 514, 686, 857, 1029, 1200], farbe: "stab",
     text: "Sieben annähernd gleiche Schritte. Wie gleich sie wirklich sind, darüber streiten Forschende.", genau: "gerechnetes Modell, Messungen weichen ab" },
 ];

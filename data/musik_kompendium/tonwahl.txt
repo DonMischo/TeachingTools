@@ -6,7 +6,6 @@ kontrabass|Jazz walking bass on double bass.oga|0|18|Gehender Bass, wie er im Ja
 gambe|Captaine Tobias Hume - Tobacco, No.3 The First Part of Ayres - The Musicall Humours1605.ogg|0|22|Tobias Hume: »Tobacco« von 1605|
 drehleier|HurdySample.ogg|0|20|Freies Spiel auf der Drehleier|
 nyckelharpa|August Bohlins polska - SMV - MMF7 0674 03.wav|5|20|Polska aus Schweden, gespielt für eine Forschungssammlung von Jan Ling|Svenskt visarkiv
-laute|Ludwig Senfl -- Ach Elslein.opus|0|22|Ludwig Senfl: »Ach Elslein« (16. Jahrhundert)|Collegium Vocale
 gitarre|Romanza española.ogg|0|22|Spanische Romanze|Alisa Gladyseva
 mandoline|MandolinenDemo.ogg|0|20|Mandoline, die übrigen Instrumente kommen aus dem Computer|
 kantele|DIY kantele sample raw.ogg|0|20|Selbst gebaute Kantele mit fünf Saiten|
@@ -48,20 +47,18 @@ djembe|Djembe accompaniment.ogg|0|13|Begleitrhythmus auf der Djembe|
 balafon|Le son de balafon sénoufo.ogg|0|20|Senufo-Balafon beim Festival im Norden der Elfenbeinküste|
 gankogui|Africanagogosound.ogg|0|12|Doppelglocke aus Westafrika|
 udu|Udu sound.ogg|0|20|Udu|
-kakaki|Kakaki Sound.ogg|0|20|Kakaki aus Nordnigeria|
+kakaki|Kakaki Sound.ogg|0|20|Kakaki aus Nigeria|
 begena|BegenaScalePlucked.ogg|0|20|Tonleiter auf der Begena, gut zu hören ist das Schnarren|
 mbira|Kalimba Nyamaropa (C Mixolydian mode).ogg|0|10|Kalimba in der Stimmung Nyamaropa|
 valiha|Old Lullaby - Iny Hono Izy Ravorona - Take Him-Her With You O Bird (Bamboo Valiha).ogg|0|22|Altes Wiegenlied aus Madagaskar auf der Bambus-Valiha|
 sitar|Sitar clipping.ogg|0|15|Sitar|
-veena|Veena Kinhal, song Haratanaya Sree, from the album '"Tribute to Veena Raja Rao".ogg|0|22|Veena Kinhal spielt »Haratanaya Sree«|
 mridangam|Mridanga kalari Kollam4.ogg|5|20|Mridangam-Unterricht in Kerala|
 dhol|DHOL BEAT.wav|0|20|Johnny Kalsi spielt Dhol|
 bansuri|Bansuri sample E bass.ogg|0|20|Tiefe Bansuri|Prithoo
-harmonium|César Franck-Harmonium-5e pièce en do.ogg|0|20|César Franck: Stück für Harmonium, auf einem französischen Instrument von 1878|
 klangschale|Small tibetan singing bowl.ogg|0|20|Klangschale, angeschlagen und gerieben|
 guqin|PSLY clip.ogg|0|20|»Pingsha Luoyan« (Wildgänse landen auf der Sandbank)|
 pipa|Pipa - sound.ogg|0|11|Pipa|
-erhu|二泉映月.ogg|2|22|Abing: »Der Mond spiegelt sich im Erquan-Brunnen«|David290 (Aufnahme), Komposition: Abing (1893–1950)
+erhu|二泉映月.ogg|2|22|Abing: »Der Mond spiegelt sich im Erquan-Brunnen«|Zhang Peijian (Erhu), David290 (Aufnahme)
 dizi|DiZi Chinese Flute Sample.ogg|0|17|Dizi|
 suona|Suona.ogg|0|20|Suona|
 koto|Koto performance.ogg|0|20|Koto mit 13 Saiten|
@@ -78,7 +75,7 @@ ukulele|Ukulele playing.ogg|0|20|Ukulele|
 steel-guitar|Sound of a Steel guitar playing Hawaiian music.ogg|0|20|Steel-Gitarre mit Musik aus Hawaii|
 nasenfloete|Susato Nasenflöte.ogg|0|12|Eine Melodie der Renaissance auf einer modernen Nasenflöte aus Kunststoff|
 muschelhorn|Conch shell.ogg|0|7|Muschelhorn|
-banjo|Tom Turpin - Vess L. Ossman - The Buffalo Rag.ogg|3|22|Vess Ossman spielt »The Buffalo Rag« von Tom Turpin, um 1904|Vess L. Ossman
+banjo|Tom Turpin - Vess L. Ossman - The Buffalo Rag.ogg|3|22|Vess Ossman spielt »The Buffalo Rag« von Tom Turpin, 1906|Vess L. Ossman
 native-flute|Native American Flute.ogg|0|20|Flöte, gebaut 1987 von Arthur »Two Crows« Yates|
 appalachian-dulcimer|Appalachian dulcimer.ogg|0|20|Appalachian Dulcimer|Fabio Pesce
 schlagzeug|Rock beat ride cymbal.ogg|0|9|Rockrhythmus auf dem Schlagzeug|
@@ -94,7 +91,6 @@ maracas|Maracas.ogg|0|8|Maracas|gemeinfrei, ohne Namensangabe
 claves|Clave pattern.ogg|0|10|Clave-Rhythmus|
 guiro|Guiro.ogg|0|8|Moderner Guiro aus Kunststoff|
 bongos|Bongo sound.wav|0|6|Bongos im Cumbia-Rhythmus|
-cuica|Cuica.Cuica.wav|0|8|Cuíca|
 berimbau|Toque-de-angola.ogg|0|18|Rhythmus »Angola« auf dem Berimbau|
 bandoneon|Bandoneón.ogg|0|18|Bandoneon|
 gregorianik|Alma Redemptoris Mater.ogg|0|22|Marienlied »Alma Redemptoris Mater«|Rick Dechance
