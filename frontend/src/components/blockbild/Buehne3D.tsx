@@ -87,7 +87,7 @@ export function Buehne3D<S extends Buehne>({ name, lade, stelle, schema, unterti
             <button key={a} type="button" aria-pressed={ansicht === a} onClick={() => waehle(a)} className={`rounded-md px-2.5 py-1 ${ansicht === a ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>{l}</button>
           ))}
         </div>
-        {zeigt3D && <p className="text-xs text-muted">Ziehen dreht den Block, + und − holen ihn heran, mit der Umschalttaste verschiebst du ihn. Nach einem Klick ins Bild geht auch das Mausrad.</p>}
+        {zeigt3D && <p className="text-xs text-muted">Ziehen dreht die Ansicht, + und − holen sie heran, mit der Umschalttaste verschiebst du sie. Nach einem Klick ins Bild geht auch das Mausrad.</p>}
       </div>}
       {!zeigt3D ? (geht === null ? <div className="w-full rounded-2xl border border-line bg-surface" style={{ aspectRatio: format }} /> : schema) : (
         <div ref={rahmen} className="bb-rahmen rounded-2xl border border-line" style={{ aspectRatio: format }}>

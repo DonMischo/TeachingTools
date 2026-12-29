@@ -114,6 +114,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Periodensystem** — alle 118 Elemente mit Steckbrief und PSE-Rallye
 - **Atommodelle** — fünf Atommodelle, Bindungs- und Lewis-Labor, Teilchenmodell mit Van-der-Waals-Kräften, Metall- und Ionengitter (biegen, legieren, Strom), Salz löst sich in Wasser, bis die Lampe leuchtet
 - **Klima** — Strahlungshaushalt der Erde mit Albedo und Treibhausgasen, natürlicher und menschengemachter Treibhauseffekt, sechs Analogieversuche, Rückkopplungen und Kippelemente, 23 Klimadiagramme lesen und zeichnen, Klimafaktoren auf einem erfundenen Kontinent; Spiele »Planetenwache« und »Wo bin ich?« auf dem 3D-Globus (Physik Kl. 9/10, Geografie Kl. 6 bis 8)
+- **Der Berg** — Aktivierungsenergie als 3D-Gebirge aus Papier: Kugeln über den Pass heizen, zünden oder mit einem Katalysator den niedrigeren Weg öffnen, von der Seite das Energiediagramm; Wettrennen zur Reaktionsgeschwindigkeit, Diagramme lesen, echte Zahlen zu Wasserstoffperoxid (Chemie Kl. 8 bis 10)
 - **Säuren und Basen** — Alltagsstoffe mit Indikatoren prüfen, der pH-Wert als Würfel mit genau einem Ion, Protonen verschieben, sieben Schulversuche vorhersagen, titrieren mit Teilchenlupe, Neutralisation ausgleichen; Spiel »Das blinde Becken«, allein oder live mit der Klasse (Chemie Kl. 8 und 10)
 - **Strukturformeln** — IUPAC-Namen eintippen, Strukturformel und 3D-Modell entstehen
 - **Baumleben** — ein Baum vom Samen bis zum Humus in 3D, auch als Film und als Fraktal, Fotosynthese, Bestimmen, Spiel

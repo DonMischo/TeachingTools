@@ -1,0 +1,140 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Der Berg",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Hallo!",
+          "text": "Holz kann jahrelang herumliegen und brennt nicht. Dabei würde es Wärme abgeben. Hier findest du heraus, was es aufhält.",
+          "achte": "Je höher eine Stelle im Gebirge liegt, desto mehr Energie steckt dort."
+        },
+        {
+          "id": "weg",
+          "titel": "So gehst du vor",
+          "text": "Fang mit »Der Berg« und »Zünden« an. Beim »Wettrennen« wendest du an, was du gesehen hast. »Diagramm lesen« übt für die Klassenarbeit.",
+          "achte": "»Echte Zahlen« ist eher für Klasse 10."
+        }
+      ]
+    },
+    {
+      "id": "berg",
+      "titel": "Der Berg",
+      "ort": "berg",
+      "schritte": [
+        {
+          "id": "links",
+          "titel": "Alle links",
+          "text": "Am Anfang liegen alle Kugeln links, bei den Ausgangsstoffen. Sie wackeln zufällig herum.",
+          "achte": "Wie viele schaffen es bei Stufe 4 über den Pass?"
+        },
+        {
+          "id": "heizen",
+          "titel": "Einheizen",
+          "text": "Schieb die Temperatur hoch und hol dir den Auftrag »Hinüber!«.",
+          "achte": "Schau auf die Säulen: Wie viele Kugeln haben genug Energie für den Pass?",
+          "bei": "geloest:hinueber"
+        },
+        {
+          "id": "seite",
+          "titel": "Von der Seite",
+          "text": "Klick auf »Von der Seite ansehen«. Das Gebirge wird aufgeschnitten.",
+          "achte": "Kennst du die Kante? Das ist die Kurve aus dem Chemiebuch."
+        },
+        {
+          "id": "sanft",
+          "titel": "Ohne Hitze",
+          "text": "Jetzt der Auftrag »Bloß nicht heiß«. Mit Heizen allein klappt er nicht.",
+          "achte": "Gibt es vielleicht noch einen anderen Weg über den Berg?"
+        }
+      ]
+    },
+    {
+      "id": "zuenden",
+      "titel": "Zünden",
+      "ort": "zuenden",
+      "schritte": [
+        {
+          "id": "warten",
+          "titel": "Erst mal warten",
+          "text": "Mach nichts und schau zu. Das Holz brennt nicht.",
+          "achte": "Wo liegt die Temperatur in der Kurve?"
+        },
+        {
+          "id": "streichholz",
+          "titel": "Anzünden",
+          "text": "Nimm ein Streichholz. Brennt es weiter, oder geht es aus?",
+          "achte": "Vergleiche die Kurve im Ofen und bei Sturm.",
+          "bei": "geloest:zuenden"
+        },
+        {
+          "id": "warum",
+          "titel": "Warum brennt es weiter?",
+          "text": "Das Streichholz ist längst aus. Beantworte die Frage unten.",
+          "achte": "Was passiert mit der Energie der Kugeln, die rechts ankommen?"
+        }
+      ]
+    },
+    {
+      "id": "rennen",
+      "titel": "Wettrennen",
+      "ort": "rennen",
+      "schritte": [
+        {
+          "id": "tipp",
+          "titel": "Erst tippen",
+          "text": "Lies die Frage und vergleiche die beiden Berge. Dann tippe auf ein Gemisch, damit startet das Rennen.",
+          "achte": "Was ist auf beiden Seiten gleich, was ist verschieden?",
+          "bei": "geloest:rennen"
+        },
+        {
+          "id": "fallen",
+          "titel": "Zwei Fallen",
+          "text": "Sechs Rennen gibt es. Bei zweien vertut man sich leicht.",
+          "achte": "Schau immer zuerst auf die Höhe des Passes, nicht auf die Tiefe des Tals."
+        }
+      ]
+    },
+    {
+      "id": "lesen",
+      "titel": "Diagramm lesen",
+      "ort": "lesen",
+      "schritte": [
+        {
+          "id": "ea",
+          "titel": "Zwei Höhen ablesen",
+          "text": "Lies die Höhe am Start und die Höhe am Ziel ab. Der Unterschied ist die Antwort.",
+          "achte": "Der Start liegt oft nicht bei 0.",
+          "bei": "geloest:lesen"
+        },
+        {
+          "id": "dh",
+          "titel": "Plus oder minus",
+          "text": "Bei ΔH zählt das Vorzeichen. Geht es insgesamt bergab, ist es negativ.",
+          "achte": "Wird Energie frei oder aufgenommen?"
+        }
+      ]
+    },
+    {
+      "id": "zahlen",
+      "titel": "Echte Zahlen",
+      "ort": "zahlen",
+      "schritte": [
+        {
+          "id": "schaetzen",
+          "titel": "Erst schätzen",
+          "text": "Beantworte die Frage, bevor du oben einen Katalysator anklickst.",
+          "achte": "Der Pass wird nur ein Viertel niedriger. Wie viel macht das wohl aus?",
+          "bei": "geloest:zahlen"
+        },
+        {
+          "id": "vergleich",
+          "titel": "Vergleichen",
+          "text": "Klick jetzt die Katalysatoren durch und verändere die Temperatur.",
+          "achte": "Welcher ist der schnellste, und wo kommt er vor?"
+        }
+      ]
+    }
+  ]
+}

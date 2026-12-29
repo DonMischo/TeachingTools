@@ -1,0 +1,61 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "berg",
+  "titel": "Der Berg",
+  "icon": "⛰️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/berg",
+  "beschreibung": "Aktivierungsenergie als Gebirge aus Papier: Hunderte Kugeln müssen über einen Pass, bevor sie reagieren. Heizen, mit einem Streichholz zünden oder einen Katalysator dazugeben, und von der Seite steht das Energiediagramm da. Dazu Wettrennen, Diagramme lesen und echte Zahlen.",
+  "farbe": "#b4532a",
+  "reihenfolge": 297,
+  "faecher": [
+    "Chemie"
+  ],
+  "komponente": "@/components/berg/Berg",
+  "ansicht": "@/lib/berg/sitzung#bergAnsicht",
+  "speicher": {
+    "maxKB": 4
+  },
+  "rechte": {
+    "use": {
+      "teacher": true,
+      "student": true
+    }
+  },
+  "station": {
+    "config": {
+      "reiter?": "berg|zuenden|rennen|lesen|zahlen"
+    },
+    "objekt": "laborbank"
+  },
+  "standalone": true,
+  "hilfe": {
+    "intro": "Warum läuft eine Reaktion nicht von allein, obwohl dabei Energie frei wird? Fünf Blätter für Klasse 8 bis 10. Höhe bedeutet Energie, eine Papierschicht ist eine Energiestufe.",
+    "sections": [
+      {
+        "label": "⛰️ Der Berg",
+        "text": "Eine Reaktion wählen (exotherm, endotherm, hin und zurück), Temperatur, Kugeln und Katalysator einstellen. »Von der Seite ansehen« schneidet das Gebirge am Pass auf: Die Schnittkante ist das Energiediagramm mit Eₐ und ΔH. Vier Aufträge, darunter einer, der ohne Katalysator nicht zu schaffen ist."
+      },
+      {
+        "label": "🔥 Zünden",
+        "text": "Hier heizt niemand von außen: Jede Kugel, die ankommt, gibt ihre Energie an die anderen ab. Ob das Holz weiterbrennt, entscheidet sich daran, wie viel Wärme entweicht. Umgekehrt bremst sich die Kältepackung selbst aus."
+      },
+      {
+        "label": "🏁 Wettrennen",
+        "text": "Sechs Paare: Welches Gemisch hat zuerst 60 Kugeln drüben? Erst tippen, dann zusehen. Es geht um Temperatur, Menge, Zerteilungsgrad und Katalysator, und um zwei Fälle, bei denen man sich leicht vertut."
+      },
+      {
+        "label": "📐 Diagramm lesen",
+        "text": "Immer neue Diagramme mit Eₐ, ΔH, Katalysator und Rückreaktion. Die Rückmeldung erkennt typische Fehler: Vorzeichen vergessen, Höhe statt Unterschied abgelesen, von der falschen Seite gemessen."
+      },
+      {
+        "label": "🔢 Echte Zahlen",
+        "text": "Zerfall von Wasserstoffperoxid ohne Katalysator, mit Braunstein, Iodid, Platin und Katalase. Zeigt, warum ein etwas niedrigerer Pass die Reaktion tausendmal schneller macht. Für Klasse 10."
+      },
+      {
+        "label": "Was vereinfacht ist",
+        "text": "Eine Kugel steht für eine Gruppe von Teilchen, die sich schon getroffen hat, nicht für ein einzelnes Teilchen. Höhen und Temperaturstufen sind Modellwerte, nur »Echte Zahlen« rechnet mit kJ/mol und °C. Die Bewegung ist zufällig und wird wirklich gerechnet, deshalb verläuft jeder Durchgang etwas anders."
+      }
+    ]
+  }
+}

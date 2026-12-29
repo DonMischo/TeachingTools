@@ -110,6 +110,14 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "berg", name: "⛰️ Der Berg",
+    eintraege: [
+      { quelle: "Aktivierungsenergien beim Zerfall von Wasserstoffperoxid", urheber: "Fred Senese, General Chemistry Online, nach Moelwyn-Hughes, Physical Chemistry", lizenz: "Zahlenwerte",
+        url: "https://antoine.frostburg.edu/chem/senese/101/kinetics/faq/Ea-catalyzed-h2o2-decomposition.shtml", verwendung: "Blatt »Echte Zahlen« (src/lib/berg/faelle.ts); die Reaktionsenergie −98 kJ/mol ist aus Standardbildungsenthalpien berechnet" },
+      { quelle: "Gebirge, Kugeln und Diagramme", lizenz: "eigene Zeichnung per Code", verwendung: "alle Bilder der Simulation" },
+    ],
+  },
+  {
     slug: "strukturformeln", name: "⬡ Strukturformeln",
     eintraege: [
       { quelle: "Strukturformelzeichner (strukturformelzeichner.de)", lizenz: "nur als Vorbild angesehen, kein Code übernommen",

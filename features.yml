@@ -424,6 +424,15 @@ simulationen:
       - '»Klimadiagramme«: 23 echte Orte in fünf Schritten lesen, vergleichen, aus der Tabelle zeichnen, eigene Messwerte eintragen'
       - '»Klimafaktoren«: Wetterstation über einen erfundenen Kontinent schieben, Diagramm und Vegetationszone entstehen live; acht Suchaufträge, zu jeder Lösung ein echter Ort als Vergleich'
       - 'Spiel »Wo bin ich?«: Diagramm ohne Namen, drei Fragen grenzen den 3D-Globus ein, Punkte auch für dasselbe Klima an anderer Stelle'
+  - id: berg
+    name: "Der Berg"
+    kann:
+      - 'Reaktion als drehbares 3D-Gebirge aus Papierschichten (Höhe = Energie, ohne WebGL als Diagramm): bis 600 Kugeln bewegen sich zufällig, Tempo, Gleichgewicht und Wirkung des Katalysators ergeben sich aus der Rechnung'
+      - 'Seitenansicht schneidet das Gebirge am Pass auf und zeigt das Energiediagramm mit Eₐ, ΔH und dem Weg des Katalysators; dazu die Energieverteilung der Kugeln und vier Aufträge'
+      - '»Zünden«: frei werdende Wärme bleibt bei den Kugeln, Streichholz und Funke im Ofen, im Freien oder bei Sturm; Kältepackung als endothermes Gegenstück, mit Temperaturkurve'
+      - '»Wettrennen«: sechs Vergleiche (Temperatur, Menge, Zerteilungsgrad, Katalysator, zwei Fallen), erst tippen, dann zusehen'
+      - '»Diagramm lesen«: Eₐ und ΔH aus zufälligen Diagrammen bestimmen, mit Rückmeldung zu typischen Fehlern'
+      - '»Echte Zahlen«: Zerfall von Wasserstoffperoxid mit vier Katalysatoren, Vergleich der Geschwindigkeit nach Temperatur'
   - id: saeuren
     name: "Säuren und Basen"
     kann:

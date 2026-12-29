@@ -60,8 +60,8 @@ The numbers stay fixed. Finished topics are crossed out, not removed.
 | Topic | Place | State | Idea |
 |---|---|---|---|
 | ~~Acids, bases, pH, neutralisation, proton transfer~~ | p. 27 to 29, 35 to 37 | done as »Säuren und Basen« | |
-| Energy diagram, activation energy, catalyst | p. 20 | open | Push the reaction over the hill, then lower it with a catalyst |
-| Reaction rate | p. 37 | partly: »Atommodelle« has temperature, not concentration, surface or catalyst | Race: which mixture is finished first? |
+| ~~Energy diagram, activation energy, catalyst~~ | p. 20 | done as »Der Berg« ([plan](plan-berg.md)) | |
+| ~~Reaction rate~~ | p. 37 | done as »Der Berg«, sheet »Wettrennen« | |
 | Oxidation, reduction, blast furnace, corrosion | p. 23, 26, 27 | open | Run a blast furnace: too little coke and the iron freezes |
 | ~~Metallic bond, alloys~~ | p. 24 | done in »Atommodelle«, tab »Gitter« | |
 | ~~Salts: ionic lattice, dissolving, conductivity~~ | p. 29, 30 | done in »Atommodelle«, tab »Gitter« | |

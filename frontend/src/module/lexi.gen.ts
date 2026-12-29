@@ -7,6 +7,7 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "anatomie": () => import("./anatomie/lexi.json"),
   "atommodelle": () => import("./atommodelle/lexi.json"),
   "baum": () => import("./baum/lexi.json"),
+  "berg": () => import("./berg/lexi.json"),
   "bildformate": () => import("./bildformate/lexi.json"),
   "brueche": () => import("./brueche/lexi.json"),
   "diagramme": () => import("./diagramme/lexi.json"),
