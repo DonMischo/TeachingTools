@@ -1,0 +1,189 @@
+# id | Name | Klasse | Art | Regionen | Ort | lat | lon | en | de
+@eu1
+knochenfloete|Knochenflöte der Eiszeit|aero|floete|europa|Schwäbische Alb, Deutschland|48.4|9.8|Paleolithic flute|Flöten aus der Höhle Hohle Fels
+lyra|Lyra der Antike|chordo|gezupft|europa|Griechenland|38.0|23.7|Lyre|Lyra (Zupfinstrument)
+geige|Geige|chordo|gestrichen|europa|Cremona, Italien|45.1|10.0|Violin|Violine
+bratsche|Bratsche|chordo|gestrichen|europa|Norditalien|45.5|10.2|Viola|Viola
+cello|Cello|chordo|gestrichen|europa|Bologna und Cremona, Italien|44.5|11.3|Cello|Violoncello
+kontrabass|Kontrabass|chordo|gestrichen|europa|Italien und Süddeutschland|47.6|11.0|Double bass|Kontrabass
+gambe|Viola da gamba|chordo|gestrichen|europa|Spanien und Italien|39.5|-0.4|Viol|Viola da gamba
+drehleier|Drehleier|chordo|gestrichen|europa|Westeuropa|46.5|2.5|Hurdy-gurdy|Drehleier
+nyckelharpa|Nyckelharpa|chordo|gestrichen|europa|Uppland, Schweden|60.0|17.8|Nyckelharpa|Nyckelharpa
+hardangerfiedel|Hardangerfiedel|chordo|gestrichen|europa|Hardanger, Norwegen|60.3|6.6|Hardanger fiddle|Hardangerfiedel
+harfe|Konzertharfe|chordo|gezupft|europa|Paris, Frankreich|48.9|2.4|Pedal harp|Harfe
+laute|Laute|chordo|gezupft|europa|Italien und Deutschland|45.4|11.9|Lute|Laute
+gitarre|Gitarre|chordo|gezupft|europa|Spanien|37.4|-6.0|Guitar|Gitarre
+mandoline|Mandoline|chordo|gezupft|europa|Neapel, Italien|40.9|14.3|Mandolin|Mandoline
+balalaika|Balalaika|chordo|gezupft|europa|Russland|57.0|38.0|Balalaika|Balalaika
+bouzouki|Bouzouki|chordo|gezupft|europa|Griechenland|37.9|23.6|Bouzouki|Bouzouki
+kantele|Kantele|chordo|gezupft|europa|Finnland und Karelien|62.5|30.0|Kantele|Kantele
+zither|Zither|chordo|gezupft|europa|Alpenraum|47.8|12.5|Zither|Zither
+hackbrett|Hackbrett|chordo|geschlagen|europa|Alpenraum|47.3|9.4|Hammered dulcimer|Hackbrett
+cembalo|Cembalo|chordo|tasten|europa|Italien und Flandern|51.2|4.4|Harpsichord|Cembalo
+klavier|Klavier|chordo|tasten|europa|Florenz, Italien|43.8|11.3|Piano|Klavier
+@eu2
+blockfloete|Blockflöte|aero|floete|europa|Mitteleuropa|51.9|10.0|Recorder (musical instrument)|Blockflöte
+querfloete|Querflöte|aero|floete|europa|München, Deutschland|48.1|11.6|Western concert flute|Querflöte
+aulos|Aulos|aero|rohrblatt|europa|Griechenland|38.4|23.0|Aulos|Aulos
+oboe|Oboe|aero|rohrblatt|europa|Paris, Frankreich|48.8|2.1|Oboe|Oboe
+klarinette|Klarinette|aero|rohrblatt|europa|Nürnberg, Deutschland|49.5|11.1|Clarinet|Klarinette
+fagott|Fagott|aero|rohrblatt|europa|Frankreich und Deutschland|49.0|4.0|Bassoon|Fagott
+saxophon|Saxofon|aero|rohrblatt|europa|Dinant und Paris|50.3|4.9|Saxophone|Saxophon
+dudelsack|Dudelsack|aero|rohrblatt|europa|Schottland und viele Länder Europas|57.0|-4.5|Bagpipes|Sackpfeife
+launeddas|Launeddas|aero|rohrblatt|europa|Sardinien, Italien|39.5|9.0|Launeddas|Launeddas
+lure|Bronzelure|aero|lippen|europa|Dänemark und Südschweden|55.8|11.5|Lur|Lure (Musikinstrument)
+zink|Zink|aero|lippen|europa|Venedig, Italien|45.4|12.3|Cornett|Zink (Musikinstrument)
+trompete|Trompete|aero|lippen|europa|Nürnberg, Deutschland|49.45|11.0|Trumpet|Trompete
+posaune|Posaune|aero|lippen|europa|Burgund und Flandern|50.8|4.0|Trombone|Posaune
+horn|Horn|aero|lippen|europa|Frankreich und Böhmen|50.0|14.4|French horn|Waldhorn
+tuba|Tuba|aero|lippen|europa|Berlin, Deutschland|52.5|13.4|Tuba|Tuba
+alphorn|Alphorn|aero|lippen|europa|Alpen, Schweiz|46.7|8.2|Alphorn|Alphorn
+orgel|Orgel|aero|tasten|europa|Alexandria, später Europa|52.0|9.9|Pipe organ|Orgel
+akkordeon|Akkordeon|aero|zungen|europa|Wien und Berlin|48.2|16.4|Accordion|Akkordeon
+mundharmonika|Mundharmonika|aero|zungen|europa|Trossingen, Deutschland|48.1|8.6|Harmonica|Mundharmonika
+pauke|Pauke|membrano|geschlagen|europa|Mitteleuropa, Vorbilder aus Westasien|50.5|12.0|Timpani|Pauke
+kleine-trommel|Kleine Trommel|membrano|geschlagen|europa|Schweiz und Frankreich|47.6|7.6|Snare drum|Kleine Trommel
+bodhran|Bodhrán|membrano|geschlagen|europa|Irland|53.0|-8.0|Bodhrán|Bodhrán
+glocke|Glocke|idio|geschlagen|europa,ostasien|China, später Europa|51.0|11.0|Bell|Glocke
+triangel|Triangel|idio|geschlagen|europa|Italien und Mitteleuropa|44.0|11.0|Triangle (musical instrument)|Triangel
+xylophon|Xylophon|idio|geschlagen|europa|Mitteleuropa|49.0|17.0|Xylophone|Xylophon
+kastagnetten|Kastagnetten|idio|geschlagen|europa|Spanien|37.2|-3.6|Castanets|Kastagnetten
+glasharmonika|Glasharmonika|idio|gerieben|europa|London, England|51.5|-0.1|Glass harmonica|Glasharmonika
+maultrommel|Maultrommel|idio|gezupft|zentralasien,europa,suedostasien|viele Regionen Eurasiens|50.0|87.0|Jew's harp|Maultrommel
+@na
+sistrum|Sistrum|idio|geschuettelt|nahost|Altes Ägypten|25.7|32.6|Sistrum|Sistrum
+oud|Oud|chordo|gezupft|nahost|Irak, Syrien und Ägypten|33.3|44.4|Oud|Oud
+qanun|Qanun|chordo|gezupft|nahost|Naher Osten|33.5|36.3|Qanun (instrument)|Kanun (Instrument)
+ney|Ney|aero|floete|nahost|Iran, Türkei und Ägypten|30.0|31.2|Ney|Nay
+darbuka|Darbuka|membrano|geschlagen|nahost|Ägypten und Naher Osten|31.0|30.5|Goblet drum|Darbuka
+riq|Riq|membrano|geschlagen|nahost|Ägypten|30.1|31.4|Riq|Riq
+daf|Daf|membrano|geschlagen|nahost|Kurdistan und Iran|35.3|47.0|Daf|Daf
+rabab|Rabab|chordo|gestrichen|nahost|Arabische Halbinsel und Nordafrika|24.0|45.0|Rebab|Rabāb
+saz|Bağlama (Saz)|chordo|gezupft|nahost|Anatolien, Türkei|39.0|35.0|Bağlama|Bağlama
+santur|Santur|chordo|geschlagen|nahost|Iran|32.7|51.7|Santur|Santur
+tar|Tar|chordo|gezupft|nahost|Iran und Aserbaidschan|38.1|46.3|Tar (string instrument)|Tar (Saiteninstrument)
+setar|Setar|chordo|gezupft|nahost|Iran|35.7|51.4|Setar|Setar
+kamantsche|Kamantsche|chordo|gestrichen|nahost|Iran, Aserbaidschan und Armenien|40.4|49.9|Kamancheh|Kamantsche
+duduk|Duduk|aero|rohrblatt|nahost|Armenien|40.2|44.5|Duduk|Duduk
+zurna|Zurna|aero|rohrblatt|nahost|Anatolien und Kaukasus|38.5|39.0|Zurna|Zurna
+davul|Davul|membrano|geschlagen|nahost|Anatolien und Balkan|40.0|32.0|Davul|Davul
+becken|Becken|idio|geschlagen|nahost|Istanbul, Türkei|41.0|29.0|Cymbal|Becken (Musikinstrument)
+schofar|Schofar|aero|lippen|nahost|Jerusalem und jüdische Gemeinden weltweit|31.8|35.2|Shofar|Schofar
+gimbri|Gimbri|chordo|gezupft|nahost|Marokko|31.6|-8.0|Sintir|Gimbri
+qarqaba|Qarqaba|idio|geschlagen|nahost|Marokko und Algerien|31.5|-9.8|Krakebs|Qarqaba
+@af
+kora|Kora|chordo|gezupft|afrika|Gambia, Senegal, Guinea und Mali|13.0|-12.5|Kora (instrument)|Kora (Musikinstrument)
+ngoni|Ngoni|chordo|gezupft|afrika|Mali|13.5|-6.3|Ngoni (instrument)|Ngoni
+balafon|Balafon|idio|geschlagen|afrika|Mali, Guinea und Burkina Faso|11.3|-5.7|Balafon|Balafon
+djembe|Djembé|membrano|geschlagen|afrika|Guinea und Mali|11.4|-9.2|Djembe|Djembé
+tama|Sprechtrommel (Tama, Dùndún)|membrano|geschlagen|afrika|Senegal, Ghana und Nigeria|7.4|3.9|Talking drum|Sprechtrommel
+sabar|Sabar|membrano|geschlagen|afrika|Senegal|14.7|-17.4|Sabar|Sabar
+gankogui|Doppelglocke Gankogui|idio|geschlagen|afrika|Ghana und Togo|6.1|1.0|Gankogui|Doppelglocke
+shekere|Shekere|idio|geschuettelt|afrika|Nigeria und Benin|7.0|2.6|Shekere|Shekere
+udu|Udu|idio|geschlagen|afrika|Südostnigeria|6.2|7.1|Udu|Udu (Musikinstrument)
+kakaki|Kakaki|aero|lippen|afrika|Nordnigeria, Niger und Tschad|12.0|8.5|Kakaki|Kakaki
+imzad|Imzad|chordo|gestrichen|afrika|Tuareg in Algerien, Mali und Niger|22.8|5.5|Imzad|Imzad
+krar|Krar|chordo|gezupft|afrika|Äthiopien und Eritrea|13.5|39.5|Krar|Krar
+begena|Begena|chordo|gezupft|afrika|Äthiopien|9.0|38.7|Begena|Begena
+masinko|Masinko|chordo|gestrichen|afrika|Äthiopien und Eritrea|11.6|37.4|Masenqo|Masinko
+mbira|Mbira|idio|gezupft|afrika|Simbabwe|-18.5|31.0|Mbira|Mbira
+ngoma|Königliche Trommeln (Ingoma)|membrano|geschlagen|afrika|Burundi|-3.4|29.9|Ngoma drums|Ngoma
+musikbogen|Musikbogen|chordo|geschlagen|afrika|Südafrika und viele Regionen Afrikas|-31.0|28.0|Musical bow|Musikbogen
+valiha|Valiha|chordo|gezupft|afrika|Madagaskar|-18.9|47.5|Valiha|Valiha
+@as
+sitar|Sitar|chordo|gezupft|suedasien|Nordindien|28.6|77.2|Sitar|Sitar
+sarod|Sarod|chordo|gezupft|suedasien|Nordindien|26.9|80.9|Sarod|Sarod
+veena|Saraswati-Vina|chordo|gezupft|suedasien|Thanjavur, Südindien|10.8|79.1|Saraswati veena|Sarasvati vina
+tanpura|Tanpura|chordo|gezupft|suedasien|Indien|17.0|74.6|Tanpura|Tanpura
+sarangi|Sarangi|chordo|gestrichen|suedasien|Nordindien, Pakistan und Nepal|27.7|73.0|Sarangi|Sarangi
+tabla|Tabla|membrano|geschlagen|suedasien|Delhi, Indien|28.4|78.0|Tabla|Tabla
+mridangam|Mridangam|membrano|geschlagen|suedasien|Südindien|12.9|80.0|Mridangam|Mridangam
+dhol|Dhol|membrano|geschlagen|suedasien|Punjab, Indien und Pakistan|31.5|74.9|Dhol|Dhol
+ghatam|Ghatam|idio|geschlagen|suedasien|Südindien|9.5|77.8|Ghatam|Ghatam
+bansuri|Bansuri|aero|floete|suedasien|Nordindien|25.3|83.0|Bansuri|Bansuri
+shehnai|Shehnai|aero|rohrblatt|suedasien|Nordindien|25.4|82.5|Shehnai|Shehnai
+harmonium|Harmonium|aero|zungen|suedasien,europa|Paris, dann Kolkata, Indien|22.6|88.4|Pump organ|Harmonium
+rubab|Rubab|chordo|gezupft|zentralasien|Afghanistan|34.5|69.2|Rubab (instrument)|Rubab
+dombra|Dombra|chordo|gezupft|zentralasien|Kasachstan|48.0|68.0|Dombra|Dombra
+komuz|Komuz|chordo|gezupft|zentralasien|Kirgisistan|41.5|75.0|Komuz|Komuz
+morin-khuur|Pferdekopfgeige (Morin Chuur)|chordo|gestrichen|zentralasien|Mongolei|47.5|103.0|Morin khuur|Morin Chuur
+dungchen|Dungchen|aero|lippen|zentralasien|Tibet|29.7|91.1|Tibetan horn|Dungchen
+klangschale|Klangschale|idio|geschlagen|zentralasien,ostasien|Himalaya-Region, Tibet, China und Japan|27.7|85.3|Standing bell|Klangschale
+@oa
+guqin|Guqin|chordo|gezupft|ostasien|China|34.6|112.5|Guqin|Guqin
+guzheng|Guzheng|chordo|gezupft|ostasien|China|34.3|108.9|Guzheng|Guzheng
+pipa|Pipa|chordo|gezupft|ostasien|China|34.0|109.5|Pipa|Pipa
+erhu|Erhu|chordo|gestrichen|ostasien|China|31.5|120.3|Erhu|Erhu
+yangqin|Yangqin|chordo|geschlagen|ostasien|Guangdong, China|23.1|113.3|Yangqin|Yangqin
+dizi|Dizi|aero|floete|ostasien|China|30.3|120.2|Dizi (instrument)|Dizi
+sheng|Sheng|aero|zungen|ostasien|China|36.1|114.4|Sheng (instrument)|Sheng (Instrument)
+suona|Suona|aero|rohrblatt|ostasien|Nordchina|37.0|117.0|Suona|Suona
+bianzhong|Bianzhong (Glockenspiel)|idio|geschlagen|ostasien|Suizhou, China|31.7|113.4|Bianzhong|Bianzhong
+gong|Gong und Tamtam|idio|geschlagen|ostasien,suedostasien|China und Südostasien|30.6|114.3|Gong|Gong
+koto|Koto|chordo|gezupft|ostasien|Japan|35.0|135.8|Koto (instrument)|Koto
+shamisen|Shamisen|chordo|gezupft|ostasien|Osaka, Japan|34.7|135.5|Shamisen|Shamisen
+biwa|Biwa|chordo|gezupft|ostasien|Nara, Japan|34.5|135.9|Biwa|Biwa
+shakuhachi|Shakuhachi|aero|floete|ostasien|Japan|35.7|139.7|Shakuhachi|Shakuhachi
+sho|Shō|aero|zungen|ostasien|Nara und Kyoto, Japan|35.1|136.0|Shō (instrument)|Shō (Musikinstrument)
+taiko|Taiko|membrano|geschlagen|ostasien|Japan|36.5|137.5|Taiko|Taiko
+gayageum|Gayageum|chordo|gezupft|ostasien|Korea|35.8|128.3|Gayageum|Gayageum
+haegeum|Haegeum|chordo|gestrichen|ostasien|Korea|37.6|127.0|Haegeum|Haegeum
+janggu|Janggu|membrano|geschlagen|ostasien|Korea|36.5|127.8|Janggu|Janggu
+@so
+bronzetrommel|Đông-Sơn-Bronzetrommel|idio|geschlagen|suedostasien|Nordvietnam|20.0|105.7|Dong Son drum|Bronzetrommel
+gong-ageng|Gong Ageng|idio|geschlagen|suedostasien|Java, Indonesien|-7.6|110.8|Gong ageng|Gong Ageng
+saron|Saron|idio|geschlagen|suedostasien|Java, Indonesien|-7.8|110.4|Saron (instrument)|Saron (Musikinstrument)
+gender|Gendèr|idio|geschlagen|suedostasien|Java und Bali, Indonesien|-8.5|115.3|Gendèr|Gendèr
+kendang|Kendang|membrano|geschlagen|suedostasien|Java und Bali, Indonesien|-7.0|110.4|Kendang|Kendang
+suling|Suling|aero|floete|suedostasien|Indonesien und Philippinen|-6.9|107.6|Suling|Suling
+angklung|Angklung|idio|geschuettelt|suedostasien|Westjava, Indonesien|-6.8|107.0|Angklung|Angklung
+sasando|Sasando|chordo|gezupft|suedostasien|Rote, Indonesien|-10.7|123.1|Sasando|Sasando
+kulintang|Kulintang|idio|geschlagen|suedostasien|Mindanao, Philippinen|7.2|124.2|Kulintang|Kulintang
+ranat-ek|Ranat Ek|idio|geschlagen|suedostasien|Thailand|13.8|100.5|Ranat ek|Ranat ek
+khaen|Khaen|aero|zungen|suedostasien|Laos und Isan, Thailand|18.0|102.6|Khene|Khaen
+dan-bau|Đàn bầu|chordo|gezupft|suedostasien|Nordvietnam|21.0|105.8|Đàn bầu|Đàn bầu
+saung|Saung gauk (Bogenharfe)|chordo|gezupft|suedostasien|Myanmar|21.9|96.1|Saung|Saung gauk
+klanghoelzer|Klanghölzer (Bilma)|idio|geschlagen|ozeanien|Arnhemland, Australien|-12.3|136.0|Clapstick|Clapstick
+didgeridoo|Didgeridoo (Yiḏaki)|aero|lippen|ozeanien|Arnhemland, Australien|-12.8|134.5|Didgeridoo|Didgeridoo
+schwirrholz|Schwirrholz|aero|frei|ozeanien,europa,afrika,nordamerika|Australien und viele Regionen der Welt|-25.0|133.0|Bullroarer|Schwirrgerät
+ukulele|Ukulele|chordo|gezupft|ozeanien|Hawaiʻi|21.3|-157.9|Ukulele|Ukulele
+steel-guitar|Hawaii-Gitarre (Steel Guitar)|chordo|gezupft|ozeanien,nordamerika|Hawaiʻi|21.6|-158.0|Steel guitar|Hawaii-Gitarre
+pahu|Pahu|membrano|geschlagen|ozeanien|Hawaiʻi und Polynesien|20.9|-156.5|Pahu|Pahu
+nasenfloete|Nasenflöte|aero|floete|ozeanien,suedostasien|Polynesien, Philippinen und Malaysia|-17.6|-149.5|Nose flute|Nasenflöte
+putorino|Pūtōrino|aero|lippen|ozeanien|Aotearoa (Neuseeland)|-39.0|176.0|Pūtōrino|Putorino
+schlitztrommel|Schlitztrommel|idio|geschlagen|ozeanien,afrika,lateinamerika|Ambrym, Vanuatu|-16.2|168.1|Slit drum|Schlitztrommel
+muschelhorn|Muschelhorn|aero|lippen|ozeanien,lateinamerika,suedasien,ostasien|Ozeanien, Anden, Indien und Japan|-18.1|178.4|Conch (instrument)|Schneckenhorn
+@am
+banjo|Banjo|chordo|gezupft|nordamerika|Karibik und Südstaaten der USA|37.5|-79.0|Banjo|Banjo
+native-flute|Nordamerikanische Flöte|aero|floete|nordamerika|Great Plains, USA|44.0|-101.0|Native American flute|Native American Flute
+qilaut|Qilaut|membrano|geschlagen|nordamerika|Arktis: Kalaallit Nunaat, Nunavut und Alaska|69.0|-81.0|Qilaut|Qilaut
+powwow-trommel|Powwow-Trommel|membrano|geschlagen|nordamerika|Great Plains, USA und Kanada|46.8|-100.8|Pow wow|Powwow
+appalachian-dulcimer|Appalachian Dulcimer|chordo|gezupft|nordamerika|Appalachen, USA|37.3|-82.5|Appalachian dulcimer|Appalachian Dulcimer
+waschbrett|Waschbrett|idio|geschrapt|nordamerika|Louisiana, USA|30.2|-92.0|Washboard (musical instrument)|Waschbrett
+schlagzeug|Schlagzeug (Drumset)|membrano|geschlagen|nordamerika|New Orleans, USA|30.0|-90.1|Drum kit|Schlagzeug
+vibraphon|Vibraphon|idio|geschlagen|nordamerika|Indianapolis und Chicago, USA|39.8|-86.2|Vibraphone|Vibraphon
+e-gitarre|E-Gitarre|elektro|elektromechanisch|nordamerika|Kalifornien, USA|34.1|-118.2|Electric guitar|E-Gitarre
+hammondorgel|Hammondorgel|elektro|elektromechanisch|nordamerika|Chicago, USA|41.9|-87.6|Hammond organ|Hammondorgel
+synthesizer|Synthesizer|elektro|elektronisch|nordamerika|Trumansburg, USA|42.5|-76.7|Synthesizer|Synthesizer
+plattenspieler|Plattenspieler (Turntables)|elektro|elektromechanisch|nordamerika|Bronx, New York, USA|40.8|-73.9|Turntablism|Turntablism
+theremin|Theremin|elektro|elektronisch|europa|Sankt Petersburg, Russland|59.9|30.3|Theremin|Theremin
+drumcomputer|Drumcomputer|elektro|elektronisch|ostasien,nordamerika|Osaka, Japan|34.6|135.4|Roland TR-808|Drumcomputer
+quena|Quena|aero|floete|lateinamerika|Anden: Peru und Bolivien|-13.5|-72.0|Quena|Quena
+siku|Panflöte Siku|aero|floete|lateinamerika|Altiplano: Peru und Bolivien|-16.0|-69.0|Siku (instrument)|Siku
+charango|Charango|chordo|gezupft|lateinamerika|Bolivien und Peru|-19.6|-65.8|Charango|Charango
+cajon|Cajón|idio|geschlagen|lateinamerika|Küste Perus|-12.8|-76.3|Cajón|Cajón
+okarina|Okarina|aero|floete|lateinamerika,europa,ostasien|Mesoamerika, später Budrio in Italien|15.5|-90.5|Ocarina|Okarina
+teponaztli|Teponaztli|idio|geschlagen|lateinamerika|Zentralmexiko|19.4|-99.1|Teponaztli|Teponaztli
+marimba|Marimba|idio|geschlagen|lateinamerika,afrika|Guatemala und Chiapas, Mexiko|16.7|-92.6|Marimba|Marimba
+maracas|Maracas|idio|geschuettelt|lateinamerika|Karibik und Venezuela|8.5|-66.0|Maraca|Maracas
+claves|Claves|idio|geschlagen|lateinamerika|Havanna, Kuba|23.1|-82.4|Claves|Claves
+guiro|Güiro|idio|geschrapt|lateinamerika|Puerto Rico und Kuba|18.3|-66.4|Güiro|Güiro
+congas|Conga|membrano|geschlagen|lateinamerika|Kuba|22.4|-80.0|Conga|Conga (Trommel)
+bongos|Bongos|membrano|geschlagen|lateinamerika|Santiago, Kuba|20.0|-75.8|Bongo drum|Bongos
+bata|Batá-Trommeln|membrano|geschlagen|lateinamerika,afrika|Nigeria und Kuba|22.9|-82.0|Batá drum|Batá
+steelpan|Steelpan|idio|geschlagen|lateinamerika|Port of Spain, Trinidad|10.7|-61.5|Steelpan|Steel Pan
+cuica|Cuíca|membrano|gerieben|lateinamerika|Rio de Janeiro, Brasilien|-22.9|-43.2|Cuíca|Cuíca
+surdo|Surdo|membrano|geschlagen|lateinamerika|Rio de Janeiro, Brasilien|-22.8|-43.4|Surdo|Surdo
+berimbau|Berimbau|chordo|geschlagen|lateinamerika|Bahia, Brasilien|-13.0|-38.5|Berimbau|Berimbau
+bandoneon|Bandoneon|aero|zungen|lateinamerika,europa|Krefeld, dann Buenos Aires|-34.6|-58.4|Bandoneon|Bandoneon
+guitarron|Guitarrón|chordo|gezupft|lateinamerika|Jalisco, Mexiko|20.7|-103.4|Guitarrón mexicano|Guitarrón

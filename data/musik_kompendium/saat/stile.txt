@@ -1,0 +1,93 @@
+# id | Name | Regionen | Ort | von | bis | en | de | Instrumente
+@s1
+gregorianik|Gregorianischer Choral|europa|Fränkisches Reich und Rom|750||Gregorian chant|Gregorianischer Choral|orgel
+minnesang|Trobadors und Minnesang|europa|Okzitanien und deutschsprachiger Raum|1100|1400|Troubadour|Minnesang|drehleier,harfe,laute
+madrigal|Madrigal|europa|Italien und England|1520|1640|Madrigal|Madrigal (Musik)|laute,gambe
+oper|Oper|europa|Florenz und Venedig, Italien|1600||Opera|Oper|geige,cembalo,oboe,pauke,trompete
+sinfonie|Sinfonik|europa|Mannheim und Wien|1740||Symphony|Sinfonie|geige,bratsche,cello,kontrabass,querfloete,oboe,klarinette,fagott,horn,pauke
+kunstlied|Kunstlied|europa|Wien und Deutschland|1810||Lied|Kunstlied|klavier
+walzer|Walzer|europa|Wien, Österreich|1780||Waltz (music)|Wiener Walzer|geige,klavier,zither
+polka|Polka|europa|Böhmen, Tschechien|1830||Polka|Polka|akkordeon,klarinette,tuba
+flamenco|Flamenco|europa|Andalusien, Spanien|1780||Flamenco|Flamenco|gitarre,cajon,kastagnetten
+fado|Fado|europa|Lissabon, Portugal|1820||Fado|Fado|gitarre
+klezmer|Klezmer|europa,nordamerika|jüdische Gemeinden Osteuropas|1600||Klezmer|Klezmer|klarinette,geige,akkordeon,hackbrett
+rembetiko|Rembetiko|europa|Piräus und Smyrna|1880|1955|Rebetiko|Rembetiko|bouzouki,gitarre
+irish-trad|Irische traditionelle Musik|europa|Irland|1700||Irish traditional music|Irische Musik|geige,bodhran,dudelsack,akkordeon
+balkan-brass|Balkan-Brass|europa|Serbien und Nordmazedonien|1830||Balkan brass|Balkan Brass|trompete,tuba,davul
+georgische-polyphonie|Georgischer mehrstimmiger Gesang|europa|Georgien|900||Music of Georgia (country)|Polyphoner Gesang in Georgien|
+bulgarischer-frauengesang|Bulgarischer Frauengesang|europa|Schopluk, Bulgarien|1800||Bulgarian State Television Female Vocal Choir|Le Mystère des Voix Bulgares|dudelsack
+joik|Joik|europa|Sápmi (Nordskandinavien)|||Joik|Joik|
+jodeln|Jodeln|europa|Alpenraum|1500||Yodeling|Jodeln|alphorn,akkordeon,zither
+zwoelftonmusik|Zwölftonmusik|europa|Wien, Österreich|1921||Twelve-tone technique|Zwölftontechnik|klavier,geige
+chanson|Chanson|europa|Paris, Frankreich|1880||Chanson|Chanson|akkordeon,klavier,gitarre
+@s2
+arabische-kunstmusik|Arabische Kunstmusik (Tarab)|nahost|Kairo, Aleppo und Bagdad|1870||Tarab|Arabische Musik|oud,qanun,ney,geige,riq
+andalusi|Andalusische Musik des Maghreb|nahost|Marokko, Algerien und Tunesien|1000||Andalusi classical music|Andalusische Musik|oud,rabab,qanun,darbuka
+osmanische-kunstmusik|Osmanische Kunstmusik|nahost|Istanbul, Türkei|1600||Ottoman classical music|Türkische Kunstmusik|ney,qanun,oud
+persische-kunstmusik|Persische Kunstmusik|nahost|Iran|1850||Persian traditional music|Persische Musik|tar,setar,santur,kamantsche,ney
+mugham|Mugham|nahost|Aserbaidschan|1800||Azerbaijani mugham|Mugham|tar,kamantsche,daf
+gnawa|Gnawa|nahost|Marokko|1600||Gnawa music|Gnawa|gimbri,qarqaba
+rai|Raï|nahost|Oran, Algerien|1920||Raï|Raï|darbuka,synthesizer,akkordeon
+jeliya|Musik der Griots (Jeliya)|afrika|Mali, Guinea, Senegal und Gambia|1250||Griot|Griot|kora,balafon,ngoni
+mbalax|Mbalax|afrika|Dakar, Senegal|1970||Mbalax|Mbalax|sabar,tama,e-gitarre
+wuestenblues|Tishoumaren (Wüstenblues)|afrika|Sahara: Mali, Niger und Algerien|1975||Tishoumaren|Tuareg-Musik|e-gitarre,imzad,djembe
+highlife|Highlife|afrika|Ghana und Nigeria|1900||Highlife|Highlife (Musik)|trompete,gitarre,congas,gankogui
+afrobeat|Afrobeat|afrika|Lagos, Nigeria|1968||Afrobeat|Afrobeat|schlagzeug,saxophon,shekere,e-gitarre,hammondorgel
+afrobeats|Afrobeats|afrika|Lagos und Accra|2000||Afrobeats|Afrobeats|drumcomputer,synthesizer
+soukous|Kongolesische Rumba und Soukous|afrika|Kinshasa und Brazzaville|1940||Congolese rumba|Soukous|e-gitarre,congas
+gesang-der-aka|Mehrstimmiger Gesang der Aka|afrika|Zentralafrikanische Republik und Republik Kongo|||Pygmy music|Aka (Volk)|musikbogen
+mbira-musik|Mbira-Musik der Shona|afrika|Simbabwe|||Music of Zimbabwe|Mbira dza vadzimu|mbira,shekere
+isicathamiya|Isicathamiya und Mbube|afrika|KwaZulu-Natal, Südafrika|1920||Isicathamiya|Isicathamiya|
+amapiano|Amapiano|afrika|Gauteng, Südafrika|2012||Amapiano|Amapiano|synthesizer,klavier
+ethio-jazz|Ethio-Jazz|afrika|Addis Abeba, Äthiopien|1965||Ethio-jazz|Ethio-Jazz|vibraphon,saxophon,congas,krar
+taarab|Taarab|afrika|Sansibar, Tansania|1880||Taarab|Taarab|qanun,oud,geige,akkordeon
+@s3
+hindustani|Hindustanische Musik|suedasien|Nordindien, Pakistan und Bangladesch|1300||Hindustani classical music|Hindustanische Musik|sitar,sarod,tabla,tanpura,bansuri,sarangi
+karnatisch|Karnatische Musik|suedasien|Südindien|1500||Carnatic music|Karnatische Musik|veena,mridangam,ghatam,tanpura,geige
+qawwali|Qawwali|suedasien|Pakistan und Nordindien|1300||Qawwali|Qawwali|harmonium,tabla
+bhangra|Bhangra|suedasien,europa|Punjab und Großbritannien|1950||Bhangra (music)|Bhangra|dhol,synthesizer
+filmi|Bollywood-Filmmusik|suedasien|Mumbai, Indien|1931||Filmi|Filmi|geige,tabla,sitar,synthesizer
+khoomei|Kehlgesang (Khöömei)|zentralasien|Tuwa und Mongolei|||Tuvan throat singing|Obertongesang|morin-khuur,maultrommel
+pekingoper|Peking-Oper|ostasien|Peking, China|1790||Peking opera|Peking-Oper|erhu,gong,becken,suona,pipa
+gagaku|Gagaku|ostasien|Nara und Kyoto, Japan|700||Gagaku|Gagaku|sho,biwa,koto,taiko
+kabuki-musik|Musik des Kabuki|ostasien|Kyoto und Edo (Tokio), Japan|1603||Kabuki|Kabuki|shamisen,taiko
+pansori|Pansori|ostasien|Jeolla, Korea|1700||Pansori|Pansori|
+samulnori|Pungmul und Samulnori|ostasien|Korea|1978||Samul nori|Samulnori|janggu,gong
+city-pop|J-Pop und City Pop|ostasien|Tokio, Japan|1975||City pop|J-Pop|synthesizer,e-gitarre,schlagzeug,drumcomputer
+k-pop|K-Pop|ostasien|Seoul, Südkorea|1992||K-pop|K-Pop|synthesizer,drumcomputer
+gamelan-java|Gamelan aus Zentraljava|suedostasien|Yogyakarta und Surakarta, Java|1600||Gamelan|Gamelan|gong-ageng,saron,gender,kendang,suling
+gamelan-bali|Gamelan Gong Kebyar|suedostasien|Bali, Indonesien|1915||Gamelan gong kebyar|Gamelan gong kebyar|gender,kendang,gong-ageng,suling,becken
+piphat|Piphat|suedostasien|Thailand|1500||Piphat|Piphat|ranat-ek,gong
+mor-lam|Mor Lam|suedostasien|Laos und Isan, Thailand|1700||Mor lam|Mor lam|khaen
+kroncong|Kroncong|suedostasien|Jakarta, Indonesien|1880||Kroncong|Kroncong|ukulele,gitarre,geige,cello
+dangdut|Dangdut|suedostasien|Jakarta, Indonesien|1968||Dangdut|Dangdut|e-gitarre,suling,tabla
+manikay|Manikay der Yolŋu|ozeanien|Arnhemland, Australien|||Manikay|Musik der Aborigines|klanghoelzer,didgeridoo
+haka-waiata|Waiata und Haka der Māori|ozeanien|Aotearoa (Neuseeland)|||Māori music|Haka|putorino,muschelhorn,gitarre
+hula|Hula und Musik aus Hawaiʻi|ozeanien|Hawaiʻi|||Hula|Hula|pahu,ukulele,steel-guitar,nasenfloete
+@s4
+spiritual-gospel|Spiritual und Gospel|nordamerika|Südstaaten der USA|1800||Spirituals|Gospel|klavier,hammondorgel
+blues|Blues|nordamerika|Mississippi-Delta, USA|1890||Blues|Blues|gitarre,mundharmonika,klavier,e-gitarre
+jazz|Jazz|nordamerika|New Orleans, USA|1900||Jazz|Jazz|trompete,saxophon,klavier,kontrabass,schlagzeug,posaune,klarinette
+country|Country und Bluegrass|nordamerika|Appalachen und Texas, USA|1920||Country music|Country-Musik|geige,banjo,gitarre,mandoline,steel-guitar,mundharmonika
+powwow|Powwow-Musik|nordamerika|Great Plains, USA und Kanada|1880||Pow wow|Powwow|powwow-trommel
+rock-n-roll|Rock ’n’ Roll|nordamerika|Memphis und Cleveland, USA|1951|1963|Rock and roll|Rock ’n’ Roll|e-gitarre,klavier,saxophon,schlagzeug,kontrabass
+rock|Rock|nordamerika,europa|USA und Großbritannien|1964||Rock music|Rockmusik|e-gitarre,schlagzeug,hammondorgel,synthesizer
+metal|Metal|europa,nordamerika|Birmingham, England|1970||Heavy metal music|Metal|e-gitarre,schlagzeug
+punk|Punk|nordamerika,europa|New York und London|1974||Punk rock|Punk (Musik)|e-gitarre,schlagzeug
+soul-funk|Soul und Funk|nordamerika|Memphis, Detroit und Cincinnati, USA|1955||Soul music|Soul|hammondorgel,saxophon,trompete,e-gitarre,schlagzeug
+disco-house|Disco und House|nordamerika|New York und Chicago, USA|1972||House music|House|drumcomputer,synthesizer,plattenspieler
+techno|Techno|nordamerika,europa|Detroit, USA, und Berlin|1985||Techno|Techno|drumcomputer,synthesizer,plattenspieler
+hip-hop|Hip-Hop|nordamerika|Bronx, New York, USA|1973||Hip hop music|Hip-Hop|plattenspieler,drumcomputer,synthesizer
+minimal-music|Minimal Music|nordamerika|New York und San Francisco, USA|1964||Minimal music|Minimal Music|marimba,klavier,orgel
+son-salsa|Son Cubano und Salsa|lateinamerika,nordamerika|Santiago de Cuba und New York|1890||Son cubano|Salsa (Musik)|claves,bongos,congas,maracas,guiro,trompete,klavier
+rumba|Kubanische Rumba|lateinamerika|Havanna und Matanzas, Kuba|1880||Cuban rumba|Rumba|congas,claves
+reggae|Reggae|lateinamerika|Kingston, Jamaika|1968||Reggae|Reggae|e-gitarre,schlagzeug,hammondorgel
+calypso|Calypso und Steelband|lateinamerika|Trinidad und Tobago|1900||Calypso music|Calypso (Musik)|steelpan,claves,trompete
+samba|Samba|lateinamerika|Rio de Janeiro und Bahia, Brasilien|1916||Samba|Samba (Musik)|surdo,cuica,gitarre
+bossa-nova|Bossa Nova|lateinamerika|Rio de Janeiro, Brasilien|1958||Bossa nova|Bossa Nova|gitarre,klavier,schlagzeug
+capoeira-musik|Musik der Capoeira|lateinamerika|Bahia, Brasilien|1800||Capoeira music|Capoeira|berimbau
+tango|Tango|lateinamerika|Buenos Aires und Montevideo|1880||Tango music|Tango Argentino|bandoneon,geige,klavier,kontrabass
+cumbia|Cumbia|lateinamerika|Karibikküste Kolumbiens|1800||Cumbia|Cumbia|maracas,akkordeon,guiro
+mariachi|Mariachi|lateinamerika|Jalisco, Mexiko|1850||Mariachi|Mariachi|guitarron,trompete,geige,gitarre
+huayno|Huayno|lateinamerika|Anden: Peru, Bolivien und Ecuador|1500||Huayno|Huayno|quena,charango,siku,harfe
+reggaeton|Reggaetón|lateinamerika|Panama und Puerto Rico|1990||Reggaeton|Reggaeton|drumcomputer,synthesizer

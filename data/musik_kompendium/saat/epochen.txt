@@ -1,0 +1,63 @@
+# id | Name | Region | von | bis | en-Artikel (;-getrennt) | Instrumente | Stile
+@e1
+eiszeit|Erste Flöten der Eiszeit|europa|-43000|-10000|Paleolithic flute;Prehistoric music|knochenfloete,schwirrholz|
+antike|Griechische und römische Antike|europa|-750|476|Music of ancient Greece;Music of ancient Rome|lyra,aulos,orgel|
+mittelalter|Mittelalter|europa|476|1400|Medieval music|drehleier,orgel,harfe,dudelsack|gregorianik,minnesang
+renaissance|Renaissance|europa|1400|1600|Renaissance music|laute,gambe,zink,blockfloete,posaune|madrigal
+barock|Barock|europa|1600|1750|Baroque music|cembalo,orgel,geige,gambe,oboe|oper
+klassik|Klassik|europa|1750|1820|Classical period (music)|klavier,klarinette,geige,horn|sinfonie,oper
+romantik|Romantik|europa|1800|1910|Romantic music|klavier,harfe,tuba,horn|kunstlied,sinfonie,oper,walzer
+moderne|Moderne|europa|1890|1950|20th-century classical music;Modernism (music)|theremin,saxophon,xylophon|zwoelftonmusik,chanson
+gegenwart-europa|Neue Musik, Studio und Pop|europa|1945||Contemporary classical music;Electronic music|synthesizer,e-gitarre|minimal-music,rock,punk,metal,techno
+mesopotamien|Mesopotamien|nahost|-2600|-500|Music of Mesopotamia;Hurrian songs|lyra|
+altaegypten|Altes Ägypten|nahost|-3000|-30|Music of Egypt;Ancient Egyptian music|sistrum,harfe,ney|
+abbasiden|Bagdad unter den Abbasiden|nahost|750|1258|Abbasid music;Al-Farabi|oud,ney,qanun,rabab|
+al-andalus|Al-Andalus|nahost|822|1492|Ziryab;Andalusi classical music|oud,rabab|andalusi
+osmanisch|Osmanische Hofmusik|nahost|1450|1920|Ottoman classical music;Ottoman military band|ney,qanun,oud,davul,zurna,becken|osmanische-kunstmusik
+persien-kadscharen|Persien unter den Kadscharen|nahost|1789|1925|Radif;Persian traditional music|tar,setar,santur,kamantsche|persische-kunstmusik
+kairo|Kairo: Schallplatte, Radio und Film|nahost|1904|1975|Umm Kulthum;Music of Egypt|oud,qanun,geige,ney|arabische-kunstmusik
+nahost-heute|Popmusik von Casablanca bis Teheran|nahost|1975||Arabic pop music;Mahraganat|synthesizer,darbuka|rai,gnawa
+@e2
+aethiopien-zema|Äthiopischer Kirchengesang|afrika|550|1700|Yared;Zema (music)|sistrum,begena|
+mali-reich|Das Reich Mali und seine Griots|afrika|1235|1600|Griot;Mali Empire|balafon,ngoni,kora|jeliya
+benin-yoruba|Höfe von Benin, Oyo und Asante|afrika|1400|1897|Benin Bronzes;Yoruba music;Fontomfrom|tama,gankogui,bata|
+kolonialzeit-afrika|Kolonialzeit und Hafenstädte|afrika|1880|1960|Highlife;Music of Africa|gitarre,trompete|highlife,taarab,isicathamiya
+unabhaengigkeit-afrika|Musik der Unabhängigkeit|afrika|1957|1990|Congolese rumba;Fela Kuti;Miriam Makeba|e-gitarre,saxophon|afrobeat,soukous,mbalax,ethio-jazz
+afrika-digital|Digitale Studios|afrika|1990||Afrobeats;Amapiano|drumcomputer,synthesizer|afrobeats,amapiano,wuestenblues
+veden|Gesang der Veden|suedasien|-1500|-500|Samaveda;Vedic chant|veena|
+natyashastra|Natya Shastra: die erste große Lehre|suedasien|-200|600|Natya Shastra|veena,mridangam,bansuri|
+delhi-moguln|Sultanat von Delhi und Moguln|suedasien|1206|1800|Amir Khusrau;Tansen;Hindustani classical music|tanpura,sarangi,tabla,sitar|hindustani,qawwali
+thanjavur|Karnatische Meister in Thanjavur|suedasien|1700|1850|Trinity of Carnatic music;Carnatic music|veena,mridangam,geige|karnatisch
+indien-tonfilm|Tonfilm, Radio und Weltbühne|suedasien|1931||Hindi film music;Ravi Shankar|sitar,harmonium,synthesizer|filmi,bhangra
+seidenstrasse|Musik an der Seidenstraße|zentralasien|100|900|Music of Central Asia;Kucha|pipa,rubab|
+buchara|Schaschmakom in Buchara|zentralasien|1500|1920|Shashmaqam|rubab,dombra|
+steppe-heute|Steppe im 20. und 21. Jahrhundert|zentralasien|1920||Kazakh music;Music of Mongolia|dombra,komuz,morin-khuur|khoomei
+jiahu|Knochenflöten von Jiahu|ostasien|-7000|-5700|Jiahu;Gudi (instrument)|knochenfloete|
+zhou|Zhou-Zeit: Glocken und Riten|ostasien|-1046|-221|Bianzhong;Yayue;Tomb of Marquis Yi of Zeng|bianzhong,guqin,sheng|
+tang|Tang-Zeit|ostasien|618|907|Music of China;Tang dynasty|pipa,guqin,sheng,dizi|
+heian|Heian-Zeit am Hof in Kyoto|ostasien|794|1185|Gagaku;Heian period|sho,biwa,koto|gagaku
+song-yuan|Song und Yuan: Theater und Lied|ostasien|960|1368|Zaju;Song dynasty|dizi,pipa|
+joseon|Korea unter den Joseon|ostasien|1392|1897|Korean court music;Sejong the Great;Aak|gayageum,haegeum,janggu,bianzhong|pansori
+edo|Edo-Zeit|ostasien|1603|1868|Edo period;Shamisen|shamisen,koto,shakuhachi|kabuki-musik
+qing|Qing-Zeit|ostasien|1644|1912|Peking opera;Qing dynasty|erhu,yangqin,suona|pekingoper
+ostasien-heute|Pop aus Tokio, Hongkong und Seoul|ostasien|1945||J-pop;K-pop;Cantopop|synthesizer,drumcomputer|city-pop,k-pop,samulnori
+@e3
+dong-son|Đông-Sơn-Kultur|suedostasien|-600|200|Dong Son drum;Dong Son culture|bronzetrommel,khaen|
+angkor|Angkor|suedostasien|802|1431|Pinpeat;Angkor|gong|
+java-hoefe|Höfe auf Java|suedostasien|1293|1900|Gamelan;Majapahit;Mataram Sultanate|gong-ageng,saron,gender,kendang|gamelan-java
+suedostasien-neuzeit|Kebyar, Kroncong und Radio|suedostasien|1900||Gamelan gong kebyar;Kroncong;Dangdut|ukulele,gitarre|gamelan-bali,kroncong,dangdut,mor-lam
+fruehe-nordamerika|Musik der ersten Nationen|nordamerika|700|1600|Indigenous music of North America;Anasazi flute|native-flute,qilaut,schwirrholz|
+afroamerika|Versklavung und Widerstand|nordamerika|1619|1890|African-American music;Slave Songs of the United States;Banjo|banjo|spiritual-gospel
+jazz-zeit|Blues, Jazz und Schallplatte|nordamerika|1890|1945|Jazz Age;Race record;Blues|trompete,saxophon,klavier,schlagzeug|blues,jazz,country
+rock-zeit|Rock, Soul und Bürgerrechte|nordamerika|1945|1980|Rock and roll;Soul music;Music of the civil rights movement|e-gitarre,hammondorgel,synthesizer|rock-n-roll,rock,soul-funk,minimal-music
+sampling-zeit|Hip-Hop und Computer|nordamerika|1973||Hip hop music;Sampling (music)|plattenspieler,drumcomputer|hip-hop,disco-house,techno
+caral|Flöten von Caral|lateinamerika|-2600|-1800|Caral;Norte Chico civilization|knochenfloete,quena|
+maya|Klassische Maya-Zeit|lateinamerika|250|900|Maya music;Bonampak|okarina,muschelhorn,maracas|
+azteken-inka|Mexica und Inka|lateinamerika|1300|1533|Aztec music;Music of Peru;Teponaztli|teponaztli,siku,quena,muschelhorn|
+kolonialbarock|Kolonialzeit: Kathedralen und Mission|lateinamerika|1521|1810|Latin American Baroque;Jesuit Missions of Chiquitos|orgel,harfe,charango,marimba|huayno
+radio-latein|Tango, Samba, Son: Tanz und Radio|lateinamerika|1880|1960|Tango music;Samba;Son cubano|bandoneon,claves,bongos,surdo|tango,samba,son-salsa,rumba,mariachi
+latein-heute|Von Bossa Nova bis Reggaetón|lateinamerika|1958||Bossa nova;Nueva canción;Reggaeton|steelpan,charango|bossa-nova,reggae,reggaeton,cumbia
+songlines|Gesänge des Landes|ozeanien|-3000|1788|Songline;Indigenous music of Australia|klanghoelzer,didgeridoo,schwirrholz|manikay
+polynesien|Besiedlung Polynesiens|ozeanien|-1000|1770|Lapita culture;Music of Polynesia;Polynesian navigation|pahu,nasenfloete,muschelhorn,schlitztrommel|hula,haka-waiata
+kontakt-ozeanien|Mission, Kolonien und neue Klänge|ozeanien|1770|1970|Music of Hawaii;Himene|ukulele,steel-guitar|hula
+ozeanien-heute|Rückkehr der Stimmen|ozeanien|1970||Yothu Yindi;Taonga pūoro;Hawaiian Renaissance|didgeridoo,putorino|manikay,haka-waiata,hula
