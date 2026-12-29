@@ -178,6 +178,20 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "zellteilung", name: "🫧 Zellteilung von Hand",
+    eintraege: [],
+    literatur: [
+      "van't Hof, A. E. et al. (2013): Linkage map of the peppered moth, Biston betularia. Heredity 110, doi 10.1038/hdy.2012.84 (31 Chromosomenpaare).",
+      "van't Hof, A. E. et al. (2016): The industrial melanism mutation in British peppered moths is a transposable element. Nature 534, 102–105, doi 10.1038/nature17951 (dunkle Form, dominant).",
+      "Chromosome Research (2011), doi 10.1007/s10577-011-9262-z, und BMC Biology (2023), doi 10.1186/s12915-023-01762-4 (Falter: Weibchen ZW und ohne Crossing-over, Chromosomen ohne festen Knoten).",
+      "Lukhtanov, V. A. et al. (2018): Versatility of multivalent orientation, inverted meiosis, and rescued fitness in holocentric chromosomal hybrids. PNAS 115, E9610–E9619 (umgekehrte Reihenfolge der Reifeteilungen).",
+      "OpenStax, Concepts of Biology, Kap. 7.3: Variations in Meiosis (Nicht-Trennung in der ersten und zweiten Reifeteilung), openstax.org.",
+      "Trisomie 21, Herkunft des zusätzlichen Chromosoms: PubMed 1347192 und PubMed 10214502.",
+      "Visscher, P. M. et al. (2006): Assumption-free estimation of heritability from genome-wide identity-by-descent sharing between full siblings. PLoS Genetics 2, e41, doi 10.1371/journal.pgen.0020041 (Geschwister teilen 37 bis 62 %).",
+      "Nachzügler und Mikrokerne: PMC3207692. Falsche Chromosomenzahl in Krebszellen, Kontrolle vor dem Trennen: PubMed 16195750.",
+    ],
+  },
+  {
     slug: "mikroskop", name: "🔬 Mikroskop",
     eintraege: [
       { quelle: "Aufnahmen von Wiese, Baum, Zweig, Blatt und Rasierklinge", urheber: "eigene Bilder, mit Blender berechnet", lizenz: "eigenes Werk, ohne fremde Modelle oder Texturen",

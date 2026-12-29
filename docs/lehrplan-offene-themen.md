@@ -21,7 +21,7 @@ The numbers stay fixed. Finished topics are crossed out, not removed.
 | 3 | Living together: Inselspiel, Schulkonferenz | Sozialkunde p. 17, 18 | The plan itself asks for a simulation, and it already applies to Kl. 7 |
 | 4 | ~~Acids, bases, neutralisation~~ | Chemie p. 27 to 29, 35 to 37 | Done on 2026-12-25, as »Säuren und Basen« ([plan](plan-saeuren.md)) |
 | 5 | ~~Ecosystem: food web, predator and prey, tolerance~~ | Bio p. 17, 30, 31 | First version on 2026-12-28, as the live game »SATT« ([plan](plan-satt.md)). Needs a class; nothing for practising alone yet |
-| 6 | Heredity: crossing, DNA, cell division | Bio p. 18, 28, 32 | Continues »Tarnung«, whose moths already have real genes |
+| 6 | Heredity: ~~crossing, cell division~~, DNA | Bio p. 18, 28, 32 | Cell division and crossing done on 2026-12-29, as »Zellteilung von Hand« ([plan](plan-zellteilung.md)). DNA has only its first step in »Tippfehler«; blood groups are open |
 | 7 | Blood sugar and immune defence | Bio p. 25, 26 | Continues »Anatomie« |
 | 8 | ~~Climate: radiation balance, tipping points, climate diagrams~~ | Physics RS 910-wellen-15 to 20, GY 910-astro-18 to 23; Geografie p. 8, 13, 15, 20 | Done on 2026-12-28, as »Klima« ([plan](plan-klima.md)) |
 | 9 | Databases | MBI 78-daten-08, 09, 12 to 14 | Follows »Lebende Tabelle« |
@@ -38,9 +38,9 @@ The numbers stay fixed. Finished topics are crossed out, not removed.
 | ~~Food web, energy flow, material cycle~~ | Bio p. 17, 30 | done as »SATT« | |
 | Predator and prey, competition | Bio p. 17, 30 | partly: »SATT« with a class | Alone: set the numbers of hares and lynxes, predict the curve, then watch it |
 | Tolerance range | Bio p. 30 | partly: drought in »SATT« | Shift temperature and moisture until a species disappears. Which one moves in? |
-| Crossing, Mendel's rules, blood groups | Bio p. 28, 32 | partly: »Tarnung« has a dominant and a recessive gene, but no crossing scheme | Order: breed a moth with a given pattern in as few crosses as possible |
+| Crossing, Mendel's rules, blood groups | Bio p. 28, 32 | partly: breeding orders in »Zellteilung von Hand« | Blood groups (codominance) and a crossing scheme to fill in are missing |
 | DNA, copying, gene to protein | Bio p. 28, 32 | open | Copy a strand under time pressure. A typo becomes a visible mutation |
-| Mitosis and meiosis | Bio p. 18 | open | Pull the chromosomes yourself. A mistake shows up in the daughter cell |
+| ~~Mitosis and meiosis~~ | Bio p. 18 | done as »Zellteilung von Hand« | |
 | Origin of species through isolation | Bio p. 34 | partly: »Tarnung« lacks isolation | Two halves of the class hunt on different bark, then swap (step 3 of the plan) |
 | Genetic engineering | Bio p. 33 | open | Cut and insert the insulin gene |
 | Blood sugar control loop | Bio p. 25 | open | Steer by hand through breakfast, sport and sleep, then hand over to the loop |

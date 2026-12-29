@@ -89,6 +89,7 @@ export const LADEN: Record<string, Lade> = {
   "wilson": () => import("@/components/wilson/WilsonZyklus"),
   "wondervfx": () => import("@/components/wondervfx/Wondervfx"),
   "zahlenbereiche": () => import("@/components/zahlenbereiche/Zahlenbereiche"),
+  "zellteilung": () => import("@/components/zellteilung/Zellteilung"),
   "zettelbombe": () => import("@/components/zettelbombe/Zettelbombe"),
 };
 
@@ -173,5 +174,6 @@ export const ANSICHT_LADEN: Record<string, () => Promise<SitzungAnsicht>> = {
   "wilson": () => import("@/lib/wilson/sitzung").then(m => m.wilsonAnsicht()),
   "wondervfx": () => import("@/lib/wondervfx/sitzung").then(m => m.wondervfxAnsicht()),
   "zahlenbereiche": () => import("@/lib/zahlenbereiche/sitzung").then(m => m.zahlenbereicheAnsicht()),
+  "zellteilung": () => import("@/lib/zellteilung/sitzung").then(m => m.zellteilungAnsicht()),
   "zettelbombe": () => import("@/lib/zettelbombe/sitzung").then(m => m.zettelbombeAnsicht()),
 };
