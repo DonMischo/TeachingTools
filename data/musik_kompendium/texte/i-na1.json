@@ -1,0 +1,503 @@
+{
+ "sistrum": {
+  "auch": [
+   "Sesheshet",
+   "Seistron"
+  ],
+  "jahr": -2000,
+  "seit": "seit etwa 2000 v. Chr. belegt",
+  "kurz": "Eine Schüttelrassel mit Metallstäben, die im alten Ägypten vor allem in Tempeln erklang.",
+  "was": "Ein gebogener Metallrahmen mit Griff ist meist aus Bronze oder Messing gefertigt und rund 30 bis 76 Zentimeter breit. Quer durch den Rahmen laufen bewegliche Metallstäbe, auf denen oft kleine Ringe sitzen. Im alten Ägypten schüttelten vor allem Priesterinnen das Instrument bei Festen und Kulthandlungen.",
+  "klang": "Der Ton entsteht, wenn die Stäbe in ihren Löchern hin und her rutschen und die Ringe gegeneinanderschlagen. Beim Schütteln klirrt es, je nach Heftigkeit leise oder sehr laut. Es ist eher ein Rasseln als ein Ton mit fester Höhe, ähnlich wie die [[maracas|Maracas]].",
+  "geschichte": "Schon im alten Ägypten gehörte das Sistrum zu den wichtigsten Kultinstrumenten und war eng mit der Göttin Hathor verbunden. Auch im Kult der Göttin Isis wurde es geschüttelt, und in der Römerzeit erscheint es sogar auf Münzen. Heute klingt es vor allem in der äthiopisch-orthodoxen Kirche, wo Tänzerinnen und Tänzer es bei großen Festen schütteln.",
+  "hoer": "Achte darauf, wie das Klirren aus vielen kleinen Metallteilen entsteht, die gegeneinanderschlagen.",
+  "verwandt": [
+   "maracas",
+   "shekere"
+  ],
+  "quellen": [
+   {
+    "titel": "Sistrum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sistrum"
+   },
+   {
+    "titel": "Sistrum (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Sistrum"
+   }
+  ]
+ },
+ "oud": {
+  "auch": [
+   "Ud",
+   "Kurzhalslaute"
+  ],
+  "jahr": 868,
+  "seit": "belegt seit dem 9. Jahrhundert",
+  "kurz": "Eine Kurzhalslaute ohne Bünde, deren birnenförmiger Korpus aus dünnen Holzspänen gebaut ist.",
+  "was": "Die Oud hat einen dicken, runden Körper und einen kurzen Hals ohne Bünde. Meist hat sie elf Saiten, nämlich fünf Paare und eine einzelne tiefe Saite, heute oft aus Nylon mit Metalldraht umsponnen. Sie gehört zur Volksmusik und zur höfischen Musik in der arabischen Welt, in der Türkei, in Griechenland und auf dem Balkan.",
+  "klang": "Man zupft die Saiten mit einem Plektrum, dem Rischa, das früher aus einer Feder gemacht wurde. Der runde, hohle Korpus verstärkt die schwingenden Saiten und gibt dem Ton seine warme Farbe. Weil es keine Bünde gibt, drückt man die Saiten mit den Fingern direkt auf den Hals. So sind auch Töne zwischen unseren Halbtönen möglich.",
+  "geschichte": "Die Oud gilt als Vorläufer der europäischen [[laute|Laute]]. Sie verbreitete sich mit der arabischen Ausbreitung im 7. bis 9. Jahrhundert und kam über Spanien nach Europa. Ob der Musiker Ziryab die fünfte Saite hinzufügte, ist unsicher, die Geschichte gilt als Legende.",
+  "hoer": "Achte darauf, wie schnell und genau die Töne mit dem Plektrum aufeinanderfolgen.",
+  "verwandt": [
+   "laute",
+   "rabab",
+   "saz"
+  ],
+  "quellen": [
+   {
+    "titel": "Oud (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Oud"
+   },
+   {
+    "titel": "Oud (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Oud"
+   }
+  ]
+ },
+ "qanun": {
+  "auch": [
+   "Kanun"
+  ],
+  "jahr": 950,
+  "seit": "der Name ist seit dem Mittelalter bekannt",
+  "kurz": "Eine große Zither mit einem flachen, trapezförmigen Klangkasten und über zwanzig Saitenchören.",
+  "was": "Das Instrument ist etwa einen Meter lang und wird auf dem Schoß oder auf einem Ständer gespielt. Eine türkische Kanun hat meist 26 Chöre mit je drei Saiten, die mit Plektren oder Fingernägeln gezupft werden. Sie gehört zu den [[zither|Zithern]] und wird in der Türkei, in arabischen Ländern, im Iran und in Nordafrika gespielt.",
+  "klang": "Eine gezupfte Saite schwingt und überträgt die Schwingung auf den dünnen Klangkasten, dessen Schallöcher den Klang prägen. Kleine Metallhebel, auf Türkisch Mandal, liegen unter jedem Chor. Die Spielenden heben oder senken sie während des Spiels und verändern so die Tonhöhe ein wenig.",
+  "geschichte": "Der Name stammt von einem griechischen Wort für »Regel« oder »Gesetz«. Ein Vorläufer soll schon im alten Mesopotamien gespielt worden sein, das ist aber nicht sicher. Das Hebelsystem beschrieb der türkische Musikforscher Rauf Yekta in den frühen 1890er-Jahren.",
+  "hoer": "Achte auf die schnellen Hebelbewegungen, die einzelne Töne leicht nach oben oder unten ziehen.",
+  "verwandt": [
+   "zither",
+   "santur"
+  ],
+  "quellen": [
+   {
+    "titel": "Qanun (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Qanun_(instrument)"
+   }
+  ]
+ },
+ "ney": {
+  "auch": [
+   "Nay"
+  ],
+  "jahr": null,
+  "seit": "Rohrflöten gab es schon im alten Ägypten",
+  "kurz": "Eine Flöte aus Schilfrohr, die man schräg an der Kante anbläst, ohne festes Mundstück.",
+  "was": "Die Ney ist ein offenes Rohr aus Schilf, bei der persischen Form etwa 50 bis 75 Zentimeter lang, mit sechs Grifflöchern, bei der arabischen und türkischen Form sieben. Manche Neys sind heute aus Metall oder Kunststoff. Sie ist in der persischen, türkischen und arabischen Musik zu Hause und in manchen Traditionen das einzige Blasinstrument.",
+  "klang": "Der Atem trifft auf die schräg gehaltene Kante des Rohrs, und die Luftsäule darin schwingt. Mit den Fingern deckt man Löcher ab, um Töne zu wechseln, und mit Lippen und Atemwinkel lassen sich Zwischentöne formen. Wie bei der [[querfloete|Querflöte]] bläst man schräg über die Öffnung, und geübte Spielende erreichen über drei Oktaven.",
+  "geschichte": "Die Ney wird seit sehr langer Zeit gespielt, wie alt ihre Vorläufer genau sind, ist umstritten. Im Sufismus, besonders bei den Mevlevi-Derwischen in der Türkei, steht sie im Mittelpunkt. Der Dichter Rumi lobte sie im 13. Jahrhundert.",
+  "hoer": "Achte darauf, wie der Ton zwischen zwei Stufen gleitet, weil die Spielenden die Höhe mit Lippen und Atem fein verändern.",
+  "verwandt": [
+   "querfloete",
+   "dizi"
+  ],
+  "quellen": [
+   {
+    "titel": "Ney (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ney"
+   },
+   {
+    "titel": "Nay (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Nay"
+   }
+  ]
+ },
+ "darbuka": {
+  "auch": [],
+  "jahr": 1650,
+  "seit": "seit dem 17. Jahrhundert beschrieben",
+  "kurz": "Eine Becher- oder Kelchtrommel mit einem Fell, die man mit den Händen schlägt.",
+  "was": "Der Körper ist etwa 40 bis 50 Zentimeter lang, das Fell hat 20 bis 25 Zentimeter Durchmesser. Früher bestand der Körper aus Ton, heute oft aus Metall mit Kunststofffell. Man hält sie im Sitzen auf dem Oberschenkel oder im Stehen unter dem Arm, und sie klingt in Volks- und Festmusik im Nahen Osten, in Nordafrika und in Südosteuropa.",
+  "klang": "Die rechte Hand schlägt in der Mitte für einen tiefen Bass, den Dum, und mit den Fingern am Rand für einen hohen Ton, den Tak. Die linke Hand erzeugt am oberen Rand ein feines, hohes Ka. Die Tonhöhe hängt davon ab, wo man anschlägt und welches Fell man hat, denn Naturfelle klingen wärmer und tiefer.",
+  "geschichte": "Woher der Name kommt, ist nicht sicher geklärt. Im 17. Jahrhundert beschrieb der osmanische Reisende Evliya Çelebi ähnliche Kesseltrommeln. Heute gehört die Darbuka zur Volksmusik, zu Sufi-Ritualen und zu Familienfesten, und in der Weltmusik hält man sie oft zwischen den Knien, ähnlich einer [[djembe|Djembé]].",
+  "hoer": "Achte auf den Unterschied zwischen dem tiefen Dum in der Mitte und dem hellen Tak am Rand.",
+  "verwandt": [
+   "djembe",
+   "davul"
+  ],
+  "quellen": [
+   {
+    "titel": "Darbuka (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Darbuka"
+   }
+  ]
+ },
+ "rabab": {
+  "auch": [
+   "Rebab",
+   "Rubab"
+  ],
+  "jahr": 1260,
+  "seit": "seit etwa 1260 auf Bildern in Spanien belegt",
+  "kurz": "Eine Spießgeige oder Laute mit wenigen Saiten, je nach Gegend gestrichen oder gezupft.",
+  "was": "Der Körper ist meist klein und rund, vorne mit einer dünnen Haut bespannt, und ein langer Hals ragt heraus. Die meisten Rebabs haben ein bis drei Saiten und kein Griffbrett. Sie erklingt in der Musik der Beduinen, in indonesischen [[gamelan-java|Gamelan]]-Orchestern und in der Türkei.",
+  "klang": "Die Saiten werden mit einem Bogen gestrichen, der stärker gekrümmt ist als der einer Geige. Da es kein Griffbrett gibt, drücken die Spielenden die Saiten mit den Fingernägeln, um die Töne zu wechseln. In Indonesien hängt der Bogen locker, und die Bogenhand regelt die Spannung.",
+  "geschichte": "Manche halten die Rebab für eines der frühesten Streichinstrumente, doch dafür fehlen sichere Belege. Über Handelswege gelangte sie nach Nordafrika, Zentralasien, Südostasien und Europa. In Europa wurde sie zum Vorbild der Rebec, einer mittelalterlichen [[geige|Streichgeige]].",
+  "hoer": "Achte darauf, wie die Spielenden die Saiten mit den Fingernägeln drücken, denn dadurch wechseln die Töne.",
+  "verwandt": [
+   "kamantsche",
+   "saz"
+  ],
+  "quellen": [
+   {
+    "titel": "Rebab (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Rebab"
+   },
+   {
+    "titel": "Rabāb (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Rab%C4%81b"
+   }
+  ]
+ },
+ "daf": {
+  "auch": [
+   "Dap",
+   "Dafli"
+  ],
+  "jahr": 400,
+  "seit": "seit der Sasanidenzeit (224 bis 651 n. Chr.) belegt",
+  "kurz": "Eine persische Rahmentrommel mit Metallplättchen am Rand, die beim Spielen hell klirren.",
+  "was": "Der runde Holzrahmen ist etwa 45 bis 50 Zentimeter breit und trägt kleine Metallplatten oder Ringe, die in Löchern hängen. Das Fell war früher aus Fisch- oder Ziegenhaut, heute ist es oft aus Kunststoff. Man hält die Trommel in der linken Hand, und sie wird in Iran, Zentralasien, der Türkei und Teilen Indiens gespielt, ähnlich wie die [[bodhran|Bodhrán]].",
+  "klang": "Die linke Hand schlägt auf den Rand, die rechte auf die Mitte des Fells. Zusätzlich schnipst man mit den Fingern gegen das Fell, was laute, kurze Klänge erzeugt. Das Fell gibt den dumpfen Grundton, die Metallplättchen das helle Klirren.",
+  "geschichte": "Der alte persische Name war Dap, und Bilder ähnlicher Trommeln sollen schon aus der Zeit vor Christus stammen. In der Sasanidenzeit begleitete die Daf Feste wie Nowruz, das persische Neujahrsfest. Araber brachten sie nach Spanien, und die Osmanen halfen im 17. Jahrhundert, sie wieder nach Europa zu bringen.",
+  "hoer": "Achte auf das Zusammenspiel von dumpfem Fell und klirrenden Metallplättchen am Rand.",
+  "verwandt": [
+   "bodhran",
+   "riq"
+  ],
+  "quellen": [
+   {
+    "titel": "Daf (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Daf"
+   }
+  ]
+ },
+ "saz": {
+  "auch": [
+   "Bağlama",
+   "Tambura"
+  ],
+  "jahr": null,
+  "seit": "in dieser Form seit etwa 1900 belegt, Datum unsicher",
+  "kurz": "Eine Langhalslaute mit Bünden, das wichtigste Volksinstrument der Türkei.",
+  "was": "Die Bağlama ist die mittelgroße, am weitesten verbreitete Form und hat einen langen Hals mit Bünden. Meist sind sechs oder sieben Saiten zu drei Chören zusammengefasst, und das Plektrum besteht aus Kirschholz oder Kunststoff. Sie begleitet die Aşık, die wandernden Dichter-Musiker in Anatolien, und ist im Alevitentum zentral für den Versammlungsritus Cem.",
+  "klang": "Die Saiten werden mit dem Plektrum angerissen und schwingen über den schalenförmigen Körper, der den Ton trägt. Drückt man eine Saite auf einen Bund, wird sie kürzer und klingt höher. Der Hals hat mehr Bünde als eine europäische [[laute|Laute]], damit die Makam-Musik ihren größeren Tonvorrat abdecken kann.",
+  "geschichte": "Das Wort stammt aus dem Persischen, wo sāz allgemein Musikinstrument bedeutet. Die Bağlama gehört zur Familie der Tanburen, die aus Iran und Mesopotamien über Zentralasien nach Anatolien kamen. Wann die heutige Form genau entstand, ist nicht bekannt.",
+  "hoer": "Achte auf die schnellen, gezupften Läufe, mit denen die Saz oft Lieder begleitet.",
+  "verwandt": [
+   "tar",
+   "setar"
+  ],
+  "quellen": [
+   {
+    "titel": "Bağlama (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ba%C4%9Flama"
+   },
+   {
+    "titel": "Bağlama (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Ba%C4%9Flama"
+   }
+  ]
+ },
+ "santur": {
+  "auch": [
+   "Santoor"
+  ],
+  "jahr": -669,
+  "seit": "seit etwa 669 v. Chr. auf Bildwerken belegt",
+  "kurz": "Ein Hackbrett aus Iran, dessen Saiten man mit zwei leichten Holzschlägeln anschlägt.",
+  "was": "Die Santur ist ein flacher, trapezförmiger Holzkasten mit vielen Metallsaiten, meist rund 72. Man spielt sie solistisch oder im Ensemble, besonders in der klassischen persischen Kunstmusik. Ähnlich wie das [[hackbrett|Hackbrett]] wird sie mit zwei leichten Schlägeln aus Buchsbaum- oder Eichenholz angeschlagen.",
+  "klang": "Die Saiten klingen, wenn sie angeschlagen werden, und der Holzkasten gibt ihnen Resonanz. Über jedem Steg liegen vier Saiten, deren Melodiesaiten aus Stahl und Basssaiten aus Messing sind. Die Stimmung stellt man über Wirbel ein, und viele Stimmungen nutzen Zwischentöne.",
+  "geschichte": "Ähnliche Instrumente zeigen Bildwerke aus Babylon und Assyrien, die man etwa auf 1600 bis 612 v. Chr. datiert. Der Name geht auf das altgriechische Psalterion zurück. Im 20. Jahrhundert machte Habib Somā'ī die Santur im iranischen Rundfunk bekannt.",
+  "hoer": "Achte auf die vielen Saiten, die bei einem Anschlag gleichzeitig klingen.",
+  "verwandt": [
+   "hackbrett",
+   "qanun"
+  ],
+  "quellen": [
+   {
+    "titel": "Santur (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Santur"
+   },
+   {
+    "titel": "Santur (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Santur"
+   }
+  ]
+ },
+ "tar": {
+  "auch": [
+   "Chahartar"
+  ],
+  "jahr": 1750,
+  "seit": "frühestens Mitte des 18. Jahrhunderts",
+  "kurz": "Eine Langhalslaute mit achtförmigem Körper aus Maulbeerholz, die man mit einem Plektrum zupft.",
+  "was": "Der Körper ist wie eine Acht geformt, aus einem Block Maulbeerholz geschnitzt und mit einer Lammhaut bespannt. Eine persische Tar hat meist sechs Saiten in drei Doppelchören, die Bünde sind meist aus Darm. Sie ist im Iran zu Hause, besonders in der klassischen persischen Musik, und in Aserbaidschan gilt die kaukasische Tar als Nationalinstrument.",
+  "klang": "Man hält die Tar auf der Brust und zupft mit einem kleinen Plektrum, das in Bienenwachs steckt. Der Hals trägt 18 Bünde pro Oktave, mehr als eine [[gitarre|Gitarre]], damit sich die Zwischentöne des persischen Dastgah-Systems spielen lassen. Mit dem Finger lässt sich ein Ton ein wenig biegen.",
+  "geschichte": "Die Tar ist im persischen Sprachraum seit dem 19. Jahrhundert belegt und entstand frühestens Mitte des 18. Jahrhunderts aus der [[rabab|Rabāb]]. Seit der Qajar-Dynastie gehört sie zu den wichtigsten Instrumenten der klassischen iranischen Musik. Aserbaidschan ließ 2012 seine kaukasische Tar in die UNESCO-Liste des immateriellen Kulturerbes aufnehmen.",
+  "hoer": "Achte auf den metallischen, leicht vibrierenden Klang der Saiten.",
+  "verwandt": [
+   "setar",
+   "saz"
+  ],
+  "quellen": [
+   {
+    "titel": "Tar (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Tar_(string_instrument)"
+   },
+   {
+    "titel": "Tar (Saiteninstrument, Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Tar_(Saiteninstrument)"
+   }
+  ]
+ },
+ "setar": {
+  "auch": [],
+  "jahr": 1800,
+  "seit": "seit dem 19. Jahrhundert mit vier Saiten belegt",
+  "kurz": "Eine kleine persische Langhalslaute mit birnenförmigem Körper und verschiebbaren Bünden aus Darm.",
+  "was": "Der birnenförmige Körper ist etwa so groß wie eine große Hand und aus dünnen Holzstreifen gebaut, oft aus Maulbeer- oder Walnussholz. Der Name heißt »drei Saiten«, doch heute hat das Instrument meist vier. Der Spielende sitzt und legt es auf das rechte Bein, und das Setar gehört wie die [[tar|Tar]] zu den persischen Langhalslauten.",
+  "klang": "Der Zeigefinger der rechten Hand zupft die Saiten hin und her, während die linke Hand sie am Hals drückt. Die Bünde sind dünne Darm- oder Nylonschnüre, die man verschieben kann, deshalb lassen sich Zwischentöne spielen, die kleiner sind als die Stufen eines Klaviers. Das Instrument klingt leise und wird oft zum eigenen Vergnügen gespielt.",
+  "geschichte": "Manche Quellen vermuten den Ursprung im Persien des 9. Jahrhunderts, andere erst im 15. Jahrhundert, das genaue Alter ist unbekannt. Die vierte Saite wird einem Sufi-Musiker namens Moshtaq Ali Shah zugeschrieben, das ist aber nicht sicher belegt. Heute ist das Setar vor allem mit dem Iran verbunden.",
+  "hoer": "Achte auf die gleitenden Zwischentöne, die entstehen, wenn die Bünde verschoben werden.",
+  "verwandt": [
+   "tar",
+   "saz"
+  ],
+  "quellen": [
+   {
+    "titel": "Setar (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Setar"
+   }
+  ]
+ },
+ "kamantsche": {
+  "auch": [
+   "Kamancheh",
+   "Kamangah"
+  ],
+  "jahr": 1500,
+  "seit": "seit dem 16. Jahrhundert auf persischen Miniaturen belegt",
+  "kurz": "Eine persische Stachelgeige mit rundem Korpus, die man mit dem Bogen streicht.",
+  "was": "Der kleine, rundbäuchige Korpus besteht aus hartem Holz, meist Walnuss oder Maulbeere, und ist oben mit Fischhaut bespannt. Heute hat das Instrument meist vier Stahlsaiten, früher waren es drei. Es gehört fast zu jedem persischen Klassik-Ensemble, oft zusammen mit der [[tar|Tar]], der Santur und der [[ney|Ney]].",
+  "klang": "Der Bogen mit Pferdehaarbespannung streicht die Saiten, und die Fischhaut verstärkt und färbt den Ton. Der Hals hat keine Bünde, die Töne entstehen also durch das Drücken mit den Fingern. Mit den Fingern verändern die Spielenden die Spannung des Bogens, um den Ton zu färben.",
+  "geschichte": "Der Name bedeutet »kleiner Bogen« auf Persisch. Eine ältere Verwandte ist die [[rabab|Rebab]], und auf Bildern aus der Qajarenzeit ist die Kamantsche schon im 19. Jahrhundert zu sehen. Die vierte Saite kam vermutlich erst im frühen 20. Jahrhundert hinzu.",
+  "hoer": "Achte auf den warmen Klang, der durch die Fischhaut gefärbt wird und an eine Geige erinnert.",
+  "verwandt": [
+   "rabab",
+   "geige"
+  ],
+  "quellen": [
+   {
+    "titel": "Kamancheh (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kamancheh"
+   },
+   {
+    "titel": "Kamantsche (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Kamantsche"
+   }
+  ]
+ },
+ "duduk": {
+  "auch": [
+   "Tsiranapogh"
+  ],
+  "jahr": 500,
+  "seit": "seit rund 1500 Jahren gespielt",
+  "kurz": "Ein Blasinstrument aus Holz mit breitem Doppelrohrblatt aus Armenien, die weich und klagend klingt.",
+  "was": "Der Körper besteht meist aus altem Aprikosenholz und ist etwa 25 bis 40 Zentimeter lang, je nach Tonlage. Das breite Doppelrohrblatt macht den Klang weich und ein wenig luftig. Man spielt die Duduk meist im Paar, wobei eine Stimme einen Dauerton hält, und sie gilt als Nationalinstrument Armeniens.",
+  "klang": "Man bläst direkt in das Rohrblatt, dessen Schwingung den Ton erzeugt, ähnlich wie bei der [[oboe|Oboe]]. Viele Spielende atmen durch Zirkularatmung, also über die Backen, ohne Pause weiter. Sieben oder acht Löcher vorne und eines hinten bestimmen die Töne, und durch Lippen und Teilabdecken lassen sich Zwischentöne biegen.",
+  "geschichte": "Wie alt die Duduk genau ist, ist umstritten, Schätzungen reichen von rund 1500 Jahren bis deutlich älter. Eine Verbindung zum armenischen König Tigran II. (95 bis 55 v. Chr.) wird genannt, ist aber nicht sicher belegt. Die UNESCO nahm das Spiel der Duduk 2005 als Meisterwerk des mündlichen und immateriellen Kulturerbes auf, und Djivan Gasparyan (1928 bis 2021) machte sie international bekannt.",
+  "hoer": "Achte auf den weichen, luftigen Ton und auf die Begleitstimme, die einen Dauerton hält.",
+  "verwandt": [
+   "zurna",
+   "oboe"
+  ],
+  "quellen": [
+   {
+    "titel": "Duduk (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Duduk"
+   },
+   {
+    "titel": "Duduk (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Duduk"
+   }
+  ]
+ },
+ "zurna": {
+  "auch": [],
+  "jahr": 600,
+  "seit": "in Persien seit etwa dem 6. Jahrhundert belegt",
+  "kurz": "Ein lautes Doppelrohrblattinstrument aus hartem Obstholz, die man bei Festen im Freien spielt.",
+  "was": "Die Zurna ist aus dem langsam gewachsenen Holz von Obstbäumen wie Pflaume oder Aprikose gebaut und hat vorne ein Doppelrohrblatt auf einem Messingkonus. Sie ist sehr laut und durchdringend, deshalb spielt man sie draußen bei Hochzeiten und Festen. Fast immer begleitet sie eine große Trommel, die [[davul|Davul]], die den Rhythmus hält.",
+  "klang": "Der Ton entsteht im Doppelrohrblatt und wird durch den nach außen gebogenen Schallbecher verstärkt. Sieben Löcher vorne und ein Daumenloch regeln die Tonhöhe und decken zusammen mehr als eine Oktave ab. Die Spielenden atmen durch Zirkularatmung, damit der Ton nicht abreißt.",
+  "geschichte": "Ob die Zurna in Zentralasien oder in Anatolien entstand, ist unklar. Alte Steinbilder der Hethiter aus etwa 2000 bis 1200 v. Chr. werden manchmal auf sie gedeutet, das ist aber umstritten. Im Osmanischen Reich gehörte sie zur Militärmusik, und ihre Verwandten erreichten China, wo heute die [[suona|Suona]] gespielt wird.",
+  "hoer": "Achte darauf, wie die Zurna gegen die Trommel anspielt und wie laut und scharf der Ton klingt.",
+  "verwandt": [
+   "duduk",
+   "suona"
+  ],
+  "quellen": [
+   {
+    "titel": "Zurna (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Zurna"
+   }
+  ]
+ },
+ "davul": {
+  "auch": [
+   "Tapan"
+  ],
+  "jahr": 1400,
+  "seit": "bei den Janitscharen im Osmanischen Reich, Datum unsicher",
+  "kurz": "Eine große, zweifellige Trommel aus Holz, die man mit zwei Schlägeln spielt.",
+  "was": "Der Holzkörper ist zylinderförmig, in der Türkei meist 60 bis 90 Zentimeter breit, und hat auf beiden Seiten ein Fell, meist aus Ziegenhaut. Man spielt sie mit zwei Schlägeln, einem dicken auf dem tiefen Fell und einem dünnen auf dem hohen. Sie begleitet Tänze und Feste in der Türkei, auf dem Balkan, in Armenien, Aserbaidschan und Iran.",
+  "klang": "Das dicke Fell mit dem schweren Schlägel gibt einen tiefen, dumpfen Schlag, das dünne Fell mit dem leichten Schlägel einen hohen, scharfen Ton. Die Tonhöhe hängt vom Fell ab: Ziegenfell klingt höher, Kuh- oder Eselfell tiefer. Ein Seil, das die Felle spannt, dient zum Stimmen.",
+  "geschichte": "Der Name wird vom arabischen Wort für Trommel abgeleitet, ist aber nicht ganz sicher. Die Trommel war Teil der Janitscharenmusik und gelangte darüber in die europäische Militär- und Orchestermusik. Oft spielte man sie mit der [[zurna|Zurna]], und dort übernahm sie die Rolle der großen Bass-Trommel.",
+  "hoer": "Achte auf den Wechsel zwischen dem dumpfen tiefen Schlag und dem scharfen hohen Ton.",
+  "verwandt": [
+   "darbuka",
+   "pauke"
+  ],
+  "quellen": [
+   {
+    "titel": "Davul (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Davul"
+   },
+   {
+    "titel": "Davul (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Davul"
+   }
+  ]
+ },
+ "becken": {
+  "auch": [
+   "Cymbal",
+   "Zill"
+  ],
+  "jahr": -1000,
+  "seit": "in Westasien schon im Altertum bekannt",
+  "kurz": "Eine dünne, runde Metallscheibe aus Bronze, die man anschlägt oder zusammenschlägt.",
+  "was": "Becken sind dünne, runde Metallplatten, meist aus einer Bronze mit viel Kupfer und etwas Zinn. Man spielt sie paarweise, indem man sie gegeneinanderschlägt, oder einzeln auf einem Ständer mit Schlägeln. Sie erklingen im Orchester, in Militärkapellen und im [[schlagzeug|Schlagzeug]] des Jazz und der Rockmusik.",
+  "klang": "Becken klingen rauschend und obertonreich, mit langem Nachklang und ohne festen Ton. Große und dicke Becken sind lauter und klingen länger, dünne klingen voller und tiefer. Die gewölbte Mitte, die Glocke, gibt einen höheren, pingenden Klang.",
+  "geschichte": "Becken gab es in Westasien schon im Altertum, man sieht sie auf alten Reliefs. Für die modernen Becken wurden vor allem die Türkei und China wichtig. Über die Janitscharenmusik kamen sie im 17. Jahrhundert nach Mitteleuropa, dann in Militärkapellen und später in Sinfonieorchester. Im 19. Jahrhundert gaben Komponisten den Becken größere Rollen.",
+  "hoer": "Achte darauf, wie lange ein Becken nachklingt, bevor der Ton verebbt.",
+  "verwandt": [
+   "triangel",
+   "glocke"
+  ],
+  "quellen": [
+   {
+    "titel": "Cymbal (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Cymbal"
+   },
+   {
+    "titel": "Becken (Musikinstrument, Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Becken_(Musikinstrument)"
+   }
+  ]
+ },
+ "schofar": {
+  "auch": [
+   "Shofar"
+  ],
+  "jahr": -500,
+  "seit": "in der Hebräischen Bibel erwähnt, genaues Alter unbekannt",
+  "kurz": "Ein ausgehöhltes Widderhorn ohne Ventile, das man besonders zum jüdischen Neujahrsfest anbläst.",
+  "was": "Ein Schofar ist meist aus einem Widderhorn gemacht, manche aus dem Horn des Großen Kudu, nie aus einem Kuhhorn. Das Horn wird von Knochen und Hülle befreit, ausgehöhlt und mit Hitze in Form gebracht. Es hat keine Löcher und Ventile, und man bläst an einer engen Öffnung am schmalen Ende.",
+  "klang": "Die Lippen des Blasenden schwingen am Mundstück und setzen die Luft im Horn in Schwingung, ähnlich wie bei der [[trompete|Trompete]]. Die Tonhöhe ändert man allein über Lippenform und Anspannung. Da das Innere jedes Horns ein wenig ungleichmäßig ist, klingt jedes Schofar etwas anders.",
+  "geschichte": "Das Schofar kommt in der Hebräischen Bibel und im Talmud vor. Der Text beschreibt, dass man mit ihm den Neumond ankündigte, Kriege begann und Prozessionen begleitete. Seit 1953 ließ eine Kampagne in Brooklyn das Schofar auch außerhalb der Synagoge erklingen.",
+  "hoer": "Achte darauf, wie die Lippen den Ton formen, denn Löcher oder Ventile gibt es nicht.",
+  "verwandt": [
+   "horn",
+   "alphorn"
+  ],
+  "quellen": [
+   {
+    "titel": "Shofar (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Shofar"
+   }
+  ]
+ },
+ "gimbri": {
+  "auch": [
+   "Sintir",
+   "Guembri"
+  ],
+  "jahr": 1350,
+  "seit": "seit dem 14. Jahrhundert schriftlich erwähnt",
+  "kurz": "Eine dreisaitige Laute aus Marokko mit einer Decke aus Tierhaut, die man zupft und auch als Trommel nutzen kann.",
+  "was": "Der Körper ist aus einem Stück Holz gehöhlt und mit ungegerbter Tierhaut bedeckt, ähnlich wie bei einem [[banjo|Banjo]]. Die drei Saiten sind meist aus Schafsdarm, und an einer Metallfeder am Hals hängen Metallringe, die beim Spielen mitschwingen. Die Gimbri ist ein Hauptinstrument der Gnawa in Marokko, deren Ahnen aus Westafrika stammen.",
+  "klang": "Die Spielenden zupfen mit dem Fingerknöchel des Zeigefingers und der Innenseite des Daumens und schlagen mit den Knöcheln auch auf die Haut, was einen trommelnden Klang gibt. Das Summen kommt von den Metallringen. Die höchste Saite wird nicht gegriffen, die Tonhöhe ergibt sich aus dem Stimmen.",
+  "geschichte": "Die früheste schriftliche Erwähnung stammt von Ibn Battuta, der im 14. Jahrhundert ein ähnliches Instrument als qanābir nannte. Die Gimbri könnte mit den Gnawa aus Westafrika nach Marokko gekommen sein, das ist aber nur eine Vermutung. Im Derdeba-Ritual gehört sie zu den drei Instrumenten der Gnawa, zusammen mit der [[qarqaba|Qarqaba]].",
+  "hoer": "Achte auf das Summen der Metallringe, das sich über den gezupften Ton legt.",
+  "verwandt": [
+   "rabab",
+   "banjo"
+  ],
+  "quellen": [
+   {
+    "titel": "Sintir (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sintir"
+   },
+   {
+    "titel": "Gimbri (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Gimbri"
+   }
+  ]
+ },
+ "qarqaba": {
+  "auch": [
+   "Qaraqib",
+   "Krakeb"
+  ],
+  "jahr": 1550,
+  "seit": "vermutlich seit dem 16. Jahrhundert, Datum unsicher",
+  "kurz": "Ein Paar eiserner Handklappern aus Nordafrika, das in der Gnawa-Musik den Rhythmus hält.",
+  "was": "Jedes Stück besteht aus Eisenblech: zwei schalenförmige Hälften, die an einem Ende mit einem kleinen Ring verbunden sind, und etwa 30 Zentimeter lang. Man hält je eins in jeder Hand und lässt die Hälften gegeneinanderschnappen. Sie sind das wichtigste Rhythmusinstrument der Gnawa in Marokko und Algerien.",
+  "klang": "Die Schalen klappen aufeinander und klingen je nach Fingerstellung dumpf oder scheppernd. Ein enger Anschlag klingt gedämpft, weit gespreizte Finger klingen lauter und blecherner. Der Metallkörper schwingt selbst, deshalb zählt man das Instrument zu den Idiophonen, also zu den Instrumenten, die selbst klingen.",
+  "geschichte": "Die Gnawa-Tradition führt das Instrument auf Bilal zurück, den ersten afrikanischen Gebetsrufer des Propheten. Das ist eine überlieferte Erzählung, kein belegter Fakt. Die Namen könnten auf osmanischen Einfluss im 16. Jahrhundert zurückgehen, was aber nur vermutet wird. Das Derdeba-Ritual wird vor allem von der [[gimbri|Gimbri]] geprägt, die Klappern spielen dort eine begleitende Rolle.",
+  "hoer": "Achte auf den Unterschied zwischen dem dumpfen Klang bei engem und dem scheppernden bei weit gespreiztem Anschlag.",
+  "verwandt": [
+   "kastagnetten",
+   "becken"
+  ],
+  "quellen": [
+   {
+    "titel": "Krakebs (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Krakebs"
+   },
+   {
+    "titel": "Qarqaba (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Qarqaba"
+   }
+  ]
+ },
+ "riq": {
+  "jahr": 1880,
+  "seit": "seit dem 19. Jahrhundert in Kunstmusik-Ensembles belegt",
+  "auch": [
+   "Riqq",
+   "Arabisches Tamburin"
+  ],
+  "kurz": "Eine kleine arabische Rahmentrommel mit Schellen, die im Ensemble den Rhythmus führt.",
+  "was": "Die Riq misst nur etwa 23 bis 25 Zentimeter. In den Holzrahmen sind fünf oder sechs Gruppen von Messingschellen eingelassen, je vier in einer Gruppe. Das Fell war traditionell Fischhaut, heute ist es oft aus Kunststoff. Der Rahmen ist häufig mit Perlmutt verziert.",
+  "klang": "Drei Klangquellen stecken in einem kleinen Instrument: das Fell, der Holzrahmen und die Schellen. Mit den Fingern spielt man tiefe und helle Schläge auf dem Fell und lässt die Schellen einzeln klingen oder alle zusammen rasseln. So kann eine einzige Person einen dichten Rhythmus weben.",
+  "geschichte": "In einem kleinen arabischen Ensemble, dem Takht, ist die Riq meist das einzige Schlaginstrument, neben [[oud|Oud]], [[qanun|Qanun]] und [[ney|Ney]]. Wer sie spielt, hält alle zusammen und heißt deshalb »Hüter des Rhythmus«. Verwandt ist die größere persische [[daf|Daf]].",
+  "hoer": "Achte darauf, wie sich die hellen Schellen vom dumpfen Schlag auf das Fell abheben.",
+  "verwandt": [
+   "daf",
+   "darbuka"
+  ],
+  "quellen": [
+   {
+    "titel": "Riqq (MaqamWorld, englisch)",
+    "url": "https://www.maqamworld.com/en/instr/riqq.php"
+   },
+   {
+    "titel": "Riqq, Ägypten, spätes 19. Jahrhundert (Metropolitan Museum of Art, englisch)",
+    "url": "https://www.metmuseum.org/art/collection/search/500950"
+   }
+  ]
+ }
+}

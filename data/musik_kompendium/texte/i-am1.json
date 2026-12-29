@@ -1,0 +1,436 @@
+{
+ "banjo": {
+  "auch": [],
+  "jahr": 1687,
+  "seit": "seit dem 17. Jahrhundert belegt",
+  "kurz": "Ein Zupfinstrument mit rundem Korpus, über den eine dünne Membran gespannt ist, meist mit fünf Saiten.",
+  "was": "Der runde Korpus ist ein Holzrahmen mit einem Fell, heute oft aus Kunststoff. Der lange Hals trägt Bünde und Stimmwirbel. Man spielt es mit den Fingern oder einem Plektrum, vor allem im Bluegrass und in der Old-Time-Musik. Seine Vorläufer sind Lauten aus Westafrika, verwandt mit der [[ngoni]].",
+  "klang": "Die Saiten bringen die Membran zum Schwingen, und sie verstärkt den Ton. Dadurch klingt das Banjo hell und kräftig. Drückt man eine Saite auf einen Bund, wird sie kürzer und der Ton höher.",
+  "geschichte": "Versklavte Menschen aus West- und Zentralafrika brachten ihre Saiteninstrumente nach Amerika. Schon 1687 wird auf den Antillen ein Instrument mit einem Korpus aus einer Kalebasse erwähnt. Im 19. Jahrhundert wurde das Banjo im Süden der USA bekannt und um 1860 auch in den Städten Nordamerikas und Englands. Als besonders nahe Verwandte gilt die Akonting der Jola in Senegal und Gambia, die ebenfalls eine kurze Daumensaite hat.",
+  "hoer": "Achte darauf, wie die Membran den Ton nach dem Anschlag weiter hell klingen lässt.",
+  "verwandt": [
+   "gitarre",
+   "ngoni",
+   "mandoline"
+  ],
+  "quellen": [
+   {
+    "titel": "Banjo (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Banjo"
+   },
+   {
+    "titel": "Banjo (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Banjo"
+   },
+   {
+    "titel": "Akonting (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Akonting"
+   }
+  ]
+ },
+ "native-flute": {
+  "auch": [
+   "Love Flute"
+  ],
+  "jahr": 1823,
+  "seit": "seit dem frühen 19. Jahrhundert erhalten",
+  "kurz": "Eine Holzflöte mit zwei Kammern, die man vor dem Körper hält und an einem Ende anbläst.",
+  "was": "Die Flöte wird meist aus Zeder, Wacholder oder Walnuss gebaut, heute auch aus Bambus oder Kunststoff. Üblich sind fünf oder sechs offene Grifflöcher. Sie wird in den Great Plains der USA gespielt und hat einen Umfang von etwa eineinhalb Oktaven.",
+  "klang": "Ein Block lenkt den Atem in einen Luftkanal, und an einer scharfen Kante beginnt die Luft zu schwingen. Die Klangkammer verstärkt diesen Ton. Die Grifflöcher schalten die Tonhöhe, und man braucht keine Ansatztechnik.",
+  "geschichte": "Die älteste erhaltene Holzflöte sammelte Giacomo Beltrami im Jahr 1823. In den späten 1960er-Jahren erlebte das Instrument in den USA eine Wiederbelebung, und R. Carlos Nakai machte es in den 1980er-Jahren bekannt. Im Anden-Raum spielt man dagegen die [[quena]], eine Flöte mit anderer Bauart.",
+  "hoer": "Achte darauf, wie sich der Ton verändert, wenn man die Grifflöcher öffnet und schließt.",
+  "verwandt": [
+   "quena",
+   "blockfloete",
+   "querfloete"
+  ],
+  "quellen": [
+   {
+    "titel": "Native American flute (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Native_American_flute"
+   }
+  ]
+ },
+ "qilaut": {
+  "auch": [],
+  "jahr": 1900,
+  "seit": "um 1900 auf Fotos belegt",
+  "kurz": "Eine Rahmentrommel der Inuit mit Griff, bespannt mit Karibufell, die man mit einem Schlägel schlägt.",
+  "was": "Die Trommel hat einen Griff und einen Rahmen, über den ein Fell aus Karibu gespannt ist. Der Schlägel heißt qatuk. Zu ihrem Schlag wird getanzt und gesungen, und die Tänze heißen qilaujjaqtuq.",
+  "klang": "Der Schlägel trifft das Fell und bringt es zum Schwingen. Karibufell schwingt nicht besonders gut, deshalb klingt die Trommel dumpf und rumpelnd.",
+  "geschichte": "Der Name wird oft gedeutet als »das, womit man die Geister ruft«. In Grönland nutzten die Angakkut, die geistlichen Fachleute der Inuit, die Trommel bei ihren Zeremonien, bis Missionare das verdrängten. Seit 2021 gehört der Trommeltanz Grönlands zum immateriellen Kulturerbe der UNESCO. Eine andere Trommel mit Gesang ist die [[powwow-trommel]].",
+  "hoer": "Achte auf den dumpfen Schlag und darauf, wie der Gesang zum Tanz gehört.",
+  "verwandt": [
+   "powwow-trommel",
+   "bodhran"
+  ],
+  "quellen": [
+   {
+    "titel": "Qilaut (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Qilaut"
+   },
+   {
+    "titel": "Inuit drum dancing and singing (UNESCO, englisch)",
+    "url": "https://ich.unesco.org/en/RL/inuit-drum-dancing-and-singing-01696"
+   }
+  ]
+ },
+ "powwow-trommel": {
+  "auch": [
+   "Powwow-Drum"
+  ],
+  "jahr": 1880,
+  "seit": "seit den 1880er-Jahren belegt",
+  "kurz": "Eine große Trommel mit Rohhautfell, um die eine Gruppe von Menschen gemeinsam singt und trommelt.",
+  "was": "Eine Trommelgruppe umfasst vier bis zehn Personen, die gemeinsam auf die große Trommel schlagen und dazu singen. Das Fell ist aus Rohhaut. Die Trommel hängt flach über dem Boden auf einem Ständer und ist oft mit Malereien, Federn oder Stoffstreifen geschmückt.",
+  "klang": "Mehrere Schläger treffen das Fell gleichzeitig, und der Gesang liegt darüber. Harte Schläge markieren die Abschnitte eines Liedes. Der Vorsänger gibt Tempo und Lautstärke durch Gesten vor.",
+  "geschichte": "Die Musik geht auf alte Bräuche der Kriegergesellschaften der Großen Ebenen zurück. Ab den 1880er-Jahren verbreitete sich die Religion der großen Trommel von den westlichen Großen Seen aus. Seit Mitte der 1970er-Jahre trommeln auch Frauen mit. Die [[native-flute]] stammt ebenfalls aus den Great Plains.",
+  "hoer": "Achte darauf, wie der Gesang dem harten Schlag der Trommel folgt.",
+  "verwandt": [
+   "qilaut",
+   "bodhran"
+  ],
+  "quellen": [
+   {
+    "titel": "Pow wow (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Pow_wow"
+   },
+   {
+    "titel": "Powwow (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Powwow"
+   }
+  ]
+ },
+ "appalachian-dulcimer": {
+  "auch": [
+   "Bergdulcimer"
+  ],
+  "jahr": 1810,
+  "seit": "Anfang des 19. Jahrhunderts belegt",
+  "kurz": "Ein langes, flaches Zupfinstrument mit Bünden, das man auf dem Schoß oder auf einem Tisch spielt.",
+  "was": "Der lange, schmale Korpus reicht über das ganze Griffbrett und ist 70 bis 100 Zentimeter lang. Meist hat das Instrument drei oder vier Saiten und 12 bis 16 Metallbünde. Man spielt es auf dem Schoß oder auf einem Tisch, dessen Platte als Resonanzkörper mitschwingt.",
+  "klang": "Die Melodiesaite liegt auf der Seite des Spielers, die Bordunsaiten klingen als Grundton mit. Mit einem Stäbchen, dem Noter, drückt man die Melodiesaite zwischen die Bünde. So bestimmt man die Tonhöhe.",
+  "geschichte": "Deutsche Einwanderer brachten eine schmale Zither mit Bünden nach Pennsylvania, das Scheitholt. Daraus wurde in den Appalachen der Dulcimer, geprägt von der Musik schottischer und irischer Familien. In den 1960er-Jahren entdeckte die Folkbewegung es wieder, unter anderem durch Jean Ritchie. Ähnliche Bordunzithern gibt es in Skandinavien und Frankreich.",
+  "hoer": "Achte darauf, wie die tieferen Bordunsaiten unter der Melodie mitklingen.",
+  "verwandt": [
+   "zither",
+   "hackbrett"
+  ],
+  "quellen": [
+   {
+    "titel": "Appalachian dulcimer (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Appalachian_dulcimer"
+   },
+   {
+    "titel": "Appalachian Dulcimer (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Appalachian_Dulcimer"
+   },
+   {
+    "titel": "Scheitholt (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Scheitholt"
+   }
+  ]
+ },
+ "waschbrett": {
+  "auch": [
+   "Frottoir"
+  ],
+  "jahr": 1920,
+  "seit": "seit den 1920er-Jahren in Jazz und Jug Bands belegt",
+  "kurz": "Ein geriffeltes Blech, auf dem man mit Fingerhüten, Besen oder Löffeln einen Rhythmus kratzt oder klopft.",
+  "was": "Früher wusch man damit Wäsche, heute ist es ein Rhythmusinstrument. Man hängt es sich vor die Brust, stellt es auf einen Tisch oder legt es auf die Knie. Gespielt wird es unter anderem im [[jazz]], im Zydeco und im Skiffle.",
+  "klang": "Die Riffel geben den Rhythmus vor: Mit Fingerhüten klopft man viele kurze Schläge. Mit einem Besen streicht man darüber, und das klingt wie eine Snaredrum. Eine feste Tonhöhe hat das Waschbrett nicht.",
+  "geschichte": "Die Spielweise geht auf das Hamboning zurück, eine Körperperkussion aus Westafrika, die versklavte Menschen in die Neue Welt brachten. In den 1920er-Jahren wurden Jug Bands populär, und dort ersetzt das Waschbrett die [[kleine-trommel]]. 1946 entwarf Clifton Chenier für die Zydeco-Musik das Frottoir, und Tee Don Landry stellt in Louisiana bis heute Rubboards her.",
+  "hoer": "Achte auf den Wechsel zwischen dem scharfen Kratzen und dem leisen Klopfen der Fingerhüte.",
+  "verwandt": [
+   "guiro",
+   "kleine-trommel"
+  ],
+  "quellen": [
+   {
+    "titel": "Washboard (musical instrument) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Washboard_(musical_instrument)"
+   },
+   {
+    "titel": "Waschbrett (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Waschbrett"
+   }
+  ]
+ },
+ "schlagzeug": {
+  "auch": [
+   "Drumset",
+   "Trap Set"
+  ],
+  "jahr": 1860,
+  "seit": "seit den 1860er-Jahren als Set belegt",
+  "kurz": "Ein Set aus Trommeln und Becken, das eine Person mit Händen und Füßen gleichzeitig spielt.",
+  "was": "Zum Set gehören meist eine Bassdrum, die man mit dem Fuß tritt, eine Snare, Toms und Becken wie Hi-Hat und Ride. Der Schlagzeuger sitzt auf einem Hocker und spielt mit Sticks oder Besen. Hände und Füße arbeiten dabei zusammen.",
+  "klang": "Die Bassdrum gibt den Grundpuls vor, die Snare liefert den Backbeat. Metalldrähte unter dem Fell der Snare machen ihren Klang knackig. Die Hi-Hat wird per Fußpedal zusammengedrückt, und die größten Toms klingen am tiefsten.",
+  "geschichte": "Vorläufer waren einzelne Trommeln und Becken aus der Militär- und Orchestermusik. Um 1909 patentierten die Ludwig-Brüder ein erfolgreiches Bassdrum-Pedal. In New Orleans entstand in den 1920er-Jahren das moderne Set, zusammen mit dem [[jazz]], und im [[rock]] liefert die Snare den Backbeat.",
+  "hoer": "Achte darauf, wie die Bassdrum den Puls vorgibt und die Snare den Rhythmus dagegen setzt.",
+  "verwandt": [
+   "kleine-trommel",
+   "becken",
+   "pauke"
+  ],
+  "quellen": [
+   {
+    "titel": "Drum kit (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Drum_kit"
+   },
+   {
+    "titel": "Schlagzeug (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Schlagzeug"
+   }
+  ]
+ },
+ "vibraphon": {
+  "auch": [
+   "Vibraharp"
+  ],
+  "jahr": 1921,
+  "seit": "seit 1921 mit Motor gebaut",
+  "kurz": "Ein Schlaginstrument mit Metallplatten über Röhren, das mit Schlägeln gespielt wird und weich nachklingt.",
+  "was": "Unter den Metallplatten hängen Röhren, die den Ton verstärken. Oben drehen sich Scheiben, die von einem Motor angetrieben werden. Der Tonumfang reicht meist über drei Oktaven, gespielt wird mit zwei oder vier Schlägeln.",
+  "klang": "Die Metallplatte klingt, wenn der Schlägel sie anschlägt. Die Röhre darunter ist auf die Tonhöhe abgestimmt und verstärkt sie. Die Scheiben öffnen und schließen die Röhren, und das erzeugt ein Zittern im Klang. Technisch ist das eher ein Tremolo, weil sich die Tonhöhe nicht ändert.",
+  "geschichte": "Herman Winterhoff entwickelte um 1916 in den USA eine Vorform, und 1921 entstand die Bauart mit Motor. Das Vibraphon ist eine Weiterentwicklung der [[marimba]] mit Metallplatten. Lionel Hampton machte es ab 1930 im [[jazz]] bekannt, später prägten Milt Jackson und Gary Burton den Stil.",
+  "hoer": "Achte darauf, wie der Ton mit dem Dämpferpedal abbricht oder länger nachklingt.",
+  "verwandt": [
+   "marimba",
+   "xylophon"
+  ],
+  "quellen": [
+   {
+    "titel": "Vibraphone (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Vibraphone"
+   },
+   {
+    "titel": "Vibraphon (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Vibraphon"
+   }
+  ]
+ },
+ "e-gitarre": {
+  "auch": [
+   "Elektrogitarre"
+  ],
+  "jahr": 1936,
+  "seit": "seit 1936 als Serienmodell belegt",
+  "kurz": "Eine Gitarre mit Tonabnehmern, deren Saitenschwingung erst ein Verstärker hörbar macht.",
+  "was": "Die meisten E-Gitarren haben einen massiven Holzkörper und sechs Saiten. Am Hals sitzen meist 21 bis 24 Bünde, an der Kopfplatte die Stimmmechaniken. Ohne Verstärker ist sie kaum zu hören, gespielt wird sie vor allem im [[blues]], im Rock und im Metal.",
+  "klang": "Unter den Saiten sitzen Magnete mit Drahtspulen. Schwingt eine Saite, verändert sie das Magnetfeld, und in der Spule entsteht eine schwache Spannung. Der Verstärker macht daraus einen lauten Ton, und Verzerrung gibt dem Rock seinen Biss.",
+  "geschichte": "Ab den 1920er-Jahren begann man, Gitarren lauter zu machen. 1936 kam mit der Gibson ES-150 ein sehr erfolgreiches Modell, und 1950 brachte Fender eine Gitarre mit massivem Körper in Serie auf den Markt. Sie ist die elektrische Form der [[gitarre]].",
+  "hoer": "Achte darauf, wie sich der Klang ändert, sobald die Verzerrung dazukommt.",
+  "verwandt": [
+   "gitarre",
+   "mandoline"
+  ],
+  "quellen": [
+   {
+    "titel": "Electric guitar (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Electric_guitar"
+   },
+   {
+    "titel": "E-Gitarre (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/E-Gitarre"
+   }
+  ]
+ },
+ "hammondorgel": {
+  "auch": [
+   "Hammond-Orgel"
+  ],
+  "jahr": 1935,
+  "seit": "seit 1935 gebaut",
+  "kurz": "Eine elektrische Orgel, deren Töne aus rotierenden Metallrädern kommen und die man mit Schiebereglern mischt.",
+  "was": "Mit neun Schiebereglern, den Drawbars, stellt man ein, wie stark einzelne Obertöne klingen. Dazu kommt oft ein Leslie-Lautsprecher, dessen rotierendes Horn den Klang schwanken lässt. Die Orgel ist eine elektrische Verwandte der [[orgel]].",
+  "klang": "Rotierende Tonräder laufen an Tonabnehmern vorbei und erzeugen einen Strom, der fast wie eine Sinuswelle klingt. Die Drawbars mischen die Obertöne. Der Leslie-Lautsprecher lässt den Klang durch den Dopplereffekt langsam schwanken.",
+  "geschichte": "Laurens Hammond, kein Musiker, entwickelte die Idee aus einem Motor für Uhren, und 1934 meldete er das Patent an. Die erste Orgel stellte man 1935 in New York vor. Im [[jazz]] wurde sie durch Jimmy Smith mit der B-3 ab 1954 berühmt, und im Rock spielte Jon Lord von Deep Purple auf ihr.",
+  "hoer": "Achte darauf, wie der Klang im Leslie-Lautsprecher langsam schwankt.",
+  "verwandt": [
+   "orgel",
+   "synthesizer"
+  ],
+  "quellen": [
+   {
+    "titel": "Hammond organ (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hammond_organ"
+   },
+   {
+    "titel": "Hammondorgel (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Hammondorgel"
+   }
+  ]
+ },
+ "synthesizer": {
+  "auch": [],
+  "jahr": 1964,
+  "seit": "seit 1964 mit Moog-Geräten belegt",
+  "kurz": "Ein elektronisches Instrument, das Klänge aus Schwingungen erzeugt und sie mit Filtern und Hüllkurven formt.",
+  "was": "Ein Synthesizer hat Oszillatoren, die Grundwellen wie Sinus, Rechteck oder Sägezahn erzeugen. Filter formen die Klangfarbe, und eine Hüllkurve bestimmt, wie ein Ton einsetzt und ausklingt. Viele Geräte haben eine Klaviatur, auf der man spielt.",
+  "klang": "Der Oszillator erzeugt den Grundton, und das Filter schneidet hohe Frequenzen ab. Die Hüllkurve steuert über Attack, Decay, Sustain und Release, wie laut ein Ton wird und wie er ausklingt. Ein LFO lässt Tonhöhe oder Filter langsam schwanken, etwa für Vibrato.",
+  "geschichte": "Ein Vorläufer war die [[hammondorgel]], deren Töne schon 1935 von drehenden Tonrädern kamen. Robert Moog stellte 1964 einen spielbaren Synthesizer vor, und der Minimoog von 1970 machte ihn auf der Bühne nutzbar. Mit dem Yamaha DX7 von 1983 und der FM-Synthese prägte der Synthesizer die Popmusik der 1980er-Jahre.",
+  "hoer": "Achte darauf, wie sich die Lautstärke eines Tons vom Einsatz bis zum Ausklingen verändert.",
+  "verwandt": [
+   "hammondorgel",
+   "orgel"
+  ],
+  "quellen": [
+   {
+    "titel": "Synthesizer (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Synthesizer"
+   },
+   {
+    "titel": "Synthesizer (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Synthesizer"
+   }
+  ]
+ },
+ "plattenspieler": {
+  "auch": [
+   "Turntable"
+  ],
+  "jahr": 1975,
+  "seit": "seit 1975 als Scratch-Technik belegt",
+  "kurz": "Ein Plattenspieler, mit dem DJs Schallplatten von Hand bewegen, anhalten und neu mischen.",
+  "was": "Gespielt wird mit zwei Plattenspielern und einem DJ-Mixer, der Lautstärke und Crossfader steuert. Die Platte wird mit der Hand bewegt, um die Nadel an genaue Stellen zu setzen. Dafür nutzt man Direktantrieb-Geräte, weil ein Riemenantrieb zu langsam auf die Hand reagiert.",
+  "klang": "Die Nadel tastet die Rille ab und erzeugt so den Ton. Wer die Platte vor und zurück bewegt, erzeugt das typische Kratzen des Scratchens. Mit dem Crossfader schaltet man schnell zwischen zwei Platten hin und her.",
+  "geschichte": "In den 1970er-Jahren entwickelten US-Musiker wie Kool DJ Herc und Grandmaster Flash die Techniken im [[hip-hop]]. Der Technics SL-1200 erschien 1972 und wurde zum meistgenutzten DJ-Plattenspieler. Der Begriff Turntablism entstand 1995, und auch außerhalb des Hip-Hop nutzen Musiker das Instrument für improvisierte Musik.",
+  "hoer": "Achte auf das schnelle Kratzen und das Springen der Musik, wenn die Platte bewegt wird.",
+  "verwandt": [
+   "drumcomputer",
+   "synthesizer"
+  ],
+  "quellen": [
+   {
+    "titel": "Turntablism (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Turntablism"
+   },
+   {
+    "titel": "Turntablism (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Turntablism"
+   }
+  ]
+ },
+ "theremin": {
+  "auch": [],
+  "jahr": 1920,
+  "seit": "seit 1920 öffentlich vorgeführt",
+  "kurz": "Ein elektronisches Instrument, das man ohne Berührung spielt: Die Hände in der Luft steuern Tonhöhe und Lautstärke.",
+  "was": "Zwei metallische Antennen ragen aus dem Gehäuse, und der Spieler bewegt die Hände davor, ohne sie zu berühren. Die eine Hand bestimmt meist die Tonhöhe, die andere die Lautstärke. Man hört es oft in Filmmusik, etwa für unheimliche Szenen.",
+  "klang": "Die Antennen messen den Abstand der Hände, der die Schwingung eines Schwingkreises verändert. Je näher die Hand an der Tonhöhen-Antenne ist, desto höher wird der Ton. Die Hand an der Lautstärke-Antenne regelt, wie leise oder laut er klingt.",
+  "geschichte": "Lew Termen erfand es 1919 oder 1920 in Petrograd, dem heutigen Sankt Petersburg, und stellte es 1921 in Moskau vor. Im Westen nannte er sich Leon Theremin. In Hollywood wurde es in den 1940er-Jahren für unheimliche Klänge genutzt, etwa in Spellbound von 1945. Es gehört zu den frühen elektronischen Instrumenten neben der [[hammondorgel]].",
+  "hoer": "Achte darauf, wie der Ton gleitet, wenn sich eine Hand bewegt, ohne dass ein Finger etwas berührt.",
+  "verwandt": [
+   "synthesizer",
+   "hammondorgel"
+  ],
+  "quellen": [
+   {
+    "titel": "Theremin (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Theremin"
+   },
+   {
+    "titel": "Theremin (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Theremin"
+   }
+  ]
+ },
+ "drumcomputer": {
+  "auch": [
+   "Drum Machine"
+  ],
+  "jahr": 1967,
+  "seit": "seit etwa 1967 als Gerät belegt",
+  "kurz": "Ein elektronisches Gerät, das Schlagzeugklänge erzeugt und Rhythmen speichert, die man Schritt für Schritt programmiert.",
+  "was": "Man programmiert Rhythmen in einzelnen Schritten, und das Gerät spielt sie in einer Schleife. Viele Modelle haben Tasten für einzelne Klänge wie Bassdrum, Snare und Hi-Hat. Ein Sequenzer merkt sich dabei die Reihenfolge.",
+  "klang": "Die Klänge entstehen entweder durch Synthese aus Oszillatoren, Filtern und Verstärkern oder aus gespeicherten Aufnahmen, den Samples. Bei der TR-808 entsteht die Bassdrum aus einem Sinusoszillator. Ein gespeichertes Muster wiederholt sich immer genau gleich.",
+  "geschichte": "Der Wurlitzer Sideman gehörte ab 1959 zu den ersten Serienmodellen. 1980 erschien die Roland TR-808, die nur weniger als 12.000 Mal verkauft wurde. Später wurde sie im [[hip-hop]] und im [[techno]] zum Standardklang.",
+  "hoer": "Achte darauf, wie tief und lang die Bassdrum ausklingt, denn das ist das Markenzeichen der 808.",
+  "verwandt": [
+   "schlagzeug",
+   "synthesizer"
+  ],
+  "quellen": [
+   {
+    "titel": "Roland TR-808 (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Roland_TR-808"
+   },
+   {
+    "titel": "Drumcomputer (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Drumcomputer"
+   }
+  ]
+ },
+ "quena": {
+  "auch": [
+   "Andenflöte"
+  ],
+  "jahr": null,
+  "seit": "Kerbflöten gab es in den Anden schon vor den Inka",
+  "kurz": "Eine Kerbflöte aus den Anden, die man am Ende anbläst und die meist sechs oder sieben Grifflöcher hat.",
+  "was": "Die Flöte wird aus Schilfrohr oder Holz gebaut. Man legt das Rohr schräg an die Lippen und bläst über eine Kerbe. Sie gehört zur traditionellen Andenmusik von Peru und Bolivien.",
+  "klang": "Der Atem trifft auf die scharfe Kante der Kerbe und bringt die Luftsäule im Rohr zum Schwingen. Der Ton klingt dunkel und reich an Klangfarbe. Die Grifflöcher bestimmen die Tonhöhe.",
+  "geschichte": "Der Name kommt vom Quechua-Wort qina. In den Anden fand man sehr alte Kerbflöten aus Knochen und Rohr. In den 1960er- und 1970er-Jahren machten Musiker der Nueva Canción die Quena weltweit bekannt, und Peru erkannte sie 2008 als immaterielles Kulturerbe an. Die Anblastechnik ähnelt der der [[shakuhachi]].",
+  "hoer": "Achte auf den dunklen, leicht rauen Ton, der entsteht, wenn der Atem über die Kante streicht.",
+  "verwandt": [
+   "siku",
+   "shakuhachi"
+  ],
+  "quellen": [
+   {
+    "titel": "Quena (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Quena"
+   },
+   {
+    "titel": "Quena (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Quena"
+   }
+  ]
+ },
+ "siku": {
+  "auch": [
+   "Sicu",
+   "Zampoña"
+  ],
+  "jahr": null,
+  "seit": "Panflöten sind in den Anden seit vorspanischer Zeit belegt",
+  "kurz": "Eine Panflöte aus den Anden, deren Rohre in zwei Reihen stehen und die oft von zwei Musikern gemeinsam gespielt wird.",
+  "was": "Die Siku besteht meist aus dünnem Bambus oder Schilfrohr, früher auch aus Knochen oder Ton. Die häufigste Form hat 13 Rohre in zwei Reihen, die Ira und Arka heißen. Sie ist das Hauptinstrument der Sikuri-Musik.",
+  "klang": "Jedes Rohr erzeugt beim Anblasen genau einen Ton. Für eine ganze Tonleiter muss man zwischen den beiden Reihen wechseln. Traditionell spielen zwei Musiker zusammen, und jeder übernimmt eine Reihe.",
+  "geschichte": "Die Siku stammt von den Aymara in Peru und Bolivien und ist besonders mit der Gegend um den Titicacasee verbunden. Heute ist sie für die westliche Musik standardisiert, und es gibt chromatische Varianten mit drei Reihen. Auch die [[quena]] wird in der Andenmusik gespielt.",
+  "hoer": "Achte darauf, wie zwei Musiker sich die Töne aus beiden Reihen zuspielen.",
+  "verwandt": [
+   "quena",
+   "charango"
+  ],
+  "quellen": [
+   {
+    "titel": "Siku (instrument) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Siku_(instrument)"
+   }
+  ]
+ },
+ "charango": {
+  "auch": [],
+  "jahr": 1744,
+  "seit": "1744 als Darstellung an einer Kirche belegt",
+  "kurz": "Ein kleines Zupfinstrument aus den Anden mit meist zehn Saiten in fünf Doppelchören und einem harfenartigen Klang.",
+  "was": "Der Korpus bestand früher oft aus dem Panzer eines Gürteltiers, heute ist er meist aus Holz. Das Instrument ist etwa 66 Zentimeter lang. Ein Spieler heißt charanguista, und das Charango ist in Bolivien und Peru Teil der Volksmusik.",
+  "klang": "Die Saiten werden meist mit den Fingern gezupft, und die engen Tonabstände erzeugen einen schimmernden, harfenartigen Klang. Die Stimmung ist re-entrant, das heißt, die Tonhöhen fallen zur Mitte hin ab und steigen dann wieder. Schnelle Läufe sind mit wenig Bewegung der linken Hand möglich.",
+  "geschichte": "Der Ursprung ist umstritten, am ehesten entstand es im heutigen Bolivien, vermutlich in Potosí, Anfang des 18. Jahrhunderts. Manche Forschende sehen Vorfahren in der [[mandoline]] oder der [[laute]]. An der Fassade der Kirche San Lorenzo in Potosí von 1744 sieht man Figuren mit einem kleinen Zupfinstrument, vermutlich einem Charango. Nach dem Militärputsch in Chile 1973 galten Andeninstrumente wie das Charango als verdächtig und verschwanden aus der Öffentlichkeit.",
+  "hoer": "Achte auf die vielen hellen Töne, die dicht beieinander klingen, wenn schnell gespielt wird.",
+  "verwandt": [
+   "mandoline",
+   "laute",
+   "gitarre"
+  ],
+  "quellen": [
+   {
+    "titel": "Charango (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Charango"
+   }
+  ]
+ }
+}

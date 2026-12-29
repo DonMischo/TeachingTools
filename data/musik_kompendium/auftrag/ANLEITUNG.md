@@ -51,7 +51,7 @@ In `was`, `klang`, `geschichte`, `hintergrund`, `merkmale` und `stationen` verli
 - `quellen`: wie oben
 
 ## Abgabe
-Schreibe gültiges JSON (UTF-8) in die Datei `ausgabe` der Auftragsdatei (nutze das Write-Tool, kein Bash-Heredoc). Schreibe nach jeweils etwa 8 Einträgen zwischendurch, damit nichts verloren geht. Prüfe am Ende mit `python -c "import json;print(len(json.load(open(r'<ausgabe>',encoding='utf8'))))"`, dass alle Einträge da sind.
+Schreibe gültiges JSON (UTF-8) in die Datei `ausgabe` der Auftragsdatei (nutze das Write-Tool, kein Bash-Heredoc). Arbeite in Blöcken von 5 Einträgen: Seiten für den Block parallel laden, dann die Datei SOFORT schreiben (alle bisherigen Einträge plus die neuen), damit nichts verloren geht. Prüfe am Ende mit `python -c "import json;print(len(json.load(open(r'<ausgabe>',encoding='utf8'))))"`, dass alle Einträge da sind.
 Ändere keine anderen Dateien. Kein git. Deine Schlussantwort: höchstens 8 Zeilen, nur Zahl der Einträge und die Einträge mit unsicheren Fakten.
 
 ## Beispiel (Instrument)

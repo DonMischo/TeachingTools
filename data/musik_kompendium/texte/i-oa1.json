@@ -1,0 +1,490 @@
+{
+ "guqin": {
+  "auch": [
+   "Qin"
+  ],
+  "jahr": -500,
+  "seit": "seit etwa 500 v. Chr. belegt",
+  "kurz": "Eine chinesische Wölbbrettzither mit sieben Saiten, die man ohne Bünde zupft.",
+  "was": "Die Guqin hat sieben Saiten, die über einen langen Holzkasten gespannt sind. Die Decke ist oben gewölbt, damit sie den Himmel darstellt, und unten flach für die Erde. Gespielt wird sie meist allein und sehr leise.",
+  "klang": "Die rechte Hand zupft die Saiten. Die linke Hand drückt sie an Griffmarken ab, tippt auf Obertonpunkte oder zieht die Saite zur Seite, damit der Ton schwankt. Stimmwirbel am Kopf stellen die Grundstimmung ein.",
+  "geschichte": "Das Buch der Lieder (Shijing) aus dem 10. bis 7. Jahrhundert v. Chr. erwähnt ein Instrument namens qin. Die Verbindung zu Konfuzius ist überliefert, lässt sich aber nicht belegen. Gelehrte und Dichter spielten die Guqin über Jahrhunderte, oft zur Ruhe und Meditation. Anders als die [[guzheng|Guzheng]] hat sie keine beweglichen Stege.",
+  "hoer": "Achte darauf, wie ein Ton langsam verbiegt, wenn die linke Hand die Saite zur Seite zieht.",
+  "verwandt": [
+   "guzheng",
+   "koto"
+  ],
+  "quellen": [
+   {
+    "titel": "Guqin (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Guqin"
+   },
+   {
+    "titel": "Guqin (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Guqin"
+   }
+  ]
+ },
+ "guzheng": {
+  "auch": [
+   "Zheng"
+  ],
+  "jahr": -400,
+  "seit": "seit der Zeit der Streitenden Reiche",
+  "kurz": "Eine chinesische Brettzither mit 21 Saiten, die man mit Fingerplektren zupft.",
+  "was": "Die Guzheng hat meist 21 Saiten, die über einen langen Holzkasten gespannt sind. Sie ist etwa 1,60 Meter lang und hat einen großen Klangkasten, oft aus Paulownienholz. Früher waren die Saiten aus Seide, heute meist aus ummanteltem Stahl.",
+  "klang": "Die Saiten werden gezupft und schwingen über dem Klangkasten, der den Ton verstärkt. Bewegliche Stege unter den Saiten stellen die Stimmung ein. Die linke Hand drückt die Saiten links von den Stegen, so entstehen Tonschwankungen und Vibrato.",
+  "geschichte": "Das Instrument wurde zur Zeit der Qin-Dynastie (221 bis 206 v. Chr.) bekannt. In der Tang-Dynastie war es wohl das meistgespielte Instrument Chinas. Im 20. Jahrhundert verbesserte man den Bau, damit die Guzheng auch im Orchester mitspielen kann. Verwandt sind die [[koto|Koto]] und die [[gayageum|Gayageum]].",
+  "hoer": "Achte darauf, wie die Töne weich ineinander gleiten, wenn die linke Hand eine Saite zieht.",
+  "verwandt": [
+   "guqin",
+   "koto",
+   "gayageum"
+  ],
+  "quellen": [
+   {
+    "titel": "Guzheng (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Guzheng"
+   },
+   {
+    "titel": "Guzheng (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Guzheng"
+   }
+  ]
+ },
+ "pipa": {
+  "auch": [
+   "Schalenhalslaute"
+  ],
+  "jahr": 200,
+  "seit": "seit dem 2. Jahrhundert belegt",
+  "kurz": "Eine birnenförmige Laute mit vier Saiten, die man meist mit den Fingernägeln anschlägt.",
+  "was": "Die Pipa hat einen birnenförmigen Holzkörper und einen langen Hals. Heute sind meist vier Saiten aufgespannt, früher waren es fünf. Seit den 1950er-Jahren bestehen die Saiten oft aus Metall, früher aus Seide. Man hält sie heute fast senkrecht, früher oft waagerecht.",
+  "klang": "Die Saiten werden meist mit den Fingernägeln angeschlagen, oft auch im schnellen Tremolo. Die linke Hand bringt Vibrato und Gleittöne hervor. Die Bünde liegen hoch, sodass die Saiten zwischen ihnen das Griffbrett nicht berühren und der Ton gebogen werden kann.",
+  "geschichte": "Der Name taucht in Texten der späten Han-Zeit auf. Viele Fachleute vermuten, dass das Instrument aus Zentralasien stammt. In der Tang-Zeit war die Pipa ein beliebtes Hofinstrument, und damals setzte sich die Birnenform durch. Die japanische [[biwa|Biwa]] stammt von ihr ab.",
+  "hoer": "Achte auf das schnelle Zittern der Töne, das man Tremolo nennt.",
+  "verwandt": [
+   "biwa",
+   "guzheng"
+  ],
+  "quellen": [
+   {
+    "titel": "Pipa (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Pipa"
+   },
+   {
+    "titel": "Pipa (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Pipa"
+   }
+  ]
+ },
+ "erhu": {
+  "auch": [
+   "Nanhu"
+  ],
+  "jahr": 1000,
+  "seit": "seit der Song-Dynastie belegt",
+  "kurz": "Eine zweisaitige chinesische Geige, deren Bogen zwischen den Saiten liegt.",
+  "was": "Der kleine Korpus ist vorne mit einer Membran aus Pythonhaut bespannt. Der Hals ist ein runder Stab ohne Griffbrett. Die Saiten sind heute aus Metall, früher aus Seide. Man sitzt und stützt den Korpus senkrecht auf den Oberschenkel.",
+  "klang": "Der Steg steht auf der Membran, und die Haut gibt dem Instrument seinen besonderen Klang. Die linke Hand drückt die Saiten direkt, ohne Bünde, und erzeugt so gleitende Töne und Vibrato. Eine Stimmschlinge aus Schnur bestimmt, wie lang die schwingende Saite ist.",
+  "geschichte": "Vorläufer kamen in der Tang-Zeit nach China. Im Süden wurde die Erhu zur Zeit der Song-Dynastie beliebt. Im 20. Jahrhundert machten Musiker wie Liu Tianhua sie zum Soloinstrument für den Konzertsaal. Eine ähnliche Bauform hat die koreanische [[haegeum|Haegeum]].",
+  "hoer": "Achte darauf, wie der Bogen mal die eine, mal die andere Saite streicht.",
+  "verwandt": [
+   "haegeum",
+   "geige"
+  ],
+  "quellen": [
+   {
+    "titel": "Erhu (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Erhu"
+   },
+   {
+    "titel": "Erhu (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Erhu"
+   }
+  ]
+ },
+ "yangqin": {
+  "auch": [
+   "Chinesisches Hackbrett"
+  ],
+  "jahr": 1600,
+  "seit": "gegen Ende der Ming-Zeit belegt",
+  "kurz": "Ein trapezförmiges Hackbrett aus China, dessen Saiten man mit dünnen Klöppeln anschlägt.",
+  "was": "Das Instrument hat meist um die 144 Saiten, die in Gruppen zusammengefasst sind. Die Saiten sind heute oft aus Stahl, früher aus Bronze. Es ist ein wichtiger Teil vieler Ensembles und spielt auch solo.",
+  "klang": "Ein leichter Klöppel trifft die Saite, die dann über dem Holzkasten schwingt. Vier bis fünf Stege teilen die Saiten in Bereiche auf, sodass jeder Abschnitt einen eigenen Tonbereich abdeckt. Zwei Bambusklöppel mit Gummispitze halten die Töne kurz und hell.",
+  "geschichte": "Der Name bedeutet sinngemäß »ausländische Zither«, weil das Instrument aus Persien stammt. Forschende streiten, ob es über Land auf der Seidenstraße oder über den Seeweg nach China kam. Erst im 20. Jahrhundert wurde es auch als Soloinstrument bekannt. Verwandt ist das [[santur|Santur]].",
+  "hoer": "Achte darauf, wie viele Töne schnell hintereinander klingen, weil die Klöppel so rasch wechseln.",
+  "verwandt": [
+   "guzheng",
+   "hackbrett"
+  ],
+  "quellen": [
+   {
+    "titel": "Yangqin (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Yangqin"
+   },
+   {
+    "titel": "Yangqin (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Yangqin"
+   }
+  ]
+ },
+ "dizi": {
+  "auch": [
+   "Chinesische Querflöte"
+  ],
+  "jahr": -500,
+  "seit": "seit etwa 500 v. Chr. belegt",
+  "kurz": "Eine chinesische Querflöte aus Bambus, deren Klang durch eine dünne Membran heller wird.",
+  "was": "Die Dizi ist meist aus Bambus gebaut. Wer sie oft spielt, besitzt mehrere Flöten in verschiedenen Tonarten und Größen. Ihr Klang wird durch eine zarte Membran geprägt, die aus der inneren Haut des Bambus gemacht ist.",
+  "klang": "Man bläst quer über das Blasloch an der Seite. Zwischen Blasloch und Grifflöchern sitzt ein kleines Loch, das mit einer straff gespannten Membran bedeckt ist. Diese Membran macht den Ton heller und lauter und gibt ihm einen leicht summenden Charakter. Die Tonhöhe bestimmt man mit den Fingern an den Grifflöchern.",
+  "geschichte": "In China fand man Knochenflöten, die bis zu 9000 Jahre alt sind, siehe [[jiahu|die Flöten von Jiahu]]. Sie wurden aber am Ende angeblasen und hatten kein Membranloch. Die Dizi in heutiger Form entstand wohl im 5. Jahrhundert v. Chr. Im 20. Jahrhundert wurde ein Kupferstück eingebaut, damit man die Stimmung fein regeln kann. Eine Bambusflöte aus Japan, die man am oberen Ende anbläst, ist die [[shakuhachi|Shakuhachi]].",
+  "hoer": "Achte auf das leicht summende, helle Surren, das die Membran dem Ton gibt.",
+  "verwandt": [
+   "shakuhachi",
+   "sheng"
+  ],
+  "quellen": [
+   {
+    "titel": "Dizi (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dizi_(instrument)"
+   }
+  ]
+ },
+ "sheng": {
+  "auch": [
+   "Mundorgel"
+  ],
+  "jahr": -1100,
+  "seit": "seit über 3000 Jahren belegt",
+  "kurz": "Eine chinesische Mundorgel mit Pfeifen, in denen je eine freie Metallzunge schwingt.",
+  "was": "Die Sheng hat einen Windkasten mit einem gebogenen Mundrohr und traditionell 17 Pfeifen. Früher waren die Pfeifen aus Bambus, später kamen Metallpfeifen dazu. Mit ihr kann man Akkorde spielen, was bei traditionellen chinesischen Instrumenten selten ist.",
+  "klang": "In jeder Pfeife liegt eine freie Zunge. Sie beginnt zu schwingen, sobald das Griffloch geschlossen wird. Man kann beim Ausatmen und beim Einatmen spielen, deshalb klingt sie fast ohne Pause. Der Ton kommt von der Zunge und nicht von der Länge der Pfeife.",
+  "geschichte": "Die Sheng gehört zu den ältesten chinesischen Instrumenten. Im 8. Jahrhundert kamen Exemplare nach Japan, wo das Instrument als [[sho|Shō]] weiterlebt. Im 20. Jahrhundert wurde die Sheng mit mehr Pfeifen und chromatischen Tönen weiterentwickelt. Heute ist sie in der klassischen chinesischen Musik sehr wichtig.",
+  "hoer": "Achte darauf, dass der Ton beim Einatmen genauso klingt wie beim Ausatmen.",
+  "verwandt": [
+   "sho",
+   "mundharmonika"
+  ],
+  "quellen": [
+   {
+    "titel": "Sheng (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Sheng_(Instrument)"
+   },
+   {
+    "titel": "Sheng (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sheng_(instrument)"
+   }
+  ]
+ },
+ "suona": {
+  "auch": [
+   "Dida",
+   "Laba",
+   "Haidi"
+  ],
+  "jahr": 1510,
+  "seit": "seit etwa 1510 schriftlich belegt",
+  "kurz": "Eine laute chinesische Kegeloboe mit Doppelrohrblatt und großem Metallschalltrichter.",
+  "was": "Die Suona ist meist etwa 45 Zentimeter lang und hat sieben Fingerlöcher oben und ein Daumenloch unten. Das kleine Rohrblatt steckt in einem Metallmundstück, und am Ende sitzt ein großer Schalltrichter aus Messing. Man spielt sie bei Festen, Hochzeiten, Begräbnissen und Umzügen.",
+  "klang": "Ein kleines Doppelrohrblatt schwingt im Mund, sobald man bläst. Der Ton ist laut und hoch, passend für das Spiel im Freien. Mit dem verschiebbaren Mundstück lässt sich die Tonhöhe um etwa einen Halbton verändern. Beim Spielen atmet man durch die Nase weiter, so entsteht ein durchgehender Ton.",
+  "geschichte": "Vorläufer kamen über Zentralasien nach China, und der Name geht vermutlich auf das persische surnāy zurück. Im 16. Jahrhundert wurde die Suona in Militärkapellen üblich, später auch in der Oper. Im 20. Jahrhundert kamen Klappen dazu. Ein anderes Instrument mit Doppelrohrblatt ist die [[oboe|Oboe]].",
+  "hoer": "Achte auf den lauten, hohen Klang, der weit ins Freie trägt.",
+  "verwandt": [
+   "oboe",
+   "trompete"
+  ],
+  "quellen": [
+   {
+    "titel": "Suona (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Suona"
+   },
+   {
+    "titel": "Suona (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Suona"
+   }
+  ]
+ },
+ "bianzhong": {
+  "auch": [
+   "Glockenspiel"
+  ],
+  "jahr": -430,
+  "seit": "um 430 v. Chr. belegt",
+  "kurz": "Ein Glockenspiel aus Bronzeglocken, die in einem Holzrahmen hängen und mit Schlägeln klingen.",
+  "was": "Ein Satz besteht aus mehreren Bronzeglocken verschiedener Größe, die in einen Holzrahmen gehängt werden. Früher gehörten meist 16 Glocken dazu, es gab aber auch Sätze mit 65 Glocken. Gespielt wird mit Schlägeln, und je nach Größe bedienen eine oder mehrere Personen die Glocken.",
+  "klang": "Schlägt man die Mitte einer Glocke an, klingt der Hauptton. Trifft man eine Ecke am Rand, klingt ein zweiter Ton, etwa eine Terz höher. Anders als eine einzelne [[glocke|Glocke]] hat jede Glocke hier zwei gezielt nutzbare Töne.",
+  "geschichte": "Die ältesten Glockensätze stammen aus der Shang-Zeit. Das bekannteste Exemplar wurde im Grab des Markgrafen Yi von Zeng gefunden, der um 430 v. Chr. starb. Es wird heute im Provinzmuseum in Wuhan gezeigt. Während der Song-Dynastie kamen Sätze an den koreanischen Hof.",
+  "hoer": "Achte darauf, ob eine Glocke in der Mitte oder am Rand angeschlagen wird, denn der Ton wechselt.",
+  "verwandt": [
+   "gong",
+   "glocke"
+  ],
+  "quellen": [
+   {
+    "titel": "Bianzhong (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Bianzhong"
+   },
+   {
+    "titel": "Bianzhong (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bianzhong"
+   }
+  ]
+ },
+ "gong": {
+  "auch": [
+   "Tam-Tam"
+  ],
+  "jahr": -600,
+  "seit": "seit dem 6. Jahrhundert v. Chr. belegt",
+  "kurz": "Eine runde Metallplatte aus Bronze, die man mit einem Schlägel anschlägt und lange ausklingen lässt.",
+  "was": "Ein Gong ist eine runde Metallplatte, die frei hängt oder am Rand auf einem Gestell liegt. Die meisten bestehen aus einer Bronzelegierung. Im Orchester nennt man einen großen, hängenden Gong mit etwa 90 bis 100 Zentimetern Durchmesser Tamtam.",
+  "klang": "Man schlägt meist mit einem weichen Schlägel an, in der Mitte oder etwas außerhalb. Flache Gongs klingen wie ein Rauschen ohne klare Tonhöhe, buckelige Gongs dagegen haben einen bestimmten Ton. Viele Obertöne mischen sich, und der Klang kann sehr lange nachklingen.",
+  "geschichte": "Die ältesten chinesischen Kesselgongs stammen aus vorchristlicher Zeit. Ein Kesselgong aus Yunnan ist etwa aus dem 6. Jahrhundert v. Chr. In Südostasien zählen die [[bronzetrommel|Đông-Sơn-Bronzetrommeln]] zu den Kesselgongs. Im Orchester tauchte der Gong um 1791 auf, in Gossecs Marche lugubre.",
+  "hoer": "Achte darauf, wie lange der Ton nach dem Anschlag noch nachhallt.",
+  "verwandt": [
+   "bianzhong",
+   "becken"
+  ],
+  "quellen": [
+   {
+    "titel": "Gong (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Gong"
+   },
+   {
+    "titel": "Gong (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gong"
+   }
+  ]
+ },
+ "koto": {
+  "auch": [
+   "Japanische Zither"
+  ],
+  "jahr": 710,
+  "seit": "seit der Nara-Zeit belegt",
+  "kurz": "Eine japanische Wölbbrettzither mit meist 13 Saiten, die über bewegliche Stege laufen.",
+  "was": "Die Koto ist etwa 1,80 Meter lang und aus Paulownienholz gebaut. Ihre Saiten sind heute meist aus Nylon oder Teflon, früher aus Seide. Man spielt sie im Knien oder Sitzen, und sie gilt als Nationalinstrument Japans.",
+  "klang": "Die rechte Hand zupft mit drei krallenartigen Plektren, die an den ersten drei Fingern sitzen. Die linke Hand drückt Saiten nieder und erhöht den Ton um einen halben oder ganzen Ton. Die Tonhöhe stellt man ein, indem man die beweglichen Stege verschiebt.",
+  "geschichte": "Die Koto stammt von der chinesischen [[guzheng|Guzheng]] ab und kam in der Nara-Zeit als Hofinstrument nach Japan. Im Gagaku, der höfischen Musik, wird sie bis heute gespielt. Im 17. Jahrhundert erweiterte Yatsuhashi Kengyō das Repertoire stark. Im 20. Jahrhundert erfand Michio Miyagi die 17-saitige Bass-Koto.",
+  "hoer": "Achte darauf, wie der Ton nach oben springt, wenn die linke Hand eine Saite niederdrückt.",
+  "verwandt": [
+   "guzheng",
+   "gayageum"
+  ],
+  "quellen": [
+   {
+    "titel": "Koto (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Koto"
+   },
+   {
+    "titel": "Koto (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Koto_(instrument)"
+   }
+  ]
+ },
+ "shamisen": {
+  "auch": [
+   "Sangen"
+  ],
+  "jahr": 1560,
+  "seit": "seit dem 16. Jahrhundert belegt",
+  "kurz": "Eine dreisaitige japanische Langhalslaute mit Fell auf dem Korpus, die man mit einem großen Plektrum spielt.",
+  "was": "Die Shamisen hat drei Saiten, einen langen, bundlosen Hals und einen kleinen Korpus, der vorne und hinten mit Fell bespannt ist. Früher nahm man dafür Katzen- oder Hundehaut, heute oft Kunststoff. Gespielt wird sie mit einem großen, ginkgoblattförmigen Plektrum namens Bachi.",
+  "klang": "Das Plektrum schlägt oft Saite und Fell zugleich, deshalb klingt der Ton schnarrend und perkussiv. Ein Steg am Hals sorgt für den charakteristischen Sawari-Klang, weil die untere Saite dagegen schlägt. Man hält sie wie eine [[gitarre|Gitarre]], die linke Hand greift die Töne ohne Bünde.",
+  "geschichte": "Die Shamisen geht auf die chinesische Sanxian zurück. Über die Ryūkyū-Inseln kam sie im 16. Jahrhundert nach Japan. Sie begleitete das Kabuki-Theater und das Puppentheater Bunraku, und Geishas spielten sie oft. Im frühen 20. Jahrhundert entwickelten Musikerinnen und Musiker aus Volksliedern den Tsugaru-Stil.",
+  "hoer": "Achte auf das schnarrende, metallische Klirren, das bei jedem Anschlag entsteht.",
+  "verwandt": [
+   "biwa",
+   "laute"
+  ],
+  "quellen": [
+   {
+    "titel": "Shamisen (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Shamisen"
+   },
+   {
+    "titel": "Shamisen (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Shamisen"
+   }
+  ]
+ },
+ "biwa": {
+  "auch": [
+   "Satsuma-Biwa",
+   "Chikuzen-Biwa"
+  ],
+  "jahr": 710,
+  "seit": "seit der Nara-Zeit belegt",
+  "kurz": "Eine birnenförmige japanische Laute mit vier oder fünf Saiten, die man mit einem großen Plektrum schlägt.",
+  "was": "Die Biwa ist 60 bis 106 Zentimeter lang und hat einen wassertropfenförmigen Körper mit kurzem Hals. Meist hat sie vier Saiten, manche moderne Formen haben fünf. Gespielt wird sie mit einem Plektrum, dem Bachi, nicht mit den Fingern.",
+  "klang": "Man schlägt die Saiten mit dem Bachi an. Bei der Satsuma-Biwa ist das Plektrum sehr breit, manchmal 25 Zentimeter oder mehr. Die Biwa diente vor allem zum Erzählen gesungener Geschichten, weniger zum Tanz.",
+  "geschichte": "Die Biwa stammt von der chinesischen [[pipa|Pipa]] ab, die in der Nara-Zeit nach Japan kam. Blinde Mönche, die Biwa-Hōshi, trugen die Heike-Erzählung vor, ein Epos aus der Kamakura-Zeit. Nach den 1940er-Jahren war das Instrument fast verschwunden, heute wird es wieder gespielt.",
+  "hoer": "Achte darauf, wie laut die Saiten beim Anschlag mit dem großen Plektrum klingen.",
+  "verwandt": [
+   "pipa",
+   "shamisen"
+  ],
+  "quellen": [
+   {
+    "titel": "Biwa (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Biwa"
+   },
+   {
+    "titel": "Biwa (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Biwa"
+   }
+  ]
+ },
+ "shakuhachi": {
+  "auch": [
+   "Fuke-Shakuhachi"
+  ],
+  "jahr": 1600,
+  "seit": "in heutiger Form seit dem 16. Jahrhundert",
+  "kurz": "Eine japanische Längsflöte aus Bambuswurzel, die man am oberen Rand anbläst.",
+  "was": "Die Standardflöte ist etwa 54,5 Zentimeter lang, daher der Name: ein Shaku und acht Sun. Sie ist aus der Wurzel des Madake-Bambus gefertigt und hat vier Grifflöcher vorne und ein Daumenloch hinten. Viele Flöten bestehen aus zwei Teilen und sind innen mit Lack überzogen.",
+  "klang": "Man bläst über die Kante des Mundlochs, ohne Kernspalt wie bei einer [[blockfloete|Blockflöte]]. Der Ton ist weich und geräuschhaft. Die Tonhöhe ändert man durch den Atemdruck und Kopfbewegungen: Ein Neigen senkt den Ton, ein Heben erhöht ihn.",
+  "geschichte": "Die Flöte stammt von einer chinesischen Flöte ab und kam im frühen 8. Jahrhundert mit der Hofmusik Gagaku nach Japan. In der Edo-Zeit wurde sie zum Instrument der Komusō, wandernder zen-buddhistischer Mönche, die damit meditierten. Die Meiji-Regierung hob die Fuke-Sekte im 19. Jahrhundert auf.",
+  "hoer": "Achte darauf, wie der Ton dunkler und rauer wird, wenn der Spieler den Kopf neigt.",
+  "verwandt": [
+   "dizi",
+   "blockfloete"
+  ],
+  "quellen": [
+   {
+    "titel": "Shakuhachi (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Shakuhachi"
+   },
+   {
+    "titel": "Shakuhachi (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Shakuhachi"
+   }
+  ]
+ },
+ "sho": {
+  "auch": [
+   "Japanische Mundorgel"
+  ],
+  "jahr": 710,
+  "seit": "seit der Nara-Zeit belegt",
+  "kurz": "Eine japanische Mundorgel mit 17 Bambuspfeifen, die man mit Atem und Fingern zum Klingen bringt.",
+  "was": "Die Shō hat 17 Bambuspfeifen unterschiedlicher Länge, von denen 15 klingen. Die Pfeifen stecken senkrecht in einem Windkessel, der oft aus leichtem Holz gefertigt und mit Lack versiegelt ist. Sie ist eines der drei wichtigsten Blasinstrumente der japanischen Hofmusik.",
+  "klang": "In jeder klingenden Pfeife sitzt eine freie Metallzunge, die beim Ein- und Ausatmen schwingt. Feuchtigkeit in den Pfeifen lässt sie verstummen, deshalb wärmt man das Instrument zwischen den Stücken. Im Gagaku spielt man Akkorde, die sich langsam von einem zum nächsten verschieben.",
+  "geschichte": "Die Shō stammt von der chinesischen [[sheng|Sheng]] ab, die in der Tang-Zeit wichtig war. In der Nara-Zeit kam sie nach Japan. Die japanische Form ist meist kleiner als ihre chinesischen Verwandten.",
+  "hoer": "Achte auf die langen, weichen Akkordflächen, die die Melodie begleiten.",
+  "verwandt": [
+   "sheng",
+   "mundharmonika"
+  ],
+  "quellen": [
+   {
+    "titel": "Shō (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sh%C5%8D_(instrument)"
+   }
+  ]
+ },
+ "taiko": {
+  "auch": [
+   "Nagadō-daiko"
+  ],
+  "jahr": 550,
+  "seit": "seit dem 6. Jahrhundert belegt",
+  "kurz": "Eine japanische Trommel mit einem Holzkörper und zwei Fellen, die man mit Schlägeln spielt.",
+  "was": "Die große Trommel hat meist einen Körper aus einem einzigen Holzstück, oft aus Keyaki-Holz, und Felle aus Rinder- oder Pferdehaut. Manche haben über 90 Zentimeter Durchmesser, die größte misst über 2,60 Meter. Gespielt wird mit kräftigen Schlägeln, den Bachi.",
+  "klang": "Die Felle sind entweder mit Nägeln befestigt oder mit Seilen gespannt. Gespannte Trommeln lassen sich nachstimmen, genagelte nicht. Der Klang hängt von der Spannung und vom geschlossenen Hohlraum ab. Dazu gehören die Rufe der Spielenden, die Kakegoe, und die Stille zwischen den Schlägen.",
+  "geschichte": "Die Bauweise kam über Korea aus China nach Japan, und im 6. Jahrhundert ist die Trommel dort belegt. Im Nō-Theater wird die kleinere Shime-daiko seit dem 14. Jahrhundert benutzt. 1951 entwickelte Daihachi Oguchi das Kumi-Daiko, ein Ensemble aus Trommeln verschiedener Größe. Die koreanische [[janggu|Janggu]] hat dagegen eine Sanduhrform.",
+  "hoer": "Achte auf die Pause zwischen den Schlägen, denn sie gehört zur Musik.",
+  "verwandt": [
+   "janggu",
+   "pauke"
+  ],
+  "quellen": [
+   {
+    "titel": "Taiko (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Taiko"
+   },
+   {
+    "titel": "Taiko (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Taiko"
+   }
+  ]
+ },
+ "gayageum": {
+  "auch": [
+   "Kayagum"
+  ],
+  "jahr": 550,
+  "seit": "seit dem 6. Jahrhundert überliefert",
+  "kurz": "Eine koreanische Brettzither mit meist zwölf Saiten, die auf beweglichen Stegen stehen.",
+  "was": "Die Gayageum hat meist zwölf Saiten, heute gibt es auch Varianten mit mehr. Der Klangkörper ist aus Paulownienholz, und die Saiten liegen auf beweglichen Stegen, die wie Gänsefüße geformt sind. Die Hof-Variante ist etwa 160 Zentimeter lang, die Sanjo-Variante etwa 142 Zentimeter.",
+  "klang": "Die rechte Hand zupft die Saiten nahe am Steg. Die linke Hand drückt sie links von den Stegen, um die Tonhöhe zu heben und Vibrato zu erzeugen. Der Klang ist leise und singend.",
+  "geschichte": "Einer Legende nach erfand König Gasil von Daegaya das Instrument im 6. Jahrhundert nach dem Vorbild der chinesischen [[guzheng|Guzheng]]. Das Samguk Sagi aus dem 12. Jahrhundert berichtet davon. Archäologische Reste aus dem 1. Jahrhundert v. Chr. deuten allerdings auf ein noch höheres Alter hin. Die Sanjo-Variante ist heute die häufigste Form.",
+  "hoer": "Achte auf das Zittern der Töne, wenn die linke Hand die Saiten drückt.",
+  "verwandt": [
+   "guzheng",
+   "koto"
+  ],
+  "quellen": [
+   {
+    "titel": "Gayageum (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Gayageum"
+   },
+   {
+    "titel": "Gayageum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gayageum"
+   }
+  ]
+ },
+ "haegeum": {
+  "auch": [],
+  "jahr": 1100,
+  "seit": "seit der Goryeo-Zeit belegt",
+  "kurz": "Eine zweisaitige koreanische Geige, die man senkrecht auf dem Knie hält und mit einem Bogen spielt.",
+  "was": "Der Korpus ist tonnenförmig und aus Holz, dazu kommt ein Hals ohne Griffbrett. Gespannt sind zwei Seidensaiten. Der Bogen liegt zwischen den beiden Saiten, wie bei der Erhu, und der Korpus ruht auf einem Knie.",
+  "klang": "Die linke Hand umfasst beide Saiten und spannt sie mal mehr, mal weniger, dadurch steigt oder sinkt der Ton. So entstehen Klänge von traurig bis humorvoll.",
+  "geschichte": "Die Haegeum stammt von der alten chinesischen Xiqin ab, zu deren Familie auch die [[erhu|Erhu]] gehört. Im Lied hanlimbyeolgok aus der Goryeo-Zeit wird sie erwähnt. In der Joseon-Zeit spielte man sie bei königlichen Ahnenriten und Festen. Eine tiefer gestimmte Version entstand 1965.",
+  "hoer": "Achte darauf, wie der Spieler die Saiten zieht, denn daraus entstehen ganz unterschiedliche Klänge.",
+  "verwandt": [
+   "erhu",
+   "geige"
+  ],
+  "quellen": [
+   {
+    "titel": "Haegeum (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Haegeum"
+   },
+   {
+    "titel": "Haegeum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Haegeum"
+   }
+  ]
+ },
+ "janggu": {
+  "auch": [
+   "Sanduhrtrommel"
+  ],
+  "jahr": 1076,
+  "seit": "seit dem 11. Jahrhundert schriftlich belegt",
+  "kurz": "Eine koreanische Sanduhrtrommel mit zwei Fellen, die man mit Stock und Hand spielt.",
+  "was": "Die Janggu ist 40 bis über 60 Zentimeter lang und hat einen sanduhrförmigen Holzkörper. Beide Felle sind mit Schnüren gespannt. Das linke Fell besteht meist aus dickem Rind-, Pferde- oder Hirschleder, das rechte aus Hundehaut oder leichterem Pferdeleder.",
+  "klang": "Auf der rechten Seite schlägt man mit einem Bambusstock und erzeugt einen hellen Ton. Auf dem linken Fell schlägt man mit der Hand, der Ton ist tiefer und dumpfer. So hat die Trommel zwei klar unterschiedliche Töne.",
+  "geschichte": "Die Janggu ist auf einer Glocke und einem Steinrelief aus der Silla-Zeit sowie auf einem Wandbild aus der Goguryeo-Zeit zu sehen. Sie begleitet fast alle koreanischen Musikstile, von der Hofmusik bis zur Bauernmusik. Bei den epischen [[pansori|Pansori]]-Gesängen setzt man sie allerdings nicht ein, dort spielt man die Trommel Buk. Im Ensemble [[samulnori|Samulnori]] ist sie eines von vier Instrumenten.",
+  "hoer": "Achte auf den Wechsel zwischen hellem Stock-Schlag rechts und dumpfem Handschlag links.",
+  "verwandt": [
+   "taiko",
+   "kleine-trommel"
+  ],
+  "quellen": [
+   {
+    "titel": "Janggu (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Janggu"
+   },
+   {
+    "titel": "Janggu (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Janggu"
+   }
+  ]
+ }
+}

@@ -1,0 +1,593 @@
+{
+ "bronzetrommel": {
+  "auch": [
+   "Dong-Son-Trommel"
+  ],
+  "jahr": -600,
+  "seit": "seit etwa 600 v. Chr. gegossen",
+  "kurz": "Eine schwere Bronzetrommel aus Südostasien, oben mit einer Metallplatte und reich verziert.",
+  "was": "Die Trommel ist aus Bronze gegossen und kann bis einen Meter hoch und rund 100 Kilogramm schwer werden. Oben liegt eine flache Metallplatte mit Gravuren, in deren Mitte oft ein Stern zu sehen ist. Die Muster zeigen Schiffe, Häuser, Tiere, Vögel und Menschen; weil sie kein Fell hat, zählt sie eigentlich zu den [[gong-ageng|Gongs]].",
+  "klang": "Man schlägt mit einem Schlägel auf die Metallplatte, und der hohle Körper darunter verstärkt den Schall. Weil Metall schwingt und kein Fell, hallt der Ton nach wie bei einem Gong. Auf alten Bildern sieht man Trommler, die Schlägel heben.",
+  "geschichte": "Die Trommeln stammen aus der [[dong-son|Dong-Son-Kultur]] in Nordvietnam, die etwa von 800 v. Chr. bis 200 n. Chr. bestand. Über 200 Stück sind gefunden worden, von Ostindonesien bis Vietnam und Südchina; ein Fund auf Neuguinea deutet auf alte Handelswege hin. Ob alle Bronzetrommeln einen gemeinsamen Ursprung haben, ist nur angenommen.",
+  "hoer": "Achte beim Hören auf einen einzelnen Schlag und darauf, wie lange sein Ton nachklingt.",
+  "verwandt": [
+   "gong-ageng",
+   "kulintang"
+  ],
+  "quellen": [
+   {
+    "titel": "Dong Son drum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Dong_Son_drum"
+   },
+   {
+    "titel": "Bronzetrommel (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Bronzetrommel"
+   }
+  ]
+ },
+ "gong-ageng": {
+  "auch": [
+   "Gong gedhe"
+  ],
+  "jahr": 1250,
+  "seit": "Gongs ab dem 13. Jahrhundert auf Reliefs",
+  "kurz": "Der größte bronzene Gong im javanischen und balinesischen Gamelan, dessen Schläge die großen Abschnitte eines Stücks markieren.",
+  "was": "Das Gong Ageng ist eine runde Bronzeplatte mit einem kleinen, polierten Buckel in der Mitte, auf den man mit einem gepolsterten Schlägel schlägt. Frühere Exemplare hatten bis zu 135 Zentimeter Durchmesser, heute sind über 80 Zentimeter häufiger. Bei großen Stücken (gendhing) spielt man nur diesen einen Gong.",
+  "klang": "Der Klang wird als tiefes, dumpfes Grollen beschrieben, das an Donner oder Meeresbrandung erinnert. Ein Beispiel im Museum Nusantara in Delft hat einen Grundton von etwa 44,5 Hz. Der Ton ist der Ausgangspunkt für das Stimmen des ganzen [[gamelan-java|Gamelans]], denn das Ensemble wird nach diesem Gong gestimmt.",
+  "geschichte": "Die Herstellung ist der aufwendigste Teil eines Gamelans: Ein Gongschmied schmilzt die Bronze, hämmert sie und stimmt den Gong zuletzt fein. Oft sind mehrere Neugüsse nötig, weil beim Hämmern Risse entstehen. Auf Reliefs in Ostjava sind Gongs ab dem 13. Jahrhundert zu sehen. Ob es schon diese Art war, ist unsicher.",
+  "hoer": "Achte auf den einen tiefen Schlag in der Mitte, auf den das ganze Ensemble zusteuert.",
+  "verwandt": [
+   "bronzetrommel",
+   "kulintang"
+  ],
+  "quellen": [
+   {
+    "titel": "Gong ageng (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gong_ageng"
+   }
+  ]
+ },
+ "saron": {
+  "auch": [
+   "Saron demung",
+   "Saron barung"
+  ],
+  "jahr": 850,
+  "seit": "seit dem 9. Jahrhundert auf Reliefs belegt",
+  "kurz": "Ein Gamelan-Instrument mit sieben dicken Bronzeplatten, das die Grundmelodie des Stücks spielt.",
+  "was": "Das Saron ist etwa 20 Zentimeter hoch und steht auf einem Resonanzrahmen, der Rancak heißt. Gewöhnlich liegen sieben Bronzeplatten darauf. Gespielt wird im Sitzen auf dem Boden, und jede Platte ist eine Stufe der Tonleiter.",
+  "klang": "Man schlägt mit einem Schlägel an, den man schräg hält, damit der Klang voller wird. Mit der anderen Hand greift man die Platte nach dem Anschlag, damit der vorige Ton nicht in den nächsten hineinklingt. Beim Saron panerus, der höchsten Variante, klingt ein Schlägel aus Büffelhorn schriller als ein Holzschlägel.",
+  "geschichte": "Auf Reliefs am Tempel Borobudur sieht man schon solche Instrumente. Im Pelog-System liegen meist die Stufen 1, 2, 3, 5, 6 und 7 auf den Platten, im Slendro sind es sechs Platten. Peking, Barung und Demung sind jeweils eine Oktave tiefer gestimmt als die vorige Variante.",
+  "hoer": "Achte darauf, wie eine Hand die Platte dämpft, sobald die andere sie angeschlagen hat.",
+  "verwandt": [
+   "gender",
+   "gong-ageng"
+  ],
+  "quellen": [
+   {
+    "titel": "Saron (instrument) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Saron_(instrument)"
+   }
+  ]
+ },
+ "kendang": {
+  "auch": [
+   "Kendhang",
+   "Gendang"
+  ],
+  "jahr": 800,
+  "seit": "seit dem 8. oder 9. Jahrhundert auf Reliefs",
+  "kurz": "Eine zweifellige Trommel aus Holz, die im Gamelan mit den Händen gespielt wird und das Tempo vorgibt.",
+  "was": "Die Kendang ist eine Röhrentrommel aus Holz, auf beiden Seiten mit Fell bespannt. Auf Java ist die eine Seite größer als die andere, und die größere, tiefere Seite liegt meist rechts. Die Spielenden sitzen am Boden und schlagen mit den Händen auf beide Felle.",
+  "klang": "Auf der tiefen Seite liegt meist Büffelhaut, auf der hohen weiches Ziegenleder. Die Felle sind mit Schnüren aus Leder oder Rattan gespannt, und die Bänder lassen sich nachspannen, um die Tonhöhe zu ändern. Ein Stimmring verschiebt die Spannung ebenfalls.",
+  "geschichte": "Doppelfellige Trommeln gibt es in ganz Südostasien und in Indien, und Fachleute halten indische Vorbilder wie die [[mridangam]] für möglich, ohne es zu beweisen. Die Kendang gibt Tempo, Anfang und Ende eines Stücks vor und zeigt Abschnittswechsel an. Im [[gamelan-java|javanischen Gamelan]] führt sie auch die Bewegungen der Tanzenden an.",
+  "hoer": "Achte darauf, wie die Kendang Tempo und Abschnitte ansagt, denn das Ensemble folgt ihr.",
+  "verwandt": [
+   "mridangam",
+   "gong-ageng"
+  ],
+  "quellen": [
+   {
+    "titel": "Kendang (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kendang"
+   },
+   {
+    "titel": "Kendang (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Kendang"
+   }
+  ]
+ },
+ "suling": {
+  "auch": [
+   "Seruling"
+  ],
+  "jahr": 923,
+  "seit": "Das Wort suling ist seit 923 belegt",
+  "kurz": "Eine Bambusflöte aus dem Malaiischen Archipel, die man am Ende anbläst und mit wenigen Fingerlöchern spielt.",
+  "was": "Die Suling ist aus dünnem Bambus gebaut. Das Rohr ist unten offen und oben durch einen Knoten verschlossen, und dort steht eine kleine Spalte offen. Je nach Typ hat sie vier bis sechs Fingerlöcher, und die Mittel- und Ostjava-Form ist etwa 45 bis 52 Zentimeter lang.",
+  "klang": "Die Luft strömt über die Spalte in das Rohr und bringt die Luftsäule darin zum Schwingen. Die Tonhöhe ändert man mit den Fingerlöchern und der Stärke des Luftstroms; bläst man kräftiger, springt der Ton eine Oktave höher. Auf Bali atmen Spielende manche Typen durch Zirkularatmung ein, ohne die Luft zu unterbrechen.",
+  "geschichte": "Suling-Spieler sind auf Reliefs des Borobudur-Tempels auf Java um das 8. Jahrhundert abgebildet. In Westjava spielt man sie in kleinen Ensembles wie dem Gamelan degung, im [[gamelan-java|Gamelan Javas]] und im [[gamelan-bali|Gamelan Balis]] ist sie das einzige Blasinstrument.",
+  "hoer": "Achte auf das schnelle Verzieren der Melodie mit den Fingern, das manchmal wie ein Tremolo klingt.",
+  "verwandt": [
+   "quena",
+   "nasenfloete"
+  ],
+  "quellen": [
+   {
+    "titel": "Suling (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Suling"
+   },
+   {
+    "titel": "Suling (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Suling"
+   }
+  ]
+ },
+ "angklung": {
+  "auch": [
+   "Angklung Padaeng"
+  ],
+  "jahr": 1650,
+  "seit": "ältestes erhaltenes Exemplar aus dem 17. Jahrhundert",
+  "kurz": "Ein Schüttelinstrument aus Bambusrohren, bei dem jeder Spielende meist nur einen einzigen Ton beisteuert.",
+  "was": "Das Angklung besteht aus Bambusrohrabschnitten, die unten geschlossen und oben halb aufgeschnitten sind. Sie hängen in einem hölzernen Gestell, und meist hat jedes Instrument zwei Klangkörper. Es stammt ursprünglich aus Java und ist heute auch in Malaysia und Thailand verbreitet.",
+  "klang": "Ein Angklung erzeugt genau einen Ton. Beim Schütteln schlagen Zapfen an Langlöcher, und die Tonhöhe ergibt sich aus Größe und Form des Rohrs, ähnlich wie bei einer Orgelpfeife. Drei Klangkörper ergeben einen volleren Klang, weil die Töne schweben.",
+  "geschichte": "Eine Melodie entsteht erst, wenn viele Spielende zusammen spielen; ein Orchester hat oft 30 bis 40 Personen. Daeng Soetigna entwickelte um 1938 die diatonische Variante weiter, und die UNESCO nahm das Angklung 2010 in ihre Liste des immateriellen Kulturerbes auf. In der niederländischen Kolonialzeit durften fast nur Bettler und Kinder es spielen.",
+  "hoer": "Achte darauf, wie viele Spielende zusammen eine Melodie bilden, denn jeder liefert nur einen Ton.",
+  "verwandt": [
+   "marimba",
+   "kulintang"
+  ],
+  "quellen": [
+   {
+    "titel": "Angklung (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Angklung"
+   },
+   {
+    "titel": "Angklung (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Angklung"
+   }
+  ]
+ },
+ "sasando": {
+  "auch": [],
+  "jahr": 1400,
+  "seit": "Ursprung unsicher, Legende nennt das 15. Jahrhundert",
+  "kurz": "Eine Röhrenzither von der Insel Rote in Indonesien, deren Saiten über einen Fächer aus Palmblättern klingen.",
+  "was": "Die Sasando hat einen Korpus aus einem Bambusrohr, über das die Saiten gespannt sind, und einen fächerförmigen Schalltrichter aus Blättern der Lontarpalme. Man spielt sie sitzend auf den Knien, mit beiden Händen durch eine Öffnung an der Vorderseite. Das Nationalinstrument von Rote hat 28 oder 56 Saiten, je nach Typ.",
+  "klang": "Die Saiten werden gezupft, und Holzkeile bestimmen die schwingende Länge. Die tiefen Saiten zupft man mit der rechten Hand, die hohen mit der linken. Heute sind die Saiten meist dünner Kupferdraht, früher waren es Bambusstreifen.",
+  "geschichte": "Früher spielte man sie zur Unterhaltung des Königs, heute bei Erntedank, Hochzeiten und Familienfesten. Oft spielt sie zusammen mit zwei Gongs und einer Fasstrommel. Wann das Instrument entstand, weiß man nicht. Eine Legende erzählt von dem Jungen Sangguana, der es im Traum gesehen haben soll.",
+  "hoer": "Achte darauf, wie die Spielerin oder der Spieler tiefe und hohe Saiten mit beiden Händen gleichzeitig zupft.",
+  "verwandt": [
+   "valiha",
+   "harfe"
+  ],
+  "quellen": [
+   {
+    "titel": "Sasando (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sasando"
+   },
+   {
+    "titel": "Sasando (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Sasando"
+   }
+  ]
+ },
+ "kulintang": {
+  "auch": [
+   "Kolintang",
+   "Kulintangan"
+  ],
+  "jahr": 1550,
+  "seit": "erste Berichte aus dem 16. Jahrhundert",
+  "kurz": "Ein Satz aus fünf bis neun Buckelgongs auf einem Brett, mit dem man auf den Philippinen die Melodie spielt.",
+  "was": "Die Gongs sind kleine, topfförmige Buckelgongs, nach Tonhöhe geordnet, der tiefste liegt links vom Spielenden. Sie liegen auf zwei Schnüren in einem Rahmen aus Holz oder Bambus, bei den Maguindanao Antagan genannt, der auch als Resonator dient. Meist sind sie aus Bronze, nach dem Zweiten Weltkrieg oft aus Messing.",
+  "klang": "Gespielt wird mit zwei Holzschlägeln auf die Buckel. Jedes Set klingt anders, weil es keine einheitliche Stimmung gibt; man stimmt nach Gehör, indem man den Buckel von innen hämmert, um die Tonhöhe zu heben, und von außen, um sie zu senken. Messing klingt kürzer aus als Bronze.",
+  "geschichte": "Der Ursprung ist unsicher: Eine Theorie datiert Bronzegongs in der Region auf zwei bis drei Jahrtausende, eine andere hält das Kulintang höchstens für etwa 500 Jahre alt. Der Name stammt vermutlich vom sundanesischen Kolenang, das ist aber nur eine Hypothese. Das Kulintang führt das Ensemble an, das meist aus fünf oder sechs Instrumenten besteht.",
+  "hoer": "Achte darauf, wie die Gongs schnell nacheinander wechseln, während die Trommeln den Rhythmus halten.",
+  "verwandt": [
+   "bronzetrommel",
+   "gong-ageng"
+  ],
+  "quellen": [
+   {
+    "titel": "Kulintang (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kulintang"
+   },
+   {
+    "titel": "Kulintang (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Kulintang"
+   }
+  ]
+ },
+ "ranat-ek": {
+  "auch": [
+   "Ranat"
+  ],
+  "jahr": 1826,
+  "seit": "erste bekannte Beschreibung aus dem Jahr 1826",
+  "kurz": "Ein thailändisches Xylophon mit 22 Holzstäben, die über einem bootsförmigen Kasten an Schnüren hängen.",
+  "was": "Die Stäbe sind meist aus Palisanderholz und werden zu den hohen Tönen hin kürzer und dünner. Der Resonanzkasten ist an beiden Enden nach oben gebogen, wie ein thailändisches Flussboot. Gespielt wird mit zwei Schlägeln, und das Instrument führt das [[piphat|Piphat-Ensemble]] an.",
+  "klang": "Harte Schlägel klingen scharf und hell und passen zu schnellen Stücken, weiche Schlägel klingen sanfter und passen zu langsamen. Die Oktave ist in sieben gleiche Teile geteilt, was sich von der westlichen Zwölftonskala unterscheidet.",
+  "geschichte": "Das Ranat entwickelte sich aus dem Krap, einem Paar Klangstäben, die den Takt hielten. Man fasste sie zu einer Reihe zusammen, befestigte sie auf Schnüren und verbesserte den Klang mit Bienenwachs und Bleispänen. Als das Instrument zu groß wurde, entstand das tiefere Ranat thum, und das alte wurde zum Ranat ek.",
+  "hoer": "Achte auf den Wechsel zwischen harten und weichen Schlägeln, denn der Klang ändert sich dabei deutlich.",
+  "verwandt": [
+   "xylophon",
+   "marimba"
+  ],
+  "quellen": [
+   {
+    "titel": "Ranat ek (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ranat_ek"
+   }
+  ]
+ },
+ "khaen": {
+  "auch": [
+   "Khene"
+  ],
+  "jahr": 1500,
+  "seit": "Entstehung nicht sicher belegt",
+  "kurz": "Eine laotische Mundorgel aus Bambuspfeifen, deren Metallzungen beim Anblasen schwingen.",
+  "was": "Die Khaen hat einen Windkasten aus Hartholz, in den man bläst. Daran hängen meist 16 Bambuspfeifen in zwei Reihen, und jede trägt eine Zunge aus Metall. Das Instrument ist 60 bis 130 Zentimeter lang und gilt als Nationalinstrument der Lao.",
+  "klang": "Eine Metallzunge schwingt, sobald man durch ihre Pfeife bläst. Jede Pfeife hat ein Griffloch. Solange es offen ist, bleibt die Pfeife still. Erst wenn ein Finger es schließt, klingt sie. Die Stimmung stellt man über ein oder zwei Schlitze an jeder Pfeife ein.",
+  "geschichte": "Die Khaen spielt man solo, im Ensemble oder zur Begleitung des [[mor-lam|Mor-Lam]]-Gesangs bei Tänzen und Familienfesten. Die UNESCO nahm die Khaen-Musik 2017 auf Wunsch von Laos in ihre Liste des immateriellen Kulturerbes auf. Verwandt ist die chinesische [[sheng|Sheng]], die ebenfalls mit Metallzungen arbeitet.",
+  "hoer": "Achte auf den dauerhaften Bordunton, der unter der Melodie liegt.",
+  "verwandt": [
+   "sheng",
+   "mundharmonika"
+  ],
+  "quellen": [
+   {
+    "titel": "Khene (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Khene"
+   },
+   {
+    "titel": "Khaen (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Khaen"
+   }
+  ]
+ },
+ "dan-bau": {
+  "auch": [
+   "Đàn độc huyền"
+  ],
+  "jahr": 1770,
+  "seit": "ältester schriftlicher Beleg von 1770",
+  "kurz": "Eine vietnamesische Zither mit nur einer Saite, die man mit einem Plektrum zupft und mit einem Stab in der Tonhöhe verändert.",
+  "was": "Früher bestand das Instrument aus einer Bambusröhre, einem Holzstab und einer halben Kokosschale als Resonator. Heute hat es meist eine Holzdecke, eine einzelne Stahlsaite und Stimmmechaniken. Üblich ist die Stimmung etwa eine Oktave unter dem eingestrichenen C.",
+  "klang": "Die rechte Hand zupft die Saite mit einem Plektrum, und der kleine Finger berührt sie leicht an Knotenpunkten, wodurch helle Obertöne entstehen. Die linke Hand verschiebt einen biegsamen Stab, um die Tonhöhe zu senken oder zu heben. So sind Gleitöne und Vibrato möglich, und der Klang ist eher leise.",
+  "geschichte": "Das Instrument spielt vor allem in der vietnamesischen Volksmusik, oft solo oder zur Begleitung von Gedichten. Früher spielten es oft blinde Musiker. Eine chinesische Variante namens Duxianqin ähnelt ihm fast vollständig; Schätzungen, es sei bis zu tausend Jahre älter, sind schwach belegt.",
+  "hoer": "Achte auf die hellen Obertöne, die entstehen, wenn der Finger die Saite nur leicht berührt.",
+  "verwandt": [
+   "sasando",
+   "valiha"
+  ],
+  "quellen": [
+   {
+    "titel": "Đàn bầu (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/%C4%90%C3%A0n_b%E1%BA%A7u"
+   },
+   {
+    "titel": "Đàn bầu (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/%C4%90%C3%A0n_b%E1%BA%A7u"
+   }
+  ]
+ },
+ "gender": {
+  "auch": [
+   "Gangsa"
+  ],
+  "jahr": 1365,
+  "seit": "Gamelan seit 1365 erwähnt, Gendèr nicht datiert",
+  "kurz": "Ein Metallophon mit 13 bis 15 gestimmten Bronzeplatten, das im Gamelan Javas und Balis die Melodie verziert.",
+  "was": "Die Platten hängen an Schnüren über Resonanzröhren aus Bambus oder Metall, die in einem Holzrahmen sitzen. Das größere Gendèr barung hat 13 bis 15 Platten, das Gendèr panerus liegt eine Oktave höher. Die Tasten reichen über etwas mehr als zwei Oktaven.",
+  "klang": "Man spielt mit zwei Schlägeln, einem in jeder Hand, und dämpft den vorigen Ton sofort mit derselben Hand, damit die Töne nicht verschwimmen. Jede Röhre ist auf den Ton ihrer Platte abgestimmt und verstärkt ihn. Auf Bali schlägt man mit Holzscheiben, auf Java mit einer gepolsterten Holzscheibe.",
+  "geschichte": "Der Gendèr spielt halb improvisierte Muster, die Cengkok heißen und meist die Grundtöne ausschmücken. Ein Stück, dessen Anfang er übernimmt, heißt gending gendèr. Die balinesischen Verwandten, die Gangsa, haben 10 bis 14 Platten. Der [[gamelan-java|Gamelan]], zu dem er gehört, wird 1365 in einem Lobgedicht erwähnt.",
+  "hoer": "Achte darauf, wie die Hand den vorigen Ton stoppt, bevor der nächste erklingt.",
+  "verwandt": [
+   "saron",
+   "kulintang"
+  ],
+  "quellen": [
+   {
+    "titel": "Gendèr (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Gend%C3%A8r"
+   },
+   {
+    "titel": "Gendèr (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Gend%C3%A8r"
+   }
+  ]
+ },
+ "saung": {
+  "auch": [
+   "Saung gauk"
+  ],
+  "jahr": 650,
+  "seit": "Relief aus der Mitte des 7. Jahrhunderts",
+  "kurz": "Die Bogenharfe Myanmars, deren Saiten an einem gebogenen Hals aus Wurzelholz hängen.",
+  "was": "Die Saung hat einen Korpus aus Hartholz mit einer Decke aus Hirschhaut und einen gebogenen Hals aus Akazienwurzel. Sie ist etwa 80 Zentimeter lang und hat heute meist 16 Saiten, früher aus Seide, heute meist aus Nylon. Sie gilt als Nationalinstrument Myanmars.",
+  "klang": "Die rechte Hand zupft die Saiten, die linke dämpft sie oder verkürzt sie. Durch Druck auf die Saite lassen sich Zwischentöne erzeugen. Die Decke schwingt je nach Zupfrichtung unterschiedlich stark mit, was die Klangfarbe verändert.",
+  "geschichte": "Die Harfe kam vermutlich über Indien und den Buddhismus nach Südostasien; das früheste Zeugnis ist ein Relief aus dem 7. Jahrhundert. Im 19. Jahrhundert hatte sie 13 Saiten und galt als Hofinstrument, heute ist sie vor allem ein Symbol. Ob ihre Herkunft über Mesopotamien stimmt, ist nicht gesichert.",
+  "hoer": "Achte darauf, dass die Harfe oft eine eigene Melodie spielt, die dem Gesang nicht genau folgt.",
+  "verwandt": [
+   "harfe",
+   "sasando"
+  ],
+  "quellen": [
+   {
+    "titel": "Saung (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Saung"
+   },
+   {
+    "titel": "Saung gauk (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Saung_gauk"
+   }
+  ]
+ },
+ "klanghoelzer": {
+  "auch": [
+   "Clapsticks",
+   "Bilma"
+  ],
+  "jahr": null,
+  "seit": "Alter unbekannt",
+  "kurz": "Zwei Holzstäbe, die man gegeneinanderschlägt, um einen Rhythmus zum Gesang zu halten.",
+  "was": "Die Klanghölzer sind Holzstäbe aus der traditionellen Musik der Aborigines in Australien. Anders als Trommelschlägel treffen sie nicht auf eine Trommel, sondern aufeinander. Bei den Boomerang-Klanghölzern lässt sich durch Schütteln auch ein rasselndes Geräusch erzeugen. Sie gehören zu den Begleitinstrumenten des [[didgeridoo|Didgeridoos]].",
+  "klang": "Schlägt man die Hölzer aufeinander, schwingt das harte Holz ganz kurz. Man hört ein helles, trockenes Klacken, das auch über Gesang und Didgeridoo hinweg den Takt angibt. Dicke und lange Hölzer klingen tiefer.",
+  "geschichte": "Die Yolŋu im Nordosten von Arnhemland nennen die Hölzer bilma oder bimli. Dort gibt meist der Sänger selbst mit ihnen den Takt der [[manikay|Manikay]]-Lieder vor. Wie alt sie sind, weiß man nicht, denn Holz bleibt selten lange erhalten.",
+  "hoer": "Achte darauf, wie die Klanghölzer den Takt angeben, während der Gesang darüber liegt.",
+  "verwandt": [
+   "claves",
+   "didgeridoo"
+  ],
+  "quellen": [
+   {
+    "titel": "Clapstick (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Clapstick"
+   },
+   {
+    "titel": "Clapstick (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Clapstick"
+   }
+  ]
+ },
+ "didgeridoo": {
+  "auch": [
+   "Yiḏaki",
+   "Mako"
+  ],
+  "jahr": 500,
+  "seit": "auf Felsbildern seit rund 1000 bis 1500 Jahren",
+  "kurz": "Ein Blasinstrument aus einem ausgehöhlten Eukalyptusstamm, bei dem die Lippen einen tiefen Dauerton erzeugen.",
+  "was": "Das Didgeridoo ist meist 1 bis 2,5 Meter lang, und je länger es ist, desto tiefer klingt es. Traditionell stammt es aus einem Eukalyptusstamm, den Termiten im Kern ausgehöhlt haben. Heute werden viele Instrumente aus Bambus, Teak oder Kunststoff gebaut.",
+  "klang": "Die Lippen flattern am Mundstück und erzeugen einen Dauerton mit vielen Obertönen. Der Spielende verändert den Klang mit Zunge, Mundraum und Stimme, zum Beispiel durch Silben oder Tierlaute. Mit Zirkularatmung, also ohne Atempause, halten Aufnahmen Spielzeiten von über 40 Minuten.",
+  "geschichte": "Es stammt aus dem Norden Australiens, vor allem aus Arnhemland, und begleitet bei den Yolŋu Gesang und Tanz. Oft spielt man es zusammen mit den [[klanghoelzer|Klanghölzern]]. Nach 1950 verbreitete es sich über den ganzen Kontinent, und seit der New-Age-Musik kommt es international auch in Pop und Techno vor.",
+  "hoer": "Achte auf die Obertöne, die über dem tiefen Dauerton mitschwingen, wenn der Spielende die Silben wechselt.",
+  "verwandt": [
+   "alphorn",
+   "tuba"
+  ],
+  "quellen": [
+   {
+    "titel": "Didgeridoo (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Didgeridoo"
+   },
+   {
+    "titel": "Didgeridoo (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Didgeridoo"
+   }
+  ]
+ },
+ "schwirrholz": {
+  "auch": [
+   "Bullroarer",
+   "Schwirrgerät"
+  ],
+  "jahr": -13000,
+  "seit": "Funde aus der Altsteinzeit, etwa 13000 v. Chr.",
+  "kurz": "Ein flaches Holzbrett an einer langen Schnur, das im Kreis geschwungen ein tiefes Brummen erzeugt.",
+  "was": "Das Schwirrholz ist ein flaches, oft ovales Stück Holz mit abgerundeten Kanten, 15 bis 50 Zentimeter lang. Es hängt an einer 1 bis 2,5 Meter langen Schnur. Früher nutzte man auch Bambus, Knochen oder Stein.",
+  "klang": "Die Schnur verdreht sich, und das Brett dreht sich beim Schwingen um die eigene Achse. Dabei entstehen Luftwirbel und Druckschwankungen, die einen tiefen Ton erzeugen, der an- und abschwillt. Schwingt man schneller, wird der Ton zu einem Brummen oder Sirren.",
+  "geschichte": "Die Wurzeln reichen bis in die Altsteinzeit, belegt durch Funde aus Elfenbein, Geweih und Knochen. In Mitteleuropa wurden Stücke unter anderem in Fohrde und Stellmoor gefunden. Bei vielen Aborigines in Australien gehört es zu heiligen Zeremonien. Manche Schwirrhölzer dürfen dort nur Eingeweihte sehen und hören, deshalb sollte man sie nicht einfach nachbauen oder zeigen.",
+  "hoer": "Achte darauf, wie sich der Ton mit der Geschwindigkeit des Schwingens vom Brummen zum Sirren wandelt.",
+  "verwandt": [
+   "didgeridoo",
+   "muschelhorn"
+  ],
+  "quellen": [
+   {
+    "titel": "Bullroarer (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Bullroarer"
+   },
+   {
+    "titel": "Schwirrgerät (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Schwirrger%C3%A4t"
+   }
+  ]
+ },
+ "ukulele": {
+  "auch": [],
+  "jahr": 1880,
+  "seit": "auf Hawaiʻi seit den 1880er-Jahren",
+  "kurz": "Eine kleine viersaitige Zupflaute, die auf Hawaiʻi aus portugiesischen Instrumenten entstand.",
+  "was": "Die Ukulele hat meist einen achtförmigen Korpus wie eine kleine Gitarre und vier Nylonsaiten. Die Standardgröße ist der Sopran mit etwa 54 Zentimetern Länge; es gibt auch Konzert-, Tenor- und Baritonformen. Gebaut wird sie meist aus Holz, früher oft aus Koa-Holz.",
+  "klang": "Der typische Klang entsteht vor allem durch die vierte Saite, die oktaviert ist und höher klingt als die mittleren. Gestimmt wird meist hawaiisch (G-C-E-A) oder klassisch (A-D-Fis-H). Die Saiten bringen über den Steg die dünne Decke zum Schwingen, und der kleine Korpus macht den Ton hell und kurz.",
+  "geschichte": "Der Portugiese João Fernandes brachte 1879 eine Form des Cavaquinho von Madeira und den Azoren nach Hawaiʻi, und Manuel Nunes verfeinerte das Instrument ab etwa 1889. Im Zweiten Weltkrieg brachten US-Soldaten Ukulelen nach Melanesien, in England wurde sie mit der Skiffle-Musik bekannt.",
+  "hoer": "Achte auf die vierte Saite, die höher klingt als die anderen und dem Instrument seinen typischen Klang gibt.",
+  "verwandt": [
+   "gitarre",
+   "banjo"
+  ],
+  "quellen": [
+   {
+    "titel": "Ukulele (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ukulele"
+   },
+   {
+    "titel": "Ukulele (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Ukulele"
+   }
+  ]
+ },
+ "steel-guitar": {
+  "auch": [
+   "Steel Guitar",
+   "Lap Steel"
+  ],
+  "jahr": 1895,
+  "seit": "um 1895, Zuschreibung an Joseph Kekuku",
+  "kurz": "Eine Gitarre, auf der man mit einem Metallstab über die Saiten gleitet, statt sie mit den Fingern zu greifen.",
+  "was": "Die Steel Guitar hat keine Bünde, sondern nur Markierungen. Sie liegt auf dem Schoß oder steht auf Beinen, und es gibt mehrere Bauformen wie die Lap Steel, die Resonatorgitarre Dobro und die Pedal-Steel mit Pedalen und Kniehebeln. Die eine Hand zupft die Saiten, während die andere den Stab bewegt.",
+  "klang": "Mit dem Stahlstab gleitet man stufenlos von einer Tonhöhe zur nächsten, was an eine singende Stimme erinnert. Ein tiefes Vibrato verstärkt diesen Effekt. Die Tonhöhe ergibt sich allein aus der Position des Stabs, und die oft offene Stimmung bestimmt die Akkorde.",
+  "geschichte": "Spanische Gitarren kamen durch Seeleute und Vaqueros nach Hawaiʻi. Joseph Kekuku verbreitete die Gleittechnik um 1890, ob er sie erfand, ist umstritten. Danach trugen [[blues|Blues]] und Country die Steel Guitar weiter, und ab 1934 machte ein elektromagnetischer Tonabnehmer sie laut genug für Bands.",
+  "hoer": "Achte auf die gleitenden Übergänge zwischen den Tönen, die wie eine singende Stimme klingen.",
+  "verwandt": [
+   "gitarre",
+   "ukulele"
+  ],
+  "quellen": [
+   {
+    "titel": "Steel guitar (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Steel_guitar"
+   },
+   {
+    "titel": "Hawaii-Gitarre (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Hawaii-Gitarre"
+   }
+  ]
+ },
+ "pahu": {
+  "auch": [
+   "Pahu Puʻule"
+  ],
+  "jahr": null,
+  "seit": "der Überlieferung nach seit dem 13. Jahrhundert",
+  "kurz": "Eine hawaiianische Trommel aus einem Baumstamm, deren Fell aus Haifischhaut besteht und mit Händen gespielt wird.",
+  "was": "Die Pahu wird aus einem einzigen Baumstamm geschnitzt, meist aus Kokospalmenholz, und mit Haifischhaut bespannt. Die Haut wird mit Schnüren gespannt, auf Hawaiʻi früher mit Kokosfasern. Es gibt eine lange, stehend gespielte Form und eine kurze, sitzend gespielte, die für Hawaiʻi typisch ist.",
+  "klang": "Die Pahu erzeugt einen tiefen, dumpfen Ton, der weit zu hören ist. Gespielt wird mit Händen und Fingern, nicht mit Stöcken. Im Hula-Ensemble liefert sie die tiefen Schläge, während eine kleinere Kalebassentrommel die hohen spielt.",
+  "geschichte": "Die Trommel ist vor allem in Ostpolynesien verbreitet und begleitete früher Gesänge und Tänze in Ritualen. Im 19. Jahrhundert verdrängte die christliche Mission die alte Religion, und die Pahu wurde zum Familienbesitz. Ab den 1880er-Jahren traten Hula-Gruppen wieder öffentlich auf.",
+  "hoer": "Achte auf die tiefen Schläge der Pahu, die beim Hula den Grundrhythmus vorgeben.",
+  "verwandt": [
+   "congas",
+   "bongos"
+  ],
+  "quellen": [
+   {
+    "titel": "Pahu (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Pahu"
+   },
+   {
+    "titel": "Pahu (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Pahu"
+   }
+  ]
+ },
+ "nasenfloete": {
+  "auch": [
+   "Nasenpfeife"
+  ],
+  "jahr": 1838,
+  "seit": "eine Flöte aus Fidschi stammt von 1838",
+  "kurz": "Eine Flöte aus Bambus, die man mit einem Nasenloch anbläst, statt mit dem Mund.",
+  "was": "Meist ist sie aus Bambus gebaut, auf Hawaiʻi aus einem einzelnen Bambusabschnitt. Die Māori schnitzten Nguru aus Holz. Die Längen schwanken stark, auf Hawaiʻi liegen sie etwa zwischen 25 und 53 Zentimetern, und dort hat sie ein bis vier Grifflöcher.",
+  "klang": "Der Luftstrom trifft auf die Kante des Rohrs, und man bläst mit der vorderen Kante eines Nasenlochs. Das andere Nasenloch hält man meist zu, damit der Druck steigt. Durch Überblasen entstehen Obertöne, die den Tonumfang erweitern.",
+  "geschichte": "Ihr Ursprung ist unbekannt. Auf Hawaiʻi ist sie ein Werbeinstrument, das meist privat gespielt wird. Bei den Paiwan auf Taiwan diente sie der Werbung, Hochzeiten und Botschaften; 1995 fand man dort nur noch neun Spieler.",
+  "hoer": "Achte darauf, wie sich der Ton verändert, wenn der Spielende das andere Nasenloch zuhält.",
+  "verwandt": [
+   "okarina",
+   "quena"
+  ],
+  "quellen": [
+   {
+    "titel": "Nose flute (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Nose_flute"
+   }
+  ]
+ },
+ "putorino": {
+  "auch": [
+   "Bugle-Flöte"
+  ],
+  "jahr": 1770,
+  "seit": "erste Beschreibung 1770 auf Cooks Reise",
+  "kurz": "Eine Holzflöte der Māori aus Neuseeland, die man sowohl als Flöte als auch als Signalhorn spielen kann.",
+  "was": "Die Pūtōrino ist etwa 20 bis 60 Zentimeter lang und wird aus einem gespaltenen Holzstück geschnitzt, ausgehöhlt und wieder zusammengebunden. Oft rahmt ein Gesicht mit geöffnetem Mund das Schallloch. Das Rohr ist in der Mitte am weitesten und verengt sich zu beiden Enden hin.",
+  "klang": "Als Flöte bläst man schräg über das obere Loch, was einen weichen, klagenden Ton ergibt. Als Trompete klingt sie lauter und härter, weshalb sie sich als Signal eignete. Finger, die das Schallloch und das untere Loch verschließen, verändern die Tonhöhe.",
+  "geschichte": "Im 19. Jahrhundert verschwand das Instrument unter europäischem Einfluss weitgehend. Seit Ende des 20. Jahrhunderts wird es wiederbelebt. Eine Überlieferung erzählt, die Göttin Raukatauri wohne in der Flöte.",
+  "hoer": "Achte darauf, ob die Pūtōrino weich und klagend als Flöte oder hart und schrill als Trompete klingt.",
+  "verwandt": [
+   "quena",
+   "muschelhorn"
+  ],
+  "quellen": [
+   {
+    "titel": "Pūtōrino (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/P%C5%ABt%C5%8Drino"
+   },
+   {
+    "titel": "Putorino (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Putorino"
+   }
+  ]
+ },
+ "schlitztrommel": {
+  "auch": [
+   "Slit drum",
+   "Holzfisch"
+  ],
+  "jahr": 1250,
+  "seit": "javanische Bronze-Kentongan seit dem 13. Jahrhundert",
+  "kurz": "Ein hohles Schlaginstrument aus Holz, das durch einen Schlitz klingt und ohne Fell auskommt.",
+  "was": "Die Schlitztrommel ist meist aus Holz oder Bambus, teils aus einem ausgehöhlten Baumstamm. Sie hat einen oder mehrere Schlitze, und ihre Form reicht von rund bis zu Tiergestalten. Ein Exemplar aus Ambrym auf Vanuatu ist 4,27 Meter lang.",
+  "klang": "Schlitzform, Schlitzbreite und die Dicke der Kanten bestimmen den Ton; eine dickere Kante klingt höher. Man schneidet drei Seiten einer Zunge ein, die vierte bleibt stehen, und diese Zunge schwingt. Der Hohlraum verstärkt den Klang und strahlt ihn über die Öffnung ab.",
+  "geschichte": "Geschlagen wird meist mit Stöcken oder Schlegeln nahe am Schlitz, zum Takt, für Signale oder bei Gefahr. In Zentralafrika dienen die Trommeln der Nachrichtenübermittlung über weite Strecken. Auf Ambrym stehen die Trommeln aufrecht und tragen oft geschnitzte Gesichter.",
+  "hoer": "Achte darauf, dass nicht ein Fell den Ton macht, sondern der ganze Holzkörper mitschwingt.",
+  "verwandt": [
+   "gong-ageng",
+   "teponaztli"
+  ],
+  "quellen": [
+   {
+    "titel": "Slit drum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Slit_drum"
+   },
+   {
+    "titel": "Schlitztrommel (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Schlitztrommel"
+   }
+  ]
+ },
+ "muschelhorn": {
+  "auch": [
+   "Schneckenhorn",
+   "Shankha"
+  ],
+  "jahr": -16000,
+  "seit": "ältester Fund etwa 18.000 Jahre alt",
+  "kurz": "Ein Blasinstrument aus dem Gehäuse einer großen Meeresschnecke, dessen Lippen den Ton erzeugen.",
+  "was": "Das Muschelhorn ist das Gehäuse einer großen Meeresschnecke wie Triton oder Helmschnecke. Man bläst an der Spitze ein Loch auf oder lässt die Spitze ganz und setzt ein Mundstück aus Holz, Bambus oder Metall ein. Die innere Spirale wirkt als konische Röhre.",
+  "klang": "Die Lippen schwingen am Mundstück, und ihre Spannung bestimmt, welche Obertöne erklingen. Der Tonumfang ist begrenzt, oft sind es nur wenige Töne, dafür ist die Lautstärke hoch. Beim Überblasen entstehen bei großen Exemplaren drei bis vier Obertöne.",
+  "geschichte": "In Indien gilt das Horn als Attribut Vishnus, in Japan heißt es Horagai und wird in buddhistischen Ritualen geblasen. In Sizilien diente es Fischern und Hirten als Signal. In Wales gab es bei den Rebecca-Unruhen ein Signal, das ebenfalls aus einer Muschel kam.",
+  "hoer": "Achte darauf, wie sich der Ton bei stärkerem Anblasen in Obertöne aufspaltet.",
+  "verwandt": [
+   "tuba",
+   "alphorn"
+  ],
+  "quellen": [
+   {
+    "titel": "Conch (instrument) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Conch_(instrument)"
+   },
+   {
+    "titel": "Schneckenhorn (Wikipedia, deutsch)",
+    "url": "https://de.wikipedia.org/wiki/Schneckenhorn"
+   },
+   {
+    "titel": "Marsoulas: 18.000 Jahre altes Muschelhorn (CNRS, englisch)",
+    "url": "https://www.cnrs.fr/en/ancient-seashell-resonates-after-18000-years"
+   }
+  ]
+ }
+}

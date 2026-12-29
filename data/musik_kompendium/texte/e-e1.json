@@ -1,0 +1,828 @@
+{
+ "eiszeit": {
+  "zeit": "vor etwa 43.000 bis 10.000 Jahren",
+  "kurz": "Die ältesten bekannten Flöten, aus Knochen und Elfenbein gebohrt, fand man in Höhlen der Schwäbischen Alb.",
+  "was": "Die Flöten sind aus Geierknochen, Schwanenknochen oder Mammutelfenbein gemacht. Sie haben Löcher, mit denen man verschiedene Töne greifen kann. Die bekannteste Form ist die [[knochenfloete|Knochenflöte]]. Forschende vermuten, dass gemeinsames Musizieren Gruppen zusammengehalten hat, das ist aber nicht sicher.",
+  "merkmale": [
+   "Gebaut aus Knochen oder Elfenbein, die man durchbohrt hat.",
+   "Die Flöte aus dem Hohle Fels hat fünf Fingerlöcher.",
+   "Wie man sie gespielt hat, ist nicht überliefert.",
+   "Auch [[schwirrholz|Schwirrhölzer]] sind aus der Altsteinzeit bekannt, ihre Funktion ist aber nicht eindeutig."
+  ],
+  "stationen": [
+   {
+    "jahr": -43000,
+    "text": "Divje Babe in Slowenien: umstrittene Flöte aus einem Bärenknochen, 43.000 bis 60.000 Jahre alt."
+   },
+   {
+    "jahr": -42000,
+    "text": "Geißenklösterle auf der Schwäbischen Alb: Flöten aus Schwanenknochen, neu datiert auf rund 42.000 bis 43.000 Jahre."
+   },
+   {
+    "jahr": -42000,
+    "text": "Hohle Fels bei Ulm: fünflöchrige Flöte aus einem Geierknochen, je nach Angabe 35.000 bis 42.000 Jahre alt."
+   }
+  ],
+  "personen": [],
+  "woher": "Die Flöten wurden in Höhlen ausgegraben und mit der Radiokarbon-Methode datiert, die das Alter über den Zerfall von Kohlenstoff bestimmt. Ob manche Knochen wirklich Instrumente sind, ist umstritten.",
+  "quellen": [
+   {
+    "titel": "Paleolithic flute (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Paleolithic_flute"
+   },
+   {
+    "titel": "Prehistoric music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Prehistoric_music"
+   }
+  ]
+ },
+ "antike": {
+  "zeit": "um 750 v. Chr. bis 476 n. Chr.",
+  "kurz": "In Griechenland und Rom spielte man Lyra, Aulos und Trompete bei Festen, im Krieg und im Theater.",
+  "was": "Die [[lyra|Lyra]] war ein Saiteninstrument mit einem Rahmen aus Schildkrötenpanzer. Der [[aulos]] war ein Doppelinstrument aus zwei Rohren mit Rohrblatt, das bei Opfern und Festen erklang. In Rom gab es die [[orgel|Wasserorgel]] Hydraulis, die in der Arena spielte. Musik gehörte zur Erziehung und begleitete Hochzeiten, Begräbnisse und Trankopfer.",
+  "merkmale": [
+   "Die Lyra hatte meist sieben oder mehr Saiten, die man zupfte oder schlug.",
+   "Rekonstruktionen zeigen, dass der Aulos tief und klarinettenartig klang.",
+   "Die römische [[tuba|Tuba]] war etwa 1,3 Meter lang und hatte keine Ventile.",
+   "Trompetensignale gaben im Heer Befehle, Hornstöße eröffneten Gladiatorenkämpfe."
+  ],
+  "stationen": [
+   {
+    "jahr": -560,
+    "text": "Auf griechischen Vasen sieht man immer öfter Aulos-Spieler und Sänger mit Lyra."
+   },
+   {
+    "jahr": -430,
+    "text": "Eine Vase aus Capua zeigt tanzende Mädchen und eine Lehrerin mit Musik."
+   },
+   {
+    "jahr": -404,
+    "text": "Athen verliert den Krieg gegen Sparta. Später klagt Platon über eine neue Musik, die nur auf Effekte setzt."
+   },
+   {
+    "jahr": -58,
+    "text": "Cicero spottet über Politiker, die sich von Musikern unterhalten lassen."
+   },
+   {
+    "jahr": -17,
+    "text": "Horaz' Festlied Carmen Saeculare wird bei den Säkularspielen von einem gemischten Kinderchor gesungen."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Platon",
+    "wer": "griechischer Philosoph, der die Musik seiner Zeit kritisierte"
+   }
+  ],
+  "woher": "Wir wissen davon vor allem aus Vasenbildern, Mosaiken und Texten griechischer und römischer Schreiber. Erhalten sind auch einige Stücke in griechischer Notenschrift, etwa in den Delphischen Hymnen.",
+  "quellen": [
+   {
+    "titel": "Music of ancient Greece (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_ancient_Greece"
+   },
+   {
+    "titel": "Music of ancient Rome (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_ancient_Rome"
+   }
+  ]
+ },
+ "mittelalter": {
+  "zeit": "etwa 476 bis 1400",
+  "kurz": "In Klöstern, Burgen und auf Straßen erklangen Choräle, Minnelieder und Klänge von Drehleier und Harfe.",
+  "was": "Die Kirche bestimmte vieles, vor allem den einstimmigen [[gregorianik|gregorianischen Gesang]]. Am Hof sangen Troubadours in Frankreich, oft auf Okzitanisch, über Liebe und Ritterlichkeit. Die [[drehleier|Drehleier]] war ein Instrument, bei dem ein geharztes Rad die Saiten anstreicht.",
+  "merkmale": [
+   "Der [[gregorianik|gregorianische Gesang]] war einstimmig und gehörte zur Messe.",
+   "Guido von Arezzo beschrieb um 1026 das Vierliniensystem für Noten.",
+   "Die früheste Mehrstimmigkeit, das Organum, ist in der Musica enchiriadis aus dem 9. Jahrhundert beschrieben.",
+   "Die [[harfe|Harfe]] ist seit dem späten 8. Jahrhundert in Bildern zu sehen."
+  ],
+  "stationen": [
+   {
+    "jahr": 757,
+    "text": "Der byzantinische Kaiser Konstantin V. schickt eine Orgel an den Frankenkönig Pippin."
+   },
+   {
+    "jahr": 826,
+    "text": "In Aachen wird eine Orgel aufgestellt."
+   },
+   {
+    "jahr": 1026,
+    "text": "Guido von Arezzo beschreibt das Vierliniensystem für Noten im Micrologus."
+   },
+   {
+    "jahr": 1145,
+    "text": "Der Codex Calixtinus entsteht, eine wichtige Handschrift mit Musik."
+   },
+   {
+    "jahr": 1260,
+    "text": "Der mehrstimmige Kanon Sumer is icumen in entsteht, ein Lied auf Mittelenglisch."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Guido von Arezzo",
+    "wer": "Mönch, der um 1026 das Notensystem mit vier Linien beschrieb"
+   },
+   {
+    "name": "Wilhelm IX. von Aquitanien",
+    "wer": "frühester bekannter Troubadour, 1071 bis 1126"
+   }
+  ],
+  "woher": "Wir wissen davon aus Handschriften wie dem Winchester Troper um 1000 und aus Darstellungen in Bildern. Ob Papst Gregor der Große den Gesang selbst schrieb, ist unsicher.",
+  "quellen": [
+   {
+    "titel": "Medieval music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Medieval_music"
+   }
+  ]
+ },
+ "renaissance": {
+  "zeit": "etwa 1400 bis 1600",
+  "kurz": "Im 15. und 16. Jahrhundert klangen Laute, Gambe und Zink an Höfen, in Kirchen und in Städten.",
+  "was": "Die [[laute|Laute]] und die [[gambe|Viola da gamba]] waren beliebte Saiteninstrumente. Der [[zink]] hat Grifflöcher wie eine Blockflöte und ein Mundstück wie eine Trompete. Komponisten schrieben Musik für Kirchen, Höfe und Städte, und Venedig und Rom wurden wichtige Zentren.",
+  "merkmale": [
+   "Die Viole hat meist sechs Saiten, wird mit dem Bogen gespielt und zwischen den Beinen gehalten.",
+   "Die [[blockfloete|Blockflöte]] hat ein Pfeifenmundstück, sieben Grifflöcher und ein Daumenloch.",
+   "Die [[posaune|Posaune]], damals Sackbut genannt, ersetzte um 1450 die Zugtrompete."
+  ],
+  "stationen": [
+   {
+    "jahr": 1439,
+    "text": "Um diese Zeit erfindet Gutenberg den Buchdruck mit beweglichen Lettern. Gedruckte Noten folgen ab 1501 in Venedig."
+   },
+   {
+    "jahr": 1519,
+    "text": "Der Humanist Erasmus findet die mehrstimmige Kirchenmusik zu verziert, man verstehe den Text nicht."
+   },
+   {
+    "jahr": 1530,
+    "text": "In San Marco in Venedig klingt Mehrchörigkeit, bis etwa 1600."
+   },
+   {
+    "jahr": 1550,
+    "text": "Um diese Zeit wird Palestrina in Rom zum berühmtesten Komponisten der Kirchenmusik."
+   },
+   {
+    "jahr": 1588,
+    "text": "Die englische Madrigalschule erlebt ihre Blütezeit bis 1627."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Binchois",
+    "wer": "Komponist am Hof der Herzöge von Burgund"
+   }
+  ],
+  "woher": "Wir kennen die Musik aus gedruckten Noten, Briefen und Berichten. Viele Instrumente sind nur über Bilder und Listen belegt, ihr genaues Aussehen ist deshalb nicht immer sicher.",
+  "quellen": [
+   {
+    "titel": "Renaissance music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Renaissance_music"
+   }
+  ]
+ },
+ "barock": {
+  "zeit": "etwa 1600 bis 1750",
+  "kurz": "Im Barock entstanden Oper und Kantate, begleitet von Geige, Cembalo, Orgel und Oboe.",
+  "was": "In Italien entstanden um 1600 die ersten Opern, und ihr Stil erreichte den Norden oft erst bis zu 20 Jahre später. Im Generalbass spielte ein Akkordinstrument wie das [[cembalo|Cembalo]] zu einer Bassstimme, deren Akkorde man aus einer Bezifferung las. In Deutschland schrieb Bach noch bis etwa 1750 im Barockstil.",
+  "merkmale": [
+   "Die [[geige|Geige]] steht im Zentrum des Orchesters, das aus der italienischen Oper wuchs.",
+   "Die [[oboe|Oboe]] ersetzt bis etwa 1700 die Schalmei als wichtigstes Holzblasinstrument.",
+   "Die [[orgel|Orgel]] wird in Kirchen größer und aufwendiger, besonders in Norddeutschland.",
+   "Im bezifferten Bass ergänzt ein Akkordinstrument die tiefe Bassstimme."
+  ],
+  "stationen": [
+   {
+    "jahr": 1630,
+    "text": "Kantate und Oratorium entstehen in den 1630er-Jahren."
+   },
+   {
+    "jahr": 1680,
+    "text": "Die Da-capo-Arie wird ab etwa 1680 die wichtigste Arienform."
+   },
+   {
+    "jahr": 1700,
+    "text": "Cristofori entwickelt um 1700 das Fortepiano, das nach 1750 weit verbreitet ist."
+   },
+   {
+    "jahr": 1750,
+    "text": "Bach schreibt noch bis etwa 1750 im Barockstil."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Heinrich Schütz",
+    "wer": "übernahm in Deutschland den venezianischen Stil"
+   },
+   {
+    "name": "Georg Friedrich Händel",
+    "wer": "schrieb Opern und Oratorien in England"
+   }
+  ],
+  "woher": "Gedruckte Noten und Handschriften zeigen, was gespielt wurde. Die Grenzen der Epoche sind umstritten, weil Forschende sie verschieden ziehen.",
+  "quellen": [
+   {
+    "titel": "Baroque music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Baroque_music"
+   }
+  ]
+ },
+ "klassik": {
+  "zeit": "etwa 1750 bis 1820",
+  "kurz": "In der Klassik wurden Sinfonie und Klaviersonate zu wichtigen Formen, die Adel und Bürger hörten.",
+  "was": "Das [[klavier|Klavier]] löste das Cembalo als wichtigstes Tasteninstrument ab. Joseph Haydn schrieb über hundert Sinfonien. Das Bürgertum bevorzugte oft leichtere, komische Opern.",
+  "merkmale": [
+   "Die Streicher bilden den Kern des Orchesters: Geigen, Bratschen, Celli und Kontrabässe.",
+   "Die [[klarinette|Klarinette]] gehört zum eigenständigen Holzbläserteil des Orchesters.",
+   "Die [[sinfonie|Sinfonie]] und die Klaviersonate sind die wichtigsten Großformen dieser Zeit."
+  ],
+  "stationen": [
+   {
+    "jahr": 1761,
+    "text": "Haydn komponiert die Sinfonien Nr. 6 bis 8, die Tageszeiten Morgen, Mittag und Abend."
+   },
+   {
+    "jahr": 1780,
+    "text": "In den 1780er-Jahren schreibt Mozart seine späten Sinfonien."
+   },
+   {
+    "jahr": 1790,
+    "text": "Um diese Zeit reist Haydn nach London, wo ihn das Publikum in großen Konzerten feiert."
+   },
+   {
+    "jahr": 1791,
+    "text": "Mozarts »Zauberflöte« wird in Wien uraufgeführt. Im selben Jahr stirbt Mozart."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Joseph Haydn",
+    "wer": "Hofkomponist eines Fürsten, schrieb über hundert Sinfonien"
+   },
+   {
+    "name": "Wolfgang Amadeus Mozart",
+    "wer": "schrieb in den 1780er-Jahren späte Sinfonien und berühmte Opern"
+   }
+  ],
+  "woher": "Wir wissen von der Musik aus gedruckten Noten, die sich nun international verbreiteten, und aus Berichten über Konzerte. Auch Briefe, etwa von Mozart, erzählen viel vom Musikleben.",
+  "quellen": [
+   {
+    "titel": "Classical period (music) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Classical_period_(music)"
+   }
+  ]
+ },
+ "romantik": {
+  "zeit": "etwa 1800 bis 1910",
+  "kurz": "Konzerte und Lieder für das Bürgertum wurden wichtig, und die Dynamik der Musik wuchs.",
+  "was": "Große Orchester spielten jetzt von ganz leise bis sehr laut, und Virtuosen wie Clara Schumann, Chopin und Liszt machten das Klavier berühmt. Komponisten wie Weber und Wagner schrieben große [[oper|Opern]], Wagner sogar Musikdramen mit wiederkehrenden Motiven. Viele Komponisten spielten für zahlende Bürger in öffentlichen Konzerten.",
+  "merkmale": [
+   "Das Lied ist Gesang mit Klavierbegleitung, oft nach romantischen Gedichten.",
+   "Gustav Mahler setzt in seinen Sinfonien oft die menschliche Stimme ein.",
+   "Johann Strauss II. schrieb [[walzer|Walzer]], Polkas und Wiener Operetten.",
+   "Verbesserte Ventile und Klappen machten Blasinstrumente leichter spielbar."
+  ],
+  "stationen": [
+   {
+    "jahr": 1805,
+    "text": "Beethoven bringt seine Oper »Fidelio« heraus."
+   },
+   {
+    "jahr": 1810,
+    "text": "Der Dichter E. T. A. Hoffmann schreibt eine Kritik zu Beethovens 5. Sinfonie."
+   },
+   {
+    "jahr": 1821,
+    "text": "Webers »Der Freischütz« gilt als erste deutsche romantische Oper."
+   },
+   {
+    "jahr": 1827,
+    "text": "Chopin schreibt zwischen 1827 und 1846 21 Nocturnes für Klavier."
+   },
+   {
+    "jahr": 1902,
+    "text": "Debussy bringt »Pelléas et Mélisande« heraus, das schon über die Romantik hinausweist."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Frédéric Chopin",
+    "wer": "Klaviervirtuose, schrieb 21 Nocturnes"
+   },
+   {
+    "name": "Franz Schubert",
+    "wer": "schrieb Lieder wie »Erlkönig«"
+   }
+  ],
+  "woher": "Wir wissen davon aus Noten und Kritiken, etwa der Besprechung von Beethovens 5. Sinfonie aus dem Jahr 1810.",
+  "quellen": [
+   {
+    "titel": "Romantic music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Romantic_music"
+   }
+  ]
+ },
+ "moderne": {
+  "zeit": "etwa 1890 bis 1950",
+  "kurz": "Komponisten wie Schönberg schrieben Zwölftonmusik, und Geräusche wurden zu Musik.",
+  "was": "Arnold Schönberg entwickelte die [[zwoelftonmusik|Zwölftontechnik]], bei der alle zwölf Töne der Oktave gleich wichtig sind. Die Futuristen um Luigi Russolo wollten Maschinen- und Alltagsgeräusche als Musik verwenden. Im Lauf des Jahrhunderts kamen Tonbandgeräte, Computer und [[synthesizer|Synthesizer]] dazu.",
+  "merkmale": [
+   "Die Zwölftontechnik verhindert, dass ein Ton die anderen beherrscht.",
+   "Geräusche und Maschinenlärm werden als Musik behandelt.",
+   "Präpariertes Klavier und Mikrotöne erweitern die Klangwelt.",
+   "Tonbandgeräte erlauben, Klänge zu schneiden und neu zusammenzusetzen."
+  ],
+  "stationen": [
+   {
+    "jahr": 1899,
+    "text": "Schönberg komponiert »Verklärte Nacht«."
+   },
+   {
+    "jahr": 1912,
+    "text": "Schönberg komponiert »Pierrot lunaire«."
+   },
+   {
+    "jahr": 1913,
+    "text": "Russolo veröffentlicht das Manifest »L'arte dei rumori« über die Geräuschkunst."
+   },
+   {
+    "jahr": 1921,
+    "text": "Schönberg beginnt, die Zwölftontechnik zu erforschen und zu entwickeln."
+   },
+   {
+    "jahr": 1923,
+    "text": "Sein erstes großes Werk in Zwölftontechnik ist das Bläserquintett op. 26 (1923 bis 1924)."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Arnold Schönberg",
+    "wer": "entwickelte die Zwölftontechnik"
+   },
+   {
+    "name": "Luigi Russolo",
+    "wer": "Futurist, der Geräusche als Musik forderte"
+   }
+  ],
+  "woher": "Wir kennen diese Musik aus Partituren, Manifesten wie dem von Russolo und ersten Tonbandaufnahmen.",
+  "quellen": [
+   {
+    "titel": "20th-century classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/20th-century_classical_music"
+   }
+  ]
+ },
+ "gegenwart-europa": {
+  "zeit": "seit 1945 bis heute",
+  "kurz": "Seit 1945 entstehen Neue Musik, elektronische Klänge und Pop, die sich gegenseitig beeinflussen.",
+  "was": "Nach 1945 trennen sich europäische und amerikanische Traditionen, und Komponisten suchen neue Wege mit Tonband und Computer. Steve Reich und Philip Glass entwickeln die [[minimal-music|Minimal Music]], die kurze Motive immer wieder wiederholt. Elektronische Musik entsteht im Studio, etwa ab 1953 in Köln.",
+  "merkmale": [
+   "Die [[minimal-music|Minimal Music]] wiederholt kurze Muster, die sich nur langsam verändern.",
+   "Tonbandschleifen und Wiederholungen gehören zu den Wurzeln dieser Musik.",
+   "Der [[synthesizer|Synthesizer]] erzeugt Klänge, die man formen kann.",
+   "Ab 1975 verdrängt der Computer bis etwa 1990 die analogen Synthesizer."
+  ],
+  "stationen": [
+   {
+    "jahr": 1948,
+    "text": "Pierre Schaeffer nimmt die »Étude aux chemins de fer« auf, der Beginn der Musique concrète."
+   },
+   {
+    "jahr": 1953,
+    "text": "In Köln eröffnet ein Studio für elektronische Musik, in dem Stockhausen arbeitet."
+   },
+   {
+    "jahr": 1957,
+    "text": "Max Mathews entwickelt bei den Bell Labs das Programm MUSIC I für Computermusik."
+   },
+   {
+    "jahr": 1967,
+    "text": "Steve Reich komponiert »Piano Phase«."
+   },
+   {
+    "jahr": 1968,
+    "text": "Wendy Carlos veröffentlicht »Switched-On Bach« mit einem Moog-Synthesizer."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Steve Reich",
+    "wer": "amerikanischer Komponist der Minimal Music"
+   },
+   {
+    "name": "Wendy Carlos",
+    "wer": "machte mit dem Moog-Synthesizer »Switched-On Bach« bekannt"
+   }
+  ],
+  "woher": "Viele Werke sind als Tonbandaufnahmen und Partituren erhalten, etwa aus den Studios in Paris und Köln.",
+  "quellen": [
+   {
+    "titel": "Contemporary classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Contemporary_classical_music"
+   },
+   {
+    "titel": "Electronic music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Electronic_music"
+   }
+  ]
+ },
+ "mesopotamien": {
+  "zeit": "etwa 2600 bis 500 v. Chr.",
+  "kurz": "Im Zweistromland erklangen Leiern, Harfen und Flöten in Tempeln, bei Festen und bei Begräbnissen.",
+  "was": "Die [[lyra|Leier]], auf Sumerisch zami genannt, hatte oft einen Körper in Tiergestalt, etwa eines Stiers oder einer Kuh. Harfen, Trommeln und Flöten gehörten zu Festen, Banketten und Begräbnissen. In Tempeln sangen Priester Gebete auf Emesal, einem sumerischen Dialekt.",
+  "merkmale": [
+   "Die Leier war oft als Tier gestaltet, etwa als Stier, Kuh oder Kalb.",
+   "Die Puabi-Harfe aus Ur war mit einem goldenen Stierkopf und Lapislazuli verziert.",
+   "Schilfrohr-Flöten wurden vor allem bei traurigen Anlässen wie Begräbnissen gespielt.",
+   "Trommeln gab es in mindestens vier Formen, mit Bullenhaut oder aus Metall."
+  ],
+  "stationen": [
+   {
+    "jahr": -2500,
+    "text": "Im Königsfriedhof von Ur liegen elf Saiteninstrumente, darunter die Puabi-Harfe."
+   },
+   {
+    "jahr": -2100,
+    "text": "Ein sumerisches Relief zeigt eine riesige Trommel, die zwei Menschen spielen."
+   },
+   {
+    "jahr": -1400,
+    "text": "In Ugarit entstehen hurritische Hymnen, die als ältestes fast vollständig notiertes Musikstück gelten."
+   },
+   {
+    "jahr": -645,
+    "text": "Ein Relief aus Ninive zeigt Musiker mit einer Flöte."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Enheduanna",
+    "wer": "akkadische Priesterin um 2300 v. Chr., von ihr sind nur die Texte erhalten"
+   },
+   {
+    "name": "Dada",
+    "wer": "bekannter Hofmusiker unter König Schulgi"
+   }
+  ],
+  "woher": "Wir kennen die Musik vor allem aus Reliefs und Siegeln, denn kaum ein Instrument ist erhalten. Keilschrifttafeln mit Liedtexten helfen, sind aber schwer zu deuten.",
+  "quellen": [
+   {
+    "titel": "Music of Mesopotamia (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Mesopotamia"
+   },
+   {
+    "titel": "Hurrian songs (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Hurrian_songs"
+   }
+  ]
+ },
+ "al-andalus": {
+  "zeit": "etwa 822 bis 1492",
+  "kurz": "In Spanien unter muslimischer Herrschaft wuchs eine Kunstmusik mit Oud, Rabab und Gesang, die heute im Maghreb lebt.",
+  "was": "Die [[oud|Oud]] und die [[rabab|Rabab]] begleiteten den Gesang der Nuba, einer Suite aus mehreren Teilen mit festem Modus. Am Hof von Córdoba wirkte der Musiker Ziryab, dem man oft die Erfindung der Oud-Form zuschreibt, was aber unsicher ist. Nach der christlichen Rückeroberung (Reconquista) wurde die Musik in Algerien, Tunesien und Marokko weitergepflegt.",
+  "merkmale": [
+   "Jede Nuba ist von einem Modus geprägt, also einer festen Tonordnung.",
+   "Marokkanische Nubas gliedern sich in fünf Teile mit festen Rhythmen.",
+   "Der Gesang nutzt Strophenformen wie das Muwaššaḥ und den Zajal.",
+   "Dazu kommen [[darbuka|Darbuka]], der Qanun als Zither und die Kamanja als Violine."
+  ],
+  "stationen": [
+   {
+    "jahr": 822,
+    "text": "Ziryab kommt ab etwa 822 an den Umayyaden-Hof in Córdoba."
+   },
+   {
+    "jahr": 857,
+    "text": "Ziryab stirbt in Córdoba."
+   },
+   {
+    "jahr": 1139,
+    "text": "Ibn Bajja stirbt, ihm wird eine Verbindung christlicher und muslimischer Musik zugeschrieben."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Ziryab",
+    "wer": "Musiker aus dem Irak, der um 822 in Córdoba wirkte und eine Musikschule gründete"
+   }
+  ],
+  "woher": "Wir wissen davon durch Berichte späterer Gelehrter wie Ibn Hayyan und al-Ṭifāšī. Ob die heutigen Nubas wirklich so in Córdoba klangen, weiß niemand.",
+  "quellen": [
+   {
+    "titel": "Ziryab (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ziryab"
+   },
+   {
+    "titel": "Andalusi classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Andalusi_classical_music"
+   }
+  ]
+ },
+ "altaegypten": {
+  "zeit": "etwa 3000 bis 30 v. Chr.",
+  "kurz": "Im alten Ägypten klangen Sistrum, Harfe und Flöte im Kult, bei Festen und bei Totenriten.",
+  "was": "Das [[sistrum]] ist ein Rasselinstrument, das vor allem im Kult der Göttin Hathor gespielt wurde. Die [[harfe|Bogenharfe]] erscheint in Wandmalereien in Gräbern im Niltal. Auch Flöten und Doppelklarinetten sind belegt, Lauten kamen erst im Mittleren Reich hinzu.",
+  "merkmale": [
+   "Das Sistrum hat einen U-förmigen Rahmen aus Messing oder Bronze, an dem Metallstäbe klappern.",
+   "Meist spielten Frauen oder Musikpriesterinnen das Sistrum bei Kulthandlungen.",
+   "Im Grab des Nebamun in Theben sieht man Lauten- und Doppelpfeifenspieler mit Tänzerinnen.",
+   "Im Alten Reich begleiten [[becken|Becken]] Musik und Tanz."
+  ],
+  "stationen": [
+   {
+    "jahr": -2500,
+    "text": "Wandmalereien in Gräbern im Niltal zeigen die Bogenharfe, um die Mitte des 3. Jahrtausends v. Chr."
+   },
+   {
+    "jahr": -1350,
+    "text": "Im Grab des Nebamun in Theben entsteht eine Wandmalerei mit Musikern und Tänzerinnen, um 1350 v. Chr."
+   },
+   {
+    "jahr": -550,
+    "text": "Ein Naos-Sistrum der 26. Dynastie, etwa 580 bis 525 v. Chr., ist erhalten."
+   },
+   {
+    "jahr": -315,
+    "text": "Ein ägyptisches Sistrum aus der Zeit von 380 bis 250 v. Chr. liegt im Walters Art Museum."
+   }
+  ],
+  "personen": [],
+  "woher": "Wir wissen davon vor allem aus Wandmalereien, Reliefs und erhaltenen Instrumenten wie dem Sistrum. Viele Datierungen zur Harfe und zum Alten Reich sind nur ungefähr angegeben.",
+  "quellen": [
+   {
+    "titel": "Music of Egypt (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Egypt"
+   },
+   {
+    "titel": "Sistrum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Sistrum"
+   },
+   {
+    "titel": "Harp (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Harp"
+   }
+  ]
+ },
+ "abbasiden": {
+  "zeit": "etwa 750 bis 1258",
+  "kurz": "In Bagdad musizierten Hofmusiker wie Ibrahim al-Mawsili, und Schüler wie Ziryab lernten dort.",
+  "was": "Ibrahim al-Mawsili (742 bis 804) war der führende Musiker seiner Zeit und diente unter drei Kalifen, besonders eng unter Harun al-Raschid. Sein Sohn Ishaq führte die Tradition fort und war in Bagdad ein wichtiger Lehrer, bis er 850 starb. Ziryab lernte bei ihm, bevor er nach al-Andalus ging, und ihm wird die fünfte Saite der [[oud|Oud]] zugeschrieben, was unsicher ist.",
+  "merkmale": [
+   "Der Hof der Kalifen war der Mittelpunkt des Musiklebens und förderte Musiker.",
+   "Die [[oud|Oud]] ist eine birnenförmige Laute ohne Bünde mit meist elf Saiten in sechs Chören.",
+   "Das Plektrum, risha genannt, war früher aus einer Adlerfeder gemacht.",
+   "Das Buch »Kitab al-Aghani« sammelt im 10. Jahrhundert arabische Lieder und Gedichte in über 20 Bänden."
+  ],
+  "stationen": [
+   {
+    "jahr": 804,
+    "text": "Ibrahim al-Mawsili stirbt in Bagdad."
+   },
+   {
+    "jahr": 813,
+    "text": "Nach dem Tod von al-Amin verlässt Ziryab Bagdad."
+   },
+   {
+    "jahr": 850,
+    "text": "Ishaq al-Mawsili, Sohn Ibrahims und Lehrer Ziryabs, stirbt in Bagdad."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Ibrahim al-Mawsili",
+    "wer": "Sänger am Hof in Bagdad, 742 bis 804, eng mit Harun al-Raschid verbunden"
+   },
+   {
+    "name": "Ziryab",
+    "wer": "Schüler Ishaqs, um 789 bis 857, später Musiker in Córdoba"
+   }
+  ],
+  "woher": "Wir wissen von den Musikern vor allem durch spätere Erzählungen, zum Beispiel im Kitab al-Aghani aus dem 10. Jahrhundert. Solche Berichte sind oft ausgeschmückt.",
+  "quellen": [
+   {
+    "titel": "Ibrahim al-Mawsili (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ibrahim_al-Mawsili"
+   },
+   {
+    "titel": "Kitab al-Aghani (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kitab_al-Aghani"
+   },
+   {
+    "titel": "Oud (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Oud"
+   }
+  ]
+ },
+ "osmanisch": {
+  "zeit": "etwa 1450 bis 1920",
+  "kurz": "Am Hof spielte man Kunstmusik mit Ney, Qanun und Oud, die Militärkapelle mit Trommeln und Zurna.",
+  "was": "Die osmanische Kunstmusik beruht auf dem Makam-System, einer Tonordnung, und auf Rhythmen, die man Usul nennt. Das Ensemble hatte etwa die Größe eines Kammerorchesters und spielte mit [[ney|Ney]], [[qanun|Qanun]] und [[oud|Oud]]. Die Militärkapelle, die Mehterhane, spielte mit [[davul|Davul]], [[zurna|Zurna]] und [[becken|Becken]] bei Feldzügen und Zeremonien.",
+  "merkmale": [
+   "Es gibt über 600 verwendete Makams, also Tonarten mit festem Verlauf.",
+   "Ein Fasıl beginnt meist mit einem Taksim, einer frei gespielten Improvisation.",
+   "Der Rhythmus Aksak Semai hat den Takt 10/8.",
+   "Die [[zurna|Zurna]] ist ein Holzblasinstrument mit sehr durchdringendem Klang."
+  ],
+  "stationen": [
+   {
+    "jahr": 1826,
+    "text": "Das Janitscharenkorps wird aufgelöst, und die Militärkapelle verliert an Bedeutung."
+   },
+   {
+    "jahr": 1831,
+    "text": "Die Muzıka-i Humayun wird gegründet."
+   },
+   {
+    "jahr": 1911,
+    "text": "Die Militärkapelle wird wiederbelebt."
+   },
+   {
+    "jahr": 1926,
+    "text": "Die Tekken, Sufi-Logen mit Musik, werden geschlossen."
+   },
+   {
+    "jahr": 1935,
+    "text": "Traditionelle Musik darf im Radio nicht mehr gespielt werden."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Mustafa Itri",
+    "wer": "Komponist des 17. Jahrhunderts, von dem bekannte Semai stammen"
+   },
+   {
+    "name": "Dimitrie Cantemir",
+    "wer": "Gelehrter, der die Musiktheorie beschrieb, Werk »Edvâr«"
+   }
+  ],
+  "woher": "Viele Werke sind in Notenhandschriften erhalten, deren Datierung oft unsicher ist. Die Militärmusik kennen wir auch aus Berichten, etwa des Reisenden Evliya Çelebi aus der Mitte des 17. Jahrhunderts.",
+  "quellen": [
+   {
+    "titel": "Ottoman classical music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ottoman_classical_music"
+   },
+   {
+    "titel": "Ottoman military band (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Ottoman_military_band"
+   }
+  ]
+ },
+ "persien-kadscharen": {
+  "zeit": "etwa 1789 bis 1925",
+  "kurz": "Unter den Kadscharen entstanden das Radif und die klassischen Melodien, gespielt auf Tar und Setar.",
+  "was": "Die [[tar|Tar]] ist das wichtigste Saiteninstrument in einer Aufführung und hat einen Körper aus Maulbeerholz. Die [[setar|Setar]] ist besonders bei Sufi-Musikern verbreitet. Die [[kamantsche|Kamantsche]] ist ein Streichinstrument mit einem Bogen, dessen Körper aus einer Kürbisschale oder aus Holz besteht.",
+  "merkmale": [
+   "Ein Dastgah umfasst etwa 10 bis 30 Melodiebausteine, die Gushehs heißen.",
+   "Die Meister gaben das Radif mündlich weiter, und die Schüler lernten es auswendig.",
+   "Beim [[santur|Santur]] schlägt man die Saiten mit zwei leichten Klöppeln.",
+   "Die Tar hat drei Doppelchöre, zwei aus Stahl und einer aus umsponnenem Kupfer."
+  ],
+  "stationen": [
+   {
+    "jahr": 1820,
+    "text": "Bilder vom Hof zeigen Musikerinnen und Musiker mit Kamantsche, Tar und Trommel."
+   },
+   {
+    "jahr": 1869,
+    "text": "Am Hof von Naser al-Din Schah prägt die Familie Farahani das Spiel auf Tar und Setar."
+   },
+   {
+    "jahr": 1880,
+    "text": "Frühe Fotografien zeigen die Hofmusiker mit ihren Instrumenten."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Mirza Abdollah",
+    "wer": "Sohn Farahanis und einer der wichtigsten Tar-Spieler der Qajar-Zeit"
+   },
+   {
+    "name": "Ali-Akbar Farahani",
+    "wer": "Hofmusiker unter Naser al-Din Schah, dem man die Entstehung des Radifs zuschreibt"
+   }
+  ],
+  "woher": "Das Radif wurde mündlich überliefert und erst später aufgeschrieben, etwa von Jean During in den 1970er-Jahren. Wann und wie es entstand, ist in der Forschung stark umstritten.",
+  "quellen": [
+   {
+    "titel": "Radif (music) (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Radif_(music)"
+   },
+   {
+    "titel": "Persian traditional music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Persian_traditional_music"
+   },
+   {
+    "titel": "Kamancheh (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Kamancheh"
+   }
+  ]
+ },
+ "kairo": {
+  "zeit": "etwa 1904 bis 1975",
+  "kurz": "In Kairo machten Schallplatte, Radio und Film die Sängerin Umm Kulthum weit über Ägypten bekannt.",
+  "was": "Umm Kulthum war eine Altstimme, die in langen Liedern improvisierte und das Publikum in einen Zustand der Verzückung führen wollte. Sie nahm ab 1924 Schallplatten auf und gab ab 1934 rund vierzig Jahre lang jeden Monat ein Radiokonzert. Begleitet wurde sie von [[oud|Oud]], [[qanun|Qanun]] und Violinen.",
+  "merkmale": [
+   "Die Lieder waren oft sehr lang und lebten von der Improvisation.",
+   "Das Ensemble, takht genannt, bestand meist aus Oud, Qanun, Ney und Violine.",
+   "Umm Kulthum lernte selbst, die Oud zu spielen.",
+   "Ihre Lieder schrieben Dichter wie Ahmed Rami und Komponisten wie Riad Al Sunbati."
+  ],
+  "stationen": [
+   {
+    "jahr": 1924,
+    "text": "Umm Kulthum beginnt in Kairo, Schallplatten aufzunehmen."
+   },
+   {
+    "jahr": 1934,
+    "text": "Ein monatliches Radiokonzert mit Umm Kulthum beginnt und läuft rund vierzig Jahre."
+   },
+   {
+    "jahr": 1936,
+    "text": "Sie spielt in sechs Filmen zwischen 1936 und 1947, der erste ist »Weddad«."
+   },
+   {
+    "jahr": 1960,
+    "text": "Ihr Lied »Wallāhi Zamān, Yā Silāḥī« ist von 1960 bis 1979 Nationalhymne."
+   },
+   {
+    "jahr": 1975,
+    "text": "Umm Kulthum stirbt am 3. Februar in Kairo, zu ihrer Beerdigung kommen rund 4 Millionen Menschen."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Umm Kulthum",
+    "wer": "Sängerin und Schauspielerin aus Ägypten, 1904 bis 1975"
+   },
+   {
+    "name": "Mohammed Abdel Wahab",
+    "wer": "Komponist, der später mit ihr zusammenarbeitete"
+   }
+  ],
+  "woher": "Ihre Lieder sind als Schallplatten und Radioaufnahmen überliefert. Auch ihre Filme sind erhalten.",
+  "quellen": [
+   {
+    "titel": "Umm Kulthum (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Umm_Kulthum"
+   },
+   {
+    "titel": "Music of Egypt (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Music_of_Egypt"
+   }
+  ]
+ },
+ "nahost-heute": {
+  "zeit": "seit 1975 bis heute",
+  "kurz": "Seit den 1970er-Jahren wird in Kairo und Beirut arabischer Pop gemacht, mit Synthesizer, Darbuka und Oud.",
+  "was": "Die Zentren der arabischen Popmusik sind Kairo und Beirut, und seit etwa 2000 entstehen auch im Golf eigene Formen wie der Khaleeji-Pop. Musiker mischen westliche Instrumente wie E-Gitarre und [[synthesizer|Synthesizer]] mit der [[oud|Oud]] und der [[darbuka|Darbuka]]. Der ägyptische Mahraganat ist eine elektronische Tanzmusik, die aus dem Sha'bi der Arbeiterviertel entstand.",
+  "merkmale": [
+   "Westliche Instrumente wie E-Gitarre, Bassgitarre und Turntables stehen neben der Oud.",
+   "Im Mahraganat wird viel Autotune eingesetzt, und die Musik ist zum Tanzen gemacht.",
+   "Der Mahraganat entstand in Nachbarschaften und auf Straßen und lief zunächst nicht im Radio.",
+   "Ab Ende der 1970er verbreiten Musikvideos die Popmusik weit über die Länder hinaus."
+  ],
+  "stationen": [
+   {
+    "jahr": 1980,
+    "text": "In den frühen 1980er-Jahren werden Aziza Jalal, Mohamed Mounir und Samira Said bekannt."
+   },
+   {
+    "jahr": 1995,
+    "text": "Mitte der 1990er-Jahre prägen Amr Diab und Nancy Ajram das Genre."
+   },
+   {
+    "jahr": 2004,
+    "text": "Underground-Künstler sollen Mahraganat um 2004 als MP3 und per Handy verbreitet haben."
+   },
+   {
+    "jahr": 2011,
+    "text": "DJ Figo landet mit »Ana Baba, Y'lla« den Durchbruch, mitten in der Revolution."
+   },
+   {
+    "jahr": 2014,
+    "text": "Der Mahraganat erreicht landesweite Popularität in Ägypten."
+   }
+  ],
+  "personen": [
+   {
+    "name": "Amr Diab",
+    "wer": "ägyptischer Popsänger, der Mitte der 1990er-Jahre das Genre prägte"
+   },
+   {
+    "name": "DJ Figo",
+    "wer": "Mahraganat-DJ, Durchbruch 2011 mit »Ana Baba, Y'lla«"
+   }
+  ],
+  "woher": "Die Musik selbst ist auf Kassetten, CDs, in Videos und im Netz erhalten. Wer den Mahraganat genau erfunden hat, ist umstritten, denn die ersten Stücke wurden von Handy zu Handy weitergegeben.",
+  "quellen": [
+   {
+    "titel": "Arabic pop music (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Arabic_pop_music"
+   },
+   {
+    "titel": "Mahraganat (Wikipedia, englisch)",
+    "url": "https://en.wikipedia.org/wiki/Mahraganat"
+   }
+  ]
+ }
+}
