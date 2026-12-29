@@ -2,7 +2,7 @@
 geige|Telemann - 2violin Sonata 1-1.ogg|0|20|Georg Philipp Telemann: Sonate für zwei Geigen, 1. Satz|RP und Elias Goldstein
 bratsche|Bach - Cello Suite No. 5 - 1. Prelude.ogg|0|22|Johann Sebastian Bach: Präludium aus der Suite Nr. 5, auf der Bratsche gespielt|Elias Goldstein
 cello|JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude.ogg|0|22|Johann Sebastian Bach: Präludium aus der Cellosuite Nr. 1|John Michel
-kontrabass|Jazz walking bass on double bass.oga|0|18|Gehender Bass, wie er im Jazz begleitet|
+kontrabass|Jazz walking bass on double bass.oga|2.4|18|Gehender Bass, wie er im Jazz begleitet|
 gambe|Captaine Tobias Hume - Tobacco, No.3 The First Part of Ayres - The Musicall Humours1605.ogg|0|22|Tobias Hume: »Tobacco« von 1605|
 drehleier|HurdySample.ogg|0|20|Freies Spiel auf der Drehleier|
 nyckelharpa|August Bohlins polska - SMV - MMF7 0674 03.wav|5|20|Polska aus Schweden, gespielt für eine Forschungssammlung von Jan Ling|Svenskt visarkiv
@@ -27,11 +27,11 @@ mundharmonika|Wiener Tremolo Mundharmonika.ogg|0|18|Tremolo-Mundharmonika: Je zw
 pauke|Timpani F major triad.ogg|0|10|Dreiklang auf Pauken|
 kleine-trommel|Drum - Cadence A.ogg|0|18|Marschrhythmus auf der kleinen Trommel|United States Navy Band
 bodhran|Bodhran-improvisation hinnerk-ruemenapf.ogg|0|20|Improvisation auf der Bodhrán|
-glocke|Bienenkorbglocke.1133.Hz.ogg|0|18|Kleine Glocke mit einem Hauptton von 1133 Hertz|
+glocke|Bienenkorbglocke.1133.Hz.ogg|0|12|Kleine Glocke mit einem Hauptton von 1133 Hertz|
 triangel|LatinTriangle.ogg|0|16|Triangel mit gedämpften und offenen Schlägen|
 xylophon|Xylophone jingle.wav|0|5|Kurze Tonfolge auf dem Xylofon|
 kastagnetten|Legend (Leyenda) performed by Michael Laucke.flac|0|22|Isaac Albéniz: »Leyenda«, bearbeitet für Kastagnetten, Bass und Gitarre|Michael Laucke
-glasharmonika|Stars-GlassArmonica.ogg|0|20|»The Fixed Stars« auf der Glasharmonika|
+glasharmonika|Stars-GlassArmonica.ogg|2|20|»The Fixed Stars« auf der Glasharmonika|
 maultrommel|Lied - O du lieber Augustin - Wechselspieltechnik auf den Tönen A und E.wav|0|20|»O du lieber Augustin«, im Wechsel auf zwei Maultrommeln|Roland Bades
 harfe|Glissando Imprecision for 2 Harps.ogg|0|20|Kurzes Stück für zwei Harfen|
 oud|Samaii Hijaz Kar Kurdi (c. 1926).ogg|3|22|Samai, gespielt von Chahadé Saadé im Libanon um 1926|Chahadé Saadé (Oud), Odeon
@@ -53,7 +53,7 @@ mbira|Kalimba Nyamaropa (C Mixolydian mode).ogg|0|10|Kalimba in der Stimmung Nya
 valiha|Old Lullaby - Iny Hono Izy Ravorona - Take Him-Her With You O Bird (Bamboo Valiha).ogg|0|22|Altes Wiegenlied aus Madagaskar auf der Bambus-Valiha|
 sitar|Sitar clipping.ogg|0|15|Sitar|
 mridangam|Mridanga kalari Kollam4.ogg|5|20|Mridangam-Unterricht in Kerala|
-dhol|DHOL BEAT.wav|0|20|Johnny Kalsi spielt Dhol|
+dhol|DHOL BEAT.wav|0|11|Johnny Kalsi spielt Dhol|
 bansuri|Bansuri sample E bass.ogg|0|20|Tiefe Bansuri|Prithoo
 klangschale|Small tibetan singing bowl.ogg|0|20|Klangschale, angeschlagen und gerieben|
 guqin|PSLY clip.ogg|0|20|»Pingsha Luoyan« (Wildgänse landen auf der Sandbank)|
@@ -88,8 +88,8 @@ drumcomputer|808patterns 01.ogg|0|20|Rhythmen aus der Roland TR-808|
 charango|Charango - cuerdas al aire.ogg|0|10|Die leeren Saiten eines Charangos|
 okarina|Ocarinasample.ogg|0|20|Okarina|
 maracas|Maracas.ogg|0|8|Maracas|gemeinfrei, ohne Namensangabe
-claves|Clave pattern.ogg|0|10|Clave-Rhythmus|
-guiro|Guiro.ogg|0|8|Moderner Guiro aus Kunststoff|
+claves|Clave pattern.ogg|0|8|Clave-Rhythmus|
+guiro|Guiro.ogg|0|6.5|Moderner Guiro aus Kunststoff|
 bongos|Bongo sound.wav|0|6|Bongos im Cumbia-Rhythmus|
 berimbau|Toque-de-angola.ogg|0|18|Rhythmus »Angola« auf dem Berimbau|
 bandoneon|Bandoneón.ogg|0|18|Bandoneon|
@@ -126,7 +126,7 @@ country|SallieJohnson&BillyInTheLowground.ogg|3|22|Eck Robertson spielt zwei alt
 metal|Heavy rythmic pattern audio.ogg|0|7|Riff im Stil des Heavy Metal|
 soul-funk|Room reverb effect in a mix - longer funk example.ogg|0|20|Funk-Beispiel, erst trocken, dann mit Hall|
 disco-house|909 house pattern.ogg|0|9|House-Rhythmus aus der Roland TR-909|
-hip-hop|Cloud rap beat.ogg|0|12|Vier Takte Begleitung für Rap, ohne Stimme|
+hip-hop|Cloud rap beat.ogg|0|10|Vier Takte Begleitung für Rap, ohne Stimme|
 reggae|LIVE DRUMS Reggae One-drop-half-time-pattern.ogg|0|20|Nur das Schlagzeug: Der Rhythmus heißt One Drop|
 capoeira-musik|Santa maria.ogg|0|20|Rhythmus »Santa Maria« auf drei Berimbaus|
 huayno|04 Peras peras.wav|0|20|Alejandro Huaman Quispe spielt die Harfe aus Cusco|
