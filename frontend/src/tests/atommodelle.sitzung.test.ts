@@ -13,12 +13,15 @@ describe("Atommodelle: Stand für die Sitzung", () => {
     s = atomEreignis(s, { art: "element", z: 5, name: "Bor" });
     s = atomEreignis(s, { art: "versuch", text: "Reaktion: Knallgas (2 H₂ + O₂ → 2 H₂O)" });
 
+    s = atomEreignis(s, { art: "reiter", id: "gitter" });
+    s = atomEreignis(s, { art: "versuch", text: "Lösen: Kochsalz, ganz gelöst" });
+
     expect(s.molekuele).toEqual(["H₂O"]);
     const a = atomAnsicht();
     const wert = (id: string) => (a.spalten.find(x => x.id === id) as { wert: (d: never) => unknown }).wert(s as never);
     expect(wert("molekuele")).toBe(1);
     expect(wert("elemente")).toBe(1);
-    expect(wert("versuche")).toBe(1);
+    expect(wert("versuche")).toBe(2);
     expect(a.geschafft!(s as never, "lewis")).toBe(true);
     expect(a.geschafft!(s as never, "teilchen")).toBe(false);
     const log = a.log!(s as never) as LogEintrag[];
@@ -30,6 +33,8 @@ describe("Atommodelle: Stand für die Sitzung", () => {
       "⚛️ Reiter »Atommodelle«",
       "⚛️ Atommodell: Bor",
       "🧊 Reaktion: Knallgas (2 H₂ + O₂ → 2 H₂O)",
+      "🧱 Reiter »Gitter«",
+      "🧱 Lösen: Kochsalz, ganz gelöst",
     ]);
     expect(log[1].ok).toBe(true);
   });

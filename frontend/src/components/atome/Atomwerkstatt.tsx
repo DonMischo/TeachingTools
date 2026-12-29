@@ -1,11 +1,12 @@
 "use client";
 /**
  * Die Simulation »Atommodelle« als eigene Werkstatt — ohne das große
- * Periodensystem daneben. Vier Reiter:
+ * Periodensystem daneben. Fünf Reiter:
  *  - Atommodelle: die fünf Modelle an einem Element, gewählt im Mini-Raster.
  *  - Verbindungen: das Bindungslabor (Schalenbild, Übertragung, Valenzstriche).
  *  - Lewis-Labor: Symbole zusammenschieben, die Elektronen binden von selbst.
- *  - Teilchenmodell: Temperatur, Aggregatzustände, Mischen, Reaktionen.
+ *  - Teilchenmodell: Temperatur, Aggregatzustände, Anziehung, Mischen, Reaktionen.
+ *  - Gitter: Metall und Kochsalz verschieben, Legierungen, Strom; Salz löst sich in Wasser.
  *
  * Die ersten beiden Reiter sind dieselben Bauteile wie im Reiter
  * »Atommodelle« des Periodensystems; dort bleibt alles, wie es war.
@@ -15,18 +16,20 @@ import { KATEGORIEN, PSE, pseNummer, suche, type PseElement } from "@/lib/pse/el
 import Atommodelle from "@/components/pse/Atommodelle";
 import LewisLabor from "./LewisLabor";
 import Teilchenmodell from "./Teilchenmodell";
+import Gitter from "./Gitter";
 import { SimKopf } from "@/components/SimKopf";
 import { useSimStand } from "@/hooks/useSimStand";
 import { atomEreignis, leererAtomStand, type AtomEreignis } from "@/lib/atome/sitzung";
 import { useLexiOrt } from "@/components/begleiterin/useLexiOrt";
 
-type Reiter = "atom" | "bindung" | "lewis" | "teilchen";
+type Reiter = "atom" | "bindung" | "lewis" | "teilchen" | "gitter";
 
 export const REITER: [Reiter, string, string][] = [
   ["atom", "⚛️ Atommodelle", "Fünf Modelle nacheinander — jedes erklärt mehr als das vorige. Element im kleinen Raster wählen."],
   ["bindung", "🔗 Verbindungen", "Bis zu acht Atome zusammenstecken: die gemeinsamen Elektronenpaare laufen um beide Kerne."],
   ["lewis", "🧲 Lewis-Labor", "Elementsymbole mit ihren Außenelektronen zusammenschieben — die einzelnen Elektronen ziehen sich an wie Magnete und werden zu Bindungen."],
-  ["teilchen", "🧊 Teilchenmodell", "Temperatur einstellen und zusehen: fest, flüssig, gasförmig — dazu Mischen, Lösen und Reaktionen."],
+  ["teilchen", "🧊 Teilchenmodell", "Temperatur einstellen und zusehen: fest, flüssig, gasförmig — dazu Anziehung, Mischen und Reaktionen."],
+  ["gitter", "🧱 Gitter", "Metall lässt sich biegen, Salz zerspringt: warum? Dazu Legierungen, Strom im Draht und Salz, das sich in Wasser löst, bis die Lampe leuchtet."],
 ];
 
 /** Ein kleines Periodensystem nur zum Auswählen. */
@@ -95,6 +98,7 @@ export default function Atomwerkstatt({ action }: { action?: ReactNode }) {
       )}
       {reiter === "lewis" && <LewisLabor onEreignis={melde} />}
       {reiter === "teilchen" && <Teilchenmodell onVersuch={versuch} />}
+      {reiter === "gitter" && <Gitter onVersuch={versuch} />}
     </div>
   );
 }

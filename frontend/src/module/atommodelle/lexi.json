@@ -7,13 +7,13 @@
         {
           "id": "start",
           "titel": "Hallo!",
-          "text": "Hier siehst du, wie sich die Vorstellung vom Atom verändert hat und wie sich Atome zu Verbindungen zusammenfügen. Vier Blätter stehen oben.",
+          "text": "Hier siehst du, wie sich die Vorstellung vom Atom verändert hat und wie sich Atome zu Verbindungen zusammenfügen. Fünf Blätter stehen oben.",
           "achte": "Jedes Blatt hat einen eigenen Rundgang. Du findest ihn, wenn du mich anklickst."
         },
         {
           "id": "reihenfolge",
           "titel": "Eine gute Reihenfolge",
-          "text": "Fang mit »Atommodelle« an, dort siehst du die fünf Modelle nacheinander. Danach passen »Verbindungen«, das »Lewis-Labor« und das »Teilchenmodell« dazu.",
+          "text": "Fang mit »Atommodelle« an, dort siehst du die fünf Modelle nacheinander. Danach passen »Verbindungen«, das »Lewis-Labor«, das »Teilchenmodell« und das »Gitter« dazu.",
           "achte": "Wie stellst du dir ein Atom vor? Skizziere es kurz, und vergleiche deine Skizze nachher mit den fünf Modellen."
         }
       ]
@@ -126,7 +126,7 @@
           "id": "start",
           "titel": "Teilchen in Bewegung",
           "text": "Hier siehst du Stoffe als Teilchen. Die Temperatur bestimmt, wie heftig sich die Teilchen bewegen. Oben wählst du, was du untersuchst.",
-          "achte": "Die Knöpfe oben heißen »Aggregatzustände«, »Mischen«, »Trennen«, »Diffusion & Osmose« und »Reaktion«. Welcher ist gerade eingeschaltet?"
+          "achte": "Die Knöpfe oben heißen »Aggregatzustände«, »Anziehung«, »Mischen«, »Trennen«, »Diffusion & Osmose« und »Reaktion«. Welcher ist gerade eingeschaltet?"
         },
         {
           "id": "zustand",
@@ -141,6 +141,12 @@
           "achte": "Stell »♨️ 100 °C« ein, dann »🔥 1000 °C«. Was passiert mit den Zahlen bei »flüssig« und »gasförmig«?"
         },
         {
+          "id": "anziehung",
+          "titel": "Was Moleküle zusammenhält",
+          "text": "Im Modus »Anziehung« siehst du zwei Moleküle ganz nah. Ihre Elektronenwolken schwanken, und für einen Augenblick ziehen sie sich an.",
+          "achte": "Wähle »🎾 Gleiche Formel« und vergleiche Pentan mit Neopentan. An wie vielen Stellen berühren sie sich, und welches siedet höher?"
+        },
+        {
           "id": "mischen",
           "titel": "Trennwand ziehen",
           "text": "Im Modus »Mischen« hält eine Trennwand zwei Stoffe auseinander. Ziehst du sie heraus, mischen sie sich, wenn sie zusammenpassen.",
@@ -151,6 +157,43 @@
           "titel": "Reaktion zünden",
           "text": "Im Modus »Reaktion« verbinden sich Teilchen zu neuen Stoffen. Mit »🔥 Funke« zündest du die Reaktion an.",
           "achte": "Notiere die Zahlen in der Atomliste unter der Tabelle, bevor du »🔥 Funke« drückst. Vergleiche sie danach. Ist ein Atom verschwunden oder dazugekommen?"
+        }
+      ]
+    },
+    {
+      "id": "gitter",
+      "titel": "Metall biegt sich, Salz zerspringt",
+      "ort": "gitter",
+      "schritte": [
+        {
+          "id": "schieben",
+          "titel": "Zwei Gitter, eine Hand",
+          "text": "Links ist ein Metall: positive Atomrümpfe, dazwischen Elektronen, die allen gehören. Rechts ist Kochsalz: geladene Teilchen, immer abwechselnd plus und minus.",
+          "achte": "Was wird wohl passieren? Entscheide dich erst, dann klick auf »beide schieben«. Welche Ladungen stehen im Salz an der Bruchstelle übereinander?"
+        },
+        {
+          "id": "legierung",
+          "titel": "Fremde Atome",
+          "text": "Eine Legierung ist ein Metall mit fremden Atomen darin. Sie beulen die Schichten aus, darum rutschen diese schwerer.",
+          "achte": "Wähle »Bronze« und zieh den Regler für Zinn hin und her. Wie ändert sich die Kraft bis zum Rutschen, und wie die Leitfähigkeit?"
+        },
+        {
+          "id": "strom",
+          "titel": "Strom im Gitter",
+          "text": "Mit »⚡ Spannung« bekommen beide Gitter dieselbe Spannung.",
+          "achte": "Welche Lampe leuchtet, und welche Teilchen wandern? Stell danach 600 °C ein. Wie ändert sich die Leitfähigkeit?"
+        },
+        {
+          "id": "loesen",
+          "titel": "Salz in Wasser",
+          "text": "Auf dem Blatt »🧂 Salz in Wasser« liegt trockenes Salz zwischen zwei Elektroden. Die Lampe bleibt dunkel, weil jedes Ion an seinem Platz sitzt.",
+          "achte": "Klick auf »💧 Wasser dazu« und schau auf ein Na⁺ und ein Cl⁻. Welche Seite dreht das Wasser jeweils zum Ion?"
+        },
+        {
+          "id": "gegenprobe",
+          "titel": "Die Gegenprobe",
+          "text": "Auch Zucker löst sich in Wasser.",
+          "achte": "Wähle »🍬 Zucker« und gib Wasser dazu. Was macht die Lampe, und was fehlt den Zuckermolekülen, das die Salzteilchen haben?"
         }
       ]
     }

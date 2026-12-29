@@ -74,6 +74,8 @@ export const REGISTER: WerkzeugQuellen[] = [
       { quelle: "Periodic Table of Elements (PubChem)", urheber: "National Center for Biotechnology Information (NCBI), NLM",
         lizenz: "gemeinfrei (Werk der US-Regierung)", url: "https://pubchem.ncbi.nlm.nih.gov/periodic-table/",
         verwendung: "Elektronenkonfiguration und Atommassen (src/lib/pse/daten.json) — daraus Schalen, Orbitale und Neutronenzahl" },
+      { quelle: "Computational Chemistry Comparison and Benchmark Database (CCCBDB)", urheber: "NIST", lizenz: "Zahlenwerte", url: "https://cccbdb.nist.gov/",
+        verwendung: "gemessene Bindungswinkel im Lewis-Labor und im Teilchenmodell (src/lib/pse/winkel.ts)" },
     ],
   },
   {

@@ -1,12 +1,12 @@
 /**
- * Die eigene Simulation »Atommodelle«: alle vier Reiter lassen sich öffnen.
+ * Die eigene Simulation »Atommodelle«: alle fünf Reiter lassen sich öffnen.
  */
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import Atomwerkstatt from "@/components/atome/Atomwerkstatt";
 
 describe("Atomwerkstatt", { timeout: 40_000 }, () => {
-  it("zeigt die vier Reiter mit ihrem Inhalt", () => {
+  it("zeigt die fünf Reiter mit ihrem Inhalt", () => {
     render(<Atomwerkstatt />);
     // Start: Atommodelle mit Bor und kleinem Raster.
     expect(screen.getByText(/Bor — /)).toBeTruthy();
@@ -33,5 +33,21 @@ describe("Atomwerkstatt", { timeout: 40_000 }, () => {
     expect(screen.getByText(/Pegel links/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /Reaktion/ }));
     expect(screen.getByText("2 H₂ + O₂ → 2 H₂O")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Zusammenhalt/ }));
+    expect(screen.getAllByText("Van-der-Waals-Kräfte").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: /Von nah ansehen/ }));
+    expect(screen.getByRole("img", { name: /Zwei Moleküle Pentan/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Drei Kräfte/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Ethanol/ }));
+    expect(screen.getByText(/C₂H₅OH · 26 Elektronen · Wasserstoffbrücke/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /Gitter/ }));
+    expect(screen.getByRole("img", { name: /Metallgitter Kupfer/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Bronze" }));
+    expect(screen.getByLabelText("Anteil Zinn")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "🧂 Salz in Wasser" }));
+    expect(screen.getByText(/Trockenes Salz berührt beide Elektroden/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Wasser dazu/ }));
+    expect(screen.getByRole("img", { name: /Kochsalz in Wasser/ })).toBeTruthy();
   });
 });

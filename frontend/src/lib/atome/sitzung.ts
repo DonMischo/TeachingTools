@@ -2,7 +2,8 @@
  * »Atommodelle« (Atomwerkstatt) in Dashboard und Auswertung (siehe lib/sitzung/typen.ts).
  * Ohne Richtig/Falsch: gemeldet wird, welche Moleküle im Lewis-Labor selbst
  * fertig gebaut wurden (alle Oktette/Duette voll), welche Elemente als
- * Atommodell angesehen und welche Versuche im Teilchenmodell geöffnet wurden.
+ * Atommodell angesehen und welche Versuche im Teilchenmodell und am Gitter
+ * geöffnet wurden.
  */
 import { liste, type LogEintrag, type SitzungAnsicht } from "@/lib/sitzung/typen";
 import { mitLog, type MitLog } from "@/hooks/useSimStand";
@@ -12,6 +13,7 @@ export const ATOM_REITER = [
   { id: "bindung", titel: "Verbindungen", icon: "🔗" },
   { id: "lewis", titel: "Lewis-Labor", icon: "🧲" },
   { id: "teilchen", titel: "Teilchenmodell", icon: "🧊" },
+  { id: "gitter", titel: "Gitter", icon: "🧱" },
 ] as const;
 
 export type AtomEreignis =
@@ -28,7 +30,7 @@ export interface AtomStand extends MitLog {
   elemente: number[];
   /** Selbst gebaute Moleküle (Summenformeln) */
   molekuele: string[];
-  /** Geöffnete Versuche im Teilchenmodell */
+  /** Geöffnete Versuche im Teilchenmodell und am Gitter */
   versuche: string[];
 }
 
@@ -53,7 +55,7 @@ export function atomEreignis(s: AtomStand, e: AtomEreignis): AtomStand {
     case "vorlage":
       return einmal(s, `📋 Vorlage ${e.label} eingesetzt`);
     case "versuch":
-      return einmal({ ...s, versuche: dazu(s.versuche, e.text) as string[] }, `🧊 ${e.text}`);
+      return einmal({ ...s, versuche: dazu(s.versuche, e.text) as string[] }, `${/^(Gitter|Lösen)/.test(e.text) ? "🧱" : "🧊"} ${e.text}`);
   }
 }
 
@@ -62,7 +64,7 @@ export function atomAnsicht(): SitzungAnsicht {
     spalten: [
       { id: "molekuele", titel: "Selbst gebaute Moleküle", icon: "🧲", art: "zahl", wert: d => liste(d, "molekuele").length },
       { id: "elemente", titel: "Angesehene Atommodelle", icon: "⚛️", art: "zahl", wert: d => liste(d, "elemente").length },
-      { id: "versuche", titel: "Versuche im Teilchenmodell", icon: "🧊", art: "zahl", wert: d => liste(d, "versuche").length },
+      { id: "versuche", titel: "Versuche mit Teilchen und Gittern", icon: "🧊", art: "zahl", wert: d => liste(d, "versuche").length },
       { id: "liste", titel: "Gebaute Moleküle", art: "text", wert: d => (liste(d, "molekuele") as string[]).join(", ") || null },
     ],
     aufgaben: ATOM_REITER.map(r => ({ id: r.id, titel: r.titel, icon: r.icon })),

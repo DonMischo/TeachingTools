@@ -8,8 +8,8 @@
  * ein Strich am Symbol. Zwei Striche sind eine Doppelbindung, drei eine
  * Dreifachbindung.
  *
- * Gezeichnet wird aus denselben Plätzen wie das Schalenbild, nur enger — die
- * Winkel sind schematisch, nicht gemessen.
+ * Gezeichnet wird aus denselben Plätzen wie das Schalenbild, nur enger; die
+ * Regeln für die Winkel stehen in lib/pse/winkel.ts.
  */
 import { bindungsrichtungen, freiePlaetze, type Verbindung } from "@/lib/pse/bindung";
 

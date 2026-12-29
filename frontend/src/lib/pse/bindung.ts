@@ -10,14 +10,14 @@
  * sechs Elektronen. Dieser Elektronenmangel fällt in der Rechnung sofort auf,
  * und darum steht er auch in den Hinweisen.
  *
- * Was hier nicht steht: die echten Bindungswinkel. Die Atome werden gleichmäßig
- * um das Zentralatom gelegt (bei zwei Nachbarn und freien Paaren gewinkelt) —
- * das ist das Bild aus dem Heft, nicht die Geometrie. Die gibt es im
- * Strukturformelzeichner in 3D.
+ * Die Winkel kommen aus `winkel.ts`: wo das Molekül wirklich eben ist, stimmen
+ * sie (Wasser 104,5°, CO₂ 180°). Methan und Ammoniak sind räumlich, ihr Bild
+ * ist eine Projektion. Die echte Form in 3D zeigt der Strukturformelzeichner.
  */
 import { bindigkeit, madelung, orbitale, schalen } from "./atommodell";
 import { pseElement, type PseElement } from "./elemente";
 import { sub } from "@/lib/chemie";
+import { zielLuecken, type Nachbar } from "./winkel";
 
 export type BindungsAtom = {
   e: PseElement;
@@ -128,18 +128,21 @@ function zentrumVon(atome: PseElement[]): number {
   return best;
 }
 
-/** Gleichmäßig im Kreis; bei zwei Nachbarn und freien Paaren gewinkelt. */
-function plaetze(anzahl: number, gewinkelt: boolean): { x: number; y: number }[] {
-  if (anzahl === 2) {
-    // Wie beim Wasser drücken freie Paare die Nachbarn zusammen; ohne sie
-    // liegen sie einander gegenüber (CO₂ ist gestreckt).
-    return gewinkelt
-      ? [-52, 52].map(g => ({ x: Math.sin((g * Math.PI) / 180), y: Math.cos((g * Math.PI) / 180) }))
-      : [{ x: -1, y: 0 }, { x: 1, y: 0 }];
-  }
-  return Array.from({ length: anzahl }, (_, i) => {
-    const w = (i / anzahl) * 2 * Math.PI - Math.PI / 2;
-    return { x: Math.cos(w), y: Math.sin(w) };
+/**
+ * Die Plätze der Nachbarn ums Zentralatom, mit den Winkeln aus `winkel.ts`.
+ * Freie Paare drücken die Nachbarn zusammen und liegen im Bild oben: so sieht
+ * man beim Ammoniak, dass es anders gebaut ist als Bortrifluorid.
+ */
+function plaetze(zentrum: string, nachbarn: Nachbar[], freiePaare: number): { x: number; y: number }[] {
+  const luecken = zielLuecken(zentrum, nachbarn, freiePaare);
+  const spanne = luecken.slice(0, -1).reduce((s, x) => s + x, 0);
+  // Mit freien Paaren symmetrisch nach unten, sonst das erste Atom oben bzw. links.
+  let w = freiePaare > 0 && nachbarn.length <= 3 ? 90 + spanne / 2 : nachbarn.length === 2 ? 180 : -90;
+  const dreh = freiePaare > 0 && nachbarn.length <= 3 ? -1 : 1;
+  return nachbarn.map((_, i) => {
+    const g = (w * Math.PI) / 180;
+    w += dreh * luecken[i];
+    return { x: Math.cos(g), y: Math.sin(g) };
   });
 }
 
@@ -185,7 +188,7 @@ export function baue(symbole: string[]): Verbindung {
     for (const i of partner) bindungen.push({ a: zentrum, b: i, grad: grade.get(i)! });
     // Plätze: Zentrum in die Mitte, die Nachbarn ringsum.
     const eigen = valenzVon(z) - partner.reduce((s, i) => s + grade.get(i)!, 0);
-    const ring = plaetze(nachbarn.length, eigen >= 2);
+    const ring = plaetze(z.symbol, nachbarn.map(i => ({ symbol: atome[i].symbol, grad: grade.get(i) ?? 0 })), Math.floor(Math.max(0, eigen) / 2));
     orte = atome.map(() => ({ x: 0, y: 0 }));
     nachbarn.forEach((i, k) => { orte[i] = ring[k]; });
     if (bindigkeit(z) < partner.length) {

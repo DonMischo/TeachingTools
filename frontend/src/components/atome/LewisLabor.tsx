@@ -10,11 +10,12 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  BAUSAETZE, entferne, freierPlatz, fuegeHinzu, fuegeMolekuelEin, LABOR_ATOME, molekuele, MOLEKUELE,
+  BAUSAETZE, dipol, entferne, freierPlatz, fuegeHinzu, fuegeMolekuelEin, LABOR_ATOME, molekuele, MOLEKUELE,
   neuesLabor, schritt, teilladungen, elektronenUm, type Ereignis, type LewisLabor as Labor, type Molekuel,
   type Vorlage,
 } from "@/lib/atome/lewis";
 import { summenformel } from "@/lib/pse/bindung";
+import { PROJEKTION_TEXT } from "@/lib/pse/winkel";
 import type { AtomEreignis } from "@/lib/atome/sitzung";
 
 const W = 900, H = 520;
@@ -227,8 +228,24 @@ export default function LewisLabor({ onEreignis }: { onEreignis?: (e: AtomEreign
         ctx.globalAlpha = 1;
       }
 
-      // Die Symbole mit Hof in ihrer Farbe, Elektronenzähler und Teilladung.
+      // Dipolpfeil je Molekül, hinter den Symbolen: von δ+ nach δ−. Heben sich die
+      // Teilladungen auf (CO₂), gibt es keinen.
       const q = o.polar ? teilladungen(L) : null;
+      if (q) for (const m of molekuele(L)) {
+        const p = m.atome.length > 1 ? dipol(L, m.atome, q) : null;
+        if (!p) continue;
+        const l = Math.hypot(p.dx, p.dy), ux = p.dx / l, uy = p.dy / l, halb = 34 + 14 * Math.min(2, p.betrag);
+        const x1 = p.x + ux * halb, y1 = p.y + uy * halb, x0 = p.x - ux * halb, y0 = p.y - uy * halb;
+        ctx.save();
+        ctx.globalAlpha = 0.38; ctx.strokeStyle = ctx.fillStyle = KONTAKT_FARBE.dipol; ctx.lineWidth = 9; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * 14, y1 - uy * 14); ctx.stroke();
+        // Querstrich am positiven Ende, wie in der Schreibweise der Chemie.
+        ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x0 + ux * 8 - uy * 12, y0 + uy * 8 + ux * 12); ctx.lineTo(x0 + ux * 8 + uy * 12, y0 + uy * 8 - ux * 12); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - ux * 22 - uy * 13, y1 - uy * 22 + ux * 13); ctx.lineTo(x1 - ux * 22 + uy * 13, y1 - uy * 22 - ux * 13); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      // Die Symbole mit Hof in ihrer Farbe, Elektronenzähler und Teilladung.
       const voll = L.atome.length > 24;
       for (const A of L.atome) {
         const zahl = elektronenUm(L, A), fertig = zahl === A.ziel;
@@ -488,9 +505,10 @@ export default function LewisLabor({ onEreignis }: { onEreignis?: (e: AtomEreign
         <p className="text-xs text-muted">
           Die Zahl unter dem Symbol zählt die eigenen Außenelektronen plus je eins vom Partner pro Bindung —
           ein bindendes Paar gehört beiden. {polar
-            ? "δ+ und δ− entstehen, wo die Elektronegativität der Partner um mindestens 0,5 verschieden ist: das Paar rückt zum stärker ziehenden Atom."
+            ? "δ+ und δ− entstehen, wo die Elektronegativität der Partner um mindestens 0,5 verschieden ist: das Paar rückt zum stärker ziehenden Atom. Der lila Pfeil zeigt den Dipol des ganzen Moleküls, von δ+ nach δ−. Fehlt er, heben sich die Teilladungen auf, wie beim gestreckten CO₂."
             : "Gepaarte Elektronen (freie Paare) binden nicht; sie weichen den Bindungen nur aus."}
         </p>
+        <p className="text-xs text-muted"><strong className="text-fg">Zu den Winkeln:</strong> {PROJEKTION_TEXT}</p>
       </div>
     </div>
   );

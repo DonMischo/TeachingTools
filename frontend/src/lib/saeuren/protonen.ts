@@ -70,7 +70,7 @@ export function anteilText(x: number): string {
 }
 
 export type LoesId = Extract<StoffId, "hcl" | "h2so4" | "essig" | "naoh" | "caoh2" | "nh3"> | "nacl" | "zucker";
-export type Helligkeit = "hell" | "schwach" | "aus";
+export { glut, helligkeit, type Helligkeit } from "@/lib/bausteine/leitfaehigkeit";
 
 /** Konzentration im Becherglas in mol/L (Kalkwasser ist bei 0,02 mol/L gesättigt). */
 export const konzentration = (id: LoesId) => (id === "caoh2" ? 0.02 : 0.1);
@@ -81,10 +81,3 @@ export function leitwert(id: LoesId): number {
   if (id === "zucker") return leitfaehigkeit(topf(100));
   return leitfaehigkeit(topf(100, id, konzentration(id)));
 }
-
-/** 0 … 1, Wurzel-Skala, damit auch schwache Säuren sichtbar glimmen. */
-export function glut(k: number): number {
-  const g = Math.sqrt(Math.min(1, k / 50));
-  return g < 0.03 ? 0 : g;
-}
-export const helligkeit = (g: number): Helligkeit => (g >= 0.35 ? "hell" : g > 0 ? "schwach" : "aus");

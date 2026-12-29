@@ -12,6 +12,7 @@
  */
 import { pseElement } from "@/lib/pse/elemente";
 import { ATOMFARBE, formelGesetzt, NAMEN, summenformel } from "@/lib/pse/bindung";
+import { zielLuecken } from "@/lib/pse/winkel";
 
 /** Die Elemente, die das Labor anbietet — Hauptgruppen, wie im Unterricht. */
 export const LABOR_ATOME = ["H", "C", "N", "O", "F", "Cl", "Br", "I", "S", "P", "B", "Si", "He", "Ne"];
@@ -275,27 +276,6 @@ export function schritt(lab: LewisLabor, dt: number, zufall: () => number = Math
     if (lab.bindungen.find(x => (x.a === b.a && x.b === b.b) || (x.a === b.b && x.b === b.a)) !== b) continue;
     schiebe(A, B, Math.max(-1400, Math.min(1400, 45 * (abstand(A, B) - L_BIND))));
   }
-  for (const z of zug) schiebe(atom.get(z.a)!, atom.get(z.b)!, 320 * z.t);
-  for (let i = 0; i < lab.atome.length; i++) for (let j = i + 1; j < lab.atome.length; j++) {
-    const A = lab.atome[i], B = lab.atome[j];
-    const d = Math.max(8, abstand(A, B));
-    if (d < 52) schiebe(A, B, -60 * (52 - d));
-    // Zwei Nachbarn desselben Atoms spreizen sich — so entsteht das Bild.
-    const gemeinsam = [...nachbarn.get(A.id)!].some(n => nachbarn.get(B.id)!.has(n));
-    if (gemeinsam) schiebe(A, B, -Math.min(800, 5e5 / (d * d)));
-  }
-  // Freie Paare stoßen die gebundenen Nachbarn weg (wie beim Wasser).
-  for (const g of lab.gruppen) {
-    const A = atom.get(g.atom)!;
-    const px = A.x + L_BIND * Math.cos(g.winkel), py = A.y + L_BIND * Math.sin(g.winkel);
-    for (const n of nachbarn.get(A.id)!) {
-      const B = atom.get(n)!;
-      const dx = B.x - px, dy = B.y - py, d = Math.max(10, Math.hypot(dx, dy));
-      const f = Math.min(800, 4e5 / (d * d));
-      const fb = kraft.get(B.id)!;
-      fb.x += dx / d * f; fb.y += dy / d * f;
-    }
-  }
   // Zu welchem Molekül gehört ein Atom?
   const molId = new Map<number, number>();
   for (const A of lab.atome) {
@@ -307,11 +287,65 @@ export function schritt(lab: LewisLabor, dt: number, zufall: () => number = Math
       for (const n of nachbarn.get(id)!) if (!molId.has(n)) { molId.set(n, A.id); stapel.push(n); }
     }
   }
-
+  for (const z of zug) schiebe(atom.get(z.a)!, atom.get(z.b)!, 320 * z.t);
+  // Hat ein Atom alle Bindungen, gelten die echten Winkel (lib/pse/winkel.ts).
+  // Eine Winkelfeder drückt quer zur Bindung und stützt sich am mittleren Atom
+  // ab: Kraft und Drehmoment heben sich auf, das Molekül treibt nicht davon.
+  const fertig = new Set<number>();
+  for (const A of lab.atome) {
+    const ids = [...nachbarn.get(A.id)!];
+    if (ids.length < 2 || einzelne(A.id).length) continue;
+    fertig.add(A.id);
+    const ring = ids.map(id => {
+      const B = atom.get(id)!;
+      return { B, w: Math.atan2(B.y - A.y, B.x - A.x), grad: grad(lab, A.id, id), symbol: B.symbol };
+    }).sort((p, q) => p.w - q.w);
+    const ist = ring.map((p, i) => (i + 1 < ring.length ? ring[i + 1].w : ring[0].w + 2 * Math.PI) - p.w);
+    const paare = lab.gruppen.filter(g => g.atom === A.id && g.el.length === 2).length;
+    const soll = zielLuecken(A.symbol, ring, paare, ist.indexOf(Math.max(...ist)));
+    ring.forEach((p, i) => {
+      const f = Math.max(-1500, Math.min(1500, 2500 * ((soll[i] * Math.PI) / 180 - ist[i])));
+      // Zu eng: p dreht zurück, der nächste vor.
+      for (const [q, m] of [[p, -f], [ring[(i + 1) % ring.length], f]] as const) {
+        const hebel = L_BIND / Math.max(20, abstand(A, q.B));
+        const x = -Math.sin(q.w) * m * hebel, y = Math.cos(q.w) * m * hebel;
+        const fq = kraft.get(q.B.id)!, fa = kraft.get(A.id)!;
+        fq.x += x; fq.y += y; fa.x -= x; fa.y -= y;
+      }
+    });
+  }
+  for (let i = 0; i < lab.atome.length; i++) for (let j = i + 1; j < lab.atome.length; j++) {
+    const A = lab.atome[i], B = lab.atome[j];
+    const d = Math.max(8, abstand(A, B));
+    // Im selben Molekül dürfen sich zwei H näher kommen, sonst verbiegt es sich.
+    const nah = molId.get(A.id) === molId.get(B.id) ? 40 : 52;
+    if (d < nah) schiebe(A, B, -60 * (nah - d));
+    // Zwei Nachbarn eines noch unfertigen Atoms spreizen sich.
+    const gemeinsam = [...nachbarn.get(A.id)!].some(n => !fertig.has(n) && nachbarn.get(B.id)!.has(n));
+    if (gemeinsam) schiebe(A, B, -Math.min(800, 5e5 / (d * d)));
+  }
+  // An unfertigen Atomen stoßen die übrigen Elektronen die Nachbarn weg.
+  for (const g of lab.gruppen) {
+    const A = atom.get(g.atom)!;
+    if (fertig.has(A.id) || nachbarn.get(A.id)!.size < 2) continue;
+    const px = A.x + L_BIND * Math.cos(g.winkel), py = A.y + L_BIND * Math.sin(g.winkel);
+    for (const n of nachbarn.get(A.id)!) {
+      const B = atom.get(n)!;
+      const dx = B.x - px, dy = B.y - py, d = Math.max(10, Math.hypot(dx, dy));
+      const f = Math.min(800, 4e5 / (d * d));
+      const fa = kraft.get(A.id)!, fb = kraft.get(B.id)!;
+      fb.x += dx / d * f; fb.y += dy / d * f;
+      fa.x -= dx / d * f; fa.y -= dy / d * f;
+    }
+  }
   // Zwischen den Molekülen: Wasserstoffbrücken, Dipol-Dipol, Van der Waals.
   lab.kontakte = [];
   if (lab.optionen.zwischen) {
     const q = teilladungen(lab);
+    // Dipol-Dipol nur zwischen Molekülen, die als Ganzes ein Dipol sind — CO₂ ist keiner.
+    const teile = new Map<number, number[]>();
+    for (const [id, m] of molId) teile.set(m, [...(teile.get(m) ?? []), id]);
+    const istDipol = new Map([...teile].map(([m, ids]) => [m, !!dipol(lab, ids, q)]));
     const spender = (A: LAtom) => A.symbol === "H" && [...nachbarn.get(A.id)!].some(n => STARK.has(atom.get(n)!.symbol));
     const nimmt = (X: LAtom) => STARK.has(X.symbol) && lab.gruppen.some(g => g.atom === X.id && g.el.length === 2);
     const bruecke = new Map<number, number>();
@@ -339,7 +373,7 @@ export function schritt(lab: LewisLabor, dt: number, zufall: () => number = Math
       if (d < 56) schiebe(A, B, -150 * (56 - d));
       const nah = 1 - d / 130;
       const qa = q.get(A.id) ?? 0, qb = q.get(B.id) ?? 0;
-      if (Math.abs(qa) >= 0.4 && Math.abs(qb) >= 0.4) {
+      if (Math.abs(qa) >= 0.4 && Math.abs(qb) >= 0.4 && istDipol.get(molId.get(A.id)!) && istDipol.get(molId.get(B.id)!)) {
         // Ungleiche Teilladungen ziehen sich an, gleiche stoßen sich ab.
         const f = -klemme(qa) * klemme(qb) * 60 * nah;
         schiebe(A, B, f);
@@ -512,6 +546,21 @@ export function teilladungen(lab: LewisLabor): Map<number, number> {
   return q;
 }
 
+/**
+ * Das Dipolmoment eines Moleküls: Summe aus Teilladung mal Ort. Der Pfeil zeigt
+ * von δ+ nach δ− (Schreibweise der Chemie), (x, y) ist die Mitte des Moleküls.
+ * null, wenn sich die Teilladungen aufheben (CO₂) oder keine da sind (CH₄).
+ */
+export function dipol(lab: LewisLabor, ids: number[], q = teilladungen(lab)): { x: number; y: number; dx: number; dy: number; betrag: number } | null {
+  const atome = lab.atome.filter(a => ids.includes(a.id));
+  let x = 0, y = 0, dx = 0, dy = 0;
+  for (const a of atome) { x += a.x / atome.length; y += a.y / atome.length; }
+  for (const a of atome) { const l = q.get(a.id) ?? 0; dx -= l * (a.x - x); dy -= l * (a.y - y); }
+  const betrag = Math.hypot(dx, dy) / L_BIND;
+  // Kleine Reste kommen vom Zittern, nicht vom Bau des Moleküls.
+  return betrag < 0.25 ? null : { x, y, dx: dx / L_BIND, dy: dy / L_BIND, betrag };
+}
+
 /** Ein fertiges Molekül: Atome in Bindungslängen, Bindungen mit Grad. */
 export type Vorlage = {
   label: string; name: string; gruppe: "Anorganisch" | "Organisch";
@@ -521,62 +570,64 @@ export type Vorlage = {
   bindungen: [number, number, number][];
 };
 
-/** Kohlenstoffkette mit allen H, waagerecht. */
-function kette(n: number): Pick<Vorlage, "atome" | "bindungen"> {
+/**
+ * Ein Molekül als Baum: je Atom das Symbol, der Nachbar, an dem es hängt, die
+ * Richtung dorthin in Grad (0 = rechts, 90 = unten) und der Bindungsgrad.
+ * So stehen die Winkel (Regeln in lib/pse/winkel.ts) direkt da.
+ */
+type Ast = [symbol: string, an?: number, richtung?: number, grad?: number];
+function baum(aeste: Ast[]): Pick<Vorlage, "atome" | "bindungen"> {
   const atome: [string, number, number][] = [];
   const bindungen: [number, number, number][] = [];
-  for (let i = 0; i < n; i++) atome.push(["C", i - (n - 1) / 2, 0]);
-  for (let i = 0; i + 1 < n; i++) bindungen.push([i, i + 1, 1]);
-  const h = (c: number, x: number, y: number) => { atome.push(["H", x, y]); bindungen.push([c, atome.length - 1, 1]); };
-  for (let i = 0; i < n; i++) {
-    const x = atome[i][1];
-    h(i, x, -1); h(i, x, 1);
-    if (i === 0) h(i, x - 1, 0);
-    if (i === n - 1) h(i, x + 1, 0);
-  }
-  return { atome, bindungen };
+  aeste.forEach(([s, an, richtung = 0, grad = 1], i) => {
+    if (an === undefined) { atome.push([s, 0, 0]); return; }
+    const w = (richtung * Math.PI) / 180;
+    atome.push([s, atome[an][1] + Math.cos(w), atome[an][2] + Math.sin(w)]);
+    bindungen.push([an, i, grad]);
+  });
+  const mx = atome.reduce((a, x) => a + x[1], 0) / atome.length, my = atome.reduce((a, x) => a + x[2], 0) / atome.length;
+  return { atome: atome.map(([s, x, y]) => [s, x - mx, y - my]), bindungen };
+}
+/** Die drei H einer CH₃-Gruppe an Atom `an`, das in Richtung `d` hängt: flach ein Kreuz. */
+const methyl = (an: number, d: number): Ast[] => [["H", an, d], ["H", an, d - 90], ["H", an, d + 90]];
+
+/** Kohlenstoffkette mit allen H, waagerecht. */
+function kette(n: number): Pick<Vorlage, "atome" | "bindungen"> {
+  const c = Array.from({ length: n }, (_, i): Ast => (i ? ["C", i - 1, 0] : ["C"]));
+  const h = c.flatMap((_, i): Ast[] => [["H", i, -90], ["H", i, 90]]);
+  return baum([...c, ...h, ["H", 0, 180], ["H", n - 1, 0]]);
 }
 
 export const MOLEKUELE: Vorlage[] = [
-  { label: "H₂O", name: "Wasser", gruppe: "Anorganisch", sdp: 100, atome: [["O", 0, 0], ["H", -0.8, 0.6], ["H", 0.8, 0.6]], bindungen: [[0, 1, 1], [0, 2, 1]] },
-  { label: "NH₃", name: "Ammoniak", gruppe: "Anorganisch", sdp: -33, atome: [["N", 0, 0], ["H", -0.95, 0.3], ["H", 0.95, 0.3], ["H", 0, 1]], bindungen: [[0, 1, 1], [0, 2, 1], [0, 3, 1]] },
-  { label: "HF", name: "Fluorwasserstoff", gruppe: "Anorganisch", sdp: 20, atome: [["F", 0, 0], ["H", 1, 0]], bindungen: [[0, 1, 1]] },
-  { label: "HCl", name: "Chlorwasserstoff", gruppe: "Anorganisch", sdp: -85, atome: [["Cl", 0, 0], ["H", 1, 0]], bindungen: [[0, 1, 1]] },
-  { label: "H₂S", name: "Schwefelwasserstoff", gruppe: "Anorganisch", sdp: -60, atome: [["S", 0, 0], ["H", -0.8, 0.6], ["H", 0.8, 0.6]], bindungen: [[0, 1, 1], [0, 2, 1]] },
-  { label: "CO₂", name: "Kohlenstoffdioxid", gruppe: "Anorganisch", sdp: -78, atome: [["C", 0, 0], ["O", -1, 0], ["O", 1, 0]], bindungen: [[0, 1, 2], [0, 2, 2]] },
-  { label: "N₂", name: "Stickstoff", gruppe: "Anorganisch", sdp: -196, atome: [["N", 0, 0], ["N", 1, 0]], bindungen: [[0, 1, 3]] },
-  { label: "O₂", name: "Sauerstoff", gruppe: "Anorganisch", sdp: -183, atome: [["O", 0, 0], ["O", 1, 0]], bindungen: [[0, 1, 2]] },
-  { label: "Cl₂", name: "Chlor", gruppe: "Anorganisch", sdp: -34, atome: [["Cl", 0, 0], ["Cl", 1, 0]], bindungen: [[0, 1, 1]] },
+  { label: "H₂O", name: "Wasser", gruppe: "Anorganisch", sdp: 100, ...baum([["O"], ["H", 0, 142.25], ["H", 0, 37.75]]) },
+  { label: "NH₃", name: "Ammoniak", gruppe: "Anorganisch", sdp: -33, ...baum([["N"], ["H", 0, 196.7], ["H", 0, -16.7], ["H", 0, 90]]) },
+  { label: "HF", name: "Fluorwasserstoff", gruppe: "Anorganisch", sdp: 20, ...baum([["F"], ["H", 0, 0]]) },
+  { label: "HCl", name: "Chlorwasserstoff", gruppe: "Anorganisch", sdp: -85, ...baum([["Cl"], ["H", 0, 0]]) },
+  { label: "H₂S", name: "Schwefelwasserstoff", gruppe: "Anorganisch", sdp: -60, ...baum([["S"], ["H", 0, 136.05], ["H", 0, 43.95]]) },
+  { label: "CO₂", name: "Kohlenstoffdioxid", gruppe: "Anorganisch", sdp: -78, ...baum([["C"], ["O", 0, 180, 2], ["O", 0, 0, 2]]) },
+  { label: "N₂", name: "Stickstoff", gruppe: "Anorganisch", sdp: -196, ...baum([["N"], ["N", 0, 0, 3]]) },
+  { label: "O₂", name: "Sauerstoff", gruppe: "Anorganisch", sdp: -183, ...baum([["O"], ["O", 0, 0, 2]]) },
+  { label: "Cl₂", name: "Chlor", gruppe: "Anorganisch", sdp: -34, ...baum([["Cl"], ["Cl", 0, 0]]) },
   { label: "CH₄", name: "Methan", gruppe: "Organisch", sdp: -162, ...kette(1) },
   { label: "C₂H₆", name: "Ethan", gruppe: "Organisch", sdp: -89, ...kette(2) },
   { label: "C₃H₈", name: "Propan", gruppe: "Organisch", sdp: -42, ...kette(3) },
   { label: "C₄H₁₀", name: "Butan", gruppe: "Organisch", sdp: -0.5, ...kette(4) },
   { label: "C₂H₄", name: "Ethen", gruppe: "Organisch", sdp: -104,
-    atome: [["C", -0.5, 0], ["C", 0.5, 0], ["H", -1.2, -0.8], ["H", -1.2, 0.8], ["H", 1.2, -0.8], ["H", 1.2, 0.8]],
-    bindungen: [[0, 1, 2], [0, 2, 1], [0, 3, 1], [1, 4, 1], [1, 5, 1]] },
-  { label: "C₂H₂", name: "Ethin", gruppe: "Organisch", sdp: -84,
-    atome: [["H", -1.5, 0], ["C", -0.5, 0], ["C", 0.5, 0], ["H", 1.5, 0]], bindungen: [[0, 1, 1], [1, 2, 3], [2, 3, 1]] },
-  { label: "CH₃Cl", name: "Chlormethan", gruppe: "Organisch", sdp: -24,
-    atome: [["C", 0, 0], ["Cl", 1, 0], ["H", -1, 0], ["H", 0, -1], ["H", 0, 1]], bindungen: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]] },
-  { label: "CH₃OH", name: "Methanol", gruppe: "Organisch", sdp: 65,
-    atome: [["C", 0, 0], ["O", 1, 0], ["H", 1.6, 0.8], ["H", -1, 0], ["H", 0, -1], ["H", 0, 1]],
-    bindungen: [[0, 1, 1], [1, 2, 1], [0, 3, 1], [0, 4, 1], [0, 5, 1]] },
+    ...baum([["C"], ["C", 0, 0, 2], ["H", 0, 121.2], ["H", 0, -121.2], ["H", 1, 58.8], ["H", 1, -58.8]]) },
+  { label: "C₂H₂", name: "Ethin", gruppe: "Organisch", sdp: -84, ...baum([["C"], ["C", 0, 0, 3], ["H", 0, 180], ["H", 1, 0]]) },
+  { label: "CH₃Cl", name: "Chlormethan", gruppe: "Organisch", sdp: -24, ...baum([["C"], ["Cl", 0, 0], ...methyl(0, 180)]) },
+  { label: "CH₃OH", name: "Methanol", gruppe: "Organisch", sdp: 65, ...baum([["C"], ["O", 0, 0], ["H", 1, 72.5], ...methyl(0, 180)]) },
   { label: "C₂H₅OH", name: "Ethanol", gruppe: "Organisch", sdp: 78,
-    atome: [["C", -1, 0], ["C", 0, 0], ["O", 1, 0], ["H", 1.6, 0.8], ["H", -2, 0], ["H", -1, -1], ["H", -1, 1], ["H", 0, -1], ["H", 0, 1]],
-    bindungen: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [0, 4, 1], [0, 5, 1], [0, 6, 1], [1, 7, 1], [1, 8, 1]] },
+    ...baum([["C"], ["C", 0, 0], ["O", 1, 0], ["H", 2, 72.5], ...methyl(0, 180), ["H", 1, -90], ["H", 1, 90]]) },
   { label: "CH₃NH₂", name: "Methylamin", gruppe: "Organisch", sdp: -6,
-    atome: [["C", 0, 0], ["N", 1, 0], ["H", 1.5, 0.85], ["H", 1.5, -0.85], ["H", -1, 0], ["H", 0, -1], ["H", 0, 1]],
-    bindungen: [[0, 1, 1], [1, 2, 1], [1, 3, 1], [0, 4, 1], [0, 5, 1], [0, 6, 1]] },
+    ...baum([["C"], ["N", 0, 0], ["H", 1, 69], ["H", 1, -69], ...methyl(0, 180)]) },
   { label: "HCHO", name: "Methanal (Formaldehyd)", gruppe: "Organisch", sdp: -19,
-    atome: [["C", 0, 0], ["O", 1, 0], ["H", -0.7, -0.8], ["H", -0.7, 0.8]], bindungen: [[0, 1, 2], [0, 2, 1], [0, 3, 1]] },
+    ...baum([["C"], ["O", 0, 0, 2], ["H", 0, 121.7], ["H", 0, -121.7]]) },
   { label: "Aceton", name: "Aceton (Propanon)", gruppe: "Organisch", sdp: 56,
-    atome: [["C", -1, 0.4], ["C", 0, 0], ["C", 1, 0.4], ["O", 0, -1],
-      ["H", -2, 0.4], ["H", -1, 1.4], ["H", -1.3, -0.5], ["H", 2, 0.4], ["H", 1, 1.4], ["H", 1.3, -0.5]],
-    bindungen: [[0, 1, 1], [1, 2, 1], [1, 3, 2], [0, 4, 1], [0, 5, 1], [0, 6, 1], [2, 7, 1], [2, 8, 1], [2, 9, 1]] },
+    ...baum([["C"], ["O", 0, -90, 2], ["C", 0, 32], ["C", 0, 148], ...methyl(2, 32), ...methyl(3, 148)]) },
+  // Das H der Säuregruppe zeigt zur Seite des doppelt gebundenen O, wie im echten Molekül.
   { label: "Essigsäure", name: "Essigsäure (Ethansäure)", gruppe: "Organisch", sdp: 118,
-    atome: [["C", -1, 0], ["C", 0, 0], ["O", 0.5, -0.9], ["O", 1, 0.4], ["H", 1.9, 0.1],
-      ["H", -2, 0], ["H", -1, -1], ["H", -1, 1]],
-    bindungen: [[0, 1, 1], [1, 2, 2], [1, 3, 1], [3, 4, 1], [0, 5, 1], [0, 6, 1], [0, 7, 1]] },
+    ...baum([["C"], ["C", 0, 0], ["O", 1, -53.4, 2], ["O", 1, 69.4], ["H", 3, -3.1], ...methyl(0, 180)]) },
 ];
 
 /** Setzt ein fertiges Molekül ein, um (x, y) und um `winkel` gedreht. */

@@ -16,6 +16,7 @@ import {
 } from "@/lib/pse/atommodell";
 import { baue, BAUSTEINE, MAX_ATOME, uebertrage, VORLAGEN, VORLAGENGRUPPEN } from "@/lib/pse/bindung";
 import { pseElement, type PseElement } from "@/lib/pse/elemente";
+import { istProjektion, PROJEKTION_TEXT } from "@/lib/pse/winkel";
 import Atombild from "./Atombild";
 import Bindungsbild from "./Bindungsbild";
 import Lewisbild from "./Lewisbild";
@@ -50,6 +51,7 @@ export default function Atommodelle({ e, onWahl, blickFest }: {
   const sch = schalen(orbitale(e));
   const v = baue(teile);
   const u = uebertrage(teile);
+  const flach = v.zentrum !== null && istProjektion(v.atome.length - 1, v.atome[v.zentrum].einsam);
 
   return (
     <div className="card p-4 flex flex-col gap-3">
@@ -201,6 +203,8 @@ export default function Atommodelle({ e, onWahl, blickFest }: {
             </div>
             {ansicht === "ionen" ? <IonenFormel ionen={u.ionen} /> : <Lewisbild v={v} />}
           </div>
+
+          {flach && ansicht !== "ionen" && <p className="text-xs text-muted">📐 {PROJEKTION_TEXT}</p>}
 
           {(ansicht === "ionen" ? u.hinweise : v.hinweise).map(h => (
             <p key={h} className={`text-xs rounded-lg px-3 py-2 ${

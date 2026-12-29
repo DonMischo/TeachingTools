@@ -13,8 +13,23 @@ import {
   phasenZahl, stoffTemperatur, trennSzene, verteilung, waermeZufuehren, zuende, zuendStelle, type Szene,
   DIFFUSIONEN, diffusionsSzene, druckHpa, pegel, profil,
 } from "@/lib/atome/teilchen";
+import { beruehrungen, zusammenhalt, type Zusammenhalt } from "@/lib/atome/anziehung";
+import Anziehung from "./Anziehung";
 
 type Modus = "zustand" | "mischen" | "trennen" | "diffusion" | "reaktion";
+const MODI: [Modus | "anziehung", string][] = [
+  ["zustand", "🧊 Aggregatzustände"], ["anziehung", "🧲 Anziehung"], ["mischen", "🥤 Mischen"], ["trennen", "⚗️ Trennen"],
+  ["diffusion", "🧫 Diffusion & Osmose"], ["reaktion", "💥 Reaktion"],
+];
+/** Womit die Teilchen zusammenhalten: Name, Farbe und Strichart der Linien im Gefäß (Farben wie im Lewis-Labor). */
+const HALT: Record<Zusammenhalt, { titel: string; farbe: string; strich: number[]; breite: number }> = {
+  london: { titel: "Van-der-Waals-Kräfte", farbe: "#aab4c6", strich: [1, 4], breite: 1.8 },
+  dipol: { titel: "Dipol-Dipol-Kräfte", farbe: "#a970ff", strich: [5, 4], breite: 2 },
+  bruecke: { titel: "Wasserstoffbrücken", farbe: "#38a3ff", strich: [6, 4], breite: 2.4 },
+  metall: { titel: "Metallbindung", farbe: "#e0a020", strich: [], breite: 2 },
+  ionen: { titel: "Ionenbindung", farbe: "#22a06b", strich: [], breite: 2 },
+  netz: { titel: "Atombindungen im Gitter", farbe: "#a07040", strich: [], breite: 2.4 },
+};
 const PLATTE = 26;
 const AUSWAHL = STOFFE.filter(s => !s.nurReaktion);
 
@@ -118,7 +133,27 @@ function Stoffwahl({ wert, setze }: { wert: string; setze: (id: string) => void 
 
 /** `onVersuch`: welcher Versuch gerade aufgebaut ist, für den Sitzungsstand. */
 export default function Teilchenmodell({ onVersuch }: { onVersuch?: (text: string) => void } = {}) {
-  const [modus, setModus] = useState<Modus>("zustand");
+  const [modus, setModus] = useState<Modus | "anziehung">("zustand");
+  // Das Gefäß bleibt beim Blick auf die Anziehung im Hintergrund stehen, samt Stoff und Temperatur.
+  const [gefaess, setGefaess] = useState<Modus>("zustand");
+  const waehle = (m: Modus | "anziehung") => { setModus(m); if (m !== "anziehung") setGefaess(m); };
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="inline-flex flex-wrap self-start rounded-xl border border-line p-1 bg-surface">
+        {MODI.map(([id, label]) => (
+          <button key={id} onClick={() => waehle(id)}
+            className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${modus === id ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {modus === "anziehung" && <Anziehung onVersuch={onVersuch} />}
+      <Gefaess modus={gefaess} verborgen={modus === "anziehung"} onVersuch={onVersuch} zurAnziehung={() => waehle("anziehung")} />
+    </div>
+  );
+}
+
+function Gefaess({ modus, verborgen, onVersuch, zurAnziehung }: { modus: Modus; verborgen: boolean; onVersuch?: (text: string) => void; zurAnziehung: () => void }) {
   const [a, setA] = useState("h2o");
   const [b, setB] = useState("oel");
   const [rid, setRid] = useState("knallgas");
@@ -138,13 +173,17 @@ export default function Teilchenmodell({ onVersuch }: { onVersuch?: (text: strin
   const start = useRef<Record<string, number>>({});
   // Erwärmte Teilchen einfärben, damit man die Konvektion sieht.
   const [waerme, setWaerme] = useState(false);
+  // Linien zwischen Teilchen, die sich berühren: was sie zusammenhält.
+  const [halt, setHalt] = useState(false);
+  // Beim Mischen braucht es zwei verschiedene Stoffe.
+  useEffect(() => { if (modus === "mischen" && a === b) setB(a === "h2o" ? "oel" : "h2o"); }, [modus, a, b]);
   // Gedrückt halten ins Gefäß: dort Wärme zuführen oder entziehen.
   const [werkzeug, setWerkzeug] = useState<"heiss" | "kalt">("heiss");
   const druck = useRef<{ x: number; y: number } | null>(null);
   // Welcher Stoff in der Konzentrationskarte zählt: der zweite (gelöst bzw. wandernd).
   const markiert = modus === "diffusion" || modus === "mischen" ? 1 : modus === "trennen" ? -2 : -1;
-  const opt = useRef({ laufen, pfeile, zeitlupe, kugeln, waerme, werkzeug, konz, markiert });
-  opt.current = { laufen, pfeile, zeitlupe, kugeln, waerme, werkzeug, konz, markiert };
+  const opt = useRef({ verborgen, laufen, pfeile, zeitlupe, kugeln, waerme, werkzeug, konz, markiert, halt });
+  opt.current = { verborgen, laufen, pfeile, zeitlupe, kugeln, waerme, werkzeug, konz, markiert, halt };
 
   const reaktion = REAKTIONEN.find(r => r.id === rid)!;
   const trennung = TRENNUNGEN.find(t => t.id === tid)!;
@@ -189,7 +228,7 @@ export default function Teilchenmodell({ onVersuch }: { onVersuch?: (text: strin
       const dt = Math.min(0.05, (jetzt - zuletzt) / 1000);
       zuletzt = jetzt;
       const s = sz.current;
-      if (!s) { id = requestAnimationFrame(bild); return; }
+      if (!s || opt.current.verborgen) { id = requestAnimationFrame(bild); return; }
       if (druck.current) {
         waermeZufuehren(s, druck.current.x, druck.current.y, (opt.current.werkzeug === "heiss" ? 1500 : -900) * dt);
       }
@@ -324,6 +363,8 @@ export default function Teilchenmodell({ onVersuch }: { onVersuch?: (text: strin
         ctx.fillStyle = d > 0 ? `rgba(255,60,0,${staerke})` : `rgba(40,120,255,${staerke})`;
         ctx.fill();
       };
+      // Mit »Zusammenhalt« treten die Teilchen zurück, damit die Linien zu sehen sind.
+      if (opt.current.halt) ctx.globalAlpha = 0.4;
       for (const p of s.t) {
         const st = s.stoffe[p.s], form = st.formen[p.form];
         if (opt.current.pfeile) {
@@ -361,6 +402,21 @@ export default function Teilchenmodell({ onVersuch }: { onVersuch?: (text: strin
           ctx.fillText(form.ladung, p.x, p.y + 0.5);
         }
         glueh(p, st.r * 0.8);
+      }
+
+      ctx.globalAlpha = 1;
+      if (opt.current.halt) {
+        ctx.save();
+        ctx.lineCap = "round";
+        const paare = beruehrungen(s);
+        s.stoffe.forEach((st, k) => {
+          const w = HALT[zusammenhalt(st)];
+          ctx.strokeStyle = w.farbe; ctx.lineWidth = w.breite; ctx.setLineDash(w.strich);
+          ctx.beginPath();
+          for (const [i, j] of paare) if (s.t[i].s === k) { ctx.moveTo(s.t[i].x, s.t[i].y); ctx.lineTo(s.t[j].x, s.t[j].y); }
+          ctx.stroke();
+        });
+        ctx.restore();
       }
 
       for (let i = blitze.length - 1; i >= 0; i--) {
@@ -404,20 +460,7 @@ export default function Teilchenmodell({ onVersuch }: { onVersuch?: (text: strin
   const zustandsText = useMemo(() => PHASEN[phaseVon(stoff(a), T)], [a, T]);
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="inline-flex self-start rounded-xl border border-line p-1 bg-surface">
-        {([["zustand", "🧊 Aggregatzustände"], ["mischen", "🥤 Mischen"], ["trennen", "⚗️ Trennen"], ["diffusion", "🧫 Diffusion & Osmose"], ["reaktion", "💥 Reaktion"]] as const).map(([id, label]) => (
-          <button key={id} onClick={() => {
-            setModus(id);
-            if (id === "mischen" && a === b) setB(a === "h2o" ? "oel" : "h2o");
-          }}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${modus === id ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex flex-col lg:flex-row gap-4 items-start">
+      <div className={`flex-col lg:flex-row gap-4 items-start ${verborgen ? "hidden" : "flex"}`}>
         <div className="w-full lg:flex-1 min-w-0 flex flex-col gap-2">
           <canvas ref={leinwand} aria-label="Teilchenmodell"
             onPointerDown={runter} onPointerMove={ziehe} onPointerUp={los} onPointerCancel={los}
@@ -481,6 +524,11 @@ export default function Teilchenmodell({ onVersuch }: { onVersuch?: (text: strin
               className={`px-2 py-1 rounded-lg border text-xs ${waerme ? "border-accent bg-accent/15 font-bold" : "border-line text-muted hover:text-fg"}`}>
               🌡 Wärme zeigen
             </button>
+            <button onClick={() => setHalt(h => !h)} aria-pressed={halt}
+              title="Zieht Linien zwischen Teilchen, die sich berühren, je nach Art der Kraft"
+              className={`px-2 py-1 rounded-lg border text-xs ${halt ? "border-accent bg-accent/15 font-bold" : "border-line text-muted hover:text-fg"}`}>
+              🧲 Zusammenhalt
+            </button>
             {markiert !== -1 && (
               <button onClick={() => setKonz(k => !k)}
                 title="Färbt das Gefäß feldweise nach dem Anteil des gelösten bzw. wandernden Stoffs — so sieht man das Konzentrationsgefälle"
@@ -509,6 +557,21 @@ export default function Teilchenmodell({ onVersuch }: { onVersuch?: (text: strin
               ? "Teilchenmodell: jeder Stoff besteht aus einer Sorte Kugeln — gleich innerhalb eines Stoffs, verschieden in Farbe und Größe zwischen Stoffen. Wie ein Teilchen gebaut ist, sagt das Modell nicht."
               : "Atomdarstellung: jedes Teilchen zeigt seine Atome (Kugelfarben nach CPK) — Ionenverbindungen als abwechselnde Ionen."}
           </p>
+          {halt && s && (
+            <div className="text-xs rounded-lg border border-line px-3 py-2 flex flex-col gap-1">
+              {s.stoffe.filter(x => !x.nurReaktion || modus === "reaktion").map(x => {
+                const w = HALT[zusammenhalt(x)];
+                return (
+                  <span key={x.id} className="flex items-center gap-2">
+                    <svg width="28" height="6" aria-hidden><line x1="1" y1="3" x2="27" y2="3" stroke={w.farbe} strokeWidth={w.breite} strokeDasharray={w.strich.join(" ")} strokeLinecap="round" /></svg>
+                    <span>{x.name}: <strong>{w.titel}</strong></span>
+                  </span>
+                );
+              })}
+              <span className="text-muted">Im Gas berühren sich die Teilchen kaum, darum fehlen dort die Linien.</span>
+              <button onClick={zurAnziehung} className="self-start underline">Von nah ansehen: 🧲 Anziehung</button>
+            </div>
+          )}
           {modus === "zustand" && (
             <>
               {GRUPPEN.map(g => (
@@ -728,6 +791,5 @@ export default function Teilchenmodell({ onVersuch }: { onVersuch?: (text: strin
           )}
         </div>
       </div>
-    </div>
   );
 }

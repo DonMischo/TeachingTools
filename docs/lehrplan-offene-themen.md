@@ -63,8 +63,8 @@ The numbers stay fixed. Finished topics are crossed out, not removed.
 | Energy diagram, activation energy, catalyst | p. 20 | open | Push the reaction over the hill, then lower it with a catalyst |
 | Reaction rate | p. 37 | partly: »Atommodelle« has temperature, not concentration, surface or catalyst | Race: which mixture is finished first? |
 | Oxidation, reduction, blast furnace, corrosion | p. 23, 26, 27 | open | Run a blast furnace: too little coke and the iron freezes |
-| Metallic bond, alloys | p. 24 | open | Bend a grid of ions, then add foreign atoms |
-| Salts: ionic lattice, dissolving, conductivity | p. 29, 30 | partly: lattice and dissolving exist, hydration and conductivity don't | Water molecules pull ions out of the lattice, the lamp starts to glow |
+| ~~Metallic bond, alloys~~ | p. 24 | done in »Atommodelle«, tab »Gitter« | |
+| ~~Salts: ionic lattice, dissolving, conductivity~~ | p. 29, 30 | done in »Atommodelle«, tab »Gitter« | |
 | Diamond and graphite | p. 32 | open | Same atoms, two lattices: which one writes, which one cuts? |
 | Alkanes, reactions, polymers | p. 33, 34 | partly: »Strukturformeln« names and draws, nothing reacts | Let ethene link up into a chain |
 | Amount of substance, molar mass, mass calculation | p. 22, 26, 37 | partly: molar mass only | Order for the lab: how many grams do you need? |

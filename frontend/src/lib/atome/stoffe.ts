@@ -49,13 +49,32 @@ const ion = (s: string, ladung: Form["ladung"], g = 1): Form => ({ atome: [[s, 0
 const ring = (s: string, n: number, rad = 0.65, g = 0.38): Form => ({
   atome: Array.from({ length: n }, (_, i): TAtom => [s, rad * Math.cos(2 * Math.PI * i / n), rad * Math.sin(2 * Math.PI * i / n), g]),
 });
-/** Zickzack-Kette aus Kohlenstoff (H weggelassen), passt in den Radius. */
-const kette = (n: number, extra: TAtom[] = []): Form => ({
-  atome: [
-    ...Array.from({ length: n }, (_, i): TAtom => ["C", -0.8 + (1.6 * i) / Math.max(1, n - 1), i % 2 ? 0.18 : -0.18, 0.34]),
-    ...extra,
-  ],
-});
+const GRAD = Math.PI / 180;
+/** Um ein Atom herum: Nachbarn in Richtungen (Grad, 90 = unten) mit Bindungslänge `l`. */
+const stern = (mitte: string, g: number, l: number, um: [symbol: string, richtung: number, groesse: number][]): TAtom[] =>
+  mittig([[mitte, 0, 0, g], ...um.map(([s, w, gr]): TAtom => [s, l * Math.cos(w * GRAD), l * Math.sin(w * GRAD), gr])]);
+/** Schiebt ein Teilchenbild so, dass seine Mitte im Teilchen liegt. */
+function mittig(a: TAtom[]): TAtom[] {
+  const xs = a.map(x => x[1]), ys = a.map(x => x[2]);
+  const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
+  return a.map(([s, x, y, g]) => [s, x - mx, y - my, g]);
+}
+/** Zickzack-Kette mit Bindungslänge `l` und dem Winkel an jedem inneren Atom, waagerecht gelegt. */
+function zickzack(symbole: [string, number][], winkel: number[], l: number): Form {
+  const p: [number, number][] = [[0, 0]];
+  let w = 0;
+  for (let i = 1; i < symbole.length; i++) {
+    if (i > 1) w += (i % 2 ? 1 : -1) * (180 - winkel[i - 2]);
+    p.push([p[i - 1][0] + l * Math.cos(w * GRAD), p[i - 1][1] + l * Math.sin(w * GRAD)]);
+  }
+  const [ex, ey] = p[p.length - 1], d = -Math.atan2(ey, ex), c = Math.cos(d), s = Math.sin(d);
+  return { atome: mittig(p.map(([x, y], i): TAtom => [symbole[i][0], x * c - y * s, x * s + y * c, symbole[i][1]])) };
+}
+/** Kohlenstoffkette (H weggelassen) mit C–C–C 112°, passt in den Radius. */
+const kette = (n: number, extra: TAtom[] = []): Form => {
+  const f = zickzack(Array.from({ length: n }, () => ["C", 0.34]), Array(n).fill(112), Math.min(0.72, 1.7 / ((n - 1) * 0.83)));
+  return { atome: [...f.atome, ...extra] };
+};
 
 export const STOFFE: Stoff[] = [
   // ── Metalle ──
@@ -90,23 +109,24 @@ export const STOFFE: Stoff[] = [
   { id: "c", name: "Kohlenstoff (Graphit)", formel: "C", gruppe: "Nichtmetalle", schmelz: 3642, siede: 3642, dichte: 2.26, masse: 12.0, art: "unpolar", r: 7, formen: [kugel("C")], hinweis: "Sublimiert bei Normaldruck: aus fest wird direkt gasförmig." },
 
   // ── Verbindungen ──
-  { id: "h2o", name: "Wasser", formel: "H2O", gruppe: "Anorganische Verbindungen", schmelz: 0, siede: 100, dichte: 1.00, masse: 18.0, art: "polar", r: 7.5, formen: [{ atome: [["O", 0, -0.12, 0.78], ["H", -0.62, 0.42, 0.5], ["H", 0.62, 0.42, 0.5]] }] },
-  { id: "ethanol", name: "Ethanol (Alkohol)", formel: "C2H5OH", gruppe: "Organische Stoffe", schmelz: -114.1, siede: 78.4, dichte: 0.79, masse: 46.1, art: "beide", r: 9.5, formen: [{ atome: [["C", -0.62, 0.1, 0.48], ["C", 0, -0.18, 0.48], ["O", 0.6, 0.12, 0.44], ["H", 0.95, -0.2, 0.28]] }] },
-  { id: "methanol", name: "Methanol", formel: "CH3OH", gruppe: "Organische Stoffe", schmelz: -97.6, siede: 64.7, dichte: 0.79, masse: 32.0, art: "polar", r: 8.5, formen: [{ atome: [["C", -0.35, 0, 0.55], ["O", 0.35, 0, 0.5], ["H", 0.78, -0.35, 0.32]] }] },
-  { id: "aceton", name: "Aceton", formel: "C3H6O", gruppe: "Organische Stoffe", schmelz: -94.7, siede: 56.1, dichte: 0.79, masse: 58.1, art: "beide", r: 10, formen: [{ atome: [["C", -0.7, 0.25, 0.42], ["C", 0, 0, 0.45], ["C", 0.7, 0.25, 0.42], ["O", 0, -0.7, 0.42]] }] },
-  { id: "glycerin", name: "Glycerin", formel: "C3H8O3", gruppe: "Organische Stoffe", schmelz: 17.8, siede: 290, dichte: 1.26, masse: 92.1, art: "polar", r: 10.5, formen: [{ atome: [["C", -0.6, 0, 0.38], ["C", 0, 0.15, 0.38], ["C", 0.6, 0, 0.38], ["O", -0.6, -0.65, 0.34], ["O", 0, 0.8, 0.34], ["O", 0.6, -0.65, 0.34]] }] },
+  { id: "h2o", name: "Wasser", formel: "H2O", gruppe: "Anorganische Verbindungen", schmelz: 0, siede: 100, dichte: 1.00, masse: 18.0, art: "polar", r: 7.5, formen: [{ atome: stern("O", 0.78, 0.78, [["H", 142.25, 0.5], ["H", 37.75, 0.5]]) }] },
+  { id: "ethanol", name: "Ethanol (Alkohol)", formel: "C2H5OH", gruppe: "Organische Stoffe", schmelz: -114.1, siede: 78.4, dichte: 0.79, masse: 46.1, art: "beide", r: 9.5, formen: [zickzack([["C", 0.48], ["C", 0.48], ["O", 0.44], ["H", 0.28]], [107.8, 105.4], 0.62)] },
+  { id: "methanol", name: "Methanol", formel: "CH3OH", gruppe: "Organische Stoffe", schmelz: -97.6, siede: 64.7, dichte: 0.79, masse: 32.0, art: "polar", r: 8.5, formen: [zickzack([["C", 0.55], ["O", 0.5], ["H", 0.32]], [108.9], 0.68)] },
+  { id: "aceton", name: "Aceton", formel: "C3H6O", gruppe: "Organische Stoffe", schmelz: -94.7, siede: 56.1, dichte: 0.79, masse: 58.1, art: "beide", r: 10, formen: [{ atome: stern("C", 0.45, 0.72, [["C", 148, 0.42], ["C", 32, 0.42], ["O", -90, 0.42]]) }] },
+  { id: "glycerin", name: "Glycerin", formel: "C3H8O3", gruppe: "Organische Stoffe", schmelz: 17.8, siede: 290, dichte: 1.26, masse: 92.1, art: "polar", r: 10.5, formen: [{ atome: mittig([["C", 0, 0, 0.38], ["C", -0.48, 0.32, 0.38], ["C", 0.48, 0.32, 0.38],
+    ["O", 0, -0.58, 0.34], ["O", -0.94, -0.03, 0.34], ["O", 0.94, -0.03, 0.34]]) }] },
   { id: "hexan", name: "Hexan (Benzin)", formel: "C6H14", gruppe: "Organische Stoffe", schmelz: -95.3, siede: 68.7, dichte: 0.66, masse: 86.2, art: "unpolar", r: 11, formen: [kette(6)] },
-  { id: "oel", name: "Speiseöl", formel: "C57H104O6", gruppe: "Organische Stoffe", schmelz: -10, siede: null, zersetzt: 300, dichte: 0.92, masse: 885, art: "unpolar", r: 12, formen: [kette(7, [["O", 0.2, 0.55, 0.3]])], hinweis: "Ein Gemisch aus Fetten — über etwa 300 °C (Rauchpunkt) zersetzt es sich, statt zu sieden." },
+  { id: "oel", name: "Speiseöl", formel: "C57H104O6", gruppe: "Organische Stoffe", schmelz: -10, siede: null, zersetzt: 300, dichte: 0.92, masse: 885, art: "unpolar", r: 12, formen: [kette(7, [["O", 0, 0.6, 0.3]])], hinweis: "Ein Gemisch aus Fetten — über etwa 300 °C (Rauchpunkt) zersetzt es sich, statt zu sieden." },
   { id: "paraffin", name: "Kerzenwachs (Paraffin)", formel: "C25H52", gruppe: "Organische Stoffe", schmelz: 55, siede: 370, dichte: 0.90, masse: 352, art: "unpolar", r: 12, formen: [kette(8)] },
   { id: "co2", name: "Kohlenstoffdioxid", formel: "CO2", gruppe: "Anorganische Verbindungen", schmelz: -78.5, siede: -78.5, dichte: 1.56, masse: 44.0, art: "unpolar", r: 8.5, formen: [{ atome: [["O", -0.72, 0, 0.55], ["C", 0, 0, 0.58], ["O", 0.72, 0, 0.55]] }], hinweis: "Sublimiert bei Normaldruck: Trockeneis wird direkt zu Gas. Flüssig gibt es CO₂ nur unter Druck." },
-  { id: "nh3", name: "Ammoniak", formel: "NH3", gruppe: "Anorganische Verbindungen", schmelz: -77.7, siede: -33.3, dichte: 0.68, masse: 17.0, art: "polar", r: 7.5, formen: [{ atome: [["N", 0, 0, 0.72], ["H", 0, -0.72, 0.42], ["H", -0.65, 0.42, 0.42], ["H", 0.65, 0.42, 0.42]] }] },
+  { id: "nh3", name: "Ammoniak", formel: "NH3", gruppe: "Anorganische Verbindungen", schmelz: -77.7, siede: -33.3, dichte: 0.68, masse: 17.0, art: "polar", r: 7.5, formen: [{ atome: stern("N", 0.72, 0.74, [["H", 196.7, 0.42], ["H", 90, 0.42], ["H", -16.7, 0.42]]) }] },
   { id: "ch4", name: "Methan (Erdgas)", formel: "CH4", gruppe: "Organische Stoffe", schmelz: -182.5, siede: -161.5, dichte: 0.42, masse: 16.0, art: "unpolar", r: 7.5, formen: [{ atome: [["C", 0, 0, 0.62], ["H", -0.6, -0.6, 0.38], ["H", 0.6, -0.6, 0.38], ["H", -0.6, 0.6, 0.38], ["H", 0.6, 0.6, 0.38]] }] },
   { id: "butan", name: "Butan (Feuerzeuggas)", formel: "C4H10", gruppe: "Organische Stoffe", schmelz: -138.3, siede: -0.5, dichte: 0.60, masse: 58.1, art: "unpolar", r: 10, formen: [kette(4)] },
   { id: "hcl", name: "Chlorwasserstoff", formel: "HCl", gruppe: "Anorganische Verbindungen", schmelz: -114.2, siede: -85.1, dichte: 1.19, masse: 36.5, art: "polar", r: 8, formen: [{ atome: [["H", -0.55, 0, 0.5], ["Cl", 0.22, 0, 0.82]] }] },
   { id: "nacl", name: "Kochsalz", formel: "NaCl", gruppe: "Anorganische Verbindungen", schmelz: 801, siede: 1465, dichte: 2.16, masse: 58.4, art: "ionisch", loeslichIn: "polar", loeslichkeit: 0.35, r: 8, formen: [ion("Na", "+", 0.75), ion("Cl", "−", 1)], hinweis: "Ein Ionengitter: Natrium-Ionen (+) und Chlorid-Ionen (−) wechseln sich ab." },
   { id: "zucker", name: "Zucker (Saccharose)", formel: "C12H22O11", gruppe: "Organische Stoffe", schmelz: 186, siede: null, zersetzt: 186, dichte: 1.59, masse: 342.3, art: "polar", loeslichIn: "polar", loeslichkeit: 1.5, r: 11, formen: [{ atome: [...ring("C", 5, 0.5, 0.3).atome, ["O", 0, 0, 0.3], ["O", -0.85, 0.3, 0.26], ["O", 0.85, 0.3, 0.26]] }], hinweis: "Schmilzt nicht sauber, sondern karamellisiert und verkohlt ab etwa 186 °C." },
-  { id: "sio2", name: "Sand (Quarz)", formel: "SiO2", gruppe: "Anorganische Verbindungen", schmelz: 1713, siede: 2950, dichte: 2.65, masse: 60.1, art: "polar", r: 8.5, formen: [{ atome: [["Si", 0, 0, 0.6], ["O", -0.7, 0.2, 0.42], ["O", 0.7, 0.2, 0.42]] }], hinweis: "Löst sich in Wasser nicht — es sinkt zu Boden." },
-  { id: "caco3", name: "Kalk (Calciumcarbonat)", formel: "CaCO3", gruppe: "Anorganische Verbindungen", schmelz: null, siede: null, zersetzt: 825, dichte: 2.71, masse: 100.1, art: "ionisch", r: 9, formen: [ion("Ca", "2+", 0.8), { atome: [["C", 0, 0, 0.4], ["O", 0, -0.6, 0.38], ["O", -0.55, 0.35, 0.38], ["O", 0.55, 0.35, 0.38]], ladung: "2−" }] },
+  { id: "sio2", name: "Sand (Quarz)", formel: "SiO2", gruppe: "Anorganische Verbindungen", schmelz: 1713, siede: 2950, dichte: 2.65, masse: 60.1, art: "polar", r: 8.5, formen: [{ atome: stern("Si", 0.6, 0.72, [["O", 144.75, 0.42], ["O", 35.25, 0.42]]) }], hinweis: "Löst sich in Wasser nicht — es sinkt zu Boden. Einzelne SiO₂-Moleküle gibt es im Quarz nicht: Die Atome bilden ein durchgehendes Netz, hier steht nur der kleinste Baustein." },
+  { id: "caco3", name: "Kalk (Calciumcarbonat)", formel: "CaCO3", gruppe: "Anorganische Verbindungen", schmelz: null, siede: null, zersetzt: 825, dichte: 2.71, masse: 100.1, art: "ionisch", r: 9, formen: [ion("Ca", "2+", 0.8), { atome: stern("C", 0.4, 0.62, [["O", -90, 0.38], ["O", 150, 0.38], ["O", 30, 0.38]]), ladung: "2−" }] },
   { id: "cao", name: "Branntkalk (Calciumoxid)", formel: "CaO", gruppe: "Anorganische Verbindungen", schmelz: 2613, siede: 2850, dichte: 3.34, masse: 56.1, art: "ionisch", r: 8.5, formen: [ion("Ca", "2+", 0.8), ion("O", "2−", 0.9)] },
   { id: "fes", name: "Eisensulfid", formel: "FeS", gruppe: "Anorganische Verbindungen", schmelz: 1194, siede: null, zersetzt: 1194, dichte: 4.84, masse: 87.9, art: "ionisch", r: 8.5, formen: [ion("Fe", "2+", 0.8), ion("S", "2−", 1)] },
   { id: "mgo", name: "Magnesiumoxid", formel: "MgO", gruppe: "Anorganische Verbindungen", schmelz: 2852, siede: 3600, dichte: 3.58, masse: 40.3, art: "ionisch", r: 8, formen: [ion("Mg", "2+", 0.75), ion("O", "2−", 0.9)] },
@@ -118,9 +138,9 @@ export const STOFFE: Stoff[] = [
   { id: "pentan", name: "Pentan", formel: "C5H12", gruppe: "Organische Stoffe", schmelz: -129.7, siede: 36.1, dichte: 0.63, masse: 72.2, art: "unpolar", r: 10.5, formen: [kette(5)] },
   { id: "octan", name: "Octan (Benzin)", formel: "C8H18", gruppe: "Organische Stoffe", schmelz: -56.8, siede: 125.6, dichte: 0.70, masse: 114.2, art: "unpolar", r: 11.5, formen: [kette(8)], hinweis: "Je länger die Kette, desto stärker die Van-der-Waals-Kräfte — und desto höher der Siedepunkt: Methan −162 °C, Butan −0,5 °C, Octan 126 °C." },
   { id: "benzol", name: "Benzol", formel: "C6H6", gruppe: "Organische Stoffe", schmelz: 5.5, siede: 80.1, dichte: 0.88, masse: 78.1, art: "unpolar", r: 10, formen: [ring("C", 6, 0.6, 0.33)] },
-  { id: "essigsaeure", name: "Essigsäure", formel: "CH3COOH", gruppe: "Organische Stoffe", schmelz: 16.6, siede: 118.1, dichte: 1.05, masse: 60.1, art: "polar", r: 9, formen: [{ atome: [["C", -0.55, 0.1, 0.45], ["C", 0.1, -0.05, 0.45], ["O", 0.55, -0.55, 0.4], ["O", 0.6, 0.45, 0.4], ["H", 1.0, 0.65, 0.25]] }], hinweis: "Reine Essigsäure erstarrt schon bei 16,6 °C zu »Eisessig«." },
-  { id: "ether", name: "Diethylether", formel: "C4H10O", gruppe: "Organische Stoffe", schmelz: -116.3, siede: 34.6, dichte: 0.71, masse: 74.1, art: "unpolar", r: 10.5, formen: [kette(4, [["O", 0, 0.55, 0.3]])], hinweis: "Siedet schon bei 34,6 °C — ohne OH-Gruppe gibt es keine Wasserstoffbrücken, anders als beim gleich schweren Butanol (118 °C)." },
-  { id: "butanol", name: "Butanol", formel: "C4H9OH", gruppe: "Organische Stoffe", schmelz: -89.8, siede: 117.7, dichte: 0.81, masse: 74.1, art: "beide", r: 10.5, formen: [kette(4, [["O", 1.05, 0.2, 0.3]])] },
+  { id: "essigsaeure", name: "Essigsäure", formel: "CH3COOH", gruppe: "Organische Stoffe", schmelz: 16.6, siede: 118.1, dichte: 1.05, masse: 60.1, art: "polar", r: 9, formen: [{ atome: mittig([["C", -0.62, 0, 0.45], ["C", 0, 0, 0.45], ["O", 0.37, -0.5, 0.4], ["O", 0.22, 0.58, 0.4], ["H", 0.72, 0.55, 0.25]]) }], hinweis: "Reine Essigsäure erstarrt schon bei 16,6 °C zu »Eisessig«." },
+  { id: "ether", name: "Diethylether", formel: "C4H10O", gruppe: "Organische Stoffe", schmelz: -116.3, siede: 34.6, dichte: 0.71, masse: 74.1, art: "unpolar", r: 10.5, formen: [zickzack([["C", 0.34], ["C", 0.34], ["O", 0.32], ["C", 0.34], ["C", 0.34]], [108, 111.2, 108], 0.5)], hinweis: "Siedet schon bei 34,6 °C — ohne OH-Gruppe gibt es keine Wasserstoffbrücken, anders als beim gleich schweren Butanol (118 °C)." },
+  { id: "butanol", name: "Butanol", formel: "C4H9OH", gruppe: "Organische Stoffe", schmelz: -89.8, siede: 117.7, dichte: 0.81, masse: 74.1, art: "beide", r: 10.5, formen: [zickzack([["C", 0.34], ["C", 0.34], ["C", 0.34], ["C", 0.34], ["O", 0.32], ["H", 0.22]], [112, 112, 108, 107], 0.42)] },
 ];
 
 export const stoff = (id: string): Stoff => {

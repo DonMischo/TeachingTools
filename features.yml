@@ -1042,10 +1042,14 @@ simulationen:
   - id: atommodelle
     name: Atommodelle
     kann:
-      - "Eigene Simulation (/simulationen/atommodelle) mit vier Reitern: Atommodelle, Verbindungen, Lewis-Labor, Teilchenmodell — statt des großen Rasters ein kleines Periodensystem zum Auswählen; im Periodensystem bleibt der Reiter, wie er ist"
+      - "Eigene Simulation (/simulationen/atommodelle) mit fünf Reitern: Atommodelle, Verbindungen, Lewis-Labor, Teilchenmodell, Gitter — statt des großen Rasters ein kleines Periodensystem zum Auswählen; im Periodensystem bleibt der Reiter, wie er ist"
       - "Lewis-Labor: Elementsymbole mit ihren Außenelektronen als Punkte (erst je eins pro Seite, dann gepaart) frei zusammenschieben; nahe einzelne Elektronen drehen sich zueinander, zittern und ziehen die Atome wie Magnete an, dann springen sie als bindendes Paar in die Mitte — auch Doppel- und Dreifachbindungen nacheinander"
       - "Lewis-Labor: freie Paare weichen den Bindungen aus (Wasser gewinkelt), Elektronenzähler je Atom mit Oktett-/Duett-Haken, Molekülliste mit Summenformel und Name; schnelles Auseinanderziehen reißt die Bindung, Doppelklick entfernt, Schütteln, Valenzstriche einblendbar, 12 Bausätze"
-      - "Lewis-Labor: Teilladungen δ+/δ− aus der Elektronegativität (polar ab ΔEN 0,5), das bindende Paar rückt zum elektronegativeren Partner"
+      - "Lewis-Labor: Teilladungen δ+/δ− aus der Elektronegativität (polar ab ΔEN 0,5), das bindende Paar rückt zum elektronegativeren Partner; ein Pfeil je Molekül zeigt den Dipol im Ganzen (bei CO₂ keiner)"
+      - "Bindungswinkel nach Messwerten (NIST CCCBDB) im Lewis-Labor und im Teilchenmodell, soweit das Molekül eben ist; räumliche Moleküle (NH₃, CH₄) sind mit Hinweis als Projektion gezeichnet"
+      - "Teilchenmodell, Anziehung: zwei Moleküle von nah, schwankende Elektronenwolken im Gleichtakt (Van der Waals); Ketten, Pentan-Isomere, Halogene, Edelgase und drei Kräfte im Vergleich, daneben gemessene Siedepunkte; »Zusammenhalt« zeichnet die Kräfte im Gefäß ein"
+      - "Gitter, Metall und Salz: beide verschieben — Metall rutscht einen Platz weiter, Salz spaltet sich, weil gleiche Ladungen übereinander liegen; Legierungen (Messing, Bronze, Stahl) mit Anteil-Regler, Temperatur, Spannung mit Elektronendrift und Lampe"
+      - "Gitter, Salz in Wasser: Wassermoleküle drehen sich passend zum Ion, ziehen es aus dem Gitter und umhüllen es; Lampe umso heller, je mehr Ionen frei sind; Zucker, Alkohol und reines Wasser als Gegenprobe"
       - "Lewis-Labor: 23 fertige Moleküle zum Einsetzen (×1/×3/×6), anorganisch (H₂O, NH₃, HF, HCl, CO₂ …) und organisch (Methan bis Butan, Ethen, Ethin, Methanol, Ethanol, Aceton, Essigsäure, Methylamin …), mit Siedepunkt in der Molekülliste"
       - "Lewis-Labor: Kräfte zwischen Molekülen als echte Kräfte mit Linien — Wasserstoffbrücken (H an N/O/F zum freien Paar), Dipol-Dipol, Van der Waals nach Größe der Hülle; Wärmebewegung als Regler; Vergleiche (Wasser, Methan, Ethanol, HCl, Gemische) zeigen, wer zusammenhält"
       - "Teilchenmodell: Temperaturregler von −273 bis 4000 °C (um 0 °C fein), getöntes Gefäß, Heizplatte mit Flammen bzw. Eis, Phasenleiste je Stoff zum Anklicken; 55 Stoffe (Metalle, Nichtmetalle, Verbindungen) mit echten Schmelz-/Siedepunkten, Sublimation (CO₂) und Zersetzung (Zucker, Kalk)"
