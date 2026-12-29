@@ -87,9 +87,9 @@ gA = grundlegendes, eA = erhöhtes Anforderungsniveau. Everything in gA is also 
 | 🚁 Drohnenkurier | Combine three engine vectors to reach the parcels between the towers | linear combination |
 | 🔦 Spiegellaser | Give a direction so that the beam hits the target by way of a mirror plane | line, plane, reflection |
 | 🗼 Fluglotse | Two flight paths: crossing, skew or parallel, and do they really collide? | position of lines, meaning of the parameter |
-| 🎰 Galton-Wette | Bet chips on the slots before 100 balls fall | shape of B(n; p) |
+| 🎰 Galton-Wette | Bet chips on the slots before 200 balls fall | shape of B(n; p) |
 | 🎣 Intervall-Angler | Cast the narrowest net that still holds the catch | prediction interval |
-| 🕵️ Würfel-Detektiv | Every roll costs money: is the die loaded? | sample size, confidence interval |
+| 🕵️ Würfel-Detektiv | Every further pack of rolls costs a point: is the die loaded? | sample size, confidence interval |
 
 ## 5. How it is built
 
