@@ -46,19 +46,20 @@ import k42 from "@/components/spielalgo/Spielalgorithmen";
 import k43 from "@/components/stadt/Stadtentwicklung";
 import k44 from "@/components/stellenwert/Stellenwert";
 import k45 from "@/components/sterne/Sterne";
-import k46 from "@/components/strahlensaetze/Strahlensaetze";
-import k47 from "@/components/stroemung/Stroemung";
-import k48 from "@/components/stromkreis/Stromkreis";
-import k49 from "@/components/struktur/Strukturformeln";
-import k50 from "@/components/tabelle/Tabelle";
-import k51 from "@/components/trigonometrie/Trigonometrie";
-import k52 from "@/components/vektoren/Vektoren";
-import k53 from "@/components/simulationen/Vierecke";
-import k54 from "@/components/vulkan/Vulkan";
-import k55 from "@/components/wfc/Wellenkollaps";
-import k56 from "@/components/wilson/WilsonZyklus";
-import k57 from "@/components/zahlenbereiche/Zahlenbereiche";
-import k58 from "@/components/zellteilung/Zellteilung";
+import k46 from "@/components/stochastik-sek2/StochastikSek2";
+import k47 from "@/components/strahlensaetze/Strahlensaetze";
+import k48 from "@/components/stroemung/Stroemung";
+import k49 from "@/components/stromkreis/Stromkreis";
+import k50 from "@/components/struktur/Strukturformeln";
+import k51 from "@/components/tabelle/Tabelle";
+import k52 from "@/components/trigonometrie/Trigonometrie";
+import k53 from "@/components/vektoren/Vektoren";
+import k54 from "@/components/simulationen/Vierecke";
+import k55 from "@/components/vulkan/Vulkan";
+import k56 from "@/components/wfc/Wellenkollaps";
+import k57 from "@/components/wilson/WilsonZyklus";
+import k58 from "@/components/zahlenbereiche/Zahlenbereiche";
+import k59 from "@/components/zellteilung/Zellteilung";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
@@ -108,17 +109,18 @@ export const STANDALONE_KOMPONENTEN: Record<string, ComponentType<any>> = {
   "stadt": k43,
   "stellenwert": k44,
   "sterne": k45,
-  "strahlensaetze": k46,
-  "stroemung": k47,
-  "stromkreis": k48,
-  "strukturformeln": k49,
-  "tabelle": k50,
-  "trigonometrie": k51,
-  "vektoren": k52,
-  "vierecke": k53,
-  "vulkan": k54,
-  "wfc": k55,
-  "wilson": k56,
-  "zahlenbereiche": k57,
-  "zellteilung": k58,
+  "stochastik-sek2": k46,
+  "strahlensaetze": k47,
+  "stroemung": k48,
+  "stromkreis": k49,
+  "strukturformeln": k50,
+  "tabelle": k51,
+  "trigonometrie": k52,
+  "vektoren": k53,
+  "vierecke": k54,
+  "vulkan": k55,
+  "wfc": k56,
+  "wilson": k57,
+  "zahlenbereiche": k58,
+  "zellteilung": k59,
 };

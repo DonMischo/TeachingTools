@@ -86,6 +86,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Rechenzeichen** — ein Bild zu jedem Zeichen, von + bis ∫ und f′
 - **Analysis** — Differenzial- und Integralrechnung für Kl. 11/12 (gA und eA): elf Lektionen von der Änderungsrate bis zum Rotationskörper, Ableitungsmaschine, Aufgaben in drei Stufen und die Spiele Ableitungs-Pilot, Staudamm und Paare
 - **Vektoren im Raum** — analytische Geometrie für Kl. 11/12 (gA und eA) in drehbarem 3D: zehn Lektionen vom Punkt bis zum Abstand von einer Ebene, dazu die Spiele Drohnenkurier, Spiegellaser und Fluglotse
+- **Stochastik Oberstufe** — Kl. 11/12 (gA und eA): neun Lektionen von der Bernoulli-Kette bis zu Konfidenzintervall und Glockenkurve, dazu die Spiele Galton-Wette, Intervall-Angler und Würfel-Detektiv
 - **Stellenwerttafeln** — Dezimal-, Binär- und Hexadezimaltafel mit Bündeln und Spielen, Binär-Rechner als Hilfsmittel
 - **Zahlenbereiche** — ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ mit Mengendiagramm und Zahlenstrahl-Lupe
 - **Brüche** — Brüche als Pizza und Band, Rechnen mit Bild

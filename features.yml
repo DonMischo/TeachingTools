@@ -404,6 +404,12 @@ simulationen:
       - 'Drehbarer 3D-Raum mit Achsen wie in der Schule, ohne WebGL als Schrägbild'
       - 'Lernpfad mit Sternen und Rängen, umschaltbar zwischen gA und eA; Aufgaben in drei Stufen mit Tipps und Lösungsweg, bei Normalen- und Richtungsvektoren zählt jedes Vielfache'
       - 'Spiele: Drohnenkurier (Linearkombination zwischen Hochhäusern), Spiegellaser (über eine Spiegelebene ins Ziel), Fluglotse (Lage zweier Flugbahnen unter Zeitdruck)'
+  - id: stochastik-sek2
+    name: "Stochastik Oberstufe"
+    kann:
+      - 'Neun Lektionen für Kl. 11/12 nach dem Thüringer Lehrplan 2026: Bernoulli-Kette, Binomialkoeffizient, Formel von Bernoulli, Binomialverteilung, Erwartungswert und Standardabweichung; für eA Prognose, Wurzeltrichter, Konfidenzintervall mit Ellipse und Stichprobenumfang, Normalverteilung'
+      - 'Lernpfad mit Sternen und Rängen, umschaltbar zwischen gA und eA; Aufgaben in drei Stufen mit Tipps und Lösungsweg'
+      - 'Spiele: Galton-Wette (Chips nach der erwarteten Verteilung setzen), Intervall-Angler (schmalstes Netz mit 95 %), Würfel-Detektiv (gezinkt oder fair mit möglichst wenigen Würfen)'
   - id: zellteilung
     name: "Zellteilung von Hand"
     kann:
