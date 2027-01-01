@@ -1,0 +1,15 @@
+/* Leben auf der Bühne. Wer weniger Bewegung eingestellt hat, bekommt ein ruhiges Bild. */
+.tb-raum { background-size: cover; background-position: center 70%; }
+.tb-schatten { background: linear-gradient(rgb(4 18 30 / 0.72), rgb(4 18 30 / 0.12) 45%, rgb(4 18 30 / 0.35)); transition: background-color 0.7s; }
+.tb-nacht { background-color: rgb(3 10 24 / 0.55); }
+.tb-geraet { filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.55)); transition: filter 0.4s, opacity 0.4s; }
+.tb-steht { filter: grayscale(0.9) brightness(0.55); }
+.tb-person { filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.6)); }
+@media (prefers-reduced-motion: no-preference) {
+  .tb-laeuft { animation: tb-puls 2.4s ease-in-out infinite; }
+  .tb-person { animation: tb-atmen 3.6s ease-in-out infinite; transform-origin: bottom; }
+  .tb-blase { animation: tb-steigen 9s linear infinite; }
+}
+@keyframes tb-puls { 50% { filter: drop-shadow(0 0 7px rgb(90 220 255 / 0.85)) brightness(1.12); } }
+@keyframes tb-atmen { 50% { transform: scaleY(1.018); } }
+@keyframes tb-steigen { from { transform: translateY(0); opacity: 0; } 15% { opacity: 0.5; } to { transform: translateY(-420px); opacity: 0; } }

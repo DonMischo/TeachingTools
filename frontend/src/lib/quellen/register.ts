@@ -357,6 +357,21 @@ export const REGISTER: WerkzeugQuellen[] = [
     literatur: ["Karplus, K. & Strong, A. (1983): Digital Synthesis of Plucked-String and Drum Timbres. Computer Music Journal 7 (2), 43–55."],
   },
   {
+    slug: "tiefblau", name: "🌊 Tiefblau",
+    eintraege: [
+      { quelle: "Tiefblau (Rechnung, Texte, Oberfläche)", urheber: "DonMischo", lizenz: "Apache-2.0",
+        verwendung: "lib/tiefblau und components/tiefblau, aus dem eigenen Repository übernommen" },
+      { quelle: "Bilder von Räumen, Geräten und Crew: mit KI erzeugt (ComfyUI, Modell DynaVision XL 0.6.1.0 auf SDXL-Basis, eigene LoRA »DonM - UltraGear«)", urheber: "DonMischo", lizenz: "CC BY 4.0 (eigene Bilder, siehe NOTICE); DynaVision XL und die SDXL-Lizenz lassen die Nutzung erzeugter Bilder zu",
+        url: "https://civitai.com/models/393574/donm-ultragear-sd15sdxlpony", verwendung: "public/tiefblau" },
+    ],
+    literatur: [
+      "Atmung und Körperwärme: Anderson, Ewert & Keener (2018): Life Support Baseline Values and Assumptions Document, NASA/TP-2015-218570/REV1, Tabellen 3-22 und 3-33: je Person und Tag 0,82 kg O₂, 1,04 kg CO₂, 12 MJ Wärme. Das Spiel rechnet mit 1,0 kg CO₂, 0,84 kg O₂ (aus der Atmungsgleichung für die mittlere Nahrung CH₂O₀,₆₉) und 10,4 MJ (120 W).",
+      "Kohlenstoffdioxid: dasselbe Dokument, Seite 65 (Flugregeln der ISS): ab 7,6 mmHg (etwa 1 %) muss gehandelt werden, ab 15 mmHg (etwa 2 %) gilt der Notfall. Die Stufen des Spiels (1 % müde, 3 % Schwindel, 4 % Rettungskapsel) sind daran angelehnt, 3 % und 4 % sind nicht einzeln belegt.",
+      "Sauerstoff: DGUV Information 205-006, Arbeiten in sauerstoffreduzierter Atmosphäre (2019): Risikoklasse 1 unter 17 %, Klasse 2 unter 15 %, Klasse 3 unter 13 %. Das Spiel warnt unter 18 % und bricht bei 15 % ab.",
+      "Annahmen des Spiels, nicht belegt: Wärmeleitwerte, Speicher von Wänden und Einrichtung, Wirkungsgrade von Kalkofen und Algenlampen, Arbeitszeiten, Leistung der Turbine.",
+    ],
+  },
+  {
     slug: "wondervfx", name: "✨ WonderVFX",
     eintraege: [
       { quelle: "WonderVFX (Effekt-Kern, Formelsprache, Bühne)", urheber: "WonderVFX contributors", lizenz: "MIT",

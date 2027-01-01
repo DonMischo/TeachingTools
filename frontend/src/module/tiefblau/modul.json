@@ -1,0 +1,32 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "tiefblau",
+  "titel": "Tiefblau",
+  "icon": "🌊",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/tiefblau",
+  "beschreibung": "Eine Schule unter dem Meer am Leben halten: Luft, Wärme und Strom hängen zusammen, und nichts verschwindet.",
+  "farbe": "#1f7a94",
+  "reihenfolge": 900,
+  "faecher": ["Physik", "Chemie", "Biologie", "Informatik"],
+  "komponente": "@/components/tiefblau/Tiefblau",
+  "ansicht": "@/lib/tiefblau/sitzung#tiefblauAnsicht",
+  "speicher": { "maxKB": 256 },
+  "rechte": { "use": { "teacher": true, "student": true } },
+  "station": {
+    "config": { "auftrag?": "dicke-luft|wasser-spalten|der-kalk|heiss|regler|licht|allein|station|offen", "ansicht?": "bild|werte|rechenweg" },
+    "objekt": "computer"
+  },
+  "hilfe": {
+    "intro": "Du leitest eine dichte Station unter dem Meer. Beobachte die Crew, miss die Luft, baue Geräte und finde heraus, warum etwas passiert.",
+    "sections": [
+      { "label": "🔮 Vorhersage", "text": "Vor dem Start tippst du, was geschehen wird. Falsch getippt kostet nichts." },
+      { "label": "🛠️ Bauen", "text": "Raum antippen, dann ein Gerät bauen. Beim Abbauen bekommst du alle Bauteile zurück." },
+      { "label": "🧪 Versuch", "text": "Manche Geräte kannst du erst bauen, wenn du im Versuch verstanden hast, wie sie arbeiten." },
+      { "label": "🎛️ Regler", "text": "Manche Geräte schalten sich selbst: WENN ein Messwert die Schwelle erreicht, DANN an oder aus. Die Schwellen stellst du auf der Gerätekarte ein." },
+      { "label": "🏗️ Deine Station", "text": "Hier baut die Crew alles selbst: aus Rohstoffen werden Bauteile, aus Bauteilen Geräte und Räume. In acht Etappen kommen neue Aufgaben dazu. Verlieren kannst du nicht, notfalls hilft das Festland." },
+      { "label": "🌊 Offene See", "text": "Hier zählt, wie viele Tage ihr durchhaltet. Das Wetter wird zwei Tage vorher angesagt. Gleiche Seekarte und gleicher Seegang heißt: gleiches Wetter." },
+      { "label": "⏪ Zurückspulen", "text": "Im Bericht am Ende führt jedes Ereignis zurück zu seinem Zeitpunkt. Von dort spielst du anders weiter." }
+    ]
+  }
+}

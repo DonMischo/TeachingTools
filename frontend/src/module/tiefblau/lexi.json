@@ -1,0 +1,34 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Tiefblau",
+      "schritte": [
+        {
+          "id": "start",
+          "titel": "Eine dichte Station",
+          "text": "Die Schule liegt auf dem Meeresgrund, und kein Fenster geht auf. Was die Crew ausatmet, bleibt also drin.",
+          "achte": "In der Übersicht wählst du: deine eigene Station, die Offene See oder einen kurzen Auftrag. Für den Anfang passt »Dicke Luft«."
+        },
+        {
+          "id": "raum",
+          "titel": "Räume ansehen",
+          "text": "Tippe einen Raum an. Daneben steht, wer dort ist, welche Geräte laufen und was du bauen kannst.",
+          "achte": "Ohne Luftsensor siehst du keine Zahlen, nur wie es der Crew geht. Was braucht sie wohl zuerst?"
+        },
+        {
+          "id": "zeit",
+          "titel": "Die Zeit gehört dir",
+          "text": "Oben hältst du die Zeit an oder lässt sie schneller laufen. Bauen kannst du auch in der Pause.",
+          "achte": "Halte an, wenn sich etwas verändert, und überlege erst, woran es liegt."
+        },
+        {
+          "id": "ansicht",
+          "titel": "Bild, Werte, Rechenweg",
+          "text": "Alle drei Ansichten zeigen dieselbe Station. Beim Rechenweg siehst du, wie die Zahlen entstehen.",
+          "achte": "Jedes Gerät zeigt, was hineingeht und was herauskommt. Nichts verschwindet: Wohin geht die Wärme?"
+        }
+      ]
+    }
+  ]
+}

@@ -111,6 +111,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Sonnensystem** — 3D-Modell mit echten Bahnen, Mondphasen, Finsternisse und Jahreszeiten zum Einstellen, Mehrspieler-Flugmodus
 - **Stromkreise** — Schaltungen bauen und rechnen, Schaltplan oder realistisch, Wassermodell
 - **Druck und Strömung** — Wasser und Luft in Rohren, gerechnet wie ein Stromkreis
+- **Tiefblau** — Aufbauspiel über eine Schule unter dem Meer: Luft, Wärme, Strom und Stoffe hängen zusammen, und nichts verschwindet; eine Station in acht Etappen, die Offene See zum Überleben, sieben kurze Aufträge, sechs Versuche
 - **SynthForge** — Klänge aus dem Nichts: über 2000 Instrumente, Spieleffekte aus einem Seed, Tongenerator und ganze Stücke, alles berechnet, ohne Samples (Mix, Notenrolle, WAV-Export)
 - **WonderVFX** — eigene Effekte bauen, flach, isometrisch und in 3D: Formen, Kräfte, Linsen, Zahlen als Welle, Formel oder gezeichnete Kurve; teilen per Code, speichern als Bild mit eingebettetem Zauber
 - **Physiklabor** — Baukasten, in dem Mechanik, Strom, Wärme, Licht und Magnetismus zusammenwirken (ein Box2D-Löser, 2D und 3D); Kettenreaktionen bauen, jede Übergabe anklicken und nachrechnen, zurückspulen, Energiebuch; Aufgaben mit Sternen, Teile und Aufgaben je Klasse freigeben, Kettenbörse in der Sitzung

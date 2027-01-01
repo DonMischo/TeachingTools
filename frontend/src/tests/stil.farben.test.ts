@@ -80,6 +80,7 @@ const AUSNAHMEN: Record<string, number> = {
   "components/vierecke/Gehege3D.tsx": 1,
   // Gezeichnete Dinge und Farben, die zur Zeichnung daneben gehören
   "components/bestiarium/KopfLeiste.tsx": 3,
+  "components/tiefblau/Buehne.tsx": 3, // Baustelle, Arbeitsbalken und »klappert« auf gemalten Räumen
   "components/bestiarium/Sammelbuch.tsx": 1,
   "components/bestiarium/WeltKarte.tsx": 1,
   "components/challenge/modi/Turm.tsx": 2,

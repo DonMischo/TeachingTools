@@ -64,6 +64,7 @@ export const LEXI_LADEN: Record<string, () => Promise<{ default: unknown }>> = {
   "suche": () => import("./suche/lexi.json"),
   "synthforge": () => import("./synthforge/lexi.json"),
   "tabelle": () => import("./tabelle/lexi.json"),
+  "tiefblau": () => import("./tiefblau/lexi.json"),
   "tippen": () => import("./tippen/lexi.json"),
   "trigonometrie": () => import("./trigonometrie/lexi.json"),
   "uhrzeit": () => import("./uhrzeit/lexi.json"),
