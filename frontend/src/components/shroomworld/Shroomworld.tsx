@@ -43,9 +43,9 @@ export default function Shroomworld({ action }: { action?: ReactNode }) {
       {bereit && (
         <GodotSpiel spiel="shroomworld" name="ShroomWorld" titel="ShroomWorld" dateien={dateien} vorgaben={VORGABEN} namen={DATEIEN} onDateien={uebernimm}>
           <div className="flex flex-col gap-3">
-            <p>{dateien["shroomworld.save"] ? "Willkommen zurück! Dein gespeicherter Wald wartet: Im Spiel Esc drücken, dann »Laden«." : "Zieh mit der Maus durch die Erde: Dort wächst dein Geflecht hin. Totes Holz gibt Zucker, feuchter Boden gibt Wasser."}</p>
+            <p>{dateien["autosave.save"] || dateien["shroomworld.save"] ? "Willkommen zurück! Dein Wald wartet: Drück im Spiel unten auf »Weiter«." : "Zieh mit der Maus durch die Erde: Dort wächst dein Geflecht hin. Totes Holz gibt Zucker, feuchter Boden gibt Wasser."}</p>
             <ul className="list-disc pl-5 flex flex-col gap-1 text-sm">
-              <li>💾 Das Spiel speichert nicht von selbst. Speichere mit <kbd>F5</kbd> im Spiel oder mit <kbd>Esc</kbd> und »Speichern«.</li>
+              <li>💾 Das Spiel speichert jede Minute von selbst. Vor etwas Gewagtem speicherst du mit <kbd>F5</kbd>, mit <kbd>F9</kbd> kommst du dorthin zurück.</li>
               <li>❓ <kbd>F1</kbd> zeigt alle Tasten, <kbd>F</kbd> den Pilzführer.</li>
               <li>🖱️ Am besten spielst du am Computer mit Maus. Der erste Start lädt etwa 30 MB.</li>
             </ul>

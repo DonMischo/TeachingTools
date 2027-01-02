@@ -6,7 +6,8 @@
 import { entpacke, type Dateien } from "@/lib/bausteine/godot";
 import { mitLog, type MitLog } from "@/lib/simStand";
 
-export const DATEIEN = ["shroomworld.save", "progress.json", "field_guide.json", "language.txt"] as const;
+/** `autosave.save` schreibt das Spiel von selbst, `shroomworld.save` auf F5. */
+export const DATEIEN = ["autosave.save", "shroomworld.save", "progress.json", "field_guide.json", "language.txt"] as const;
 
 export const ERFOLGE: Record<string, string> = {
   first_fruit: "Erste Frucht", first_winter: "Unter dem Schnee", first_puppet: "Hallo, Schwester", oak_partner: "Alter Freund",

@@ -2,12 +2,12 @@
   "engine": "4.8.stable.official.6b1d9928d",
   "groessen": {
     "godot.wasm": 32012415,
-    "shroomworld.pck": 476072,
+    "shroomworld.pck": 478744,
     "runoff.pck": 31385264
   },
   "spiele": {
     "shroomworld": {
-      "commit": "d2d5c34"
+      "commit": "7840495"
     },
     "runoff": {
       "commit": "fa2d1f6"

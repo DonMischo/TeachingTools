@@ -4,7 +4,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Shroomworld from "@/components/shroomworld/Shroomworld";
 import { entpacke, ordnerVon, packe, type Dateien } from "@/lib/bausteine/godot";
-import { ERFOLGE, fortschrittAus, istLeer, leererStand, lies, mitFortschritt, SEITEN, WAELDER } from "@/lib/shroomworld/fortschritt";
+import { DATEIEN, ERFOLGE, fortschrittAus, istLeer, leererStand, lies, mitFortschritt, SEITEN, WAELDER } from "@/lib/shroomworld/fortschritt";
 import { shroomworldAnsicht } from "@/lib/shroomworld/sitzung";
 import { MODUL } from "@/module/register";
 
@@ -97,6 +97,20 @@ describe("Seite", () => {
     await waitFor(() => expect(spiel.hinein.at(-1)?.slice(0, 2)).toEqual(["ShroomWorld", dateien]));
   });
 
+  it("nimmt auch mit, was das Spiel von selbst speichert, neben dem eigenen Stand", async () => {
+    expect(DATEIEN).toEqual(expect.arrayContaining(["autosave.save", "shroomworld.save"]));
+    const eigener = await packe(new Uint8Array([1])), vonSelbst = await packe(new Uint8Array([2]));
+    spiel.heraus = [{}, { "shroomworld.save": eigener }, { "autosave.save": vonSelbst }];
+    const erste = render(<Shroomworld />);
+    expect(screen.queryByText(/Willkommen zurück/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Spiel starten/ }));
+    await waitFor(() => expect(gespeichert()).toEqual({ "shroomworld.save": eigener, "autosave.save": vonSelbst }), { timeout: 5000 });
+    erste.unmount();
+    localStorage.setItem("hp_modul_shroomworld", JSON.stringify({ dateien: { "autosave.save": vonSelbst } }));
+    render(<Shroomworld />);
+    expect(screen.getByText(/Willkommen zurück.*»Weiter«/)).toBeInTheDocument();
+  });
+
   it("startet auch ohne Speicher und sagt es", async () => {
     spiel.geht = false;
     const { container } = render(<Shroomworld />);
@@ -105,5 +119,5 @@ describe("Seite", () => {
     expect(screen.getByText(/lässt hier nichts speichern/)).toBeInTheDocument();
   });
 
-  it("darf einen großen Wald beim Konto ablegen", () => expect(MODUL.shroomworld?.speicher?.maxKB).toBeGreaterThanOrEqual(128));
+  it("darf zwei große Wälder beim Konto ablegen", () => expect(MODUL.shroomworld?.speicher?.maxKB).toBeGreaterThanOrEqual(256));
 });

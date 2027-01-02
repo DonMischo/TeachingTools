@@ -30,9 +30,9 @@
         },
         {
           "id": "speichern",
-          "titel": "Speichern nicht vergessen",
-          "text": "Das Spiel speichert nicht von selbst. F5 im Spiel speichert deinen Wald, F9 lädt ihn wieder.",
-          "achte": "Unter dem Spiel steht, wann dein Spielstand übernommen wurde. Schließ die Seite erst danach."
+          "titel": "Dein Wald wartet auf dich",
+          "text": "Das Spiel speichert jede Minute von selbst. Mit F5 merkst du dir zusätzlich eine Stelle, mit F9 kommst du dorthin zurück.",
+          "achte": "Willst du aufhören? Drück Esc, dann wird sofort gespeichert. Die Uhrzeit dazu steht unter dem Spiel. Beim nächsten Mal drückst du »Weiter«."
         }
       ]
     },

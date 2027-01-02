@@ -18,7 +18,7 @@
     "sections": [
       { "label": "🌱 Wachsen", "text": "Mit der linken Maustaste durch die Erde ziehen: Dort wächst das Geflecht hin. Mit der rechten gibst du Stücke wieder auf." },
       { "label": "🪵 Zucker", "text": "Totes Holz und Laub zu zersetzen gibt Zucker. Manche Pilze tauschen auch mit lebenden Bäumen, das kostet Stickstoff." },
-      { "label": "💾 Speichern", "text": "F5 im Spiel oder Esc und »Speichern«. Mit F9 oder Esc und »Laden« geht es weiter, mit Konto auch an einem anderen Gerät." },
+      { "label": "💾 Speichern", "text": "Das Spiel speichert jede Minute von selbst. »Weiter« auf dem Startbild bringt dich zurück, mit Konto auch an einem anderen Gerät. F5 merkt sich eine Stelle, F9 springt dorthin." },
       { "label": "📖 Pilzführer", "text": "Die Taste F öffnet den Pilzführer. Er füllt sich mit dem, was dein Pilz im Wald trifft." },
       { "label": "⌨️ Tasten", "text": "F1 zeigt alle Tasten. Leertaste hält an, Tab macht schneller, das Mausrad zoomt." }
     ]
