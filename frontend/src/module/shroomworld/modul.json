@@ -1,0 +1,26 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "shroomworld",
+  "titel": "ShroomWorld",
+  "icon": "🍄",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/shroomworld",
+  "beschreibung": "Aufbauspiel als Pilz: ein Geflecht durch den Boden wachsen lassen, Holz zersetzen, mit Bäumen tauschen und durch die Jahreszeiten kommen.",
+  "farbe": "#b4532a",
+  "reihenfolge": 900,
+  "faecher": ["Biologie"],
+  "komponente": "@/components/shroomworld/Shroomworld",
+  "ansicht": "@/lib/shroomworld/sitzung#shroomworldAnsicht",
+  "speicher": { "maxKB": 256 },
+  "rechte": { "use": { "teacher": true, "student": true } },
+  "hilfe": {
+    "intro": "Du bist kein Förster, sondern der Pilz selbst. Dein Geflecht braucht Zucker, Wasser und Stickstoff.",
+    "sections": [
+      { "label": "🌱 Wachsen", "text": "Mit der linken Maustaste durch die Erde ziehen: Dort wächst das Geflecht hin. Mit der rechten gibst du Stücke wieder auf." },
+      { "label": "🪵 Zucker", "text": "Totes Holz und Laub zu zersetzen gibt Zucker. Manche Pilze tauschen auch mit lebenden Bäumen, das kostet Stickstoff." },
+      { "label": "💾 Speichern", "text": "F5 im Spiel oder Esc und »Speichern«. Mit F9 oder Esc und »Laden« geht es weiter, mit Konto auch an einem anderen Gerät." },
+      { "label": "📖 Pilzführer", "text": "Die Taste F öffnet den Pilzführer. Er füllt sich mit dem, was dein Pilz im Wald trifft." },
+      { "label": "⌨️ Tasten", "text": "F1 zeigt alle Tasten. Leertaste hält an, Tab macht schneller, das Mausrad zoomt." }
+    ]
+  }
+}

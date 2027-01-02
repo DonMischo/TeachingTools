@@ -1,0 +1,104 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: ShroomWorld",
+      "schritte": [
+        {
+          "id": "pilz",
+          "titel": "Du bist der Pilz",
+          "text": "Was wir im Wald als Pilz sehen, ist nur der Fruchtkörper. Der eigentliche Pilz lebt als Geflecht im Boden, und genau das steuerst du.",
+          "achte": "Starte das Spiel. Für den Anfang passen »Alter Mischwald« und »Austernseitling«."
+        },
+        {
+          "id": "vorrat",
+          "titel": "Zucker, Wasser, Stickstoff",
+          "text": "Oben stehen deine Vorräte. Jeder Faden kostet ein wenig Zucker, auch wenn er gerade nichts findet.",
+          "achte": "Zeig mit der Maus auf eine Zahl. Woher kommt der Zucker, und wofür geht er weg?"
+        },
+        {
+          "id": "ansicht",
+          "titel": "In den Boden schauen",
+          "text": "Unten rechts wechselst du die Ansicht: Feuchte, Nahrung, Wärme und Geflecht. So siehst du, was in der Erde steckt.",
+          "achte": "Drück die 3 für »Nahrung«. Wo lohnt es sich hinzuwachsen?"
+        },
+        {
+          "id": "jahr",
+          "titel": "Das Jahr",
+          "text": "Ein Spieljahr dauert etwa eine halbe Stunde. Im Herbst liegt viel Laub. Im Winter friert der Boden, und die Fäden darin ruhen.",
+          "achte": "Am ersten Wintertag solltest du 200 Zucker haben. Wann fängst du an zu sparen?"
+        },
+        {
+          "id": "speichern",
+          "titel": "Speichern nicht vergessen",
+          "text": "Das Spiel speichert nicht von selbst. F5 im Spiel speichert deinen Wald, F9 lädt ihn wieder.",
+          "achte": "Unter dem Spiel steht, wann dein Spielstand übernommen wurde. Schließ die Seite erst danach."
+        }
+      ]
+    },
+    {
+      "id": "holz",
+      "titel": "Vom toten Stamm zum Pilz",
+      "schritte": [
+        {
+          "id": "stamm",
+          "titel": "Harte Kost",
+          "text": "Rechts vom Kern liegt ein umgestürzter Stamm. Holz ist hart, weil Lignin darin steckt. Weißfäulepilze wie der Austernseitling können es trotzdem zersetzen.",
+          "achte": "Drück G und zieh mit der linken Maustaste vom goldenen Kern bis in den Stamm.",
+          "bei": "erkundet:white_rot"
+        },
+        {
+          "id": "zucker",
+          "titel": "Aus Holz wird Zucker",
+          "text": "Ein Pilz hat keinen Mund. Seine Fäden geben Stoffe ab, die das Holz auflösen, und nehmen den Zucker daraus auf. Übrig bleibt Erde.",
+          "achte": "Schau oben auf den Zucker. Wie ändert sich die Zahl dahinter, wenn mehr Fäden im Holz sind?"
+        },
+        {
+          "id": "beet",
+          "titel": "Hinauf ans Licht",
+          "text": "Damit sich Sporen verbreiten, muss ein Pilz an die Oberfläche. Im Spiel baust du dafür ein Beet.",
+          "achte": "Wachse bis nach oben, drück P und setz das Beet auf deine Fäden.",
+          "bei": "erkundet:fruiting"
+        },
+        {
+          "id": "regen",
+          "titel": "Nach dem Regen",
+          "text": "Pilze bestehen zu etwa neun Zehnteln aus Wasser. Darum schießen sie nach dem Regen aus dem Boden. Dein Beet braucht feuchte Erde, 20 Zucker und 2 Stickstoff.",
+          "achte": "Kein Pilzling in Sicht? Sieh nach, was fehlt: Regen, Zucker oder Stickstoff.",
+          "bei": "geloest:first_fruit"
+        },
+        {
+          "id": "schluss",
+          "titel": "Die Aufräumer des Waldes",
+          "text": "Laufende Pilzlinge gibt es nur im Spiel. Das Zersetzen ist echt: Ohne Pilze würden sich tote Stämme türmen, und was in ihnen steckt, käme nicht zurück in den Boden.",
+          "achte": "Drück F. Im Pilzführer steht, was dein Pilz schon gefunden hat."
+        }
+      ]
+    },
+    {
+      "id": "tausch",
+      "titel": "Handel mit Bäumen",
+      "schritte": [
+        {
+          "id": "partner",
+          "titel": "Partner an der Wurzel",
+          "text": "Etwa neun von zehn Landpflanzenarten leben mit Pilzen an den Wurzeln. Das heißt Mykorrhiza. Der Pilz bringt Wasser und Nährstoffe, die Pflanze zahlt mit Zucker.",
+          "achte": "Fang einen neuen Wald mit dem »Fliegenpilz« an. Er tauscht von Anfang an mit Birken."
+        },
+        {
+          "id": "wurzel",
+          "titel": "An die Birke",
+          "text": "Die Birke erkennst du am weißen Stamm. Ihre Wurzeln stecken darunter im Boden.",
+          "achte": "Wachse in die Wurzeln hinein. Ab acht verbundenen Wurzeln zahlt ein gesunder Baum den vollen Preis.",
+          "bei": "erkundet:mycorrhiza"
+        },
+        {
+          "id": "fair",
+          "titel": "Ein fairer Tausch?",
+          "text": "Hast du keinen Stickstoff, zahlt der Baum nur ein Viertel. Werden seine Wurzeln trocken, kauft er dir Wasser ab.",
+          "achte": "Auch deine Fäden trinken aus diesem Boden. Was passiert mit dem Baum, wenn du alle Wurzeln besetzt?"
+        }
+      ]
+    }
+  ]
+}

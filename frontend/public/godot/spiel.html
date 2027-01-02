@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Startseite für Godot-Spiele in TT: /godot/spiel.html?spiel=<slug>. Läuft im Rahmen von components/bausteine/GodotSpiel.tsx. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Spiel</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #14110f; color: #f4efe6; font: 16px/1.5 system-ui, sans-serif; touch-action: none; }
+  canvas { display: block; outline: none; }
+  #meldung { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; text-align: center; padding: 16px; background: #14110f; }
+  #meldung[hidden] { display: none; }
+  progress { width: min(320px, 70vw); height: 10px; accent-color: #e8a33d; }
+  button { font: inherit; font-weight: 700; padding: 8px 18px; border: 0; border-radius: 10px; background: #e8a33d; color: #14110f; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Dein Browser kann dieses Spiel nicht zeigen.</canvas>
+<div id="meldung" role="status"><span id="text">Das Spiel wird geladen …</span><progress id="balken" aria-label="Laden"></progress><button id="neu" hidden>Neu starten</button></div>
+<script src="godot.js"></script>
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  const zeige = (text, knopf) => { $("text").textContent = text; $("balken").hidden = true; $("neu").hidden = !knopf; $("meldung").hidden = false; };
+  let laeuft = false;
+  $("neu").onclick = () => location.reload();
+  // F5 speichert im Spiel. Liegt der Fokus daneben, lädt der Browser neu: vorher fragen.
+  addEventListener("beforeunload", e => { if (laeuft) e.preventDefault(); });
+
+  const spiel = new URLSearchParams(location.search).get("spiel") || "";
+  if (!/^[a-z0-9-]+$/.test(spiel)) return zeige("Dieses Spiel gibt es nicht.");
+  const fehlt = Engine.getMissingFeatures({ threads: false });
+  if (fehlt.length) return zeige("Dein Browser kann das Spiel nicht zeigen. Es fehlt: " + fehlt.join(", "));
+  try {
+    const liste = await (await fetch("spiele.json")).json();
+    if (!liste.spiele[spiel]) return zeige("Dieses Spiel gibt es nicht.");
+    await new Engine({
+      executable: "godot", mainPack: spiel + ".pck", args: [], canvas: $("canvas"), canvasResizePolicy: 2, focusCanvas: true,
+      fileSizes: liste.groessen,
+      onExit: () => { laeuft = false; zeige("Das Spiel ist beendet.", true); },
+    }).startGame({ onProgress: (da, alles) => { if (da > 0 && alles > 0) { $("balken").max = alles; $("balken").value = da; } } });
+    laeuft = true;
+    $("meldung").hidden = true;
+  } catch (e) {
+    console.error(e);
+    zeige("Das Spiel konnte nicht starten. Lade die Seite neu. Hilft das nicht, sag deiner Lehrkraft Bescheid.", true);
+  }
+})();
+</script>
+</body>
+</html>

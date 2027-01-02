@@ -398,6 +398,21 @@ simulationen:
       - 'Sieben kurze Aufträge mit je drei Sternen: Atmung, Elektrolyse, Massenerhaltung, Wärme, Zweipunktregler, Fotosynthese, alles zusammen; erst vorhersagen, dann beobachten, am Ende erklären, eine falsche Vorhersage kostet nichts'
       - 'Siebzehn Geräte mit Bilanz (was hineingeht, was herauskommt), sechs Versuche, drei Ansichten derselben Station: Bild, Werte, Rechenweg; Logbuch mit Zurückspulen'
       - 'Der Stand wandert mit dem Konto; im Dashboard je Auftrag, Etappe, Erklärung und Forschung, was geschafft ist; TaskCrawler-Station mit fester Vorgabe von Auftrag und Ansicht; Lexi-Rundgang'
+  - id: runoff
+    name: "Runoff"
+    kann:
+      - 'Denk- und Hüpfspiel in einem Tuschebild: Tinte aus Dingen ziehen und dadurch etwas können, oder hineingießen und die Dinge verändern; jede Tinte gibt es nur einmal'
+      - 'Neun Kapitel zu etwa 15 Minuten mit wechselnden Räumen, fünf Tinten, sieben Farben, 16 Zetteln und einem Brief, der sich nach und nach erklärt'
+      - 'Merkt selbst, wenn kein Weg mehr bleibt, und sagt, woran es lag; der nächste Versuch beginnt mit einer Hilfe an der Stelle'
+      - 'Godot-Spiel im Rahmen, startet auf Knopfdruck (beim ersten Mal etwa 60 MB), Vollbild; auf Deutsch, auf der Titelseite auf Englisch umschaltbar'
+      - 'Kapitel, Farben und Zettel wandern mit dem Konto, auf geteilten Rechnern hat jede Person ihren eigenen Stand; im Dashboard geschaffte Kapitel, Farben und Zettel'
+  - id: shroomworld
+    name: "ShroomWorld"
+    kann:
+      - 'Aufbauspiel als Pilz: ein Geflecht wächst durch den Boden, zersetzt totes Holz, tauscht mit Bäumen, treibt Fruchtkörper und kommt durch Jahreszeiten, Dürre und Winter'
+      - 'Sechs Wälder und sechs Gründer, die man sich nach und nach freispielt; 18 Erfolge, Pilzführer mit 43 Seiten'
+      - 'Godot-Spiel im Rahmen, startet auf Knopfdruck (beim ersten Mal etwa 30 MB), Vollbild; auf Deutsch, im Menü auf Englisch umschaltbar'
+      - 'Der gespeicherte Wald und der Fortschritt wandern mit dem Konto, auf geteilten Rechnern hat jede Person ihren eigenen; im Dashboard gewonnene Wälder, Erfolge und Seiten im Pilzführer'
   - id: analysis
     name: "Analysis"
     kann:

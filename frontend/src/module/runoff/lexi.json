@@ -1,0 +1,103 @@
+{
+  "rundgaenge": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick: Runoff",
+      "schritte": [
+        {
+          "id": "tropfen",
+          "titel": "Ein Tropfen Tinte",
+          "text": "Auf ein fertiges Bild ist ein Tropfen gefallen, und der bist du. Jetzt rinnt das Bild von der Seite. Du musst hinaus, bevor nichts mehr übrig ist.",
+          "achte": "Starte das Spiel. Du läufst mit den Pfeilen oder A und D und springst mit der Leertaste."
+        },
+        {
+          "id": "ziehen",
+          "titel": "Ziehen",
+          "text": "Mit E ziehst du die Tinte aus einem Ding und kannst dadurch etwas Neues. Mit »Natur« hältst du dich zum Beispiel an trockenen Wänden fest. Das Ding selbst ist dann weg.",
+          "achte": "Das Spiel sagt dir vorher, was du gewinnst und was verschwindet. Lies es, bevor du E drückst."
+        },
+        {
+          "id": "giessen",
+          "titel": "Gießen",
+          "text": "Mit F gießt du Tinte in ein Ding. Mit »Natur« wächst es und du kannst daran klettern, mit »Fantasie« schwebt es. Du selbst kannst es danach nicht mehr.",
+          "achte": "Am Teich steht eine Bank, und im Schilf steckt Tinte. Wie kommst du hinüber?"
+        },
+        {
+          "id": "haende",
+          "titel": "Zwei Hände",
+          "text": "Du trägst höchstens zwei Tinten. Ziehst du mit vollen Händen noch eine, wird Tinte verschüttet, und die wacht auf.",
+          "achte": "Unten links siehst du deine zwei Hände. Mit Tab wechselst du, welche Tinte vorn ist."
+        },
+        {
+          "id": "speichern",
+          "titel": "Was bleibt",
+          "text": "Geschaffte Kapitel, gefundene Farben und Zettel speichert das Spiel von selbst. Ein angefangenes Kapitel beginnt nach einer Pause von vorn.",
+          "achte": "Ein Kapitel dauert etwa eine Viertelstunde. Reicht deine Zeit noch?"
+        }
+      ]
+    },
+    {
+      "id": "planen",
+      "titel": "Vorausdenken",
+      "schritte": [
+        {
+          "id": "erst-denken",
+          "titel": "Erst schauen, dann ziehen",
+          "text": "In fast jedem Raum gibt es mehrere Wege, aber nicht jeder bringt dich bis ans Ende. Was du hier ausgibst, fehlt dir vielleicht zwei Räume weiter.",
+          "achte": "Sag vor dem Ziehen laut voraus: Was kann ich danach, und was geht nicht mehr?"
+        },
+        {
+          "id": "farbe",
+          "titel": "Die erste Farbe",
+          "text": "Am Anfang ist alles grau. In jedem der ersten sieben Kapitel steckt eine Farbe. Hast du sie gefunden, siehst du sie überall, und sie zeigt dir neue Wege.",
+          "achte": "Im Park ist Ocker versteckt. Schau auch dorthin, wo der Weg nicht hinführt.",
+          "bei": "erkundet:ochre"
+        },
+        {
+          "id": "vorsprung",
+          "titel": "Kein Weg mehr",
+          "text": "Bleibt kein Weg übrig, merkt es das Spiel und nennt, was du zuletzt getan hast. Halte R, dann gießt du dich aus. Im nächsten Versuch bist du genau dort ein Vorsprung.",
+          "achte": "Lag es wirklich am letzten Schritt oder an einem davor? Und wo hilft dir ein Vorsprung am meisten?",
+          "bei": "geloest:tat-self"
+        },
+        {
+          "id": "flucht",
+          "titel": "Die Seite läuft ab",
+          "text": "Am Ende jedes Kapitels wird die Seite weggespült, und du rennst. Diese Strecke baut das Spiel aus den Tinten, die du dann noch trägst.",
+          "achte": "Plane rückwärts: Mit welchen zwei Tinten willst du dort ankommen?"
+        }
+      ]
+    },
+    {
+      "id": "brief",
+      "titel": "Der Brief im Bild",
+      "schritte": [
+        {
+          "id": "blaetter",
+          "titel": "Ein Brief in Stücken",
+          "text": "Vor jedem Kapitel liest du ein Blatt aus einem Brief. Mehr davon steht als Handschrift in den Räumen. Niemand erklärt dir, worum es geht.",
+          "achte": "Wer schreibt hier, und an wen? Notier dir nach jedem Kapitel einen Hinweis."
+        },
+        {
+          "id": "tusche",
+          "titel": "Malen mit wenig",
+          "text": "Ein Tuschebild lebt von Hell und Dunkel und von dem, was weiß bleibt. Dunkle Flächen wirken nah und schwer, helles Grau rückt weg.",
+          "achte": "Wähl einen Raum aus. Welche Stimmung hat er, und woran im Bild liegt das?"
+        },
+        {
+          "id": "zettel",
+          "titel": "Zerrissene Zettel",
+          "text": "In den Kapiteln liegen Zettel. Auf ihnen steht, was die malende Person über den Tropfen denkt, also über dich. Manche siehst du erst, wenn du die richtige Farbe kennst.",
+          "achte": "Finde einen Zettel. Passt er zu dem, was du über den Brief vermutet hast?",
+          "bei": "erkundet:zettel"
+        },
+        {
+          "id": "antwort",
+          "titel": "Schreib zurück",
+          "text": "Ein Brief ist erst fertig, wenn jemand antwortet. Das Spiel erzählt dir nur eine Seite der Geschichte.",
+          "achte": "Schreib drei Sätze als Antwort, aus der Sicht der Person, die den Brief bekommt."
+        }
+      ]
+    }
+  ]
+}

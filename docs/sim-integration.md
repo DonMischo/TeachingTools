@@ -142,6 +142,22 @@ Werkzeuge ohne Beitritts-Sitzung (Caputh, Bingo, TaskCrawler …) sind keine
 Module; sie stehen von Hand in `api/tool_catalog.py` (`_EIGENE`) und
 `lib/featureHelp.ts`.
 
+**Ein Godot-Spiel** (Vorbild: `shroomworld`) bleibt in seinem eigenen Repository.
+`GODOT=<Programm> node scripts/godot-spiel.mjs <slug> <Projektordner>` baut dessen
+letzten Commit nach `public/godot/`: die Engine einmal für alle Spiele (30 MB),
+dazu je Spiel eine `.pck`. Die Komponente zeigt `components/bausteine/GodotSpiel`
+und reicht die Dateien aus `user://` an `useModulSpeicher` weiter; ohne das gehörte
+der Spielstand dem Browser statt der Person. Zu beachten:
+
+- Gebaut wird **ohne Threads** (die brauchen HTTPS und eigene Kopfzeilen). Was das
+  Spiel mit `WorkerThreadPool` oder `Thread` rechnet, hält das Bild an oder läuft nie.
+  Lange Rechnungen muss das Spiel selbst auf viele Bilder verteilen (Vorbild: `_pause` in
+  `solver.gd` von Runoff).
+- Alle Spiele brauchen dieselbe Godot-Version, sonst bricht das Skript ab.
+- Bilder und Töne im Spiel stehen mit Lizenz in `lib/quellen/register.ts`; Godot selbst
+  bringt `public/godot/LIZENZ.txt` mit.
+- Nach einer Änderung am Spiel das Skript neu laufen lassen und die Dateien mit einchecken.
+
 ## 8. Fallen, die schon passiert sind
 
 - **LaTeX in TS-Template-Literalen:** `` `\frac` `` ist ein Seitenvorschub.

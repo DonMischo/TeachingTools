@@ -112,6 +112,8 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Stromkreise** — Schaltungen bauen und rechnen, Schaltplan oder realistisch, Wassermodell
 - **Druck und Strömung** — Wasser und Luft in Rohren, gerechnet wie ein Stromkreis
 - **Tiefblau** — Aufbauspiel über eine Schule unter dem Meer: Luft, Wärme, Strom und Stoffe hängen zusammen, und nichts verschwindet; eine Station in acht Etappen, die Offene See zum Überleben, sieben kurze Aufträge, sechs Versuche
+- **Runoff** — Denk- und Hüpfspiel in einem Tuschebild: Tinte aus Dingen ziehen oder hineingießen, vorausplanen und nebenbei einen Brief entschlüsseln (Godot-Spiel im Browser, der Fortschritt wandert mit dem Konto)
+- **ShroomWorld** — Aufbauspiel als Pilz: ein Geflecht durch den Boden wachsen lassen, Holz zersetzen, mit Bäumen tauschen und durch die Jahreszeiten kommen (Godot-Spiel im Browser, der Wald wandert mit dem Konto)
 - **SynthForge** — Klänge aus dem Nichts: über 2000 Instrumente, Spieleffekte aus einem Seed, Tongenerator und ganze Stücke, alles berechnet, ohne Samples (Mix, Notenrolle, WAV-Export)
 - **WonderVFX** — eigene Effekte bauen, flach, isometrisch und in 3D: Formen, Kräfte, Linsen, Zahlen als Welle, Formel oder gezeichnete Kurve; teilen per Code, speichern als Bild mit eingebettetem Zauber
 - **Physiklabor** — Baukasten, in dem Mechanik, Strom, Wärme, Licht und Magnetismus zusammenwirken (ein Box2D-Löser, 2D und 3D); Kettenreaktionen bauen, jede Übergabe anklicken und nachrechnen, zurückspulen, Energiebuch; Aufgaben mit Sternen, Teile und Aufgaben je Klasse freigeben, Kettenbörse in der Sitzung

@@ -1,0 +1,26 @@
+{
+  "$schema": "../modul.schema.json",
+  "slug": "runoff",
+  "titel": "Runoff",
+  "icon": "🖋️",
+  "bereich": "simulationen",
+  "pfad": "/simulationen/runoff",
+  "beschreibung": "Denk- und Hüpfspiel in einem Tuschebild: Tinte aus Dingen ziehen oder hineingießen, vorausplanen und nebenbei einen Brief entschlüsseln.",
+  "farbe": "#4b5563",
+  "reihenfolge": 900,
+  "faecher": ["Kunst", "Deutsch"],
+  "komponente": "@/components/runoff/Runoff",
+  "ansicht": "@/lib/runoff/sitzung#runoffAnsicht",
+  "speicher": { "maxKB": 64 },
+  "rechte": { "use": { "teacher": true, "student": true } },
+  "hilfe": {
+    "intro": "Du bist ein Tropfen Tinte in einem Bild, das von der Seite läuft. Jede Tinte gibst du nur einmal aus.",
+    "sections": [
+      { "label": "🖋️ Ziehen", "text": "E holt die Tinte aus einem Ding. Du kannst dann etwas Neues, das Ding ist für diesen Versuch weg." },
+      { "label": "💧 Gießen", "text": "F gibt Tinte in ein Ding: Es wächst, schwebt, sinkt, fährt oder flackert. Du selbst verlierst die Fähigkeit." },
+      { "label": "✋ Zwei Hände", "text": "Mehr als zwei Tinten kannst du nicht tragen. Tab wechselt, welche vorn ist." },
+      { "label": "🔁 Kein Weg mehr?", "text": "Halte R: Du gießt dich selbst aus und bist im nächsten Versuch ein Vorsprung, auf dem du stehen kannst." },
+      { "label": "⌨️ Tasten", "text": "Laufen mit den Pfeilen oder A und D, springen mit der Leertaste, sprinten mit Umschalt. Esc macht Pause." }
+    ]
+  }
+}

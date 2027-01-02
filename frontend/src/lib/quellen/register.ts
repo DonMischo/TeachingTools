@@ -372,6 +372,29 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "runoff", name: "🖋️ Runoff",
+    eintraege: [
+      { quelle: "Runoff (Spiel, Texte)", urheber: "DonMischo", lizenz: "eigenes Werk",
+        verwendung: "public/godot/runoff.pck, aus dem eigenen Repository gebaut (scripts/godot-spiel.mjs)" },
+      { quelle: "Bilder: mit KI gemalt (ComfyUI, Stable Diffusion XL mit der eigenen LoRA »DonM - Nihilism«, breite Himmel mit FLUX ergänzt), von Hand ausgewählt und freigestellt", urheber: "DonMischo", lizenz: "eigenes Werk",
+        url: "https://civitai.com/models/631118/donm-nihilism-sdsdxlpony", verwendung: "in public/godot/runoff.pck" },
+      { quelle: "Musik und Klänge: mit SynthForge berechnet", urheber: "DonMischo", lizenz: "eigenes Werk", verwendung: "in public/godot/runoff.pck" },
+      { quelle: "Schrift Caveat", urheber: "The Caveat Project Authors", lizenz: "SIL Open Font License 1.1", url: "https://github.com/googlefonts/caveat",
+        verwendung: "Handschrift im Spiel, in public/godot/runoff.pck" },
+      { quelle: "Godot Engine 4.8 (Web-Fassung)", urheber: "Godot Engine contributors, Juan Linietsky, Ariel Manzur", lizenz: "MIT", url: "https://godotengine.org/license",
+        verwendung: "public/godot/godot.js und godot.wasm; Lizenzen in public/godot/LIZENZ.txt" },
+    ],
+  },
+  {
+    slug: "shroomworld", name: "🍄 ShroomWorld",
+    eintraege: [
+      { quelle: "ShroomWorld (Spiel, Texte, Grafik aus Code)", urheber: "DonMischo", lizenz: "eigenes Werk",
+        verwendung: "public/godot/shroomworld.pck, aus dem eigenen Repository gebaut (scripts/godot-spiel.mjs)" },
+      { quelle: "Godot Engine 4.8 (Web-Fassung)", urheber: "Godot Engine contributors, Juan Linietsky, Ariel Manzur", lizenz: "MIT", url: "https://godotengine.org/license",
+        verwendung: "public/godot/godot.js und godot.wasm; Lizenzen der Engine, ihrer Bibliotheken und Schriften in public/godot/LIZENZ.txt" },
+    ],
+  },
+  {
     slug: "wondervfx", name: "✨ WonderVFX",
     eintraege: [
       { quelle: "WonderVFX (Effekt-Kern, Formelsprache, Bühne)", urheber: "WonderVFX contributors", lizenz: "MIT",
